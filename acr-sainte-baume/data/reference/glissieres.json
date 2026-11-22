@@ -1,0 +1,169 @@
+{
+  "note": "SQUELETTE créé par creer_speciale.py le 18/11/2026 pour La Sainte Baume : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Glissières de sécurité métalliques, lues par scripts/11_route_ouvrages.py. Tronçons repris de data/reference/releve_video.json (inventaire_bord_de_route, type « glissiere ») : existence vue sur la vidéo n° 2, bornes à ±10 m. Géométrie : valeurs courantes d'une glissière simple à lisse à deux ondes sur poteaux (type GS2), non mesurées ici.",
+  "geometrie": {
+    "hauteur_haut_lisse_m": {
+      "valeur": 0.75,
+      "provenance": "supposé (valeur courante d'une glissière simple, 0,70-0,75 m)"
+    },
+    "hauteur_lisse_m": {
+      "valeur": 0.31,
+      "provenance": "supposé (lisse à deux ondes, ≈ 31 cm)"
+    },
+    "saillie_ondes_m": {
+      "valeur": 0.08,
+      "provenance": "supposé"
+    },
+    "pas_poteaux_m": {
+      "valeur": 4.0,
+      "provenance": "supposé (2 ou 4 m selon le type)"
+    },
+    "section_poteau_m": {
+      "valeur": 0.1,
+      "provenance": "supposé"
+    },
+    "decalage_depuis_bord_m": {
+      "valeur": 0.5,
+      "provenance": "supposé (sur l'accotement, la vidéo montre la lisse à quelques dizaines de cm de la rive)"
+    },
+    "ancrage_poteaux_m": {
+      "valeur": 0.6,
+      "provenance": "supposé (sous le terrain)"
+    }
+  },
+  "jeu": {
+    "materiau_de_choc": [
+      "acr/Content/Data/Gameplay/PhysicalMaterials/PM_GuardrailMetalHF",
+      "acr/Content/Data/Gameplay/PhysicalMaterials/PM_WallMetalGuardrail"
+    ],
+    "maillage_possible": "acr/Content/Props/AlsaceProps/SaverneCityGuardrailA/SM_SaverneCityGuardrailA (glissière urbaine de Saverne, dimensions inconnues)",
+    "evenement_de_choc": "acr/Content/Events/Destruction/Props/FME_ImpactGuardrail",
+    "remarque": "noms vérifiés dans data/reference/catalogue_jeu_25170642.txt.gz"
+  },
+  "troncons": [
+    {
+      "pk_debut_m": 1585.0,
+      "pk_fin_m": 1675.0,
+      "cote": "droite",
+      "detail": "glissière métallique simple vue de loin à l'extérieur du virage (ligne grise continue), poteaux visibles vers PK 1640 ; Street View PK 1600 montre la glissière métal doublée d'un muret de pierre à chaperon clair juste derrière (0,6 m)",
+      "statut": "vu sur la vidéo de course 14/11/2026",
+      "confiance": "élevée",
+      "confiance_bornes": "±15 m",
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 1585-1665",
+      "pk_planche_debut_m": 1585,
+      "pk_planche_fin_m": 1665,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 2985.0,
+      "pk_fin_m": 3108.0,
+      "cote": "gauche",
+      "detail": "glissière métallique rouillée (rail à lisse et poteaux, 0,7 m) à l'extérieur de l'épingle droite du PK 2986 puis de la route en balcon, vide et vallée derrière ; début vers 2985 (extrémité visible sur l'image 2994) + fin de la glissière (lisse en tube clair vue de près sur 3096-3102)",
+      "statut": "vu sur la vidéo de course 14/11/2026",
+      "confiance": "élevée",
+      "confiance_bornes": "±15 m",
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 2985-3100",
+      "pk_planche_debut_m": 2985,
+      "pk_planche_fin_m": 3108,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 3655.0,
+      "pk_fin_m": 3755.0,
+      "cote": "droite",
+      "detail": "glissière métallique simple sur poteaux (bois ou métal), 0,7 m, à l'extérieur du virage gauche menant à l'épingle du PK 3742 ; vue de loin",
+      "statut": "vu sur la vidéo de course 14/11/2026",
+      "confiance": "moyenne",
+      "confiance_bornes": "±15 m",
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 3655-3745",
+      "pk_planche_debut_m": 3655,
+      "pk_planche_fin_m": 3745,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 9535.6,
+      "pk_fin_m": 9565.1,
+      "cote": "gauche",
+      "detail": "glissière métallique simple à l'extérieur du virage, terminée par une pièce rouge et blanche",
+      "statut": "vu sur la vidéo de course 14/11/2026",
+      "confiance": "moyenne",
+      "confiance_bornes": "±15 m",
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 9558-9600",
+      "pk_planche_debut_m": 9558,
+      "pk_planche_fin_m": 9600,
+      "ajustement": "fin ramenée au début du mur voisin",
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 11668.8,
+      "pk_fin_m": 11702.7,
+      "cote": "gauche",
+      "detail": "glissière métallique devant le public, avant et sur le pont BD TOPO 11722-11736",
+      "statut": "vu sur la vidéo de course 14/11/2026",
+      "confiance": "moyenne",
+      "confiance_bornes": "±15 m",
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11700-11736",
+      "pk_planche_debut_m": 11700,
+      "pk_planche_fin_m": 11736,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    }
+  ],
+  "troncons_avant_le_releve_de_reconnaissances": [],
+  "non_poses": [
+    {
+      "pk_debut_m": 10137.6,
+      "pk_fin_m": 10157.2,
+      "cote": "gauche",
+      "raison": "confiance faible",
+      "detail": "glissière métallique courbe à l'extérieur d'épingle",
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 10170-10190"
+    },
+    {
+      "pk_debut_m": 11680.1,
+      "pk_fin_m": 11712.1,
+      "cote": "droite",
+      "raison": "confiance faible",
+      "detail": "glissière métallique en face dans le virage, côté extérieur",
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11712-11736"
+    },
+    {
+      "pk_debut_m": 14250.3,
+      "pk_fin_m": 14350.8,
+      "cote": "droite",
+      "raison": "glissière en bois sur poteaux : le code ne pose que la glissière métallique GS2",
+      "detail": "glissière / lisse en bois sur poteaux, bord de ravin",
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 14250-14345"
+    },
+    {
+      "pk_debut_m": 17077.0,
+      "pk_fin_m": 17105.0,
+      "cote": "droite",
+      "raison": "confiance faible",
+      "detail": "glissière métallique basse à l'intérieur du virage de 185°, avec rubalise rouge et blanche",
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 17082-17100"
+    },
+    {
+      "pk_debut_m": 4150.0,
+      "pk_fin_m": 4225.0,
+      "cote": "droite",
+      "raison": "revue v3 : aucune glissière sur la rive droite de 4118 à 4270 (Street View PK 4118 et 4216 : accotement herbeux et aire de gravier ; LiDAR : terrain plat, pas de vide à protéger) ; la lisse vue de loin sur la vidéo (planches 4164-4170) n'est pas au bord de la spéciale",
+      "detail": "glissière métallique grise à l'extérieur de l'épingle gauche du PK 4150 et du virage suivant (vue de loin), 0,7 m",
+      "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 4118, 4216 ; vidéo de course 14/11/2026 (figures/course) planches 4104-4242 ; MNT/MNS LiDAR HD 50 cm ; ortho 20 cm",
+      "confiance": "moyenne",
+      "avant_revue_v3": {
+        "pk_debut_m": 4150.0,
+        "pk_fin_m": 4225.0,
+        "cote": "droite",
+        "detail": "glissière métallique grise à l'extérieur de l'épingle gauche du PK 4150 et du virage suivant (vue de loin), 0,7 m",
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "confiance_bornes": "±15 m",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 4150-4215",
+        "pk_planche_debut_m": 4150,
+        "pk_planche_fin_m": 4215,
+        "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+      }
+    }
+  ],
+  "note_releve_course": "Relevé de la vidéo de course du 14/11/2026 : glissières métalliques seules (les murets et glissières béton sont dans ouvrages_parapets.json, type beton, car le code ne pose en glissière que le rail métallique). PK du tracé = PK planche - écart ; +10 m à la fin des tronçons de droite. Géométrie inchangée (valeurs supposées).",
+  "note_revue_v3": "Corrigé le 19/11/2026 (revue hors jeu v3 du 19/11/2026 (data/reference/revue_finition_v3.json)) : glissière 4150-4225 droite retirée (voir non_poses)."
+}

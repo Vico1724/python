@@ -1,0 +1,3685 @@
+{
+ "pk_couverts": [
+  0,
+  5862
+ ],
+ "note": "Relevé visuel des planches course planche_0000 à planche_5832 (vidéo de course du 14/11/2026, caméra côté pilote), complété par quelques images pleine résolution (départ, PK 1100, poste 1) et Street View aux PK 0, 100, 400, 1600, 2600, 3400 et 5000. Aucune planche avant le PK 0 : la voiture est à l'arrêt sur la ligne jusqu'à 44,25 s, les images 30 à 44 s montrent l'approche immobile. Côtés dans le sens de la course (gauche = côté pilote de l'image). Les objets du côté droit sortent du champ tôt (pare-brise étroit) : leur PK peut être 10 à 25 m trop petit. Hauteurs et distances estimées à l'oeil. Les PK sont ceux des étiquettes des planches (±25 m).",
+ "calage": "Départ : la voiture franchit la ligne vers 44,4 s (PK 0 des planches). L'épingle du PK 312 et le poste 1 du PK 1212 sont à leur place (écart non décelable, moins de 10 m). Aucun écart constaté sur la partie relevée ; les ponts BD TOPO ne sont pas contrôlés ici.",
+ "observations": [
+  {
+   "pk_debut_m": -20,
+   "pk_fin_m": 8,
+   "cote": "gauche",
+   "type": "panneau_rallye",
+   "detail": "panneau blanc à bordure rouge « ATTENTION CELLULE - PASSAGE INTERDIT » sur grille de barrière, face à la route, environ 1,2 m de haut (images vidéo 30 à 44 s, voiture à l'arrêt)",
+   "distance_au_bord_m": 1.5,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    0
+   ]
+  },
+  {
+   "pk_debut_m": 0,
+   "pk_fin_m": 12,
+   "cote": "droite",
+   "type": "public",
+   "detail": "deux hommes debout côté droit près de la cellule (commissaires ou public)",
+   "distance_au_bord_m": 3.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    0
+   ]
+  },
+  {
+   "pk_debut_m": 6,
+   "pk_fin_m": 213,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "glissière ou muret béton bas, clair, d'environ 0,5 m, continu, au pied d'un talus rocheux (confirmé Street View PK 0 et 100) ; fin vers le PK 213 (plus de béton à partir du PK 216)",
+   "distance_au_bord_m": 0.3,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    0,
+    36,
+    72,
+    108,
+    144,
+    180,
+    210
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.4,
+    0.6
+   ]
+  },
+  {
+   "pk_debut_m": 8,
+   "pk_fin_m": 14,
+   "cote": "droite",
+   "type": "panneau_rallye",
+   "detail": "petit panneau rouge et blanc « ATTENTION CELLULE » posé au sol au bord de la chaussée, vu de loin depuis la ligne",
+   "distance_au_bord_m": 1.0,
+   "permanent": false,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    0
+   ]
+  },
+  {
+   "pk_debut_m": 8,
+   "pk_fin_m": 80,
+   "cote": "droite",
+   "type": "autre",
+   "detail": "véhicules du départ garés au bord droit au-delà de la cellule : dépanneuse à plateau jaune et blanc portant un afficheur vert de chrono, break sombre, fourgon jaune à bandes oranges, pick-up rouge avec commissaires en gilet orange (aperçus de face, jamais dépassés dans le champ ; position exacte incertaine)",
+   "distance_au_bord_m": 3.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    0,
+    36,
+    60,
+    66
+   ]
+  },
+  {
+   "pk_debut_m": 10,
+   "pk_fin_m": 14,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "cellule de chronométrage : trépied et boîtier posés sur la voie gauche, la voiture passe à droite du trépied",
+   "distance_au_bord_m": 1.5,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    0,
+    12
+   ]
+  },
+  {
+   "pk_debut_m": 26,
+   "pk_fin_m": 34,
+   "cote": "gauche",
+   "type": "public",
+   "detail": "spectateur debout près du bord (chaussure rouge visible)",
+   "distance_au_bord_m": 2.0,
+   "permanent": false,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    30
+   ]
+  },
+  {
+   "pk_debut_m": 144,
+   "pk_fin_m": 160,
+   "cote": "droite",
+   "type": "public",
+   "detail": "petit groupe de spectateurs sur l'herbe, loin du bord",
+   "distance_au_bord_m": 4.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    144,
+    150,
+    156
+   ]
+  },
+  {
+   "pk_debut_m": 168,
+   "pk_fin_m": 174,
+   "cote": "droite",
+   "type": "borne",
+   "detail": "poteau ou borne blanche sur l'accotement",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    168,
+    174
+   ]
+  },
+  {
+   "pk_debut_m": 198,
+   "pk_fin_m": 212,
+   "cote": "gauche",
+   "type": "public",
+   "detail": "spectateurs en haut du talus rocheux",
+   "distance_au_bord_m": 6.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    198,
+    204,
+    210
+   ]
+  },
+  {
+   "pk_debut_m": 216,
+   "pk_fin_m": 262,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "paroi calcaire claire litée, 2 à 3 m, au ras de la chaussée en entrée d'épingle",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    216,
+    222,
+    228,
+    234,
+    240,
+    246,
+    252,
+    258
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    3
+   ],
+   "raide": true,
+   "couleur": "calcaire clair"
+  },
+  {
+   "pk_debut_m": 216,
+   "pk_fin_m": 262,
+   "cote": "gauche",
+   "type": "public",
+   "detail": "groupe de 5 à 8 spectateurs assis et debout au sommet de la paroi",
+   "distance_au_bord_m": 4.0,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    216,
+    222,
+    228,
+    234,
+    240,
+    246,
+    252,
+    258
+   ]
+  },
+  {
+   "pk_debut_m": 262,
+   "pk_fin_m": 312,
+   "cote": "droite",
+   "type": "mur",
+   "detail": "muret bas à l'extérieur de l'épingle, avec un pilier de pierre carré (borne maçonnée) en bout de muret vers le PK 285-300 (vu de loin)",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    264,
+    270,
+    276,
+    282,
+    288
+   ]
+  },
+  {
+   "pk_debut_m": 262,
+   "pk_fin_m": 340,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "paroi rocheuse brune et rousse, 3 à 5 m, très raide et au ras de la chaussée (corde de l'épingle gauche du PK 312, confirmé Street View PK 300)",
+   "distance_au_bord_m": 0.3,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    264,
+    270,
+    276,
+    282,
+    288,
+    294,
+    300,
+    306,
+    312,
+    318,
+    324,
+    330,
+    336
+   ],
+   "genre": "blocs",
+   "hauteur_m": [
+    3,
+    5
+   ],
+   "raide": true,
+   "couleur": "brun roux"
+  },
+  {
+   "pk_debut_m": 330,
+   "pk_fin_m": 350,
+   "cote": "droite",
+   "type": "public",
+   "detail": "3 à 4 spectateurs sur l'éperon rocheux à l'intérieur de l'épingle (vus de loin, loin du bord)",
+   "distance_au_bord_m": 8.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    330,
+    336,
+    342,
+    348
+   ]
+  },
+  {
+   "pk_debut_m": 340,
+   "pk_fin_m": 372,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "paroi calcaire litée, 3 à 5 m, au ras puis en retrait de 1 m",
+   "distance_au_bord_m": 0.8,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    342,
+    348,
+    354,
+    360,
+    366
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    3,
+    5
+   ],
+   "raide": true,
+   "couleur": "calcaire gris-brun"
+  },
+  {
+   "pk_debut_m": 360,
+   "pk_fin_m": 500,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux calcaire clair 2 à 4 m à 1 m du bord, à l'intérieur des virages à droite",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    360,
+    372,
+    384,
+    396,
+    408,
+    420,
+    432,
+    444,
+    456,
+    468,
+    480,
+    492
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": false,
+   "couleur": "calcaire clair"
+  },
+  {
+   "pk_debut_m": 376,
+   "pk_fin_m": 430,
+   "cote": "gauche",
+   "type": "public",
+   "detail": "foule nombreuse (15 à 25 personnes) alignée derrière le bord gauche, au bord de la chaussée par endroits",
+   "distance_au_bord_m": 2.0,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    378,
+    384,
+    390,
+    396,
+    402,
+    408,
+    414,
+    420,
+    426
+   ]
+  },
+  {
+   "pk_debut_m": 396,
+   "pk_fin_m": 430,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "muret béton bas rose-beige au ras de la rive, la foule est derrière",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    396,
+    414,
+    420,
+    426
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 432,
+   "pk_fin_m": 590,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "muret béton bas clair (0,4 à 0,5 m) en bord de vallée boisée",
+   "distance_au_bord_m": 0.3,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    432,
+    456,
+    474,
+    486,
+    504,
+    522,
+    540,
+    558,
+    576,
+    588
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.4,
+    0.5
+   ]
+  },
+  {
+   "pk_debut_m": 504,
+   "pk_fin_m": 700,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "paroi calcaire brun-rose, 2 à 5 m, raide, proche du bord dans les virages à droite (très haute vers PK 648-700)",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    504,
+    528,
+    552,
+    576,
+    600,
+    624,
+    648,
+    672,
+    696
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    5
+   ],
+   "raide": true,
+   "couleur": "brun rose"
+  },
+  {
+   "pk_debut_m": 702,
+   "pk_fin_m": 710,
+   "cote": "gauche",
+   "type": "public",
+   "detail": "silhouette floue d'un spectateur au loin à gauche",
+   "distance_au_bord_m": 8.0,
+   "permanent": false,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    702
+   ]
+  },
+  {
+   "pk_debut_m": 720,
+   "pk_fin_m": 1030,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux calcaire brun 1 à 3 m en retrait de 1 à 2 m, garrigue (plus haut vers PK 825-870)",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    720,
+    780,
+    840,
+    900,
+    960,
+    1000
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun"
+  },
+  {
+   "pk_debut_m": 906,
+   "pk_fin_m": 930,
+   "cote": "gauche",
+   "type": "public",
+   "detail": "groupe de 3 à 5 spectateurs sur l'accotement herbeux, dont certains assis ; sortie du champ vers le PK 925",
+   "distance_au_bord_m": 4.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    906,
+    912,
+    918,
+    924,
+    930
+   ]
+  },
+  {
+   "pk_debut_m": 1024,
+   "pk_fin_m": 1030,
+   "cote": "gauche",
+   "type": "rubalise",
+   "detail": "barrière ou ruban rouge et blanc au bord gauche (images 1020 et 1026)",
+   "distance_au_bord_m": 1.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    1020,
+    1026
+   ]
+  },
+  {
+   "pk_debut_m": 1030,
+   "pk_fin_m": 1065,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "muret béton bas rose à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    1032,
+    1038,
+    1044,
+    1050,
+    1056,
+    1062
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 1086,
+   "pk_fin_m": 1110,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "panneau fixe bleu et blanc sur piquet, devant le talus",
+   "distance_au_bord_m": 3.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    1086,
+    1098,
+    1104
+   ]
+  },
+  {
+   "pk_debut_m": 1104,
+   "pk_fin_m": 1107,
+   "cote": "gauche",
+   "type": "cone",
+   "detail": "plot ou cône rouge et blanc posé sur l'herbe près de la rive (vidéo 82,1 à 82,5 s)",
+   "distance_au_bord_m": 2.5,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    1092,
+    1098,
+    1104
+   ]
+  },
+  {
+   "pk_debut_m": 1140,
+   "pk_fin_m": 1160,
+   "cote": "droite",
+   "type": "aire",
+   "detail": "aire de sable clair et de gravier, large, en bord de route",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    1140,
+    1146,
+    1152
+   ],
+   "matiere": "gravier"
+  },
+  {
+   "pk_debut_m": 1152,
+   "pk_fin_m": 1214,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "muret béton bas rose à la rive, extérieur de l'épingle",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    1152,
+    1188,
+    1194,
+    1200,
+    1206
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 1190,
+   "pk_fin_m": 1216,
+   "cote": "droite",
+   "type": "aire",
+   "detail": "aire de gravier et de terre claire (3 à 6 m) à l'intérieur de l'épingle droite du PK 1205-1212",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    1188,
+    1194,
+    1200,
+    1206,
+    1212
+   ],
+   "matiere": "gravier"
+  },
+  {
+   "pk_debut_m": 1200,
+   "pk_fin_m": 1208,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "botte ronde ou ballot blanc-rosé posé au bord de la chaussée (vidéo 84,4 à 85,4 s)",
+   "distance_au_bord_m": 0.5,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    1194,
+    1200
+   ]
+  },
+  {
+   "pk_debut_m": 1210,
+   "pk_fin_m": 1220,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "poste de commissaires 1 : 4x4 rouge, deux commissaires en gilet rouge, drapeau jaune, barrière basse ; au-delà du bord de l'épingle (vidéo 84,4 à 85,8 s)",
+   "distance_au_bord_m": 4.0,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    1188,
+    1194,
+    1200,
+    1206,
+    1212
+   ]
+  },
+  {
+   "pk_debut_m": 1214,
+   "pk_fin_m": 1345,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "paroi rocheuse rousse litée, 2 à 4 m, au ras ou à 1 m du bord",
+   "distance_au_bord_m": 0.7,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    1218,
+    1230,
+    1242,
+    1254,
+    1266,
+    1278,
+    1290,
+    1302,
+    1314,
+    1326,
+    1338
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": true,
+   "couleur": "roux"
+  },
+  {
+   "pk_debut_m": 1260,
+   "pk_fin_m": 1275,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "panneau rouge sur mât au loin (non lu)",
+   "distance_au_bord_m": 3.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    1260,
+    1266,
+    1272
+   ]
+  },
+  {
+   "pk_debut_m": 1272,
+   "pk_fin_m": 1332,
+   "cote": "droite",
+   "type": "aire",
+   "detail": "grande aire de gravier ocre à l'extérieur de l'épingle gauche du PK 1312, 3 à 6 m",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    1272,
+    1278,
+    1284,
+    1290,
+    1296,
+    1302,
+    1308,
+    1314,
+    1320,
+    1326
+   ],
+   "matiere": "gravier"
+  },
+  {
+   "pk_debut_m": 1296,
+   "pk_fin_m": 1320,
+   "cote": "droite",
+   "type": "public",
+   "detail": "groupe de 4 à 6 spectateurs en haut de l'aire, loin",
+   "distance_au_bord_m": 8.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    1296,
+    1302,
+    1308,
+    1314
+   ]
+  },
+  {
+   "pk_debut_m": 1340,
+   "pk_fin_m": 1580,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus rocheux brun-rose bas à moyen, 1 à 3 m (rocher saillant vers PK 1512-1530), 1 à 1,5 m du bord",
+   "distance_au_bord_m": 1.2,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    1344,
+    1380,
+    1416,
+    1452,
+    1488,
+    1512,
+    1548,
+    1572
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun rose"
+  },
+  {
+   "pk_debut_m": 1575,
+   "pk_fin_m": 1700,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "paroi grise et rose litée, 1 à 4 m, au ras ou à 1 m (la plus haute vers PK 1620-1700)",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    1584,
+    1608,
+    1632,
+    1656,
+    1680,
+    1692
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    4
+   ],
+   "raide": true,
+   "couleur": "gris rose"
+  },
+  {
+   "pk_debut_m": 1585,
+   "pk_fin_m": 1665,
+   "cote": "droite",
+   "type": "glissiere",
+   "detail": "glissière métallique simple vue de loin à l'extérieur du virage (ligne grise continue), poteaux visibles vers PK 1640 ; Street View PK 1600 montre la glissière métal doublée d'un muret de pierre à chaperon clair juste derrière (0,6 m)",
+   "distance_au_bord_m": 0.7,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    1596,
+    1608,
+    1620,
+    1632,
+    1644,
+    1650,
+    1656,
+    1662
+   ],
+   "matiere": "métal"
+  },
+  {
+   "pk_debut_m": 1728,
+   "pk_fin_m": 1752,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "voiture bleue garée sur l'accotement gauche, avec un petit groupe de spectateurs (3 à 4) au PK 1738-1750",
+   "distance_au_bord_m": 4.0,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    1728,
+    1740,
+    1746
+   ]
+  },
+  {
+   "pk_debut_m": 1730,
+   "pk_fin_m": 1760,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bourrelet ou muret bas rosé à la rive (peu net)",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    1734,
+    1752,
+    1758
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 1764,
+   "pk_fin_m": 1800,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "paroi rocheuse rouge-orange, 2 à 4 m, raide, à 0,5-1 m",
+   "distance_au_bord_m": 0.7,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    1764,
+    1770,
+    1776,
+    1782,
+    1788,
+    1794
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": true,
+   "couleur": "rouge orange"
+  },
+  {
+   "pk_debut_m": 1800,
+   "pk_fin_m": 2160,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus rocheux brun-rouge lité, 1,5 à 3 m, continu à 0,5-1,5 m du bord (plus bas vers PK 2016-2060)",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    1800,
+    1836,
+    1872,
+    1908,
+    1944,
+    1980,
+    2016,
+    2052,
+    2088,
+    2124
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1.5,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun rouge"
+  },
+  {
+   "pk_debut_m": 1815,
+   "pk_fin_m": 1840,
+   "cote": "droite",
+   "type": "parapet",
+   "detail": "bloc ou muret blanc bas au loin sur l'extérieur du virage (début d'un parapet ?)",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    1818,
+    1824,
+    1830
+   ]
+  },
+  {
+   "pk_debut_m": 1836,
+   "pk_fin_m": 1870,
+   "cote": "droite",
+   "type": "mur",
+   "detail": "muret de pierre brune bas à l'extérieur de l'épingle (vu de loin)",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    1836,
+    1848,
+    1860
+   ]
+  },
+  {
+   "pk_debut_m": 1878,
+   "pk_fin_m": 1900,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    1878,
+    1890,
+    1902
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 2088,
+   "pk_fin_m": 2106,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2088,
+    2100
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 2124,
+   "pk_fin_m": 2185,
+   "cote": "droite",
+   "type": "parapet",
+   "detail": "parapet béton gris-blanc bas, biseau à l'extrémité (vu de loin, début vers PK 2125)",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    2124,
+    2130,
+    2136,
+    2142,
+    2148,
+    2154,
+    2160,
+    2166
+   ]
+  },
+  {
+   "pk_debut_m": 2178,
+   "pk_fin_m": 2232,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2178,
+    2184,
+    2196,
+    2214,
+    2226
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 2220,
+   "pk_fin_m": 2245,
+   "cote": "droite",
+   "type": "borne",
+   "detail": "borne ou poteau blanc sur l'herbe, au loin",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2184,
+    2220,
+    2226
+   ]
+  },
+  {
+   "pk_debut_m": 2250,
+   "pk_fin_m": 2262,
+   "cote": "droite",
+   "type": "parapet",
+   "detail": "extrémité de parapet blanc (bloc blanc en biseau) vue de loin, début d'un muret",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    2250,
+    2256,
+    2262
+   ]
+  },
+  {
+   "pk_debut_m": 2268,
+   "pk_fin_m": 2360,
+   "cote": "droite",
+   "type": "mur",
+   "detail": "muret de pierre ou de béton gris bas à l'extérieur des virages, vu de loin",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2268,
+    2292,
+    2304,
+    2322,
+    2340,
+    2346,
+    2352
+   ]
+  },
+  {
+   "pk_debut_m": 2436,
+   "pk_fin_m": 2460,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "petit panneau sombre en losange sur mât, loin sur l'accotement (non lu)",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2436,
+    2442
+   ]
+  },
+  {
+   "pk_debut_m": 2490,
+   "pk_fin_m": 2515,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "petit panneau jaune et rouge sur piquet à l'entrée du poste 2, vu de loin (non lu)",
+   "distance_au_bord_m": 2.0,
+   "permanent": false,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2490,
+    2496
+   ]
+  },
+  {
+   "pk_debut_m": 2505,
+   "pk_fin_m": 2540,
+   "cote": "gauche",
+   "type": "aire",
+   "detail": "aire de gravier clair de plain-pied avec la chaussée, à gauche (poste 2 : la voiture rouge est garée dessus)",
+   "distance_au_bord_m": 0.5,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    2502,
+    2508,
+    2514,
+    2520
+   ],
+   "matiere": "gravier"
+  },
+  {
+   "pk_debut_m": 2506,
+   "pk_fin_m": 2520,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "poste de commissaires 2 : 4x4 rouge, un commissaire en gilet orange debout devant ; la voiture passe à 4 m (images 2502-2514)",
+   "distance_au_bord_m": 4.0,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    2502,
+    2508,
+    2514
+   ]
+  },
+  {
+   "pk_debut_m": 2514,
+   "pk_fin_m": 2530,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "panneau bleu rond ou carré sur piquet au bord de la chaussée (non lu)",
+   "distance_au_bord_m": 2.5,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2502,
+    2508,
+    2514,
+    2520
+   ]
+  },
+  {
+   "pk_debut_m": 2526,
+   "pk_fin_m": 2590,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "affleurement et talus rocheux brun-gris, 2 à 4 m, en retrait de 3 à 5 m derrière un accotement d'herbe",
+   "distance_au_bord_m": 4.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    2526,
+    2532,
+    2538,
+    2544,
+    2550,
+    2556,
+    2562,
+    2568,
+    2574,
+    2580,
+    2586
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": false,
+   "couleur": "brun gris"
+  },
+  {
+   "pk_debut_m": 2532,
+   "pk_fin_m": 2575,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose ou muret béton bas à la rive, derrière genêts jaunes",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2532,
+    2538,
+    2544,
+    2556,
+    2562
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 2580,
+   "pk_fin_m": 2670,
+   "cote": "droite",
+   "type": "parapet",
+   "detail": "muret béton blanc bas, continu, à l'extérieur de l'épingle gauche du PK 2629 (visible de loin à chaque image 2580-2658)",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    2580,
+    2592,
+    2598,
+    2604,
+    2610,
+    2616,
+    2622,
+    2628,
+    2634
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "pk_debut_m": 2622,
+   "pk_fin_m": 2662,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure béton blanche courbe, avec îlot d'herbe, à l'intérieur de l'épingle gauche (de plain-pied avec le bord)",
+   "distance_au_bord_m": 0.1,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    2622,
+    2628,
+    2634,
+    2640,
+    2646
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.1,
+    0.3
+   ]
+  },
+  {
+   "pk_debut_m": 2664,
+   "pk_fin_m": 2705,
+   "cote": "gauche",
+   "type": "aire",
+   "detail": "grande aire de gravier gris et d'enrobé à gauche de la route, avec îlot d'herbe et bordure béton (zone d'arrêt), 4 à 8 m de large",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    2664,
+    2670,
+    2676,
+    2682,
+    2688,
+    2694,
+    2700
+   ],
+   "matiere": "goudron"
+  },
+  {
+   "pk_debut_m": 2670,
+   "pk_fin_m": 2700,
+   "cote": "droite",
+   "type": "autre",
+   "detail": "talus d'herbe et de garrigue bas, rochers gris épars (0,5 à 1 m)",
+   "distance_au_bord_m": 3.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2664,
+    2676,
+    2688,
+    2700
+   ]
+  },
+  {
+   "pk_debut_m": 2705,
+   "pk_fin_m": 2770,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose à la rive, bande gravillonnée grise 1 à 3 m",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2718,
+    2724,
+    2736,
+    2748
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 2736,
+   "pk_fin_m": 2770,
+   "cote": "droite",
+   "type": "rocher",
+   "detail": "affleurements calcaires gris de 1 à 2 m dans la garrigue",
+   "distance_au_bord_m": 3.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    2736,
+    2742,
+    2748,
+    2754,
+    2760,
+    2766
+   ]
+  },
+  {
+   "pk_debut_m": 2826,
+   "pk_fin_m": 2845,
+   "cote": "droite",
+   "type": "rocher",
+   "detail": "rochers bruns bas dans la pente de garrigue",
+   "distance_au_bord_m": 3.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    2826,
+    2832,
+    2838
+   ]
+  },
+  {
+   "pk_debut_m": 2964,
+   "pk_fin_m": 3100,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux calcaire brun clair 2 à 4 m, raide, à 1-2 m du bord, route en balcon",
+   "distance_au_bord_m": 1.2,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    2964,
+    2970,
+    2976,
+    2982,
+    2988,
+    2994,
+    3000,
+    3006,
+    3012,
+    3018,
+    3024,
+    3030,
+    3036,
+    3042,
+    3048,
+    3054,
+    3060,
+    3066,
+    3072,
+    3078,
+    3084
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": true,
+   "couleur": "brun clair"
+  },
+  {
+   "pk_debut_m": 2985,
+   "pk_fin_m": 3100,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "glissière métallique rouillée (rail à lisse et poteaux, 0,7 m) à l'extérieur de l'épingle droite du PK 2986 puis de la route en balcon, vide et vallée derrière ; début vers 2985 (extrémité visible sur l'image 2994)",
+   "distance_au_bord_m": 0.6,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    2988,
+    2994,
+    3000,
+    3006,
+    3012,
+    3018,
+    3024,
+    3030,
+    3036,
+    3042,
+    3048,
+    3054,
+    3060,
+    3066,
+    3072,
+    3078,
+    3084,
+    3090,
+    3096
+   ],
+   "matiere": "métal",
+   "hauteur_m": [
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "pk_debut_m": 3100,
+   "pk_fin_m": 3108,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "fin de la glissière (lisse en tube clair vue de près sur 3096-3102)",
+   "distance_au_bord_m": 0.6,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3096,
+    3102
+   ],
+   "matiere": "métal"
+  },
+  {
+   "pk_debut_m": 3100,
+   "pk_fin_m": 3200,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux bas brun 1 à 2 m, garrigue",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3102,
+    3114,
+    3132,
+    3150,
+    3168,
+    3180
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    2
+   ],
+   "raide": false,
+   "couleur": "brun"
+  },
+  {
+   "pk_debut_m": 3112,
+   "pk_fin_m": 3150,
+   "cote": "gauche",
+   "type": "aire",
+   "detail": "accotement de terre claire et de gravier, large (2 à 4 m), de plain-pied avec la chaussée, sans protection ; vallée derrière",
+   "distance_au_bord_m": 0.3,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3114,
+    3120,
+    3126,
+    3132,
+    3138,
+    3144
+   ],
+   "matiere": "terre"
+  },
+  {
+   "pk_debut_m": 3204,
+   "pk_fin_m": 3235,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    3204,
+    3216,
+    3222,
+    3228,
+    3234
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 3228,
+   "pk_fin_m": 3300,
+   "cote": "droite",
+   "type": "parapet",
+   "detail": "muret béton gris-blanc bas (0,5 à 0,6 m) continu à l'extérieur de l'épingle gauche du PK 3277 ; extrémité en biseau vers 3228 ; pierre en bloc au début",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3228,
+    3234,
+    3240,
+    3246,
+    3252,
+    3258,
+    3264,
+    3270,
+    3276
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "pk_debut_m": 3228,
+   "pk_fin_m": 3232,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "petit panneau bleu et blanc sur piquet devant le début du muret (non lu)",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    3228
+   ]
+  },
+  {
+   "pk_debut_m": 3250,
+   "pk_fin_m": 3290,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure béton courbe claire et îlot d'herbe à l'intérieur de l'épingle gauche",
+   "distance_au_bord_m": 0.1,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    3252,
+    3258,
+    3264,
+    3270,
+    3276,
+    3282
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.1,
+    0.3
+   ]
+  },
+  {
+   "pk_debut_m": 3276,
+   "pk_fin_m": 3290,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "rocher et talus de terre brun-gris 1 à 2 m au ras de la chaussée à la sortie de l'épingle",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3276,
+    3282
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    2
+   ],
+   "raide": false,
+   "couleur": "brun gris"
+  },
+  {
+   "pk_debut_m": 3288,
+   "pk_fin_m": 3345,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux brun, 2 à 3 m, à 2 m du bord, avec garrigue",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3288,
+    3294,
+    3300,
+    3306,
+    3312,
+    3318,
+    3324,
+    3330,
+    3336,
+    3342
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1.5,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun"
+  },
+  {
+   "pk_debut_m": 3294,
+   "pk_fin_m": 3310,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    3294,
+    3300,
+    3306
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 3345,
+   "pk_fin_m": 3390,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux brun 1 à 3 m en retrait de 2 à 3 m",
+   "distance_au_bord_m": 2.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3348,
+    3354,
+    3360,
+    3366,
+    3372,
+    3378
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun"
+  },
+  {
+   "pk_debut_m": 3384,
+   "pk_fin_m": 3420,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure béton rose-blanc basse à la rive, à l'extérieur de l'épingle droite du PK 3433",
+   "distance_au_bord_m": 0.1,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3384,
+    3390,
+    3396,
+    3402
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 3395,
+   "pk_fin_m": 3545,
+   "cote": "gauche",
+   "type": "parapet",
+   "detail": "muret béton blanc bas, 0,4 à 0,6 m, longue courbe à l'extérieur de l'épingle droite du PK 3433 (visible à chaque image 3420-3540) ; le bord gauche de la chaussée est une bordure rose-blanche",
+   "distance_au_bord_m": 0.3,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    3420,
+    3426,
+    3432,
+    3438,
+    3444,
+    3450,
+    3456,
+    3462,
+    3468,
+    3474,
+    3480,
+    3486,
+    3492,
+    3498,
+    3504,
+    3510,
+    3516,
+    3522,
+    3528,
+    3534,
+    3540
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.4,
+    0.6
+   ]
+  },
+  {
+   "pk_debut_m": 3426,
+   "pk_fin_m": 3500,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus de marnes et de schistes brun-ocre litées, 2 à 4 m, à l'intérieur de l'épingle droite",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    3426,
+    3444,
+    3456,
+    3468,
+    3480,
+    3492
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": false,
+   "couleur": "brun ocre"
+  },
+  {
+   "pk_debut_m": 3456,
+   "pk_fin_m": 3470,
+   "cote": "droite",
+   "type": "public",
+   "detail": "un ou deux spectateurs debout en haut du talus, vus de loin au milieu de l'épingle (3456 et 3462)",
+   "distance_au_bord_m": 8.0,
+   "permanent": false,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    3456,
+    3462
+   ]
+  },
+  {
+   "pk_debut_m": 3545,
+   "pk_fin_m": 3615,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus rocheux brun-roux 2 à 3 m, garrigue, au ras puis en retrait de 1,5 m",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    3546,
+    3552,
+    3558,
+    3564,
+    3570,
+    3576,
+    3582,
+    3588,
+    3594,
+    3600,
+    3606,
+    3612
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun roux"
+  },
+  {
+   "pk_debut_m": 3618,
+   "pk_fin_m": 3640,
+   "cote": "gauche",
+   "type": "panneau",
+   "detail": "balise ou borne bleue et blanche (délinéateur) sur l'accotement herbeux, vue en avant au PK 3624-3630, passée vers 3685",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    3624,
+    3630,
+    3678
+   ]
+  },
+  {
+   "pk_debut_m": 3655,
+   "pk_fin_m": 3745,
+   "cote": "droite",
+   "type": "glissiere",
+   "detail": "glissière métallique simple sur poteaux (bois ou métal), 0,7 m, à l'extérieur du virage gauche menant à l'épingle du PK 3742 ; vue de loin",
+   "distance_au_bord_m": 0.7,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3660,
+    3666,
+    3672,
+    3678,
+    3684,
+    3690,
+    3696,
+    3702,
+    3708,
+    3714
+   ],
+   "matiere": "métal",
+   "hauteur_m": [
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "pk_debut_m": 3670,
+   "pk_fin_m": 3715,
+   "cote": "droite",
+   "type": "mur",
+   "detail": "mur de pierres sèches brunes bas, en retrait dans la pente, sur la colline d'en face (vu de loin)",
+   "distance_au_bord_m": 15.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    3672,
+    3684,
+    3690,
+    3696,
+    3702
+   ]
+  },
+  {
+   "pk_debut_m": 3715,
+   "pk_fin_m": 3790,
+   "cote": "gauche",
+   "type": "aire",
+   "detail": "grande aire de gravier et de terre claire à l'intérieur de l'épingle gauche du PK 3742 (5 à 10 m), avec bordure béton courbe blanche",
+   "distance_au_bord_m": 0.3,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    3714,
+    3720,
+    3726,
+    3732,
+    3738,
+    3744,
+    3750,
+    3756
+   ],
+   "matiere": "gravier"
+  },
+  {
+   "pk_debut_m": 3756,
+   "pk_fin_m": 3785,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "voitures de spectateurs garées sur la terre claire à gauche : voiture noire, break blanc, voiture grise ; un tronc de pin marqué de peinture rouge au PK 3756",
+   "distance_au_bord_m": 6.0,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    3756,
+    3762,
+    3768,
+    3774,
+    3780
+   ]
+  },
+  {
+   "pk_debut_m": 3765,
+   "pk_fin_m": 3860,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux brun et marneux 2 à 4 m, garrigue",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3768,
+    3774,
+    3780,
+    3792,
+    3804,
+    3816,
+    3828,
+    3834,
+    3840,
+    3846
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": false,
+   "couleur": "brun"
+  },
+  {
+   "pk_debut_m": 3784,
+   "pk_fin_m": 3812,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "peinture bleue au sol sur la voie gauche (traits et zigzags de peinture en bombe, longueur 20 m environ)",
+   "distance_au_bord_m": 1.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3786,
+    3792,
+    3804
+   ]
+  },
+  {
+   "pk_debut_m": 3820,
+   "pk_fin_m": 3835,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "balise ou borne bleue et blanche sur le haut du talus, vue de loin",
+   "distance_au_bord_m": 3.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    3822,
+    3828
+   ]
+  },
+  {
+   "pk_debut_m": 3852,
+   "pk_fin_m": 3885,
+   "cote": "gauche",
+   "type": "aire",
+   "detail": "bande de gravier clair large (2 à 3 m) à gauche, de plain-pied, avant l'épingle droite",
+   "distance_au_bord_m": 0.3,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3852,
+    3858,
+    3864,
+    3870,
+    3876
+   ],
+   "matiere": "gravier"
+  },
+  {
+   "pk_debut_m": 3885,
+   "pk_fin_m": 3918,
+   "cote": "droite",
+   "type": "glissiere",
+   "detail": "bordure béton blanche courbe avec îlot d'herbe, à l'intérieur de l'épingle droite du PK 3906",
+   "distance_au_bord_m": 0.1,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    3888,
+    3894,
+    3900,
+    3906,
+    3912
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.1,
+    0.3
+   ]
+  },
+  {
+   "pk_debut_m": 3905,
+   "pk_fin_m": 3965,
+   "cote": "gauche",
+   "type": "parapet",
+   "detail": "muret béton blanc bas (0,5 à 0,8 m), long, à l'extérieur de l'épingle droite du PK 3906 ; fin ou changement d'aspect vers 3950 (muret beige en gradins)",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    3906,
+    3912,
+    3918,
+    3924,
+    3930,
+    3936,
+    3942,
+    3948,
+    3954
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.5,
+    0.8
+   ]
+  },
+  {
+   "pk_debut_m": 3925,
+   "pk_fin_m": 3940,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "cunette ou bordure béton rose-blanche posée à plat au bord de la rive",
+   "distance_au_bord_m": 0.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    3924,
+    3930,
+    3936
+   ]
+  },
+  {
+   "pk_debut_m": 3925,
+   "pk_fin_m": 3990,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux brun clair et garrigue, 1 à 3 m",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3924,
+    3930,
+    3936,
+    3942
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun clair"
+  },
+  {
+   "pk_debut_m": 3950,
+   "pk_fin_m": 3965,
+   "cote": "gauche",
+   "type": "panneau",
+   "detail": "balise bleue et blanche à l'entrée de la ligne droite, vue de loin",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    3942,
+    3948,
+    3954
+   ]
+  },
+  {
+   "pk_debut_m": 3956,
+   "pk_fin_m": 3970,
+   "cote": "gauche",
+   "type": "parapet",
+   "detail": "fin du muret béton blanc avec un bloc d'extrémité biseauté (images 3960 et 3966)",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3960,
+    3966
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 3968,
+   "pk_fin_m": 3985,
+   "cote": "gauche",
+   "type": "panneau",
+   "detail": "balise bleue et blanche (délinéateur) au bord de l'herbe",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3960,
+    3972,
+    3978
+   ]
+  },
+  {
+   "pk_debut_m": 3990,
+   "pk_fin_m": 4110,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus de terre rouge-brun et de roche, 1 à 2 m, à 0,5-1 m",
+   "distance_au_bord_m": 0.8,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    3996,
+    4002,
+    4008,
+    4014,
+    4020,
+    4026,
+    4032,
+    4044,
+    4056,
+    4068
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    2
+   ],
+   "raide": false,
+   "couleur": "brun rouge"
+  },
+  {
+   "pk_debut_m": 4006,
+   "pk_fin_m": 4012,
+   "cote": "gauche",
+   "type": "panneau",
+   "detail": "balise bleue au bord de l'accotement",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    4008
+   ]
+  },
+  {
+   "pk_debut_m": 4066,
+   "pk_fin_m": 4112,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "panneau jaune carré posé en diagonale (panneau fixe de danger ou panneau d'intersection), vu de loin sur l'accotement herbeux",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    4068,
+    4074,
+    4080
+   ]
+  },
+  {
+   "pk_debut_m": 4090,
+   "pk_fin_m": 4125,
+   "cote": "droite",
+   "type": "autre",
+   "detail": "poste de commissaires 3 : voitures sombres garées et un commissaire en gilet rouge-orange à l'extérieur de l'épingle gauche du PK 4150 ; baril ou conteneur bleu à côté (images 4092 à 4116 ; non dépassé dans le champ)",
+   "distance_au_bord_m": 6.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4092,
+    4098,
+    4104,
+    4110,
+    4116
+   ]
+  },
+  {
+   "pk_debut_m": 4110,
+   "pk_fin_m": 4125,
+   "cote": "droite",
+   "type": "autre",
+   "detail": "baril ou conteneur bleu posé en bord de route près du poste 3",
+   "distance_au_bord_m": 3.0,
+   "permanent": false,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    4104,
+    4116
+   ]
+  },
+  {
+   "pk_debut_m": 4122,
+   "pk_fin_m": 4160,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "affleurements et banc rocheux brun horizontal sur la crête, en retrait",
+   "distance_au_bord_m": 8.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    4122,
+    4134,
+    4140,
+    4146
+   ]
+  },
+  {
+   "pk_debut_m": 4140,
+   "pk_fin_m": 4160,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus rocheux brun-rose, 2 à 3 m, à 0,5 m, à l'intérieur de l'épingle gauche du PK 4150",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    4140,
+    4146,
+    4152
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    3
+   ],
+   "raide": true,
+   "couleur": "brun rose"
+  },
+  {
+   "pk_debut_m": 4150,
+   "pk_fin_m": 4215,
+   "cote": "droite",
+   "type": "glissiere",
+   "detail": "glissière métallique grise à l'extérieur de l'épingle gauche du PK 4150 et du virage suivant (vue de loin), 0,7 m",
+   "distance_au_bord_m": 0.7,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4152,
+    4158,
+    4164,
+    4170,
+    4176
+   ],
+   "matiere": "métal",
+   "hauteur_m": [
+    0.6,
+    0.8
+   ]
+  },
+  {
+   "pk_debut_m": 4172,
+   "pk_fin_m": 4190,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "voiture blanche (fourgon ou break) et voiture bleue garées au bord gauche après l'épingle",
+   "distance_au_bord_m": 4.0,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    4170,
+    4176
+   ]
+  },
+  {
+   "pk_debut_m": 4176,
+   "pk_fin_m": 4182,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "panneau gris-blanc sur piquet à l'entrée de la glissière (vu de face, non lu)",
+   "distance_au_bord_m": 2.5,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    4176
+   ]
+  },
+  {
+   "pk_debut_m": 4182,
+   "pk_fin_m": 4210,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure béton rose à la rive, pente boisée derrière",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    4182,
+    4188,
+    4194,
+    4200,
+    4206
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 4210,
+   "pk_fin_m": 4310,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus d'herbe, de garrigue et de bois haut de 2 à 4 m, sans mur ni glissière",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    4212,
+    4236,
+    4260,
+    4284
+   ]
+  },
+  {
+   "pk_debut_m": 4212,
+   "pk_fin_m": 4245,
+   "cote": "gauche",
+   "type": "aire",
+   "detail": "bande de terre claire et gravillons de 0,5 à 1 m au bord gauche",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    4212,
+    4218,
+    4224,
+    4230,
+    4236,
+    4242
+   ],
+   "matiere": "gravier"
+  },
+  {
+   "pk_debut_m": 4284,
+   "pk_fin_m": 4312,
+   "cote": "gauche",
+   "type": "aire",
+   "detail": "large accotement de terre ocre et de gravier (3 à 4 m) de plain-pied avec la chaussée, à gauche",
+   "distance_au_bord_m": 0.3,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4284,
+    4290,
+    4296,
+    4302,
+    4308
+   ],
+   "matiere": "terre"
+  },
+  {
+   "pk_debut_m": 4312,
+   "pk_fin_m": 4350,
+   "cote": "gauche",
+   "type": "parapet",
+   "detail": "muret de maçonnerie grise bas (0,5 à 0,6 m) à l'extérieur de l'épingle droite du PK 4360, vu de loin à partir de 4314",
+   "distance_au_bord_m": 0.6,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4314,
+    4320,
+    4326,
+    4332,
+    4338,
+    4344
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "pk_debut_m": 4340,
+   "pk_fin_m": 4390,
+   "cote": "droite",
+   "type": "glissiere",
+   "detail": "bordure béton blanche courbe et îlot d'herbe à l'intérieur de l'épingle droite du PK 4360",
+   "distance_au_bord_m": 0.1,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    4344,
+    4350,
+    4356,
+    4362,
+    4368,
+    4374
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.1,
+    0.3
+   ]
+  },
+  {
+   "pk_debut_m": 4350,
+   "pk_fin_m": 4380,
+   "cote": "gauche",
+   "type": "parapet",
+   "detail": "muret béton blanc bas et bordure rose-blanche à l'extérieur de l'épingle droite",
+   "distance_au_bord_m": 0.3,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4350,
+    4356,
+    4362,
+    4368
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.4,
+    0.6
+   ]
+  },
+  {
+   "pk_debut_m": 4350,
+   "pk_fin_m": 4420,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus de marnes et de roches litées brun-ocre, 2 à 4 m, derrière le muret puis à 1 m du bord",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4356,
+    4362,
+    4374,
+    4380,
+    4386,
+    4392,
+    4398,
+    4404,
+    4410
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": false,
+   "couleur": "brun ocre"
+  },
+  {
+   "pk_debut_m": 4392,
+   "pk_fin_m": 4500,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus rocheux brun-roux et garrigue, 1 à 3 m, à 1 m du bord (affleurements stratifiés)",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4398,
+    4404,
+    4410,
+    4416,
+    4422,
+    4428,
+    4434,
+    4440,
+    4446,
+    4452,
+    4458,
+    4464,
+    4470,
+    4476,
+    4482,
+    4488,
+    4494
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun roux"
+  },
+  {
+   "pk_debut_m": 4392,
+   "pk_fin_m": 4600,
+   "cote": "droite",
+   "type": "autre",
+   "detail": "accotement d'herbe de 1 à 2 m, vue dégagée sur la crête rocheuse, aucun mur ni glissière",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4392,
+    4440,
+    4500,
+    4560
+   ]
+  },
+  {
+   "pk_debut_m": 4570,
+   "pk_fin_m": 4575,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    4572
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 4608,
+   "pk_fin_m": 4730,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus de terre et de pierres brun-ocre, 1 à 2 m, à 1 m du bord, garrigue",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4608,
+    4620,
+    4632,
+    4644,
+    4656,
+    4668,
+    4680,
+    4692,
+    4704,
+    4716
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    2
+   ],
+   "raide": false,
+   "couleur": "brun ocre"
+  },
+  {
+   "pk_debut_m": 4684,
+   "pk_fin_m": 4722,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "panneau de danger triangulaire sur mât, planté sur l'accotement (non lu), sort du champ vers PK 4720",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4686,
+    4692,
+    4698,
+    4704,
+    4710,
+    4716
+   ]
+  },
+  {
+   "pk_debut_m": 4752,
+   "pk_fin_m": 4782,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "deuxième panneau triangulaire de danger sur mât, légèrement penché (non lu)",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4752,
+    4758,
+    4764,
+    4770
+   ]
+  },
+  {
+   "pk_debut_m": 4786,
+   "pk_fin_m": 4800,
+   "cote": "gauche",
+   "type": "aire",
+   "detail": "débouché de piste gravillonnée grise, large de 6 à 8 m, fermé par une barrière ou un portail rouge et blanc et un grillage vert (vidéo 228,6 à 229,0 s)",
+   "distance_au_bord_m": 0.0,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    4788,
+    4794
+   ],
+   "matiere": "gravier"
+  },
+  {
+   "pk_debut_m": 4788,
+   "pk_fin_m": 4796,
+   "cote": "gauche",
+   "type": "barriere",
+   "detail": "barrière rouge et blanche avec panneau, derrière le débouché de piste",
+   "distance_au_bord_m": 6.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4788,
+    4794
+   ]
+  },
+  {
+   "pk_debut_m": 4820,
+   "pk_fin_m": 4865,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "affleurements de calcaire clair stratifié, 1 à 2 m, et bordure rose à la rive (PK 4842-4860)",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4824,
+    4830,
+    4836,
+    4842,
+    4848,
+    4854
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    2
+   ],
+   "raide": false,
+   "couleur": "calcaire clair"
+  },
+  {
+   "pk_debut_m": 4862,
+   "pk_fin_m": 4945,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "paroi rocheuse stratifiée brun-gris, 3 à 5 m, raide, au ras de la chaussée (0,5 à 1 m)",
+   "distance_au_bord_m": 0.6,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    4866,
+    4872,
+    4878,
+    4884,
+    4890,
+    4896,
+    4902,
+    4908,
+    4914,
+    4920,
+    4926,
+    4932,
+    4938
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    3,
+    5
+   ],
+   "raide": true,
+   "couleur": "brun gris"
+  },
+  {
+   "pk_debut_m": 4905,
+   "pk_fin_m": 4955,
+   "cote": "droite",
+   "type": "parapet",
+   "detail": "muret béton gris clair bas (0,5 à 0,6 m) à l'extérieur du virage à gauche, vu de loin ; extrémité avec bloc blanc (images 4902 à 4944)",
+   "distance_au_bord_m": 0.6,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4902,
+    4914,
+    4920,
+    4926,
+    4932,
+    4938,
+    4944
+   ],
+   "matiere": "béton",
+   "hauteur_m": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "pk_debut_m": 4945,
+   "pk_fin_m": 5010,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "paroi rocheuse stratifiée brune, 2 à 3 m, en retrait de 1 à 2 m",
+   "distance_au_bord_m": 1.2,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    4950,
+    4956,
+    4962,
+    4968,
+    4974,
+    4980,
+    4986,
+    4992,
+    4998
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun"
+  },
+  {
+   "pk_debut_m": 4965,
+   "pk_fin_m": 4995,
+   "cote": "droite",
+   "type": "arbre_isole",
+   "detail": "arbre au feuillage orange vif, isolé à l'extérieur du virage",
+   "distance_au_bord_m": 3.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    4968,
+    4974,
+    4980,
+    4986
+   ]
+  },
+  {
+   "pk_debut_m": 5005,
+   "pk_fin_m": 5125,
+   "cote": "droite",
+   "type": "parapet",
+   "detail": "parapet de maçonnerie à chaperon de béton gris clair, 0,6 m, long et continu à l'extérieur de la route en descente dans la forêt, vue de loin à chaque image (Street View PK 5000 : bordure blanche courbe à droite)",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    5010,
+    5016,
+    5022,
+    5028,
+    5034,
+    5040,
+    5046,
+    5052,
+    5058,
+    5064,
+    5070,
+    5076,
+    5082,
+    5088,
+    5094,
+    5100,
+    5106,
+    5112,
+    5118
+   ],
+   "matiere": "pierre",
+   "hauteur_m": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "pk_debut_m": 5010,
+   "pk_fin_m": 5130,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "paroi rocheuse stratifiée brun-ocre, 2 à 4 m, au ras ou à 1 m, avec un bourrelet rose à la rive",
+   "distance_au_bord_m": 0.8,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    5016,
+    5022,
+    5028,
+    5034,
+    5040,
+    5046,
+    5052,
+    5058,
+    5064,
+    5070,
+    5076,
+    5082,
+    5088,
+    5094,
+    5100,
+    5106,
+    5112,
+    5118,
+    5124
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": true,
+   "couleur": "brun ocre"
+  },
+  {
+   "pk_debut_m": 5150,
+   "pk_fin_m": 5160,
+   "cote": "droite",
+   "type": "panneau_rallye",
+   "detail": "panneau jaune carré à coins arrondis avec un éclair noir (panneau de radio du poste 4), cloué sur un tronc au bord de la route, environ 1,5 m de haut",
+   "distance_au_bord_m": 1.0,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    5130,
+    5136,
+    5142,
+    5148
+   ]
+  },
+  {
+   "pk_debut_m": 5160,
+   "pk_fin_m": 5185,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus rocheux calcaire clair, 1 à 3 m, avec une petite plaque jaune et blanche au pied vers PK 5172",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    5166,
+    5172,
+    5178
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    3
+   ],
+   "raide": false,
+   "couleur": "calcaire clair"
+  },
+  {
+   "pk_debut_m": 5170,
+   "pk_fin_m": 5185,
+   "cote": "droite",
+   "type": "panneau",
+   "detail": "panneau blanc rectangulaire sur piquet, loin sur l'accotement (non lu)",
+   "distance_au_bord_m": 3.0,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5172,
+    5178
+   ]
+  },
+  {
+   "pk_debut_m": 5180,
+   "pk_fin_m": 5205,
+   "cote": "droite",
+   "type": "autre",
+   "detail": "poste de commissaires 4 : camionnette ou fourgon blanc, voiture bleue, baril bleu et commissaires en gilet rouge, garés à l'extérieur de l'épingle gauche du PK 5195 (images 5154-5190)",
+   "distance_au_bord_m": 5.0,
+   "permanent": false,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    5154,
+    5160,
+    5166,
+    5172,
+    5178,
+    5184,
+    5190
+   ]
+  },
+  {
+   "pk_debut_m": 5195,
+   "pk_fin_m": 5215,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus rocheux calcaire gris-beige, 2 à 3 m, au ras à l'intérieur de l'épingle gauche",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    5184,
+    5190,
+    5196,
+    5202,
+    5208
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    3
+   ],
+   "raide": true,
+   "couleur": "gris beige"
+  },
+  {
+   "pk_debut_m": 5200,
+   "pk_fin_m": 5206,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5202
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 5214,
+   "pk_fin_m": 5260,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux brun et garrigue, 2 à 3 m, à 1-2 m du bord",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    5238,
+    5244,
+    5250,
+    5256
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun"
+  },
+  {
+   "pk_debut_m": 5256,
+   "pk_fin_m": 5345,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "paroi rocheuse stratifiée brun-rouge, 3 à 5 m, raide, au ras ou à 1 m, dans le versant ; mur de soutènement en pierres sèches de 1 à 2 m vers PK 5270-5290",
+   "distance_au_bord_m": 0.7,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    5256,
+    5262,
+    5268,
+    5274,
+    5280,
+    5286,
+    5292,
+    5298,
+    5304,
+    5310,
+    5316,
+    5322,
+    5328,
+    5334,
+    5340
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    5
+   ],
+   "raide": true,
+   "couleur": "brun rouge"
+  },
+  {
+   "pk_debut_m": 5262,
+   "pk_fin_m": 5300,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "versant raide de chênes et de garrigue sans protection, vue sur la vallée",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5262,
+    5280,
+    5292
+   ]
+  },
+  {
+   "pk_debut_m": 5320,
+   "pk_fin_m": 5345,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5328,
+    5334,
+    5340
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 5346,
+   "pk_fin_m": 5440,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "banc rocheux stratifié brun-rouge, 2 à 4 m, à 1 m, avec murs de pierres sèches dans le talus (PK 5418-5430)",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    5346,
+    5352,
+    5358,
+    5364,
+    5370,
+    5376,
+    5382,
+    5388,
+    5394,
+    5400,
+    5406,
+    5412,
+    5418,
+    5424,
+    5430
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": false,
+   "couleur": "brun rouge"
+  },
+  {
+   "pk_debut_m": 5362,
+   "pk_fin_m": 5400,
+   "cote": "gauche",
+   "type": "aire",
+   "detail": "bande de gravier et de terre claire de 0,5 à 1 m au pied du versant, à gauche",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5364,
+    5370,
+    5376,
+    5382,
+    5388,
+    5394
+   ],
+   "matiere": "gravier"
+  },
+  {
+   "pk_debut_m": 5436,
+   "pk_fin_m": 5470,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "paroi rocheuse brun-ocre, 2 à 3 m, au ras puis en retrait de 1 m",
+   "distance_au_bord_m": 0.8,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    5436,
+    5442,
+    5448,
+    5454,
+    5460,
+    5466
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    3
+   ],
+   "raide": true,
+   "couleur": "brun ocre"
+  },
+  {
+   "pk_debut_m": 5460,
+   "pk_fin_m": 5470,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5466
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 5470,
+   "pk_fin_m": 5545,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux brun clair 1 à 3 m et garrigue, avec un tas de pierres ou de terre ocre au bord extérieur de l'épingle (PK 5472-5532)",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5472,
+    5478,
+    5484,
+    5490,
+    5496,
+    5502,
+    5508,
+    5514,
+    5520,
+    5526,
+    5532
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    3
+   ],
+   "raide": false,
+   "couleur": "brun clair"
+  },
+  {
+   "pk_debut_m": 5470,
+   "pk_fin_m": 5545,
+   "cote": "gauche",
+   "type": "autre",
+   "detail": "versant raide de garrigue et de chênes sans protection, vue sur la vallée",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    5472,
+    5490,
+    5508,
+    5526
+   ]
+  },
+  {
+   "pk_debut_m": 5584,
+   "pk_fin_m": 5590,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5586
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 5586,
+   "pk_fin_m": 5600,
+   "cote": "droite",
+   "type": "paroi",
+   "detail": "talus rocheux brun-beige 1 à 2 m, garrigue",
+   "distance_au_bord_m": 1.5,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5586,
+    5592
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    1,
+    2
+   ],
+   "raide": false,
+   "couleur": "brun beige"
+  },
+  {
+   "pk_debut_m": 5598,
+   "pk_fin_m": 5620,
+   "cote": "droite",
+   "type": "autre",
+   "detail": "voiture blanche garée sur un accotement de gravier à droite (vue de loin 5598-5604, sort du champ vers 5615)",
+   "distance_au_bord_m": 2.0,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    5598,
+    5604,
+    5610
+   ]
+  },
+  {
+   "pk_debut_m": 5610,
+   "pk_fin_m": 5640,
+   "cote": "droite",
+   "type": "arbre_isole",
+   "detail": "grand pin ou chêne isolé au bord de la route, tronc à 2 m",
+   "distance_au_bord_m": 2.0,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    5610,
+    5616,
+    5622,
+    5628,
+    5634,
+    5640
+   ]
+  },
+  {
+   "pk_debut_m": 5630,
+   "pk_fin_m": 5640,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5634
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 5656,
+   "pk_fin_m": 5800,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "talus rocheux brun-rose et rocaille, 2 à 4 m, à 0,5-1,5 m du bord (affleurement rouge vers PK 5700-5720)",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    5652,
+    5664,
+    5676,
+    5688,
+    5694,
+    5700,
+    5706,
+    5712,
+    5718,
+    5724,
+    5760,
+    5766,
+    5772,
+    5778,
+    5784,
+    5790
+   ],
+   "genre": "lite",
+   "hauteur_m": [
+    2,
+    4
+   ],
+   "raide": true,
+   "couleur": "brun rose"
+  },
+  {
+   "pk_debut_m": 5688,
+   "pk_fin_m": 5712,
+   "cote": "droite",
+   "type": "mur",
+   "detail": "mur de pierres claires à chaperon, épais, 0,8 à 1 m, à l'extérieur de l'épingle gauche ; une personne en rouge est debout derrière ou dessus (public ou commissaire)",
+   "distance_au_bord_m": 1.0,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    5658,
+    5664,
+    5670,
+    5676,
+    5682,
+    5688,
+    5694
+   ],
+   "hauteur_m": [
+    0.7,
+    1.0
+   ]
+  },
+  {
+   "pk_debut_m": 5690,
+   "pk_fin_m": 5706,
+   "cote": "droite",
+   "type": "public",
+   "detail": "une personne en vêtement rouge debout sur ou derrière le mur de pierres, vue de loin (images 5658 à 5694)",
+   "distance_au_bord_m": 1.5,
+   "permanent": false,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    5658,
+    5670,
+    5682,
+    5688,
+    5694
+   ]
+  },
+  {
+   "pk_debut_m": 5740,
+   "pk_fin_m": 5756,
+   "cote": "gauche",
+   "type": "glissiere",
+   "detail": "bordure rose basse à la rive",
+   "distance_au_bord_m": 0.2,
+   "permanent": true,
+   "confiance": "faible",
+   "vu_sur_images_pk": [
+    5742,
+    5754
+   ],
+   "matiere": "béton"
+  },
+  {
+   "pk_debut_m": 5795,
+   "pk_fin_m": 5870,
+   "cote": "droite",
+   "type": "parapet",
+   "detail": "parapet de pierre ou de béton clair à chaperon, 0,6 m, continu à l'extérieur du virage en descente, vu de loin (images 5796 à 5862)",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "moyenne",
+   "vu_sur_images_pk": [
+    5796,
+    5802,
+    5808,
+    5814,
+    5820,
+    5826,
+    5832,
+    5838,
+    5844,
+    5850,
+    5856,
+    5862
+   ],
+   "matiere": "pierre",
+   "hauteur_m": [
+    0.5,
+    0.7
+   ]
+  },
+  {
+   "pk_debut_m": 5796,
+   "pk_fin_m": 5870,
+   "cote": "gauche",
+   "type": "paroi",
+   "detail": "paroi rocheuse rouge-orange, 3 à 6 m, raide, au ras de la chaussée (contrefort rocheux, grosse masse à gauche devant)",
+   "distance_au_bord_m": 0.5,
+   "permanent": true,
+   "confiance": "élevée",
+   "vu_sur_images_pk": [
+    5796,
+    5802,
+    5808,
+    5814,
+    5820,
+    5826,
+    5832,
+    5838,
+    5844,
+    5850,
+    5856,
+    5862
+   ],
+   "genre": "blocs",
+   "hauteur_m": [
+    3,
+    6
+   ],
+   "raide": true,
+   "couleur": "rouge orange"
+  }
+ ],
+ "bords_par_troncon": [
+  {
+   "pk_debut_m": -20,
+   "pk_fin_m": 213,
+   "gauche": "mur béton bas continu au pied d'un talus rocheux et de pins (Street View)",
+   "droite": "accotement herbeux et pins, quelques muretons loin dans les virages",
+   "marquage": "axiale T1 ; rives T2",
+   "largeur": "environ 6 m"
+  },
+  {
+   "pk_debut_m": 213,
+   "pk_fin_m": 312,
+   "gauche": "paroi calcaire litée 2 à 5 m au ras",
+   "droite": "muret bas à l'extérieur de l'épingle, vue dégagée",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 312,
+   "pk_fin_m": 500,
+   "gauche": "paroi rocheuse puis foule derrière le bord (PK 376-430)",
+   "droite": "talus rocheux 2 à 4 m (PK 360-500)",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 500,
+   "pk_fin_m": 720,
+   "gauche": "muret béton bas (PK 432-590) puis herbe large 2-3 m (594-642) et talus de terre rosée",
+   "droite": "paroi rocheuse 2 à 5 m, très haute et proche vers 650-700",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 720,
+   "pk_fin_m": 1030,
+   "gauche": "accotement ouvert de terre et d'herbe 2 à 5 m, pente vers la vallée, ni mur ni glissière",
+   "droite": "talus rocheux brun 1 à 3 m en retrait",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 1030,
+   "pk_fin_m": 1214,
+   "gauche": "muret béton bas rose (PK 1030-1065, 1152-1214), sinon herbe et arbustes",
+   "droite": "talus rocheux puis aire de gravier à l'intérieur de l'épingle",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 1214,
+   "pk_fin_m": 1345,
+   "gauche": "paroi rocheuse rousse 2 à 4 m",
+   "droite": "accotement herbeux puis aire de gravier ocre (1272-1332)",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 1345,
+   "pk_fin_m": 1700,
+   "gauche": "talus rocheux brun-rose 1 à 4 m",
+   "droite": "accotement ouvert herbeux ; glissière métal vue de loin vers PK 1585-1665",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 1700,
+   "pk_fin_m": 2160,
+   "gauche": "paroi rocheuse rouge-orange puis talus brun-rouge 1,5 à 3 m",
+   "droite": "herbe large, accotement ouvert, vue sur la vallée ; muret blanc vu de loin",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 2160,
+   "pk_fin_m": 2442,
+   "gauche": "talus rocheux bas et garrigue, bordure rose basse par endroits",
+   "droite": "parapet blanc bas puis muret gris (PK 2250-2360) ; ensuite herbe large",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 2442,
+   "pk_fin_m": 2515,
+   "gauche": "talus rocheux bas, genêts",
+   "droite": "herbe large et arbres, panneau bleu",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 2515,
+   "pk_fin_m": 2580,
+   "gauche": "aire de gravier du poste 2 puis genêts",
+   "droite": "talus rocheux en retrait de 3 à 5 m",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 2580,
+   "pk_fin_m": 2705,
+   "gauche": "bordure béton courbe, îlot d'herbe (2622-2662), aire de gravier et d'enrobé (2664-2705)",
+   "droite": "muret béton blanc à l'extérieur de l'épingle (2580-2670), puis garrigue",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 2705,
+   "pk_fin_m": 2985,
+   "gauche": "bande gravillonnée grise puis herbe 1 à 3 m et forêt",
+   "droite": "garrigue basse, affleurements calcaires, forêt dense",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 2985,
+   "pk_fin_m": 3100,
+   "gauche": "glissière métal rouillée, vallée derrière",
+   "droite": "talus rocheux brun 2 à 4 m",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 3100,
+   "pk_fin_m": 3228,
+   "gauche": "accotement de terre claire large (3112-3150), herbe, bordure rose",
+   "droite": "talus rocheux brun bas",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 3228,
+   "pk_fin_m": 3300,
+   "gauche": "bordure béton courbe et îlot d'herbe (3250-3290)",
+   "droite": "muret béton gris-blanc bas, extérieur de l'épingle gauche (3228-3300)",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 3300,
+   "pk_fin_m": 3395,
+   "gauche": "bordure rose, herbe et chênes",
+   "droite": "talus rocheux brun 1 à 3 m",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 3395,
+   "pk_fin_m": 3545,
+   "gauche": "muret béton blanc bas continu à l'extérieur de l'épingle droite",
+   "droite": "talus de marnes litées 2 à 4 m à l'intérieur",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 3545,
+   "pk_fin_m": 3655,
+   "gauche": "talus rocheux brun-roux 2 à 3 m, puis herbe large",
+   "droite": "herbe et garrigue, accotement ouvert",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 3655,
+   "pk_fin_m": 3745,
+   "gauche": "herbe et garrigue, balise bleue",
+   "droite": "glissière métal simple sur poteaux",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 3745,
+   "pk_fin_m": 3852,
+   "gauche": "aire de gravier clair et terre, voitures garées (3756-3785)",
+   "droite": "talus rocheux brun et marneux 2 à 4 m",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 3852,
+   "pk_fin_m": 3960,
+   "gauche": "bande de gravier, puis muret béton blanc bas à l'extérieur de l'épingle (3905-3965)",
+   "droite": "îlot d'herbe et bordure béton (3885-3918), puis talus brun 1 à 3 m",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 3960,
+   "pk_fin_m": 4090,
+   "gauche": "balise bleue (3968-3985) puis talus de terre rouge-brun 1 à 2 m",
+   "droite": "accotement d'herbe, vallée ouverte",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 4090,
+   "pk_fin_m": 4215,
+   "gauche": "talus brun-rose à l'intérieur de l'épingle (4140-4160), voitures garées (4172-4190)",
+   "droite": "poste 3 (voitures, commissaire, baril bleu) puis glissière métal",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 4215,
+   "pk_fin_m": 4350,
+   "gauche": "bordure béton rose, terre claire et gravier (4284-4312)",
+   "droite": "herbe, garrigue et bois",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 4350,
+   "pk_fin_m": 4420,
+   "gauche": "muret béton bas rose-blanc à l'extérieur de l'épingle droite 4360",
+   "droite": "îlot d'herbe et bordure blanche à l'intérieur",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 4420,
+   "pk_fin_m": 4610,
+   "gauche": "talus rocheux brun 1 à 3 m",
+   "droite": "accotement d'herbe, vue sur la crête",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 4610,
+   "pk_fin_m": 4860,
+   "gauche": "talus de terre et de roche 1 à 2 m, piste fermée à gauche (4786-4800)",
+   "droite": "herbe, panneaux triangulaires (4684-4722, 4752-4782), garrigue",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 4860,
+   "pk_fin_m": 5010,
+   "gauche": "paroi rocheuse stratifiée 3 à 5 m au ras puis en retrait",
+   "droite": "muret béton bas (4905-4955), arbre orange",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 5010,
+   "pk_fin_m": 5150,
+   "gauche": "paroi rocheuse stratifiée 2 à 4 m, bourrelet rose",
+   "droite": "parapet de maçonnerie continu (5005-5125), forêt en contrebas",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 5150,
+   "pk_fin_m": 5260,
+   "gauche": "talus calcaire clair puis versant boisé",
+   "droite": "panneau radio (5150-5160), poste 4 à droite (5180-5205), talus brun",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 5260,
+   "pk_fin_m": 5470,
+   "gauche": "versant raide sans protection, bordure rose par endroits",
+   "droite": "paroi rocheuse stratifiée 2 à 5 m",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 5470,
+   "pk_fin_m": 5656,
+   "gauche": "versant raide de garrigue, bordure rose basse",
+   "droite": "talus brun, voiture blanche garée (5598-5620), grand arbre (5610-5640)",
+   "marquage": "axiale T1 ; rives T2"
+  },
+  {
+   "pk_debut_m": 5656,
+   "pk_fin_m": 5862,
+   "gauche": "talus rocheux brun-rose 2 à 4 m puis grande paroi rouge-orange",
+   "droite": "mur de pierres (5688-5712) puis parapet clair continu (5795-5870)",
+   "marquage": "axiale T1 ; rives T2"
+  }
+ ],
+ "chaussee": [
+  {
+   "pk_m": 0,
+   "detail": "enrobé gris clair en bon état, largeur apparente 6 m environ ; départ au pied du talus",
+   "confiance": "moyenne"
+  },
+  {
+   "pk_m": 1210,
+   "detail": "surlargeur à l'entrée de l'épingle droite, traces de pneus sur l'enrobé",
+   "confiance": "moyenne"
+  },
+  {
+   "pk_m": 2095,
+   "detail": "ralentissement net de la voiture vers PK 2090-2100 (virage serré)",
+   "confiance": "faible"
+  },
+  {
+   "pk_m": 2650,
+   "detail": "enrobé clair et propre autour de l'épingle ; élargissement visible à l'intérieur (aire d'enrobé, 2664-2705)",
+   "confiance": "moyenne"
+  },
+  {
+   "pk_m": 3250,
+   "detail": "enrobé clair, marquages visibles, surlargeur à l'entrée de l'épingle gauche",
+   "confiance": "faible"
+  },
+  {
+   "pk_m": 3790,
+   "detail": "peinture bleue en bombe sur l'enrobé, voie gauche (3785-3810)",
+   "confiance": "moyenne"
+  },
+  {
+   "pk_m": 4790,
+   "detail": "enrobé clair ; gravillons répandus devant la piste à gauche",
+   "confiance": "faible"
+  },
+  {
+   "pk_m": 5500,
+   "detail": "enrobé étroit (environ 5 m) en lacets, quelques rapiéçages ; marquage axial discontinu net",
+   "confiance": "faible"
+  }
+ ],
+ "paysage": [
+  {
+   "pk_debut_m": 0,
+   "pk_fin_m": 250,
+   "detail": "pins d'Alep et chênes, route étroite entre talus rocheux ; chaîne rocheuse claire visible au PK 180-250 à gauche",
+   "cote": "les deux"
+  },
+  {
+   "pk_debut_m": 250,
+   "pk_fin_m": 700,
+   "detail": "paroi rocheuse nue des deux côtés, bois de pins, vallée boisée en contrebas à gauche, vue lointaine fermée",
+   "cote": "les deux"
+  },
+  {
+   "pk_debut_m": 700,
+   "pk_fin_m": 1210,
+   "detail": "garrigue basse et chênes verts, vallée ouverte à gauche, arbustes jaunes",
+   "cote": "les deux"
+  },
+  {
+   "pk_debut_m": 1210,
+   "pk_fin_m": 2160,
+   "detail": "garrigue et pins clairsemés, vue très ouverte sur une vallée et des falaises calcaires blanches au loin, feuillages d'automne orange",
+   "cote": "droite et devant"
+  },
+  {
+   "pk_debut_m": 2160,
+   "pk_fin_m": 2442,
+   "detail": "garrigue ouverte, croupe boisée à droite, vue sur la crête rocheuse",
+   "cote": "droite et devant"
+  },
+  {
+   "pk_debut_m": 2442,
+   "pk_fin_m": 2700,
+   "detail": "garrigue et genêts jaunes, forêt, rochers gris ; croupe rocheuse à droite",
+   "cote": "les deux"
+  },
+  {
+   "pk_debut_m": 2700,
+   "pk_fin_m": 2985,
+   "detail": "forêt de pins et chênes, versant raide à droite, grande barre rocheuse visible devant à gauche (PK 2880-2960)",
+   "cote": "devant et gauche"
+  },
+  {
+   "pk_debut_m": 2985,
+   "pk_fin_m": 3228,
+   "detail": "route en balcon : vue sur la mer lointaine et sur les falaises, versant de pins à gauche, garrigue",
+   "cote": "gauche et devant"
+  },
+  {
+   "pk_debut_m": 3228,
+   "pk_fin_m": 3560,
+   "detail": "garrigue, chênes verts, croupe rocheuse blanche au loin",
+   "cote": "les deux"
+  },
+  {
+   "pk_debut_m": 3560,
+   "pk_fin_m": 3960,
+   "detail": "garrigue et pins d'Alep, collines boisées, crête rocheuse au loin",
+   "cote": "les deux"
+  },
+  {
+   "pk_debut_m": 3960,
+   "pk_fin_m": 4150,
+   "detail": "garrigue basse et chênes verts, crêtes rocheuses claires au loin, couloir assez ouvert",
+   "cote": "les deux"
+  },
+  {
+   "pk_debut_m": 4150,
+   "pk_fin_m": 4350,
+   "detail": "versant boisé de pins à gauche, route sinueuse, vue partielle sur la vallée",
+   "cote": "gauche"
+  },
+  {
+   "pk_debut_m": 4350,
+   "pk_fin_m": 4830,
+   "detail": "plateau de garrigue ouverte avec chênes kermès, grande crête rocheuse du Bouquet en face, vue très dégagée",
+   "cote": "devant et droite"
+  },
+  {
+   "pk_debut_m": 4830,
+   "pk_fin_m": 5260,
+   "detail": "gorge boisée avec route en balcon, falaises calcaires blanches en face, forêt de chênes en contrebas",
+   "cote": "droite et devant"
+  },
+  {
+   "pk_debut_m": 5260,
+   "pk_fin_m": 5862,
+   "detail": "versant raide de garrigue et de chênes, vue profonde sur la vallée et les crêtes calcaires, nuages bas",
+   "cote": "gauche et devant"
+  }
+ ],
+ "marquage": [
+  {
+   "pk_debut_m": 0,
+   "pk_fin_m": 2442,
+   "ligne": "axiale",
+   "type": "T1",
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 0,
+   "pk_fin_m": 2442,
+   "ligne": "rives",
+   "type": "T2",
+   "confiance": "moyenne"
+  }
+ ],
+ "a_verifier": [
+  "Départ : position exacte de la dépanneuse, du break et du pick-up garés à droite (jamais dépassés dans le champ avant le PK 80).",
+  "Côté droit : objets vus de loin, sortie du champ tôt ; PK à relire 10 à 25 m plus loin.",
+  "Muret de gauche : nature (béton ou glissière à profil) et interruptions à confirmer avec Street View PK 500 à 1 000.",
+  "Marquage : axe et rives non lus finement ; types T1 et T2 supposés.",
+  "Glissière D vers PK 1585-1665 et parapets D vers 1815, 2125-2185, 2250-2360 : vus de loin seulement.",
+  "Poste 2 : confirmer que l'aire de gravier est bien à gauche entre 2505 et 2540 (la voiture rouge est dessus, la chaussée la longe) ; panneaux jaune et bleu du côté droit non lus.",
+  "Muret blanc de l'épingle 2629 (droite), de l'épingle 3277 (droite) et de l'épingle 3433 (gauche) : hauteur estimée, matière probablement béton ; confirmer avec Street View 2600, 3300 et 3400.",
+  "Glissière gauche du PK 2985 au PK 3100 : début et fin à ±15 m (début vu sur l'image 2994).",
+  "Glissière droite du PK 3655 au PK 3745 : matière des poteaux (bois ou métal) à confirmer.",
+  "Peinture bleue au sol du PK 3785 au PK 3810 : peut être un marquage de course ; elle est visible sur la voie gauche.",
+  "Poste 3 (PK 4090-4125) : côté et position exacte des voitures, du commissaire et du baril bleu ; ils sont vus de loin et jamais dépassés dans le champ.",
+  "Poste 4 (PK 5180-5205) : fourgon blanc, voiture bleue et baril bleu situés à droite à l'extérieur de l'épingle ; le champ ne les montre que de loin.",
+  "Panneau radio du PK 5150 : lu comme éclair noir sur fond jaune ; texte non lisible.",
+  "Glissière gauche de 2985 à 3100 et muret blanc de gauche 3395-3545 : bien visibles, mais Street View PK 3400 montre de l'herbe au bord gauche (à relire).",
+  "Bordure ou muret blanc à droite vers PK 5000 (Street View) non distingué de l'image vidéo.",
+  "Street View consulté seulement aux PK 0, 100, 400, 1600, 2600, 3400 et 5000 (une image sur 15 environ) ; confronter les autres éléments permanents si besoin."
+ ]
+}

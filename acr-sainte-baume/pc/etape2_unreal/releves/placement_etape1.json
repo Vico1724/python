@@ -1,0 +1,55 @@
+{
+ "source": "rubrique placement de Z:\\acrxs\\construction\\ajout_saintebaume\\stage-saintebaume.report.json (acr-ref stage-build, étape 1), relevée le 20/11/2026 19:30 par pc/etape2_unreal/outils/relever_placement.py",
+ "lecture": "à passer à construire_niveau.py --placement : pose le décor dans le repère physique du mod de l'étape 1. À relever après CHAQUE construction de l'étape 1 : le placement suit l'emprise de la route.",
+ "placement": {
+  "formula": "physics = R_y(theta) * (dr2 - (cx, 0, cz)) + (tx, dy, tz); UE cm = (px, pz, py) * 100; R_y: x' = cos*x + sin*z, z' = -sin*x + cos*z",
+  "ground_offset_m": 0,
+  "theta_deg": 80,
+  "cx": 353.9615,
+  "cz": -2528.8295,
+  "tx": -498.48715863696225,
+  "dy": 106.707,
+  "tz": 845.4276737511321,
+  "slack_m": 400,
+  "world": {
+   "min_x": -3842.2591657112303,
+   "max_x": 2596.2591657112303,
+   "min_z": -1134.8280702988468,
+   "max_z": 2218.828070298847,
+   "min_y": 305,
+   "max_y": 1080.279
+  }
+ },
+ "origine_ir": {
+  "lambert93_x_m": 915782.833,
+  "lambert93_y_m": 6247600.245,
+  "lon": 5.65797092,
+  "lat": 43.29488159,
+  "description": "axe de la chaussée au PK 0 (ligne de départ)"
+ },
+ "options": {
+  "objects": "Z:\\acrxs\\acr-extrastages\\config\\object-collision.toml",
+  "pacenote_map": "Z:\\acrxs\\acr-extrastages\\config\\pacenote-map.toml",
+  "respawn": "relay",
+  "keep_pacenotes": false,
+  "visuals": null,
+  "ground_offset_m": 0,
+  "additive": false,
+  "keep_variants": true,
+  "package_root": null,
+  "bounds": true,
+  "bounds_margin_m": 400,
+  "scenery": "Z:\\acrxs\\construction\\ajout_saintebaume\\scenery-hybride.toml",
+  "sky": "Z:\\acrxs\\acr-extrastages\\config\\sky.toml",
+  "sky_section": "france",
+  "characters": true,
+  "level_wetness": "0"
+ },
+ "points_de_controle_ue_cm": {
+  "depart_pk0_l93_915782.83_6247600.25_274.94": [
+   193045.9,
+   163313.8,
+   38165.2
+  ]
+ }
+}

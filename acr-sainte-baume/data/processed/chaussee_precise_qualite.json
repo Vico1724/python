@@ -1,0 +1,332 @@
+{
+  "longueur_depart_arrivee_m": 16949.8,
+  "longueur_officielle_m": 16802,
+  "largeur_m": {
+    "mediane": 6.41,
+    "p5": 4.49,
+    "p95": 9.31
+  },
+  "part_lineaire_par_source_pct": {
+    "lidar+ortho": 16.6,
+    "lidar": 52.6,
+    "ortho": 7.3,
+    "interpole": 22.4,
+    "manuel": 1.1,
+    "video": 0.0
+  },
+  "decalage_lateral_bdtopo_m": {
+    "mediane": 0.45,
+    "p95": 1.5,
+    "max": 3.1,
+    "pk_max": 15378
+  },
+  "troncons_interpoles_sup_20m": {
+    "nombre": 38,
+    "troncons": [
+      {
+        "pk_debut": 549,
+        "pk_fin": 576,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 1206,
+        "pk_fin": 1230,
+        "motif": "débouché"
+      },
+      {
+        "pk_debut": 1340,
+        "pk_fin": 1360,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 2405,
+        "pk_fin": 2438,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 2673,
+        "pk_fin": 2709,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 3057,
+        "pk_fin": 3085,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 3315,
+        "pk_fin": 3355,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 3473,
+        "pk_fin": 3507,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 3538,
+        "pk_fin": 3569,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 3630,
+        "pk_fin": 3654,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 3803,
+        "pk_fin": 3846,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 4218,
+        "pk_fin": 4246,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 4426,
+        "pk_fin": 4452,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 4699,
+        "pk_fin": 4725,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 5077,
+        "pk_fin": 5118,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 5264,
+        "pk_fin": 5300,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 5527,
+        "pk_fin": 5549,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 5584,
+        "pk_fin": 5604,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 5715,
+        "pk_fin": 5738,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 6702,
+        "pk_fin": 6724,
+        "motif": "débouché"
+      },
+      {
+        "pk_debut": 6947,
+        "pk_fin": 6982,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 7827,
+        "pk_fin": 7883,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 8141,
+        "pk_fin": 8166,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 8227,
+        "pk_fin": 8279,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 8508,
+        "pk_fin": 8529,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 9112,
+        "pk_fin": 9142,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 9560,
+        "pk_fin": 9585,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 10746,
+        "pk_fin": 10766,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 11080,
+        "pk_fin": 11106,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 11313,
+        "pk_fin": 11336,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 11348,
+        "pk_fin": 11373,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 11549,
+        "pk_fin": 11590,
+        "motif": "débouché"
+      },
+      {
+        "pk_debut": 11727,
+        "pk_fin": 11757,
+        "motif": "pont"
+      },
+      {
+        "pk_debut": 13963,
+        "pk_fin": 13998,
+        "motif": "pont"
+      },
+      {
+        "pk_debut": 15446,
+        "pk_fin": 15468,
+        "motif": "surlargeur ou bord indécidable"
+      },
+      {
+        "pk_debut": 15661,
+        "pk_fin": 15681,
+        "motif": "pont"
+      },
+      {
+        "pk_debut": 16085,
+        "pk_fin": 16108,
+        "motif": "débouché"
+      },
+      {
+        "pk_debut": 16576,
+        "pk_fin": 16597,
+        "motif": "surlargeur ou bord indécidable"
+      }
+    ]
+  },
+  "concordance_lidar_image": {
+    "part_des_bords_mesures_par_les_deux_pct": 56.1,
+    "ecart_median_m": 1.0,
+    "ecart_p90_m": 3.5
+  },
+  "devers_pct": {
+    "mediane_abs": 3.2,
+    "p95_abs": 8.1
+  },
+  "hors_es": {
+    "approche": {
+      "pk_debut_m": -160.0,
+      "pk_fin_m": -1.0,
+      "longueur_m": 160,
+      "part_interpolee_pct": 48.8,
+      "troncons_interpoles_sup_20m": [
+        [
+          -24,
+          -1
+        ]
+      ]
+    },
+    "sortie": {
+      "pk_debut_m": 16950.0,
+      "pk_fin_m": 17327.0,
+      "longueur_m": 378,
+      "part_interpolee_pct": 15.1,
+      "troncons_interpoles_sup_20m": [
+        [
+          17087,
+          17134
+        ]
+      ]
+    },
+    "note": "statistiques ci-dessus calculées sur la seule zone es ; approche = début de l'axe BD TOPO (contrôle horaire) -> départ, sortie = arrivée -> point stop + 60 m (point stop au PK 17327 du nouvel axe)"
+  },
+  "sources": {
+    "lidar+ortho": "les deux bords mesurés, LiDAR et image concordent (< 1 m)",
+    "lidar": "au moins un bord pris sur la seule rupture LiDAR (sous les arbres, à l'ombre)",
+    "ortho": "au moins un bord pris sur la seule image (pont, plate-forme sans rupture)",
+    "interpole": "au moins un bord interpolé sur plus de 3 m (pont sans image, débouché, surlargeur rejetée, aucune source fiable)",
+    "manuel": "bords numérisés à la main sur l'ortho (data/reference/chaussee_corrections.json)",
+    "video": "largeur imposée d'après le relevé des vidéos embarquées (liste « largeurs » de chaussee_corrections.json), raccords de 10 m compris"
+  },
+  "methode": "profils en travers tous les mètres (±15 m, pas 0,25 m) sur l'axe courant ; bord LiDAR = fin de la plate-forme lisse du MNT ; bord image = fin de l'asphalte visible (NDVI bas, luminosité de la route) hors arbres et ombre ; l'image fait foi quand elle mesure ; filtrage le long du parcours, interpolation, lissage (milieu σ 4 m, bords σ 2 m) ; 2 recentrages de l'axe",
+  "precision_indicative": "bords : ±0,5 m là où l'asphalte est visible ; 1 à 2 m possibles sous les arbres (plate-forme LiDAR incluant un accotement plat) ; axe : bien meilleur que la BD TOPO",
+  "corrections_manuelles": [
+    {
+      "nom": "poste 2 : aire de gravier et affleurement rocheux (PK 2 505-2 605)",
+      "pk_debut": 2518,
+      "pk_fin": 2608,
+      "largeur_m": {
+        "min": 7.19,
+        "mediane": 7.21,
+        "max": 9.17
+      },
+      "pas_des_stations_m": [
+        0.996,
+        0.996
+      ],
+      "sauts_aux_raccords": {
+        "debut": {
+          "bord_max_m": 0.107,
+          "axe_max_m": 0.021
+        },
+        "fin": {
+          "bord_max_m": 0.145,
+          "axe_max_m": 0.012
+        }
+      }
+    },
+    {
+      "nom": "D45A : S du PK 16 330",
+      "pk_debut": 16285,
+      "pk_fin": 16375,
+      "largeur_m": {
+        "min": 5.14,
+        "mediane": 5.21,
+        "max": 5.73
+      },
+      "pas_des_stations_m": [
+        0.998,
+        0.998
+      ],
+      "sauts_aux_raccords": {
+        "debut": {
+          "bord_max_m": 0.061,
+          "axe_max_m": 0.024
+        },
+        "fin": {
+          "bord_max_m": 0.076,
+          "axe_max_m": 0.036
+        }
+      }
+    }
+  ],
+  "corrections_largeur_video": {
+    "entrees_appliquees": 0,
+    "stations_dans_les_entrees_par_confiance": {},
+    "stations_touchees_raccords_compris": 0,
+    "entrees": [],
+    "saut_max_aux_raccords_m": 0.0
+  },
+  "controles": {
+    "largeur_min_max_m": [
+      4.0,
+      9.5
+    ],
+    "quadrilateres_retournes": {
+      "nombre": 0,
+      "pk": []
+    },
+    "longueur_depart_arrivee_sur_axe_final_m": 16948.3
+  }
+}

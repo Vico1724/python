@@ -1,0 +1,24 @@
+{
+  "origine": {
+    "description": "axe de la chaussée au PK 0 (départ de l'ES)",
+    "lambert93_x_m": 915782.833,
+    "lambert93_y_m": 6247600.245,
+    "lon": 5.65797092,
+    "lat": 43.29488159,
+    "altitude_m": 274.945,
+    "systeme_altimetrique": "NGF-IGN69 (altitudes du MNT LiDAR HD)"
+  },
+  "unites": "mètres",
+  "axes": {
+    "X": "est",
+    "Y": "haut (altitude - altitude d'origine)",
+    "Z": "sud (-Z = nord)",
+    "repere": "direct (main droite), convention glTF 2.0 +Y vers le haut"
+  },
+  "passage_lambert93_vers_gltf": "X = x_L93 - x0 ; Y = z - z0 ; Z = -(y_L93 - y0)",
+  "passage_gltf_vers_lambert93": "x_L93 = X + x0 ; y_L93 = y0 - Z ; z = Y + z0",
+  "x0": 915782.833,
+  "y0": 6247600.245,
+  "z0": 274.945,
+  "nord": "nord Lambert-93 (convergence des méridiens d'environ -0,9° ici, non corrigée)"
+}

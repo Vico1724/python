@@ -1,0 +1,25 @@
+{
+  "note": "SQUELETTE : PK de départ et d'arrivée à relever sur la vidéo de course (skill, étape 3). Position des lignes de chronométrage. Le PK 0 du projet est la ligne de départ retenue.",
+  "depart": {
+    "decalage_par_rapport_au_calage_pk_m": -33,
+    "source": "18/11/2026 : calage local sur les postes 1 à 3 (résidus -37,3 / -25,3 / -33,0 m dans le calage officiel, médiane -33) ; le compteur de l'organisateur dérive de 0,8 % sur l'ES et le départ imprimé est à 55 m de la route. Vidéo de course : la voiture attend sur la ligne, départ à t = 44,4 s.",
+    "incertitude_m": 15
+  },
+  "arrivee": {
+    "pk_dans_le_calage_officiel_m": 16899.9,
+    "source": "18/11/2026 : position des coordonnées imprimées de l'arrivée (A.E.S., à 1,9 m de la route), cohérentes avec celles du ralentisseur et du stop ; le PK imprimé 16,802 est court de 98 m (dérive du compteur). Longueur réelle entre lignes : 16 933 m ; le menu garde 16,802 km.",
+    "incertitude_m": 10
+  },
+  "_valeurs_du_grand_caunet": {
+    "depart": {
+      "decalage_par_rapport_au_calage_pk_m": -20,
+      "source": "décision du directeur (10/11/2026) d'après la vidéo embarquée n° 2 (2025, ES 1) : cellule de départ 20 m avant la position déduite des PK officiels",
+      "incertitude_m": 15
+    },
+    "arrivee": {
+      "pk_dans_le_calage_officiel_m": 6702,
+      "source": "PK officiel, confirmé par la vidéo embarquée n° 2 : panneau rouge et cellule à la sortie de la dernière courbe à droite",
+      "incertitude_m": 15
+    }
+  }
+}

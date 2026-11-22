@@ -1,0 +1,106 @@
+{
+  "_lisez_moi": "speciale.json de La Sainte Baume (ES 8 et 11 du Sainte-Baume Rallye 2026), d'un seul tenant : 16,802 km, Gémenos -> D2 -> col de l'Espigoulier -> D45A. Décision du directeur du 18/11/2026 : une seule spéciale, au-delà du seuil de 9 km de stage-fit (DECISIONS.md).",
+  "id": "sainte_baume",
+  "id_stage_ir": "sainte_baume_rally_01_route_0",
+  "nom": "La Sainte Baume",
+  "lieu": "Bouches-du-Rhône, France",
+  "rallye": "Sainte-Baume Rallye",
+  "rallye_menu": "Sainte Baume Rallye",
+  "presentation_rallye": null,
+  "logo_rallye": null,
+  "pk_fond_rallye_m": 7700,
+  "annee": 2026,
+  "es": "8, 11",
+  "revetement": "asphalte",
+  "saison": "automne",
+  "routes_bd_topo": [
+    "D2",
+    "D45A"
+  ],
+  "intermediaires_chrono": [
+    "INTER4",
+    "INTER8"
+  ],
+  "longueur_menu_km": 16.802,
+  "pk_arrivee_m": 16802,
+  "pk_stop_m": 17179,
+  "emprise_lonlat": [
+    5.634,
+    43.282,
+    5.698,
+    43.353
+  ],
+  "videos": {
+    "reconnaissance": null,
+    "course": "Z:/Projet_sainte_baume/ES8 La Sainte Baume  Tom Pieri - Fabien Cortes  M3 E30.mp4"
+  },
+  "streetview": "streetview/",
+  "options": {
+    "personnages": true,
+    "officiels": true,
+    "parc_assistance": {
+      "actif": false,
+      "emprise": "parking"
+    },
+    "noms_au_menu": true,
+    "ciel_local": true,
+    "asphalte": true,
+    "humidite_niveau": 0.0,
+    "meteo": "Alsace",
+    "temperature_reference_c": 30.0
+  },
+  "controles": {
+    "pk_apercus": [
+      0,
+      1205,
+      2505,
+      4092,
+      5180,
+      6664,
+      7715,
+      7962,
+      9051,
+      11461,
+      12615,
+      14473,
+      15306,
+      16700,
+      16802
+    ]
+  },
+  "hote": "Hafren South 1/2",
+  "routes_ouvrages": {
+    "avant": "D2",
+    "apres": "D45A",
+    "pk_limite_m": 11568,
+    "pk_pont_modele_m": 10353
+  },
+  "_routes_ouvrages": "D2 jusqu'au carrefour du PK 11 568, puis D45A ; pont modèle des figures : PK 10 347-10 359 (D2).",
+  "prolongements": {
+    "D2 / D45A": [
+      {
+        "nom": "D2 vers Plan-d'Aups, fermée à la course",
+        "troncons_bd_topo": [
+          "TRONROUT0000000040933762",
+          "TRONROUT0000000040933766"
+        ],
+        "depart_l93": [
+          917522.6,
+          6251524.7
+        ],
+        "longueur_m": 140.0,
+        "largeur_m": 6.5,
+        "largeur_depart_m": 6.4,
+        "raccord_m": 20.0,
+        "recalage_max_m": 2.0,
+        "marquage": {
+          "axiale": null,
+          "rives": false
+        },
+        "source": "BD TOPO (tronçons TRONROUT0000000040933762, 65 m, puis TRONROUT0000000040933766, 147 m, D2 « RTE DE LA SAINTE BAUME », largeur 6,5 m) ; départ au nœud BD TOPO de la bouche (917522,6 ; 6251524,7), 3,5 m avant le bout de l'amorce de carrefours_annexes.json, où l'axe BD TOPO est au milieu de l'enrobé (3,2 m de chaque bord) ; largeurs mesurées sur l'ortho 20 cm : 6,0-6,2 m entre les rives discontinues (coupes à 45, 55, 80, 100, 110 et 150 m du nœud), soit 6,5 m d'enrobé, 6,4 m au bout de l'amorce ; centre de l'enrobé 0,8 à 1,2 m au sud-est de l'axe BD TOPO entre 40 et 110 m (recalage sur la banquette du MNT LiDAR HD, 2 m au plus) ; Street View PK+11568_droite (D2 revêtue au-delà du carrefour).",
+        "a_verifier": "Marquage : l'ortho montre des rives blanches discontinues des deux côtés (tirets d'environ 3 m tous les 6,5-7 m) et une axiale très effacée ; 12 ne sait peindre qu'une axiale discontinue et des rives continues : rien n'est peint (axiale null, rives false) en attendant le choix du directeur."
+      }
+    ]
+  },
+  "grands_carrefours_routes": []
+}

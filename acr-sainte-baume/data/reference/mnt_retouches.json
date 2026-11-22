@@ -1,0 +1,57 @@
+{
+ "methode": "cellules du MNT LiDAR HD 50 cm à plus de 8 cm de la médiane 5x5, remplacées par cette médiane, dans ces rectangles (Lambert-93) ; original gardé en mnt_lidarhd_50cm.original.tif",
+ "boites": [
+  {
+   "pk_partie1": [
+    4148,
+    4160
+   ],
+   "l93": [
+    916386.8,
+    6249129.5,
+    916401.8,
+    6249152.9
+   ],
+   "cellules_corrigees": 115
+  },
+  {
+   "pk_partie1": [
+    7372,
+    7390
+   ],
+   "l93": [
+    916564.1,
+    6249960.3,
+    916586.5,
+    6249986.9
+   ],
+   "cellules_corrigees": 378
+  },
+  {
+   "pk": [
+    7366,
+    7398
+   ],
+   "l93": [
+    916561.0,
+    6249952.6,
+    916591.7,
+    6249990.6
+   ],
+   "cellules_corrigees": 682
+  },
+  {
+   "pk": [
+    12040,
+    12070
+   ],
+   "l93": [
+    917101.0,
+    6251555.3,
+    917143.0,
+    6251567.7
+   ],
+   "cellules_corrigees": 231
+  }
+ ]
+}

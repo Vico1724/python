@@ -1,0 +1,332 @@
+{
+  "date": "2026-11-19",
+  "paires_lues": 85,
+  "ecarts": [
+    {
+      "pk": 1200,
+      "cote": "gauche",
+      "categorie": "sol",
+      "gravite": 1,
+      "constat": "Grande aire gravillonnée (stationnement, panneau, voiture) devant et à gauche sur la photo ; le modèle n'a que du terrain et un virage marqué.",
+      "cause_probable": "Aire non reprise dans aires_et_pistes.json ou aplanissement MNT absent."
+    },
+    {
+      "pk": 1800,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Parapet bas maçonné continu sur la droite (côté vallon) sur la photo ; rien dans le modèle, le terrain tombe directement.",
+      "cause_probable": "Parapet non relevé dans ouvrages_parapets.json sur ce tronçon."
+    },
+    {
+      "pk": 2200,
+      "cote": "gauche",
+      "categorie": "roche",
+      "gravite": 2,
+      "constat": "Paroi calcaire blanche haute au ras de la chaussée à gauche sur la photo ; le modèle n'a qu'un talus de terrain lisse.",
+      "cause_probable": "Tronçon absent de parois_rocheuses.json (détection de pente insuffisante)."
+    },
+    {
+      "pk": 2600,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Long mur gris uni en pied de talus à droite dans le modèle ; la photo montre des affleurements rocheux et un accotement herbeux, sans mur.",
+      "cause_probable": "Mur de soutènement placé à tort (ou roche rendue comme mur) ; à remplacer par une paroi rocheuse basse."
+    },
+    {
+      "pk": 3400,
+      "cote": "gauche",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Muret / parapet continu le long de la rive gauche dans le modèle ; la photo montre un accotement herbeux et des buissons, sans muret.",
+      "cause_probable": "Parapet en trop (prolongement ou mauvais côté dans ouvrages_parapets.json)."
+    },
+    {
+      "pk": 3800,
+      "cote": "droite",
+      "categorie": "roche",
+      "gravite": 1,
+      "constat": "Bancs rocheux clairs continus en pied de talus droit dans le modèle ; la photo montre un talus surtout terreux et végétalisé, la roche est plus haut.",
+      "cause_probable": "Paroi trop basse ou trop étendue dans parois_rocheuses.json."
+    },
+    {
+      "pk": 4200,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Glissière continue sur poteaux à droite dans le modèle ; aucune glissière visible sur la photo (accotement herbeux) ; à gauche large accotement gravillonné.",
+      "cause_probable": "Glissière en trop ou décalée en PK dans glissieres.json."
+    },
+    {
+      "pk": 4400,
+      "cote": "gauche",
+      "categorie": "roche",
+      "gravite": 2,
+      "constat": "Paroi rocheuse gauche en retrait derrière une large bande de terrain dans le modèle ; sur la photo la paroi borde directement la chaussée avec un muret / caniveau béton à son pied ; à droite large aire gravillonnée.",
+      "cause_probable": "Décalage latéral de la paroi (offset), muret de pied non modélisé."
+    },
+    {
+      "pk": 4600,
+      "cote": "chaussee",
+      "categorie": "chaussee",
+      "gravite": 1,
+      "constat": "Le modèle montre une courbe à gauche à une centaine de mètres ; la photo (21 m plus loin) montre une longue ligne droite. À vérifier sur l'orthophoto.",
+      "cause_probable": "Lissage du tracé ou cap de la photo décalé."
+    },
+    {
+      "pk": 4800,
+      "cote": "gauche",
+      "categorie": "sol",
+      "gravite": 1,
+      "constat": "Aire gravillonnée et barrière verte d'accès à une piste à gauche sur la photo ; rien dans le modèle.",
+      "cause_probable": "Aire / départ de piste non repris (aires_et_pistes.json, mobilier)."
+    },
+    {
+      "pk": 5000,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 3,
+      "constat": "Mur gris massif (environ 1 m de haut, épais, extrémité en biseau) à l'intérieur du virage à droite, au ras de la rive ; la photo ne montre qu'une bordure blanche basse et de l'herbe. Obstacle à la corde, très visible.",
+      "cause_probable": "Bordure ou parapet mal typé, hauteur par défaut appliquée ; à remplacer par une bordure basse."
+    },
+    {
+      "pk": 5200,
+      "cote": "chaussee",
+      "categorie": "marquage",
+      "gravite": 2,
+      "constat": "Tronçon PK 4800 à 5600 : axiale discontinue dans le modèle ; les photos (5019, 5213, 5421, 5624) ne montrent pas d'axiale, seulement une rive par endroits.",
+      "cause_probable": "Marquage par défaut (T1 supposé norme) conservé là où la vidéo n'a pas été lue finement."
+    },
+    {
+      "pk": 5200,
+      "cote": "chaussee",
+      "categorie": "chaussee",
+      "gravite": 2,
+      "constat": "Le modèle part en virage serré à gauche ; la photo (13 m plus loin) montre la chaussée partant vers la droite, talus rocheux en face. Sens ou position du virage à vérifier sur l'orthophoto (gravité 3 si confirmé).",
+      "cause_probable": "Tracé local faux ou cap de la photo décalé dans l'épingle."
+    },
+    {
+      "pk": 5400,
+      "cote": "droite",
+      "categorie": "roche",
+      "gravite": 1,
+      "constat": "Falaise rocheuse haute et continue à droite dans le modèle ; la photo montre un talus bas terreux avec quelques blocs.",
+      "cause_probable": "Paroi rocheuse trop haute ou mal placée."
+    },
+    {
+      "pk": 5600,
+      "cote": "droite",
+      "categorie": "roche",
+      "gravite": 2,
+      "constat": "Masse rocheuse à l'intérieur d'un virage à droite dans le modèle ; la photo montre une route presque droite, accotement herbeux bas à droite et talus terreux à gauche.",
+      "cause_probable": "Paroi du mauvais côté ou tracé trop courbé."
+    },
+    {
+      "pk": 6200,
+      "cote": "gauche",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Grand mur de soutènement en pierres maçonnées le long de la rive gauche sur la photo ; le modèle n'a qu'un talus de terrain.",
+      "cause_probable": "Mur de soutènement non relevé (ouvrages_parapets.json ne traite que les parapets)."
+    },
+    {
+      "pk": 6600,
+      "cote": "chaussee",
+      "categorie": "chaussee",
+      "gravite": 2,
+      "constat": "La photo montre une chaussée étroite sans axiale ; le modèle a deux voies avec axiale et rives.",
+      "cause_probable": "Largeur et marquage par défaut ; à relever sur l'orthophoto."
+    },
+    {
+      "pk": 7000,
+      "cote": "chaussee",
+      "categorie": "marquage",
+      "gravite": 1,
+      "constat": "Pas d'axiale visible sur la photo, chaussée étroite ; axiale dans le modèle.",
+      "cause_probable": "Marquage par défaut."
+    },
+    {
+      "pk": 7800,
+      "cote": "gauche",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Parapet gauche du modèle court (s'arrête après quelques mètres) ; sur la photo le parapet bas continue loin le long du virage.",
+      "cause_probable": "Longueur du parapet sous-estimée dans ouvrages_parapets.json."
+    },
+    {
+      "pk": 8000,
+      "cote": "droite",
+      "categorie": "roche",
+      "gravite": 2,
+      "constat": "Affleurement rocheux et blocs au ras de la chaussée à droite sur la photo ; talus de terrain lisse dans le modèle.",
+      "cause_probable": "Paroi absente de parois_rocheuses.json sur ce tronçon."
+    },
+    {
+      "pk": 8600,
+      "cote": "gauche",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Parapet continu à gauche dès le premier plan dans le modèle ; la photo montre un bord herbeux et une aire élargie, sans parapet proche.",
+      "cause_probable": "Parapet commencé trop tôt ; à vérifier (photo 20 m plus loin)."
+    },
+    {
+      "pk": 9400,
+      "cote": "droite",
+      "categorie": "roche",
+      "gravite": 1,
+      "constat": "Talus rocheux blanc bas à droite sur la photo ; talus de terrain uni dans le modèle.",
+      "cause_probable": "Paroi basse non détectée."
+    },
+    {
+      "pk": 10800,
+      "cote": "chaussee",
+      "categorie": "chaussee",
+      "gravite": 2,
+      "constat": "La photo montre une chaussée étroite sans marquage ; le modèle a deux voies avec axiale et rives.",
+      "cause_probable": "Largeur et marquage par défaut avant le carrefour D2 / D45A ; à relever."
+    },
+    {
+      "pk": 11000,
+      "cote": "chaussee",
+      "categorie": "chaussee",
+      "gravite": 2,
+      "constat": "Même constat : chaussée réelle étroite sans marquage, modèle à deux voies avec axiale.",
+      "cause_probable": "Largeur et marquage par défaut."
+    },
+    {
+      "pk": 13800,
+      "cote": "les deux",
+      "categorie": "objet",
+      "gravite": 1,
+      "constat": "Deux blocs gris de part et d'autre de la chaussée au loin dans le modèle ; rien de visible sur la photo.",
+      "cause_probable": "Têtes de parapet ou petit ouvrage parasites."
+    },
+    {
+      "pk": 14000,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Mur haut continu au ras de la rive droite dans le modèle ; la photo montre un accotement herbeux, le parapet ne commence que plus loin (visible à PK 14200).",
+      "cause_probable": "PK de début du parapet trop tôt."
+    },
+    {
+      "pk": 14200,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 1,
+      "constat": "Parapet droit nettement plus haut dans le modèle (environ 1,2 m) que le parapet réel en pierre (environ 0,6 m).",
+      "cause_probable": "Hauteur de parapet surestimée."
+    },
+    {
+      "pk": 15000,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Parapet de l'épingle trop haut dans le modèle, il masque la sortie du virage ; parapet réel bas en pierre.",
+      "cause_probable": "Hauteur de parapet surestimée."
+    },
+    {
+      "pk": 15200,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Parapet droit avec un pli en zigzag (géométrie déchirée) au milieu ; petit bloc gris isolé au bord gauche. Réel : parapet bas continu.",
+      "cause_probable": "Raccord de segments de parapet mal calculé dans le virage."
+    },
+    {
+      "pk": 15400,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Parapet épais à extrémité carrée abrupte au ras de la chaussée à l'intérieur du virage ; réel : parapet bas.",
+      "cause_probable": "Extrémité sans biseau et hauteur surestimée."
+    },
+    {
+      "pk": 15600,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Décrochement entre deux segments du parapet droit (renfoncement puis face tournée vers le trafic) ; réel : parapet continu bas.",
+      "cause_probable": "Raccord de segments de parapet mal calculé (risque d'accroche)."
+    },
+    {
+      "pk": 15800,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "Bloc de mur massif commençant au ras de la rive droite ; la photo montre un accotement herbeux et un parapet bas qui commence plus loin.",
+      "cause_probable": "PK de début et hauteur du parapet faux."
+    },
+    {
+      "pk": 16400,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 2,
+      "constat": "La photo montre un parapet bas en pierre continu depuis le premier plan à droite ; le modèle ne l'a qu'au loin.",
+      "cause_probable": "PK de début du parapet trop tardif."
+    },
+    {
+      "pk": 16600,
+      "cote": "droite",
+      "categorie": "ouvrage",
+      "gravite": 1,
+      "constat": "Pied du mur droit déchiqueté / décroché sur la partie proche ; mur plus haut que le parapet réel.",
+      "cause_probable": "Raccord au terrain et hauteur."
+    }
+  ],
+  "conformes": [
+    0,
+    200,
+    400,
+    600,
+    800,
+    1000,
+    1400,
+    1600,
+    2000,
+    2400,
+    2800,
+    3000,
+    3200,
+    3600,
+    4000,
+    5800,
+    6000,
+    6400,
+    6800,
+    7200,
+    7400,
+    7600,
+    8200,
+    8400,
+    8800,
+    9000,
+    9200,
+    9600,
+    9800,
+    10000,
+    10200,
+    10400,
+    10600,
+    11200,
+    11400,
+    11600,
+    11800,
+    12000,
+    12200,
+    12400,
+    12600,
+    12800,
+    13000,
+    13200,
+    13400,
+    13600,
+    14400,
+    14600,
+    14800,
+    16000,
+    16200,
+    16800
+  ]
+}

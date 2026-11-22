@@ -1,0 +1,29 @@
+{
+ "_prolongements": "routes fermées prolongées en enrobé au-delà d'une fermeture, par nom de carrefour de carrefours_annexes.json (12). Absent : aucune.",
+ "prolongements": {
+  "D2 / D45A": [
+   {
+    "nom": "D2 vers Plan-d'Aups, fermée à la course",
+    "troncons_bd_topo": [
+     "TRONROUT0000000040933762",
+     "TRONROUT0000000040933766"
+    ],
+    "depart_l93": [
+     917522.6,
+     6251524.7
+    ],
+    "longueur_m": 140.0,
+    "largeur_m": 6.5,
+    "largeur_depart_m": 6.4,
+    "raccord_m": 20.0,
+    "recalage_max_m": 2.0,
+    "marquage": {
+     "axiale": null,
+     "rives": false
+    },
+    "source": "BD TOPO (tronçons TRONROUT0000000040933762, 65 m, puis TRONROUT0000000040933766, 147 m, D2 « RTE DE LA SAINTE BAUME », largeur 6,5 m) ; départ au nœud BD TOPO de la bouche (917522,6 ; 6251524,7), 3,5 m avant le bout de l'amorce de carrefours_annexes.json, où l'axe BD TOPO est au milieu de l'enrobé (3,2 m de chaque bord) ; largeurs mesurées sur l'ortho 20 cm : 6,0-6,2 m entre les rives discontinues (coupes à 45, 55, 80, 100, 110 et 150 m du nœud), soit 6,5 m d'enrobé, 6,4 m au bout de l'amorce ; centre de l'enrobé 0,8 à 1,2 m au sud-est de l'axe BD TOPO entre 40 et 110 m (recalage sur la banquette du MNT LiDAR HD, 2 m au plus) ; Street View PK+11568_droite (D2 revêtue au-delà du carrefour).",
+    "a_verifier": "Marquage : l'ortho montre des rives blanches discontinues des deux côtés (tirets d'environ 3 m tous les 6,5-7 m) et une axiale très effacée ; 12 ne sait peindre qu'une axiale discontinue et des rives continues : rien n'est peint (axiale null, rives false) en attendant le choix du directeur."
+   }
+  ]
+ }
+}

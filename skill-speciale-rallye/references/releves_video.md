@@ -40,8 +40,9 @@ Planches : `24_planches_parois.py` (une image tous les 6 m sur un intervalle de 
 
 ## 4. Street View
 
-- Navigateur intégré, Google Maps en Street View aux coordonnées tirées du tracé ; noter pour chaque capture le PK, la direction du regard et la date de prise de vue affichée.
-- À prendre : 200 m avant le départ et le départ lui-même (bâtiments, murs, parkings, barrières, panneaux), 100 m autour de l'arrivée et du point stop, chaque carrefour de la spéciale ; ailleurs seulement pour lever un doute de relevé vidéo.
+- Les images sont téléchargées par `scripts/releve_streetview.py` (SKILL.md, étape 4) : l'agent ne navigue pas, il lit les planches (`planche_<zone>_<n>.jpg`) et `index.json` du dossier `<id>_streetview/`, qui donnent pour chaque image le PK, le regard (avant, gauche, droite, arrière dans le sens de la course), le cap, la date de prise de vue et la distance entre la prise de vue et le point voulu.
+- Une image prise à plus de 15 m du point voulu situe mal un objet : confiance au plus « moyenne », et recouper sur une seconde vue.
+- Les images Panoramax issues d'un panorama à 360° sont des découpes de 90° : les bords sont un peu déformés, et les lignes droites près des bords ne donnent pas de hauteur fiable.
 - Fichier cible : `zone_depart.json` (`captures` avec `position_pk_m`, `regard`, `montre` ; `objets` ; `sol` ; `constructions` avec `polygone_l93` lu sur l'ortho, hauteurs, toitures, enduits ; `a_verifier`).
 - **Teintes** : mesurer la couleur moyenne d'un enduit ou d'un mur au soleil et à l'ombre sur la capture (valeurs RVB consignées), pour régler les matériaux `MI_<court>_Enduit_*`.
 - Les captures restent hors du dépôt et ne vont jamais dans le mod.

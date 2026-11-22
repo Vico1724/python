@@ -1,38 +1,78 @@
 {
-  "_lisez_moi": "Gabarit de speciales/<id>/speciale.json. Proposé le 17/11/2026, lu par aucun script tant que les généralisations (references/generalisations.md § 2) ne sont pas faites. Valeurs d'exemple : celles du Grand Caunet.",
+  "_lisez_moi": "Gabarit de speciale.json, lu par scripts/creer_speciale.py (17/11/2026). Valeurs d'exemple : celles du Grand Caunet ; avec ce fichier tel quel, creer_speciale.py --essai doit rendre « scripts identiques à la source : oui ». Les rubriques commençant par _ sont des commentaires. Facultatives : lieu, es, saison, routes_ouvrages, grands_carrefours_routes, zone_depart, prolongements, carrefour_pose_a_part_pk, pk_arrivee_m, pk_essai, grilles, nom_unreal, videos, streetview, controles.",
+
   "id": "grand_caunet",
   "id_stage_ir": "grand_caunet_rally_01_route_0",
   "nom": "Le Grand Caunet",
-  "nom_court": "GC",
+  "lieu": "Bouches-du-Rhône, France",
   "rallye": "Sainte-Baume Rallye",
+  "_rallye_menu": "rallye propre au menu (docs/19_rallye_propre.md du Grand Caunet) : nom du lieu, texte de présentation (défaut : écrit d'après les autres champs), image du logo (défaut : plaque officielle si Sainte-Baume Rallye, sinon plaque écrite au nom du rallye), PK de la photo aérienne du fond (défaut : milieu).",
+  "rallye_menu": "Sainte Baume Rallye",
+  "presentation_rallye": null,
+  "logo_rallye": null,
+  "pk_fond_rallye_m": 4080,
   "annee": 2026,
-  "es": "7 et 10",
+  "es": "7, 10",
   "revetement": "asphalte",
   "saison": "automne",
+
   "routes_bd_topo": ["D3D", "D1", "D3"],
-  "points_officiels": "data/reference/es_grand_caunet_2026_officiel.json",
-  "lignes": "data/reference/lignes_es.json",
+  "_routes_ouvrages": "routes de la spéciale de part et d'autre de pk_limite_m, pour les parapets par défaut (11) ; pont pris pour les figures de contrôle de 11. Une seule route : avant = apres.",
+  "routes_ouvrages": {"avant": "D3D", "apres": "D1", "pk_limite_m": 3650, "pk_pont_modele_m": 1661},
+  "_grands_carrefours_routes": "routes dont le débouché est un grand carrefour (07 y ignore les bords sur ±30 m au lieu de la valeur courante).",
+  "grands_carrefours_routes": ["D1"],
+
   "intermediaires_chrono": ["INTER2", "INTER6"],
   "longueur_menu_km": 6.738,
+  "pk_arrivee_m": 6736,
   "emprise_lonlat": [5.610, 43.225, 5.685, 43.268],
+  "_grilles": "facultatif : calculées sous l'emprise si absentes. Données ici pour que le Grand Caunet reste identique.",
+  "grilles": {"grille0": [913500.0, 6240500.0], "loin0": [880000, 6210000], "origine_locale": [900000.0, 6240000.0]},
+
+  "_zone_depart": "aires de gravier du départ (15b) et terrains aplanis (aplanissements.py, notes des emprises d'aires_et_pistes.json). Absent : rien de particulier au départ.",
+  "zone_depart": {
+    "fenetre_l93": [916950.0, 6240930.0, 917070.0, 6241070.0],
+    "voies_l93": [[[917031.0, 6240972.5], [917013.0, 6240974.0], [916995.0, 6240975.0], [916993.5, 6240990.0], [917004.0, 6240997.5]],
+                  [[917011.5, 6240999.5], [917004.0, 6240990.0], [917001.0, 6240978.0]]],
+    "aplanir_notes": ["parking du Grand Caunet", "accès nord du parking"]
+  },
+  "_prolongements": "routes fermées prolongées en enrobé au-delà d'une fermeture, par nom de carrefour de carrefours_annexes.json (12). Absent : aucune.",
+  "prolongements": {
+    "Lion d'Or": [{
+      "nom": "D1 vers le nord (Cuges-les-Pins, Gémenos), fermée à la course",
+      "troncons_bd_topo": ["TRONROUT0000000040974099", "TRONROUT0000002276309350"],
+      "depart_l93": [916732.0, 6243597.0],
+      "longueur_m": 140.0, "largeur_m": 5.5, "largeur_depart_m": 7.0, "raccord_m": 30.0,
+      "recalage_max_m": 2.0, "marquage": {"axiale": [3.0, 10.0], "rives": true},
+      "source": "BD TOPO ; banquette de la route dans le MNT LiDAR HD 50 cm ; reconnaissance PK 3620-3650"
+    }]
+  },
+  "_carrefour_pose_a_part_pk": "intervalle de PK dont les objets sont posés d'après un plan de carrefour et ne sont pas recalés sur la reconnaissance (25). null : aucun.",
+  "carrefour_pose_a_part_pk": [3600.0, 3712.0],
+
+  "_pk_essai": "PK des constructions partielles E3 / E4 (200 m autour d'un pont) et de la figure des détails de chaussée (16).",
+  "pk_essai": {"e3": 1653, "e4": [1600, 1800], "figure_chaussee": [2100, 2400]},
+
   "videos": {
     "reconnaissance": "../reconnaissance/reconnaissance_es_le_grand_caunet.mp4",
     "course": null
   },
-  "streetview": "speciales/grand_caunet/streetview/",
+  "streetview": "streetview/",
   "options": {
     "personnages": true,
     "officiels": true,
-    "parc_assistance": {"actif": true, "pk_m": -47.0, "vers_la_gauche_m": 3.0, "rayon_m": 8.0},
+    "_parc_assistance": "actif : tente de la voiture posée sur l'objet de zone_depart.json dont le genre est « emprise » (09) ; false : pas de parc.",
+    "parc_assistance": {"actif": true, "emprise": "parking"},
     "noms_au_menu": true,
     "ciel_local": true,
     "asphalte": true,
     "humidite_niveau": 0.0,
-    "meteo": "MonteCarlo"
+    "_meteo": "tirage du temps et météo de la variante (Alsace = été, depuis le build 23 ; MonteCarlo = hiver, gel, neige) et température d'air de référence de la spéciale (docs/18 du Grand Caunet).",
+    "meteo": "Alsace",
+    "temperature_reference_c": 30.0
   },
   "controles": {
-    "pk_apercus": [0, 1650, 2200, 3080, 3640, 4080, 5530, 6500, 6720],
-    "pk_essai_e4": [1600, 1800]
+    "pk_apercus": [0, 1650, 2200, 3080, 3640, 4080, 5530, 6500, 6720]
   },
-  "hote": "hote_hafren_south.json"
+  "hote": "Hafren South 1/2"
 }

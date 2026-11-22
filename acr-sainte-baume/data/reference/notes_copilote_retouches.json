@@ -1,0 +1,15 @@
+{
+  "description": "Retouches manuelles des notes du copilote, appliquées par scripts/09_export_stage_ir.py par-dessus les notes calculées d'après la courbure de l'axe. Un virage est repéré par son PK (pk_m, en mètres depuis la ligne de départ) et son sens, jamais par son numéro d'appel : est retenu le virage calculé de même sens dont l'étendue [début, fin], élargie de tolerance_pk_m, contient pk_m (le plus proche s'il y en a plusieurs). Une retouche qui ne trouve pas son virage est signalée et n'est pas appliquée. À modifier à la main : ajouter, retirer ou changer une ligne, puis relancer 09.",
+  "tolerance_pk_m": 30,
+  "actions_possibles": {
+    "supprimer": "retire la note du virage (fausse note, simple inflexion)",
+    "forcer": "impose la sévérité (\"6\" à \"1\", \"square\", \"hairpin\") et/ou le libellé",
+    "modificateur": "ajoute un modificateur que le jeu sait dire ; seul \"dont_cut\" (ne pas couper) passe par leur constructeur",
+    "annoter": "ajoute un libellé (« long », « sur pont »...) que le jeu ne sait pas dire : gardé dans stage.json, sans effet sur l'audio",
+    "ajouter_virage": "ajoute un virage absent du calcul (pk_debut, pk_fin, sens, sévérité)",
+    "danger": "danger à annoncer ; exprimable seulement s'il se ramène à un modificateur d'un virage (categorie ne_pas_couper) ; sinon gardé dans stage.json, pacenotes.dangers_non_exprimables"
+  },
+  "source_par_defaut": "relevé vidéo du 11/11/2026 (data/reference/releve_video.json, notes_copilote ; docs/08_releve_video.md)",
+  "retouches": [],
+  "note": "SQUELETTE créé par creer_speciale.py le 18/11/2026 pour La Sainte Baume : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : "
+}

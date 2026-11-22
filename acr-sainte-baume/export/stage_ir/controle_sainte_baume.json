@@ -1,0 +1,131 @@
+{
+  "repere": {
+    "determinant": 1.0,
+    "y_axe_min_max_m": [
+      263.72,
+      731.48
+    ]
+  },
+  "distances": {
+    "croissantes": true,
+    "pas_min_m": 0.57,
+    "pas_median_m": 6.02,
+    "pas_max_m": 10.13
+  },
+  "longueur_competitive": {
+    "length_m": 16973.07,
+    "distance_finish_moins_start": 16973.07,
+    "polyligne_portes_3d_m": 16963.74,
+    "pk_arrivee_plan_m": 16949.8
+  },
+  "gauche_droite": {
+    "portes": 2431,
+    "droite_du_cote_cross_f_Y": 2431,
+    "gauche_du_cote_oppose": 2431,
+    "demi_largeur_droite_min_m": 1.99,
+    "demi_largeur_gauche_min_m": 1.93,
+    "width_coherente": true
+  },
+  "notes_sens_vs_geometrie": {
+    "virages": 195,
+    "coherents": 195
+  },
+  "sol_sous_portes": {
+    "portes": 2431,
+    "sans_sol": 0,
+    "max_abs_dy_m": 0.0,
+    "moyenne_abs_dy_m": 0.0,
+    "hors_ponts": {
+      "portes": 2416,
+      "max_abs_dy_m": 0.0
+    }
+  },
+  "sol_le_long_de_l_axe_tous_les_m": {
+    "echantillons": 19091,
+    "sans_sol": 0,
+    "max_abs_dy_a_la_corde_m": 0.084
+  },
+  "sol_aux_bords_95pct": {
+    "points": 4862,
+    "sans_sol": 2,
+    "max_abs_dy_m": 0.003,
+    "p99_abs_dy_m": 0.0
+  },
+  "sol_5m_au_dela_des_bords": {
+    "points": 4862,
+    "sans_sol": 0
+  },
+  "sol_30cm_au_dela_des_bords": {
+    "points": 4862,
+    "sans_sol": 0
+  },
+  "collision": {
+    "triangles": 2115230,
+    "par_code": {
+      "TSD+": 70297,
+      "DBK+": 209787,
+      "GRS+": 1835146
+    },
+    "ccw_vu_du_dessus": 1.0,
+    "triangles_annonces_dans_stage_json": 2115230
+  },
+  "obstacles": {
+    "instances": 10215,
+    "gabarits": 11,
+    "formes": {
+      "box": 7716,
+      "cylinder": 2499
+    },
+    "parois": {
+      "PM_WallRock": 3736,
+      "PM_WallConcrete": 3776,
+      "PM_WallMetalGuardrail": 377,
+      "PM_WallWoodTreeTrunks": 2313,
+      "PM_WallWoodPole": 12,
+      "PM_WallCloth": 1
+    },
+    "parois_absentes_du_catalogue": [],
+    "penetration_max_dans_la_chaussee_m": 0.219,
+    "intrusions_plus_de_30_cm": 0,
+    "sommets_source_hors_paves_max_m": 0.001,
+    "retires_sur_la_chaussee": 0,
+    "objects_collision_triangles": 162564
+  },
+  "annexes": {
+    "points_testes": 85,
+    "sans_sol": 0,
+    "code_du_sol_le_plus_haut": {
+      "TSD+": 56,
+      "GRS+": 29
+    },
+    "terrain_plus_de_2_cm_au_dessus": 29,
+    "terrain_au_dessus_max_m": 0.0
+  },
+  "erreurs": [],
+  "notes_brouillon": {
+    "virages_calcules": 195,
+    "virages_annonces": 195,
+    "retouches_appliquees": 0,
+    "retouches_non_appliquees": [],
+    "dangers_non_exprimables": 0,
+    "ne_pas_couper": 0,
+    "par_severite": {
+      "5": 30,
+      "4": 44,
+      "3": 43,
+      "hairpin": 20,
+      "6": 19,
+      "2": 30,
+      "1": 8,
+      "square": 1
+    },
+    "appels": 113,
+    "jetons": 249,
+    "avance_lecture_m": 80.0
+  },
+  "fichiers_mo": {
+    "collision.glb": 39.04,
+    "objects_collision.glb": 3.17,
+    "stage.json": 5.34
+  }
+}

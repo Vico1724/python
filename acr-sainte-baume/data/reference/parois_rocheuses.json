@@ -1,0 +1,3046 @@
+{
+ "note": "SQUELETTE créé par creer_speciale.py le 18/11/2026 pour La Sainte Baume : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Parois et talus rocheux du bord de route, RELUS le 13/11/2026 sur des planches de la vidéo de reconnaissance (une vue tous les 6 m, scripts/24_planches_parois.py ; relevé brut dans data/reference/releve_parois_v2/). Chaque emprise est lue au PK où la roche arrive à hauteur de la voiture, puis ramenée au PK réel par scripts/calage_reco.py. Pourquoi cette relecture : en jeu (quatrième version), des parois étaient décalées de 20 à 40 m, deux fois trop hautes, ou posées là où il n'y a qu'un talus de terre ou de rocaille. L'ancienne liste est gardée sous parois_avant_la_relecture. decalage_m = distance du bord de chaussée au pied ; hauteur_m = au-dessus de la chaussée.",
+ "genres": {
+  "lite": "roche en place, front continu et raide : maillage de roche (16_paquet_unreal.py)",
+  "eboulis": "rocaille : talus incliné de pierres, de roche brisée et de terre ; pas de maillage, le sol y est peint en pierraille (15b_sols_du_jeu.py) et semé de pierres calcaires (16_paquet_unreal.py)",
+  "blocs": "blocs de roche en place, front massif, blocs plus gros (16_paquet_unreal.py, ROCHE['genres']['blocs'])"
+ },
+ "parois": [
+  {
+   "pk_debut_m": -157.4,
+   "pk_fin_m": -80.4,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    4.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "blanc à blanc crème au soleil, gris-vert à l'ombre",
+   "confiance": "bonne",
+   "source": "zone_depart.json (inventaire du 18/11/2026, Street View, PK du projet)",
+   "detail": "Talus rocheux taillé dans le calcaire blanc (strates penchées), côté gauche de la route d'approche ; ce n'est pas un parapet ni un mur"
+  },
+  {
+   "pk_debut_m": -50.4,
+   "pk_fin_m": 32.6,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    5.0,
+    5.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris-brun sombre à l'ombre, blocs blancs par endroits",
+   "confiance": "bonne",
+   "source": "zone_depart.json (inventaire du 18/11/2026, Street View, PK du projet)",
+   "detail": "Talus rocheux en strates calcaires, côté gauche, dominant la glissière de béton ; ce n'est pas un parapet"
+  },
+  {
+   "pk_debut_m": 216.0,
+   "pk_fin_m": 262.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire clair",
+   "pk_planche_m": [
+    216,
+    262
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 216-262",
+   "detail": "paroi calcaire claire litée, 2 à 3 m, au ras de la chaussée en entrée d'épingle"
+  },
+  {
+   "pk_debut_m": 262.0,
+   "pk_fin_m": 340.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    3.0,
+    5.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "brun roux",
+   "pk_planche_m": [
+    262,
+    340
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 262-340",
+   "detail": "paroi rocheuse brune et rousse, 3 à 5 m, très raide et au ras de la chaussée (corde de l'épingle gauche du PK 312, confirmé Street View PK 300)"
+  },
+  {
+   "pk_debut_m": 340.0,
+   "pk_fin_m": 372.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    3.0,
+    5.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris-brun",
+   "pk_planche_m": [
+    340,
+    372
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 340-372",
+   "detail": "paroi calcaire litée, 3 à 5 m, au ras puis en retrait de 1 m"
+  },
+  {
+   "pk_debut_m": 360.0,
+   "pk_fin_m": 510.0,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "calcaire clair",
+   "pk_planche_m": [
+    360,
+    500
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 360-500 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux calcaire clair 2 à 4 m à 1 m du bord, à l'intérieur des virages à droite"
+  },
+  {
+   "pk_debut_m": 510.0,
+   "pk_fin_m": 710.0,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    5.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "brun rose",
+   "pk_planche_m": [
+    504,
+    700
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 504-700 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi calcaire brun-rose, 2 à 5 m, raide, proche du bord dans les virages à droite (très haute vers PK 648-700)",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 720.0,
+   "pk_fin_m": 1040.0,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun",
+   "pk_planche_m": [
+    720,
+    1030
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 720-1030 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux calcaire brun 1 à 3 m en retrait de 1 à 2 m, garrigue (plus haut vers PK 825-870)"
+  },
+  {
+   "pk_debut_m": 1214.0,
+   "pk_fin_m": 1345.0,
+   "cote": "gauche",
+   "decalage_m": 0.7,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "roux",
+   "pk_planche_m": [
+    1214,
+    1345
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 1214-1345",
+   "detail": "paroi rocheuse rousse litée, 2 à 4 m, au ras ou à 1 m du bord"
+  },
+  {
+   "pk_debut_m": 1345.0,
+   "pk_fin_m": 1580.0,
+   "cote": "gauche",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun rose",
+   "pk_planche_m": [
+    1340,
+    1580
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 1340-1580",
+   "detail": "talus rocheux brun-rose bas à moyen, 1 à 3 m (rocher saillant vers PK 1512-1530), 1 à 1,5 m du bord",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 1580.0,
+   "pk_fin_m": 1700.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris rose",
+   "pk_planche_m": [
+    1575,
+    1700
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 1575-1700",
+   "detail": "paroi grise et rose litée, 1 à 4 m, au ras ou à 1 m (la plus haute vers PK 1620-1700)",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 1764.0,
+   "pk_fin_m": 1800.0,
+   "cote": "gauche",
+   "decalage_m": 0.7,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "rouge orange",
+   "pk_planche_m": [
+    1764,
+    1800
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 1764-1800",
+   "detail": "paroi rocheuse rouge-orange, 2 à 4 m, raide, à 0,5-1 m"
+  },
+  {
+   "pk_debut_m": 1800.0,
+   "pk_fin_m": 2160.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.5,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun rouge",
+   "pk_planche_m": [
+    1800,
+    2160
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 1800-2160",
+   "detail": "talus rocheux brun-rouge lité, 1,5 à 3 m, continu à 0,5-1,5 m du bord (plus bas vers PK 2016-2060)"
+  },
+  {
+   "pk_debut_m": 2160.0,
+   "pk_fin_m": 2250.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    3.0,
+    6.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "blanc calcaire",
+   "confiance": "bonne",
+   "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 2209 ; MNT/MNS LiDAR HD 50 cm (le terrain monte de 3 à 4 m dès 1 à 3 m de la rive, 7 à 9 m à 6 m, de 2160 à 2250)",
+   "detail": "paroi calcaire blanche haute au ras de la chaussée, à la suite du talus brun-rouge 1800-2160",
+   "revue_v3": "ajoutée (écart PK 2200 gauche, gravité 2)"
+  },
+  {
+   "pk_debut_m": 2526.0,
+   "pk_fin_m": 2600.0,
+   "cote": "droite",
+   "decalage_m": 4.0,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun gris",
+   "pk_planche_m": [
+    2526,
+    2590
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 2526-2590 ; PK de fin +10 m (côté droit)",
+   "detail": "affleurement et talus rocheux brun-gris, 2 à 4 m, en retrait de 3 à 5 m derrière un accotement d'herbe"
+  },
+  {
+   "pk_debut_m": 2600.0,
+   "pk_fin_m": 2665.0,
+   "cote": "droite",
+   "decalage_m": 2.5,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire clair, gris-blanc",
+   "confiance": "moyenne",
+   "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 2604 avant, 2627 et 2656 droite ; ortho 20 cm ; MNT/MNS LiDAR HD 50 cm (talus qui monte de 3 à 8 m entre 3 et 6 m de la rive)",
+   "detail": "affleurements calcaires clairs à l'extérieur de l'épingle gauche du PK 2650, derrière un accotement d'herbe et de gravier de 2 à 3 m (à la place du muret béton retiré)",
+   "revue_v3": "ajoutée (écart PK 2600 droite : mur gris remplacé par la roche)"
+  },
+  {
+   "pk_debut_m": 2964.0,
+   "pk_fin_m": 3110.0,
+   "cote": "droite",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "brun clair",
+   "pk_planche_m": [
+    2964,
+    3100
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 2964-3100 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux calcaire brun clair 2 à 4 m, raide, à 1-2 m du bord, route en balcon"
+  },
+  {
+   "pk_debut_m": 3110.0,
+   "pk_fin_m": 3210.0,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun",
+   "pk_planche_m": [
+    3100,
+    3200
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 3100-3200 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux bas brun 1 à 2 m, garrigue",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 3276.0,
+   "pk_fin_m": 3290.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun gris",
+   "pk_planche_m": [
+    3276,
+    3290
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 3276-3290",
+   "detail": "rocher et talus de terre brun-gris 1 à 2 m au ras de la chaussée à la sortie de l'épingle"
+  },
+  {
+   "pk_debut_m": 3288.0,
+   "pk_fin_m": 3355.0,
+   "cote": "droite",
+   "decalage_m": 2.0,
+   "hauteur_m": [
+    1.5,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun",
+   "pk_planche_m": [
+    3288,
+    3345
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 3288-3345 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux brun, 2 à 3 m, à 2 m du bord, avec garrigue"
+  },
+  {
+   "pk_debut_m": 3355.0,
+   "pk_fin_m": 3400.0,
+   "cote": "droite",
+   "decalage_m": 2.5,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun",
+   "pk_planche_m": [
+    3345,
+    3390
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 3345-3390 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux brun 1 à 3 m en retrait de 2 à 3 m",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 3426.0,
+   "pk_fin_m": 3510.0,
+   "cote": "droite",
+   "decalage_m": 2.0,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun ocre",
+   "pk_planche_m": [
+    3426,
+    3500
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 3426-3500 ; PK de fin +10 m (côté droit)",
+   "detail": "talus de marnes et de schistes brun-ocre litées, 2 à 4 m, à l'intérieur de l'épingle droite"
+  },
+  {
+   "pk_debut_m": 3545.0,
+   "pk_fin_m": 3615.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun roux",
+   "pk_planche_m": [
+    3545,
+    3615
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 3545-3615",
+   "detail": "talus rocheux brun-roux 2 à 3 m, garrigue, au ras puis en retrait de 1,5 m"
+  },
+  {
+   "pk_debut_m": 3765.0,
+   "pk_fin_m": 3870.0,
+   "cote": "droite",
+   "decalage_m": 2.0,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun",
+   "pk_planche_m": [
+    3765,
+    3860
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 3765-3860 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux brun et marneux 2 à 4 m, garrigue"
+  },
+  {
+   "pk_debut_m": 3925.0,
+   "pk_fin_m": 4000.0,
+   "cote": "droite",
+   "decalage_m": 2.0,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun clair",
+   "pk_planche_m": [
+    3925,
+    3990
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 3925-3990 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux brun clair et garrigue, 1 à 3 m"
+  },
+  {
+   "pk_debut_m": 3990.0,
+   "pk_fin_m": 4110.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun rouge",
+   "pk_planche_m": [
+    3990,
+    4110
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 3990-4110",
+   "detail": "talus de terre rouge-brun et de roche, 1 à 2 m, à 0,5-1 m"
+  },
+  {
+   "pk_debut_m": 4140.0,
+   "pk_fin_m": 4160.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "brun rose",
+   "pk_planche_m": [
+    4140,
+    4160
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 4140-4160",
+   "detail": "talus rocheux brun-rose, 2 à 3 m, à 0,5 m, à l'intérieur de l'épingle gauche du PK 4150"
+  },
+  {
+   "pk_debut_m": 4380.0,
+   "pk_fin_m": 4455.0,
+   "cote": "gauche",
+   "decalage_m": 0.6,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun ocre",
+   "pk_planche_m": [
+    4350,
+    4420
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 4350-4420",
+   "detail": "talus de marnes et de roches litées brun-ocre, 2 à 4 m, derrière le muret puis à 1 m du bord",
+   "avant_revue_v3": {
+    "pk_debut_m": 4350.0,
+    "pk_fin_m": 4420.0,
+    "cote": "gauche",
+    "decalage_m": 1.0,
+    "hauteur_m": [
+     2.0,
+     4.0
+    ],
+    "genre": "lite",
+    "raide": false,
+    "couleur": "brun ocre",
+    "pk_planche_m": [
+     4350,
+     4420
+    ],
+    "confiance": "moyenne",
+    "source": "vidéo de course 14/11/2026, partie_1, planche PK 4350-4420",
+    "detail": "talus de marnes et de roches litées brun-ocre, 2 à 4 m, derrière le muret puis à 1 m du bord"
+   },
+   "revue_v3": "début reculé de 4350 à 4380 (rive au-dessus d'un vide entre 4340 et 4370 : pas de roche) et fin portée à 4455 ; décalage ramené de 1,0 à 0,6 m (paroi au bord, muret béton à son pied)",
+   "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 4421 ; MNT/MNS LiDAR HD 50 cm (le terrain monte dès 0,5 m de la rive de 4388 à 4450 ; vide à gauche de 4340 à 4364)",
+   "confiance_revue_v3": "bonne"
+  },
+  {
+   "pk_debut_m": 4455.0,
+   "pk_fin_m": 4500.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun roux",
+   "pk_planche_m": [
+    4392,
+    4500
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 4392-4500",
+   "detail": "talus rocheux brun-roux et garrigue, 1 à 3 m, à 1 m du bord (affleurements stratifiés)",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)",
+   "avant_revue_v3": {
+    "pk_debut_m": 4420.0,
+    "pk_fin_m": 4500.0,
+    "cote": "gauche",
+    "decalage_m": 1.0,
+    "hauteur_m": [
+     1.0,
+     3.0
+    ],
+    "genre": "lite",
+    "raide": false,
+    "couleur": "brun roux",
+    "pk_planche_m": [
+     4392,
+     4500
+    ],
+    "confiance": "moyenne",
+    "source": "vidéo de course 14/11/2026, partie_1, planche PK 4392-4500",
+    "detail": "talus rocheux brun-roux et garrigue, 1 à 3 m, à 1 m du bord (affleurements stratifiés)",
+    "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+   },
+   "revue_v3": "début reculé de 4420 à 4455 (la partie 4420-4455 est reprise par la paroi précédente, au bord)",
+   "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 4421 ; MNT/MNS LiDAR HD 50 cm",
+   "confiance_revue_v3": "moyenne"
+  },
+  {
+   "pk_debut_m": 4608.0,
+   "pk_fin_m": 4730.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun ocre",
+   "pk_planche_m": [
+    4608,
+    4730
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 4608-4730",
+   "detail": "talus de terre et de pierres brun-ocre, 1 à 2 m, à 1 m du bord, garrigue"
+  },
+  {
+   "pk_debut_m": 4820.0,
+   "pk_fin_m": 4865.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "calcaire clair",
+   "pk_planche_m": [
+    4820,
+    4865
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 4820-4865",
+   "detail": "affleurements de calcaire clair stratifié, 1 à 2 m, et bordure rose à la rive (PK 4842-4860)"
+  },
+  {
+   "pk_debut_m": 4865.0,
+   "pk_fin_m": 4945.0,
+   "cote": "gauche",
+   "decalage_m": 0.6,
+   "hauteur_m": [
+    3.0,
+    5.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "brun gris",
+   "pk_planche_m": [
+    4862,
+    4945
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 4862-4945",
+   "detail": "paroi rocheuse stratifiée brun-gris, 3 à 5 m, raide, au ras de la chaussée (0,5 à 1 m)",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 4945.0,
+   "pk_fin_m": 5010.0,
+   "cote": "gauche",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun",
+   "pk_planche_m": [
+    4945,
+    5010
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 4945-5010",
+   "detail": "paroi rocheuse stratifiée brune, 2 à 3 m, en retrait de 1 à 2 m"
+  },
+  {
+   "pk_debut_m": 5010.0,
+   "pk_fin_m": 5130.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "brun ocre",
+   "pk_planche_m": [
+    5010,
+    5130
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 5010-5130",
+   "detail": "paroi rocheuse stratifiée brun-ocre, 2 à 4 m, au ras ou à 1 m, avec un bourrelet rose à la rive"
+  },
+  {
+   "pk_debut_m": 5160.0,
+   "pk_fin_m": 5185.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "calcaire clair",
+   "pk_planche_m": [
+    5160,
+    5185
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 5160-5185",
+   "detail": "talus rocheux calcaire clair, 1 à 3 m, avec une petite plaque jaune et blanche au pied vers PK 5172"
+  },
+  {
+   "pk_debut_m": 5195.0,
+   "pk_fin_m": 5215.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris beige",
+   "pk_planche_m": [
+    5195,
+    5215
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 5195-5215",
+   "detail": "talus rocheux calcaire gris-beige, 2 à 3 m, au ras à l'intérieur de l'épingle gauche"
+  },
+  {
+   "pk_debut_m": 5214.0,
+   "pk_fin_m": 5270.0,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun",
+   "pk_planche_m": [
+    5214,
+    5260
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 5214-5260 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux brun et garrigue, 2 à 3 m, à 1-2 m du bord"
+  },
+  {
+   "pk_debut_m": 5270.0,
+   "pk_fin_m": 5355.0,
+   "cote": "droite",
+   "decalage_m": 0.7,
+   "hauteur_m": [
+    2.0,
+    5.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "brun rouge",
+   "pk_planche_m": [
+    5256,
+    5345
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 5256-5345 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi rocheuse stratifiée brun-rouge, 3 à 5 m, raide, au ras ou à 1 m, dans le versant ; mur de soutènement en pierres sèches de 1 à 2 m vers PK 5270-5290",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 5355.0,
+   "pk_fin_m": 5450.0,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun rouge",
+   "pk_planche_m": [
+    5346,
+    5440
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 5346-5440 ; PK de fin +10 m (côté droit)",
+   "detail": "banc rocheux stratifié brun-rouge, 2 à 4 m, à 1 m, avec murs de pierres sèches dans le talus (PK 5418-5430)",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 5450.0,
+   "pk_fin_m": 5480.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "brun ocre",
+   "pk_planche_m": [
+    5436,
+    5470
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 5436-5470 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi rocheuse brun-ocre, 2 à 3 m, au ras puis en retrait de 1 m",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 5480.0,
+   "pk_fin_m": 5555.0,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun clair",
+   "pk_planche_m": [
+    5470,
+    5545
+   ],
+   "confiance": "faible",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 5470-5545 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux brun clair 1 à 3 m et garrigue, avec un tas de pierres ou de terre ocre au bord extérieur de l'épingle (PK 5472-5532)",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 5656.0,
+   "pk_fin_m": 5800.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "brun rose",
+   "pk_planche_m": [
+    5656,
+    5800
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 5656-5800",
+   "detail": "talus rocheux brun-rose et rocaille, 2 à 4 m, à 0,5-1,5 m du bord (affleurement rouge vers PK 5700-5720)"
+  },
+  {
+   "pk_debut_m": 5800.0,
+   "pk_fin_m": 5870.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    3.0,
+    6.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "rouge orange",
+   "pk_planche_m": [
+    5796,
+    5870
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 5796-5870",
+   "detail": "paroi rocheuse rouge-orange, 3 à 6 m, raide, au ras de la chaussée (contrefort rocheux, grosse masse à gauche devant)",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 5870.0,
+   "pk_fin_m": 5930.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    3.0,
+    5.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "ocre",
+   "pk_planche_m": [
+    5796,
+    5930
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 5796-5930",
+   "detail": "paroi de calcaire ocre lité, 3 à 5 m, au ras de la chaussée dans le virage",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 5940.0,
+   "pk_fin_m": 6070.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "brun",
+   "pk_planche_m": [
+    5940,
+    6070
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 5940-6070",
+   "detail": "talus rocheux brun-roux de 1 à 3 m, rocailles et buissons au sommet"
+  },
+  {
+   "pk_debut_m": 6084.0,
+   "pk_fin_m": 6150.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "blocs",
+   "raide": false,
+   "couleur": "beige",
+   "pk_planche_m": [
+    6084,
+    6150
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 6084-6150",
+   "detail": "talus de blocs et d'éboulis calcaires beiges, 2 à 4 m"
+  },
+  {
+   "pk_debut_m": 6156.0,
+   "pk_fin_m": 6182.0,
+   "cote": "gauche",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "brun-orangé",
+   "pk_planche_m": [
+    6156,
+    6260
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 6156-6260",
+   "detail": "talus rocheux lité brun-orangé de 2 à 3 m, aspect de pierre sèche vers 6210-6220",
+   "avant_revue_v3": {
+    "pk_debut_m": 6156.0,
+    "pk_fin_m": 6260.0,
+    "cote": "gauche",
+    "decalage_m": 1.2,
+    "hauteur_m": [
+     2.0,
+     3.0
+    ],
+    "genre": "lite",
+    "raide": true,
+    "couleur": "brun-orangé",
+    "pk_planche_m": [
+     6156,
+     6260
+    ],
+    "confiance": "moyenne",
+    "source": "vidéo de course 14/11/2026, partie_2, planche PK 6156-6260",
+    "detail": "talus rocheux lité brun-orangé de 2 à 3 m, aspect de pierre sèche vers 6210-6220"
+   },
+   "revue_v3": "fin ramenée de 6260 à 6182 : de 6182 à 6250 c'est un mur de soutènement maçonné, posé dans ouvrages_parapets.json",
+   "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 6216 ; vidéo de course 14/11/2026 (figures/course) planches 6186-6228 ; MNT/MNS LiDAR HD 50 cm",
+   "confiance_revue_v3": "bonne"
+  },
+  {
+   "pk_debut_m": 6768.0,
+   "pk_fin_m": 6850.0,
+   "cote": "droite",
+   "decalage_m": 2.5,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "blocs",
+   "raide": false,
+   "couleur": "blanc-gris",
+   "pk_planche_m": [
+    6768,
+    6840
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 6768-6840 ; PK de fin +10 m (côté droit)",
+   "detail": "talus de calcaire blanc et lapiaz de 1 à 2 m, garrigue au sommet"
+  },
+  {
+   "pk_debut_m": 6876.0,
+   "pk_fin_m": 7030.0,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "brun-rouge",
+   "pk_planche_m": [
+    6876,
+    7020
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 6876-7020 ; PK de fin +10 m (côté droit)",
+   "detail": "talus de terre brun-rouge et pierres, 1 à 3 m, au ras de la chaussée"
+  },
+  {
+   "pk_debut_m": 7030.0,
+   "pk_fin_m": 7100.0,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "brun",
+   "pk_planche_m": [
+    7020,
+    7090
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 7020-7090 ; PK de fin +10 m (côté droit)",
+   "detail": "talus de terre et de rocaille, 1 à 2 m",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 7100.0,
+   "pk_fin_m": 7175.0,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    4.0,
+    8.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "ocre",
+   "pk_planche_m": [
+    7086,
+    7165
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 7086-7165 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi de calcaire taillé brun-ocre, 4 à 8 m, presque verticale",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 7190.0,
+   "pk_fin_m": 7350.0,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    3.0,
+    8.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "ocre-orangé",
+   "pk_planche_m": [
+    7190,
+    7340
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 7190-7340 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi de calcaire lité ocre-orangé, 3 à 8 m, haute dans le virage à droite (PK 7270-7340)"
+  },
+  {
+   "pk_debut_m": 7350.0,
+   "pk_fin_m": 7490.0,
+   "cote": "droite",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "gris-brun",
+   "pk_planche_m": [
+    7344,
+    7480
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 7344-7480 ; PK de fin +10 m (côté droit)",
+   "detail": "talus de calcaire lité gris-brun, 2 à 4 m, garrigue au sommet",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 7570.0,
+   "pk_fin_m": 7750.0,
+   "cote": "droite",
+   "decalage_m": 2.0,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "gris-beige",
+   "pk_planche_m": [
+    7570,
+    7740
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 7570-7740 ; PK de fin +10 m (côté droit)",
+   "detail": "talus de rocaille et de garrigue 1 à 3 m"
+  },
+  {
+   "pk_debut_m": 7750.0,
+   "pk_fin_m": 7978.7,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    5.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "beige-gris",
+   "pk_planche_m": [
+    7740,
+    7970
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 7740-7970 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi calcaire beige, 2 à 5 m, continue",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 7979.0,
+   "pk_fin_m": 8016.0,
+   "cote": "droite",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    1.5,
+    2.5
+   ],
+   "genre": "blocs",
+   "raide": false,
+   "couleur": "calcaire gris clair",
+   "confiance": "moyenne",
+   "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 7985 droite et 7995 avant ; MNT/MNS LiDAR HD 50 cm (le terrain monte de 2 à 3 m dans les 2 à 3 m de la rive de 7976 à 8012)",
+   "detail": "bancs et blocs calcaires au ras de la chaussée à droite, à la suite de la paroi beige 7750-7978,7",
+   "revue_v3": "ajoutée (écart PK 8000 droite, gravité 2)"
+  },
+  {
+   "pk_debut_m": 8169.3,
+   "pk_fin_m": 8465.1,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "gris clair",
+   "pk_planche_m": [
+    8172,
+    8460
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 8172-8460 ; PK de fin +10 m (côté droit)",
+   "detail": "talus de calcaire clair et lapiaz, 1 à 4 m, garrigue au sommet"
+  },
+  {
+   "pk_debut_m": 8526.3,
+   "pk_fin_m": 8760.4,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    4.0,
+    15.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris-rouille",
+   "pk_planche_m": [
+    8532,
+    8760
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 8532-8760 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi de calcaire lité gris et rouille, 4 à 15 m, verticale par endroits"
+  },
+  {
+   "pk_debut_m": 8760.4,
+   "pk_fin_m": 9026.0,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    5.0,
+    20.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris-ocre",
+   "pk_planche_m": [
+    8760,
+    9030
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 8760-9030 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi de calcaire fracturé gris-ocre, 5 à 20 m, qui domine la route",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 9252.3,
+   "pk_fin_m": 9321.1,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    5.0,
+    10.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "brun",
+   "pk_planche_m": [
+    9270,
+    9330
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 9270-9330 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi de calcaire fracturé brun, 5 à 10 m, au ras de la route"
+  },
+  {
+   "pk_debut_m": 9553.3,
+   "pk_fin_m": 9685.1,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    4.0,
+    10.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "ocre",
+   "pk_planche_m": [
+    9576,
+    9700
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 9576-9700 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi de calcaire ocre en blocs, 4 à 10 m, très proche"
+  },
+  {
+   "pk_debut_m": 9685.1,
+   "pk_fin_m": 9970.4,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    5.0,
+    15.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris",
+   "pk_planche_m": [
+    9700,
+    9990
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 9700-9990 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi de calcaire gris stratifié de 5 à 15 m, très proche de la chaussée",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 9970.4,
+   "pk_fin_m": 10245.8,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    5.0,
+    15.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris-ocre",
+   "pk_planche_m": [
+    9990,
+    10270
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 9990-10270 ; PK de fin +10 m (côté droit)",
+   "detail": "parois de calcaire gris et ocre, 5 à 15 m, dans une succession d'épingles",
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+  },
+  {
+   "pk_debut_m": 10255.6,
+   "pk_fin_m": 10290.0,
+   "cote": "droite",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "gris",
+   "pk_planche_m": [
+    10290,
+    10315
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 10290-10315 ; PK de fin +10 m (côté droit)",
+   "detail": "talus rocheux bas gris, 2 à 4 m"
+  },
+  {
+   "pk_debut_m": 10356.0,
+   "pk_fin_m": 10444.8,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    3.0,
+    6.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris",
+   "pk_planche_m": [
+    10392,
+    10470
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 10392-10470 ; PK de fin +10 m (côté droit)",
+   "detail": "paroi de calcaire lité gris, 3 à 6 m, dans l'épingle"
+  },
+  {
+   "pk_debut_m": 10444.8,
+   "pk_fin_m": 10747.6,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    3.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "brun",
+   "pk_planche_m": [
+    10480,
+    10770
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 10480-10770 ; PK de fin +10 m (côté droit)",
+   "detail": "talus de terre et de rocaille brun-gris, 1 à 3 m, pins au sommet"
+  },
+  {
+   "pk_debut_m": 11070.5,
+   "pk_fin_m": 11252.1,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "gris-beige",
+   "pk_planche_m": [
+    11100,
+    11270
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 11100-11270 ; PK de fin +10 m (côté droit)",
+   "detail": "talus bas de terre et de rocaille, 1 à 2 m, pins au sommet"
+  },
+  {
+   "pk_debut_m": 11714.0,
+   "pk_fin_m": 11772.4,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris clair",
+   "pk_planche_m": [
+    11748,
+    11810
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 11748-11810",
+   "detail": "talus rocheux clair taillé, calcaire lité"
+  },
+  {
+   "pk_debut_m": 11838.3,
+   "pk_fin_m": 11868.5,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.5,
+    2.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "beige",
+   "pk_planche_m": [
+    11880,
+    11912
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 11880-11912",
+   "detail": "talus rocheux lité bas"
+  },
+  {
+   "pk_debut_m": 11904.3,
+   "pk_fin_m": 11915.6,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.5,
+    2.5
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "gris",
+   "pk_planche_m": [
+    11950,
+    11962
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 11950-11962",
+   "detail": "talus rocheux lité"
+  },
+  {
+   "pk_debut_m": 12364.0,
+   "pk_fin_m": 12450.6,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "rouge-orange",
+   "pk_planche_m": [
+    12438,
+    12530
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 12438-12530",
+   "detail": "talus de terre rouge/orangée érodé"
+  },
+  {
+   "pk_debut_m": 12618.3,
+   "pk_fin_m": 12667.3,
+   "cote": "gauche",
+   "decalage_m": 3.0,
+   "hauteur_m": [
+    1.5,
+    3.0
+   ],
+   "genre": "blocs",
+   "raide": false,
+   "couleur": "gris",
+   "pk_planche_m": [
+    12708,
+    12760
+   ],
+   "confiance": "faible",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 12708-12760",
+   "detail": "gros blocs calcaires gris au-dessus de l'accotement"
+  },
+  {
+   "pk_debut_m": 13098.1,
+   "pk_fin_m": 13220.6,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.5,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "gris",
+   "pk_planche_m": [
+    13194,
+    13290
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 13194-13290",
+   "detail": "paroi calcaire grise stratifiée"
+  },
+  {
+   "pk_debut_m": 13220.6,
+   "pk_fin_m": 13361.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris",
+   "pk_planche_m": [
+    13290,
+    13400
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 13290-13400",
+   "detail": "paroi calcaire grise, haute et raide vers 13356-13400"
+  },
+  {
+   "pk_debut_m": 13366.1,
+   "pk_fin_m": 13488.6,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.5,
+    2.5
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "gris-beige",
+   "pk_planche_m": [
+    13404,
+    13500
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 13404-13500",
+   "detail": "talus pierreux / mur de pierre sèche possible, calcaire lité"
+  },
+  {
+   "pk_debut_m": 13899.1,
+   "pk_fin_m": 13962.8,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    3.0,
+    6.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "gris-blanc",
+   "pk_planche_m": [
+    13842,
+    13930
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 13842-13930",
+   "detail": "paroi rocheuse calcaire gris-blanc, raide"
+  },
+  {
+   "pk_debut_m": 13962.8,
+   "pk_fin_m": 14013.5,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "blanc-gris",
+   "pk_planche_m": [
+    13930,
+    14000
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 13930-14000",
+   "detail": "paroi calcaire blanche stratifiée"
+  },
+  {
+   "pk_debut_m": 14152.6,
+   "pk_fin_m": 14250.3,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    3.0,
+    5.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "blanc-gris",
+   "pk_planche_m": [
+    14148,
+    14250
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 14148-14250",
+   "detail": "paroi rocheuse calcaire blanche, lité, raide"
+  },
+  {
+   "pk_debut_m": 14256.0,
+   "pk_fin_m": 14288.6,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris",
+   "pk_planche_m": [
+    14256,
+    14290
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 14256-14290",
+   "detail": "paroi calcaire lité gris, 3 m"
+  },
+  {
+   "pk_debut_m": 14290.5,
+   "pk_fin_m": 14331.7,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "beige",
+   "pk_planche_m": [
+    14292,
+    14335
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 14292-14335",
+   "detail": "talus rocheux lité beige"
+  },
+  {
+   "pk_debut_m": 14342.2,
+   "pk_fin_m": 14374.8,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    2.5
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "gris clair",
+   "pk_planche_m": [
+    14346,
+    14380
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 14346-14380",
+   "detail": "talus rocheux clair"
+  },
+  {
+   "pk_debut_m": 14405.4,
+   "pk_fin_m": 14441.8,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "rouge-orange",
+   "pk_planche_m": [
+    14412,
+    14450
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 14412-14450",
+   "detail": "talus rocheux rouge-orangé"
+  },
+  {
+   "pk_debut_m": 15133.0,
+   "pk_fin_m": 15186.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    3.0,
+    6.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "gris-brun",
+   "pk_planche_m": [
+    15138,
+    15190
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15138-15190",
+   "detail": "paroi rocheuse calcaire grise à brune, raide, très proche"
+  },
+  {
+   "pk_debut_m": 15224.7,
+   "pk_fin_m": 15293.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.5,
+    3.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "gris",
+   "pk_planche_m": [
+    15228,
+    15295
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15228-15295",
+   "detail": "paroi rocheuse calcaire grise, blocs"
+  },
+  {
+   "pk_debut_m": 15456.0,
+   "pk_fin_m": 15480.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "gris-brun",
+   "pk_planche_m": [
+    15456,
+    15480
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15456-15480",
+   "detail": "paroi rocheuse calcaire gris-brun, raide, très proche"
+  },
+  {
+   "pk_debut_m": 15522.0,
+   "pk_fin_m": 15550.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "gris",
+   "pk_planche_m": [
+    15522,
+    15550
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15522-15550",
+   "detail": "affleurement de blocs calcaires gris, 2-3 m"
+  },
+  {
+   "pk_debut_m": 15552.0,
+   "pk_fin_m": 15600.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    4.0,
+    6.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "gris-brun",
+   "pk_planche_m": [
+    15552,
+    15600
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15552-15600",
+   "detail": "falaise calcaire gris-brun, blocs et lités, très près de la chaussée"
+  },
+  {
+   "pk_debut_m": 15600.0,
+   "pk_fin_m": 15660.0,
+   "cote": "gauche",
+   "decalage_m": 2.0,
+   "hauteur_m": [
+    2.0,
+    5.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris",
+   "pk_planche_m": [
+    15600,
+    15660
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15600-15660",
+   "detail": "paroi rocheuse calcaire avec garrigue au-dessus (lacet)"
+  },
+  {
+   "pk_debut_m": 15660.0,
+   "pk_fin_m": 15749.7,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    3.0,
+    5.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "beige-gris",
+   "pk_planche_m": [
+    15660,
+    15750
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15660-15750",
+   "detail": "paroi rocheuse calcaire beige-gris stratifiée, raide, très proche"
+  },
+  {
+   "pk_debut_m": 15785.5,
+   "pk_fin_m": 15871.2,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.5,
+    2.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "beige-rose",
+   "pk_planche_m": [
+    15786,
+    15872
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15786-15872",
+   "detail": "talus rocheux calcaire clair avec terre rose, bas"
+  },
+  {
+   "pk_debut_m": 16413.1,
+   "pk_fin_m": 16446.9,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.5,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "beige",
+   "pk_planche_m": [
+    16416,
+    16450
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 16416-16450",
+   "detail": "talus rocheux beige lité, 1,5 à 3 m"
+  },
+  {
+   "pk_debut_m": 16446.9,
+   "pk_fin_m": 16486.8,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "blanc-beige",
+   "pk_planche_m": [
+    16450,
+    16490
+   ],
+   "confiance": "moyenne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 16450-16490",
+   "detail": "paroi / lapiaz calcaire clair de 2-3 m"
+  },
+  {
+   "pk_debut_m": 16586.4,
+   "pk_fin_m": 16730.8,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    4.0,
+    6.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris-beige rosé",
+   "pk_planche_m": [
+    16590,
+    16735
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 16590-16735",
+   "detail": "falaise calcaire gris-beige à rosée, lité, raide, au ras de la chaussée"
+  },
+  {
+   "pk_debut_m": 16731.8,
+   "pk_fin_m": 16825.4,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    3.0,
+    5.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "gris",
+   "pk_planche_m": [
+    16736,
+    16830
+   ],
+   "confiance": "bonne",
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 16736-16830",
+   "detail": "paroi rocheuse calcaire grise, raide, 3-5 m"
+  },
+  {
+   "pk_debut_m": 16852.0,
+   "pk_fin_m": 16884.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    3.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "gris sombre au soleil rasant (strates), blanc crème pour les éboulis",
+   "confiance": "moyenne",
+   "source": "zone_depart.json (inventaire du 18/11/2026, Street View, PK du projet)",
+   "detail": "Talus rocheux calcaire (strates grises) et éboulis clairs à gauche, au début de la descente d'arrivée ; ce n'est pas un parapet ni un mur"
+  },
+  {
+   "pk_debut_m": 16884.0,
+   "pk_fin_m": 17050.1,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    2.0,
+    2.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun-vert, pierres blanches par endroits",
+   "confiance": "moyenne",
+   "source": "zone_depart.json (inventaire du 18/11/2026, Street View, PK du projet)",
+   "detail": "Talus de terre et de pierres couvert de buissons et d'herbe sèche, côté gauche, de la fin de la roche jusqu'après le ralentisseur ; ce n'est pas un mur"
+  },
+  {
+   "pk_debut_m": 17250.0,
+   "pk_fin_m": 17300.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    2.5,
+    2.5
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "brun-orangé (buissons), gris pâle (roche)",
+   "confiance": "moyenne",
+   "source": "zone_depart.json (inventaire du 18/11/2026, Street View, PK du projet)",
+   "detail": "Talus rocheux et buissonneux à droite avant le point stop, avec des affleurements calcaires ; ce n'est pas un mur"
+  },
+  {
+   "pk_debut_m": 17316.0,
+   "pk_fin_m": 17345.0,
+   "cote": "droite",
+   "decalage_m": 5.2,
+   "hauteur_m": [
+    3.0,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": false,
+   "couleur": "beige gris (cailloux), vert sombre",
+   "confiance": "moyenne",
+   "source": "zone_depart.json (inventaire du 18/11/2026, Street View, PK du projet)",
+   "detail": "Talus de terre et de pierres couvert de garrigue et de pins derrière la dalle, avec une bande de cailloux en pied"
+  },
+  {
+   "pk_debut_m": 38.6,
+   "pk_fin_m": 210.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 7.5 m (max 14.0 m) à 47°, couvert à 35 % par les parois relevées ; roche nue 0.41"
+  },
+  {
+   "pk_debut_m": 1706.0,
+   "pk_fin_m": 1750.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 15.7 m (max 29.1 m) à 53°, couvert à 4 % par les parois relevées ; roche nue 0.54"
+  },
+  {
+   "pk_debut_m": 2256.0,
+   "pk_fin_m": 2384.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 6.9 m (max 12.4 m) à 46°, couvert à 50 % par les parois relevées ; roche nue 0.64"
+  },
+  {
+   "pk_debut_m": 2504.0,
+   "pk_fin_m": 2520.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.2 m (max 5.0 m) à 40°, couvert à 45 % par les parois relevées ; roche nue 0.58"
+  },
+  {
+   "pk_debut_m": 2671.0,
+   "pk_fin_m": 2700.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 6.9 m (max 7.7 m) à 46°, couvert à 17 % par les parois relevées ; roche nue 0.99"
+  },
+  {
+   "pk_debut_m": 2736.0,
+   "pk_fin_m": 2776.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.7 m (max 5.8 m) à 45°, couvert à 0 % par les parois relevées ; roche nue 0.53"
+  },
+  {
+   "pk_debut_m": 2808.0,
+   "pk_fin_m": 2818.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 5.9 m (max 9.8 m) à 44°, couvert à 0 % par les parois relevées ; roche nue 0.44"
+  },
+  {
+   "pk_debut_m": 2856.0,
+   "pk_fin_m": 2958.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 5.5 m (max 7.7 m) à 43°, couvert à 14 % par les parois relevées ; roche nue 0.54"
+  },
+  {
+   "pk_debut_m": 3192.0,
+   "pk_fin_m": 3214.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.0 m (max 4.4 m) à 39°, couvert à 0 % par les parois relevées ; roche nue 0.96"
+  },
+  {
+   "pk_debut_m": 3456.0,
+   "pk_fin_m": 3539.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 8.2 m (max 13.9 m) à 48°, couvert à 26 % par les parois relevées ; roche nue 0.95"
+  },
+  {
+   "pk_debut_m": 3632.0,
+   "pk_fin_m": 3696.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 6.1 m (max 10.8 m) à 42°, couvert à 0 % par les parois relevées ; roche nue 0.62"
+  },
+  {
+   "pk_debut_m": 4248.0,
+   "pk_fin_m": 4282.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.8 m (max 5.4 m) à 41°, couvert à 0 % par les parois relevées ; roche nue 0.61"
+  },
+  {
+   "pk_debut_m": 4298.0,
+   "pk_fin_m": 4338.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 5.7 m (max 6.7 m) à 45°, couvert à 0 % par les parois relevées ; roche nue 0.50"
+  },
+  {
+   "pk_debut_m": 4572.0,
+   "pk_fin_m": 4602.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 5.6 m (max 7.2 m) à 40°, couvert à 0 % par les parois relevées ; roche nue 0.67"
+  },
+  {
+   "pk_debut_m": 6018.0,
+   "pk_fin_m": 6034.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 3.3 m (max 3.7 m) à 41°, couvert à 0 % par les parois relevées ; roche nue 0.81"
+  },
+  {
+   "pk_debut_m": 6188.0,
+   "pk_fin_m": 6282.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 5.3 m (max 7.5 m) à 48°, couvert à 9 % par les parois relevées ; roche nue 0.57"
+  },
+  {
+   "pk_debut_m": 6292.0,
+   "pk_fin_m": 6308.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 3.0 m (max 3.6 m) à 39°, couvert à 0 % par les parois relevées ; roche nue 0.37"
+  },
+  {
+   "pk_debut_m": 7498.0,
+   "pk_fin_m": 7552.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 3.9 m (max 4.4 m) à 38°, couvert à 0 % par les parois relevées ; roche nue 0.77"
+  },
+  {
+   "pk_debut_m": 7708.0,
+   "pk_fin_m": 7718.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 3.6 m (max 4.6 m) à 41°, couvert à 0 % par les parois relevées ; roche nue 0.96"
+  },
+  {
+   "pk_debut_m": 8072.0,
+   "pk_fin_m": 8094.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 2.8 m (max 3.1 m) à 39°, couvert à 0 % par les parois relevées ; roche nue 0.62"
+  },
+  {
+   "pk_debut_m": 8104.0,
+   "pk_fin_m": 8134.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 2.9 m (max 3.4 m) à 40°, couvert à 0 % par les parois relevées ; roche nue 0.82"
+  },
+  {
+   "pk_debut_m": 9032.0,
+   "pk_fin_m": 9056.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 7.1 m (max 8.3 m) à 44°, couvert à 46 % par les parois relevées ; roche nue 0.97"
+  },
+  {
+   "pk_debut_m": 9066.0,
+   "pk_fin_m": 9106.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.6 m (max 5.6 m) à 46°, couvert à 0 % par les parois relevées ; roche nue 0.92"
+  },
+  {
+   "pk_debut_m": 9148.0,
+   "pk_fin_m": 9246.3,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.3 m (max 7.2 m) à 43°, couvert à 2 % par les parois relevées ; roche nue 0.31"
+  },
+  {
+   "pk_debut_m": 9327.1,
+   "pk_fin_m": 9426.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 6.2 m (max 19.6 m) à 45°, couvert à 34 % par les parois relevées ; roche nue 0.96"
+  },
+  {
+   "pk_debut_m": 9458.0,
+   "pk_fin_m": 9474.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 3.7 m (max 3.9 m) à 40°, couvert à 0 % par les parois relevées ; roche nue 0.25"
+  },
+  {
+   "pk_debut_m": 9508.0,
+   "pk_fin_m": 9528.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.0 m (max 4.6 m) à 40°, couvert à 0 % par les parois relevées ; roche nue 1.00"
+  },
+  {
+   "pk_debut_m": 10450.8,
+   "pk_fin_m": 10472.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.9 m (max 5.3 m) à 43°, couvert à 35 % par les parois relevées ; roche nue 0.98"
+  },
+  {
+   "pk_debut_m": 10484.0,
+   "pk_fin_m": 10568.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.1 m (max 7.3 m) à 44°, couvert à 0 % par les parois relevées ; roche nue 0.77"
+  },
+  {
+   "pk_debut_m": 10628.0,
+   "pk_fin_m": 10652.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 3.4 m (max 4.3 m) à 38°, couvert à 0 % par les parois relevées ; roche nue 0.64"
+  },
+  {
+   "pk_debut_m": 10676.0,
+   "pk_fin_m": 10772.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 5.5 m (max 8.7 m) à 42°, couvert à 0 % par les parois relevées ; roche nue 0.84"
+  },
+  {
+   "pk_debut_m": 11226.0,
+   "pk_fin_m": 11268.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 3.9 m (max 4.8 m) à 40°, couvert à 0 % par les parois relevées ; roche nue 0.92"
+  },
+  {
+   "pk_debut_m": 11778.4,
+   "pk_fin_m": 11804.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 3.3 m (max 6.9 m) à 40°, couvert à 39 % par les parois relevées ; roche nue 0.47"
+  },
+  {
+   "pk_debut_m": 11966.0,
+   "pk_fin_m": 11978.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.1 m (max 4.6 m) à 43°, couvert à 0 % par les parois relevées ; roche nue 0.76"
+  },
+  {
+   "pk_debut_m": 14019.5,
+   "pk_fin_m": 14030.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 6.0 m (max 10.6 m) à 45°, couvert à 59 % par les parois relevées ; roche nue 0.85"
+  },
+  {
+   "pk_debut_m": 15192.0,
+   "pk_fin_m": 15218.7,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.4 m (max 6.1 m) à 45°, couvert à 26 % par les parois relevées ; roche nue 0.83"
+  },
+  {
+   "pk_debut_m": 15758.0,
+   "pk_fin_m": 15776.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 5.3 m (max 8.8 m) à 40°, couvert à 0 % par les parois relevées ; roche nue 0.99"
+  },
+  {
+   "pk_debut_m": 15888.0,
+   "pk_fin_m": 15898.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 3.5 m (max 3.6 m) à 38°, couvert à 0 % par les parois relevées ; roche nue 0.67"
+  },
+  {
+   "pk_debut_m": 16378.0,
+   "pk_fin_m": 16407.1,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.1 m (max 6.3 m) à 42°, couvert à 0 % par les parois relevées ; roche nue 0.89"
+  },
+  {
+   "pk_debut_m": 16492.8,
+   "pk_fin_m": 16528.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc à crème",
+   "confiance": "moyenne",
+   "source": "auto_lidar_cycle2",
+   "detail": "talus LiDAR de 4.6 m (max 8.4 m) à 43°, couvert à 55 % par les parois relevées ; roche nue 0.95"
+  }
+ ],
+ "parois_avant_la_relecture": [],
+ "note_releve_course": "Relevé de la vidéo de course du 14/11/2026 (data/reference/releve_course/partie_1 à 3.json) et inventaire du départ et de l'arrivée (zone_depart.json, Street View, PK du projet). PK convertis en PK du tracé avec la table d'écarts de la consigne (PK de planche gardé dans pk_planche_m) ; +10 m ajoutés au PK de fin des objets du côté droit, qui sortent tôt du champ. Hauteurs et décalages estimés à l'œil. Là où deux parois du même côté se recouvraient, la seconde commence à la fin de la première.",
+ "rochers_non_poses": [
+  {
+   "pk_debut_m": 2736.0,
+   "pk_fin_m": 2780.0,
+   "cote": "droite",
+   "hauteur_m": null,
+   "detail": "affleurements calcaires gris de 1 à 2 m dans la garrigue",
+   "pk_planche_m": [
+    2736,
+    2770
+   ],
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 2736-2770",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 2826.0,
+   "pk_fin_m": 2855.0,
+   "cote": "droite",
+   "hauteur_m": null,
+   "detail": "rochers bruns bas dans la pente de garrigue",
+   "pk_planche_m": [
+    2826,
+    2845
+   ],
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 2826-2845",
+   "confiance": "faible",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 6738.0,
+   "pk_fin_m": 6780.0,
+   "cote": "droite",
+   "hauteur_m": [
+    1.5,
+    3
+   ],
+   "detail": "gros blocs calcaires arrondis de 1,5 à 3 m derrière un talus de pierres",
+   "pk_planche_m": [
+    6738,
+    6770
+   ],
+   "source": "vidéo de course 14/11/2026, partie_2, planche PK 6738-6770",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 11815.7,
+   "pk_fin_m": 11840.2,
+   "cote": "gauche",
+   "hauteur_m": [
+    1,
+    2
+   ],
+   "detail": "affleurement rocheux isolé à l'intérieur du virage",
+   "pk_planche_m": [
+    11856,
+    11882
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 11856-11882",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 12075.7,
+   "pk_fin_m": 12106.8,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.5,
+    1
+   ],
+   "detail": "talus caillouteux bas de calcaire",
+   "pk_planche_m": [
+    12132,
+    12165
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 12132-12165",
+   "confiance": "faible",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 13000.6,
+   "pk_fin_m": 13029.7,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.5,
+    1.5
+   ],
+   "detail": "dalles et rochers calcaires clairs",
+   "pk_planche_m": [
+    13104,
+    13134
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 13104-13134",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 13738.7,
+   "pk_fin_m": 13782.1,
+   "cote": "droite",
+   "hauteur_m": [
+    0.5,
+    1
+   ],
+   "detail": "dalles calcaires claires",
+   "pk_planche_m": [
+    13696,
+    13720
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 13696-13720",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 13815.2,
+   "pk_fin_m": 13843.3,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.3,
+    1
+   ],
+   "detail": "dalles calcaires claires basses",
+   "pk_planche_m": [
+    13756,
+    13778
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 13756-13778",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 14016.4,
+   "pk_fin_m": 14105.0,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.3,
+    1
+   ],
+   "detail": "dalles et talus de calcaire beige clair",
+   "pk_planche_m": [
+    14004,
+    14100
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 14004-14100",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 14766.2,
+   "pk_fin_m": 14788.6,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.3,
+    1
+   ],
+   "detail": "dalles calcaires claires",
+   "pk_planche_m": [
+    14778,
+    14800
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 14778-14800",
+   "confiance": "faible",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 14821.2,
+   "pk_fin_m": 15073.9,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.3,
+    1
+   ],
+   "detail": "lapiaz : dalles et blocs calcaires clairs bas, garrigue",
+   "pk_planche_m": [
+    14832,
+    15080
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 14832-15080",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 15188.0,
+   "pk_fin_m": 15226.8,
+   "cote": "gauche",
+   "hauteur_m": [
+    1,
+    2
+   ],
+   "detail": "talus rocheux bas, blocs gris et garrigue",
+   "pk_planche_m": [
+    15192,
+    15230
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15192-15230",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 15294.0,
+   "pk_fin_m": 15333.8,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.5,
+    1.5
+   ],
+   "detail": "talus rocheux et dalles calcaires claires",
+   "pk_planche_m": [
+    15296,
+    15335
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15296-15335",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 15484.0,
+   "pk_fin_m": 15522.0,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.5,
+    1.5
+   ],
+   "detail": "dalles et blocs calcaires bas, garrigue",
+   "pk_planche_m": [
+    15484,
+    15522
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15484-15522",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 15749.7,
+   "pk_fin_m": 15763.6,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.5,
+    1.5
+   ],
+   "detail": "blocs calcaires bas",
+   "pk_planche_m": [
+    15750,
+    15764
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 15750-15764",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 16359.3,
+   "pk_fin_m": 16373.2,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.3,
+    1
+   ],
+   "detail": "affleurements calcaires clairs",
+   "pk_planche_m": [
+    16362,
+    16376
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 16362-16376",
+   "confiance": "faible",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 16486.8,
+   "pk_fin_m": 16516.6,
+   "cote": "gauche",
+   "hauteur_m": [
+    0.3,
+    1.5
+   ],
+   "detail": "lapiaz calcaire clair, garrigue",
+   "pk_planche_m": [
+    16490,
+    16520
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 16490-16520",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 16520.6,
+   "pk_fin_m": 16586.4,
+   "cote": "gauche",
+   "hauteur_m": [
+    1,
+    3
+   ],
+   "detail": "lapiaz et rochers calcaires clairs",
+   "pk_planche_m": [
+    16524,
+    16590
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 16524-16590",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  },
+  {
+   "pk_debut_m": 17221.0,
+   "pk_fin_m": 17257.0,
+   "cote": "droite",
+   "hauteur_m": [
+    1.5,
+    3
+   ],
+   "detail": "talus rocheux clair beige, 2-3 m",
+   "pk_planche_m": [
+    17226,
+    17252
+   ],
+   "source": "vidéo de course 14/11/2026, partie_3, planche PK 17226-17252",
+   "confiance": "moyenne",
+   "raison": "affleurement ou dalles isolés : ni paroi continue ni talus, rien à poser"
+  }
+ ],
+ "non_poses": [
+  {
+   "pk_debut_m": 4122.0,
+   "pk_fin_m": 4170.0,
+   "cote": "droite",
+   "raison": "genre non précisé par le relevé (ni lite, ni blocs, ni eboulis), confiance faible",
+   "detail": "affleurements et banc rocheux brun horizontal sur la crête, en retrait",
+   "pk_planche_m": [
+    4122,
+    4160
+   ],
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 4122-4160",
+   "confiance": "faible"
+  },
+  {
+   "pk_debut_m": 4210.0,
+   "pk_fin_m": 4320.0,
+   "cote": "droite",
+   "raison": "genre non précisé par le relevé (ni lite, ni blocs, ni eboulis), confiance faible",
+   "detail": "talus d'herbe, de garrigue et de bois haut de 2 à 4 m, sans mur ni glissière",
+   "pk_planche_m": [
+    4210,
+    4310
+   ],
+   "source": "vidéo de course 14/11/2026, partie_1, planche PK 4210-4310",
+   "confiance": "faible"
+  },
+  {
+   "pk_debut_m": 5586.0,
+   "pk_fin_m": 5610.0,
+   "cote": "droite",
+   "raison": "revue v3 : pas de paroi ; talus bas de terre et de garrigue (≤ 1,5 m, pente faible) et accotement herbeux, aucune roche en place au bord",
+   "detail": "talus rocheux brun-beige 1 à 2 m, garrigue",
+   "source": "vidéo de course 14/11/2026 (figures/course) planches 5586-5616 ; MNT/MNS LiDAR HD 50 cm (le terrain monte de 1 à 1,5 m sur 3 à 6 m, sans front) ; Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 5624",
+   "confiance": "moyenne",
+   "avant_revue_v3": {
+    "pk_debut_m": 5586.0,
+    "pk_fin_m": 5610.0,
+    "cote": "droite",
+    "decalage_m": 1.5,
+    "hauteur_m": [
+     1.0,
+     2.0
+    ],
+    "genre": "lite",
+    "raide": false,
+    "couleur": "brun beige",
+    "pk_planche_m": [
+     5586,
+     5600
+    ],
+    "confiance": "faible",
+    "source": "vidéo de course 14/11/2026, partie_1, planche PK 5586-5600 ; PK de fin +10 m (côté droit)",
+    "detail": "talus rocheux brun-beige 1 à 2 m, garrigue"
+   }
+  }
+ ],
+ "note_revue_v3": "Corrigé le 19/11/2026 (revue hors jeu v3 du 19/11/2026 (data/reference/revue_finition_v3.json)) : parois ajoutées à 2160 G, 2600 D, 7979 D ; 4350-4420 G recalée au bord ; 5586-5610 D retirée (non_poses) ; 6156-6260 G raccourcie (mur maçonné). Ancien état dans avant_revue_v3."
+}
