@@ -553,6 +553,13 @@ def controle(dest: Path) -> int:
         if not any(e.get("personnages") for e in (mob.get("commissaires_et_public_non_poses") or {}).get("liste", [])):
             pb.append("mobilier_bord_de_route.json : commissaires_et_public_non_poses.liste sans aucun « personnages » "
                       "(options.personnages demandé ; 10 personnages du jeu à placer, voir mobilier.PERSONNAGES_DU_JEU)")
+    # micro-relief de la chaussée (4_construire.ps1 -Relief, acr-grand-caunet docs/24 § 24.16) : il vient avec pc/scripts
+    # du Grand Caunet ; sans lui, la route physique serait lisse, moins vivante que Munster
+    p4 = dest / "pc" / "scripts" / "4_construire.ps1"
+    if not (dest / "pc" / "scripts" / "rugosite_chaussee.py").exists() or \
+            "rugosite_chaussee.py" not in p4.read_text(encoding="utf-8-sig"):
+        pb.append("micro-relief : pc/scripts/rugosite_chaussee.py absent ou non appelé par 4_construire.ps1 "
+                  "(reprendre ceux du Grand Caunet)")
     vides =[n for n in REF_SQUELETTES if all(not v for k, v in json.loads((ref / n).read_text(encoding="utf-8")).items()
                                                if isinstance(v, list))]
     for p in pb:
