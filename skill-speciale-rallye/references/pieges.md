@@ -126,3 +126,53 @@ Autres pièges rencontrés :
 
 - L'éditeur Unreal se ferme souvent avec le code -1073741819 après avoir écrit le niveau. Ce n'est pas un échec si le rapport de construction existe et si la relecture finit par « RELECTURE CONFORME ».
 
+
+**Niveau trop gros pour la relecture (Sainte Baume, 23/11/2026).**
+
+- Au-delà d'environ 1,1 million d'instances, `acr-ref export-many` ne sait plus écrire le niveau cuit en JSON (`OutOfMemoryException`, limite de 1 Go d'une chaîne .NET), et `relire_decor.py` plantait sans afficher de verdict.
+- Le `relire_decor.py` de la Sainte Baume signale maintenant ce cas, saute les contrôles qui dépendent du niveau et finit par « RELECTURE CONFORME HORS NIVEAU ». Les nombres posés se vérifient alors dans `Saved\<Lieu>\construire_niveau_complet.json` (instances et acteurs égaux au manifeste, aucune alerte).
+- À reporter dans les autres projets avant d'y dépasser ce volume.
+
+**Faces de roche à l'envers (Sainte Baume, cycle 4).**
+
+- Ne jamais retourner les faces d'un maillage de roche une par une selon leur normale : sur une paroi en surplomb ou en creux, on obtient des faces vues de dos, que le jeu ne dessine pas.
+- Orienter chaque paroi d'un seul bloc, d'après la somme des produits scalaires pondérés par l'aire, et poser la texture face par face (projection plane sur 8 directions).
+- Contrôle : `scripts/outils/controle_visibilite_roche.py` (part de pixels de roche vus de dos depuis l'œil du pilote).
+
+**`installer_auto.ps1` en mode ajout.** Passer `-GrandCaunet <chemin de acr-grand-caunet>` : la valeur par défaut, relative au dossier du skill, n'existe pas.
+
+**Roche choisie face par face (Sainte Baume, cycle 5).** Une face raide isolée devient un triangle gris posé sur la pente. Ne garder que des plaques d'un seul tenant : composantes connexes par arêtes, au moins 2 voisines par face, 30 m² au moins sur les talus et 400 m² au moins pour les falaises lointaines (`grandes_plaques`, `16_paquet_unreal.py`).
+
+**Bancs rocheux en feuilles.** Si le dessus d'un banc redescend au terrain derrière l'arête, chaque arête devient une lame mince devant un creux noir. Tenir le replat au niveau de l'arête jusqu'au talus, et empêcher le pied du banc suivant de replonger sous ce replat.
+
+**Dents de scie devant les parapets.** Le trou de la route dans le terrain s'étend à 0,5 m du bord. Sans points du terrain entre ce trou et la grille, le maillage remonte en longs triangles devant le pied des murs. Ajouter des points plats le long de chaque parapet, à 3 cm sous le bord de chaussée (`PARAPET_POINTS_M`, `08_modele_3d.py`).
+
+**Garrigue clairsemée.** Des buissons espacés de 3 m et loin de la route donnent des « buissons ponctuels sur une photo ». La garrigue est un tapis : les semer dès environ 12 m de la route, tous les 1,7 à 2,6 m, avec une hauteur plancher de 0,9 m.
+
+**Automne et taches.** Des feuillus d'automne semés au hasard donnent des versants tachetés d'orange : ne pas en mettre sans référence photo de la saison de l'épreuve.
+
+**Priorité haute sous Windows.** La classe de priorité ne passe pas aux processus enfants. Pour une construction « au maximum des ressources », un surveillant doit relever tout l'arbre de processus en « High » toutes les 30 s.
+
+**Panneaux Willow noirs (Sainte Baume, cycle 6).** Les maillages GroundCover/Willow du jeu sont des panneaux (`Billboard_2K_Mat`, 31 à 58 triangles, un seul LOD) que le jeu rend presque noirs. Un tapis de garrigue fait de ces panneaux donne des pois noirs. Il faut plutôt prendre des arbustes Boxthorn01/02/03 aplatis : échelle horizontale et verticale distinctes, colonne `echelle_z` lue par `construire_niveau.py`. Leurs LOD 2 et 3 n'ont que 8 à 10 triangles (relevé `acr-ref export`), donc on peut en poser des millions.
+
+**Tapis jointif.** Une largeur de touffe égale à 1,25 à 1,55 fois le pas de semis donne un tapis continu. Avec 9 millions de touffes, poser chaque table dès sa lecture dans l'éditeur (`poser_aussitot`), sinon la mémoire de l'éditeur gonfle. Grouper les points avec des clés entières (argsort et split), pas avec des chaînes.
+
+**Murs d'« ouvrages » non aplanis.** Les murs du départ et des entrées de pont rangés dans `ouvrages` doivent aussi recevoir des points plats à leur pied. Un point plat tous les 1 m ne suffit pas : en prendre tous les 25 cm, sur plusieurs rangs, entre le bord et l'arrière du mur.
+
+**Seuil de couvert dans l'image lointaine.** Basculer entre la photo du sol et une couleur de forêt selon un seuil de couvert donne des plaques à bord net. Sous la végétation vue par le LiDAR, poser une seule teinte de sous-bois bruitée, et ne pas mettre de teinte calcaire sur les pentes raides boisées.
+
+**Aperçu hors jeu périmé.** `21_apercu_conducteur.py` lit `terrain_sol.glb`, qui est écrit par l'étape 14 et non par la 08. Pour vérifier une correction de la 08 sans tout refaire : `APERCU_TERRAIN=terrain.glb`.
+
+**Plantes qui s'effacent près de la voiture (Sainte Baume, cycle 7).** Les feuillages SpeedTree du jeu (`M_SpeedTree`, static switch `CameraFadeEnable`) s'effacent entre 6 m et 2 m de la caméra. C'est le cas des pins d'Alep, des érables, des oliviers et des Boxthorn, mais pas des pins noirs, des cyprès ni des herbes. Des plantes au ras de la route disparaissent donc au passage. Le remède est une variante fille du feuillage du jeu qui ne règle que « Camera Fade Start » et « Camera Fade End » (30 et 80 cm), posée sur l'emplacement du feuillage du niveau de détail 0. Le factice du maillage doit avoir les vrais emplacements, et il faut des factices pour `M_SpeedTree` et pour le feuillage. Relevé : `outils/relever_vegetation_jeu.py`.
+
+**Factices des arbres décentrés.** Les arbres SpeedTree ne sont pas centrés sur leur pied : un factice taillé sur (hauteur, largeur) est trop court de 0,5 à 2 m d'un côté. Il faut lui donner les vraies bornes (ExtendedBounds, relevées par acr-ref).
+
+**Distances des niveaux de détail des plantes.** En Ultra, le jeu double les distances des niveaux de détail des plantes (`TreeModelQuality@2`, `foliage.LODDistanceScaleOverride=2`). Un tapis dense reste alors en pleine géométrie jusqu'à environ 90 m. Pour un tapis, régler `InstanceLODDistanceScale` à environ 0,5 : on garde le nombre de touffes, et l'imposteur prend le relais plus tôt.
+
+**Composants d'instances géants.** Un composant d'instances pour toute la spéciale empêche le jeu d'écarter ce qui est hors du champ ou caché derrière le relief (`r.DMOcclusion`). Il faut découper par cases d'environ 500 m à 4 km, en gardant 1 500 instances au moins par composant : sinon on obtient des milliers de petits composants.
+
+**Configuration du jeu.** `acr-ref raw acr/Config/DefaultEngine.ini --out <dossier>` (et `DefaultScalability.ini`) donne les réglages réels : pas de Nanite, de Lumen, de lancer de rayons ni d'ombres virtuelles. Il faut les lire avant de chercher où va le temps d'affichage.
+
+**Ne jamais aplatir une plante du jeu (Sainte Baume, cycle 8).** L'imposteur des arbres et arbustes du jeu (`M_Impostor`, taille tirée d'`ObjectScale`) suppose une échelle uniforme. Une touffe aplatie (échelle verticale plus petite que l'horizontale) est dessinée aplatie de près, mais elle redevient un buisson rond et haut de loin : le versant paraît couvert de loin et se dégarnit en s'approchant. Il faut une échelle uniforme, et choisir le maillage d'après la forme voulue (Boxthorn03, large et bas, rapport hauteur / largeur de 0,51 ; Boxthorn01 et 02, ronds, de 0,9 à 1).
+
+**Durée de la chaîne du décor (Sainte Baume, 26/11/2026).** Vider les dossiers du décor et tout réimporter coûte des heures dès que le décor est riche. Pour la Sainte Baume, il faut 3 h 10 d'éditeur, dont 1 h 43 pour 131 parois, contre 4 min 30 pour 10 M d'instances. La pose doit être incrémentale : garder un maillage ou une texture dont la source a le même SHA-1 et les mêmes réglages d'import (`construire_niveau.py --incremental` de la Sainte Baume, à reporter dans les autres projets). Il faut aussi éviter de reposer un matériau identique sur un maillage gardé : cela le reconstruit.

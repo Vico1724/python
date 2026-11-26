@@ -63,6 +63,10 @@ Jusqu'à une **première version jouable, bien finie et installée**, Claude tra
 - **Fin du mode autonome** : la version est installée, `RAPPORT.md` est écrit pour le directeur (ce qui est fait, choix pris, limites, liste de contrôle de l'essai), `REPRISE.md` passe à « TERMINÉ » et la tâche planifiée est désactivée. Les retours d'essai du directeur ouvrent ensuite un nouveau cycle (étape 11), lui aussi en autonomie.
 - **Limites de l'autonomie** : ne jamais toucher au projet du Grand Caunet ni à `Z:\acrxs\acr-extrastages`, ne rien commiter ni pousser, ne rien supprimer hors des dossiers de la spéciale. Si un blocage persiste après deux tentatives (même erreur), écrire `BLOQUE` dans `REPRISE.md` avec la raison, désactiver la tâche planifiée et s'arrêter : c'est le seul cas où le directeur est sollicité avant la fin.
 
+## 0 bis. Hôte Munster (depuis le 25/11/2026)
+
+Une spéciale peut être posée sur le niveau **Munster** du jeu (Alsace, asphalte) au lieu de Hafren South : `"hote": "munster"` dans `speciale.json`. Tout le reste du déroulé est inchangé. La construction se fait toujours sur Hafren, puis `4_construire.ps1` appelle `greffe_munster.ps1`, qui pose la spéciale dans une copie de Munster, au lieu de `ajout_copie.ps1`. Les détails, les fichiers et les limites sont dans `<skill>/hote_munster/LISEZMOI.md`. Outils : `Z:\acrxs\bin\acr-ref-munster` et `acr-additive-munster` (retouche 0011, `hote_munster/installer_outils_munster.ps1`). Une spéciale déjà construite sur Hafren peut aussi recevoir sa variante Munster sans recuire son décor (`greffe_munster.ps1 -Construction … -NiveauDecor …`). Premier essai : « La Sainte Baume (Munster) », installée le 25/11/2026, **pas encore vue en jeu**.
+
 ## 1. Entrées à demander une fois, au début
 
 Poser les questions manquantes en une seule fois (AskUserQuestion), puis ne plus interrompre.

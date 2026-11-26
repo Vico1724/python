@@ -13,7 +13,10 @@ Ce qu'il produit dans <vers> :
   - les fichiers de référence génériques copiés tels quels (matières, catalogue du jeu, ressources) ;
   - les fichiers de référence propres à une spéciale en SQUELETTE : mêmes rubriques, listes vides, à remplir par les
     relevés (étape 5 du skill) ; leurs réglages généraux (types, genres, valeurs par défaut) sont gardés ;
-  - pc/config/noms-<id>.toml (nom au menu), speciale.json, CREATION.json (bilan) et LISEZMOI.md.
+  - pc/config/noms-<id>.toml (nom au menu), speciale.json, CREATION.json (bilan) et LISEZMOI.md ;
+  - avec « "hote": "munster" » dans speciale.json (greffe sur Munster, 25/11/2026 ; défaut « hafren », rien ne change) :
+    greffe_munster.ps1 et hote_munster.toml du skill dans pc/scripts/, la retouche 0011 dans pc/hote_munster/,
+    $script:Hote = 'Munster' dans commun.ps1, et 4_construire.ps1 appelle greffe_munster.ps1 au lieu de ajout_copie.ps1.
 
 Usage :
   python creer_speciale.py <speciale.json> [--depuis <acr-grand-caunet>] [--vers <dossier>] [--essai]
@@ -65,6 +68,17 @@ PROTEGES = ["zz_acrxs_grandcaunet_table_9_P", "$script:LieuAjout = 'GrandCaunet'
             "$script:IdGrandCaunet = 'AcrXsGrandCaunet'", "$script:VarianteModeleAjout = 'AcrXsGrandCaunetFullForward'"]
 NE_PAS_TOUCHER = ("pc/patches/",)                           # retouches d'acr-ref : appliquées telles quelles
 EXT_CODE = {".py", ".ps1", ".toml"}
+# Second hôte, Munster (greffe du 25/11/2026, dossier hote_munster/ du skill). Ses fichiers sont copiés tels quels APRÈS les
+# remplacements : greffe_munster.ps1 cite le lieu « GrandCaunet » et la variante « AcrXsGrandCaunetFullForward », qui
+# doivent rester. La retouche 0011 ne va pas dans pc/patches : 2_recuperer_acrxs.ps1 y applique tout sans
+# --ignore-whitespace, ce qui échoue sur tools/acr-ref/Program.cs (en CRLF dans Z:\acrxs\acr-extrastages), et il
+# construirait bin\acr-ref et bin\acr-additive au lieu des dossiers -munster que lit la greffe. Elle est installée par
+# hote_munster/installer_outils_munster.ps1 du skill.
+HOTES = ("hafren", "munster")
+HOTE_MUNSTER = ICI.parent / "hote_munster"
+FICHIERS_MUNSTER = {"pc/scripts/greffe_munster.ps1": "greffe_munster.ps1",
+                    "pc/scripts/hote_munster.toml": "hote_munster.toml",
+                    "pc/hote_munster/0011-hote-munster.patch": "0011-hote-munster.patch"}
 
 
 class Echec(Exception):
@@ -75,6 +89,12 @@ def lire_brut(p: Path) -> str:
     """Texte tel quel, fins de ligne comprises (CRLF des .ps1), pour que l'écriture ne change que ce qui est voulu."""
     with open(p, encoding="utf-8", newline="") as f:
         return f.read()
+
+
+def lire_hote(v) -> str:
+    """Rubrique « hote » de speciale.json : « hafren » (défaut ; le gabarit écrit « Hafren South 1/2 ») ou « munster »."""
+    h = str(v or "hafren").strip().lower()
+    return "hafren" if h.startswith("hafren") else h
 
 
 # --- lecture et valeurs dérivées --------------------------------------------------------------------------------
@@ -104,6 +124,15 @@ def charger(chemin: Path) -> dict:
         raise Echec("speciale.json : « nom_unreal » en PascalCase, lettres et chiffres (identifiant de la copie de Hafren South)")
     s["id_compact"] = s["id"].replace("_", "")
     s["grilles"] = s.get("grilles") or grilles_depuis_emprise(s["emprise_lonlat"])
+    s["hote"] = lire_hote(s.get("hote"))
+    if s["hote"] not in HOTES:
+        raise Echec(f"speciale.json : « hote » « {s['hote']} » inconnu : {' ou '.join(HOTES)} (défaut : hafren)")
+    if s["hote"] == "munster":
+        if s["id"] == "grand_caunet":
+            raise Echec("speciale.json : le Grand Caunet reste sur sa copie de Hafren South (« hote » : hafren)")
+        manque = [n for n in FICHIERS_MUNSTER.values() if not (HOTE_MUNSTER / n).is_file()]
+        if manque:
+            raise Echec(f"hôte Munster : absent(s) de {HOTE_MUNSTER} : {', '.join(manque)}")
     return s
 
 
@@ -287,6 +316,27 @@ def regles(s: dict) -> list[tuple]:
     if not o.get("officiels", True):
         nouv7 = nouv7.replace(" -CellulesOfficiels 'A0I1JHQ2458PSST2XD0UTWQ2I','0QY7AIYF1F7BYQ1BH0V2NX22R'", "")
     R += [("pc/scripts/7_tout_refaire.ps1", ligne7, nouv7, 1)]
+    # second hôte : greffe sur Munster (hote_munster/ du skill, 25/11/2026). Avec Hafren South, aucune règle.
+    if s["hote"] == "munster":
+        R += [("pc/scripts/commun.ps1", "$script:Projet = (Resolve-Path",
+               "# Hôte (skill-speciale-rallye, hote_munster, 25/11/2026). 'Munster' : la spéciale, construite et contrôlée sur\n"
+               "# Hafren South comme d'habitude, est greffée sur une copie du niveau de Munster par greffe_munster.ps1, que\n"
+               "# 4_construire.ps1 appelle à la place de ajout_copie.ps1 (mêmes sorties : construction\\ajout_<id>\\dist). Outils :\n"
+               "# bin\\acr-ref-munster, bin\\acr-additive-munster et bin\\acr-additive avec DataLayersFrom (retouche 0011,\n"
+               "# installer_outils_munster.ps1 du skill). '' : copie de Hafren South (ajout_copie.ps1).\n"
+               "$script:Hote = 'Munster'\n"
+               "$script:Projet = (Resolve-Path", 1),
+              ("pc/scripts/4_construire.ps1",
+               "if ($Ajout) { . (Join-Path $PSScriptRoot 'ajout_copie.ps1') }\n",
+               "if ($Ajout -and $script:Hote -eq 'Munster') {\n"
+               "    # hôte Munster ($script:Hote de commun.ps1) : la construction sur Hafren South ci-dessus est greffée sur une copie\n"
+               "    # du niveau de Munster (greffe_munster.ps1), au lieu d'être copiée avec tout Hafren South (ajout_copie.ps1) ;\n"
+               "    # conteneur zz_acrxs_<id>_P et spécification <id>.json dans $dist, décor attendu au chemin de Get-NiveauDecor\n"
+               "    $nomMenu = if ($NomAjout) { $NomAjout } else { ($stage.name -split ',')[0].Trim() }\n"
+               "    $km = [math]::Round($stage.length_m / 1000, 3)\n"
+               "    try { & (Join-Path $PSScriptRoot 'greffe_munster.ps1') -Construction $work -Id $Ajout -NomMenu $nomMenu -LongueurKm $km -Dist $dist -Jeu $Jeu -Travail $Travail }\n"
+               "    catch { Echec \"greffe sur Munster : $_\" }\n"
+               "} elseif ($Ajout) { . (Join-Path $PSScriptRoot 'ajout_copie.ps1') }\n", 1)]
     return R
 
 
@@ -412,6 +462,16 @@ def copier(src: Path, dest: Path):
         shutil.copy2(ref_s / nom, ref_d / nom)
 
 
+def copier_hote_munster(dest: Path, bilan: dict):
+    """Hôte Munster : fichiers du skill copiés tels quels, après les remplacements (voir FICHIERS_MUNSTER)."""
+    for rel, nom in FICHIERS_MUNSTER.items():
+        (dest / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(HOTE_MUNSTER / nom, dest / rel)
+    bilan["hote_munster"] = {"source": str(HOTE_MUNSTER), "fichiers": list(FICHIERS_MUNSTER),
+                             "outils": "hote_munster/installer_outils_munster.ps1 du skill (retouche 0011, "
+                                       "bin\\acr-ref-munster, bin\\acr-additive-munster ; -RemplacerAcrAdditive)"}
+
+
 def squelettes(src: Path, dest: Path, s: dict, bilan: dict):
     ref_s, ref_d = src / "data" / "reference", dest / "data" / "reference"
     jour = dt.date.today().strftime("%d/%m/%Y")
@@ -482,13 +542,23 @@ def verifier(dest: Path, src: Path, s: dict, bilan: dict):
         motif = re.compile(r"Grand Caunet|Lion d'Or|\bD3D\b|1653|1661|6736")
         for p in sorted(dest.rglob("*")):
             rel = p.relative_to(dest).as_posix()
-            if p.suffix not in {".py", ".ps1"} or rel.startswith(NE_PAS_TOUCHER):
+            if p.suffix not in {".py", ".ps1"} or rel.startswith(NE_PAS_TOUCHER) or rel in FICHIERS_MUNSTER:
                 continue
             for i, l in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
                 code = l.split("#", 1)[0]                 # commentaires : l'historique du Grand Caunet y reste
                 if motif.search(code):
                     restes.append(f"{rel}:{i}: {l.strip()[:140]}")
     bilan["restes_a_regarder"] = restes
+    # hôte Munster : fichiers du skill à l'identique, aiguillage de 4_construire.ps1 et réglage de commun.ps1 en place
+    if s["hote"] == "munster":
+        for rel, nom in FICHIERS_MUNSTER.items():
+            if not (dest / rel).is_file() or (dest / rel).read_bytes() != (HOTE_MUNSTER / nom).read_bytes():
+                erreurs.append(f"hôte Munster : {rel} absent ou différent de {HOTE_MUNSTER / nom}")
+        for rel, motif in (("pc/scripts/commun.ps1", "$script:Hote = 'Munster'"),
+                           ("pc/scripts/4_construire.ps1", "& (Join-Path $PSScriptRoot 'greffe_munster.ps1') -Construction $work"),
+                           ("pc/scripts/4_construire.ps1", "} elseif ($Ajout) { . (Join-Path $PSScriptRoot 'ajout_copie.ps1') }")):
+            if lire_brut(dest / rel).count(motif) != 1:
+                erreurs.append(f"hôte Munster : « {motif[:60]} » absent de {rel}")
     # identité : avec le Grand Caunet, les scripts doivent être ceux de la source
     if s["id"] == "grand_caunet":
         diff = []
@@ -506,6 +576,28 @@ def verifier(dest: Path, src: Path, s: dict, bilan: dict):
 
 
 def lisez_moi(dest: Path, s: dict, src: Path):
+    n = s["nom_unreal"]
+    if s["hote"] == "munster":
+        copie = (f"construite et contrôlée sur Hafren South, puis greffée sur sa propre copie du niveau de Munster "
+                 f"(`/Game/AcrXs/Stages/{n}/`, voir ci-dessous)")
+        hote = ("- **Hôte : Munster** (`\"hote\": \"munster\"` de `speciale.json`, `$script:Hote = 'Munster'` dans "
+                "`pc/scripts/commun.ps1`). `pc/scripts/4_construire.ps1` construit et contrôle la route sur Hafren South "
+                "comme d'habitude, puis appelle `pc/scripts/greffe_munster.ps1` (réglages `pc/scripts/hote_munster.toml`) "
+                "au lieu de `ajout_copie.ps1` : copie du niveau de Munster (512 cellules, persistant habillé par "
+                f"`acr-ref host-dress`) sous `/Game/AcrXs/Stages/{n}/{n}`, avec la cellule de jeu, les officiels, la "
+                f"BakedData et les notes construites sur Hafren. Mêmes sorties que la copie de Hafren "
+                f"(`Z:\\acrxs\\construction\\ajout_{n.lower()}\\dist\\` : `zz_acrxs_{n.lower()}_P`, `{n.lower()}.json`) ; "
+                f"le décor est cuit au même chemin (`/Game/AcrXs/Stages/{n}/{n}/_Generated_/1LS8FPM8JIMX697U3QIPKC01K`). "
+                "Outils : `Z:\\acrxs\\bin\\acr-ref-munster`, `Z:\\acrxs\\bin\\acr-additive-munster`, et "
+                "`Z:\\acrxs\\bin\\acr-additive` doit comprendre `DataLayersFrom` (table commune) : retouche "
+                "`pc/hote_munster/0011-hote-munster.patch`, installée par "
+                "`skill-speciale-rallye/hote_munster/installer_outils_munster.ps1 -RemplacerAcrAdditive`, jamais par "
+                "`2_recuperer_acrxs.ps1`. Perdus par rapport à la copie de Hafren (persistant de Hafren non repris) : le "
+                "ciel réglé sur la Provence, les personnages et le parc d'assistance déplacés ; gardés de Munster : ciel, "
+                "lumière et météo d'Alsace. Revenir à Hafren : `$script:Hote = ''`.\n")
+    else:
+        copie = f"construite sur sa propre copie de Hafren South (`/Game/AcrXs/Stages/{n}/`)"
+        hote = "- Hôte : Hafren South (`\"hote\": \"hafren\"`, valeur par défaut ; copie faite par `pc/scripts/ajout_copie.ps1`).\n"
     (dest / "LISEZMOI.md").write_text(
         f"# {s['nom']} ({s['rallye']} {s['annee']})\n\n"
         f"Projet créé le {dt.date.today():%d/%m/%Y} par `skill-speciale-rallye/scripts/creer_speciale.py` à partir de "
@@ -514,13 +606,13 @@ def lisez_moi(dest: Path, s: dict, src: Path):
         "- Ne pas modifier les scripts à la main pour changer une valeur de `speciale.json` : modifier `speciale.json`, "
         "puis recréer le projet dans un nouveau dossier (les données `data/raw`, `data/reference` remplies se recopient).\n"
         "- Les fichiers de `data/reference/` marqués SQUELETTE sont à remplir par les relevés (skill, étape 5).\n"
-        f"- Mode ajout (`$script:IdAjout = '{s['nom_unreal']}'` dans `pc/scripts/commun.ps1`) : la spéciale est construite "
-        f"sur sa propre copie de Hafren South (`/Game/AcrXs/Stages/{s['nom_unreal']}/`) et s'AJOUTE au lieu "
-        "« Sainte Baume Rallye », à côté du Grand Caunet. Ses conteneurs : "
+        f"- Mode ajout (`$script:IdAjout = '{s['nom_unreal']}'` dans `pc/scripts/commun.ps1`) : la spéciale est {copie} "
+        "et s'AJOUTE au lieu « Sainte Baume Rallye », à côté du Grand Caunet. Ses conteneurs : "
         f"`zz_acrxs_{s['nom_unreal'].lower()}_P` (route physique), `zz_gc_{s['nom_unreal'].lower()}_P` (décor). "
         "La table du menu reste commune (`zz_acrxs_grandcaunet_table_9_P`) : elle est refaite par "
         "`6_table_asphalte.ps1` du Grand Caunet (lancé par `installer_auto.ps1` du skill), jamais par la copie de ce "
         "projet. Voir `../acr-grand-caunet/docs/20_plusieurs_speciales.md`.\n"
+        + hote +
         f"- `pc/scripts/rallye_{s['id']}.json` décrit un lieu propre à la spéciale ; il ne sert pas en mode ajout.\n"
         "- Les documents de méthode restent ceux du Grand Caunet (`../acr-grand-caunet/docs/`, `pc/LISEZMOI.md`, "
         "`pc/etape2_unreal/PROTOCOLE.md`).\n", encoding="utf-8")
@@ -560,6 +652,26 @@ def controle(dest: Path) -> int:
             "rugosite_chaussee.py" not in p4.read_text(encoding="utf-8-sig"):
         pb.append("micro-relief : pc/scripts/rugosite_chaussee.py absent ou non appelé par 4_construire.ps1 "
                   "(reprendre ceux du Grand Caunet)")
+    # hôte Munster : fichiers de la greffe dans le projet, et outils construits avec la retouche 0011 (sinon la construction
+    # échouerait à la greffe, après la route physique)
+    if lire_hote(s.get("hote")) == "munster":
+        for rel in FICHIERS_MUNSTER:
+            if not (dest / rel).is_file():
+                pb.append(f"hôte Munster : {rel} absent (recréer le projet avec creer_speciale.py)")
+        if "$script:Hote = 'Munster'" not in lire_brut(dest / "pc" / "scripts" / "commun.ps1"):
+            pb.append("hôte Munster : $script:Hote = 'Munster' absent de pc/scripts/commun.ps1")
+        if "greffe_munster.ps1" not in lire_brut(dest / "pc" / "scripts" / "4_construire.ps1"):
+            pb.append("hôte Munster : pc/scripts/4_construire.ps1 n'appelle pas greffe_munster.ps1")
+        m = re.search(r"\$script:TravailParDefaut = '([^']+)'", lire_brut(dest / "pc" / "scripts" / "commun.ps1"))
+        bin_ = Path(m.group(1) if m else r"Z:\acrxs") / "bin"
+        outil = HOTE_MUNSTER / "installer_outils_munster.ps1"
+        for f in ("acr-ref-munster/acr-ref.exe", "acr-additive-munster/acr-additive.exe"):
+            if not (bin_ / f).is_file():
+                pb.append(f"hôte Munster : {bin_ / f} absent (lancer {outil})")
+        dll = bin_ / "acr-additive" / "acr-additive.dll"
+        if not dll.is_file() or b"DataLayersFrom" not in dll.read_bytes():
+            pb.append(f"hôte Munster : {dll} ne comprend pas DataLayersFrom (table commune du menu ; lancer {outil} "
+                      "-RemplacerAcrAdditive)")
     vides =[n for n in REF_SQUELETTES if all(not v for k, v in json.loads((ref / n).read_text(encoding="utf-8")).items()
                                                if isinstance(v, list))]
     for p in pb:
@@ -596,12 +708,14 @@ def main():
         if dest == src or src in dest.parents:
             raise Echec("la destination ne peut pas être dans le projet source")
         bilan = {"cree_le": dt.datetime.now().isoformat(timespec="seconds"), "source": str(src), "speciale": s["id"],
-                 "valeurs_derivees": {"nom_unreal": s["nom_unreal"], "grilles": s["grilles"]},
+                 "hote": s["hote"], "valeurs_derivees": {"nom_unreal": s["nom_unreal"], "grilles": s["grilles"]},
                  "regles": [], "squelettes": []}
         dest.mkdir(parents=True)
         try:
             copier(src, dest)
             appliquer(dest, s, bilan)
+            if s["hote"] == "munster":
+                copier_hote_munster(dest, bilan)
             squelettes(src, dest, s, bilan)
             (dest / "speciale.json").write_text(a.speciale.read_text(encoding="utf-8"), encoding="utf-8")
             lisez_moi(dest, s, src)
@@ -611,7 +725,7 @@ def main():
             raise
         (dest / "CREATION.json").write_text(json.dumps(bilan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"règles appliquées : {len(bilan['regles'])} ; squelettes : {len(bilan['squelettes'])} ; "
-              f"PowerShell vérifié : {'oui' if bilan['powershell_verifie'] else 'non (pwsh absent)'}")
+              f"PowerShell vérifié : {'oui' if bilan['powershell_verifie'] else 'non (pwsh absent)'} ; hôte : {s['hote']}")
         if "scripts_identiques_a_la_source" in bilan:
             print("scripts identiques à la source :", "oui" if bilan["scripts_identiques_a_la_source"] else "NON")
         print(f"restes à regarder : {len(bilan['restes_a_regarder'])}")
