@@ -6,7 +6,7 @@ Avec la clé, `releve_streetview.py` télécharge seul les images de rue de chaq
 
 ## Combien ça coûte
 
-- **En pratique : 0 €.** Google offre chaque mois un quota d'images gratuit, de l'ordre de 10 000 (à vérifier sur la page des tarifs de Google Maps Platform). Une spéciale en demande une centaine.
+- **En pratique : 0 €.** Google offre chaque mois un quota d'images gratuit, de l'ordre de 10 000 (à vérifier sur la page des tarifs de Google Maps Platform). Une spéciale en demande au plus 500 (trois vues par position depuis le 27/11/2026, plafond de `releve_streetview.py`).
 - Google demande quand même une carte bancaire pour ouvrir la facturation.
 - L'**étape 7** pose un plafond. Au-delà, Google refuse les requêtes au lieu de les facturer : aucune surprise possible.
 

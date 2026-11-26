@@ -41,6 +41,8 @@ Planches : `24_planches_parois.py` (une image tous les 6 m sur un intervalle de 
 ## 4. Street View
 
 - Les images sont téléchargées par `scripts/releve_streetview.py` (SKILL.md, étape 4) : l'agent ne navigue pas, il lit les planches (`planche_<zone>_<n>.jpg`) et `index.json` du dossier `<id>_streetview/`, qui donnent pour chaque image le PK, le regard (avant, gauche, droite, arrière dans le sens de la course), le cap, la date de prise de vue et la distance entre la prise de vue et le point voulu.
+- Chaque position a trois vues (gauche, avant, droite), plus la vue arrière sur les lignes de départ et d'arrivée, au point stop et aux PK demandés. Sur une planche, une ligne = une position, colonnes gauche, avant, droite, arrière. Lire la ligne entière avant de conclure : un mur ou un bâtiment vu de face à gauche apparaît souvent en biais sur la vue avant, et c'est la vue de côté qui donne sa longueur et sa teinte.
+- Le relevé s'arrête à 500 images (plafond du quota Google) ; les vues de côté du parcours sont les premières à manquer. Un objet vu seulement en biais sur une vue avant : confiance « moyenne ».
 - Une image prise à plus de 15 m du point voulu situe mal un objet : confiance au plus « moyenne », et recouper sur une seconde vue.
 - Les images Panoramax issues d'un panorama à 360° sont des découpes de 90° : les bords sont un peu déformés, et les lignes droites près des bords ne donnent pas de hauteur fiable.
 - Fichier cible : `zone_depart.json` (`captures` avec `position_pk_m`, `regard`, `montre` ; `objets` ; `sol` ; `constructions` avec `polygone_l93` lu sur l'ortho, hauteurs, toitures, enduits ; `a_verifier`).

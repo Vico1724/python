@@ -2,14 +2,21 @@
 """Relevé automatique d'images de rue le long d'une spéciale (comme les téléchargements IGN).
 
 Lit le tracé calculé par l'étape 2 du projet (data/processed/axe_bdtopo_l93.csv, calage_es.json,
-points_officiels_recales.csv, carrefours_es.csv), choisit les points à photographier, puis télécharge
-pour chacun l'image de rue la plus proche, tournée dans la direction voulue :
+points_officiels_recales.csv, carrefours_es.csv), choisit les positions à photographier, puis télécharge
+pour chacune l'image de rue la plus proche dans TROIS directions (vues de 90° : gauche, avant, droite ;
+règle du directeur du 27/11/2026) :
 
-  - départ : PK -200 à +20 tous les 15 m (regard vers l'avant), et au PK 0 vers la gauche, la droite, l'arrière ;
-  - arrivée : ± 100 m tous les 20 m, et les quatre directions sur la ligne ;
-  - point stop : ± 50 m tous les 25 m, et les quatre directions ;
-  - chaque carrefour : vers l'avant et vers le côté de la route qui débouche ;
-  - en option, toute la spéciale tous les --pas mètres, et des PK donnés à la main (--pk).
+  - départ : PK -200 à +20 tous les 15 m ;
+  - arrivée : ± 100 m tous les 20 m ;
+  - point stop : ± 50 m tous les 25 m ;
+  - chaque carrefour : au carrefour, et 15 m avant pour une route revêtue qui débouche ;
+  - en option, toute la spéciale tous les --pas mètres, et des PK donnés à la main (--pk) ;
+  - les lignes de départ, d'arrivée et le point stop, ainsi que les PK de --pk, ont en plus la vue arrière.
+
+Plafond : --max-images (500 par défaut) images au total pour la spéciale, déjà présentes comprises, ce qui tient
+aussi dans le quota Google de 500 requêtes par jour. Les vues sont prises par ordre d'utilité : départ, arrivée,
+stop, carrefours, PK demandés, puis le parcours (vues avant d'abord, vues de côté ensuite). Ce qui dépasse le
+plafond n'est pas pris ; le script le dit.
 
 Sources :
   - google    : Street View Static API. Clé enregistrée par configurer_cle_google.ps1 dans
@@ -25,13 +32,14 @@ ce sont des références de forme et de teinte pour les agents de relevé (refer
 Le script reprend là où il s'est arrêté (les images déjà présentes ne sont pas retéléchargées).
 
 Sorties : une image par capture (PK+0068_avant.jpg), index.json (une entrée par capture, au schéma des
-« captures » de zone_depart.json) et des planches de 12 vignettes par zone (planche_depart_1.jpg…), à donner
-aux agents à la place des images une à une.
+« captures » de zone_depart.json) et des planches par zone (planche_depart_1.jpg…), à donner aux agents à la
+place des images une à une : 4 positions par planche, une ligne par position, colonnes gauche, avant, droite,
+arrière.
 
 Usage :
   python releve_streetview.py <dossier du projet acr-<id>> [--sortie DOSSIER] [--source auto|google|panoramax]
-                              [--pas 100] [--pk 1250 3600] [--plan]
-  --plan : liste les points prévus sans rien télécharger.
+                              [--pas 100] [--pk 1250 3600] [--max-images 500] [--plan]
+  --plan : liste les vues prévues sans rien télécharger (celles au-delà du plafond sont signalées).
 """
 from __future__ import annotations
 
@@ -55,6 +63,10 @@ PANORAMAX = "https://api.panoramax.xyz/api/search"
 RAYON_M = 30            # distance maximale entre le point voulu et la prise de vue
 TAILLE = 640            # côté des images google, et largeur des vues découpées dans les panoramas
 REGARDS = {"avant": 0, "droite": 90, "arriere": 180, "gauche": -90}
+VUES = ("gauche", "avant", "droite")      # trois vues par position (directeur, 27/11/2026)
+COLONNES = ["gauche", "avant", "droite", "arriere"]     # ordre des vues d'une position (planches, index)
+ZONES = ["depart", "arrivee", "stop", "carrefours", "demandes", "parcours"]    # ordre d'utilité, pour le plafond
+MAX_IMAGES = 500                          # plafond par défaut : images au total pour la spéciale
 
 
 # --- tracé -----------------------------------------------------------------------------------------------------------
@@ -131,39 +143,46 @@ def plan(axe: Axe, pas: float, pk_main: list[float]) -> list[dict]:
         cle = (round(k / 5) * 5, regard)
         pts.setdefault(cle, {"pk": round(k), "regard": regard, "zone": zone})
 
+    def position(k, zone, arriere=False):
+        for r in VUES + (("arriere",) if arriere else ()):
+            ajouter(k, r, zone)
+
     for k in range(-200, 21, 15):
-        ajouter(k, "avant", "depart")
-    for r in ("gauche", "droite", "arriere"):
-        ajouter(0, r, "depart")
+        position(k, "depart")
+    position(0, "depart", arriere=True)
     A = axe.arrivee
     for d in range(-100, 101, 20):
-        ajouter(A + d, "avant", "arrivee")
-    for r in ("gauche", "droite", "arriere"):
-        ajouter(A, r, "arrivee")
+        position(A + d, "arrivee")
+    position(A, "arrivee", arriere=True)
     if axe.stop is not None:
         for d in range(-50, 51, 25):
-            ajouter(axe.stop + d, "avant", "stop")
-        for r in ("gauche", "droite", "arriere"):
-            ajouter(axe.stop, r, "stop")
+            position(axe.stop + d, "stop")
+        position(axe.stop, "stop", arriere=True)
     for k, cote, nature in axe.carrefours:
         if nature.lower().startswith("route") and "empierr" not in nature.lower():   # route revêtue : vue d'approche
-            ajouter(k - 15, "avant", "carrefours")
-        if cote in ("gauche", "droite"):
-            ajouter(k, cote, "carrefours")
+            position(k - 15, "carrefours")
+        position(k, "carrefours")
     if pas > 0:
         k = 0.0
         while k <= A:
-            ajouter(k, "avant", "parcours")
+            position(k, "parcours")
             k += pas
     for k in pk_main:
-        for r in REGARDS:
-            ajouter(k, r, "demandes")
-    out = sorted(pts.values(), key=lambda p: (p["pk"], list(REGARDS).index(p["regard"])))
+        position(k, "demandes", arriere=True)
+    out = sorted(pts.values(), key=lambda p: (p["pk"], COLONNES.index(p["regard"])))
     for p in out:
         p["lon"], p["lat"] = axe.point(p["pk"])
         p["cap_route_deg"] = round(axe.cap(p["pk"]), 1)
         p["cap_regard_deg"] = round((p["cap_route_deg"] + REGARDS[p["regard"]]) % 360, 1)
     return out
+
+
+def utilite(p: dict) -> tuple:
+    """Ordre de prise sous le plafond : zones par utilité ; sur le parcours, toutes les vues avant avant les vues de
+    côté (si le plafond coupe, il reste au moins une vue avant tous les --pas mètres)."""
+    z = ZONES.index(p["zone"]) if p["zone"] in ZONES else len(ZONES)
+    cote = p["zone"] == "parcours" and p["regard"] != "avant"
+    return (z, cote, p["pk"], COLONNES.index(p["regard"]))
 
 
 # --- réseau ----------------------------------------------------------------------------------------------------------
@@ -259,24 +278,32 @@ def planches(dossier: Path, captures: list[dict]) -> list[str]:
     except ImportError:
         return []
     faites = []
-    par_zone: dict[str, list[dict]] = {}
+    # une ligne par position (zone, PK), colonnes gauche, avant, droite, arrière ; 4 positions par planche
+    par_zone: dict[str, dict[int, dict[str, dict]]] = {}
     for c in captures:
         if c.get("fichier"):
-            par_zone.setdefault(c["zone"], []).append(c)
-    v = 320
-    for zone, lst in par_zone.items():
-        for n in range(0, len(lst), 12):
-            lot = lst[n:n + 12]
-            pl = Image.new("RGB", (4 * v, math.ceil(len(lot) / 4) * (v + 24)), "white")
+            par_zone.setdefault(c["zone"], {}).setdefault(c["position_pk_m"], {})[c["regard"]] = c
+    for f in dossier.glob("planche_*.jpg"):            # anciennes planches (l'ancienne mise en page en faisait plus)
+        f.unlink()
+    v, h_titre = 320, 24
+    for zone, positions in par_zone.items():
+        pks = sorted(positions)
+        for n in range(0, len(pks), 4):
+            lot = pks[n:n + 4]
+            pl = Image.new("RGB", (len(COLONNES) * v, len(lot) * (v + h_titre)), "white")
             dr = ImageDraw.Draw(pl)
-            for i, c in enumerate(lot):
-                im = Image.open(dossier / c["fichier"]).convert("RGB")
-                im.thumbnail((v, v))
-                x, y = (i % 4) * v, (i // 4) * (v + 24)
-                pl.paste(im, (x, y + 24))
-                dr.text((x + 4, y + 4), f"PK {c['position_pk_m']} {c['regard']} ({c['source']}, {str(c.get('date_prise') or '')[:7]})",
-                        fill="black")
-            nom = f"planche_{zone}_{n // 12 + 1}.jpg"
+            for ligne, pk in enumerate(lot):
+                for col, regard in enumerate(COLONNES):
+                    c = positions[pk].get(regard)
+                    if not c:
+                        continue
+                    im = Image.open(dossier / c["fichier"]).convert("RGB")
+                    im.thumbnail((v, v))
+                    x, y = col * v, ligne * (v + h_titre)
+                    pl.paste(im, (x, y + h_titre))
+                    dr.text((x + 4, y + 4), f"PK {pk} {regard} ({c['source']}, {str(c.get('date_prise') or '')[:7]})",
+                            fill="black")
+            nom = f"planche_{zone}_{n // 4 + 1}.jpg"
             pl.save(dossier / nom, quality=85)
             faites.append(nom)
     return faites
@@ -311,19 +338,28 @@ def main() -> None:
     ap.add_argument("--source", choices=["auto", "google", "panoramax"], default="auto")
     ap.add_argument("--pas", type=float, default=0, help="en plus, toute la spéciale tous les N m (0 = non)")
     ap.add_argument("--pk", type=float, nargs="*", default=[], help="PK à photographier dans les 4 directions")
-    ap.add_argument("--plan", action="store_true", help="lister les points sans rien télécharger")
+    ap.add_argument("--max-images", type=int, default=MAX_IMAGES,
+                    help=f"plafond d'images pour la spéciale, déjà présentes comprises (défaut {MAX_IMAGES} ; 0 = sans plafond)")
+    ap.add_argument("--plan", action="store_true", help="lister les vues prévues sans rien télécharger")
     a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
 
     projet = a.projet.resolve()
     axe = Axe(projet)
     pts = plan(axe, a.pas, a.pk)
-    zones = {}
+    zones, positions = {}, set()
     for p in pts:
         zones[p["zone"]] = zones.get(p["zone"], 0) + 1
-    print(f"{len(pts)} captures prévues : " + ", ".join(f"{z} {n}" for z, n in zones.items()))
+        positions.add((p["zone"], p["pk"]))
+    print(f"{len(pts)} vues prévues sur {len(positions)} positions : " + ", ".join(f"{z} {n}" for z, n in zones.items()))
+    if a.max_images and len(pts) > a.max_images:
+        print(f"plafond de {a.max_images} images : {len(pts) - a.max_images} vues au plus ne seront pas prises "
+              f"(les dernières par ordre d'utilité : parcours, vues de côté d'abord)")
     if a.plan:
+        hors = {id(p) for p in sorted(pts, key=utilite)[a.max_images:]} if a.max_images else set()
         for p in pts:
-            print(f"  PK {p['pk']:>6} {p['regard']:<7} cap {p['cap_regard_deg']:>5}°  {p['lat']:.6f}, {p['lon']:.6f}  ({p['zone']})")
+            print(f"  PK {p['pk']:>6} {p['regard']:<7} cap {p['cap_regard_deg']:>5}°  {p['lat']:.6f}, {p['lon']:.6f}  ({p['zone']})"
+                  + ("  au-delà du plafond" if id(p) in hors else ""))
         return
 
     cle = lire_cle()
@@ -342,12 +378,20 @@ def main() -> None:
             anciens[(c["position_pk_m"], c["regard"])] = c
     print(f"sources : {', '.join(sources)} ; sortie : {dossier}")
 
-    captures, sans = [], []
-    for i, p in enumerate(pts, 1):
+    def deja_prise(p: dict) -> dict | None:
+        c = anciens.get((p["pk"], p["regard"]))
+        return c if c and c.get("fichier") and (dossier / c["fichier"]).exists() else None
+
+    # plafond : images déjà présentes comprises ; les vues manquantes sont prises par ordre d'utilité
+    budget = (a.max_images - sum(1 for p in pts if deja_prise(p))) if a.max_images else len(pts)
+    captures, sans, reportees, nouvelles = [], [], [], 0
+    for i, p in enumerate(sorted(pts, key=utilite), 1):
         nom = f"PK{p['pk']:+05d}_{p['regard']}.jpg"
-        cle_pt = (p["pk"], p["regard"])
-        if cle_pt in anciens and anciens[cle_pt].get("fichier") and (dossier / anciens[cle_pt]["fichier"]).exists():
-            captures.append(anciens[cle_pt])
+        if deja_prise(p):
+            captures.append(deja_prise(p))
+            continue
+        if nouvelles >= budget:
+            reportees.append(p)
             continue
         trouve = None
         for s in sources:
@@ -364,6 +408,7 @@ def main() -> None:
             img, info = trouve
             (dossier / nom).write_bytes(img)
             c.update(info, fichier=nom)
+            nouvelles += 1
         else:
             sans.append(p)
         captures.append(c)
@@ -371,6 +416,7 @@ def main() -> None:
             print(f"  {i}/{len(pts)}")
         time.sleep(0.2)
 
+    captures.sort(key=lambda c: (c["position_pk_m"], COLONNES.index(c["regard"])))
     faites = planches(dossier, captures)
     index_f.write_text(json.dumps({
         "projet": str(projet), "sources": sources, "rayon_m": RAYON_M,
@@ -378,7 +424,14 @@ def main() -> None:
         "planches": faites, "captures": captures,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     n_ok = sum(1 for c in captures if c.get("fichier"))
-    print(f"{n_ok}/{len(captures)} captures ; {len(faites)} planches ; index : {index_f}")
+    print(f"{n_ok}/{len(pts)} vues ({nouvelles} nouvelles) ; {len(faites)} planches ; index : {index_f}")
+    if reportees:
+        zr = {}
+        for p in reportees:
+            zr[p["zone"]] = zr.get(p["zone"], 0) + 1
+        print(f"plafond de {a.max_images} images atteint : {len(reportees)} vues non prises ("
+              + ", ".join(f"{z} {n}" for z, n in zr.items()) + ") ; --max-images pour aller plus loin, un autre jour "
+              "(quota Google de 500 requêtes par jour)")
     if sans:
         print(f"sans image à moins de {RAYON_M} m : " + ", ".join(f"PK {p['pk']} {p['regard']}" for p in sans[:30])
               + (" …" if len(sans) > 30 else ""))
