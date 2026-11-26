@@ -1,11 +1,11 @@
 {
  "conteneur": {
-  "fichiers": 2317,
+  "fichiers": 2315,
   "hors_de_notre_dossier": 0
  },
  "niveau": {
-  "maillages_poses": 584,
-  "attendus": 584,
+  "maillages_poses": 582,
+  "attendus": 582,
   "instances": 581978,
   "attendues": 581978,
   "composants_d_instances": 114,
@@ -129,7 +129,7 @@
   },
   "masques_de_format_different": [],
   "ecart_moyen_au_fichier_source_sur_255": 2.53,
-  "maillages": 100,
+  "maillages": 99,
   "maillages_a_mauvaise_couleur_de_sommet": []
  },
  "variantes_heritees_du_jeu": {

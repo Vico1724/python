@@ -421,3 +421,64 @@ Le logo est la plaque officielle du Sainte-Baume Rallye 2026, fournie par le dir
 - réduction au format des plaques du jeu (485 × 218).
 
 Un vrai gain de définition, au-delà de l'image fournie, demanderait un outil d'agrandissement par apprentissage, à installer avec l'accord du directeur. Le format du jeu (485 × 218) est de toute façon plus petit que l'image fournie.
+
+## 19. Essai de la vingt-quatrième version (18 novembre au matin)
+
+Retour du directeur, avec deux captures :
+- « petit bug graphique » au parapet du PK 6,1 km ;
+- le commissaire du départ doit être « axé sur le milieu de la route » (tourné vers lui, voir § 19.1), et ne pas flotter ;
+- feu vert pour mettre le logo du rallye sur la voiture.
+
+### 19.1 Commissaire du départ
+
+C'est le commissaire du STOP du départ (`BC_StopMarshalStartSequence_C`), le seul officiel avec celui de la zone d'arrivée à se tenir sur la route dans le jeu. Il était reporté à l'écart gallois de l'axe mis à l'échelle (4,7 m à gauche, dans la largeur de la zone de départ). Il était aussi à la hauteur galloise au-dessus du sol, plafonnée à 25 cm : il flottait donc de 25 cm.
+
+**Première correction** (`Officials.cs`) : les commissaires du STOP étaient placés sur l'axe de notre route, les pieds sur la chaussée. C'est la version installée par le mode copie.
+
+**Essai du 18/11 après-midi** : « le commissaire est encore plus au milieu ». D'après le directeur, il se tient d'abord à droite de la route. Quand la voiture se met en position, il marche vers ce qu'il croit être le bord, et qui est en fait le milieu de la route.
+
+**Explication** : ce commissaire joue une séquence animée par rapport à son acteur. Il se tient d'abord à environ 3 m à droite de son acteur, puis marche jusqu'à lui. Au pays de Galles, l'acteur est à 3,28 m à gauche de l'axe. Le commissaire part donc de l'axe, devant la voiture, puis s'écarte vers la gauche. Placer l'acteur sur l'axe le faisait partir du bord droit et finir au milieu. Mettre l'écart gallois à l'échelle de notre route plus large (4,74 m au build 24) le décalait aussi de l'axe.
+
+**Correction retenue** (`Officials.cs`, retouche `0010-plaques-et-stop.patch`) : les commissaires du STOP gardent exactement leur écart gallois, sans mise à l'échelle :
+- 3,28 m à gauche pour celui du départ ;
+- 0,16 m pour celui de l'arrivée.
+
+Ils gardent aussi leur orientation galloise par rapport à la route, et ont les pieds au sol (hauteur nulle). Les autres officiels restent au moins à 0,6 m au-delà du bord.
+
+Le résultat est à vérifier en jeu : le commissaire du départ doit partir de l'axe, devant la voiture, puis s'écarter à gauche. Il finit environ 8 cm à l'intérieur du bord gauche de notre route, qui est plus large que celle de Hafren.
+
+### 19.2 Parapet du PK 6 092
+
+Depuis le 15/11, le début du parapet droit du ponceau 6 100 était modélisé en trois pièces : un about de béton (0,95 m), un retour de moellons vers l'extérieur et le parapet bas (`ouvrages_parapets.json`). La capture montre un scintillement et un coin sombre à leur jonction.
+
+Le directeur ne voit sur place que le parapet, sans bloc de béton devant, et le montre par des photos Street View d'octobre 2025. La relecture des recadrages de la reconnaissance (PK 6 084 à 6 091) lui donne raison. Le « bloc » est le bout du parapet lui-même : il est à bout franc, avec une face de béton clair vers le trafic et un parement de moellons côté extérieur. Il n'y a pas d'ouvrage en travers.
+
+**Correction** : l'about et le retour sont retirés. Le parapet part du PK 6 091,3 et commence par sa pente (biseau), comme sur place (précision du directeur). Les deux pièces retirées sont gardées dans l'entrée, sous `avant_l_essai_v24_bis`.
+
+### 19.3 Plaque de rallye sur la voiture
+
+Le jeu colle sur la voiture les deux images de la ligne de `DT_StickersTrackLogos` (Customization) qui porte le nom du lieu. Sans cette ligne, il prend la ligne `Default`, aux couleurs du jeu. Relevé sur les plaques d'Alsace le 18/11 :
+- **« round »** : la plaque à dôme, 800 × 351. Elle est réglée comme les images des lieux (BGRA, `TC_EditorIcon`, groupe UI) ;
+- **« Wide »** : un bandeau rectangulaire de 800 × 240, avec un liseré, compressé en DXT5 avec les réglages par défaut.
+
+Fait :
+- `pc\etape2_unreal\outils\plaques_voiture.py` fait les deux images à partir du logo :
+  - la ronde est la plaque officielle sans le rond du numéro ;
+  - la large est le corps de la plaque, sous le dôme, dans un liseré rouge sombre ;
+- `importer_ui.py` les importe et le décor les cuit ;
+- `acr-ref rally-tables` ajoute la ligne `GrandCaunet`, à partir de la section `sticker` du fichier de configuration du rallye. La table n'est pas dans le mod registre de BioBio : elle est lue dans le jeu d'origine (`--sticker-game`).
+
+Relecture hors jeu : la table remise en conteneur et relue par-dessus le jeu a sept lignes, dont `GrandCaunet`, qui renvoie aux deux textures.
+
+### 19.4 Build 25 installé
+
+**Installé le 18/11/2026 vers 19 h 50**, jeu fermé :
+- décor cuit à 14 h 28 ;
+- route physique et tables refaites à 19 h 43, après la correction du commissaire.
+
+Contrôles hors jeu : aucune ligne FAIL, contrôle de la copie ALL PASS, relecture des tables conforme (48 lignes de départ identiques, plaques de la voiture, rallye propre).
+
+La version précédente, le build 24 sur sa copie vu en jeu le 18/11, est gardée sous `sol_jeu_copie_du_18_11`. Le build 25 n'a jamais été vu en jeu. À regarder :
+- le commissaire du STOP du départ : dans l'axe, puis s'écarte à gauche ;
+- le parapet du PK 6 091 ;
+- les plaques sur la voiture.

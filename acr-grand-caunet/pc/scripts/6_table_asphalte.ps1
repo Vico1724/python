@@ -22,12 +22,26 @@
   lieu « Le Grand Caunet » et sa spéciale, d'après pc\scripts\rallye_grand_caunet.json ; notre variante quitte
   Hafren Sud (pays de Galles). Les lignes modèles sont celles de BioBio : sans le registre, -SansRallye.
 
+  Plusieurs spéciales (docs/20_plusieurs_speciales.md, 18/11/2026) : chaque spéciale construite en mode ajout
+  (4_construire.ps1 -Ajout) dépose sa spécification dans <Travail>\construction\speciales_ajoutees\<id>.json (fait par
+  installer_auto.ps1 du skill). S'il y en a, acr-additive registry ajoute, APRÈS rally-tables, la ligne DT_Levels de sa
+  copie de Hafren South, sa spéciale (copie de celle du Grand Caunet) et sa variante (copie de notre ligne en asphalte)
+  au lieu commun ; le conteneur livre alors aussi DT_Levels, parti de celui du registre BioBio. Sans fichier dans ce
+  dossier, la table est exactement celle d'avant. -SansAjouts les laisse de côté.
+
+  Grand Caunet sur sa propre copie (essai du directeur du 18/11/2026, docs/20, § 20.8) : quand la configuration du
+  rallye porte track.variant_template, notre variante est une NOUVELLE ligne (AcrXsGrandCaunetFullForward) copiée de
+  WelesS4HafrenSouthFullForward par rally-tables, puis classée en asphalte par pneus_asphalte.py. La ligne galloise et
+  la spéciale Hafren South restent celles de la table de départ : Hafren South aller et inverse retrouvent leur pays de
+  Galles. Le niveau de la copie (track.level_package) s'ajoute à DT_Levels, que le conteneur livre alors toujours.
+
 .EXAMPLE
   pwsh -ExecutionPolicy Bypass -File pc\scripts\6_table_asphalte.ps1 -LongueurKm 6.738
 #>
 param([string]$Jeu, [string]$Travail, [double]$LongueurKm = 6.738, [string]$Ligne = 'WelesS4HafrenSouthFullForward',
       [string]$Meteo = 'Alsace', [switch]$SansRallye,   # Alsace depuis le build 23 (météo d'été ; MonteCarlo = hiver : docs/18)
-      [string]$Rallye = (Join-Path $PSScriptRoot 'rallye_grand_caunet.json'))   # configuration météo de la ligne (Wales d'origine : 4 °C, essai de la 17) ; '' pour la garder
+      [string]$Rallye = (Join-Path $PSScriptRoot 'rallye_grand_caunet.json'),   # configuration météo de la ligne (Wales d'origine : 4 °C, essai de la 17) ; '' pour la garder
+      [string]$Ajouts, [switch]$SansAjouts)   # dossier des spécifications des spéciales ajoutées (par défaut <Travail>\construction\speciales_ajoutees)
 . "$PSScriptRoot\commun.ps1"
 $ErrorActionPreference = 'Stop'
 if (-not $Jeu) { $Jeu = $script:JeuParDefaut }
@@ -41,7 +55,14 @@ $work = Join-Path $Travail 'construction'
 $paks = Get-Paks $Jeu
 $vanilla = Join-Path $work 'vanilla\acr\Content\Paks'
 $table = 'acr/Content/Data/Database/Main/TrackSelection/DT_TracksVariants.uasset'
-$nom = 'zz_acrxs_grandcaunet_table_9_P'
+$nom = $script:NomTableCommune
+if (-not (Test-GrandCaunet)) {
+    Echec "mode ajout ($($script:IdAjout)) : la table commune du menu est faite par 6_table_asphalte.ps1 du Grand Caunet (installer_auto.ps1 du skill la lance), jamais par la copie de ce script"
+}
+if (-not $Ajouts) { $Ajouts = Get-DossierAjouts $Travail }
+$specs = @(if (-not $SansAjouts -and -not $SansRallye -and (Test-Path $Ajouts)) { Get-ChildItem $Ajouts -Filter '*.json' -File | Sort-Object Name })
+$ajoutes = @($specs | ForEach-Object { Get-Content $_.FullName -Raw -Encoding utf8 | ConvertFrom-Json })
+if ($ajoutes) { Ok "spéciales ajoutées au menu : $(($ajoutes | ForEach-Object { "$($_.Id) (« $($_.Track.Name) »)" }) -join ', ')" }
 
 function New-Vue([string]$racine, [System.IO.FileInfo[]]$fichiers) {
     if (Test-Path $racine) { [IO.Directory]::Delete($racine, $true) }
@@ -80,6 +101,13 @@ $rang = [array]::IndexOf($noms, $Ligne)
 if ($rang -lt 0) { Echec "ligne $Ligne absente de la table de départ" }
 $suivante = if ($rang + 1 -lt $noms.Count) { $noms[$rang + 1] } else { $null }
 $avant = $rows.$Ligne
+$cfgRallye = if (-not $SansRallye) { Get-Content $Rallye -Raw -Encoding utf8 | ConvertFrom-Json } else { $null }
+$copie = [bool]($cfgRallye -and $cfgRallye.track.variant_template)
+if ($copie) {
+    if ($cfgRallye.track.variant_template -ne $Ligne) { Echec "variant_template ($($cfgRallye.track.variant_template)) différent de -Ligne ($Ligne)" }
+    $modele = $Ligne; $Ligne = $cfgRallye.track.variant; $suivante = $null     # notre ligne : la nouvelle, ajoutée en fin de table
+    Ok "Grand Caunet sur sa propre copie : variante $Ligne copiée de $modele, qui reste intacte (niveau $($cfgRallye.track.level))"
+}
 Ok "notre ligne au départ : pneus $($avant.TireCompounds.Row), longueur $($avant.Length) km ; ligne suivante : $suivante"
 
 Etape "Extraction et correction de la table"
@@ -88,7 +116,9 @@ $mod = Join-Path $work 'table_mod'
 foreach ($d in $legacy, $mod) { if (Test-Path $d) { [IO.Directory]::Delete($d, $true) } }
 $tables = @('DT_TracksVariants')
 if (-not $SansRallye) { $tables += @('DT_Tracks', 'DT_TracksLocations', 'DT_TracksLocationsLogos', 'DT_TracksLocationsBackgrounds') }
-Lancer $retoc @('to-legacy', '--version', 'UE5_6', '--no-shaders', '--filter', 'TrackSelection/DT_Tracks', $vue, $legacy) "extraction des tables"
+$filtres = @('--filter', 'TrackSelection/DT_Tracks')
+if ($ajoutes -or $copie) { $filtres += @('--filter', 'Common/DT_Levels') }     # niveaux : celui de chaque copie s'y ajoute
+Lancer $retoc (@('to-legacy', '--version', 'UE5_6', '--no-shaders') + $filtres + @($vue, $legacy)) "extraction des tables"
 $rel = 'acr\Content\Data\Database\Main\TrackSelection'
 New-Item -ItemType Directory -Force (Join-Path $mod $rel) | Out-Null
 foreach ($t in $tables) {
@@ -98,14 +128,48 @@ foreach ($t in $tables) {
         Copy-Item $f (Join-Path $mod "$rel\$t.$e")
     }
 }
+$lv = 'acr\Content\Data\Database\Main\Common'
+if ($ajoutes -or $copie) {
+    New-Item -ItemType Directory -Force (Join-Path $mod $lv) | Out-Null
+    foreach ($e in 'uasset', 'uexp') {
+        $f = Join-Path $legacy "$lv\DT_Levels.$e"
+        if (-not (Test-Path $f)) { Echec "$f absent après extraction" }
+        Copy-Item $f (Join-Path $mod "$lv\DT_Levels.$e")
+    }
+    $tables += 'DT_Levels'
+}
+# plaques de rallye de la voiture (section « sticker » du rallye, build 25) : DT_StickersTrackLogos n'est livrée que par le
+# jeu (pas par le registre BioBio) ; extraite de la vue d'origine, sur le modèle de DT_Levels
+$cfgSticker = if (-not $SansRallye) { (Get-Content $Rallye -Raw -Encoding utf8 | ConvertFrom-Json).sticker } else { $null }
+$cu = 'acr\Content\Data\Database\Main\Customization'
+if ($cfgSticker) {
+    Lancer $retoc @('to-legacy', '--version', 'UE5_6', '--no-shaders', '--filter', 'Customization/DT_StickersTrackLogos', $vanilla, $legacy) "extraction de la table des plaques"
+    New-Item -ItemType Directory -Force (Join-Path $mod $cu) | Out-Null
+    foreach ($e in 'uasset', 'uexp') {
+        $f = Join-Path $legacy "$cu\DT_StickersTrackLogos.$e"
+        if (-not (Test-Path $f)) { Echec "$f absent après extraction" }
+        Copy-Item $f (Join-Path $mod "$cu\DT_StickersTrackLogos.$e")
+    }
+}
+$rallyeTables = { Lancer $acrRef (@('rally-tables', '--game', (Join-Path $work 'vue_registre'), '--usmap', $usmap, '--legacy', $mod, '--config', $Rallye,
+                                   '--out', (Join-Path $work 'rallye.json')) + @(if ($cfgSticker) { '--sticker-game', (Split-Path (Split-Path (Split-Path $vanilla))) })) `
+                                   "rallye propre (lieu, spéciale, logo, fond$(if ($cfgSticker) { ', plaques de la voiture' }))" }
+if ($copie) { & $rallyeTables }     # d'abord la copie de la ligne, que pneus_asphalte classe ensuite
 $p = @((Join-Path $PSScriptRoot 'pneus_asphalte.py'), $mod, '--ligne', $Ligne, '--longueur-km', $LongueurKm.ToString([cultureinfo]::InvariantCulture),
        '--longueur-d-origine-km', ([double]$avant.Length).ToString([cultureinfo]::InvariantCulture))
-if ($suivante) { $p += @('--suivante', $suivante) }
+if ($suivante) { $p += @('--suivante', $suivante) } elseif ($copie) { $p += '--derniere' }
 if ($Meteo) { $p += @('--meteo', $Meteo) }
 Lancer 'python' $p "classement de la ligne en asphalte"
-if (-not $SansRallye) {
-    Lancer $acrRef @('rally-tables', '--game', (Join-Path $work 'vue_registre'), '--usmap', $usmap, '--legacy', $mod, '--config', $Rallye,
-                     '--out', (Join-Path $work 'rallye.json')) "rallye propre (lieu, spéciale, logo, fond)"
+if (-not $SansRallye -and -not $copie) { & $rallyeTables }
+if ($ajoutes) {
+    # voie additive d'ACR Extra Stages : leur registre, appliqué à NOS tables (registre BioBio + asphalte + rallye propre)
+    $additive = Join-Path $Travail 'bin\acr-additive\acr-additive.exe'
+    if (-not (Test-Path $additive)) { Echec "$additive absent : lancer 2_recuperer_acrxs.ps1" }
+    $reg = Join-Path $work 'table_ajouts'
+    if (Test-Path $reg) { [IO.Directory]::Delete($reg, $true) }
+    Lancer $additive (@('registry', '--usmap', $usmap, '--legacy', $mod, '--out', $reg) + @($specs | ForEach-Object FullName)) "spéciales ajoutées (acr-additive registry)"
+    & robocopy $reg $mod /E /NFL /NDL /NJH /NJS /nc /ns /np | Out-Null
+    if ($LASTEXITCODE -ge 8) { Echec "copie des tables des spéciales ajoutées ($LASTEXITCODE)" }
 }
 
 Etape "Empaquetage"
@@ -129,42 +193,78 @@ $sect = @($l.Sectors | ForEach-Object { $_.SurfaceType.Row }) -join ','
 $etat = "surface $surf ; réglages $($l.CarSetupDefaultSurfaceType.Row) ; pneus $($l.TireCompounds.Row) ; secteurs $sect ; météo $($l.WeatherConfig.Row) ; longueur $($l.Length) km"
 $meteoOk = (-not $Meteo) -or ($l.WeatherConfig.Row -eq $Meteo)
 $n0, $n1 = @($rows.PSObject.Properties).Count, @($apres.PSObject.Properties).Count
+$varAjout = @($ajoutes | ForEach-Object { $_.Variants.Row })
+$n1 -= @($varAjout | Where-Object { $apres.$_ }).Count
+if ($copie -and $apres.$Ligne) { $n1 -= 1 }     # notre ligne, nouvelle
 # les autres lignes doivent être celles de la table de départ, à l'identique
 $autresChangees = @($noms | Where-Object { $_ -ne $Ligne -and (($rows.$_ | ConvertTo-Json -Depth 12 -Compress) -ne ($apres.$_ | ConvertTo-Json -Depth 12 -Compress)) })
 if ($surf -eq 'Tarmac' -and $l.CarSetupDefaultSurfaceType.Row -eq 'Tarmac' -and $l.TireCompounds.Row -eq 'TarmacSnow' -and $sect -eq 'Tarmac,Tarmac,Tarmac' -and $meteoOk -and
     $n0 -eq $n1 -and $autresChangees.Count -eq 0) {
     Ok "notre conteneur passe devant : $etat"
-    Ok "$n1 lignes, les $($n1 - 1) autres identiques à la table de départ, sauf le renvoi à la spéciale de notre ligne"
+    if ($copie) { Ok "$n0 lignes de départ identiques, $modele compris ; + $Ligne$(if ($varAjout) { ' + ' + ($varAjout -join ', ') })" }
+    else { Ok "$n1 lignes, les $($n1 - 1) autres identiques à la table de départ, sauf le renvoi à la spéciale de notre ligne" }
     Get-ChildItem $dist "$nom.*" | ForEach-Object { Ok ("{0} ({1:N0} octets)" -f $_.Name, $_.Length) }
 } else {
     Echec "relecture non conforme : $etat ; lignes $n0 -> $n1 ; autres lignes changées : $($autresChangees -join ', ')"
 }
 if (-not $SansRallye) {
-    $cfg = Get-Content $Rallye -Raw -Encoding utf8 | ConvertFrom-Json
+    $cfg = $cfgRallye
     $lieu, $spe = $cfg.location.row, $cfg.track.row
     function Read-Table([string]$nomTable, [string]$racine, [string]$sortie) {
-        & $acrRef export "acr/Content/Data/Database/Main/TrackSelection/$nomTable.uasset" --game $racine --usmap $usmap --out $sortie 2>&1 | Out-Null
+        $dossierTable = switch ($nomTable) { 'DT_Levels' { 'Common' } 'DT_StickersTrackLogos' { 'Customization' } default { 'TrackSelection' } }
+        & $acrRef export "acr/Content/Data/Database/Main/$dossierTable/$nomTable.uasset" --game $racine --usmap $usmap --out $sortie 2>&1 | Out-Null
         return (Get-Content $sortie -Raw | ConvertFrom-Json)[0].Rows
     }
     $vt = Join-Path $work 'vue_table'
     $ecarts = @()
-    foreach ($t in 'DT_Tracks', 'DT_TracksLocations', 'DT_TracksLocationsLogos', 'DT_TracksLocationsBackgrounds') {
+    foreach ($t in @('DT_Tracks', 'DT_TracksLocations', 'DT_TracksLocationsLogos', 'DT_TracksLocationsBackgrounds') + @(if ($ajoutes -or $copie) { 'DT_Levels' }) + @(if ($cfg.sticker) { 'DT_StickersTrackLogos' })) {
+        $dossier = if ($t -eq 'DT_Levels') { 'Common' } else { 'TrackSelection' }
         New-Vue $vt @(Get-ChildItem $paks -File) | Out-Null
         $av = Read-Table $t $vt (Join-Path $vt "$t.avant.json")
         New-Vue $vt $tout | Out-Null
         $ap = Read-Table $t $vt (Join-Path $vt "$t.json")
         $nouv = @($ap.PSObject.Properties.Name | Where-Object { $_ -notin @($av.PSObject.Properties.Name) })
         $chg = @($av.PSObject.Properties.Name | Where-Object { ($av.$_ | ConvertTo-Json -Depth 12 -Compress) -ne ($ap.$_ | ConvertTo-Json -Depth 12 -Compress) })
-        $attendu = if ($t -eq 'DT_Tracks') { @($cfg.track.host) } else { @() }
-        if (($nouv -join ',') -ne $lieu -or ($chg -join ',') -ne ($attendu -join ',')) { $ecarts += "$t : nouvelles $($nouv -join ',') ; changées $($chg -join ',')" }
+        $attendu = if ($t -eq 'DT_Tracks' -and -not $copie) { @($cfg.track.host) } else { @() }
+        # nouvelles lignes attendues : le lieu (et la spéciale du même nom) ; spéciales ajoutées : leur spéciale et leur niveau
+        $nouvAttendu = switch ($t) { 'DT_Tracks' { @($lieu) + @($ajoutes.Id) } 'DT_Levels' { @(if ($copie) { $cfg.track.level }) + @($ajoutes.Id) } default { @($lieu) } }
+        if ((($nouv | Sort-Object) -join ',') -ne ((@($nouvAttendu | Where-Object { $_ }) | Sort-Object) -join ',') -or ($chg -join ',') -ne ($attendu -join ',')) { $ecarts += "$t : nouvelles $($nouv -join ',') ; changées $($chg -join ',')" }
         if ($t -eq 'DT_Tracks') { $pisteAp = $ap }
         if ($t -eq 'DT_TracksLocations') { $lieuAp = $ap.$lieu }
+        if ($t -eq 'DT_Levels') { $niveauxAp = $ap }
+        if ($t -eq 'DT_StickersTrackLogos') { $plaqueAp = $ap.$lieu }
     }
     $s = $pisteAp.$spe
     $hote = @($pisteAp.($cfg.track.host).Variants | ForEach-Object Row)
+    # chaque spéciale ajoutée : sa variante, sa spéciale dans le lieu commun, son niveau (sa copie de Hafren South)
+    foreach ($x in $ajoutes) {
+        $v = $apres.($x.Variants[0].Row); $px = $pisteAp.($x.Id); $nx = $niveauxAp.($x.Id)
+        $niv = "$($x.Level).$(($x.Level -split '/')[-1])"
+        if (-not $v -or $v.Track.Row -ne $x.Id -or $v.TireCompounds.Row -ne $l.TireCompounds.Row -or [math]::Abs([double]$v.Length - [double]$x.Variants[0].Length) -gt 1e-3 -or
+            -not $px -or $px.Location.Row -ne $lieu -or $px.Asset.Row -ne $x.Id -or -not $nx -or $nx.Value.AssetPathName -ne $niv) {
+            $ecarts += "spéciale ajoutée $($x.Id) : variante $($v.Track.Row) / $($v.TireCompounds.Row) / $($v.Length) km ; spéciale $($px.Location.Row) / $($px.Asset.Row) ; niveau $($nx.Value.AssetPathName)"
+        } else { Ok "spéciale ajoutée « $($px.Name.CultureInvariantString) » ($($x.Id)) : $($v.Length) km, pneus $($v.TireCompounds.Row), niveau $niv" }
+    }
+    $pistesLieu = (@($spe) + @($ajoutes | ForEach-Object Id)) -join ','
+    if ($copie) {
+        # notre spéciale sur le niveau de sa copie ; Hafren South garde sa variante aller
+        $nc = $niveauxAp.($cfg.track.level).Value.AssetPathName
+        $ncAttendu = "$($cfg.track.level_package).$(($cfg.track.level_package -split '/')[-1])"
+        if ($s.Asset.Row -ne $cfg.track.level -or $nc -ne $ncAttendu) { $ecarts += "niveau de $spe : $($s.Asset.Row) -> $nc (attendu $ncAttendu)" }
+        elseif ($modele -notin $hote) { $ecarts += "$($cfg.track.host) a perdu $modele" }
+        else { Ok "$spe sur sa copie : niveau $($s.Asset.Row) = $nc ; nom de la variante « $($l.Name.CultureInvariantString) »" }
+    }
     if ($ecarts.Count -eq 0 -and $l.Track.Row -eq $spe -and $s.Location.Row -eq $lieu -and (@($s.Variants | ForEach-Object Row) -join ',') -eq $Ligne -and
-        $Ligne -notin $hote -and (@($lieuAp.Tracks | ForEach-Object Row) -join ',') -eq $spe -and $lieuAp.Country.Row -eq $cfg.location.country) {
+        ($copie -or $Ligne -notin $hote) -and (@($lieuAp.Tracks | ForEach-Object Row) -join ',') -eq $pistesLieu -and $lieuAp.Country.Row -eq $cfg.location.country) {
         Ok "rallye propre : lieu « $($lieuAp.Name.CultureInvariantString) » ($($lieuAp.Country.Row), $(@($lieuAp.SurfaceTypesData | ForEach-Object { $_.SurfaceType.Row }) -join ',')), spéciale « $($s.Name.CultureInvariantString) » ($Ligne) ; $($cfg.track.host) garde $($hote -join ', ')"
+        if ($ajoutes) { Ok "lieu « $($lieuAp.Name.CultureInvariantString) » : $(@($lieuAp.Tracks).Count) spéciales ($pistesLieu)" }
+        if ($cfg.sticker) {
+            $pr, $pl = $cfg.sticker.round, $cfg.sticker.wide
+            if ($plaqueAp.round.AssetPathName -ne "$($pr.package).$($pr.asset)" -or $plaqueAp.Wide.AssetPathName -ne "$($pl.package).$($pl.asset)") {
+                Echec "plaques de la voiture : ligne $lieu de DT_StickersTrackLogos -> $($plaqueAp.round.AssetPathName) / $($plaqueAp.Wide.AssetPathName)"
+            }
+            Ok "plaques de la voiture : $($pr.asset) (ronde), $($pl.asset) (large) ; les autres lignes de DT_StickersTrackLogos inchangées"
+        }
         Ok "logo $($lieuAp.Logo.Row), fond $($lieuAp.BackgroundImage.Row) ; météo tirée comme $($s.WeatherTypesDistribution.Row), $($s.OptimalAirTemperature) °C ; les autres lignes inchangées"
     } else {
         Echec "rallye propre non conforme : $($ecarts -join ' | ') ; variante -> $($l.Track.Row) ; hôte : $($hote -join ',')"

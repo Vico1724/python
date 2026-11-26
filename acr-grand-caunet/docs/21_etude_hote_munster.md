@@ -145,7 +145,7 @@ Une autre voie est possible : échanger une référence dans le hachage spatial,
 | Élément | Côté Munster | À refaire ? |
 |---|---|---|
 | Personnages du parc (méthode `Characters.cs`) | 5 commissaires, 5 mécaniciens, 5 spectateurs « haute résolution » dans le persistant [lu] | table de correspondance à refaire ; même méthode [supposé] |
-| Officials de départ et d'arrivée (méthode B, `Officials.cs`) | dans des cellules du sens aller, non identifiées ici [supposé] | relevé des cellules, nouvelles donneuses au niveau 6 (§ 21.4) |
+| Officiels de départ et d'arrivée (méthode B, `Officials.cs`) | dans des cellules du sens aller, non identifiées ici [supposé] | relevé des cellules, nouvelles donneuses au niveau 6 (§ 21.4) |
 | Parc d'assistance (`ServicePark.cs`, `docs/16`) | 530 acteurs étiquetés, plus le niveau à part `AlsaceServicePark` cité par la BakedData [lu] | à refaire ; le niveau séparé est une inconnue [supposé] |
 | Portiques, rubalises, décor de rallye | répartis dans des cellules partagées entre variantes (§ 21.4) [lu] | à cacher ou à garder cellule par cellule |
 | Murs et points de reprise | notre chaîne les tire de nos portes (`respawn.method = gates`) | rien de propre à l'hôte [supposé] |
@@ -175,7 +175,7 @@ Les seuls avantages réels de Munster sont mineurs :
 
 1. **Non** pour remplacer Hafren par Munster comme hôte du Grand Caunet. Il n'y a ni gain physique ni gain de place, et le travail et le risque sont bien plus grands.
 2. **Non** pour un second hôte Munster « en plus », tant que la copie relocalisée de Hafren n'a pas été essayée en jeu. C'est elle qui répond à la coexistence de plusieurs spéciales dans « Sainte Baume Rallye ».
-3. **À reconsidérer seulement si** l'essai en jeu de la copie relocalisée échoue pour une raison propre à Hafren, et non à la relocalisation elle-même (registre, identifiants de paquets, chargement des cellules). Dans ce cas, commencer par rendre acr-ref paramétrable par hôte (§ 21.5). Ce travail servirait aussi à tout autre hôte. Avant Munster, regarder les hôtes du jeu déjà en asphalte et moins découpés : Bollène et Sisteron (Monte-Carlo) et Saverne (Alsace) ont aussi une BakedData [lu]. Leur découpage n'a pas été mesuré ici.
+3. **À reconsidérer seulement si** l'essai en jeu de la copie relocalisée échoue pour une raison propre à Hafren, et non à la relocalisation elle-même (registre, identifiants de paquets, chargement des cellules). Même dans ce cas, aucun autre hôte n'est plus simple : Bollène, Sisteron et Saverne ont les mêmes défauts que Munster (§ 21.12). Il faudrait d'abord rendre acr-ref paramétrable par hôte (§ 21.5), puis apprendre à `stage-build` à réécrire une spéciale répartie sur plusieurs cellules.
 
 ## 21.9 Coût estimé si l'on passait quand même à Munster
 
@@ -210,3 +210,41 @@ bin\acr-ref\acr-ref.exe baked-summary mbaked.json --out mbaked_sum
 ```
 
 La grille, les cellules et leurs calques sont dans les objets `WorldPartitionRuntimeSpatialHash`, `WorldPartitionRuntimeLevelStreamingCell` et `DataLayerInstanceWithAsset` du niveau. La boîte physique est le `Model` dont l'`Outer` est `PhysicsWorldBounds`, plus la `RelativeLocation` de son `BrushComponent`.
+
+## 21.12 Compléments du 19 novembre : la cellule de jeu et les autres hôtes asphalte
+
+### La spéciale de jeu de Munster est répartie sur plusieurs cellules [lu]
+
+Chez Hafren, tout ce qui fait la spéciale de jeu du sens aller est dans **une seule cellule**, `22VG…`. On y trouve le `SplinesActor` (tracé de course, 8 `DMSplineComponent`), les secteurs, les notes, le plan de reprise, les déclencheurs de départ et d'arrivée et les caméras. `stage-build` réécrit cette cellule, et seulement elle. Elle ne sert qu'à la variante aller, puisque Hafren South n'en a que deux.
+
+Chez Munster, la variante longue aller (`DL_MunsterFullForwardGameplayActors`) est répartie sur au moins cinq cellules du niveau 6 :
+
+| Cellule | Contenu | Calques (variantes qui la chargent) |
+|---|---|---|
+| `D2JQ…` | 6 `RaceSector`, `PacenoteSetupActor`, `RespawnPlanes`, `PlayerStart`, 1 566 morceaux de spline | FullForward seule |
+| `42OA…` | **`SplinesActor`** (8 `DMSplineComponent`), `DMSplineMetadata`, caméras de ralenti (54) | FullForward, **Cut2Forward, Cut1Forward** |
+| `5D0B…` | `BC_StartSequenceTrigger_C` (départ) | FullForward, **Cut1Forward** |
+| `1XA5…` | `BC_EndSequenceTrigger_C` (arrivée) | FullForward, **Cut2Forward** |
+| `DPTS…` | 3 `DMSplineComponent` | 4 calques, dont FullReverse |
+
+**Conséquence :** `stage-build` ne peut pas s'appliquer à Munster tel quel. Il faudrait réécrire quatre ou cinq cellules au lieu d'une. Or certaines servent aussi aux variantes courtes du jeu : en remplacement, Luttenbach ou Sommet de Munster recevraient notre tracé et deviendraient injouables. On pourrait les retirer du menu, mais on perdrait alors trois variantes du jeu au lieu d'une. Une copie relocalisée de Munster éviterait ce problème, au prix du clonage de 512 cellules. C'est un **travail de plus, non compté au § 21.9 : environ 3 à 5 jours** [supposé].
+
+### Bollène, Sisteron et Saverne [lu]
+
+| Hôte | Cellules | Sans calque | HLOD | Boîte physique | Humidité de base | Équivalent de `1LS8` | Cellule de jeu d'un seul tenant |
+|---|---|---|---|---|---|---|---|
+| Hafren South | 163 | 76 | 87 | 2 850 × 3 012 m, y 305–534 | 0,1 | `1LS8…` (FullForwardRallyProps seul) | **oui** (`22VG…`) |
+| Saverne | 305 | 129 | 123 | 5 240 × 1 573 m, y 321–496 | aucune | non (`2G28…` = aller + retour) | non : départ, secteurs et notes dans `CZCY…`, tracé et arrivée dans `4UR2…` (partagée avec Cut1) |
+| Munster | 512 | 304 | 254 | 6 046 × 2 724 m, y 426–1 220 | aucune | non | non (ci-dessus) |
+| Bollène | 541 | 252 | 247 | 5 927 × 5 088 m, y 637–1 724 | aucune | non (`1PESB…` = Cut2 + Full, `EJPO…` = Full + Cut1) | non : secteurs et notes dans `51XD…`, tracé dans `3S8S…` (4 variantes), départ et arrivée à part |
+| Sisteron | 597 | 389 | 326 | 4 824 × 8 329 m, y 493–1 180 | aucune | non (`31Z6…` = Cut1 + Full) | non [supposé, même schéma, cellules non ouvertes] |
+
+Toutes ont la même grille (cases de 350 m, portée 640 m) et une cellule « toujours chargée » sans calque [lu].
+
+**Ce qu'il faut en retenir.** Hafren South est le seul hôte étudié qui réunisse trois conditions : le moins de cellules, un décor de rallye propre à chaque sens, et une spéciale de jeu dans une seule cellule. C'est sans doute pourquoi ACR Extra Stages l'a pris comme hôte unique (décision D6), même s'il est en gravier. Le gravier ne compte pas : la surface vient de nos collisionneurs et des tables. Les grandes boîtes physiques des autres hôtes ne sont pas un argument, puisque `--bounds` élargit celle de Hafren. **Cela renforce la recommandation : rester sur Hafren, et multiplier les spéciales par copie relocalisée.**
+
+### Non mesuré
+
+- La taille en octets des paquets à copier pour un clone de Munster. Le nombre de cellules donne l'ordre de grandeur : environ trois fois Hafren.
+- Les cellules des commissaires de départ et d'arrivée de Munster (méthode B, `docs/15`).
+- Le rôle des niveaux de parc à part (`AlsaceServicePark`, `MonteCarloServicePark`, `WalesServicePark`, `GreeceServicePark`), qui existent tous [lu].

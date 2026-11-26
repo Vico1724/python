@@ -90,7 +90,8 @@ Réglages globaux (`DA_PhysicsGlobalSettings`, les mêmes pour toutes les spéci
 **La partie qui dépend de la spéciale est la ligne idéale du niveau** (`IdealSpline` : position, largeur de couloir de chaque côté, intensité de gomme `SkidIntensity`). Le moteur décide « sur la trajectoire » ou « hors trajectoire » d'après elle, et on a vu en 18.3 que sortir de la trajectoire coûte un niveau d'adhérence. Historique chez nous :
 - jusqu'au build 18 : la ligne recopiait l'axe, avec un couloir de 1,5 m et une gomme nulle ;
 - build 19 : trajectoire calculée, couloir de 1,5 à 3,4 m, gomme comme Munster ;
-- build 20 : couloir sur toute la largeur de la chaussée (1,5 à 6 m) et gomme de 0,5 à 1 (`scripts/09_export_stage_ir.py`, `IDEALE`).
+- build 20 : couloir sur toute la largeur de la chaussée (1,5 à 6 m) et gomme de 0,5 à 1 (`scripts/09_export_stage_ir.py`, `IDEALE`) ;
+- 20/11/2026 (après l'essai de `docs/23`, § 23.11 à 23.13, décision du directeur) : couloir inchangé, gomme ramenée à celle de Munster et de Hafren Sud (0,8 ; 0,65 ; 0,4 ; 0,25 ; 0,17 ; 0,2 selon le rayon, médiane 0,25). Essayée en jeu (`sol_jeu_gomme_munster`) : équilibre et braquage inchangés, dérive des deux essieux un peu plus faible. La gomme de la ligne n'explique pas le sous-virage ressenti (`docs/23`).
 
 On reste dans ce que le moteur accepte : un couloir plus large que la chaussée ne donne rien de plus.
 

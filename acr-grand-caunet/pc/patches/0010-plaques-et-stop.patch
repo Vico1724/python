@@ -1,0 +1,75 @@
+diff --git a/tools/acr-ref/Officials.cs b/tools/acr-ref/Officials.cs
+index 56098c4..68fd842 100644
+--- a/tools/acr-ref/Officials.cs
++++ b/tools/acr-ref/Officials.cs
+@@ -32,11 +32,16 @@ internal static partial class StageBuild
+     /// rows stood on the road, floated above the bank or sank into it, and the one without a stored rotation lay across
+     /// the road after the finish. The crowd of our finish is placed by --characters instead (docs/15, method A).
+     internal const string OfficialsSinkDefault = "BC_GantryWales_C,BC_CrowdSystemSpawnerBakedActor_C";
+-    /// Officials that stand on the road in the game itself (the stop marshal at the stop board) keep their scaled
+-    /// lateral; every other one stands at least this far beyond our road edge (build 22: marshals of the stop zone,
+-    /// on the Welsh road at 1.2 to 1.7 m from its axis, ended up on our wider road).
++    /// Every other official stands at least this far beyond our road edge (build 22: marshals of the stop zone, on the
++    /// Welsh road at 1.2 to 1.7 m from its axis, ended up on our wider road).
+     const double OffRoadMarginCm = 60;
+-    static bool StandsOnRoad(string cls) => cls.Contains("StopMarshal", StringComparison.Ordinal);
++    /// The stop marshals (start and stop zone) play a walking sequence relative to their actor: the start one stands about
++    /// 3 m to the right of its actor, then walks to it when the car is in position. In Wales its actor is 3.28 m left of the
++    /// axis, so it first stands on the axis, in front of the car, then steps aside. They keep their Welsh lateral offset
++    /// exactly (not scaled to our wider road), their Welsh yaw relative to the road, and their feet on our ground.
++    /// Grand Caunet, 18/11/2026: build 24 (scaled offset, 4.74 m) put it off the axis and 25 cm above the ground; a first
++    /// fix put the actor on the axis, so the marshal started on the right edge and walked to the middle of the road.
++    static bool KeepsWelshLateral(string cls) => cls.Contains("StopMarshal", StringComparison.Ordinal);
+     const double HostHalfWidthM = 1.9;      // Hafren South: median half-width between its border splines (1.88 m left, 1.90 m right)
+     const double MaxAboveGroundCm = 25;
+ 
+@@ -94,7 +99,8 @@ internal static partial class StageBuild
+                 // lateral: same distance to the road edge as in Wales (our road is wider than Hafren's); on the host road, scaled
+                 double half = OurHalfWidthCm(ir, newLine, s), hostHalf = HostHalfWidthM * 100;
+                 double nlat = Math.Abs(lat) > hostHalf ? Math.Sign(lat) * (Math.Abs(lat) - hostHalf + half) : lat * half / hostHalf;
+-                if (!StandsOnRoad(cls) && Math.Abs(nlat) < half + OffRoadMarginCm) nlat = (nlat < 0 ? -1 : 1) * (half + OffRoadMarginCm);
++                if (KeepsWelshLateral(cls)) nlat = lat;
++                else if (Math.Abs(nlat) < half + OffRoadMarginCm) nlat = (nlat < 0 ? -1 : 1) * (half + OffRoadMarginCm);
+                 var nl = newLine.At(s, nlat, up, out double nHead);
+                 // height: same height above the ground as in Wales (host BakedData -> our collision.glb), never below our
+                 // ground and at most MaxAboveGroundCm above it (a ditch or a bank under the host actor would make it float)
+@@ -104,7 +110,7 @@ internal static partial class StageBuild
+                 string h = "line";
+                 if (g0 is { } a0 && g1 is { } a1)
+                 {
+-                    double above = Math.Clamp(hl.Z - a0 * 100, 0, MaxAboveGroundCm);
++                    double above = KeepsWelshLateral(cls) ? 0 :Math.Clamp(hl.Z - a0 * 100, 0, MaxAboveGroundCm);
+                     z = a1 * 100 + above;
+                     h = $"ground {F(a1, "0.##")} m + {F(above / 100, "0.##")} m";
+                 }
+diff --git a/tools/acr-ref/Rally.cs b/tools/acr-ref/Rally.cs
+index 4384bb5..c56eff5 100644
+--- a/tools/acr-ref/Rally.cs
++++ b/tools/acr-ref/Rally.cs
+@@ -292,13 +292,21 @@ internal static class Rally
+             using var sp = sg is null ? null : Program.Open(new Options { Game = sg, Usmap = o.Usmap });
+             var t = Load(sp ?? provider, legacy, "DT_StickersTrackLogos", "acr/Content/Data/Database/Main/Customization/");
+             if (t.Rows.Any(r => r.name == locRow)) throw new InvalidDataException($"DT_StickersTrackLogos: row {locRow} already there");
++            // row: 2-byte header 00 05, then round and Wide, each FSoftObjectPath = package FName + asset FName + empty FString
++            // SubPath (42 bytes; read on the Default and Alsace rows of the game, 18/11/2026). Written anew, the template row
++            // (Alsace) only checks the layout: small name indices make a search of its FNames ambiguous.
+             string tpl = S(st, "template");
+-            var r = t.Row(tpl);
+-            foreach (var k in new[] { "round", "wide" })
++            var model = t.Row(tpl);
++            if (model.Length != 42 || model[0] != 0 || model[1] != 5 || BitConverter.ToInt32(model, 18) != 0 || BitConverter.ToInt32(model, 38) != 0)
++                throw new InvalidDataException($"DT_StickersTrackLogos: unexpected layout of row {tpl} ({model.Length} bytes)");
++            foreach (var (k, at) in new[] { ("round", 2), ("wide", 22) })
++                if (BitConverter.ToInt32(model, at) != t.Pkg.FindName(S(st["template_" + k]!, "package")) || BitConverter.ToInt32(model, at + 8) != t.Pkg.FindName(S(st["template_" + k]!, "asset")))
++                    throw new InvalidDataException($"DT_StickersTrackLogos: row {tpl} {k} is not {S(st["template_" + k]!, "package")}");
++            var r = (byte[])model.Clone();
++            foreach (var (k, at) in new[] { ("round", 2), ("wide", 22) })
+             {
+-                var from = st["template_" + k]!; var to = st[k]!;
+-                r = SwapName(t, r, S(from, "package"), S(to, "package"), 1, $"sticker {tpl} {k} package");
+-                r = SwapName(t, r, S(from, "asset"), S(to, "asset"), 1, $"sticker {tpl} {k} asset");
++                BinaryPrimitives.WriteInt32LittleEndian(r.AsSpan(at), t.Name(S(st[k]!, "package")));
++                BinaryPrimitives.WriteInt32LittleEndian(r.AsSpan(at + 8), t.Name(S(st[k]!, "asset")));
+             }
+             t.Rows.Add((locRow, r));
+             t.Save();

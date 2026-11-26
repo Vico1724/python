@@ -196,6 +196,10 @@ def main():
     ap.add_argument("--travail", default=r"Z:\acrxs\unreal\relecture")
     ap.add_argument("--acr-ref", default=r"Z:\acrxs\bin\acr-ref\acr-ref.exe")
     ap.add_argument("--usmap", default=r"Z:\acrxs\mappings\acr_25170642.usmap")
+    # mode ajout (docs/20_plusieurs_speciales.md) : niveau cuit au chemin de la cellule dans la copie de Hafren South
+    ap.add_argument("--niveau", default=f"/Game/Levels/WalesS4HafrenSouth/_Generated_/{CELLULE}", help="chemin Unreal du niveau du décor")
+    ap.add_argument("--autres", nargs="*", default=[], help="autres conteneurs (chemin sans extension) ajoutés à la vue, "
+                    "p. ex. le décor du Grand Caunet dont le niveau d'une spéciale d'essai reprend les éléments")
     a = ap.parse_args()
     trav = Path(a.travail)
     shutil.rmtree(trav, ignore_errors=True)
@@ -207,6 +211,9 @@ def main():
     for f in Path(a.conteneur).glob(a.nom + ".*"):
         os.link(f, vue / f.name)
         os.link(f, seul / f.name)
+    for autre in a.autres:
+        for f in Path(autre).parent.glob(Path(autre).name + ".*"):
+            os.link(f, vue / f.name)
     env = {**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"}
 
     def ref(*args, jeu=vue):
@@ -225,7 +232,7 @@ def main():
         erreurs.append(f"fichiers livrés hors de notre dossier : {hors[:3]}")
 
     # niveau
-    ref("export-many", "--filter", f"^acr/Content/Levels/WalesS4HafrenSouth/_Generated_/{CELLULE}\\.umap$", "--out", str(trav / "niveau"))
+    ref("export-many", "--filter", "^acr/Content/" + re.escape(a.niveau[len("/Game/"):]) + "\\.umap$", "--out", str(trav / "niveau"))
     niv = max(trav.joinpath("niveau").rglob("*.umap.json"), key=lambda f: f.stat().st_size)
     j = json.loads(niv.read_text(encoding="utf-8-sig"))
     smc = [o for o in j if o["Type"] == "StaticMeshComponent" and (o.get("Properties") or {}).get("StaticMesh")]

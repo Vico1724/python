@@ -17,6 +17,19 @@ $script:CommitAcrXs = '1324f07d35549a24bd7d2f7d11fe7faaf3e44265'                
 $script:BuildJeu = '25170642'                                                    # version du jeu visée
 $script:IdSpeciale = 'grand_caunet_rally_01_route_0'                             # identifiant du dossier d'échange
 $script:NomConteneur = 'zz_acrxs_grandcaunet_P'                                  # nom des 3 fichiers du mod
+# Mode « ajout » (docs/20_plusieurs_speciales.md). Vide : la spéciale prend la place de la variante 1/2 de Hafren South
+# (Grand Caunet). Sinon : identifiant de sa propre copie de Hafren South (/Game/AcrXs/Stages/<IdAjout>/...), rangée dans le
+# lieu $script:LieuAjout du menu à côté du Grand Caunet ; conteneurs : voir Get-NomRoute et Get-NomDecor.
+# Depuis l'essai du 18/11/2026 (docs/20, § 20.8), le Grand Caunet lui-même est sur sa copie, AcrXsGrandCaunet : le niveau
+# de Hafren South n'est plus réécrit, et Hafren South aller et inverse restent ceux du jeu. Ses conteneurs gardent leurs
+# noms (zz_acrxs_grandcaunet_P, zz_gc_gc_P) ; sa spéciale et sa variante sont faites par rally-tables
+# (rallye_grand_caunet.json), pas par acr-additive registry. '' : ancien montage, le Grand Caunet en place de Hafren.
+$script:IdGrandCaunet = 'AcrXsGrandCaunet'                                       # copie du Grand Caunet (ne pas changer)
+$script:VarianteModeleAjout = 'AcrXsGrandCaunetFullForward'                      # variante copiée pour chaque spéciale ajoutée
+$script:IdAjout = 'AcrXsGrandCaunet'
+$script:LieuAjout = 'GrandCaunet'                                                # lieu commun « Sainte Baume Rallye »
+$script:NomTableCommune = 'zz_acrxs_grandcaunet_table_9_P'                       # tables du menu, une seule pour tous
+$script:CelluleDecor = '1LS8FPM8JIMX697U3QIPKC01K'                               # cellule toujours chargée qui reçoit le décor
 $script:Projet = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path           # racine du dépôt acr-grand-caunet
 
 # --- journal ----------------------------------------------------------------------------------------------------------
@@ -66,6 +79,16 @@ function Get-BuildJeu([string]$Jeu) {
 function Get-Source([string]$Travail) { Join-Path $Travail 'acr-extrastages' }
 function Get-Usmap([string]$Travail) { Join-Path $Travail "mappings\acr_$($script:BuildJeu).usmap" }
 function Get-Paks([string]$Jeu) { Join-Path $Jeu 'acr\Content\Paks' }
+# Chemin Unreal du niveau qui reçoit le décor : la cellule de Hafren South, ou la même cellule dans la copie (mode ajout).
+function Get-NiveauDecor { if ($script:IdAjout) { "/Game/AcrXs/Stages/$($script:IdAjout)/$($script:IdAjout)/_Generated_/$($script:CelluleDecor)" }
+                          else { "/Game/Levels/WalesS4HafrenSouth/_Generated_/$($script:CelluleDecor)" } }
+# Noms des conteneurs : route physique (étape 1) et décor cuit (étape 2). En mode ajout, propres à la spéciale.
+# Le Grand Caunet garde ses noms, sur sa copie comme en place.
+function Test-GrandCaunet { -not $script:IdAjout -or $script:IdAjout -eq $script:IdGrandCaunet }
+function Get-NomRoute { if (-not (Test-GrandCaunet)) { "zz_acrxs_$($script:IdAjout.ToLower())_P" } else { $script:NomConteneur } }
+function Get-NomDecor { if (-not (Test-GrandCaunet)) { "zz_gc_$($script:IdAjout.ToLower())_P" } else { 'zz_gc_gc_P' } }
+# Dossier des spéciales ajoutées au menu (une spécification acr-additive par spéciale, lue par 6_table_asphalte.ps1).
+function Get-DossierAjouts([string]$Travail) { Join-Path $Travail 'construction\speciales_ajoutees' }
 
 # Arrête le script si $Jeu n'est pas un dossier du jeu (chemin vide ou faux) : rien ne doit alors être créé ni supprimé.
 function Assert-Jeu([string]$Jeu) {

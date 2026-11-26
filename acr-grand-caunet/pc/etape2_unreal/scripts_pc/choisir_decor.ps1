@@ -2,9 +2,26 @@
 <#
 .SYNOPSIS
   Installe dans <jeu>\acr\Content\Paks\~mods l'une des versions du décor gardées dans Z:\acrxs\unreal\dist :
-    sol_jeu              version courante (vingt-quatrième, 18/11/2026 à 1 h 48) : foule de l'arrivée retirée,
-                         officiels hors de la chaussée, mur et rampe de la zone de départ, logo officiel du rallye ;
-                         jamais vue en jeu
+    sol_jeu_gomme_munster  version courante (20/11/2026, 1 h 12, docs/23 § 23.11 à 23.14) : le build 25 avec la seule
+                         gomme de la ligne idéale (SkidIntensity) ramenée à celle de Munster et de Hafren Sud (0,17 à
+                         0,60, médiane 0,24, au lieu de 0,54 à 0,93), retenue par défaut ; table du 19/11 à 13 h 12
+                         (avec La Sainte Baume) ; vue en jeu le 20/11 (même comportement que le build 25)
+    sol_jeu_densifie_A9  expérience A au pas de Munster (19/11/2026, 21 h 13) : chaussée découpée 81 fois plus fin
+                         (2 624 238 triangles, arêtes médianes 0,33 m), forme identique ; table du 19/11 à 13 h 12
+    sol_jeu_densifie_A   expérience A de docs/22 (19/11/2026, 20 h 25) : le build 25 avec la chaussée physique découpée
+                         25 fois plus fin (809 950 triangles au lieu de 32 398), forme identique à 0,06 mm près ; table
+                         commune du 19/11 à 13 h 12 (avec La Sainte Baume) ; jamais vue en jeu
+    sol_jeu              build 25 (décor du 18/11/2026 à 14 h 28, route physique à 19 h 43), sur sa
+                         propre copie de Hafren South : plaques de rallye sur la voiture, parapet du PK 6 091 sans bloc
+                         de béton (bout en biseau), commissaires du STOP à leur place galloise, pieds au sol ; jamais
+                         vue en jeu
+    sol_jeu_copie_du_18_11  le build 24 sur sa propre copie de Hafren South (18/11/2026 à 10 h 39, AcrXsGrandCaunet,
+                         docs/20 § 20.8), Hafren South aller et inverse rendus au jeu ; commissaire du STOP du départ
+                         placé sur l'axe (il part du bord droit et finit au milieu) ; vue en jeu le 18/11 : tout
+                         fonctionne
+    sol_jeu_cycle24_du_18_11  vingt-quatrième version (18/11/2026 à 1 h 48), en place de Hafren South : foule de
+                         l'arrivée retirée, officiels hors de la chaussée, mur et rampe de la zone de départ, logo
+                         officiel du rallye ; vue en jeu le 18/11 (Hafren South inverse sous la carte)
     sol_jeu_cycle23_du_17_11  vingt-troisième version (17/11/2026 au soir) : la vingt-deuxième, avec la météo Alsace
                          (été) et 30 °C de température de référence
     sol_jeu_cycle22_du_17_11  vingt-deuxième version (17/11/2026 à 20 h 17) : rallye propre « Sainte Baume Rallye »
@@ -64,13 +81,17 @@
   Sans -Decor : liste les versions disponibles et dit laquelle est installée. Chaque version est gardée avec le mod
   de l'étape 1 (route physique) qui va avec elle : le script installe les deux conteneurs ensemble, pour que route
   visible et route physique restent superposées. Jeu fermé obligatoirement.
+  Plusieurs spéciales (docs/20_plusieurs_speciales.md) : une version d'une spéciale ajoutée contient sa route, son décor
+  et la table commune du menu ; l'installer ne retire pas le Grand Caunet. Revenir ensuite à une ancienne version du
+  Grand Caunet remettrait une table commune sans la spéciale ajoutée (elle disparaît du menu, rien ne casse).
 
 .EXAMPLE
   pwsh -ExecutionPolicy Bypass -File pc\etape2_unreal\scripts_pc\choisir_decor.ps1
   pwsh -ExecutionPolicy Bypass -File pc\etape2_unreal\scripts_pc\choisir_decor.ps1 -Decor sol_photo
 #>
-param([string]$Decor, [string]$Jeu, [string]$Dist = 'Z:\acrxs\unreal\dist', [string]$Nom = 'zz_gc_gc_P', [switch]$Oui)
+param([string]$Decor, [string]$Jeu, [string]$Dist = 'Z:\acrxs\unreal\dist', [string]$Nom, [switch]$Oui)
 . "$PSScriptRoot\..\..\scripts\commun.ps1"
+if (-not $Nom) { $Nom = Get-NomDecor }      # zz_gc_gc_P, ou zz_gc_<id>_P en mode ajout (docs/20_plusieurs_speciales.md)
 $ErrorActionPreference = 'Stop'
 if (-not $Jeu) { $Jeu = $script:JeuParDefaut }
 Assert-Jeu $Jeu

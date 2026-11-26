@@ -6,6 +6,8 @@
   son roadbook (Roadbook SBRC 2026.pdf, bandeau d'en-tête des pages, image et masque recomposés :
   ui/source/bandeau_roadbook_sbr2026.png) : titre « SAINTE BAUME RALLYE », logo de l'ASA Marseille Provence
   Métropole, logos de la Ligue PACA et de la FFSA ; bande bleue au nom de la spéciale.
+- T_GrandCaunetPlaqueRonde.png (800 x 351) et T_GrandCaunetPlaqueLarge.png (800 x 240) : les plaques de rallye de la
+  voiture, depuis le build 25 (plaques_voiture.py).
 - T_GrandCaunetFond.png (406 x 737) : le fond vertical du lieu, au format de T_WalesRally. Photographie aérienne IGN
   (BD ORTHO 20 cm, data/raw/ortho_20cm.tif, licence ouverte Etalab) recadrée sur la route au PK 4 080, à 0,5 m par pixel.
 
@@ -125,6 +127,11 @@ def main():
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     m.main()
+    # plaques de rallye de la voiture (DT_StickersTrackLogos), depuis le build 25
+    spec = importlib.util.spec_from_file_location("plaques_voiture", Path(__file__).with_name("plaques_voiture.py"))
+    pv = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pv)
+    pv.main()
     fond_aerien().save(OUT / "T_GrandCaunetFond.png")
     for n in ("T_GrandCaunetLogo.png", "T_GrandCaunetFond.png"):
         print(f"écrit : {OUT / n} ({Image.open(OUT / n).size[0]} x {Image.open(OUT / n).size[1]})")
