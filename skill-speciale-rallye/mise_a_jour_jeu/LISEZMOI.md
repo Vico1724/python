@@ -199,8 +199,6 @@ Les autres propriétés qu'`acr-ref` lit à des rangs fixes n'ont pas changé : 
 
 **Reconstruction et installation** : Mazaugues-Rougiers 44 s, la Sainte Baume 55 s, la greffe 29 s, le Grand Caunet et la table 51 s. Les décors sont en place. La table garde les 11 spéciales, 60 variantes et 6 lieux du jeu. Le tout est installé depuis `Z:\acrxs\unreal\dist\maj_26756580_20261127_2351`. La relecture de ce que le jeu charge est conforme : 7 lieux, dont la Suède et « Sainte Baume Rallye » avec ses 4 spéciales.
 
-**Reste à faire en jeu :**
+**Vu en jeu par le directeur le 28/11/2026 : « ça marche »** (menu, chargement, décors).
 
-- l'essai du § 5 ;
-- l'aspect des décors (matériaux maîtres du jeu changés) ;
-- les nouvelles mesures d'adhérence et de retour de force.
+**Reste à faire** : les nouvelles mesures d'adhérence et de retour de force au pilote (§ 5), qui serviront de référence en 0.7.
