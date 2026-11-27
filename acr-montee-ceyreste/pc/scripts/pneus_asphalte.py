@@ -64,6 +64,9 @@ def main():
     ap.add_argument("mod")
     ap.add_argument("--ligne", default="WelesS4HafrenSouthFullForward")
     ap.add_argument("--suivante", help="nom de la ligne qui suit la nôtre dans la table")
+    ap.add_argument("--derniere", action="store_true",
+                    help="notre ligne est la dernière de la table (copie ajoutée par rally-tables) : elle va jusqu'à la fin "
+                         "des données, avant les 4 octets de fin du .uexp")
     ap.add_argument("--longueur-km", type=float, help="longueur à écrire à la place de celle de la ligne (4,8 km)")
     ap.add_argument("--longueur-d-origine-km", type=float, default=4.8)
     ap.add_argument("--meteo", help="configuration météo à mettre à la place de Wales (ligne de DT_WeatherConfigurations, "
@@ -88,7 +91,9 @@ def main():
     if debut < 0 or exp.find(cle, debut + 8) >= 0:
         sys.exit(f"ligne {a.ligne} introuvable ou trouvée plusieurs fois dans le .uexp")
     # fin de la ligne : la clé de ligne suivante la plus proche (toute ligne dont le nom finit par Forward ou Reverse)
-    if a.suivante:
+    if a.derniere:
+        fin = len(exp) - 4
+    elif a.suivante:
         if a.suivante not in rang:
             sys.exit(f"ligne suivante {a.suivante} absente des noms de la table")
         fin = exp.find(struct.pack("<ii", rang[a.suivante], 0), debut + 8)

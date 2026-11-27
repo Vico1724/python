@@ -13,8 +13,9 @@
 
 .EXAMPLE
   pwsh -ExecutionPolicy Bypass -File pc\scripts\3_usmap.ps1
+  (jeu 0.7, prévu, non essayé : $env:ACR_BUILD = '<build>' puis 3_usmap.ps1 -AutreVersion ; docs/guide_pc.md § 7)
 #>
-param([string]$Jeu, [string]$Travail, [string]$Usmap, [switch]$Oui)
+param([string]$Jeu, [string]$Travail, [string]$Usmap, [switch]$Oui, [switch]$AutreVersion)
 . "$PSScriptRoot\commun.ps1"
 $ErrorActionPreference = 'Stop'
 if (-not $Jeu) { $Jeu = $script:JeuParDefaut }
@@ -42,7 +43,12 @@ else {
     if (-not (Confirmer "Steam est ouvert et le jeu peut être lancé maintenant (hors ligne conseillé) ?" -Oui:$Oui)) { Echec "abandon à la demande" }
     $exe = Join-Path $src 'tools\acr-mappings\target\release\acr-mappings.exe'
     if (-not (Test-Path $exe)) { Echec "acr-mappings absent : lancer 2_recuperer_acrxs.ps1" }
-    Lancer $exe @('dump', '--game', $Jeu, '--out', $cible, '--cache-dir', (Join-Path $Travail 'mappings\cache')) "production du fichier de correspondance"
+    $d = @('dump', '--game', $Jeu, '--out', $cible, '--cache-dir', (Join-Path $Travail 'mappings\cache'))
+    # -AutreVersion (jeu 0.7 ou autre, PRÉVU, NON ESSAYÉ) : acr-mappings refuse un jeu dont la version n'est pas celle
+    # qu'il connaît ; l'option --allow-build-mismatch (nom relevé dans une session de travail, à confirmer par
+    # « acr-mappings dump --help ») passe outre. Sinon : Dumper-7 (pc\LISEZMOI.md), puis -Usmap <fichier>.
+    if ($AutreVersion) { $d += '--allow-build-mismatch'; Attention "version $b : production forcée (--allow-build-mismatch), à valider par l'étape de contrôle ci-dessous" }
+    Lancer $exe $d "production du fichier de correspondance"
     Ok "fichier produit : $cible"
 }
 

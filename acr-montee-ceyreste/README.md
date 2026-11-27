@@ -11,6 +11,8 @@ Reproduction de la montée historique de Ceyreste (Bouches-du-Rhône) : la D3, �
 | [`docs/03_affinage_reel.md`](docs/03_affinage_reel.md) | vérification du tracé et de la largeur, relevé du bord de route (Panoramax), sols, village (18/11/2026) |
 | [`docs/ETAT.md`](docs/ETAT.md) | fait et vérifié, fait non vérifié, à faire sur le PC, inconnues, coexistence des deux cartes |
 | [`docs/guide_pc.md`](docs/guide_pc.md) | commandes à lancer sur le PC Windows, dans l'ordre |
+| [`REPRISE.md`](REPRISE.md), [`RAPPORT.md`](RAPPORT.md), [`DECISIONS.md`](DECISIONS.md) | où on en est, commande suivante, choix du 27/11/2026 (mode ajout, table du menu, reprises du Grand Caunet et de La Sainte Baume) |
+| [`docs/NOTICE_TESTEUR.md`](docs/NOTICE_TESTEUR.md) | notice d'une page jointe au paquet du testeur |
 
 **Attention.** L'arrivée (PK 3000) et la ligne de départ sont **estimées** : aucun plan ni aucune vidéo embarquée n'a été trouvé. Rien n'a encore tourné dans Unreal ni dans le jeu.
 
@@ -26,7 +28,7 @@ figures/             figures de contrôle
 modele/              modèle 3D neutre (glTF ; les gros fichiers ne sont pas versionnés)
 export/stage_ir/     spéciale au format d'échange d'ACR Extra Stages (stage.json, collision.glb)
 paquet_unreal/       paquet d'import Unreal (non versionné, 270 Mo, régénéré)
-pc/                  kit Windows : route physique, décor Unreal, bascule entre les deux cartes
+pc/                  kit Windows : route physique (mode ajout), décor Unreal, table du menu, installation, paquet du testeur
 ```
 
 ## Reprendre ce projet

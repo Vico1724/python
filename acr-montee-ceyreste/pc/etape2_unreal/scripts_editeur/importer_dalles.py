@@ -3,7 +3,7 @@ au complet ; ce squelette est gardé pour mémoire et ne doit plus être lancé.
 les relevés du jeu (parent des variantes, les trois textures, réglages de texture) : ces corrections restent à
 reporter dans construire_niveau.py (PROTOCOLE.md, § 0 bis).
 
-JAMAIS EXÉCUTÉ. Python de l'éditeur Unreal 5.6. Importe nos dalles de terrain dans /Game/GrandCaunet/Terrain,
+JAMAIS EXÉCUTÉ. Python de l'éditeur Unreal 5.6. Importe nos dalles de terrain dans /Game/<NOM_NIVEAU>/Terrain,
 crée pour chaque dalle une variante (MaterialInstanceConstant) avec son image, et contrôle le repère après import.
 
 Parent des variantes (relevé sur le PC le 11/11/2026) : la variante du jeu désignée dans factices.json par
@@ -49,8 +49,8 @@ RACINE = os.path.abspath(os.path.join(ICI, "..", "..", ".."))
 sys.path.insert(0, ICI)
 import repere_unreal as R  # noqa: E402,F401  (gardé pour les conversions dans E4)
 
-DEST = "/Game/GrandCaunet/Terrain"
-TEXTURES = "/Game/GrandCaunet/Textures"
+DEST = f"/Game/{R.NOM_NIVEAU}/Terrain"
+TEXTURES = f"/Game/{R.NOM_NIVEAU}/Textures"
 M_SIMPLE = "/Game/Materials/General/Masters/M_Simple"
 P_COULEUR, P_NORMALE, P_ORM = "Simple_BaseColor_Texture", "Simple_Normal_Texture", "Simple_OcclRoughMet_Texture"
 EAL = unreal.EditorAssetLibrary

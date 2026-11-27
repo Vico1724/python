@@ -6,7 +6,7 @@ centimètres, ce placement change aussi (8 cm après la régularisation du 12/11
 avec le MÊME placement que la physique, sinon route visible et route physique se décalent d'autant.
 
 À lancer après chaque `4_construire.ps1`, avant `construire_niveau.py --placement ...` :
-    python pc/etape2_unreal/outils/relever_placement.py [--rapport Z:/acrxs_ceyreste/construction/stage-ceyreste.report.json]
+    python pc/etape2_unreal/outils/relever_placement.py [--rapport Z:/acrxs_ceyreste/construction/ajout_ceyreste/stage-ceyreste.report.json]
 Le script dit de combien le placement a bougé. S'il a bougé, le niveau Unreal est à reconstruire (les maillages déjà
 importés restent bons : seule la pose change), puis à recuire.
 """
@@ -39,7 +39,7 @@ def deplacement_m(ancien, neuf):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--rapport", default=r"Z:\acrxs_ceyreste\construction\stage-ceyreste.report.json")
+    ap.add_argument("--rapport", default=r"Z:\acrxs_ceyreste\construction\ajout_ceyreste\stage-ceyreste.report.json")
     ap.add_argument("--verifier", action="store_true", help="ne rien écrire ; code de sortie 1 si le relevé n'est plus à jour")
     a = ap.parse_args()
     rapport = json.loads(Path(a.rapport).read_text(encoding="utf-8-sig"))

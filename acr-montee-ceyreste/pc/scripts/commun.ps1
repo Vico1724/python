@@ -17,20 +17,44 @@ $script:TravailParDefaut = if ($env:ACR_ATELIER) { $env:ACR_ATELIER } else { Joi
 $script:DepotAcrXs = 'https://github.com/nitnerolf420/acr-extrastages'           # dépôt étudié (licences MIT / Apache-2.0)
 $script:DepotAcrXsAmont = 'https://github.com/cherrymcgerry/acr-extrastages'     # dépôt d'origine, si le premier manque
 $script:CommitAcrXs = '1324f07d35549a24bd7d2f7d11fe7faaf3e44265'                 # version exacte étudiée (31/10/2026)
-$script:BuildJeu = '25170642'                                                    # version du jeu visée
+# Version du jeu visée : UNE seule valeur, lue dans epreuve.json (pc.build_jeu ; 25170642 = jeu 0.6, celle de tous les
+# essais en jeu du Grand Caunet et de La Sainte Baume). ACR_BUILD la remplace sans toucher au fichier. Elle nomme le
+# fichier de correspondance (mappings\acr_<build>.usmap) et le contrôle de 0_controle.ps1. Passage à la 0.7 : prévu,
+# non essayé (docs/guide_pc.md § 7).
 # Noms propres à la montée, lus dans epreuve.json : identifiant, conteneurs du mod, noms affichés.
 $script:Epreuve = $script:Projet
 $e = Get-Content (Join-Path $script:Projet 'epreuve.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$script:BuildJeu = if ($env:ACR_BUILD) { $env:ACR_BUILD } elseif ($e.pc.build_jeu) { "$($e.pc.build_jeu)" } else { '25170642' }
 $script:IdSpeciale = $e.stage_id                                                 # ceyreste_rally_01_route_0
 $script:LieuIr = $e.id_lieu                                                      # ceyreste
 $script:NomConteneur = $e.pc.nom_conteneur                                       # zz_acrxs_ceyreste_P
-$script:NomTable = $e.pc.nom_table                                               # zz_acrxs_ceyreste_table_9_P
+$script:NomTable = $e.pc.nom_table                                               # zz_acrxs_ceyreste_table_9_P (table autonome)
+$script:NomDecor = "$($e.pc.prefixe_decor)_$($e.pc.nom_decor)_P"                 # zz_cey_cey_P
+$script:NomMenu = $e.pc.nom_menu                                                 # Montée historique de Ceyreste
+$script:TableAutonome = $e.pc.table_autonome                                     # lieu et modèles de la table autonome
 $script:FichierNoms = Join-Path $script:Projet $e.pc.fichier_noms
 $script:DossierIr = Join-Path $script:Projet "export\stage_ir\$($script:LieuIr)"
-# Conteneurs du Grand Caunet : jamais écrits ni supprimés par ce kit ; seule la bascule (bascule_*.ps1) les met de côté
-# et les remet, à l'identique, parce que les deux cartes remplacent la même variante hôte (voir docs/ETAT.md).
+
+# Mode « ajout » (repris du Grand Caunet, docs/20_plusieurs_speciales.md de ce projet-là, vu en jeu le 18/11/2026 pour
+# le Grand Caunet et depuis le 19/11 pour La Sainte Baume). La montée est construite et contrôlée sur Hafren South comme
+# avant, puis copiée avec tout le niveau sous /Game/AcrXs/Stages/<IdAjout>/<IdAjout> (pc\scripts\ajout_copie.ps1) : le
+# niveau du jeu n'est plus réécrit, et Hafren South aller et inverse, le Grand Caunet, La Sainte Baume et BioBio restent
+# jouables. Le décor est cuit dans la cellule 1LS8… de cette copie. '' : ancien montage (la montée à la place de la
+# variante 1/2 de Hafren South, exclusive du Grand Caunet : bascule_*.ps1).
+$script:IdAjout = "$($e.pc.id_ajout)"                                           # Ceyreste
+$script:IdGrandCaunet = 'AcrXsGrandCaunet'                                       # copie du Grand Caunet (lu, jamais écrit)
+$script:VarianteModeleAjout = 'AcrXsGrandCaunetFullForward'                      # variante modèle dans la table commune
+$script:LieuAjout = 'GrandCaunet'                                                # lieu commun « Sainte Baume Rallye »
+$script:NomTableCommune = 'zz_acrxs_grandcaunet_table_9_P'                       # table commune, faite par le Grand Caunet
+$script:CelluleDecor = '1LS8FPM8JIMX697U3QIPKC01K'                               # cellule toujours chargée qui reçoit le décor
+# Hôte : '' = copie de Hafren South (défaut, vu en jeu sur les deux autres spéciales). 'Munster' = greffe sur une copie
+# du niveau Munster (pc\hote_munster\, kit du skill speciale-rallye du 25/11/2026) : ESSAI, JAMAIS VU EN JEU, Essai libre
+# seulement (parc d'assistance de Munster caché) ; à ne choisir que pour un essai comparatif (docs/guide_pc.md § 6).
+$script:Hote = if ($env:ACR_HOTE) { $env:ACR_HOTE } else { '' }
+# Conteneurs du Grand Caunet : jamais écrits ni supprimés par ce kit. En mode ajout, aucun conflit de niveau ni de cellule ;
+# seule la table du menu est partagée (voir 6_table_asphalte.ps1 et installer.ps1). bascule_*.ps1 : ancien montage.
 $script:ConteneursGrandCaunet = @('zz_acrxs_grandcaunet_P', 'zz_acrxs_grandcaunet_table_9_P', 'zz_gc_gc_P')
-$script:ConteneursCeyreste = @($script:NomConteneur, $script:NomTable, "$($e.pc.prefixe_decor)_$($e.pc.nom_decor)_P")
+$script:ConteneursCeyreste = @($script:NomConteneur, $script:NomTable, $script:NomDecor)
 
 # --- journal ----------------------------------------------------------------------------------------------------------
 function Start-Journal([string]$Travail, [string]$Nom) {
@@ -79,6 +103,20 @@ function Get-BuildJeu([string]$Jeu) {
 function Get-Source([string]$Travail) { Join-Path $Travail 'acr-extrastages' }
 function Get-Usmap([string]$Travail) { Join-Path $Travail "mappings\acr_$($script:BuildJeu).usmap" }
 function Get-Paks([string]$Jeu) { Join-Path $Jeu 'acr\Content\Paks' }
+# Chemin Unreal du niveau qui reçoit le décor : la cellule de Hafren South, ou la même cellule dans la copie (mode ajout).
+function Get-NiveauDecor { if ($script:IdAjout) { "/Game/AcrXs/Stages/$($script:IdAjout)/$($script:IdAjout)/_Generated_/$($script:CelluleDecor)" }
+                          else { "/Game/Levels/WalesS4HafrenSouth/_Generated_/$($script:CelluleDecor)" } }
+# Noms des conteneurs (route physique, décor cuit) : ceux d'epreuve.json, dans les deux montages (aucun n'est partagé).
+function Test-GrandCaunet { $false }                    # ce kit n'est jamais celui du Grand Caunet
+function Get-NomRoute { $script:NomConteneur }
+function Get-NomDecor { $script:NomDecor }
+# Dossier de travail de la construction de la route (mode ajout : construction\ajout_<id>).
+function Get-DossierRoute([string]$Travail) {
+    if ($script:IdAjout) { Join-Path $Travail "construction\ajout_$($script:IdAjout.ToLower())" } else { Join-Path $Travail 'construction' }
+}
+# Dossier des spéciales ajoutées au menu commun du Grand Caunet (dans l'atelier DU GRAND CAUNET, lu par son
+# 6_table_asphalte.ps1) : une spécification acr-additive par spéciale.
+function Get-DossierAjouts([string]$Travail) { Join-Path $Travail 'construction\speciales_ajoutees' }
 
 # Arrête le script si $Jeu n'est pas un dossier du jeu (chemin vide ou faux) : rien ne doit alors être créé ni supprimé.
 function Assert-Jeu([string]$Jeu) {

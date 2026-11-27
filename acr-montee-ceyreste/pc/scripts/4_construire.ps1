@@ -15,7 +15,7 @@
   Ce que fait chaque étape est cité de mods\stage\build.ps1 (lignes indiquées).
 
 .PARAMETER Textures   sol et route avec les matériaux texturés de Hafren (gravier gallois) au lieu des couleurs unies
-.PARAMETER Noms       renomme la variante en « Le Grand Caunet » (table de textes ST_Track, livrée en entier)
+.PARAMETER Noms       renomme la variante hôte (ancien montage seulement : table de textes ST_Track, livrée en entier)
 .PARAMETER Longueur   écrit 6,74 km dans le menu (livre DT_TracksVariants : INCOMPATIBLE avec BioBio installé)
 .PARAMETER Asphalte   classe la spéciale en asphalte (pneus asphalte au lieu des pneus terre) et écrit sa longueur au menu :
                       lance 6_table_asphalte.ps1, qui livre la table des variantes dans un conteneur à part, bâti sur
@@ -32,6 +32,19 @@
 .PARAMETER CellulesOfficiels  cellules de Hafren South dont les officiels sont reportés à notre départ et à notre arrivée
                       (A0I1… départ, 0QY7… arrivée ; méthode B de docs\15) : extraites, gardées dans le sens aller, rendues
                       toujours chargées, acteurs replacés le long de notre route (retouche 0006, --officials)
+.PARAMETER Ajout      mode « ajout » (docs\20_plusieurs_speciales.md) : identifiant de la spéciale (PascalCase ;
+                      par défaut $script:IdAjout de commun.ps1, c'est-à-dire pc.id_ajout d'epreuve.json : Ceyreste ; '' : ancien montage). La route est construite comme
+                      d'habitude et contrôlée aux chemins de Hafren South, puis copiée avec TOUT le niveau de Hafren South sous
+                      /Game/AcrXs/Stages/<Ajout>/ (acr-additive relocate, voie additive d'ACR Extra Stages) : aucun paquet du jeu
+                      ni du Grand Caunet n'est remplacé. Sortie : construction\ajout_ceyreste\dist\zz_acrxs_ceyreste_P.* et ceyreste.json
+                      (spécification lue par 6_table_asphalte.ps1 pour inscrire la spéciale au menu). Les cellules
+                      -CellulesDecor sont retirées de ce conteneur : le décor cuit (zz_cey_cey_P) les fournit.
+.PARAMETER NomAjout   nom au menu en mode ajout (par défaut : stage.json « name » jusqu'à la première virgule)
+.PARAMETER Relief    micro-relief de la chaussée physique, en mm d'écart type (3,3 par défaut ; 0 = chaussée lisse) : la
+                      primitive TSD+ de collision.glb est redécoupée 6 x 6 et reçoit un relief aléatoire fixe (graine 1),
+                      nul à moins de 0,6 m des bords, sur la copie de travail seulement (pc\scripts\rugosite_chaussee.py ;
+                      calage sur la texture de Munster : docs\24_comparaison_thierache.md § 24.15-24.16 du Grand Caunet).
+                      Un dossier -Ir qui porte déjà rugosite.json n'est pas retraité.
 
 .EXAMPLE
   pwsh -ExecutionPolicy Bypass -File pc\scripts\4_construire.ps1
@@ -43,15 +56,25 @@ param(
     [switch]$Textures, [switch]$Noms, [switch]$Longueur, [switch]$Asphalte, [switch]$Ciel, [switch]$GarderDecor, [switch]$SansObstacles,
     [switch]$Personnages,
     [string]$HumiditeNiveau = '0',
-    [string[]]$CellulesOfficiels = @()
+    [string[]]$CellulesOfficiels = @(),
+    [string]$Ajout, [string]$NomAjout,
+    [double]$Relief = 3.3
 )
 . "$PSScriptRoot\commun.ps1"
 $ErrorActionPreference = 'Stop'
+if ($PSBoundParameters.ContainsKey('Ajout')) { $script:IdAjout = $Ajout } else { $Ajout = $script:IdAjout }
 if (-not $Jeu) { $Jeu = $script:JeuParDefaut }
 if (-not $Travail) { $Travail = $script:TravailParDefaut }
 if (-not $Ir) { $Ir = $script:DossierIr }
 Start-Journal $Travail '4_construire'
 Assert-Jeu $Jeu
+if ($Ajout) {
+    # mode ajout : rien de ce qui est livré en entier et partagé entre spéciales (textes, table des variantes)
+    if ($Ajout -cnotmatch '^[A-Z][A-Za-z0-9]{2,40}$') { Echec "-Ajout « $Ajout » : identifiant PascalCase attendu (lettres et chiffres)" }
+    if ($Longueur) { Echec "-Longueur est sans objet en mode ajout (la longueur au menu est écrite par 6_table_asphalte.ps1)" }
+    if ($Noms) { $Noms = $false; Attention "-Noms ignoré en mode ajout : ST_Track est livré en entier et le Grand Caunet le livre déjà ; le nom au menu vient de la table commune" }
+}
+$nomRoute = Get-NomRoute
 $src = Get-Source $Travail
 $bin = Join-Path $Travail 'bin'
 $acrRef = Join-Path $bin 'acr-ref\acr-ref.exe'
@@ -73,6 +96,10 @@ $irTravail = Join-Path $src "work\ir\$($script:IdSpeciale)"
 Remove-Item -Recurse -Force $irTravail -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $irTravail | Out-Null
 Copy-Item (Join-Path $Ir '*') $irTravail -Recurse
+if ($Relief -gt 0) {
+    # micro-relief de la chaussée sur la copie de travail ; le dossier d'échange reste lisse
+    Lancer 'python' @('-P', (Join-Path $PSScriptRoot 'rugosite_chaussee.py'), $irTravail, '--rms', $Relief.ToString([cultureinfo]::InvariantCulture)) "micro-relief de la chaussée"
+} else { Attention "-Relief 0 : chaussée lisse, sans le micro-relief calé sur Munster" }
 $obstacles = (-not $SansObstacles) -and ($null -ne $stage.objects)
 Ok ("{0} : {1:N0} m chronométrés, {2} portes, {3} notes, {4}" -f $stage.name, $stage.length_m, $stage.gates.Count,
     $stage.pacenotes.tokens.Count, $(if ($obstacles) { "$($stage.objects.instances.Count) obstacles" } else { "sans obstacles" }))
@@ -113,6 +140,14 @@ if (-not (Test-Path $registre)) {
     Lancer $acrRef @('export', 'acr/Content/Data/Gameplay/PhysicalMaterials/DA_PhysMaterialsMappingCommon.uasset', '--game', $vanilla, '--usmap', $usmap, '--out', $registre) "lecture du registre des surfaces"
 }
 Lancer $acrRef @('surface-map-check', '--map', (Join-Path $src 'config\surface-map.toml'), '--registry', $registre, '--usmap', $usmap) "contrôle de config\surface-map.toml"
+
+$base = $work
+if ($Ajout) {
+    # dossier de travail propre à la spéciale ajoutée ; la vue d'origine et les paquets extraits restent communs
+    $work = Join-Path $base "ajout_$($Ajout.ToLower())"
+    New-Item -ItemType Directory -Force $work | Out-Null
+    Ok "mode ajout : spéciale $Ajout, conteneur $nomRoute, dossier $work"
+}
 
 Etape "Construction (acr-ref stage-build)"
 $mod = Join-Path $work 'mod'
@@ -200,9 +235,9 @@ Etape "Empaquetage (retoc to-zen)"
 # build.ps1 l.197-199
 $dist = Join-Path $work 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
-Remove-Item (Join-Path $dist "$($script:NomConteneur).*") -ErrorAction SilentlyContinue
-Lancer $retoc @('to-zen', '--version', 'UE5_6', $mod, (Join-Path $dist "$($script:NomConteneur).utoc")) "empaquetage"
-Get-ChildItem $dist "$($script:NomConteneur).*" | ForEach-Object { Ok ("{0} ({1:N1} Mo)" -f $_.Name, ($_.Length / 1MB)) }
+Remove-Item (Join-Path $dist "$nomRoute.*") -ErrorAction SilentlyContinue
+Lancer $retoc @('to-zen', '--version', 'UE5_6', $mod, (Join-Path $dist "$nomRoute.utoc")) "empaquetage"
+Get-ChildItem $dist "$nomRoute.*" | ForEach-Object { Ok ("{0} ({1:N1} Mo)" -f $_.Name, ($_.Length / 1MB)) }
 
 Etape "Contrôle hors jeu du mod empaqueté"
 # build.ps1 l.201-227 : relecture par CUE4Parse avec le jeu d'origine + notre mod, puis contrôles sur un aller-retour retoc
@@ -211,11 +246,11 @@ $checkPaks = Join-Path $check 'acr\Content\Paks'
 Remove-Item -Recurse -Force $check -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $checkPaks | Out-Null
 Copy-Item (Join-Path $paks 'global.*') $checkPaks
-Copy-Item (Join-Path $dist "$($script:NomConteneur).*") $checkPaks
+Copy-Item (Join-Path $dist "$nomRoute.*") $checkPaks
 $full = Join-Path $check 'full\acr\Content\Paks'
 New-Item -ItemType Directory -Force $full | Out-Null
 Get-ChildItem $paks -File | ForEach-Object { New-Item -ItemType HardLink -Path (Join-Path $full $_.Name) -Target $_.FullName | Out-Null }
-Copy-Item (Join-Path $dist "$($script:NomConteneur).*") $full
+Copy-Item (Join-Path $dist "$nomRoute.*") $full
 $v = @('stage-verify', '--game', (Join-Path $check 'full'), '--ir', $irTravail, '--usmap', $usmap, '--out', (Join-Path $check 'verify-cue4parse.txt'))
 if (-not $GarderDecor) { $v += @('--hidden-actors', '1') }
 if (-not $Longueur) { $v += @('--keep-variants', '1') }
@@ -233,8 +268,13 @@ $fails = @(Select-String -Path (Join-Path $check 'verify-*.txt') -Pattern '^FAIL
 if ($codeVerif -ne 0 -or $codeCheck -ne 0 -or $fails -gt 0) {
     Attention "contrôles : $fails ligne(s) FAIL (codes $codeVerif / $codeCheck). Ne pas installer avant d'avoir lu ces lignes ; les transmettre."
 } else { Ok "contrôles hors jeu : aucune ligne FAIL. Étape suivante : 5_installer.ps1" }
+if ($Ajout) { . (Join-Path $PSScriptRoot 'ajout_copie.ps1') }
 if ($Asphalte) {
-    # classement en asphalte : la table des variantes part dans un conteneur à part (voir 6_table_asphalte.ps1)
-    & (Join-Path $PSScriptRoot '6_table_asphalte.ps1') -Jeu $Jeu -Travail $Travail -LongueurKm ([math]::Round($stage.length_m / 1000, 3))
+    # Table du menu (6_table_asphalte.ps1 de ce projet) : en mode ajout, la table AUTONOME (zz_acrxs_ceyreste_table_9_P :
+    # tables du jeu + la montée dans le lieu Alsace, en asphalte), rangée à côté de la route dans $dist. Sur un PC qui a
+    # le Grand Caunet, installer.ps1 inscrit plutôt la montée dans la table commune du Grand Caunet (spécification
+    # $(Join-Path $dist "$($Ajout.ToLower()).json")), et la table autonome n'est pas installée.
+    $t6 = if ($Ajout) { '6_table_asphalte.ps1' } else { '6_table_ancien_montage.ps1' }      # ancien montage : table d'avant
+    & (Join-Path $PSScriptRoot $t6) -Jeu $Jeu -Travail $Travail -LongueurKm ([math]::Round($stage.length_m / 1000, 3))
 }
 Stop-Journal

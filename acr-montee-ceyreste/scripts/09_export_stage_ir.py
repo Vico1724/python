@@ -1031,9 +1031,11 @@ IDEALE = {
     # très roulée (0,5 en ligne droite, 1 en épingle), au lieu des moyennes de Munster et Hafren (0,2 ; 0,8).
     "couloir_garde_m": 0.0,         # le couloir va jusqu'au bord de chaussée
     "couloir_m": (1.5, 6.0),        # bornes du couloir de chaque côté (les spéciales du jeu : 150 à 338 cm)
-    # SkidIntensity selon le rayon de la trajectoire (Munster et Hafren Sud : 0,8 ; 0,65 ; 0,4 ; 0,25 ; 0,17 ; 0,2)
+    # SkidIntensity selon le rayon de la trajectoire, celle de Munster et de Hafren Sud (0,8 ; 0,65 ; 0,4 ; 0,25 ; 0,17 ;
+    # 0,2). Reprise du Grand Caunet (build 25, docs/23 § 23.11 à 23.14 de ce projet-là) et de La Sainte Baume (DECISIONS
+    # 66), le 27/11/2026 : la gomme « route très roulée » d'avant (1,0 ; 0,95 ; 0,85 ; 0,7 ; 0,55 ; 0,5) est abandonnée.
     "gomme_rayon_m": (15.0, 30.0, 60.0, 120.0, 300.0, 1e9),
-    "gomme": (1.0, 0.95, 0.85, 0.7, 0.55, 0.5),
+    "gomme": (0.8, 0.65, 0.4, 0.25, 0.17, 0.2),
     "gomme_lissage_m": 20.0,
 }
 

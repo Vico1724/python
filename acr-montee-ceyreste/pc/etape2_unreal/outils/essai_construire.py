@@ -105,8 +105,14 @@ def verifier(manifeste, etendue):
     parasites = [c for c in u.ASSETS if "parasite" in c]
     if parasites:
         erreurs.append(f"matériaux parasites restés : {parasites[:3]}")
+    # nos variantes, pas les factices ; les feuillages « _Proche » (cycle 7 de La Sainte Baume) n'ont pas de texture à
+    # elles : elles héritent du feuillage du jeu et ne règlent que le fondu près de la caméra (contrôlé à part)
     sans_tex = [c for c, o in u.ASSETS.items() if o.get_class().get_name() == "MaterialInstanceConstant"
-                and c.startswith(man["chemins"]["racine"]) and not o.props.get("textures")]     # nos variantes, pas les factices
+                and c.startswith(man["chemins"]["racine"]) and not c.endswith("_Proche") and not o.props.get("textures")]
+    proches = [o for c, o in u.ASSETS.items() if c.endswith("_Proche") and c.startswith(man["chemins"]["racine"])]
+    mal_proches = [o for o in proches if not (getattr(getattr(o, "parent", None), "chemin", None) or "").startswith("/Game/Foliage/")]
+    if mal_proches:
+        erreurs.append(f"{len(mal_proches)} feuillages « _Proche » sans parent du jeu (Foliage)")
     if sans_tex:
         erreurs.append(f"variantes sans texture : {sans_tex[:3]}")
     sans_mat = [c for c, o in u.ASSETS.items() if o.get_class().get_name() == "StaticMesh" and "/Mire/" not in c and c.startswith(man["chemins"]["racine"])
@@ -132,7 +138,8 @@ def verifier_releves(manifeste):
         return True
     r, u = lancer(manifeste, ["--etendue", "E4", "--parent", "jeu"])
     racine = json.load(open(manifeste, encoding="utf-8"))["chemins"]["racine"]
-    nos_mi = {c: o for c, o in u.ASSETS.items() if o.get_class().get_name() == "MaterialInstanceConstant" and c.startswith(racine)}
+    nos_mi = {c: o for c, o in u.ASSETS.items() if o.get_class().get_name() == "MaterialInstanceConstant" and c.startswith(racine)
+              and not c.endswith("_Proche")}      # feuillages « _Proche » : parent = feuillage du jeu (contrôlé dans verifier)
     erreurs = []
     # variantes qui héritent d'un matériau du jeu (asphalte de Bollène...) : ce parent-là, et aucune texture à elles
     speciaux = {nom: x["objet"] for x in factices if x.get("role") == "parent_du_jeu" for nom in x.get("pour", [])}

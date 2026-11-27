@@ -27,8 +27,10 @@ elseif ($b) { Pb "version de construction $b, différente de $($script:BuildJeu)
 else { Pb "version de construction inconnue (steamapps\appmanifest_3917090.acf introuvable)" }
 if (Test-JeuLance) { Pb "le jeu est lancé : le fermer avant de construire ou d'installer" } else { Ok "le jeu n'est pas lancé" }
 
-Etape "Archives du jeu (comparées à la liste relevée pour la version 25170642)"
-$ref = Import-Csv (Join-Path $script:Projet 'data\reference\acr_paks_build_25170642.csv')
+Etape "Archives du jeu (comparées à la liste relevée pour la version $($script:BuildJeu))"
+$liste = Join-Path $script:Projet "data\reference\acr_paks_build_$($script:BuildJeu).csv"
+if (Test-Path $liste) { $ref = Import-Csv $liste }
+else { $ref = @(); Pb "pas de liste de référence des archives pour la version $($script:BuildJeu) ($liste) : à relever (docs/guide_pc.md § 7)" }
 $diff = 0
 foreach ($r in $ref) {
     $f = Join-Path $paks $r.fichier

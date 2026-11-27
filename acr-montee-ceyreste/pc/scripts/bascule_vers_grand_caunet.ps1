@@ -1,6 +1,7 @@
-#Requires -Version 7.2
+﻿#Requires -Version 7.2
 <#
 .SYNOPSIS
+  ANCIEN MONTAGE SEULEMENT (avant le mode ajout du 27/11/2026) : sans -AncienMontage, ce script ne fait rien.
   Bascule de la Montée de Ceyreste vers le Grand Caunet. NON TESTÉ (écrit sans Windows ni le jeu).
     1. retire de <jeu>\acr\Content\Paks\~mods les conteneurs de la montée (ils restent dans l'atelier de la montée) ;
     2. remet les conteneurs du Grand Caunet mis de côté par bascule_vers_ceyreste.ps1 (sauvegarde la plus récente de
@@ -9,8 +10,16 @@
 .EXAMPLE
   pwsh -ExecutionPolicy Bypass -File pc\scripts\bascule_vers_grand_caunet.ps1 [-Sauvegarde <dossier>] [-Oui]
 #>
-param([string]$Jeu, [string]$Travail, [string]$Sauvegarde, [switch]$Oui)
+param([string]$Jeu, [string]$Travail, [string]$Sauvegarde, [switch]$Oui, [switch]$AncienMontage)
 . "$PSScriptRoot\commun.ps1"
+# Depuis le 27/11/2026, la montée est en mode ajout (pc.id_ajout d'epreuve.json) : sa propre copie de Hafren South, sa
+# cellule de décor et ses conteneurs ; elle s'installe À CÔTÉ du Grand Caunet (5_installer.ps1, table commune ou
+# autonome) et cette bascule n'a plus d'objet. Elle reste pour l'ancien montage (montée à la place de la variante 1/2 de
+# Hafren South) : -AncienMontage, ou pc.id_ajout vide.
+if ($script:IdAjout -and -not $AncienMontage) {
+    Write-Host "Bascule inutile en mode ajout ($($script:IdAjout)) : utiliser pc\scripts\5_installer.ps1 (installation) et 6_desinstaller.ps1 (retour arrière). -AncienMontage pour forcer."
+    exit 0
+}
 $ErrorActionPreference = 'Stop'
 if (-not $Jeu) { $Jeu = $script:JeuParDefaut }
 if (-not $Travail) { $Travail = $script:TravailParDefaut }

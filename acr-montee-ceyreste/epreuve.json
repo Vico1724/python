@@ -247,7 +247,19 @@
     "prefixe_decor": "zz_cey",
     "nom_decor": "cey",
     "fichier_noms": "pc/config/noms-ceyreste.toml",
-    "atelier_par_defaut": "Z:\\acrxs_ceyreste"
+    "atelier_par_defaut": "Z:\\acrxs_ceyreste",
+    "_note_ajout": "Mode ajout (27/11/2026, repris du Grand Caunet et de La Sainte Baume) : la montée est construite sur SA propre copie de Hafren South (/Game/AcrXs/Stages/<id_ajout>/<id_ajout>), décor cuit dans la cellule 1LS8… de cette copie. Conteneurs : nom_conteneur (route), <prefixe_decor>_<nom_decor>_P (décor), et une table du menu : nom_table (table autonome, PC sans le Grand Caunet, paquet du testeur) ou la table commune du Grand Caunet (zz_acrxs_grandcaunet_table_9_P, PC qui a le Grand Caunet).",
+    "id_ajout": "Ceyreste",
+    "nom_menu": "Montée historique de Ceyreste",
+    "table_autonome": {
+      "lieu": "Alsace",
+      "modele_speciale": "Munster",
+      "modele_variante": "WelesS4HafrenSouthFullForward",
+      "meteo": "Alsace",
+      "_note": "lieu du jeu où la montée apparaît avec la table autonome (France, asphalte) ; spéciale modèle Munster : tirage du temps Alsace et 30 °C de référence (valeurs vues en jeu au Grand Caunet) ; variante modèle : celle de Hafren South aller, dont la copie de la montée reprend les calques de données, puis classée en asphalte (pneus TarmacSnow) par pneus_asphalte.py"
+    },
+    "build_jeu": "25170642",
+    "_note_build": "version du jeu visée (0.6 = 25170642). Seule source : commun.ps1 la lit ici, ACR_BUILD la remplace. Procédure 0.7 : docs/guide_pc.md § 7 (prévue, non essayée)."
   },
   "accotement": {
     "parts": {

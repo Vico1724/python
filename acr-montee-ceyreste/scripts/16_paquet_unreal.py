@@ -204,6 +204,13 @@ SOL_LISERE_M = (0.02, 0.40)           # liseré de pierraille : plein jusqu'à 1
 SOL_CARTE_PX = 4096
 SOL_CARTE_UNITE_M = 70.0              # côté de la carte = UVDivideWP x 70 m (relevé sur Hafren South et Bollène)
 SOL_CARTE_CIBLE = {"moyenne": 118.0}   # clarté moyenne visée sur le terrain, sur 255 (celle de Bollène est de 86,5)
+# Familles plates posées au sol, sans ombre portée (reprise de La Sainte Baume, DECISIONS 74, axe 2 de l'optimisation,
+# 27/11/2026) : chaussée et marquage (« route »), raccords des carrefours (« annexes »), et, dans la famille « depart » du
+# carrefour du Plan de Masse, les seules nappes d'enrobé et de peinture (motifs de SANS_OMBRE_DEPART). Leur ombre ne
+# tombe nulle part de visible (le terrain est troué sous la chaussée) ; elles reçoivent toujours les ombres des autres.
+# Les ponts, murs, bordures, panneaux et poteaux gardent la leur.
+FAMILLES_SANS_OMBRE = ("route", "annexes")
+SANS_OMBRE_DEPART = ("_Enrobe_", "_Peinture_")
 IMPORT_MAILLAGE = {"collision": "aucune", "nanite": False, "generer_lightmap_uv": False, "importer_materiaux": False,
                    "importer_textures": False, "recalculer_normales": False, "recalculer_tangentes": True,
                    "combiner_maillages": True, "echelle_import": 1.0}
@@ -408,7 +415,8 @@ class Paquet:
              "import": IMPORT_MAILLAGE,
              "acteur": {"label": nom, "position_cm": pivot.tolist(), "rotation_deg": [0.0, 0.0, 0.0],
                         "echelle": [1.0, 1.0, 1.0], "collision": "NoCollision", "mobilite": "Static",
-                        "ombre_portee": not famille.startswith("lointain")},
+                        "ombre_portee": not famille.startswith("lointain") and famille not in FAMILLES_SANS_OMBRE
+                        and not (famille == "depart" and any(m in nom for m in SANS_OMBRE_DEPART))},
              "bornes_locales_cm": {"min": np.round(loc.min(0), 1).tolist(), "max": np.round(loc.max(0), 1).tolist()},
              "sommets": int(len(f)), "triangles": int(len(t)), "essais": essais}
         if couleur is not None:
