@@ -173,7 +173,7 @@ Les numéros d'étape de `scripts/tout_lancer.py` sont entre crochets. Toutes le
 - **Contrôle avant la chaîne** : `python <skill>/scripts/creer_speciale.py --controle projets/python/acr-<id>` doit afficher « DONNÉES PRÊTES » : points officiels complets, lignes de départ et d'arrivée remplies, emprise du parc s'il est demandé. Il liste aussi les fichiers encore vides, ce qui est normal s'il n'y a rien de tel sur la spéciale.
 
 ### Étape 6 : chaussée au mètre [7, 70]
-- `07_chaussee_precise.py`, `07b_regulariser_chaussee.py`, puis `07c_profil_travers_fin.py` (réglages calibrés tels quels). 07c mesure dans le relevé laser la forme fine du profil en travers (sommet arrondi, creux, affaissements : environ 5 mm d'écart aux deux pans, comme Munster) ; `4_construire.ps1` en fait une chaussée physique à 21 points en travers. À relancer après chaque passage de 07 ou 07b, sinon la construction s'arrête (« le ruban ne correspond pas au profil »).
+- `07_chaussee_precise.py` puis `07b_regulariser_chaussee.py` (réglages calibrés tels quels).
 - Carrefours complexes : lire le nuage de points LiDAR brut, pas les photos ; corrections dans `chaussee_corrections.json`.
 - **Contrôles** : `17_diagnostic_trace.py` (aucune cassure > 5° sur l'axe), à-coups à 90 km/h ≈ 0,08 g moyen et < 0,5 g max ; aucun rayon modifié de plus de 10 % (07b refuse sinon) ; largeurs 5,5 à 7,5 m hors carrefours.
 
@@ -189,7 +189,7 @@ Les numéros d'étape de `scripts/tout_lancer.py` sont entre crochets. Toutes le
 - Noter l'heure de début, puis lancer en arrière-plan `pwsh -File pc/scripts/7_tout_refaire.ps1 -Journal <j>.log *> <j>.sortie.log`. Il enchaîne données, route physique (`-Ciel -Asphalte` et les options de personnages, officiels et parc retenues), relevé du placement, chaîne Unreal (`chaine_decor.ps1`), images du rallye, cuisson et relecture. Mettre `attendre_jusqu_a` du verrou à l'heure de début + 2 h.
 - **Critères d'acceptation** :
   - aucune ligne `FAIL` de `stage-verify` ;
-  - chaussée physique fine : le journal de `4_construire.ps1` affiche « profil fin ajouté » (21 points en travers, forme d'environ 5 mm d'écart type, contrôle du ruban sous 5 mm) puis « relief ajouté : écart type » d'environ 3 mm, et la copie de travail `acr-extrastages\work\ir\<id>` porte `rugosite.json` avec une rubrique `profil` ;
+  - micro-relief appliqué : le journal de `4_construire.ps1` affiche « relief ajouté : écart type » d'environ 3 mm, et la copie de travail `acr-extrastages\work\ir\<id>` porte `rugosite.json` ;
   - table relue : Tarmac, TarmacSnow, météo de `speciale.json`, longueur, rallye propre conforme (`6_table_asphalte.ps1` : une ligne de plus par table, aucune autre ligne changée) ;
   - `relire_decor.py` « RELECTURE CONFORME » ;
   - décalage route / décor de 0,0 cm.
@@ -231,7 +231,7 @@ Les numéros d'étape de `scripts/tout_lancer.py` sont entre crochets. Toutes le
 Le détail, avec la raison et le nombre d'essais qu'a coûté chaque valeur, est dans [`references/valeurs_calibrees.md`](references/valeurs_calibrees.md). L'essentiel :
 
 - **Route** : lissage en plan léger dans les virages, fort ailleurs ; altitude à 5 cm du LiDAR puis 3/4 des ondulations de plus de 6 m rendues (écrêtées à 1,5 cm) ; dévers à 2 % du mesuré ; tablier 10 cm sous la chaussée.
-- **Physique** : `PM_SurfaceTarmacSmooth` ; ligne idéale à courbure minimale (marge 1,2 m, couloir 1,5 à 3,4 m, SkidIntensity selon le rayon) ; humidité de base 0 ; micro-relief de 3,3 mm sur l'enrobé physique, la texture de Munster (`4_construire.ps1 -Relief`, par défaut ; `-Relief 0` pour une route lisse ; acr-grand-caunet docs/24 § 24.16) ; profil en travers à 21 points mesuré dans le relevé laser, au lieu de deux pans plans (07c, `-SansProfilFin` pour revenir à trois points ; docs/24 § 24.17-24.18) ; table Tarmac / TarmacSnow, météo Alsace et 30 °C de référence (depuis le build 23 ; MonteCarlo = hiver, gel), dans un conteneur à part qui porte aussi le rallye propre ; portiques d'acr-ref enterrés, déclencheurs gardés.
+- **Physique** : `PM_SurfaceTarmacSmooth` ; ligne idéale à courbure minimale (marge 1,2 m, couloir 1,5 à 3,4 m, SkidIntensity selon le rayon) ; humidité de base 0 ; micro-relief de 3,3 mm sur l'enrobé physique, la texture de Munster (`4_construire.ps1 -Relief`, par défaut ; `-Relief 0` pour une route lisse ; acr-grand-caunet docs/24 § 24.16) ; table Tarmac / TarmacSnow, météo Alsace et 30 °C de référence (depuis le build 23 ; MonteCarlo = hiver, gel), dans un conteneur à part qui porte aussi le rallye propre ; portiques d'acr-ref enterrés, déclencheurs gardés.
 - **Relief lointain** : au sol jusqu'à 450 m avec arbres entiers jusqu'à 650 m et frange jusqu'à 880 m ; LiDAR 0,5 m jusqu'à 600 m, LiDAR 2 m jusqu'à 2 km, RGE ALTI ensuite jusqu'à 30 km ; images en « vue rasante » ; falaises en roche du jeu jusqu'à 2 km.
 - **Roche** : posée sur le relief LiDAR, jamais dressée devant un terrain plus bas ; bancs de 18 à 42 cm ; rocaille = sol peint + nos pierres.
 - **Sol et herbe** : matériau de terrain de Bollène avec le fond pierreux clair ; herbe verte rase sur 2,2 m d'accotement ; touffes couchées sur la pente.

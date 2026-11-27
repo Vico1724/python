@@ -387,3 +387,7 @@ Chaque choix : date, choix, raison, comment revenir dessus.
      - le pilote braque plus calmement qu'avec le relief seul (part rapide 0,0091 contre 0,0146) : la part rapide au volant sur le passage retombe de 0,042 à 0,028.
    - **Installée** comme `sainte_baume_v9_fin` (27/11/2026, vers 18 h 20 ; `dist\sainte_baume_v9_fin` : route neuve, décor v9 et table en liens durs). Seul `zz_acrxs_saintebaume_P.*` change. Le Grand Caunet a reçu la même chose (`dist\sol_jeu_profil_fin`).
    - **Retour en arrière** : les trois fichiers `zz_acrxs_saintebaume_P.*` de `dist\sainte_baume_v8_relief`, jeu fermé.
+   - **Retirée le 27/11/2026 au soir**, à la demande du directeur (« remet comme avant ») :
+     - `sainte_baume_v8_relief` réinstallée (et `sol_jeu_rugosite_33` au Grand Caunet) ;
+     - l'étape 07c, l'option `--profil` et `-SansProfilFin` sont retirées de la chaîne et du skill ;
+     - pour reprendre l'essai : `git show 7b0ac26` ; version construite gardée dans `dist\sainte_baume_v9_fin`.

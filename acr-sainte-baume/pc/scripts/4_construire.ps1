@@ -45,11 +45,6 @@
                       nul à moins de 0,6 m des bords, sur la copie de travail seulement (pc\scripts\rugosite_chaussee.py ;
                       calage sur la texture de Munster : docs\24_comparaison_thierache.md § 24.15-24.16 du Grand Caunet).
                       Un dossier -Ir qui porte déjà rugosite.json n'est pas retraité.
-.PARAMETER SansProfilFin  garder le ruban d'enrobé à trois points en travers (bord, axe, bord). Par défaut, si
-                      data\processed\profil_travers_fin.csv existe (scripts\07c_profil_travers_fin.py), le même script
-                      remplace ce ruban par un ruban de 21 points en travers et 6 rangs par mètre, qui suit la forme du
-                      relevé laser (écart d'environ 5 mm aux deux pans, comme Munster : docs\24 § 24.17-24.18 du Grand
-                      Caunet). Les bords, le tracé et le dévers ne changent pas ; le décor non plus.
 
 .EXAMPLE
   pwsh -ExecutionPolicy Bypass -File pc\scripts\4_construire.ps1
@@ -63,8 +58,7 @@ param(
     [string]$HumiditeNiveau = '0',
     [string[]]$CellulesOfficiels = @(),
     [string]$Ajout, [string]$NomAjout,
-    [double]$Relief = 3.3,
-    [switch]$SansProfilFin
+    [double]$Relief = 3.3
 )
 . "$PSScriptRoot\commun.ps1"
 $ErrorActionPreference = 'Stop'
@@ -102,14 +96,10 @@ $irTravail = Join-Path $src "work\ir\$($script:IdSpeciale)"
 Remove-Item -Recurse -Force $irTravail -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $irTravail | Out-Null
 Copy-Item (Join-Path $Ir '*') $irTravail -Recurse
-# chaussée physique fine sur la copie de travail (profil en travers mesuré, micro-relief) ; le dossier d'échange reste lisse
-$argsChaussee = @('-P', (Join-Path $PSScriptRoot 'rugosite_chaussee.py'), $irTravail, '--rms', [math]::Max($Relief, 0).ToString([cultureinfo]::InvariantCulture))
-$profilFin = Join-Path $script:Projet 'data\processed\profil_travers_fin.csv'
-if ($SansProfilFin) { Attention "-SansProfilFin : enrobé à trois points en travers (bord, axe, bord)" }
-elseif (Test-Path $profilFin) { $argsChaussee += @('--profil', $profilFin) }
-else { Attention "profil en travers fin absent ($profilFin) : lancer scripts\07c_profil_travers_fin.py ; enrobé à trois points en travers" }
-if ($Relief -le 0) { Attention "-Relief 0 : chaussée sans le micro-relief calé sur Munster" }
-if ($Relief -gt 0 -or $argsChaussee -contains '--profil') { Lancer 'python' $argsChaussee "chaussée physique fine (profil en travers, micro-relief)" }
+if ($Relief -gt 0) {
+    # micro-relief de la chaussée sur la copie de travail ; le dossier d'échange reste lisse
+    Lancer 'python' @('-P', (Join-Path $PSScriptRoot 'rugosite_chaussee.py'), $irTravail, '--rms', $Relief.ToString([cultureinfo]::InvariantCulture)) "micro-relief de la chaussée"
+} else { Attention "-Relief 0 : chaussée lisse, sans le micro-relief calé sur Munster" }
 $obstacles = (-not $SansObstacles) -and ($null -ne $stage.objects)
 Ok ("{0} : {1:N0} m chronométrés, {2} portes, {3} notes, {4}" -f $stage.name, $stage.length_m, $stage.gates.Count,
     $stage.pacenotes.tokens.Count, $(if ($obstacles) { "$($stage.objects.instances.Count) obstacles" } else { "sans obstacles" }))

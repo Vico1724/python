@@ -324,9 +324,11 @@ Dans les virages, les deux routes gardent un bombement. Sous 100 m de rayon, la 
   - courbe du pneu identique partout (§ 24.14) ;
   - en relief, ce que la route seule envoie au volant (braquage calme) est déjà celui de Munster (0,0057 contre 0,0052, § 24.16).
 - **Conclusion : le profil à trois points n'explique pas l'écart.** Le bombement est fidèle à Munster et au relevé laser (dévers vérifié au § 23.13).
-- **Variante possible, sans grand effet attendu.** `rugosite_chaussee.py` redécoupe déjà l'enrobé en 6 × 6, soit 13 points en travers. On pourrait y arrondir l'arête sur ±0,5 m et y affaisser les bords de 10 à 15 mm sur 0,3 m. L'affaissement des bords est la partie la plus visible au volant, quand une roue mord le bord. Non lancée : remplacée par le profil mesuré du § 24.18.
+- **Variante possible, sans grand effet attendu.** `rugosite_chaussee.py` redécoupe déjà l'enrobé en 6 × 6, soit 13 points en travers. On pourrait y arrondir l'arête sur ±0,5 m et y affaisser les bords de 10 à 15 mm sur 0,3 m. L'affaissement des bords est la partie la plus visible au volant, quand une roue mord le bord. Non lancée ; le profil mesuré du § 24.18 a été essayé puis retiré.
 
-## 24.18 Profil en travers fin, mesuré dans le relevé laser (27/11/2026)
+## 24.18 Profil en travers fin, mesuré dans le relevé laser (27/11/2026, retiré)
+
+**Retiré le 27/11/2026 au soir, à la demande du directeur (« remet comme avant »).** Les routes d'avant sont réinstallées (`dist\sainte_baume_v8_relief`, `dist\sol_jeu_rugosite_33`) ; l'étape 07c, l'option `--profil` de `rugosite_chaussee.py`, `-SansProfilFin` et les ajouts au skill sont retirés de la chaîne (retour au commit 7ebfe95, notes mises à part). Ce qui suit décrit l'essai tel qu'il a été fait. Pour le reprendre : `git show 7b0ac26` ; les versions construites restent dans `dist\sainte_baume_v9_fin` et `dist\sol_jeu_profil_fin`.
 
 Demande du directeur : « une précision transversale similaire à Munster, et qui n'est pas forcément sur les mêmes pans ».
 

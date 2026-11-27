@@ -652,12 +652,6 @@ def controle(dest: Path) -> int:
             "rugosite_chaussee.py" not in p4.read_text(encoding="utf-8-sig"):
         pb.append("micro-relief : pc/scripts/rugosite_chaussee.py absent ou non appelé par 4_construire.ps1 "
                   "(reprendre ceux du Grand Caunet)")
-    # profil en travers fin (07c, acr-grand-caunet docs/24 § 24.18) : sans lui, la chaussée physique n'a que deux pans plans
-    if not (dest / "scripts" / "07c_profil_travers_fin.py").exists() or \
-            "07c_profil_travers_fin.py" not in (dest / "scripts" / "tout_lancer.py").read_text(encoding="utf-8") or \
-            "--profil" not in p4.read_text(encoding="utf-8-sig"):
-        pb.append("profil en travers fin : scripts/07c_profil_travers_fin.py absent, absent de tout_lancer.py ou non passé "
-                  "par 4_construire.ps1 (reprendre ceux du Grand Caunet)")
     # hôte Munster : fichiers de la greffe dans le projet, et outils construits avec la retouche 0011 (sinon la construction
     # échouerait à la greffe, après la route physique)
     if lire_hote(s.get("hote")) == "munster":
