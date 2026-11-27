@@ -2176,6 +2176,147 @@
    ],
    "fondu_camera": []
   },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/SM_BaretreeWhiteSweden01": {
+   "bornes_cm": {
+    "min": [
+     -571.7,
+     -626.8,
+     -0.7
+    ],
+    "max": [
+     705.2,
+     601.3,
+     1759.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BaretreeWhiteSweden01_Impostor_Transition",
+    "MI_BaretreeWhiteSweden01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01BarkMat",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01LeafMat",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01LeafMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01Impostor",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/SM_BaretreeWhiteSweden02": {
+   "bornes_cm": {
+    "min": [
+     -518.2,
+     -480.3,
+     -3.1
+    ],
+    "max": [
+     513.8,
+     497.4,
+     2185.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BaretreeWhiteSweden02_Impostor_Transition",
+    "MI_BaretreeWhiteSweden02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02BarkMat",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02LeafMat",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02LeafMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02Impostor",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/SM_BaretreeWhiteSweden06": {
+   "bornes_cm": {
+    "min": [
+     -440.9,
+     -425.8,
+     -32.3
+    ],
+    "max": [
+     543.9,
+     578.6,
+     1945.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BaretreeWhiteSweden06_Impostor_Transition",
+    "MI_BaretreeWhiteSweden06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06BarkMat",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06LeafMat",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06LeafMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06Impostor",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/SM_BaretreeWhiteSweden14": {
+   "bornes_cm": {
+    "min": [
+     -503.8,
+     -514.3,
+     -0.7
+    ],
+    "max": [
+     558.9,
+     541.4,
+     2590.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BaretreeWhiteSweden14_Impostor_Transition",
+    "MI_BaretreeWhiteSweden14_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14BarkMat",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14LeafMat",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14LeafMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14Impostor",
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14Billboard"
+   ],
+   "fondu_camera": []
+  },
   "/Game/Foliage/Trees/BeechBare/SM_BeechBare01": {
    "bornes_cm": {
     "min": [
@@ -2278,6 +2419,186 @@
     "/Game/Foliage/Trees/BeechBare/MI_BeechBare03ImpostorTransition",
     "/Game/Foliage/Trees/BeechBare/MI_BeechBare03Impostor",
     "/Game/Foliage/Trees/BeechBare/MI_BeechBare03Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BeechBareSweden/SM_BeechBareSweden01": {
+   "bornes_cm": {
+    "min": [
+     -634.2,
+     -584.2,
+     -23.4
+    ],
+    "max": [
+     667.4,
+     577.2,
+     1541.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BeechBareSweden01_Impostor_Transition",
+    "MI_BeechBareSweden01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01BarkMat",
+    "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01LeafMat",
+    "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01BarkMatTransition",
+    "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01LeafMatTransition",
+    "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01ImpostorTransition",
+    "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01Impostor",
+    "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/SM_BirchBareSweden01": {
+   "bornes_cm": {
+    "min": [
+     -302.1,
+     -336.4,
+     -16.3
+    ],
+    "max": [
+     312.6,
+     252.4,
+     1603.0
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_BirchBareSweden01_Impostor_Transition",
+    "MI_BirchBareSweden01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01BarkMat",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01LeafMat",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01BarkMatTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01LeafMatTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01ImpostorTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01Impostor",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/SM_BirchBareSweden02": {
+   "bornes_cm": {
+    "min": [
+     -333.8,
+     -407.1,
+     -16.3
+    ],
+    "max": [
+     363.5,
+     302.8,
+     1917.6
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_BirchBareSweden02_Impostor_Transition",
+    "MI_BirchBareSweden02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02BarkMat",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02LeafMat",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02BarkMatTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02LeafMatTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02ImpostorTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02Impostor",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/SM_BirchBareSweden03": {
+   "bornes_cm": {
+    "min": [
+     -324.7,
+     -308.2,
+     -16.3
+    ],
+    "max": [
+     216.1,
+     270.5,
+     1072.9
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_BirchBareSweden03_Impostor_Transition",
+    "MI_BirchBareSweden03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03BarkMat",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03LeafMat",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03BarkMatTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03LeafMatTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03ImpostorTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03Impostor",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/SM_BirchBareSweden04": {
+   "bornes_cm": {
+    "min": [
+     -394.1,
+     -492.8,
+     -16.3
+    ],
+    "max": [
+     402.1,
+     457.7,
+     1450.0
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_BirchBareSweden04_Impostor_Transition",
+    "MI_BirchBareSweden04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04BarkMat",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04LeafMat",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04BarkMatTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04LeafMatTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04ImpostorTransition",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04Impostor",
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04Billboard"
    ],
    "fondu_camera": [
     1,
@@ -3258,6 +3579,324 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12ImpostorTransition",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden01": {
+   "bornes_cm": {
+    "min": [
+     -323.4,
+     -239.7,
+     -38.3
+    ],
+    "max": [
+     227.4,
+     309.1,
+     1792.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackpineSweden01_Impostor_Transition",
+    "MI_BlackpineSweden01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01BarkMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01LeafMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01Impostor",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden02": {
+   "bornes_cm": {
+    "min": [
+     -372.1,
+     -369.7,
+     -38.1
+    ],
+    "max": [
+     430.7,
+     429.0,
+     1794.6
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackpineSweden02_Impostor_Transition",
+    "MI_BlackpineSweden02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02BarkMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02LeafMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02Impostor",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden03": {
+   "bornes_cm": {
+    "min": [
+     -211.7,
+     -192.0,
+     -37.8
+    ],
+    "max": [
+     169.6,
+     209.8,
+     1678.3
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackpineSweden03_Impostor_Transition",
+    "MI_BlackpineSweden03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03BarkMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03LeafMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03Impostor",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden04": {
+   "bornes_cm": {
+    "min": [
+     -486.8,
+     -450.0,
+     -127.4
+    ],
+    "max": [
+     463.5,
+     490.0,
+     1969.9
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_BlackpineSweden04_Impostor_Transition",
+    "MI_BlackpineSweden04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04BarkMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04LeafMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04Impostor",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden05": {
+   "bornes_cm": {
+    "min": [
+     -979.1,
+     -383.0,
+     -127.3
+    ],
+    "max": [
+     489.5,
+     348.3,
+     1941.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_BlackpineSweden05_Impostor_Transition",
+    "MI_BlackpineSweden05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05BarkMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05LeafMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05Impostor",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden06": {
+   "bornes_cm": {
+    "min": [
+     -242.5,
+     -185.9,
+     -83.7
+    ],
+    "max": [
+     266.2,
+     233.4,
+     433.9
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackpineSweden06_Impostor_Transition",
+    "MI_BlackpineSweden06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06BarkMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06LeafMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06Impostor",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden07": {
+   "bornes_cm": {
+    "min": [
+     -436.4,
+     -359.0,
+     -38.1
+    ],
+    "max": [
+     393.5,
+     414.0,
+     1381.6
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackpineSweden07_Impostor_Transition",
+    "MI_BlackpineSweden07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07BarkMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07LeafMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07Impostor",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden08": {
+   "bornes_cm": {
+    "min": [
+     -178.8,
+     -163.9,
+     -37.8
+    ],
+    "max": [
+     145.2,
+     180.4,
+     1676.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackpineSweden08_Impostor_Transition",
+    "MI_BlackpineSweden08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08BarkMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08LeafMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08Impostor",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden09": {
+   "bornes_cm": {
+    "min": [
+     -166.6,
+     -160.3,
+     -53.9
+    ],
+    "max": [
+     207.9,
+     193.7,
+     299.9
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackpineSweden09_Impostor_Transition",
+    "MI_BlackpineSweden09_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09BarkMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09LeafMat",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09Impostor",
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09Billboard"
    ],
    "fondu_camera": []
   },
@@ -5507,6 +6146,316 @@
    ],
    "fondu_camera": []
   },
+  "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden01": {
+   "bornes_cm": {
+    "min": [
+     -432.5,
+     -431.3,
+     -163.6
+    ],
+    "max": [
+     403.3,
+     448.3,
+     2224.9
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_SpruceSweden01_Impostor_Transition",
+    "MI_SpruceSweden01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01BarkMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01LeafMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01Impostor",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden02": {
+   "bornes_cm": {
+    "min": [
+     -288.3,
+     -279.5,
+     -134.2
+    ],
+    "max": [
+     270.0,
+     285.7,
+     1811.2
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceSweden02_Impostor_Transition",
+    "MI_SpruceSweden02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02LeafMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02BarkMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02Impostor",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden04": {
+   "bornes_cm": {
+    "min": [
+     -167.1,
+     -157.5,
+     -17.6
+    ],
+    "max": [
+     177.8,
+     130.0,
+     310.5
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceSweden04_Impostor_Transition",
+    "MI_SpruceSweden04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04LeafMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04BarkMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04Impostor",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden06": {
+   "bornes_cm": {
+    "min": [
+     -367.1,
+     -354.0,
+     -30.5
+    ],
+    "max": [
+     371.2,
+     362.1,
+     1121.8
+    ]
+   },
+   "emplacements": [
+    "bark_2_Mat",
+    "leaf_2_Mat",
+    "bark_2_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_SpruceSweden06_Impostor_Transition",
+    "MI_SpruceSweden06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06BarkMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06LeafMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06Impostor",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden07": {
+   "bornes_cm": {
+    "min": [
+     -138.0,
+     -110.7,
+     -8.4
+    ],
+    "max": [
+     116.1,
+     90.8,
+     285.4
+    ]
+   },
+   "emplacements": [
+    "bark_2_Mat",
+    "leaf_3_Mat",
+    "bark_2_Mat_Transition",
+    "leaf_3_Mat_Transition",
+    "MI_SpruceSweden07_Impostor_Transition",
+    "MI_SpruceSweden07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07BarkMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07LeafMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07Impostor",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden08": {
+   "bornes_cm": {
+    "min": [
+     -202.0,
+     -205.3,
+     -30.2
+    ],
+    "max": [
+     221.0,
+     199.4,
+     647.4
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceSweden08_Impostor_Transition",
+    "MI_SpruceSweden08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08LeafMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08BarkMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08Impostor",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden09": {
+   "bornes_cm": {
+    "min": [
+     -292.3,
+     -285.2,
+     -134.2
+    ],
+    "max": [
+     296.9,
+     302.0,
+     1817.4
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceSweden09_Impostor_Transition",
+    "MI_SpruceSweden09_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09LeafMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09BarkMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09Impostor",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden10": {
+   "bornes_cm": {
+    "min": [
+     -12.2,
+     -4.1,
+     -2.7
+    ],
+    "max": [
+     12.1,
+     10.3,
+     25.1
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "leaf_Mat_Transition",
+    "MI_SpruceSweden10_Impostor_Transition",
+    "MI_SpruceSweden10_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10LeafMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10Impostor",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    1
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden11": {
+   "bornes_cm": {
+    "min": [
+     -21.7,
+     -8.6,
+     -2.6
+    ],
+    "max": [
+     24.9,
+     11.9,
+     31.0
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "leaf_Mat_Transition",
+    "MI_SpruceSweden11_Impostor_Transition",
+    "MI_SpruceSweden11_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11LeafMat",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11Impostor",
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    1
+   ]
+  },
   "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales01": {
    "bornes_cm": {
     "min": [
@@ -6019,6 +6968,45 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/BeechBare/MI_BeechBare01LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -6054,6 +7042,71 @@
   "/Game/Foliage/Trees/BeechBare/MI_BeechBare03LeafMatTransition": {
    "parents": [
     "/Game/Foliage/Trees/BeechBare/MI_BeechBare03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
    ],
    "fondu_propre": null
@@ -6190,6 +7243,97 @@
   "/Game/Foliage/Trees/Blackpine/MI_Blackpine06LeafMatTransition": {
    "parents": [
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
    ],
    "fondu_propre": null
@@ -6567,6 +7711,97 @@
   "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01LeafMatTransition": {
    "parents": [
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
    ],
    "fondu_propre": null

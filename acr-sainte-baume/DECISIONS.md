@@ -391,3 +391,7 @@ Chaque choix : date, choix, raison, comment revenir dessus.
      - `sainte_baume_v8_relief` réinstallée (et `sol_jeu_rugosite_33` au Grand Caunet) ;
      - l'étape 07c, l'option `--profil` et `-SansProfilFin` sont retirées de la chaîne et du skill ;
      - pour reprendre l'essai : `git show 7b0ac26` ; version construite gardée dans `dist\sainte_baume_v9_fin`.
+75. **Vérification après le passage du jeu en 0.7** (28/11/2026, version 26756580 ; message de la session « Mise à jour 0.7 »).
+   - Relevé des plantes refait sur la 0.7 (`relever_vegetation_jeu.py`, usmap 26756580) : 215 maillages (27 nouveaux). Pour les 188 de la 0.6, les bornes, les emplacements, les matériaux et les feuillages à fondu sont identiques. Les variantes « _Proche », les factices et les échelles du cycle 8 restent valables.
+   - `M_SpeedTree` : fondu près de la caméra toujours de 200 à 600 cm.
+   - Configuration de rendu (DefaultEngine.ini et DefaultScalability.ini relus par acr-ref) : seuls changent les upscalers (FSR3 renommé FSR, XeSS, NIS) et un préréglage « Handheld » ajouté à chaque groupe. Les champs de distance restent désactivés (`r.DistanceFields=0`). `foliage.*`, `TreeModelQuality`, `r.DMOcclusion` et les ombres sont inchangés : les conclusions des cycles 7 et 8 et des axes 1 et 2 tiennent.
