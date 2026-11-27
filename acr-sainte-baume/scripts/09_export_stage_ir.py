@@ -96,7 +96,7 @@ OBSTACLES = {
     "metal_glissiere": ("PM_WallMetalGuardrail", "box", "gc_glissiere"),
 }
 SOURCES_OBSTACLES = ("ouvrages_collision.glb", "annexes_collision.glb", "balisage_collision.glb")
-CATALOGUE = gzip.open(ROOT / "data" / "reference" / "catalogue_jeu_25170642.txt.gz", "rt", encoding="utf-8").read()
+CATALOGUE = gzip.open(ROOT / "data" / "reference" / "catalogue_jeu_26756580.txt.gz", "rt", encoding="utf-8").read()
 CATALOGUE = "\n".join(f'"{m}"' for m in re.findall(r"PhysicalMaterials/(PM_\w+)\.uasset", CATALOGUE))
 SPLITS = ("INTER4", "INTER8")                      # points officiels retenus comme temps intermédiaires
 

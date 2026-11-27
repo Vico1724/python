@@ -30,7 +30,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--acr-ref", default=r"Z:\acrxs\bin\acr-ref\acr-ref.exe")
     ap.add_argument("--jeu", default=r"Z:\acrxs\construction\vanilla")
-    ap.add_argument("--usmap", default=r"Z:\acrxs\mappings\acr_25170642.usmap")
+    ap.add_argument("--usmap", default=r"Z:\acrxs\mappings\acr_26756580.usmap")
     a = ap.parse_args()
     veg = json.loads((KIT / "releves" / "maillages_vegetation.json").read_text(encoding="utf-8"))["dossiers"]
     env = {**os.environ, "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT": "1"}

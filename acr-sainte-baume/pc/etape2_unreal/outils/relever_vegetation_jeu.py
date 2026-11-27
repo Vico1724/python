@@ -22,7 +22,7 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parents[1]
 SORTIE = KIT / "releves" / "vegetation_du_jeu.json"
 ACR_REF = r"Z:\acrxs\bin\acr-ref\acr-ref.exe"
-JEU = ["--game", r"Z:\acrxs\construction\vanilla", "--usmap", r"Z:\acrxs\mappings\acr_25170642.usmap"]
+JEU = ["--game", r"Z:\acrxs\construction\vanilla", "--usmap", r"Z:\acrxs\mappings\acr_26756580.usmap"]
 FILTRE_MAILLAGES = r"Foliage/(Trees|GroundCover)/[^/]+/SM_[^/.]+\.uasset$"
 FILTRE_MATERIAUX = r"Foliage/(Trees|GroundCover)/[^/]+/M[IA]_[^/.]+\.uasset$"
 

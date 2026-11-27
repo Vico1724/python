@@ -49,8 +49,8 @@ SOURCE_DEFAUT = ICI.parents[1] / "acr-grand-caunet"
 # --- ce qui est copié -------------------------------------------------------------------------------------------
 COPIER = ["scripts", "pc", "requirements.txt"]
 IGNORER = {"__pycache__", "echantillon"}                     # échantillon : 200 m du Grand Caunet, pour l'essai E4
-REF_GENERIQUES = ["matieres_du_jeu.json", "ressources_cc0.json", "catalogue_jeu_25170642.txt.gz",
-                  "acr_paks_build_25170642.csv"]
+REF_GENERIQUES = ["matieres_du_jeu.json", "ressources_cc0.json", "catalogue_jeu_26756580.txt.gz",
+                  "acr_paks_build_26756580.csv"]
 # fichiers de référence propres à la spéciale : squelette (listes vidées, réglages généraux gardés)
 REF_SQUELETTES = ["aires_et_pistes.json", "aspect_chaussee.json", "bords_vegetation.json", "calage_reco_reperes.json",
                   "carrefours_annexes.json", "chaussee_corrections.json", "glissieres.json", "marquage_route.json",

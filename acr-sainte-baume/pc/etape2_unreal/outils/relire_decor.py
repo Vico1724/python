@@ -195,7 +195,7 @@ def main():
     ap.add_argument("--vue-du-jeu", default=r"Z:\acrxs\construction\controle\full", help="archives d'origine + mod de l'étape 1 (liens)")
     ap.add_argument("--travail", default=r"Z:\acrxs\unreal\relecture")
     ap.add_argument("--acr-ref", default=r"Z:\acrxs\bin\acr-ref\acr-ref.exe")
-    ap.add_argument("--usmap", default=r"Z:\acrxs\mappings\acr_25170642.usmap")
+    ap.add_argument("--usmap", default=r"Z:\acrxs\mappings\acr_26756580.usmap")
     # mode ajout (docs/20_plusieurs_speciales.md) : niveau cuit au chemin de la cellule dans la copie de Hafren South
     ap.add_argument("--niveau", default=f"/Game/Levels/WalesS4HafrenSouth/_Generated_/{CELLULE}", help="chemin Unreal du niveau du décor")
     ap.add_argument("--autres", nargs="*", default=[], help="autres conteneurs (chemin sans extension) ajoutés à la vue, "

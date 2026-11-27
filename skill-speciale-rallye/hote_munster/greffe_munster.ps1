@@ -96,7 +96,7 @@ $bin = Join-Path $Travail 'bin'
 $acrRef = Join-Path $bin 'acr-ref-munster\acr-ref.exe'
 $additive = Join-Path $bin 'acr-additive-munster\acr-additive.exe'   # avec DataLayersFrom (retouche 0011)
 $retoc = Join-Path $bin 'retoc\bin\retoc.exe'
-$usmap = Join-Path $Travail 'mappings\acr_25170642.usmap'
+$usmap = Join-Path $Travail 'mappings\acr_26756580.usmap'
 $src = Join-Path $Travail 'acr-extrastages'
 foreach ($f in $acrRef, $additive, $retoc, $usmap, $Hote) { if (-not (Test-Path $f)) { Echec "$f absent" } }
 # même version du jeu que le fichier de correspondance (après une mise à jour : skill-speciale-rallye\mise_a_jour_jeu\LISEZMOI.md)

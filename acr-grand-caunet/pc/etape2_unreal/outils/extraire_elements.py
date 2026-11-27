@@ -1,4 +1,4 @@
-"""Extrait du catalogue du jeu (data/reference/catalogue_jeu_25170642.txt.gz) les éléments utiles au décor provençal,
+"""Extrait du catalogue du jeu (data/reference/catalogue_jeu_26756580.txt.gz) les éléments utiles au décor provençal,
 rangés par rubrique, avec leur chemin complet. Écrit pc/etape2_unreal/elements_jeu_utiles.json.
 
 Seuls des noms présents dans le catalogue sont écrits (le catalogue ne contient que des NOMS de fichiers : rien sur
@@ -14,7 +14,7 @@ import re
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[3]
-CATALOGUE = RACINE / "data" / "reference" / "catalogue_jeu_25170642.txt.gz"
+CATALOGUE = RACINE / "data" / "reference" / "catalogue_jeu_26756580.txt.gz"
 SORTIE = Path(__file__).resolve().parents[1] / "elements_jeu_utiles.json"
 
 # rubrique -> (explication, motif sur le chemin de fichier)
@@ -84,7 +84,7 @@ def objet(chemin):
 def main():
     noms = [l.strip() for l in gzip.open(CATALOGUE, "rt", encoding="utf-8")]
     actifs = [n for n in noms if n.endswith((".uasset", ".umap"))]
-    out = {"source": "data/reference/catalogue_jeu_25170642.txt.gz (Assetto Corsa Rally, build 25170642, UE 5.6.1)",
+    out = {"source": "data/reference/catalogue_jeu_26756580.txt.gz (Assetto Corsa Rally, build 25170642, UE 5.6.1)",
            "attention": "noms seulement : dimensions, paramètres et parents des matériaux sont à lire sur le PC (FModel ou acr-ref export)",
            "rubriques": {}}
     for cle, (expl, motif) in RUBRIQUES.items():

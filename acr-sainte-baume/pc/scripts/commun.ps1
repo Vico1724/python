@@ -14,7 +14,7 @@ $script:TravailParDefaut = 'Z:\acrxs'
 $script:DepotAcrXs = 'https://github.com/nitnerolf420/acr-extrastages'           # dépôt étudié (licences MIT / Apache-2.0)
 $script:DepotAcrXsAmont = 'https://github.com/cherrymcgerry/acr-extrastages'     # dépôt d'origine, si le premier manque
 $script:CommitAcrXs = '1324f07d35549a24bd7d2f7d11fe7faaf3e44265'                 # version exacte étudiée (31/10/2026)
-$script:BuildJeu = '25170642'                                                    # version du jeu visée
+$script:BuildJeu = '26756580'                                                    # version du jeu visée
 $script:IdSpeciale = 'sainte_baume_rally_01_route_0'                             # identifiant du dossier d'échange
 $script:NomConteneur = 'zz_acrxs_saintebaume_P'                                  # nom des 3 fichiers du mod
 # Mode « ajout » (docs/20_plusieurs_speciales.md). Vide : la spéciale prend la place de la variante 1/2 de Hafren South

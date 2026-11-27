@@ -4,7 +4,7 @@ Entrées : data/raw/mns_lidarhd_50cm.tif, mnt_lidarhd_50cm.tif (LiDAR HD, 0,5 m)
           data/raw/ortho_irc_20cm.tif, ortho_20cm.tif (BD ORTHO IRC et RVB, 20 cm),
           data/processed/chaussee_precise.csv, data/processed/couloir/*.geojson (BD Forêt V2,
           BD TOPO : bâtiments, haies, zones de végétation),
-          data/reference/catalogue_jeu_25170642.txt.gz (noms des éléments du jeu)
+          data/reference/catalogue_jeu_26756580.txt.gz (noms des éléments du jeu)
 Sorties : data/processed/arbres.csv(.gz)     un arbre par ligne (houppier > 2 m)
           data/processed/arbustes.csv(.gz)   couche « arbustes / garrigue » (0,4 à 2 m), semée
           data/processed/semis_resume.json   comptages, contrôles, table de correspondance jeu
@@ -72,7 +72,7 @@ NDVI_ARBUSTE = 0.12         # NDVI minimal d'un pixel d'arbuste
 GLB_DIST = 40.0             # m : aperçu 3D
 RES = 0.5
 FIG4 = FIG / "phase4"
-CATALOGUE = REF / "catalogue_jeu_25170642.txt.gz"
+CATALOGUE = REF / "catalogue_jeu_26756580.txt.gz"
 
 # --- Essences et proportions par type de formation BD Forêt V2 ---------------------------
 # Définitions BD Forêt : « pur » = l'essence fait au moins 75 % du couvert libre ;

@@ -77,7 +77,7 @@ def main():
     ap.add_argument("--jeu", default=r"Z:\acrxs\construction\vanilla")
     ap.add_argument("--travail", default=r"Z:\acrxs\unreal\relecture\textures")
     ap.add_argument("--acr-ref", default=r"Z:\acrxs\bin\acr-ref\acr-ref.exe")
-    ap.add_argument("--usmap", default=r"Z:\acrxs\mappings\acr_25170642.usmap")
+    ap.add_argument("--usmap", default=r"Z:\acrxs\mappings\acr_26756580.usmap")
     a = ap.parse_args()
     travail = Path(a.travail)
     travail.mkdir(parents=True, exist_ok=True)
