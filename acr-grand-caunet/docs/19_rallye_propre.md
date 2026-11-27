@@ -90,4 +90,7 @@ La retouche a été appliquée dans `Z:\acrxs\acr-extrastages`. `acr-ref` a ét�
 
 **Différence au menu** : nos spéciales prennent la carte et l'image de Munster (`MunsterTrack`, `MunsterTrackBackground`) au lieu de celles de la ligne modèle de BioBio.
 
-**Pas encore vu en jeu.**
+**Installée pour un essai au menu le 27/11/2026 à 22 h 09** (jeu fermé, Steam hors ligne). Seule la table change : `~mods\zz_acrxs_grandcaunet_table_9_P.*` pointe vers `Z:\acrxs\unreal\dist\table_sans_biobio_20261127`. Routes, décors et registre BioBio restent en place. La relecture de tout ce que le jeu charge (Paks et `~mods`) est conforme : les 5 lieux du jeu sont intacts, « Sainte Baume Rallye » est là avec ses 4 spéciales, et BioBio n'y est plus.
+
+- **À regarder** : en essai libre, le lieu « Sainte Baume Rallye » (drapeau français, notre logo et notre fond) avec ses 4 spéciales, chacune avec la carte et l'image de Munster ; l'Alsace avec Munster et Saverne ; le pays de Galles avec Hafren Sud dans les deux sens ; le Chili de BioBio absent. Lancer une spéciale pour voir qu'elle se charge, avec la plaque Grand Caunet sur la voiture.
+- **Retour à la table avec BioBio** (jeu fermé) : supprimer les trois fichiers de `~mods`, puis y copier ceux de `Z:\acrxs\unreal\dist\table_biobio_avant_essai_20261127`. Ne pas copier par-dessus : ce sont des liens physiques, et la copie écraserait aussi la version rangée.
