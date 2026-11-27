@@ -388,6 +388,24 @@ Demande du directeur : « une précision transversale similaire à Munster, et q
 - Au Grand Caunet, le volant en braquage calme est un peu plus vif qu'avant (0,0079 contre 0,0060 et 0,0052 à Munster). L'échantillon est petit (331 points, 3 % du passage) et le parcours a eu 4 réapparitions au lieu de 3. À confirmer au volant.
 - À juger au volant : la route doit paraître plus « vivante » en travers, sans être plus glissante ni plus agitée.
 
+## 24.19 Version 0.7 du jeu : le souci d'adhérence semble résolu (28/11/2026)
+
+Le 27/11/2026, le jeu est passé à la 0.7 (build 26756580 ; `skill-speciale-rallye/mise_a_jour_jeu/LISEZMOI.md` § 9). Kunos annonce une maniabilité revue « sur toutes les voitures, surfaces et météos », appuyée sur des données réelles et un pilote WRC, ainsi qu'un retour de force revu. Les fichiers le confirment :
+
+- l'enrobé `PM_SurfaceTarmacSmooth` reçoit de nouveaux paramètres de frottement (`SurfaceFactorDry`, `FrictionRain`, facteurs mouillé et neige ; réductions par la pluie et la neige revues) ;
+- le registre des surfaces (`DA_PhysMaterialsMappingCommon`) revoit ses pourcentages d'adhérence (`GripLevelToGripPercentage`) ;
+- les types du modèle de pneu changent (`TyreModelSurfaceEntry`, `TyreModelSurfaceMod`, `FrictionParams`, `RollingThermalParams`, `SurfaceRoughnessParams`).
+
+Nos routes physiques utilisent l'enrobé du jeu : elles en profitent sans changement de notre part. Elles ont été reconstruites sur la 0.7 par la même chaîne, micro-relief de 3,3 mm compris.
+
+**Constat du directeur, au volant, le 28/11/2026 : la mise à jour semble avoir résolu le souci de grip.** Pas de nouvelle mesure au pilote : il les juge inutiles. Les mesures et comparaisons de ce document (§ 24.5 à 24.18), comme celles de docs/22 et docs/23, valent pour la 0.6 : ce ne sont plus des références en 0.7.
+
+Conséquences :
+
+- la recherche sur l'adhérence est close ;
+- le micro-relief (§ 24.16) reste dans la chaîne tel quel ;
+- les pistes de ce document ne sont à reprendre que sur nouvelle demande.
+
 ## 24.7 Pistes notées avant l'essai
 
 1. Une table d'essai avec la météo Wales et `OptimalAirTemperature` à 5 °C (ne change que la table).
