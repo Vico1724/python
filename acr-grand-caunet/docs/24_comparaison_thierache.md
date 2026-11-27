@@ -290,6 +290,42 @@ Demande du directeur (« oui, essaie ») après le § 24.14 : redonner à notre 
   - Quand il ne braque pas, la route envoie au volant autant que celle de Munster.
 - À juger au volant. Si le volant paraît trop agité sur La Sainte Baume, reconstruire avec `-Relief 2.5`, ou moins.
 
+## 24.17 Profil en travers à trois points comparé à Munster (27/11/2026)
+
+Question du directeur : notre route n'est définie en travers que par trois points (bord, axe, bord). Est-ce une cause de l'écart avec Munster ?
+
+**Mesure.** Le profil est relevé directement sur les maillages physiques d'asphalte, tous les 10 m le long de la trajectoire du pilote automatique. La ligne de mesure est perpendiculaire au cap, avec un point tous les 5 cm et 0,3 m écartés à chaque bord.
+- Maillages : Munster (`phys_cmp\munster_tarmac.npz`) ; La Sainte Baume lisse (`export\stage_ir\sainte_baume`) et en relief (`essai_rugosite\ir_sb_33`) ; le Grand Caunet en relief (`ir_33`).
+- Trajectoires : `auto_munster_1`, `auto_sb_1`, `auto_sbr_1`, `auto_gc_rug33_1`. Le repère du Stage IR est recalé sur celui du jeu : rotation et translation par recalage itératif de l'axe sur la trajectoire, écart médian de 0,8 à 1 m.
+- Scripts : `Z:\acrxs\construction\telemetrie\profil_travers\` (`profil_travers.py`, `forme_moyenne.py`, `fleche_courbure.py`).
+
+| Médiane (p10 ; p90) | Munster | SB lisse | SB relief | GC relief |
+|---|---|---|---|---|
+| Largeur d'enrobé | 4,2 m | 6,9 m | 6,9 m | 6,4 m |
+| \|Dévers\| d'ensemble | 4,2 % (0,8 ; 9,4) | 2,8 % (0,5 ; 6,2) | 2,8 % | 4,3 % |
+| Flèche du bombement (milieu contre corde des bords) | 12 mm (−19 ; 50) | 22 mm (−19 ; 67) | 21 mm | 12 mm |
+| Pente de chaque pan, flèche / demi-largeur utile | 0,68 % | 0,69 % | 0,66 % | 0,43 % |
+| Pli au milieu : changement de pente entre ±0,1 et ±0,6 m | 1,40 % | 1,48 % | 1,46 % | 0,88 % |
+| Écart au meilleur toit à deux pans | 4,8 mm | 0,3 mm | 1,4 mm | 1,4 mm |
+| Pente en travers sur 0,6 m, écart type autour du dévers | 2,5 % | 1,3 % | — | — |
+
+Dans les virages, les deux routes gardent un bombement. Sous 100 m de rayon, la pente de chaque pan vaut 0,55 % à Munster et 0,78 % à La Sainte Baume ; entre 100 et 300 m, 0,55 % et 0,58 %.
+
+**Forme moyenne** (dévers retiré, de bord à bord) :
+- La Sainte Baume a un toit exact et symétrique : deux pentes droites et une arête nette sur l'axe, à 11 mm au-dessus des quarts.
+- Munster a un sommet arrondi, un peu décalé à droite, à 8 mm au-dessus des quarts : la pente y change sur environ 1 m. On y voit aussi :
+  - un creux de 3 mm à mi-chemin entre l'axe et le bord gauche ;
+  - des bords irréguliers : le droit tombe d'environ 7 mm de plus que le bombement sur les 60 derniers centimètres, le gauche remonte de 3 mm.
+
+**Lecture.**
+- **Le faîte n'est pas une particularité de notre route.** Munster porte le même bombement que nous : même pente de pan (0,7 %), même changement de pente au milieu (1,4 % contre 1,5 %), y compris en virage. La seule différence est que, chez nous, ce changement se fait sur une ligne, et à Munster sur environ un mètre. Pour une roue, cela représente 1,5 % de pente à franchir. En changeant de côté à 1 ou 2 m/s de vitesse latérale, cela donne un à-coup vertical de 0,02 à 0,03 m/s au passage de l'axe : rien de perceptible. La note 22 (§ 22.4) donnait déjà un effet calculé d'au plus 1,1 % de la charge.
+- **Ce que trois points ne savent pas faire, c'est le désordre en travers.** La pente sous une roue varie deux fois plus à Munster (écart type 2,5 % contre 1,3 %). Cela vient des creux dans les traces, de l'affaissement des bords et du gauchissement du revêtement relevé. Le micro-relief n'en rend qu'une partie, puisqu'il est le même dans toutes les directions : 1,4 mm d'écart au toit, contre 4,8 mm à Munster.
+- **Effet sur la conduite.** Une pente locale de 2,5 % donne une poussée latérale de 2,5 % de la charge de la roue, qui change d'un mètre à l'autre : une voiture un peu plus « vivante », pas une adhérence différente. Les mesures à pilote identique le confirment :
+  - courbe du pneu identique partout (§ 24.14) ;
+  - en relief, ce que la route seule envoie au volant (braquage calme) est déjà celui de Munster (0,0057 contre 0,0052, § 24.16).
+- **Conclusion : le profil à trois points n'explique pas l'écart.** Le bombement est fidèle à Munster et au relevé laser (dévers vérifié au § 23.13).
+- **Variante possible, sans grand effet attendu.** `rugosite_chaussee.py` redécoupe déjà l'enrobé en 6 × 6, soit 13 points en travers. On pourrait y arrondir l'arête sur ±0,5 m et y affaisser les bords de 10 à 15 mm sur 0,3 m. L'affaissement des bords est la partie la plus visible au volant, quand une roue mord le bord. Non lancée.
+
 ## 24.7 Pistes notées avant l'essai
 
 1. Une table d'essai avec la météo Wales et `OptimalAirTemperature` à 5 °C (ne change que la table).
