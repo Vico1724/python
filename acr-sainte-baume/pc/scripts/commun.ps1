@@ -96,3 +96,14 @@ function Assert-Jeu([string]$Jeu) {
         Echec "pas de jeu à « $Jeu » (acr\Content\Paks\global.utoc introuvable) : donner le bon chemin avec -Jeu `"...`""
     }
 }
+
+# Arrête le script si le jeu installé n'est pas dans la version visée par la chaîne ($script:BuildJeu) : après une mise à
+# jour par Steam, le fichier de correspondance, les caches d'extraction (construction\legacy-*) et la table commune
+# seraient ceux de l'ancienne version. Procédure : skill-speciale-rallye\mise_a_jour_jeu\LISEZMOI.md.
+# $env:ACR_IGNORER_VERSION = '1' passe outre (en connaissance de cause).
+function Assert-VersionJeu([string]$Jeu) {
+    $b = Get-BuildJeu $Jeu
+    if ($b -and $b -ne $script:BuildJeu -and -not $env:ACR_IGNORER_VERSION) {
+        Echec "jeu en version $b, chaîne réglée sur $($script:BuildJeu) : suivre skill-speciale-rallye\mise_a_jour_jeu\LISEZMOI.md (apres_mise_a_jour.ps1, puis basculer_version.ps1)"
+    }
+}

@@ -68,6 +68,7 @@ if (-not $Travail) { $Travail = $script:TravailParDefaut }
 if (-not $Ir) { $Ir = Join-Path $script:Projet 'export\stage_ir\grand_caunet' }
 Start-Journal $Travail '4_construire'
 Assert-Jeu $Jeu
+Assert-VersionJeu $Jeu                            # même version que la chaîne (mise_a_jour_jeu du skill)
 if ($Ajout) {
     # mode ajout : rien de ce qui est livré en entier et partagé entre spéciales (textes, table des variantes)
     if ($Ajout -cnotmatch '^[A-Z][A-Za-z0-9]{2,40}$') { Echec "-Ajout « $Ajout » : identifiant PascalCase attendu (lettres et chiffres)" }

@@ -86,7 +86,7 @@ Poser les questions manquantes en une seule fois (AskUserQuestion), puis ne plus
 
 ## 2. Préalables (contrôle ; en mode autonome, installation des outils manquants avec `-Oui`)
 
-1. **Machine** : PC Windows du directeur, jeu en version **25170642** (`pc/scripts/0_controle.ps1`). Si la version a changé : refaire le fichier de correspondance (`3_usmap.ps1`), relire `Z:\acrxs\acr-extrastages\docs\updating-after-a-patch.md`, et prévenir que les valeurs relevées dans le jeu sont à revérifier.
+1. **Machine** : PC Windows du directeur, jeu dans la version visée par la chaîne (`$script:BuildJeu` de `pc/scripts/commun.ps1`, 25170642 au 27/11/2026 ; `pc/scripts/0_controle.ps1`). `4_construire`, `5_installer`, `6_table_asphalte` et la greffe Munster refusent une autre version. Si Steam a mis le jeu à jour : suivre `<skill>/mise_a_jour_jeu/LISEZMOI.md` (relevé, diagnostic, bascule, reconstruction), et prévenir que les valeurs relevées dans le jeu sont à revérifier.
 2. **Outils déjà construits** : `Z:\acrxs\bin\{acr-ref,retoc,acr-additive}` avec les retouches `pc/patches/0001` à `0010` (0009 : copie de la variante au menu ; 0010 : plaques et STOP), Unreal 5.6.1 et le projet factice `Z:\acrxs\unreal\acr\`. S'ils manquent : `1_prerequis.ps1 -Oui`, `2_recuperer_acrxs.ps1 -Oui`, notés dans `DECISIONS.md`.
 3. **Jeu fermé, Steam hors ligne.** Aucune construction pendant que le jeu tourne (la route physique serait sautée).
 4. **Mods tiers** : inventorier `Paks` **et** `Paks\~mods` (un registre installé dans `Paks` masque toute table de menus livrée ailleurs).

@@ -47,6 +47,7 @@ $ErrorActionPreference = 'Stop'
 if (-not $Jeu) { $Jeu = $script:JeuParDefaut }
 if (-not $Travail) { $Travail = $script:TravailParDefaut }
 Assert-Jeu $Jeu
+Assert-VersionJeu $Jeu                            # même version que la chaîne (mise_a_jour_jeu du skill)
 $acrRef = Join-Path $Travail 'bin\acr-ref\acr-ref.exe'
 $retoc = Join-Path $Travail 'bin\retoc\bin\retoc.exe'
 $usmap = Get-Usmap $Travail

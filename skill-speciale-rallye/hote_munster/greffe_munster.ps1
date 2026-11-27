@@ -99,6 +99,13 @@ $retoc = Join-Path $bin 'retoc\bin\retoc.exe'
 $usmap = Join-Path $Travail 'mappings\acr_25170642.usmap'
 $src = Join-Path $Travail 'acr-extrastages'
 foreach ($f in $acrRef, $additive, $retoc, $usmap, $Hote) { if (-not (Test-Path $f)) { Echec "$f absent" } }
+# même version du jeu que le fichier de correspondance (après une mise à jour : skill-speciale-rallye\mise_a_jour_jeu\LISEZMOI.md)
+$acf = Join-Path (Split-Path (Split-Path $Jeu)) 'appmanifest_3917090.acf'
+$buildJeu = if ((Test-Path $acf) -and ((Get-Content $acf -Raw) -match '"buildid"\s+"(\d+)"')) { $Matches[1] } else { $null }
+$buildUsmap = [regex]::Match($usmap, 'acr_(\d+)\.usmap$').Groups[1].Value
+if ($buildJeu -and $buildJeu -ne $buildUsmap -and -not $env:ACR_IGNORER_VERSION) {
+    Echec "jeu en version $buildJeu, greffe réglée sur $buildUsmap : suivre skill-speciale-rallye\mise_a_jour_jeu\LISEZMOI.md"
+}
 # La table commune du menu est faite par 6_table_asphalte.ps1 du Grand Caunet avec bin\acr-additive : sans la retouche 0011,
 # il ignorerait DataLayersFrom sans rien dire, et la variante chargerait les calques de Hafren, absents de Munster (ni route
 # ni décor). On refuse donc de greffer tant que ce binaire ne la connaît pas.

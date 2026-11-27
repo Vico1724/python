@@ -16,6 +16,7 @@ if (-not $Jeu) { $Jeu = $script:JeuParDefaut }
 if (-not $Travail) { $Travail = $script:TravailParDefaut }
 Start-Journal $Travail '5_installer'
 Assert-Jeu $Jeu                                   # sinon New-Item créerait ~mods dans un dossier qui n'est pas le jeu
+Assert-VersionJeu $Jeu                            # même version que la chaîne (mise_a_jour_jeu du skill)
 $paks = Get-Paks $Jeu
 $dist = Join-Path $Travail 'construction\dist'
 $fichiers = @(Get-ChildItem $dist "$($script:NomConteneur).*" -ErrorAction SilentlyContinue)
