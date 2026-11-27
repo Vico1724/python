@@ -164,7 +164,7 @@ Le 27/11/2026, sur la 0.6 :
   - greffe Munster : elle reçoit le micro-relief de 3,3 mm, que la version installée (25/11) n'a pas. Physique et officiels changent en conséquence.
 
   Cet essai a trouvé un défaut, corrigé depuis : la greffe était refaite sous le nom « La Sainte Baume ». Le script reprend maintenant le nom et la longueur de la spécification installée, et signale tout changement de ce qui est inscrit au menu.
-- **Table sans BioBio** (`6_table_asphalte.ps1 -ModelesDuJeu`, retouche 0012) : 15 s. La relecture indépendante trouve toutes les lignes du jeu, intactes, plus notre lieu et nos 4 spéciales. Avec le registre BioBio, le nouvel `acr-ref` redonne exactement la table et la route du Grand Caunet d'avant. **Pas encore vue en jeu.**
+- **Table sans BioBio** (`6_table_asphalte.ps1 -ModelesDuJeu`, retouche 0012) : 15 s. La relecture indépendante trouve toutes les lignes du jeu, intactes, plus notre lieu et nos 4 spéciales. Avec le registre BioBio, le nouvel `acr-ref` redonne exactement la table et la route du Grand Caunet d'avant. Installée et vue en jeu le 27/11/2026 : le menu marche (docs/19 § 19.5).
 
 Ce qui n'a pas pu être essayé sans la vraie mise à jour :
 
