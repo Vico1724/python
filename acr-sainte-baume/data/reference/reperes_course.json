@@ -1,0 +1,232 @@
+[
+ {
+  "t_s": 44.4,
+  "pk_m": 7.6,
+  "repere": "départ, la voiture franchit la ligne (immobile jusqu'à 44,25 s, image décalée à 44,5 s)",
+  "confiance": "élevée",
+  "pk_partie1_m": 0
+ },
+ {
+  "t_s": 57.9,
+  "pk_m": 319.6,
+  "repere": "épingle gauche 312, corde contre le rocher à gauche, public sur l'éperon (cf. Street View PK 300)",
+  "confiance": "élevée",
+  "pk_partie1_m": 312
+ },
+ {
+  "t_s": 86.5,
+  "pk_m": 1212.6,
+  "repere": "épingle droite 1205 (poste 1), voiture rouge du poste visible à gauche à 85,5-86 s",
+  "confiance": "élevée",
+  "pk_partie1_m": 1205
+ },
+ {
+  "t_s": 92.6,
+  "pk_m": 1319.6,
+  "repere": "épingle gauche 1312, mains croisées",
+  "confiance": "élevée",
+  "pk_partie1_m": 1312
+ },
+ {
+  "t_s": 139.7,
+  "pk_m": 2636.6,
+  "repere": "épingle gauche 2629, mains croisées, muret blanc à l'extérieur",
+  "confiance": "élevée",
+  "pk_partie1_m": 2629
+ },
+ {
+  "t_s": 165.5,
+  "pk_m": 3284.6,
+  "repere": "épingle gauche 3277",
+  "confiance": "élevée",
+  "pk_partie1_m": 3277
+ },
+ {
+  "t_s": 172.9,
+  "pk_m": 3440.6,
+  "repere": "épingle droite 3433, muret blanc",
+  "confiance": "élevée",
+  "pk_partie1_m": 3433
+ },
+ {
+  "t_s": 185.8,
+  "pk_m": 3749.6,
+  "repere": "épingle gauche 3742",
+  "confiance": "élevée",
+  "pk_partie1_m": 3742
+ },
+ {
+  "t_s": 194.4,
+  "pk_m": 3913.6,
+  "repere": "épingle droite 3906, muret blanc",
+  "confiance": "élevée",
+  "pk_partie1_m": 3906
+ },
+ {
+  "t_s": 204.0,
+  "pk_m": 4149.6,
+  "repere": "épingle gauche 4142, commissaires en orange du poste 3 dans le virage",
+  "confiance": "moyenne",
+  "pk_partie1_m": 4142
+ },
+ {
+  "t_s": 214.8,
+  "pk_m": 4359.6,
+  "repere": "épingle droite 4352, mains croisées, notes du copilote",
+  "confiance": "élevée",
+  "pk_partie1_m": 4352
+ },
+ {
+  "t_s": 248.2,
+  "pk_m": 5194.6,
+  "repere": "épingle gauche 5187 (poste 4 : bâche bleue et personnes vues à 246,5-247 s)",
+  "confiance": "moyenne",
+  "pk_partie1_m": 5187
+ },
+ {
+  "t_s": 268.3,
+  "pk_m": 5582.6,
+  "repere": "épingle droite 5575 (251°), plus forte rotation à droite de la seconde moitié",
+  "confiance": "moyenne",
+  "pk_partie1_m": 5575
+ },
+ {
+  "t_s": 314.5,
+  "pk_m": 6703.6,
+  "repere": "épingle gauche 6696, plus forte rotation à gauche entre 5575 et la fin",
+  "confiance": "moyenne",
+  "pk_partie1_m": 6696
+ },
+ {
+  "t_s": 471.5,
+  "pk_m": 10613.0,
+  "repere": "virage droite 10613 (129°), bras gauche par-dessus le volant à 471-472 s, enchaîné aussitôt à gauche",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 474.0,
+  "pk_m": 10649.0,
+  "repere": "virage gauche 10649 (110°) enchaîné après la droite 10613, bras droit en haut du volant",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 499.0,
+  "pk_m": 11262.0,
+  "repere": "virage gauche 11262 (164°), dernier grand virage avant le carrefour D45A",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 512.5,
+  "pk_m": 11568.0,
+  "repere": "carrefour D2 / D45A : épingle gauche 179°, voitures garées et rubalise (poste 8) à 510-511 s, panneau rond rouge frôlé à gauche à 512,5 s (cf. Street View PK 11553)",
+  "confiance": "élevée"
+ },
+ {
+  "t_s": 519.5,
+  "pk_m": 11729.0,
+  "repere": "épingle droite 11729 (r 14 m), première de la D45A, bras gauche par-dessus le volant",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 524.3,
+  "pk_m": 11859.0,
+  "repere": "virage gauche 11859 (86°), bras droit en haut du volant",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 545.0,
+  "pk_m": 12450.0,
+  "repere": "épingle gauche 12450 (r 14 m) juste après la droite 12415 vue à 542,3 s, spectateurs à droite",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 582.0,
+  "pk_m": 13592.0,
+  "repere": "virage droite 13592 (109°) suivi de la longue ligne droite 13650-13950 (583-591 s)",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 601.0,
+  "pk_m": 14177.0,
+  "repere": "long virage gauche 14177 (104°)",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 614.0,
+  "pk_m": 14579.0,
+  "repere": "virage gauche 14579 (112°), poste 10 (voiture bleue, panneau bleu) passé à 615,5-616 s",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 628.3,
+  "pk_m": 14981.0,
+  "repere": "virage gauche 14981 (122°), bras droit en haut du volant de 627,5 à 629 s",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 637.8,
+  "pk_m": 15231.0,
+  "repere": "virage gauche 15231 (85°), après la droite 15166",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 645.0,
+  "pk_m": 15379.0,
+  "repere": "épingle droite 15379 (145°), rubalise à 644 s",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 650.0,
+  "pk_m": 15426.0,
+  "repere": "épingle gauche 15426 (150°), poste 11 : voitures garées à gauche et panneau bleu à 648-648,5 s, commissaire à 649 s",
+  "confiance": "élevée"
+ },
+ {
+  "t_s": 659.5,
+  "pk_m": 15652.0,
+  "repere": "épingle droite 15652 (152°, r 9 m), bras gauche par-dessus le volant de 658,5 à 660,5 s",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 670.0,
+  "pk_m": 15909.0,
+  "repere": "virage gauche 15909 (117°), bras droit en haut du volant de 668,5 à 670,5 s",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 677.0,
+  "pk_m": 16084.0,
+  "repere": "virage droite 16084 (76°), bras gauche par-dessus le volant",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 698.5,
+  "pk_m": 16671.0,
+  "repere": "virage gauche 16671 (56°), enchaîné avec l'épingle droite 16699",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 700.7,
+  "pk_m": 16699.0,
+  "repere": "épingle droite 16699 (r 13 m), dernière épingle avant l'arrivée",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 704.5,
+  "pk_m": 16786.0,
+  "repere": "virage gauche 16786 (57°), sortie vers la ligne droite d'arrivée",
+  "confiance": "moyenne"
+ },
+ {
+  "t_s": 708.4,
+  "pk_m": 16933.0,
+  "repere": "arrivée lancée : voiture des chronométreurs et panneau rouge à gauche à 708,2-708,5 s, public à droite, panneau triangle juste après (cf. Street View PK 16953)",
+  "confiance": "élevée"
+ },
+ {
+  "t_s": 737.0,
+  "pk_m": 17316.0,
+  "repere": "point stop : véhicules et officiels (gilet orange) à 733-736 s, voiture arrêtée, vitre ouverte à partir de 740 s",
+  "confiance": "moyenne"
+ }
+]

@@ -1,0 +1,6653 @@
+{
+ "source": "acr-ref export-many (CUE4Parse), lecture seule du jeu",
+ "unite": "cm",
+ "fondu_camera_du_maitre": {
+  "maitre": "/Game/Materials/General/Masters/M_SpeedTree",
+  "Camera Fade Start": 200.0,
+  "Camera Fade End": 600.0
+ },
+ "maillages": {
+  "/Game/Foliage/GroundCover/BroomCreeper/SM_BroomCreeper01": {
+   "bornes_cm": {
+    "min": [
+     -12.3,
+     -35.2,
+     -5.2
+    ],
+    "max": [
+     87.2,
+     34.1,
+     -0.1
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/BroomCreeper/MI_BroomCreeper"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/BroomCreeper/SM_BroomCreeper02": {
+   "bornes_cm": {
+    "min": [
+     -8.0,
+     -29.8,
+     -3.7
+    ],
+    "max": [
+     90.6,
+     19.6,
+     -0.0
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/BroomCreeper/MI_BroomCreeper"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/BroomCreeper/SM_BroomCreeper03": {
+   "bornes_cm": {
+    "min": [
+     -10.3,
+     -73.6,
+     -24.9
+    ],
+    "max": [
+     88.9,
+     66.0,
+     -0.0
+    ]
+   },
+   "emplacements": [
+    "broomcreeper_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/BroomCreeper/MI_BroomCreeper"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/BroomCreeper/SM_BroomCreeper04": {
+   "bornes_cm": {
+    "min": [
+     -9.2,
+     -23.9,
+     -2.4
+    ],
+    "max": [
+     91.4,
+     14.8,
+     -0.0
+    ]
+   },
+   "emplacements": [
+    "broomcreeper_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/BroomCreeper/MI_BroomCreeper"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/BroomCreeper/SM_BroomCreeper05": {
+   "bornes_cm": {
+    "min": [
+     -3.7,
+     -10.5,
+     -0.5
+    ],
+    "max": [
+     91.4,
+     9.9,
+     -0.0
+    ]
+   },
+   "emplacements": [
+    "broomcreeper_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/BroomCreeper/MI_BroomCreeper"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/Citrus/SM_Citrus_01": {
+   "bornes_cm": {
+    "min": [
+     -29.0,
+     -39.2,
+     -1.4
+    ],
+    "max": [
+     40.3,
+     27.1,
+     37.9
+    ]
+   },
+   "emplacements": [
+    "Leaf_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/Citrus/MI_Citrus"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/DeadLeaves/SM_Dead_Leaves_01": {
+   "bornes_cm": {
+    "min": [
+     -19.5,
+     -24.0,
+     -2.8
+    ],
+    "max": [
+     18.1,
+     17.8,
+     2.6
+    ]
+   },
+   "emplacements": [
+    "Atlas"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/DeadLeaves/MI_DeadLeaves_01"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/DeadLeaves/SM_Dead_Leaves_02": {
+   "bornes_cm": {
+    "min": [
+     -43.7,
+     -21.9,
+     -2.9
+    ],
+    "max": [
+     4.1,
+     -0.1,
+     3.7
+    ]
+   },
+   "emplacements": [
+    "Atlas"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/DeadLeaves/MI_DeadLeaves_01"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/DryGrass03/SM_Drygrass03": {
+   "bornes_cm": {
+    "min": [
+     -161.2,
+     -152.3,
+     -12.3
+    ],
+    "max": [
+     148.2,
+     154.6,
+     97.1
+    ]
+   },
+   "emplacements": [
+    "Drygrass_03_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/DryGrass03/MI_Drygrass03"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/DryGrass04/SM_Drygrass04": {
+   "bornes_cm": {
+    "min": [
+     -111.1,
+     -78.8,
+     -16.0
+    ],
+    "max": [
+     124.3,
+     96.7,
+     89.2
+    ]
+   },
+   "emplacements": [
+    "Drygrass_04_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/DryGrass04/MI_Drygrass04"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/DryGrass04/SM_Drygrass04a": {
+   "bornes_cm": {
+    "min": [
+     -111.1,
+     -78.8,
+     -12.9
+    ],
+    "max": [
+     124.3,
+     95.2,
+     39.5
+    ]
+   },
+   "emplacements": [
+    "MI_Drygrass04"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/DryGrass04/MI_Drygrass04"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/DryGrass05/SM_Drygrass05": {
+   "bornes_cm": {
+    "min": [
+     -76.8,
+     -79.7,
+     -4.6
+    ],
+    "max": [
+     67.3,
+     66.8,
+     32.5
+    ]
+   },
+   "emplacements": [
+    "Drygrass_05_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/DryGrass05/MI_Drygrass05"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/DryGrass06/SM_Drygrass06": {
+   "bornes_cm": {
+    "min": [
+     -57.4,
+     -73.7,
+     -1.6
+    ],
+    "max": [
+     68.1,
+     79.1,
+     82.0
+    ]
+   },
+   "emplacements": [
+    "Drygrass_06_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/DryGrass06/MI_Drygrass06"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/DryGrass07/SM_Drygrass07": {
+   "bornes_cm": {
+    "min": [
+     -34.9,
+     -69.3,
+     -45.6
+    ],
+    "max": [
+     40.4,
+     48.7,
+     171.0
+    ]
+   },
+   "emplacements": [
+    "Drygrass_07_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/DryGrass07/MI_Drygrass07"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/DryGrass07/SM_Drygrass08": {
+   "bornes_cm": {
+    "min": [
+     -112.1,
+     -109.9,
+     -56.1
+    ],
+    "max": [
+     103.5,
+     106.3,
+     137.2
+    ]
+   },
+   "emplacements": [
+    "drygrass_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/DryGrass07/MI_Drygrass07"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/DryGrass09/SM_Drygrass09": {
+   "bornes_cm": {
+    "min": [
+     -81.5,
+     -60.0,
+     -0.9
+    ],
+    "max": [
+     89.5,
+     37.7,
+     151.3
+    ]
+   },
+   "emplacements": [
+    "grass_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/DryGrass09/MI_Drygrass09"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/FlowerPlant01/SM_Flowerplant01": {
+   "bornes_cm": {
+    "min": [
+     -40.5,
+     -53.7,
+     -8.8
+    ],
+    "max": [
+     50.0,
+     36.1,
+     39.3
+    ]
+   },
+   "emplacements": [
+    "Flowerplants_01_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/FlowerPlant01/MI_Flowerplant01"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/GreenGrass03/SM_Greengrass03": {
+   "bornes_cm": {
+    "min": [
+     -72.4,
+     -66.9,
+     -1.4
+    ],
+    "max": [
+     76.3,
+     74.9,
+     18.0
+    ]
+   },
+   "emplacements": [
+    "Greengrass_03_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/GreenGrass03/MI_Greengrass03_var1"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/GreenGrassLong02/SM_GreengrassLong02": {
+   "bornes_cm": {
+    "min": [
+     -43.5,
+     -47.4,
+     -1.9
+    ],
+    "max": [
+     39.9,
+     45.1,
+     28.6
+    ]
+   },
+   "emplacements": [
+    "Greengrass_long_02_Mat",
+    "MI_GreengrassLong02_LOD"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/GreenGrassLong02/MI_GreengrassLong02_var1",
+    "/Game/Foliage/GroundCover/GreenGrassLong02/MI_GreengrassLong02_var1_LOD"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/GreenGrassLongExtended01/SM_Greengrass_Extended_long_01": {
+   "bornes_cm": {
+    "min": [
+     -315.2,
+     -263.9,
+     -12.9
+    ],
+    "max": [
+     267.9,
+     333.9,
+     81.7
+    ]
+   },
+   "emplacements": [
+    "Greengrass_Extended_long_01_Mat",
+    "Greengrass_Extended_long_01_Mat_2"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/GreenGrassLongExtended01/MI_Greengrass_Extended_long_01_Mat",
+    "/Game/Foliage/GroundCover/GreenGrassLongExtended01/Greengrass_Extended_long_01_Mat_LOD"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/IvyCreeper/SM_Ivy_01": {
+   "bornes_cm": {
+    "min": [
+     -20.9,
+     -372.0,
+     -220.4
+    ],
+    "max": [
+     23.2,
+     318.5,
+     36.3
+    ]
+   },
+   "emplacements": [
+    "Ivy_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/IvyCreeper/MI_Ivy07"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/IvyCreeper/SM_Ivy_03": {
+   "bornes_cm": {
+    "min": [
+     -20.9,
+     -372.0,
+     -119.0
+    ],
+    "max": [
+     23.2,
+     318.5,
+     36.3
+    ]
+   },
+   "emplacements": [
+    "Ivy_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/IvyCreeper/MI_Ivy07"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/IvyCreeper/SM_Ivy_04": {
+   "bornes_cm": {
+    "min": [
+     -11.1,
+     -101.1,
+     -110.6
+    ],
+    "max": [
+     19.3,
+     92.7,
+     36.3
+    ]
+   },
+   "emplacements": [
+    "Ivy_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/IvyCreeper/MI_Ivy07"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/IvyCreeper/SM_Ivy_05": {
+   "bornes_cm": {
+    "min": [
+     -5.5,
+     -68.7,
+     -106.7
+    ],
+    "max": [
+     8.9,
+     34.4,
+     7.1
+    ]
+   },
+   "emplacements": [
+    "Ivy_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/IvyCreeper/MI_Ivy07"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/Ribwort/SM_Ribwort_01": {
+   "bornes_cm": {
+    "min": [
+     -51.1,
+     -48.1,
+     -10.2
+    ],
+    "max": [
+     39.1,
+     49.3,
+     16.1
+    ]
+   },
+   "emplacements": [
+    "Billboard_2K_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/Ribwort/MI_Ribwort"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/Sorrel/SM_Sorrel_01": {
+   "bornes_cm": {
+    "min": [
+     -49.9,
+     -53.5,
+     -1.1
+    ],
+    "max": [
+     52.5,
+     56.8,
+     0.9
+    ]
+   },
+   "emplacements": [
+    "Billboard_2K_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/Sorrel/MI_Sorrel"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass01": {
+   "bornes_cm": {
+    "min": [
+     -44.6,
+     -49.1,
+     -3.6
+    ],
+    "max": [
+     43.6,
+     50.2,
+     28.9
+    ]
+   },
+   "emplacements": [
+    "grass_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WildGrass/MI_WildGrass01"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass01Wide": {
+   "bornes_cm": {
+    "min": [
+     -95.5,
+     -238.1,
+     -3.9
+    ],
+    "max": [
+     285.5,
+     150.2,
+     30.6
+    ]
+   },
+   "emplacements": [
+    "grass_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WildGrass/MI_WildGrass01"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass02": {
+   "bornes_cm": {
+    "min": [
+     -44.6,
+     -49.1,
+     -6.5
+    ],
+    "max": [
+     47.5,
+     50.6,
+     29.1
+    ]
+   },
+   "emplacements": [
+    "grass_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WildGrass/MI_WildGrass02"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass03": {
+   "bornes_cm": {
+    "min": [
+     -20.9,
+     -34.6,
+     -6.5
+    ],
+    "max": [
+     38.1,
+     27.0,
+     13.7
+    ]
+   },
+   "emplacements": [
+    "grass_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WildGrass/MI_WildGrass03"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass05": {
+   "bornes_cm": {
+    "min": [
+     -44.6,
+     -49.1,
+     -6.5
+    ],
+    "max": [
+     47.5,
+     50.6,
+     29.1
+    ]
+   },
+   "emplacements": [
+    "grass_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WildGrass/MI_MonteCarloWildGrass04"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WildGrass/SM_WildGrassElatia01Wide": {
+   "bornes_cm": {
+    "min": [
+     -95.5,
+     -238.1,
+     -3.9
+    ],
+    "max": [
+     285.5,
+     150.2,
+     30.6
+    ]
+   },
+   "emplacements": [
+    "grass_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WildGrass/MI_WildGrassElatia01"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WildGrass/SM_WildGrassMonteCarlo01Wide": {
+   "bornes_cm": {
+    "min": [
+     -95.5,
+     -238.1,
+     -3.9
+    ],
+    "max": [
+     285.5,
+     150.2,
+     30.6
+    ]
+   },
+   "emplacements": [
+    "grass_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WildGrass/MI_WildGrassMonteCarlo01"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WildGrass/SM_WildGrassServicePark": {
+   "bornes_cm": {
+    "min": [
+     -44.6,
+     -49.1,
+     -6.5
+    ],
+    "max": [
+     47.5,
+     50.6,
+     29.1
+    ]
+   },
+   "emplacements": [
+    "grass_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WildGrass/MI_WildGrassServicePark01"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/Willow/SM_Willow_01": {
+   "bornes_cm": {
+    "min": [
+     -43.5,
+     -39.1,
+     -3.7
+    ],
+    "max": [
+     45.6,
+     44.6,
+     50.1
+    ]
+   },
+   "emplacements": [
+    "Billboard_2K_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/Willow/MI_Willow"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/Willow/SM_Willow_03a": {
+   "bornes_cm": {
+    "min": [
+     -60.2,
+     -55.5,
+     -1.9
+    ],
+    "max": [
+     51.3,
+     72.3,
+     66.3
+    ]
+   },
+   "emplacements": [
+    "willow_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/Willow/MI_Willow3"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/Willow/SM_Willow_03b": {
+   "bornes_cm": {
+    "min": [
+     -28.2,
+     -29.3,
+     -4.9
+    ],
+    "max": [
+     21.0,
+     22.0,
+     49.0
+    ]
+   },
+   "emplacements": [
+    "willow_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/Willow/MI_Willow3"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/Willow/SM_Willow_04a": {
+   "bornes_cm": {
+    "min": [
+     -63.2,
+     -71.4,
+     -7.9
+    ],
+    "max": [
+     72.1,
+     80.6,
+     143.7
+    ]
+   },
+   "emplacements": [
+    "Billboard_2K_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/Willow/MI_Willow4"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WillowFlower/SM_WillowFlower_01": {
+   "bornes_cm": {
+    "min": [
+     -35.1,
+     -36.9,
+     -3.0
+    ],
+    "max": [
+     37.2,
+     40.8,
+     41.3
+    ]
+   },
+   "emplacements": [
+    "WillowFlower_01_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WillowFlower/MI_willowflower"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WillowFlower/SM_WillowFlower_02": {
+   "bornes_cm": {
+    "min": [
+     -39.7,
+     -40.5,
+     -4.6
+    ],
+    "max": [
+     42.0,
+     43.4,
+     54.5
+    ]
+   },
+   "emplacements": [
+    "willowflower_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WillowFlower/MI_willowflower"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WillowFlower/SM_WillowFlower_03": {
+   "bornes_cm": {
+    "min": [
+     -51.7,
+     -38.0,
+     -26.1
+    ],
+    "max": [
+     37.2,
+     44.2,
+     41.3
+    ]
+   },
+   "emplacements": [
+    "willowflower_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WillowFlower/MI_willowflower"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/GroundCover/WillowFlower/SM_WillowFlower_04": {
+   "bornes_cm": {
+    "min": [
+     -51.7,
+     -38.0,
+     -26.1
+    ],
+    "max": [
+     37.9,
+     44.2,
+     42.5
+    ]
+   },
+   "emplacements": [
+    "willowflower_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/GroundCover/WillowFlower/MI_willowflower"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine01": {
+   "bornes_cm": {
+    "min": [
+     -347.9,
+     -323.2,
+     -18.2
+    ],
+    "max": [
+     320.2,
+     407.8,
+     1012.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine01_Impostor_Transition",
+    "MI_AleppoPine01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine02": {
+   "bornes_cm": {
+    "min": [
+     -522.0,
+     -556.2,
+     -28.8
+    ],
+    "max": [
+     525.0,
+     548.7,
+     1588.6
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine02_Impostor_Transition",
+    "MI_AleppoPine02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine03": {
+   "bornes_cm": {
+    "min": [
+     -282.3,
+     -278.1,
+     -26.8
+    ],
+    "max": [
+     298.9,
+     298.7,
+     730.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine03_Impostor_Transition",
+    "MI_AleppoPine03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine04": {
+   "bornes_cm": {
+    "min": [
+     -485.8,
+     -524.2,
+     -38.0
+    ],
+    "max": [
+     488.3,
+     533.9,
+     1406.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine04_Impostor_Transition",
+    "MI_AleppoPine04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine05": {
+   "bornes_cm": {
+    "min": [
+     -633.6,
+     -516.8,
+     -38.2
+    ],
+    "max": [
+     541.5,
+     599.9,
+     900.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine05_Impostor_Transition",
+    "MI_AleppoPine05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine06": {
+   "bornes_cm": {
+    "min": [
+     -648.3,
+     -585.9,
+     -38.1
+    ],
+    "max": [
+     582.3,
+     652.0,
+     880.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine06_Impostor_Transition",
+    "MI_AleppoPine06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine07": {
+   "bornes_cm": {
+    "min": [
+     -148.8,
+     -151.8,
+     -17.0
+    ],
+    "max": [
+     133.7,
+     156.5,
+     330.7
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine07_Impostor_Transition",
+    "MI_AleppoPine07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine08": {
+   "bornes_cm": {
+    "min": [
+     -97.5,
+     -77.9,
+     -17.0
+    ],
+    "max": [
+     68.2,
+     95.0,
+     294.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine08_Impostor_Transition",
+    "MI_AleppoPine08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine09": {
+   "bornes_cm": {
+    "min": [
+     -399.7,
+     -269.9,
+     -19.7
+    ],
+    "max": [
+     316.9,
+     238.6,
+     664.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine09_Impostor_Transition",
+    "MI_AleppoPine09_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine10": {
+   "bornes_cm": {
+    "min": [
+     -255.2,
+     -293.7,
+     -202.3
+    ],
+    "max": [
+     259.0,
+     243.2,
+     438.7
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_AleppoPine10_Impostor_Transition",
+    "MI_AleppoPine10_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine11": {
+   "bornes_cm": {
+    "min": [
+     -310.0,
+     -249.7,
+     -37.7
+    ],
+    "max": [
+     291.7,
+     331.9,
+     1316.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine11_Impostor_Transition",
+    "MI_AleppoPine11_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine12": {
+   "bornes_cm": {
+    "min": [
+     -16.5,
+     -11.6,
+     -0.3
+    ],
+    "max": [
+     18.0,
+     16.6,
+     25.2
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine12_Impostor_Transition",
+    "MI_AleppoPine12_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine13": {
+   "bornes_cm": {
+    "min": [
+     -31.3,
+     -32.0,
+     -0.6
+    ],
+    "max": [
+     30.8,
+     36.7,
+     55.2
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine13_Impostor_Transition",
+    "MI_AleppoPine13_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    1
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine14": {
+   "bornes_cm": {
+    "min": [
+     -313.0,
+     -285.6,
+     -26.9
+    ],
+    "max": [
+     272.3,
+     266.6,
+     1041.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine14_Impostor_Transition",
+    "MI_AleppoPine14_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine15": {
+   "bornes_cm": {
+    "min": [
+     -348.5,
+     -274.3,
+     -37.7
+    ],
+    "max": [
+     330.3,
+     369.9,
+     1316.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_AleppoPine15_Impostor_Transition",
+    "MI_AleppoPine15_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15BarkMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15LeafMat",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15BarkMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15LeafMatTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15ImpostorTransition",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15Impostor",
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BackdropTrees/SM_BGBlackmaple_01": {
+   "bornes_cm": {
+    "min": [
+     -2.7,
+     -886.0,
+     -147.0
+    ],
+    "max": [
+     2.2,
+     734.9,
+     2694.8
+    ]
+   },
+   "emplacements": [
+    "Blackmaple_01_bg_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BackdropTrees/MM_Backdrop_Inst"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree01": {
+   "bornes_cm": {
+    "min": [
+     -571.7,
+     -626.8,
+     -0.7
+    ],
+    "max": [
+     705.2,
+     601.3,
+     1759.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Baretree01_Impostor_Transition",
+    "MI_Baretree01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree01BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree01LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree01BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree01LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree01ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree01Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree02": {
+   "bornes_cm": {
+    "min": [
+     -518.2,
+     -480.3,
+     -3.1
+    ],
+    "max": [
+     513.8,
+     497.4,
+     2185.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_Baretree02_Impostor_Transition",
+    "MI_Baretree02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree02BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree02LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree02BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree02LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree02ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree02Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree03": {
+   "bornes_cm": {
+    "min": [
+     -676.8,
+     -517.4,
+     -4.0
+    ],
+    "max": [
+     666.1,
+     499.6,
+     1740.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_Baretree03_Impostor_Transition",
+    "MI_Baretree03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree03BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree03Leaf2Mat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree03BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree03Leaf2MatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree03ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree03Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree03Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree04": {
+   "bornes_cm": {
+    "min": [
+     -409.9,
+     -320.9,
+     -4.7
+    ],
+    "max": [
+     676.2,
+     322.5,
+     1529.5
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Baretree04_Impostor_Transition",
+    "MI_Baretree04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree04BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree04LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree04BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree04LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree04ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree04Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree04Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree05": {
+   "bornes_cm": {
+    "min": [
+     -745.5,
+     -713.7,
+     -41.8
+    ],
+    "max": [
+     715.5,
+     802.0,
+     1806.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Baretree05_Impostor_Transition",
+    "MI_Baretree05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree05BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree05LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree05BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree05LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree05ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree05Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree05Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree06": {
+   "bornes_cm": {
+    "min": [
+     -440.9,
+     -425.8,
+     -32.3
+    ],
+    "max": [
+     543.9,
+     578.6,
+     1945.2
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_Baretree06_Impostor_Transition",
+    "MI_Baretree06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree06LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree06BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree06LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree06BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree06ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree06Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree06Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree07": {
+   "bornes_cm": {
+    "min": [
+     -609.1,
+     -804.8,
+     -3.3
+    ],
+    "max": [
+     1010.9,
+     599.3,
+     2353.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Baretree07_Impostor_Transition",
+    "MI_Baretree07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree07BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree07LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree07BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree07LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree07ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree07Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree07Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree08": {
+   "bornes_cm": {
+    "min": [
+     -583.4,
+     -614.0,
+     -2.3
+    ],
+    "max": [
+     636.7,
+     556.3,
+     2281.3
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_Baretree08_Impostor_Transition",
+    "MI_Baretree08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree08LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree08BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree08LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree08BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree08ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree08Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree08Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree09": {
+   "bornes_cm": {
+    "min": [
+     -842.0,
+     -985.6,
+     -3.1
+    ],
+    "max": [
+     772.8,
+     849.4,
+     2313.1
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_Baretree09_Impostor_Transition",
+    "MI_Baretree09_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree09LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree09BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree09LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree09BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree09ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree09Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree09Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree10": {
+   "bornes_cm": {
+    "min": [
+     -347.8,
+     -518.6,
+     -4.6
+    ],
+    "max": [
+     425.0,
+     538.1,
+     673.3
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_Baretree10_Impostor_Transition",
+    "MI_Baretree10_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree10LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree10BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree10LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree10BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree10ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree10Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree10Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree11": {
+   "bornes_cm": {
+    "min": [
+     -423.0,
+     -380.1,
+     -95.5
+    ],
+    "max": [
+     387.5,
+     441.8,
+     2676.2
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_Baretree11_Impostor_Transition",
+    "MI_Baretree11_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree11LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree11BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree11LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree11BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree11ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree11Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree11Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Baretree/SM_Baretree13": {
+   "bornes_cm": {
+    "min": [
+     -898.8,
+     -1009.4,
+     -30.9
+    ],
+    "max": [
+     634.7,
+     897.9,
+     2147.2
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_Baretree13_Impostor_Transition",
+    "MI_Baretree13_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree13LeafMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree13BarkMat",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree13LeafMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree13BarkMatTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree13ImpostorTransition",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree13Impostor",
+    "/Game/Foliage/Trees/Baretree/MI_Baretree13Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BaretreeB/SM_BaretreeB01": {
+   "bornes_cm": {
+    "min": [
+     -742.9,
+     -468.0,
+     -13.9
+    ],
+    "max": [
+     600.6,
+     423.7,
+     2370.5
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BaretreeB01_Impostor_Transition",
+    "MI_BaretreeB01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01BarkMat",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01LeafMat",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01LeafMatTransition",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01Impostor",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BaretreeB/SM_BaretreeB02": {
+   "bornes_cm": {
+    "min": [
+     -303.1,
+     -272.6,
+     -13.8
+    ],
+    "max": [
+     276.3,
+     300.5,
+     1195.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_BaretreeB02_Impostor_Transition",
+    "MI_BaretreeB02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02BarkMat",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02LeafMat",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02LeafMatTransition",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02Impostor",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BaretreeB/SM_BaretreeB03": {
+   "bornes_cm": {
+    "min": [
+     -157.0,
+     -118.5,
+     -14.1
+    ],
+    "max": [
+     111.6,
+     149.0,
+     1136.6
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_BaretreeB03_Impostor_Transition",
+    "MI_BaretreeB03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03BarkMat",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03LeafMat",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03LeafMatTransition",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03Impostor",
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BaretreeCreeper/SM_BaretreeCreeper01": {
+   "bornes_cm": {
+    "min": [
+     -509.1,
+     -468.6,
+     -81.2
+    ],
+    "max": [
+     421.2,
+     389.2,
+     2146.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "creeper_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "creeper_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BaretreeCreeper01_Impostor_Transition",
+    "MI_BaretreeCreeper01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01BarkMat",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01CreeperMat",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01LeafMat",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01CreeperMatTransition",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01LeafMatTransition",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01Impostor",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BaretreeCreeper/SM_BaretreeCreeper02": {
+   "bornes_cm": {
+    "min": [
+     -440.9,
+     -425.8,
+     -115.5
+    ],
+    "max": [
+     543.9,
+     578.6,
+     1945.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "creeper_2_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "creeper_2_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_BaretreeCreeper02_Impostor_Transition",
+    "MI_BaretreeCreeper02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02BarkMat",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Creeper2Mat",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Leaf2Mat",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Creeper2MatTransition",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Leaf2MatTransition",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Impostor",
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BaretreeCut/SM_BaretreeCut01": {
+   "bornes_cm": {
+    "min": [
+     -518.6,
+     -279.6,
+     -48.6
+    ],
+    "max": [
+     294.7,
+     364.8,
+     1456.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "bark_Mat_Transition",
+    "MI_BaretreeCut01_Impostor_Transition",
+    "MI_BaretreeCut01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut01BarkMat",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut01BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut01ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut01Impostor",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BaretreeCut/SM_BaretreeCut02": {
+   "bornes_cm": {
+    "min": [
+     -153.0,
+     -153.1,
+     -48.6
+    ],
+    "max": [
+     104.3,
+     145.5,
+     1001.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "cap_Mat",
+    "bark_Mat_Transition",
+    "cap_Mat_Transition",
+    "MI_BaretreeCut02_Impostor_Transition",
+    "MI_BaretreeCut02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02BarkMat",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02CapMat",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02CapMatTransition",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02Impostor",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BaretreeCut/SM_BaretreeCut03": {
+   "bornes_cm": {
+    "min": [
+     -116.6,
+     -153.1,
+     -48.6
+    ],
+    "max": [
+     104.3,
+     91.9,
+     883.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "cap_Mat",
+    "bark_Mat_Transition",
+    "cap_Mat_Transition",
+    "MI_BaretreeCut03_Impostor_Transition",
+    "MI_BaretreeCut03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03BarkMat",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03CapMat",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03CapMatTransition",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03Impostor",
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BaretreeWhite/SM_BaretreeWhite01": {
+   "bornes_cm": {
+    "min": [
+     -571.7,
+     -626.8,
+     -0.7
+    ],
+    "max": [
+     705.2,
+     601.3,
+     1759.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BaretreeWhite01_Impostor_Transition",
+    "MI_BaretreeWhite01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01BarkMat",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01LeafMat",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01BarkMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01LeafMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01Impostor",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BaretreeWhite/SM_BaretreeWhite02": {
+   "bornes_cm": {
+    "min": [
+     -518.2,
+     -480.3,
+     -3.1
+    ],
+    "max": [
+     513.8,
+     497.4,
+     2185.4
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_BaretreeWhite02_Impostor_Transition",
+    "MI_BaretreeWhite02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02LeafMat",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02Bark2Mat",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02LeafMatTransition",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02Bark2MatTransition",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02ImpostorTransition",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02Impostor",
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BeechBare/SM_BeechBare01": {
+   "bornes_cm": {
+    "min": [
+     -634.2,
+     -584.2,
+     -23.4
+    ],
+    "max": [
+     667.4,
+     577.2,
+     1541.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BeechBare01_Impostor_Transition",
+    "MI_BeechBare01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare01BarkMat",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare01LeafMat",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare01BarkMatTransition",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare01LeafMatTransition",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare01ImpostorTransition",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare01Impostor",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BeechBare/SM_BeechBare02": {
+   "bornes_cm": {
+    "min": [
+     -182.8,
+     -204.6,
+     -25.0
+    ],
+    "max": [
+     165.5,
+     143.6,
+     600.1
+    ]
+   },
+   "emplacements": [
+    "bark_2_Mat",
+    "leaf_2_Mat",
+    "bark_2_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_BeechBare02_Impostor_Transition",
+    "MI_BeechBare02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare02BarkMat",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare02LeafMat",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare02BarkMatTransition",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare02LeafMatTransition",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare02ImpostorTransition",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare02Impostor",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare02Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BeechBare/SM_BeechBare03": {
+   "bornes_cm": {
+    "min": [
+     -199.1,
+     -334.3,
+     -114.7
+    ],
+    "max": [
+     165.5,
+     143.6,
+     600.1
+    ]
+   },
+   "emplacements": [
+    "bark_2_Mat",
+    "leaf_2_Mat",
+    "bark_2_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_BeechBare03_Impostor_Transition",
+    "MI_BeechBare03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare03BarkMat",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare03LeafMat",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare03BarkMatTransition",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare03LeafMatTransition",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare03ImpostorTransition",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare03Impostor",
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare03Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Blackmaple/SM_Blackmaple01": {
+   "bornes_cm": {
+    "min": [
+     -516.2,
+     -550.3,
+     -1.8
+    ],
+    "max": [
+     708.0,
+     648.1,
+     1965.7
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Blackmaple01_Impostor_Transition",
+    "MI_Blackmaple01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01BarkMat",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01LeafMat",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01BarkMatTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01LeafMatTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01ImpostorTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01Impostor",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Blackmaple/SM_Blackmaple02": {
+   "bornes_cm": {
+    "min": [
+     -569.5,
+     -516.6,
+     -18.3
+    ],
+    "max": [
+     624.7,
+     661.8,
+     1286.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Blackmaple02_Impostor_Transition",
+    "MI_Blackmaple02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02BarkMat",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02LeafMat",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02BarkMatTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02LeafMatTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02ImpostorTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02Impostor",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Blackmaple/SM_Blackmaple03": {
+   "bornes_cm": {
+    "min": [
+     -746.9,
+     -701.1,
+     -18.5
+    ],
+    "max": [
+     657.9,
+     687.2,
+     1314.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Blackmaple03_Impostor_Transition",
+    "MI_Blackmaple03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03BarkMat",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03LeafMat",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03BarkMatTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03LeafMatTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03ImpostorTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03Impostor",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Blackmaple/SM_Blackmaple04": {
+   "bornes_cm": {
+    "min": [
+     -22.7,
+     -21.4,
+     -1.2
+    ],
+    "max": [
+     20.6,
+     19.3,
+     87.2
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple04LeafMat"
+   ],
+   "fondu_camera": [
+    0
+   ]
+  },
+  "/Game/Foliage/Trees/Blackmaple/SM_Blackmaple06": {
+   "bornes_cm": {
+    "min": [
+     -870.8,
+     -727.1,
+     -0.1
+    ],
+    "max": [
+     982.4,
+     993.8,
+     2205.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Blackmaple06_Impostor_Transition",
+    "MI_Blackmaple06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06BarkMat",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06LeafMat",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06BarkMatTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06LeafMatTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06ImpostorTransition",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06Impostor",
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo01": {
+   "bornes_cm": {
+    "min": [
+     -516.2,
+     -550.3,
+     -1.8
+    ],
+    "max": [
+     708.0,
+     648.1,
+     1965.7
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackmapleMonteCarlo01_Impostor_Transition",
+    "MI_BlackmapleMonteCarlo01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01BarkMat",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01LeafMat",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01BarkMatTransition",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01LeafMatTransition",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01ImpostorTransition",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01Impostor",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo02": {
+   "bornes_cm": {
+    "min": [
+     -569.5,
+     -516.6,
+     -18.3
+    ],
+    "max": [
+     624.7,
+     661.8,
+     1286.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackmapleMonteCarlo02_Impostor_Transition",
+    "MI_BlackmapleMonteCarlo02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02BarkMat",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02LeafMat",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02BarkMatTransition",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02LeafMatTransition",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02ImpostorTransition",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02Impostor",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo03": {
+   "bornes_cm": {
+    "min": [
+     -746.9,
+     -701.1,
+     -18.5
+    ],
+    "max": [
+     657.9,
+     687.2,
+     1314.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackmapleMonteCarlo03_Impostor_Transition",
+    "MI_BlackmapleMonteCarlo03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03BarkMat",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03LeafMat",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03BarkMatTransition",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03LeafMatTransition",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03ImpostorTransition",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03Impostor",
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Blackpine/SM_Blackpine01": {
+   "bornes_cm": {
+    "min": [
+     -404.7,
+     -371.6,
+     -14.3
+    ],
+    "max": [
+     384.4,
+     437.5,
+     1969.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Blackpine01_Impostor_Transition",
+    "MI_Blackpine01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine01BarkMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine01LeafMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine01BarkMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine01LeafMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine01ImpostorTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine01Impostor",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Blackpine/SM_Blackpine02": {
+   "bornes_cm": {
+    "min": [
+     -386.3,
+     -413.8,
+     -14.2
+    ],
+    "max": [
+     438.2,
+     438.7,
+     1883.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_Blackpine02_Impostor_Transition",
+    "MI_Blackpine02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine02BarkMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine02LeafMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine02BarkMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine02LeafMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine02ImpostorTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine02Impostor",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine02Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Blackpine/SM_Blackpine03": {
+   "bornes_cm": {
+    "min": [
+     -501.4,
+     -464.7,
+     -9.3
+    ],
+    "max": [
+     411.0,
+     472.6,
+     1538.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_Blackpine03_Impostor_Transition",
+    "MI_Blackpine03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine03BarkMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine03LeafMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine03BarkMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine03LeafMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine03ImpostorTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine03Impostor",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine03Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Blackpine/SM_Blackpine04": {
+   "bornes_cm": {
+    "min": [
+     -261.1,
+     -252.0,
+     -29.6
+    ],
+    "max": [
+     353.7,
+     368.1,
+     874.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Blackpine04_Impostor_Transition",
+    "MI_Blackpine04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine04BarkMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine04LeafMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine04BarkMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine04LeafMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine04ImpostorTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine04Impostor",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine04Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Blackpine/SM_Blackpine05": {
+   "bornes_cm": {
+    "min": [
+     -415.3,
+     -317.4,
+     -24.1
+    ],
+    "max": [
+     301.5,
+     401.7,
+     701.9
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Blackpine05_Impostor_Transition",
+    "MI_Blackpine05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine05BarkMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine05LeafMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine05BarkMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine05LeafMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine05ImpostorTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine05Impostor",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine05Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Blackpine/SM_Blackpine06": {
+   "bornes_cm": {
+    "min": [
+     -377.3,
+     -345.8,
+     -14.3
+    ],
+    "max": [
+     337.2,
+     407.3,
+     1844.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Blackpine06_Impostor_Transition",
+    "MI_Blackpine06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine06BarkMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine06LeafMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine06BarkMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine06LeafMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine06ImpostorTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine06Impostor",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine06Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Blackpine/SM_Blackpine07": {
+   "bornes_cm": {
+    "min": [
+     -123.5,
+     -84.3,
+     -2.0
+    ],
+    "max": [
+     88.3,
+     105.5,
+     201.8
+    ]
+   },
+   "emplacements": [
+    "leaf_3_Mat",
+    "bark_2_Mat",
+    "leaf_3_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_Blackpine07_Impostor_Transition",
+    "MI_Blackpine07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine07LeafMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine07BarkMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine07LeafMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine07BarkMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine07ImpostorTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine07Impostor",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine07Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Blackpine/SM_Blackpine08": {
+   "bornes_cm": {
+    "min": [
+     -116.6,
+     -151.9,
+     -3.1
+    ],
+    "max": [
+     133.3,
+     95.2,
+     286.1
+    ]
+   },
+   "emplacements": [
+    "leaf_3_Mat",
+    "bark_2_Mat",
+    "leaf_3_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_Blackpine08_Impostor_Transition",
+    "MI_Blackpine08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine08LeafMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine08BarkMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine08LeafMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine08BarkMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine08ImpostorTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine08Impostor",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine08Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Blackpine/SM_Blackpine09": {
+   "bornes_cm": {
+    "min": [
+     -300.3,
+     -242.5,
+     -14.3
+    ],
+    "max": [
+     225.3,
+     297.0,
+     1874.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Blackpine09_Impostor_Transition",
+    "MI_Blackpine09_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine09BarkMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine09LeafMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine09BarkMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine09LeafMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine09ImpostorTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine09Impostor",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine09Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Blackpine/SM_Blackpine10": {
+   "bornes_cm": {
+    "min": [
+     -294.5,
+     -226.5,
+     -14.3
+    ],
+    "max": [
+     209.8,
+     261.7,
+     2261.7
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Blackpine10_Impostor_Transition",
+    "MI_Blackpine10_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine10BarkMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine10LeafMat",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine10BarkMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine10LeafMatTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine10ImpostorTransition",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine10Impostor",
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine10Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo01": {
+   "bornes_cm": {
+    "min": [
+     -404.7,
+     -371.6,
+     -14.3
+    ],
+    "max": [
+     384.4,
+     437.5,
+     1969.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackpineMonteCarlo01_Impostor_Transition",
+    "MI_BlackpineMonteCarlo01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo02": {
+   "bornes_cm": {
+    "min": [
+     -388.4,
+     -404.1,
+     -14.2
+    ],
+    "max": [
+     430.1,
+     434.4,
+     1883.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_BlackpineMonteCarlo02_Impostor_Transition",
+    "MI_BlackpineMonteCarlo02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo03": {
+   "bornes_cm": {
+    "min": [
+     -501.4,
+     -464.7,
+     -9.3
+    ],
+    "max": [
+     411.0,
+     472.6,
+     1538.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_BlackpineMonteCarlo03_Impostor_Transition",
+    "MI_BlackpineMonteCarlo03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo04": {
+   "bornes_cm": {
+    "min": [
+     -228.3,
+     -251.9,
+     -4.1
+    ],
+    "max": [
+     386.5,
+     368.1,
+     899.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_3_Mat",
+    "bark_Mat_Transition",
+    "leaf_3_Mat_Transition",
+    "MI_BlackpineMonteCarlo04_Impostor_Transition",
+    "MI_BlackpineMonteCarlo04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo05": {
+   "bornes_cm": {
+    "min": [
+     -415.3,
+     -317.4,
+     -3.9
+    ],
+    "max": [
+     301.5,
+     401.7,
+     722.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_3_Mat",
+    "bark_Mat_Transition",
+    "leaf_3_Mat_Transition",
+    "MI_BlackpineMonteCarlo05_Impostor_Transition",
+    "MI_BlackpineMonteCarlo05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo06": {
+   "bornes_cm": {
+    "min": [
+     -377.3,
+     -345.8,
+     -14.3
+    ],
+    "max": [
+     337.2,
+     407.3,
+     1844.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackpineMonteCarlo06_Impostor_Transition",
+    "MI_BlackpineMonteCarlo06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo07": {
+   "bornes_cm": {
+    "min": [
+     -123.5,
+     -84.3,
+     -2.0
+    ],
+    "max": [
+     88.3,
+     105.5,
+     201.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_3_Mat",
+    "bark_Mat_Transition",
+    "leaf_3_Mat_Transition",
+    "MI_BlackpineMonteCarlo07_Impostor_Transition",
+    "MI_BlackpineMonteCarlo07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo08": {
+   "bornes_cm": {
+    "min": [
+     -116.6,
+     -151.9,
+     -3.1
+    ],
+    "max": [
+     133.3,
+     95.2,
+     286.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_3_Mat",
+    "bark_Mat_Transition",
+    "leaf_3_Mat_Transition",
+    "MI_BlackpineMonteCarlo08_Impostor_Transition",
+    "MI_BlackpineMonteCarlo08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo09": {
+   "bornes_cm": {
+    "min": [
+     -300.3,
+     -242.5,
+     -14.3
+    ],
+    "max": [
+     225.3,
+     297.0,
+     1874.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_BlackpineMonteCarlo09_Impostor_Transition",
+    "MI_BlackpineMonteCarlo09_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo11": {
+   "bornes_cm": {
+    "min": [
+     -117.8,
+     -109.8,
+     -10.7
+    ],
+    "max": [
+     116.0,
+     127.8,
+     392.3
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_BlackpineMonteCarlo11_Impostor_Transition",
+    "MI_BlackpineMonteCarlo11_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo12": {
+   "bornes_cm": {
+    "min": [
+     -451.1,
+     -509.8,
+     -41.4
+    ],
+    "max": [
+     470.0,
+     469.5,
+     1533.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_BlackpineMonteCarlo12_Impostor_Transition",
+    "MI_BlackpineMonteCarlo12_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12BarkMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12LeafMat",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12BarkMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12LeafMatTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12ImpostorTransition",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12Impostor",
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Boxthorn/SM_Boxthorn01": {
+   "bornes_cm": {
+    "min": [
+     -196.0,
+     -192.4,
+     -49.6
+    ],
+    "max": [
+     189.2,
+     193.3,
+     348.1
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_Boxthorn01_Impostor_Transition",
+    "MI_Boxthorn01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01BarkMat",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01LeafMat",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01BarkMatTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01LeafMatTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01ImpostorTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01Impostor",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Boxthorn/SM_Boxthorn02": {
+   "bornes_cm": {
+    "min": [
+     -254.2,
+     -176.8,
+     -29.5
+    ],
+    "max": [
+     276.7,
+     245.2,
+     541.1
+    ]
+   },
+   "emplacements": [
+    "Leaf_Mat",
+    "Bark_2_Mat",
+    "Leaf_Mat_Transition",
+    "Bark_2_Mat_Transition",
+    "MI_Boxthorn02_Impostor_Transition",
+    "MI_Boxthorn02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02LeafMat",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02BarkMat",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02LeafMatTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02BarkMatTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02ImpostorTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02Impostor",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/Boxthorn/SM_Boxthorn03": {
+   "bornes_cm": {
+    "min": [
+     -417.7,
+     -389.1,
+     -57.6
+    ],
+    "max": [
+     393.5,
+     433.5,
+     422.8
+    ]
+   },
+   "emplacements": [
+    "Leaf_Mat",
+    "Bark_3_Mat",
+    "Leaf_Mat_Transition",
+    "Bark_3_Mat_Transition",
+    "MI_Boxthorn03_Impostor_Transition",
+    "MI_Boxthorn03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03LeafMat",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03BarkMat",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03LeafMatTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03BarkMatTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03ImpostorTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03Impostor",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/Boxthorn/SM_Boxthorn04": {
+   "bornes_cm": {
+    "min": [
+     -16.7,
+     -17.9,
+     -2.4
+    ],
+    "max": [
+     14.2,
+     16.9,
+     26.7
+    ]
+   },
+   "emplacements": [
+    "Leaf_Mat",
+    "Leaf_Mat_Transition",
+    "MI_Boxthorn04_Impostor_Transition",
+    "MI_Boxthorn04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04LeafMat",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04LeafMatTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04ImpostorTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04Impostor",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Boxthorn/SM_Boxthorn05": {
+   "bornes_cm": {
+    "min": [
+     -533.9,
+     -558.8,
+     -38.0
+    ],
+    "max": [
+     547.8,
+     571.8,
+     1184.0
+    ]
+   },
+   "emplacements": [
+    "ash_leaf_Mat",
+    "ash_bark_Mat",
+    "ash_leaf_Mat_Transition",
+    "ash_bark_Mat_Transition",
+    "MI_Boxthorn05_Impostor_Transition",
+    "MI_Boxthorn05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05BarkMat",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05LeafMat",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05BarkMatTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05LeafMatTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05ImpostorTransition",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05Impostor",
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Cypress/SM_Cypress01": {
+   "bornes_cm": {
+    "min": [
+     -76.0,
+     -79.8,
+     -0.3
+    ],
+    "max": [
+     80.2,
+     77.2,
+     475.5
+    ]
+   },
+   "emplacements": [
+    "T_LarchBark_01_BC_Mat",
+    "cypress_leaf_Mat",
+    "T_LarchBark_01_BC_Mat_Transition",
+    "cypress_leaf_Mat_Transition",
+    "MI_Cypress01_Impostor_Transition",
+    "MI_Cypress01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress01TLarchBark01BCMat",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress01LeafMat",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress01TLarchBark01BCMatTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress01LeafMatTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress01ImpostorTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress01Impostor",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Cypress/SM_Cypress02": {
+   "bornes_cm": {
+    "min": [
+     -76.6,
+     -75.8,
+     -0.2
+    ],
+    "max": [
+     83.9,
+     82.8,
+     773.1
+    ]
+   },
+   "emplacements": [
+    "T_LarchBark_01_BC_Mat",
+    "cypress_leaf_Mat",
+    "T_LarchBark_01_BC_Mat_Transition",
+    "cypress_leaf_Mat_Transition",
+    "MI_Cypress02_Impostor_Transition",
+    "MI_Cypress02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress02TLarchBark01BCMat",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress02LeafMat",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress02TLarchBark01BCMatTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress02LeafMatTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress02ImpostorTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress02Impostor",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Cypress/SM_Cypress03": {
+   "bornes_cm": {
+    "min": [
+     -195.6,
+     -195.3,
+     -8.5
+    ],
+    "max": [
+     175.6,
+     202.0,
+     526.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Cypress03_Impostor_Transition",
+    "MI_Cypress03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress03BarkMat",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress03LeafMat",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress03BarkMatTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress03LeafMatTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress03ImpostorTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress03Impostor",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress03Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Cypress/SM_Cypress04": {
+   "bornes_cm": {
+    "min": [
+     -228.8,
+     -226.5,
+     -12.1
+    ],
+    "max": [
+     189.6,
+     254.6,
+     607.6
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_2_Mat",
+    "bark_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_Cypress04_Impostor_Transition",
+    "MI_Cypress04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress04BarkMat",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress04Leaf2Mat",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress04BarkMatTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress04Leaf2MatTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress04ImpostorTransition",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress04Impostor",
+    "/Game/Foliage/Trees/Cypress/MI_Cypress04Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/CypressHedge/SM_CypressHedge01": {
+   "bornes_cm": {
+    "min": [
+     -122.6,
+     -182.7,
+     -20.6
+    ],
+    "max": [
+     373.8,
+     162.3,
+     127.9
+    ]
+   },
+   "emplacements": [
+    "T_Hedge_01_BC_Mat",
+    "T_Hedge_01_BC_Mat_Transition",
+    "MI_CypressHedge01_Impostor_Transition",
+    "MI_CypressHedge01_Impostor"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/CypressHedge/MI_CypressHedge01THedge01BCMat",
+    "/Game/Foliage/Trees/CypressHedge/MI_CypressHedge01THedge01BCMatTransition",
+    "/Game/Foliage/Trees/CypressHedge/MI_CypressHedge01ImpostorTransition",
+    "/Game/Foliage/Trees/CypressHedge/MI_CypressHedge01Impostor"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/CypressWildMonteCarlo/SM_CypressWildMonteCarlo04": {
+   "bornes_cm": {
+    "min": [
+     -384.2,
+     -394.6,
+     -8.3
+    ],
+    "max": [
+     393.6,
+     402.2,
+     1824.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_CypressWildMonteCarlo04_Impostor_Transition",
+    "MI_CypressWildMonteCarlo04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04BarkMat",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04LeafMat",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04BarkMatTransition",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04LeafMatTransition",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04ImpostorTransition",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04Impostor",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/CypressWildMonteCarlo/SM_CypressWildMonteCarlo05": {
+   "bornes_cm": {
+    "min": [
+     -239.7,
+     -281.1,
+     -46.3
+    ],
+    "max": [
+     253.6,
+     210.8,
+     485.6
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_CypressWildMonteCarlo05_Impostor_Transition",
+    "MI_CypressWildMonteCarlo05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05LeafMat",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05BarkMat",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05LeafMatTransition",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05BarkMatTransition",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05ImpostorTransition",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05Impostor",
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/Fig/SM_Fig01": {
+   "bornes_cm": {
+    "min": [
+     -510.3,
+     -458.5,
+     -9.1
+    ],
+    "max": [
+     486.2,
+     400.4,
+     894.8
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_Fig01_Impostor_Transition",
+    "MI_Fig01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Fig/MI_Fig01BarkMat",
+    "/Game/Foliage/Trees/Fig/MI_Fig01LeafMat",
+    "/Game/Foliage/Trees/Fig/MI_Fig01BarkMatTransition",
+    "/Game/Foliage/Trees/Fig/MI_Fig01LeafMatTransition",
+    "/Game/Foliage/Trees/Fig/MI_Fig01ImpostorTransition",
+    "/Game/Foliage/Trees/Fig/MI_Fig01Impostor",
+    "/Game/Foliage/Trees/Fig/MI_Fig01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Fig/SM_Fig02": {
+   "bornes_cm": {
+    "min": [
+     -440.8,
+     -442.2,
+     -0.5
+    ],
+    "max": [
+     462.5,
+     460.9,
+     854.4
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_Fig02_Impostor_Transition",
+    "MI_Fig02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Fig/MI_Fig02BarkMat",
+    "/Game/Foliage/Trees/Fig/MI_Fig02LeafMat",
+    "/Game/Foliage/Trees/Fig/MI_Fig02BarkMatTransition",
+    "/Game/Foliage/Trees/Fig/MI_Fig02LeafMatTransition",
+    "/Game/Foliage/Trees/Fig/MI_Fig02ImpostorTransition",
+    "/Game/Foliage/Trees/Fig/MI_Fig02Impostor",
+    "/Game/Foliage/Trees/Fig/MI_Fig02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Hedge/SM_Hedge01": {
+   "bornes_cm": {
+    "min": [
+     -46.9,
+     -271.6,
+     -13.3
+    ],
+    "max": [
+     47.1,
+     271.8,
+     82.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "Leaf_Mat",
+    "bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_Hedge01_Impostor_Transition",
+    "MI_Hedge01_Impostor"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge01BarkMat",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge01LeafMat",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge01BarkMatTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge01LeafMatTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge01ImpostorTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge01Impostor"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Hedge/SM_Hedge02": {
+   "bornes_cm": {
+    "min": [
+     -38.9,
+     -347.4,
+     -8.5
+    ],
+    "max": [
+     43.8,
+     331.2,
+     206.1
+    ]
+   },
+   "emplacements": [
+    "MI_Hedge02LeafMat",
+    "MI_Hedge02LeafMat_Transition",
+    "MI_Hedge02_Impostor_Transition",
+    "MI_Hedge02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge02LeafMat",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge02LeafMatTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge02ImpostorTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge02Impostor",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Hedge/SM_Hedge06": {
+   "bornes_cm": {
+    "min": [
+     -157.7,
+     -284.8,
+     -22.2
+    ],
+    "max": [
+     305.6,
+     260.6,
+     110.0
+    ]
+   },
+   "emplacements": [
+    "T_Hedge_01_BC_Mat",
+    "T_Hedge_01_BC_Mat_Transition",
+    "MI_Hedge06_Impostor_Transition",
+    "MI_Hedge06_Impostor"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge06T01BCMat",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge06T01BCMatTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge06ImpostorTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge06Impostor"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Hedge/SM_Hedge07": {
+   "bornes_cm": {
+    "min": [
+     -250.4,
+     -117.0,
+     -105.0
+    ],
+    "max": [
+     209.5,
+     33.2,
+     76.7
+    ]
+   },
+   "emplacements": [
+    "Leaf_Mat",
+    "Leaf_Mat_Transition",
+    "MI_Hedge07_Impostor_Transition",
+    "MI_Hedge07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge07LeafMat",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge07LeafMatTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge07ImpostorTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge07Impostor",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge07Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Hedge/SM_Hedge08": {
+   "bornes_cm": {
+    "min": [
+     -274.6,
+     -122.0,
+     -29.8
+    ],
+    "max": [
+     286.5,
+     242.2,
+     107.5
+    ]
+   },
+   "emplacements": [
+    "Leaf_Mat",
+    "Leaf_Mat_Transition",
+    "MI_Hedge08_Impostor_Transition",
+    "MI_Hedge08_Impostor"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge08LeafMat",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge08LeafMatTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge08ImpostorTransition",
+    "/Game/Foliage/Trees/Hedge/MI_Hedge08Impostor"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Larch/SM_Larch01": {
+   "bornes_cm": {
+    "min": [
+     -595.0,
+     -590.4,
+     -34.2
+    ],
+    "max": [
+     626.9,
+     601.4,
+     2043.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Larch01_Impostor_Transition",
+    "MI_Larch01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Larch/MI_Larch01BarkMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch01LeafMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch01BarkMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch01LeafMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch01ImpostorTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch01Impostor",
+    "/Game/Foliage/Trees/Larch/MI_Larch01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Larch/SM_Larch02": {
+   "bornes_cm": {
+    "min": [
+     -375.2,
+     -374.0,
+     -8.7
+    ],
+    "max": [
+     370.2,
+     381.8,
+     1884.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Larch02_Impostor_Transition",
+    "MI_Larch02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Larch/MI_Larch02BarkMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch02LeafMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch02BarkMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch02LeafMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch02ImpostorTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch02Impostor",
+    "/Game/Foliage/Trees/Larch/MI_Larch02Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Larch/SM_Larch03": {
+   "bornes_cm": {
+    "min": [
+     -77.2,
+     -88.2,
+     -10.7
+    ],
+    "max": [
+     88.1,
+     87.8,
+     214.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Larch03_Impostor_Transition",
+    "MI_Larch03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Larch/MI_Larch03BarkMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch03LeafMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch03BarkMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch03LeafMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch03ImpostorTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch03Impostor",
+    "/Game/Foliage/Trees/Larch/MI_Larch03Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Larch/SM_Larch04": {
+   "bornes_cm": {
+    "min": [
+     -143.8,
+     -159.8,
+     -0.1
+    ],
+    "max": [
+     134.3,
+     144.3,
+     348.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Larch04_Impostor_Transition",
+    "MI_Larch04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Larch/MI_Larch04BarkMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch04LeafMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch04BarkMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch04LeafMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch04ImpostorTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch04Impostor",
+    "/Game/Foliage/Trees/Larch/MI_Larch04Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Larch/SM_Larch05": {
+   "bornes_cm": {
+    "min": [
+     -418.0,
+     -427.4,
+     -8.7
+    ],
+    "max": [
+     381.5,
+     407.8,
+     2087.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Larch05_Impostor_Transition",
+    "MI_Larch05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Larch/MI_Larch05BarkMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch05LeafMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch05BarkMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch05LeafMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch05ImpostorTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch05Impostor",
+    "/Game/Foliage/Trees/Larch/MI_Larch05Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Larch/SM_Larch06": {
+   "bornes_cm": {
+    "min": [
+     -433.2,
+     -400.6,
+     -8.7
+    ],
+    "max": [
+     464.1,
+     416.7,
+     2054.5
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Larch06_Impostor_Transition",
+    "MI_Larch06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Larch/MI_Larch06BarkMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch06LeafMat",
+    "/Game/Foliage/Trees/Larch/MI_Larch06BarkMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch06LeafMatTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch06ImpostorTransition",
+    "/Game/Foliage/Trees/Larch/MI_Larch06Impostor",
+    "/Game/Foliage/Trees/Larch/MI_Larch06Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/LarchBare/SM_LarchBare01": {
+   "bornes_cm": {
+    "min": [
+     -380.7,
+     -423.7,
+     -8.8
+    ],
+    "max": [
+     424.6,
+     410.2,
+     2049.7
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_LarchBare01_Impostor_Transition",
+    "MI_LarchBare01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare01BarkMat",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare01LeafMat",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare01BarkMatTransition",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare01LeafMatTransition",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare01ImpostorTransition",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare01Impostor",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/LarchBare/SM_LarchBare02": {
+   "bornes_cm": {
+    "min": [
+     -313.5,
+     -328.2,
+     -8.7
+    ],
+    "max": [
+     349.5,
+     312.9,
+     2080.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_LarchBare02_Impostor_Transition",
+    "MI_LarchBare02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare02BarkMat",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare02LeafMat",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare02BarkMatTransition",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare02LeafMatTransition",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare02ImpostorTransition",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare02Impostor",
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/LarchWales/SM_LarchWales01": {
+   "bornes_cm": {
+    "min": [
+     -595.0,
+     -590.4,
+     -34.2
+    ],
+    "max": [
+     626.9,
+     601.4,
+     2043.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_LarchWales01_Impostor_Transition",
+    "MI_LarchWales01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/LarchWales/MI_LarchWales01BarkMat",
+    "/Game/Foliage/Trees/LarchWales/MI_LarchWales01LeafMat",
+    "/Game/Foliage/Trees/LarchWales/MI_LarchWales01BarkMatTransition",
+    "/Game/Foliage/Trees/LarchWales/MI_LarchWales01LeafMatTransition",
+    "/Game/Foliage/Trees/LarchWales/MI_LarchWales01ImpostorTransition",
+    "/Game/Foliage/Trees/LarchWales/MI_LarchWales01Impostor",
+    "/Game/Foliage/Trees/LarchWales/MI_LarchWales01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Olivetree/SM_Olivetree01": {
+   "bornes_cm": {
+    "min": [
+     -792.6,
+     -747.7,
+     -40.9
+    ],
+    "max": [
+     623.8,
+     818.3,
+     1242.7
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Oliveleaf_Mat",
+    "Bark_Mat_Transition",
+    "Oliveleaf_Mat_Transition",
+    "MI_Olivetree01_Impostor_Transition",
+    "MI_Olivetree01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree01BarkMat",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree01OliveleafMat",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree01BarkMatTransition",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree01OliveleafMatTransition",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree01ImpostorTransition",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree01Impostor",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Olivetree/SM_Olivetree02": {
+   "bornes_cm": {
+    "min": [
+     -543.9,
+     -925.2,
+     -30.8
+    ],
+    "max": [
+     751.3,
+     857.2,
+     1220.1
+    ]
+   },
+   "emplacements": [
+    "Oliveleaf_Mat",
+    "Bark_2_Mat",
+    "Oliveleaf_Mat_Transition",
+    "Bark_2_Mat_Transition",
+    "MI_Olivetree02_Impostor_Transition",
+    "MI_Olivetree02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree02OliveleafMat",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree02BarkMat",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree02OliveleafMatTransition",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree02BarkMatTransition",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree02ImpostorTransition",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree02Impostor",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree02Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/Olivetree/SM_Olivetree03": {
+   "bornes_cm": {
+    "min": [
+     -453.7,
+     -470.7,
+     -40.4
+    ],
+    "max": [
+     542.0,
+     479.8,
+     969.9
+    ]
+   },
+   "emplacements": [
+    "Oliveleaf_Mat",
+    "Bark_2_Mat",
+    "Oliveleaf_Mat_Transition",
+    "Bark_2_Mat_Transition",
+    "MI_Olivetree03_Impostor_Transition",
+    "MI_Olivetree03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree03OliveleafMat",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree03BarkMat",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree03OliveleafMatTransition",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree03BarkMatTransition",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree03ImpostorTransition",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree03Impostor",
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree03Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch01": {
+   "bornes_cm": {
+    "min": [
+     -570.8,
+     -479.2,
+     -1.4
+    ],
+    "max": [
+     492.1,
+     529.4,
+     1815.4
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Silverbirch01_Impostor_Transition",
+    "MI_Silverbirch01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch02": {
+   "bornes_cm": {
+    "min": [
+     -829.1,
+     -793.2,
+     -38.4
+    ],
+    "max": [
+     753.2,
+     861.8,
+     1820.9
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Silverbirch02_Impostor_Transition",
+    "MI_Silverbirch02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch03": {
+   "bornes_cm": {
+    "min": [
+     -506.4,
+     -482.6,
+     -1.8
+    ],
+    "max": [
+     603.6,
+     569.6,
+     1702.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Silverbirch03_Impostor_Transition",
+    "MI_Silverbirch03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch04": {
+   "bornes_cm": {
+    "min": [
+     -247.7,
+     -266.2,
+     -85.6
+    ],
+    "max": [
+     270.9,
+     232.3,
+     405.7
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_Silverbirch04_Impostor_Transition",
+    "MI_Silverbirch04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch06": {
+   "bornes_cm": {
+    "min": [
+     -847.0,
+     -862.5,
+     -1.7
+    ],
+    "max": [
+     635.0,
+     772.3,
+     1812.9
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Silverbirch06_Impostor_Transition",
+    "MI_Silverbirch06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch07": {
+   "bornes_cm": {
+    "min": [
+     -73.6,
+     -81.4,
+     -1.0
+    ],
+    "max": [
+     74.5,
+     82.3,
+     171.3
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Silverbirch07_Impostor_Transition",
+    "MI_Silverbirch07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch08": {
+   "bornes_cm": {
+    "min": [
+     -106.7,
+     -110.7,
+     -1.0
+    ],
+    "max": [
+     108.3,
+     106.1,
+     276.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Silverbirch08_Impostor_Transition",
+    "MI_Silverbirch08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch11": {
+   "bornes_cm": {
+    "min": [
+     -219.0,
+     -231.9,
+     -0.2
+    ],
+    "max": [
+     274.1,
+     199.8,
+     1021.9
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_Silverbirch11_Impostor_Transition",
+    "MI_Silverbirch11_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch12": {
+   "bornes_cm": {
+    "min": [
+     -360.0,
+     -395.0,
+     -0.2
+    ],
+    "max": [
+     352.3,
+     413.9,
+     1809.7
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_Silverbirch12_Impostor_Transition",
+    "MI_Silverbirch12_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch13": {
+   "bornes_cm": {
+    "min": [
+     -582.9,
+     -613.8,
+     -33.7
+    ],
+    "max": [
+     627.3,
+     472.5,
+     1882.4
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_Silverbirch13_Impostor_Transition",
+    "MI_Silverbirch13_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch14": {
+   "bornes_cm": {
+    "min": [
+     -485.1,
+     -687.4,
+     -33.7
+    ],
+    "max": [
+     615.4,
+     493.7,
+     1584.2
+    ]
+   },
+   "emplacements": [
+    "Bark_Mat",
+    "Leaf_Mat",
+    "Bark_Mat_Transition",
+    "Leaf_Mat_Transition",
+    "MI_Silverbirch14_Impostor_Transition",
+    "MI_Silverbirch14_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14BarkMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14LeafMat",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14BarkMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14LeafMatTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14ImpostorTransition",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14Impostor",
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/SilverbirchWales/SM_SilverbirchWales07": {
+   "bornes_cm": {
+    "min": [
+     -73.6,
+     -81.4,
+     -1.0
+    ],
+    "max": [
+     74.5,
+     82.3,
+     171.3
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_SilverbirchWales07_Impostor_Transition",
+    "MI_SilverbirchWales07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07BarkMat",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07LeafMat",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07BarkMatTransition",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07LeafMatTransition",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07ImpostorTransition",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07Impostor",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SilverbirchWales/SM_SilverbirchWales08": {
+   "bornes_cm": {
+    "min": [
+     -106.7,
+     -110.7,
+     -1.0
+    ],
+    "max": [
+     108.3,
+     106.1,
+     276.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_SilverbirchWales08_Impostor_Transition",
+    "MI_SilverbirchWales08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08BarkMat",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08LeafMat",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08BarkMatTransition",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08LeafMatTransition",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08ImpostorTransition",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08Impostor",
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Smoketree/SM_Smoketree01": {
+   "bornes_cm": {
+    "min": [
+     -329.9,
+     -330.9,
+     -38.4
+    ],
+    "max": [
+     345.4,
+     274.4,
+     725.3
+    ]
+   },
+   "emplacements": [
+    "ash_bark_Mat",
+    "ash_leaf_Mat",
+    "ash_bark_Mat_Transition",
+    "ash_leaf_Mat_Transition",
+    "MI_Smoketree01_Impostor_Transition",
+    "MI_Smoketree01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree01BarkMat",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree01LeafMat",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree01BarkMatTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree01LeafMatTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree01ImpostorTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree01Impostor",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Smoketree/SM_Smoketree02": {
+   "bornes_cm": {
+    "min": [
+     -105.9,
+     -103.9,
+     -7.9
+    ],
+    "max": [
+     92.8,
+     95.9,
+     185.1
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Smoketree02_Impostor_Transition",
+    "MI_Smoketree02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree02BarkMat",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree02LeafMat",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree02BarkMatTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree02LeafMatTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree02ImpostorTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree02Impostor",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Smoketree/SM_Smoketree04": {
+   "bornes_cm": {
+    "min": [
+     -329.9,
+     -330.9,
+     -38.4
+    ],
+    "max": [
+     340.9,
+     274.4,
+     725.3
+    ]
+   },
+   "emplacements": [
+    "ash_bark_Mat",
+    "ash_leaf_Mat",
+    "ash_bark_Mat_Transition",
+    "ash_leaf_Mat_Transition",
+    "MI_Smoketree04_Impostor_Transition",
+    "MI_Smoketree04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree04BarkMat",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree04LeafMat",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree04BarkMatTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree04LeafMatTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree04ImpostorTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree04Impostor",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree04Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Smoketree/SM_Smoketree06": {
+   "bornes_cm": {
+    "min": [
+     -421.8,
+     -428.0,
+     -66.5
+    ],
+    "max": [
+     376.2,
+     366.8,
+     1033.2
+    ]
+   },
+   "emplacements": [
+    "bark_2_Mat",
+    "leaf_2_Mat",
+    "bark_2_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_Smoketree06_Impostor_Transition",
+    "MI_Smoketree06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree06BarkMat",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree06LeafMat",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree06BarkMatTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree06LeafMatTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree06ImpostorTransition",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree06Impostor",
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree06Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Spruce/SM_Spruce01": {
+   "bornes_cm": {
+    "min": [
+     -431.4,
+     -442.9,
+     -8.8
+    ],
+    "max": [
+     405.1,
+     458.2,
+     2246.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Spruce01_Impostor_Transition",
+    "MI_Spruce01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce01BarkMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce01LeafMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce01BarkMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce01LeafMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce01ImpostorTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce01Impostor",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Spruce/SM_Spruce02": {
+   "bornes_cm": {
+    "min": [
+     -313.0,
+     -305.0,
+     -8.7
+    ],
+    "max": [
+     295.8,
+     310.7,
+     1811.2
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Spruce02_Impostor_Transition",
+    "MI_Spruce02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce02BarkMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce02LeafMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce02BarkMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce02LeafMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce02ImpostorTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce02Impostor",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Spruce/SM_Spruce04": {
+   "bornes_cm": {
+    "min": [
+     -175.2,
+     -164.3,
+     -33.4
+    ],
+    "max": [
+     185.7,
+     141.5,
+     310.5
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Spruce04_Impostor_Transition",
+    "MI_Spruce04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce04BarkMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce04LeafMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce04BarkMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce04LeafMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce04ImpostorTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce04Impostor",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce04Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Spruce/SM_Spruce05": {
+   "bornes_cm": {
+    "min": [
+     -477.5,
+     -443.6,
+     -8.7
+    ],
+    "max": [
+     514.2,
+     477.1,
+     1936.3
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Spruce05_Impostor_Transition",
+    "MI_Spruce05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce05BarkMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce05LeafMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce05BarkMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce05LeafMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce05ImpostorTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce05Impostor",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce05Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Spruce/SM_Spruce06": {
+   "bornes_cm": {
+    "min": [
+     -341.9,
+     -298.5,
+     -30.5
+    ],
+    "max": [
+     355.0,
+     336.4,
+     1121.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Spruce06_Impostor_Transition",
+    "MI_Spruce06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce06BarkMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce06LeafMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce06BarkMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce06LeafMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce06ImpostorTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce06Impostor",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce06Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/Spruce/SM_Spruce07": {
+   "bornes_cm": {
+    "min": [
+     -130.2,
+     -124.1,
+     -8.4
+    ],
+    "max": [
+     115.7,
+     94.7,
+     324.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_Spruce07_Impostor_Transition",
+    "MI_Spruce07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce07BarkMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce07LeafMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce07BarkMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce07LeafMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce07ImpostorTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce07Impostor",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce07Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/Spruce/SM_Spruce08": {
+   "bornes_cm": {
+    "min": [
+     -208.2,
+     -213.1,
+     -30.2
+    ],
+    "max": [
+     233.9,
+     209.7,
+     646.6
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_Spruce08_Impostor_Transition",
+    "MI_Spruce08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce08LeafMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce08BarkMat",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce08LeafMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce08BarkMatTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce08ImpostorTransition",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce08Impostor",
+    "/Game/Foliage/Trees/Spruce/MI_Spruce08Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/SM_SpruceHarvested01": {
+   "bornes_cm": {
+    "min": [
+     -106.7,
+     -89.3,
+     -99.6
+    ],
+    "max": [
+     92.5,
+     83.2,
+     1733.9
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "bark_Mat_Transition",
+    "MI_SpruceHarvested01_Impostor_Transition",
+    "MI_SpruceHarvested01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested01BarkMat",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested01BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested01ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested01Impostor",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested01Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/SM_SpruceHarvested02": {
+   "bornes_cm": {
+    "min": [
+     -57.2,
+     -62.1,
+     -99.5
+    ],
+    "max": [
+     68.5,
+     57.2,
+     1092.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "bark_Mat_Transition",
+    "MI_SpruceHarvested02_Impostor_Transition",
+    "MI_SpruceHarvested02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested02BarkMat",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested02BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested02ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested02Impostor",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/SM_SpruceHarvested03": {
+   "bornes_cm": {
+    "min": [
+     -31.9,
+     -51.9,
+     -99.2
+    ],
+    "max": [
+     44.9,
+     36.1,
+     641.0
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "bark_Mat_Transition",
+    "MI_SpruceHarvested03_Impostor_Transition",
+    "MI_SpruceHarvested03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested03BarkMat",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested03BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested03ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested03Impostor",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested03Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/SM_SpruceHarvested04": {
+   "bornes_cm": {
+    "min": [
+     -296.8,
+     -310.3,
+     -16.9
+    ],
+    "max": [
+     289.3,
+     378.6,
+     171.3
+    ]
+   },
+   "emplacements": [
+    "branches_Mat",
+    "branches_Mat_Transition",
+    "MI_SpruceHarvested04_Impostor_Transition",
+    "MI_SpruceHarvested04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested04BranchesMat",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested04BranchesMatTransition",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested04ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested04Impostor",
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested04Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo01": {
+   "bornes_cm": {
+    "min": [
+     -431.4,
+     -442.9,
+     -8.8
+    ],
+    "max": [
+     405.1,
+     458.2,
+     2246.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_SpruceMonteCarlo01_Impostor_Transition",
+    "MI_SpruceMonteCarlo01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01BarkMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01LeafMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01Impostor",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo02": {
+   "bornes_cm": {
+    "min": [
+     -313.0,
+     -305.0,
+     -8.7
+    ],
+    "max": [
+     295.8,
+     310.7,
+     1811.2
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceMonteCarlo02_Impostor_Transition",
+    "MI_SpruceMonteCarlo02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02LeafMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02BarkMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02Impostor",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo03": {
+   "bornes_cm": {
+    "min": [
+     -256.1,
+     -291.9,
+     -8.6
+    ],
+    "max": [
+     260.9,
+     234.6,
+     1824.8
+    ]
+   },
+   "emplacements": [
+    "bark_2_Mat",
+    "bark_2_Mat_Transition",
+    "MI_SpruceMonteCarlo03_Impostor_Transition",
+    "MI_SpruceMonteCarlo03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo03BarkMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo03BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo03ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo03Impostor",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo03Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo04": {
+   "bornes_cm": {
+    "min": [
+     -175.2,
+     -164.3,
+     -33.4
+    ],
+    "max": [
+     185.7,
+     141.5,
+     310.5
+    ]
+   },
+   "emplacements": [
+    "bark_2_Mat",
+    "leaf_2_Mat",
+    "bark_2_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_SpruceMonteCarlo04_Impostor_Transition",
+    "MI_SpruceMonteCarlo04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04BarkMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04LeafMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04Impostor",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo05": {
+   "bornes_cm": {
+    "min": [
+     -477.5,
+     -443.6,
+     -8.7
+    ],
+    "max": [
+     514.2,
+     477.1,
+     1936.3
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceMonteCarlo05_Impostor_Transition",
+    "MI_SpruceMonteCarlo05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05LeafMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05BarkMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05Impostor",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo06": {
+   "bornes_cm": {
+    "min": [
+     -341.9,
+     -298.5,
+     -30.5
+    ],
+    "max": [
+     355.0,
+     336.4,
+     1121.8
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceMonteCarlo06_Impostor_Transition",
+    "MI_SpruceMonteCarlo06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06LeafMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06BarkMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06Impostor",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo07": {
+   "bornes_cm": {
+    "min": [
+     -130.2,
+     -124.1,
+     -8.4
+    ],
+    "max": [
+     115.7,
+     94.7,
+     324.8
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_Mat",
+    "leaf_Mat_Transition",
+    "bark_Mat_Transition",
+    "MI_SpruceMonteCarlo07_Impostor_Transition",
+    "MI_SpruceMonteCarlo07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07LeafMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07BarkMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07Impostor",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo08": {
+   "bornes_cm": {
+    "min": [
+     -208.2,
+     -213.1,
+     -30.2
+    ],
+    "max": [
+     233.9,
+     209.7,
+     646.6
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceMonteCarlo08_Impostor_Transition",
+    "MI_SpruceMonteCarlo08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08LeafMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08BarkMat",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08Impostor",
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales01": {
+   "bornes_cm": {
+    "min": [
+     -431.4,
+     -442.9,
+     -8.8
+    ],
+    "max": [
+     405.1,
+     458.2,
+     2246.8
+    ]
+   },
+   "emplacements": [
+    "bark_Mat",
+    "leaf_Mat",
+    "bark_Mat_Transition",
+    "leaf_Mat_Transition",
+    "MI_SpruceWales01_Impostor_Transition",
+    "MI_SpruceWales01_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01BarkMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01LeafMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01Impostor",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01Billboard"
+   ],
+   "fondu_camera": [
+    1,
+    3
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales02": {
+   "bornes_cm": {
+    "min": [
+     -313.0,
+     -305.0,
+     -8.7
+    ],
+    "max": [
+     295.8,
+     310.7,
+     1811.2
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceWales02_Impostor_Transition",
+    "MI_SpruceWales02_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02LeafMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02BarkMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02Impostor",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales03": {
+   "bornes_cm": {
+    "min": [
+     -322.1,
+     -359.1,
+     -8.6
+    ],
+    "max": [
+     312.8,
+     279.0,
+     1824.8
+    ]
+   },
+   "emplacements": [
+    "bark_2_Mat",
+    "leaf_2_Mat",
+    "bark_2_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_SpruceWales03_Impostor_Transition",
+    "MI_SpruceWales03_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03BarkMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03LeafMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03Impostor",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales04": {
+   "bornes_cm": {
+    "min": [
+     -175.2,
+     -164.3,
+     -33.4
+    ],
+    "max": [
+     185.7,
+     141.5,
+     310.5
+    ]
+   },
+   "emplacements": [
+    "bark_2_Mat",
+    "leaf_2_Mat",
+    "bark_2_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_SpruceWales04_Impostor_Transition",
+    "MI_SpruceWales04_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04BarkMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04LeafMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04Impostor",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales05": {
+   "bornes_cm": {
+    "min": [
+     -477.5,
+     -443.6,
+     -8.7
+    ],
+    "max": [
+     514.2,
+     477.1,
+     1936.3
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceWales05_Impostor_Transition",
+    "MI_SpruceWales05_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05LeafMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05BarkMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05Impostor",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales06": {
+   "bornes_cm": {
+    "min": [
+     -326.5,
+     -282.9,
+     -30.5
+    ],
+    "max": [
+     356.2,
+     336.1,
+     1121.8
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceWales06_Impostor_Transition",
+    "MI_SpruceWales06_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06LeafMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06BarkMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06Impostor",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales07": {
+   "bornes_cm": {
+    "min": [
+     -130.2,
+     -124.1,
+     -8.4
+    ],
+    "max": [
+     115.7,
+     94.7,
+     324.8
+    ]
+   },
+   "emplacements": [
+    "bark_2_Mat",
+    "leaf_2_Mat",
+    "bark_2_Mat_Transition",
+    "leaf_2_Mat_Transition",
+    "MI_SpruceWales07_Impostor_Transition",
+    "MI_SpruceWales07_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07BarkMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07LeafMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07Impostor",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07Billboard"
+   ],
+   "fondu_camera": []
+  },
+  "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales08": {
+   "bornes_cm": {
+    "min": [
+     -208.2,
+     -213.1,
+     -30.2
+    ],
+    "max": [
+     233.9,
+     209.7,
+     646.6
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceWales08_Impostor_Transition",
+    "MI_SpruceWales08_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08LeafMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08BarkMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08Impostor",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  },
+  "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales09": {
+   "bornes_cm": {
+    "min": [
+     -292.3,
+     -285.2,
+     -134.2
+    ],
+    "max": [
+     296.9,
+     297.7,
+     1817.4
+    ]
+   },
+   "emplacements": [
+    "leaf_Mat",
+    "bark_2_Mat",
+    "leaf_Mat_Transition",
+    "bark_2_Mat_Transition",
+    "MI_SpruceWales09_Impostor_Transition",
+    "MI_SpruceWales09_Impostor",
+    "Billboard"
+   ],
+   "materiaux": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09LeafMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09BarkMat",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09LeafMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09BarkMatTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09ImpostorTransition",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09Impostor",
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09Billboard"
+   ],
+   "fondu_camera": [
+    0,
+    2
+   ]
+  }
+ },
+ "materiaux_a_fondu": {
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree09LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree09LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree09LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree10LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree10LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree10LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchWales/MI_LarchWales01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/LarchWales/MI_LarchWales01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/LarchWales/MI_LarchWales01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree01OliveleafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree01OliveleafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree01OliveleafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree02OliveleafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree02OliveleafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree02OliveleafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree03OliveleafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree03OliveleafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree03OliveleafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": true
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  }
+ }
+}

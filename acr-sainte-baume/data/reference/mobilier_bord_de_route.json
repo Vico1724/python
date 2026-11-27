@@ -1,0 +1,2347 @@
+{
+  "note": "MISE À JOUR du 19/11/2026 (La Sainte Baume) : listes remplies d'après la vidéo de course du 14/11/2026 (data/reference/releve_course/partie_1 à 3 ; PK de planche convertis en PK du tracé par la table de calage de la consigne, +10 m sur le PK de fin des objets de droite, ancien PK gardé dans pk_planche_*) et, pour le départ et l'arrivée, d'après Street View (data/reference/zone_depart.json, PK du projet). Les relevés de confiance faible sont dans non_poses. Pas de vidéo de reconnaissances pour cette spéciale. Les bornes blanches de 1 m sont rendues par des blocs calcaires (rubrique rochers). Les lignes de poteaux sont interpolées (espacement supposé de 45 m entre les extrémités lues). Note d'origine : SQUELETTE créé par creer_speciale.py le 18/11/2026 pour La Sainte Baume : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Objets de bord de route posés avec des maillages du jeu : poteaux électriques, panneaux du rallye, barrières, haie. Lu par scripts/mobilier.py, utilisé par 09_export_stage_ir.py (collisions) et 16_paquet_unreal.py (décor). Positions : PK sur l'axe précis, côté dans le sens de la course, décalage en mètres au-delà du bord de chaussée. Sources : data/reference/releve_video.json (inventaire_bord_de_route, vidéo VMRS 2025, PK à ±10 m) et les captures de cette vidéo envoyées par le directeur le 12/11/2026 (PK de la caméra d'après table_temps_pk, objet situé 15 à 70 m devant : ±25 m). Rien ici n'est mesuré sur le terrain. Mise à jour du 12/11/2026 au soir : les poteaux, les arbres de bord et les retraits viennent du relevé de la vidéo de reconnaissances (data/reference/releve_reco/), bien plus lisible ; les panneaux du rallye, absents un jour de reconnaissances, restent ceux de l'ancien relevé et peuvent être décalés de 20 à 60 m. Mise à jour du 12/11/2026 (nuit) : les objets du rallye (panneaux, rubalises, horloge) viennent du relevé de la vidéo de course recalé sur les repères fixes (data/reference/releve_course/) ; l'ancienne liste est gardée sous objets_du_rallye_avant_le_releve_de_course.",
+  "conventions_du_jeu": "Lu dans le niveau de Bollène le 12/11/2026 : un panneau du rallye est posé à 2,5-4 m de l'axe, perpendiculaire à la route, lacet = cap de la route + 90 degrés pour faire face aux concurrents ; une barrière plastique est posée dans le sens de la route.",
+  "types": {
+    "panneau_radio_annonce": {
+      "maillage_jeu": "/Game/Props/RallyProps/Signs/SM_RaceRadioWarningA",
+      "description": "panneau jaune à éclair : annonce d'un point radio",
+      "lacet_relatif_deg": 90,
+      "bornes_cm": {
+        "min": [
+          -30,
+          -10,
+          0
+        ],
+        "max": [
+          30,
+          10,
+          80
+        ]
+      }
+    },
+    "panneau_radio": {
+      "maillage_jeu": "/Game/Props/RallyProps/Signs/SM_RaceRadioPointA",
+      "description": "panneau bleu à éclair : point radio",
+      "lacet_relatif_deg": 90,
+      "bornes_cm": {
+        "min": [
+          -30,
+          -10,
+          0
+        ],
+        "max": [
+          30,
+          10,
+          80
+        ]
+      }
+    },
+    "panneau_annonce_arrivee": {
+      "maillage_jeu": "/Game/Props/RallyProps/Signs/SM_RacePreFlyingFinish",
+      "description": "panneau jaune à damier : annonce de l'arrivée lancée",
+      "lacet_relatif_deg": 90,
+      "bornes_cm": {
+        "min": [
+          -40,
+          -10,
+          0
+        ],
+        "max": [
+          40,
+          10,
+          70
+        ]
+      }
+    },
+    "panneau_depart": {
+      "maillage_jeu": "/Game/Props/RallyProps/Signs/SM_RaceStart",
+      "description": "panneau de départ du jeu (même plaque de 75 x 73 cm que l'arrivée, même matériau MI_RacedayPropSharedA, qui s'affiche en instances) : à Hafren South, deux de part et d'autre de la ligne (relevé du niveau persistant, 14/11/2026)",
+      "lacet_relatif_deg": 90,
+      "bornes_cm": {
+        "min": [
+          -38,
+          -15,
+          0
+        ],
+        "max": [
+          38,
+          15,
+          73
+        ]
+      }
+    },
+    "panneau_arrivee": {
+      "maillage_jeu": "/Game/Props/RallyProps/Signs/SM_RaceFlyingFinish",
+      "description": "panneau rouge à damier : arrivée lancée",
+      "lacet_relatif_deg": 90,
+      "bornes_cm": {
+        "min": [
+          -40,
+          -10,
+          0
+        ],
+        "max": [
+          40,
+          10,
+          70
+        ]
+      }
+    },
+    "poteau_beton": {
+      "maillage_jeu": "/Game/Environments/SainteBaume/Props/Poles/SM_SainteBaumePoteauBeton",
+      "maillage_du_projet": true,
+      "description": "poteau de béton du projet (scripts/pierres_calcaires.py) : fût effilé de 8.2 m, traverse de 1.1 m, trois isolateurs",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "echelle": 1.0,
+      "bornes_cm": {
+        "min": [
+          -55,
+          -12,
+          0
+        ],
+        "max": [
+          55,
+          12,
+          819
+        ]
+      },
+      "collision": {
+        "forme": "cylinder",
+        "paroi": "PM_WallConcrete",
+        "diametre_m": 0.25,
+        "hauteur_m": 3.5,
+        "enfoui_m": 0.4
+      },
+      "cable": {
+        "hauteur_m": 7.8,
+        "ecarts_m": [
+          -0.49,
+          0.0,
+          0.49
+        ]
+      }
+    },
+    "poteau_bois": {
+      "maillage_jeu": "/Game/Props/MonteCarloProps/MonPylonC/SM_MonPylonC11",
+      "description": "poteau de bois simple de 6,9 m (SM_MonPylonC11, vu en jeu comme un fût de bois sombre). Jusqu'au 13/11/2026 : SM_FraMunPylonA, rendu en « mât métallique bleu-gris à longue potence, allure de lampadaire » (relevé du quatrième essai, PK 6120)",
+      "lacet_relatif_deg": 0,
+      "bornes_cm": {
+        "min": [
+          -10,
+          -30,
+          -40
+        ],
+        "max": [
+          10,
+          30,
+          690
+        ]
+      },
+      "collision": {
+        "forme": "cylinder",
+        "paroi": "PM_WallWoodPole",
+        "diametre_m": 0.25,
+        "hauteur_m": 3.5,
+        "enfoui_m": 0.4
+      },
+      "cable": {
+        "hauteur_m": 6.6,
+        "ecarts_m": [
+          -0.25,
+          0.0,
+          0.25
+        ]
+      },
+      "maillage_jeu_jusqu_au_13_11_nuit": "/Game/Props/AlsaceProps/FraMunPylonA/SM_FraMunPylonA",
+      "enfoncement_m": 0.0
+    },
+    "arbre_de_bord": {
+      "maillage_jeu": "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine11",
+      "description": "grand pin dont le tronc est à 1 ou 2 m du bord (13 m de haut, houppier étroit)",
+      "lacet_relatif_deg": 0,
+      "lacet_aleatoire": true,
+      "collision": {
+        "forme": "cylinder",
+        "paroi": "PM_WallWoodTreeTrunks",
+        "diametre_m": 0.45,
+        "hauteur_m": 3.5,
+        "enfoui_m": 0.3
+      }
+    },
+    "panneau_danger": {
+      "maillage_jeu": "/Game/Props/FranceTrafficSigns/SM_TrafficSignFraDangerA",
+      "description": "triangle de danger du jeu (autre danger), sur mât",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -45,
+          -4,
+          -50
+        ],
+        "max": [
+          45,
+          4,
+          289
+        ]
+      }
+    },
+    "panneau_intersection": {
+      "maillage_jeu": "/Game/Props/FranceTrafficSigns/SM_TrafficSignFraCrossRoadsA",
+      "description": "triangle de danger « intersection »",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -45,
+          -4,
+          -51
+        ],
+        "max": [
+          45,
+          4,
+          289
+        ]
+      }
+    },
+    "panneau_chaussee_glissante": {
+      "maillage_jeu": "/Game/Props/FranceTrafficSigns/SM_TrafficSignFraSlipperyRoadA",
+      "description": "triangle de danger « chaussée glissante »",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -46,
+          -4,
+          -50
+        ],
+        "max": [
+          44,
+          4,
+          289
+        ]
+      }
+    },
+    "panneau_chaussee_retrecie": {
+      "maillage_jeu": "/Game/Props/FranceTrafficSigns/SM_TrafficSignFraNarrowRoadA",
+      "description": "triangle de danger « chaussée rétrécie »",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -45,
+          -6,
+          -50
+        ],
+        "max": [
+          45,
+          6,
+          289
+        ]
+      }
+    },
+    "panneau_virage_droite": {
+      "maillage_jeu": "/Game/Props/FranceTrafficSigns/SM_TrafficSignFraRightTurnA1",
+      "description": "triangle de danger « virage à droite »",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -42,
+          -4,
+          -50
+        ],
+        "max": [
+          42,
+          4,
+          284
+        ]
+      }
+    },
+    "balise_virage": {
+      "maillage_jeu": "/Game/Props/FranceTrafficSigns/SM_TrafficSignFraCurveMarkerD",
+      "description": "balise de virage à chevrons, 1,2 m de large",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -60,
+          -3,
+          -20
+        ],
+        "max": [
+          60,
+          4,
+          102
+        ]
+      }
+    },
+    "borne_kilometrique": {
+      "maillage_jeu": "/Game/Props/FranceTrafficSigns/MileMarkerA/SM_MileMarkerA",
+      "description": "plaque kilométrique jaune et blanche",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -45,
+          -4,
+          -25
+        ],
+        "max": [
+          4,
+          4,
+          99
+        ]
+      }
+    },
+    "piquet_rubalise": {
+      "maillage_jeu": "/Game/Props/RallyProps/TapePlasticPoleA/SM_PlasticTapePoleA",
+      "description": "piquet plastique de rubalise du jeu, 1,05 m",
+      "lacet_relatif_deg": 0,
+      "lacet_aleatoire": true,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -23,
+          -23,
+          0
+        ],
+        "max": [
+          23,
+          18,
+          105
+        ]
+      }
+    },
+    "barriere_plastique": {
+      "maillage_jeu": "/Game/Props/RallyProps/PlasticBarrierA/SM_PlasticBarrierAFix",
+      "description": "séparateur plastique rouge et blanc de 1,5 m",
+      "lacet_relatif_deg": 0,
+      "bornes_cm": {
+        "min": [
+          -76,
+          -27,
+          0
+        ],
+        "max": [
+          76,
+          27,
+          81
+        ]
+      },
+      "collision": {
+        "forme": "box",
+        "paroi": "PM_WallPlasticBarrier",
+        "largeur_m": 0.55,
+        "hauteur_m": 0.8,
+        "longueur_m": 1.5,
+        "enfoui_m": 0.0
+      }
+    },
+    "panneau_radio_annonce_sur_mat": {
+      "maillage_jeu": "/Game/Props/RallyProps/Signs/SM_RaceRadioWarningB",
+      "description": "panneau jaune d'annonce de point radio, sur mât (rend ceux qui sont cloués sur un tronc)",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -30,
+          -2,
+          -25
+        ],
+        "max": [
+          30,
+          2,
+          210
+        ]
+      }
+    },
+    "panneau_public_interdit": {
+      "maillage_jeu": "/Game/Props/RallyProps/Signs/SM_NopublicSign",
+      "description": "panneau « accès interdit au public », sur piquet",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -30,
+          -1,
+          -25
+        ],
+        "max": [
+          30,
+          1,
+          180
+        ]
+      }
+    },
+    "panneau_fin_de_zone": {
+      "maillage_jeu": "/Game/Props/RallyProps/Signs/SM_RaceControlZoneEnd",
+      "description": "panneau de fin de zone de contrôle, posé au sol",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -38,
+          -15,
+          0
+        ],
+        "max": [
+          38,
+          15,
+          73
+        ]
+      }
+    },
+    "horloge_de_depart": {
+      "maillage_jeu": "/Game/Props/RallyProps/RaceTimer/SM_RaceTimer",
+      "description": "horloge de départ sur trépied",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -31,
+          -27,
+          -1
+        ],
+        "max": [
+          31,
+          27,
+          125
+        ]
+      }
+    },
+    "cone": {
+      "maillage_jeu": "/Game/Props/RallyProps/TrafficConeA/SM_TrafficConeA",
+      "description": "cône de signalisation orange",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -22,
+          -22,
+          0
+        ],
+        "max": [
+          22,
+          22,
+          55
+        ]
+      }
+    },
+    "vehicule_fourgon": {
+      "maillage_jeu": "/Game/Props/NonDrivableVehicles/VanA/SM_VanCrew",
+      "description": "fourgon à vitres latérales (enfoncé de 10 cm : au départ il est posé sur le pied du talus, 0,2 à 0,3 m de dévers sous sa largeur), carrosserie gris bleuté (6,1 x 2,6 x 2,7 m) : véhicule de secours du départ (le VPSP réel est jaune et bleu, le jeu n'en a pas). véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.1,
+      "bornes_cm": {
+        "min": [
+          -312,
+          -132,
+          0
+        ],
+        "max": [
+          296,
+          126,
+          270
+        ]
+      },
+      "collision": {
+        "forme": "box",
+        "paroi": "PM_WallMetalBigObject",
+        "largeur_m": 2.5,
+        "longueur_m": 6.0,
+        "hauteur_m": 2.6,
+        "enfoui_m": 0.0
+      }
+    },
+    "vehicule_organisation": {
+      "maillage_jeu": "/Game/Props/NonDrivableVehicles/SecurityCarA/SM_SecurityCarA",
+      "description": "voiture d'organisation du jeu, livrée rouge sombre à bandes orange et blanches (5,1 x 2,2 x 1,8 m) : rend le véhicule orange d'intervention garé à l'entrée de la GC 107. véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -257,
+          -112,
+          -1
+        ],
+        "max": [
+          256,
+          112,
+          178
+        ]
+      },
+      "collision": {
+        "forme": "box",
+        "paroi": "PM_WallMetalBigObject",
+        "largeur_m": 2.2,
+        "longueur_m": 5.1,
+        "hauteur_m": 1.7,
+        "enfoui_m": 0.0
+      }
+    },
+    "voiture_citadine": {
+      "maillage_jeu": "/Game/Props/NonDrivableVehicles/HatchbackA/SM_HatchbackA",
+      "description": "citadine gris clair (4,4 x 2,0 x 1,5 m). véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -219,
+          -99,
+          -2
+        ],
+        "max": [
+          222,
+          99,
+          146
+        ]
+      },
+      "collision": {
+        "forme": "box",
+        "paroi": "PM_WallMetalBigObject",
+        "largeur_m": 1.9,
+        "longueur_m": 4.4,
+        "hauteur_m": 1.4,
+        "enfoui_m": 0.0
+      }
+    },
+    "voiture_monospace": {
+      "maillage_jeu": "/Game/Props/NonDrivableVehicles/MpvA/SM_MpvA",
+      "description": "monospace / SUV gris (5,0 x 2,2 x 1,9 m) : voiture des chronométreurs de l'arrivée. véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -256,
+          -112,
+          0
+        ],
+        "max": [
+          245,
+          112,
+          194
+        ]
+      },
+      "collision": {
+        "forme": "box",
+        "paroi": "PM_WallMetalBigObject",
+        "largeur_m": 2.2,
+        "longueur_m": 5.0,
+        "hauteur_m": 1.9,
+        "enfoui_m": 0.0
+      }
+    },
+    "voiture_garee_citadine": {
+      "maillage_jeu": "/Game/Props/NonDrivableVehicles/HatchbackA/SM_HatchbackA",
+      "description": "voiture gris clair garée dans n'importe quel sens (parking, aire) : même maillage que les types voiture_*, collision en cylindre de 2,4 m (indépendante de l'orientation, plus étroite que la voiture). véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -219,
+          -99,
+          -2
+        ],
+        "max": [
+          222,
+          99,
+          146
+        ]
+      },
+      "collision": {
+        "forme": "cylinder",
+        "paroi": "PM_WallMetalBigObject",
+        "diametre_m": 2.4,
+        "hauteur_m": 1.5,
+        "enfoui_m": 0.0
+      }
+    },
+    "voiture_garee_berline": {
+      "maillage_jeu": "/Game/Props/NonDrivableVehicles/SedanB/SM_SedanB",
+      "description": "voiture blanche garée dans n'importe quel sens (parking, aire) : même maillage que les types voiture_*, collision en cylindre de 2,4 m (indépendante de l'orientation, plus étroite que la voiture). véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -237,
+          -103,
+          -1
+        ],
+        "max": [
+          238,
+          103,
+          148
+        ]
+      },
+      "collision": {
+        "forme": "cylinder",
+        "paroi": "PM_WallMetalBigObject",
+        "diametre_m": 2.4,
+        "hauteur_m": 1.5,
+        "enfoui_m": 0.0
+      }
+    },
+    "voiture_garee_break": {
+      "maillage_jeu": "/Game/Props/NonDrivableVehicles/StationWagonA/SM_StationWagon",
+      "description": "voiture blanc garée dans n'importe quel sens (parking, aire) : même maillage que les types voiture_*, collision en cylindre de 2,4 m (indépendante de l'orientation, plus étroite que la voiture). véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -233,
+          -103,
+          0
+        ],
+        "max": [
+          239,
+          103,
+          147
+        ]
+      },
+      "collision": {
+        "forme": "cylinder",
+        "paroi": "PM_WallMetalBigObject",
+        "diametre_m": 2.4,
+        "hauteur_m": 1.5,
+        "enfoui_m": 0.0
+      }
+    },
+    "voiture_garee_monospace": {
+      "maillage_jeu": "/Game/Props/NonDrivableVehicles/MpvA/SM_MpvA",
+      "description": "voiture gris garée dans n'importe quel sens (parking, aire) : même maillage que les types voiture_*, collision en cylindre de 2,4 m (indépendante de l'orientation, plus étroite que la voiture). véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -256,
+          -112,
+          0
+        ],
+        "max": [
+          245,
+          112,
+          194
+        ]
+      },
+      "collision": {
+        "forme": "cylinder",
+        "paroi": "PM_WallMetalBigObject",
+        "diametre_m": 2.4,
+        "hauteur_m": 1.5,
+        "enfoui_m": 0.0
+      }
+    },
+    "voiture_garee_suv": {
+      "maillage_jeu": "/Game/Props/NonDrivableVehicles/SuvA/SM_SuvA",
+      "description": "voiture rouge garée dans n'importe quel sens (parking, aire) : même maillage que les types voiture_*, collision en cylindre de 2,4 m (indépendante de l'orientation, plus étroite que la voiture). véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -256,
+          -119,
+          1
+        ],
+        "max": [
+          256,
+          119,
+          189
+        ]
+      },
+      "collision": {
+        "forme": "cylinder",
+        "paroi": "PM_WallMetalBigObject",
+        "diametre_m": 2.4,
+        "hauteur_m": 1.5,
+        "enfoui_m": 0.0
+      }
+    },
+    "vehicule_fourgon_ferme": {
+      "maillage_jeu": "/Game/Props/NonDrivableVehicles/VanA/SM_VanCrew",
+      "description": "même fourgon gris bleuté, garé sur une branche fermée derrière la fermeture (inaccessible) : sans collision ; objet loin de la route de la spéciale (le PK le plus proche est celui de l'autre côté de l'épingle), dont l'altitude écrite par mobilier.py est bornée à 1 m sous le bord de chaussée, alors que le paquet le pose sur le terrain importé",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -312,
+          -132,
+          0
+        ],
+        "max": [
+          296,
+          126,
+          270
+        ]
+      }
+    },
+    "tente_pliante": {
+      "maillage_jeu": "/Game/Props/RallyProps/CanopyTent/SM_CanopyTent3mt",
+      "description": "tente pliante blanche de 3 x 3 m, 3 m de haut (tonnelle des officiels) ; collision : pavé de toile PM_WallCloth (3 x 3 x 2 m)",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -160,
+          -159,
+          0
+        ],
+        "max": [
+          159,
+          160,
+          300
+        ]
+      },
+      "collision": {
+        "forme": "box",
+        "paroi": "PM_WallCloth",
+        "largeur_m": 3.0,
+        "longueur_m": 3.0,
+        "hauteur_m": 2.0,
+        "enfoui_m": 0.0
+      }
+    },
+    "table_pliante": {
+      "maillage_jeu": "/Game/Props/ServicePark/DeskA/SM_DeskA",
+      "description": "petite table pliante (1,2 x 0,6 x 0,73 m) du parc d'assistance ; sans collision",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -61,
+          -30,
+          0
+        ],
+        "max": [
+          60,
+          30,
+          73
+        ]
+      }
+    },
+    "chaise_pliante": {
+      "maillage_jeu": "/Game/Props/CrowdProps/PicnicChairA/SM_PicnicChairA1",
+      "description": "chaise pliante de camping (0,6 x 0,9 x 1,1 m) ; sans collision",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -30,
+          -58,
+          0
+        ],
+        "max": [
+          30,
+          33,
+          108
+        ]
+      }
+    },
+    "extincteur": {
+      "maillage_jeu": "/Game/Props/RallyProps/FireExtiguisher/SM_FireExtiguisher",
+      "description": "extincteur rouge posé au sol (0,42 m), vu aux postes 2658 et 3206 de la vidéo de course ; sans collision",
+      "lacet_relatif_deg": 0,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -16,
+          -7,
+          -1
+        ],
+        "max": [
+          9,
+          7,
+          42
+        ]
+      }
+    },
+    "rocher_a": {
+      "maillage_jeu": "/Game/Environments/SainteBaume/Props/Blocks/SM_SainteBaumeBlocA",
+      "maillage_du_projet": true,
+      "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.36 m de haut pour 1 m de long à l'échelle 1",
+      "lacet_relatif_deg": 0,
+      "lacet_aleatoire": true,
+      "enfoncement_m": 0.05,
+      "hauteur_native_m": 0.36,
+      "largeur_native_m": 0.93,
+      "echelle_libre": [
+        0.4,
+        2.6
+      ],
+      "bornes_cm": {
+        "min": [
+          -50,
+          -43,
+          0
+        ],
+        "max": [
+          50,
+          43,
+          36
+        ]
+      }
+    },
+    "rocher_b": {
+      "maillage_jeu": "/Game/Environments/SainteBaume/Props/Blocks/SM_SainteBaumeBlocB",
+      "maillage_du_projet": true,
+      "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.62 m de haut pour 1 m de long à l'échelle 1",
+      "lacet_relatif_deg": 0,
+      "lacet_aleatoire": true,
+      "enfoncement_m": 0.05,
+      "hauteur_native_m": 0.62,
+      "largeur_native_m": 0.9,
+      "echelle_libre": [
+        0.4,
+        2.6
+      ],
+      "bornes_cm": {
+        "min": [
+          -50,
+          -40,
+          0
+        ],
+        "max": [
+          50,
+          40,
+          62
+        ]
+      }
+    },
+    "rocher_c": {
+      "maillage_jeu": "/Game/Environments/SainteBaume/Props/Blocks/SM_SainteBaumeBlocC",
+      "maillage_du_projet": true,
+      "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.92 m de haut pour 1 m de long à l'échelle 1",
+      "lacet_relatif_deg": 0,
+      "lacet_aleatoire": true,
+      "enfoncement_m": 0.05,
+      "hauteur_native_m": 0.92,
+      "largeur_native_m": 0.87,
+      "echelle_libre": [
+        0.4,
+        2.6
+      ],
+      "bornes_cm": {
+        "min": [
+          -50,
+          -37,
+          0
+        ],
+        "max": [
+          50,
+          37,
+          92
+        ]
+      }
+    }
+  },
+  "lignes_electriques": [
+    {
+      "nom": "ligne_du_pk_16090",
+      "cote": "gauche",
+      "cables": true,
+      "releve": false,
+      "poteaux": [
+        {
+          "pk_m": 16088.3,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m",
+          "pk_releve_m": 16090
+        },
+        {
+          "pk_m": 16126.5,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m"
+        },
+        {
+          "pk_m": 16164.7,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m"
+        },
+        {
+          "pk_m": 16202.9,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m",
+          "pk_releve_m": 16205
+        }
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16090-16205 : ligne de poteaux bois (ligne électrique / téléphonique) sur le haut du talus ; ligne de poteaux de bois en haut du talus",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "calage": "PK de planche 16090 à 16205 converti en PK du tracé (écart de calage +2 à +2 m, table du 19/11/2026)"
+    },
+    {
+      "nom": "ligne_du_pk_16270",
+      "cote": "gauche",
+      "cables": true,
+      "releve": false,
+      "poteaux": [
+        {
+          "pk_m": 16267.6,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m",
+          "pk_releve_m": 16270
+        },
+        {
+          "pk_m": 16307.5,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m",
+          "pk_releve_m": 16310
+        }
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16270-16310 : poteaux bois d'une ligne électrique ; ligne de poteaux de bois en haut du talus",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "calage": "PK de planche 16270 à 16310 converti en PK du tracé (écart de calage +2 à +3 m, table du 19/11/2026)"
+    },
+    {
+      "nom": "ligne_du_pk_16770",
+      "cote": "gauche",
+      "cables": true,
+      "releve": false,
+      "poteaux": [
+        {
+          "pk_m": 16765.7,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m",
+          "pk_releve_m": 16770
+        },
+        {
+          "pk_m": 16820.4,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m"
+        },
+        {
+          "pk_m": 16875.2,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m",
+          "pk_releve_m": 16880
+        }
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16770-16880 : poteaux bois / béton d'une ligne électrique en haut du talus ; ligne de poteaux de bois en haut du talus",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "calage": "PK de planche 16770 à 16880 converti en PK du tracé (écart de calage +4 à +5 m, table du 19/11/2026)"
+    },
+    {
+      "nom": "ligne_du_pk_17028",
+      "cote": "gauche",
+      "cables": true,
+      "releve": false,
+      "poteaux": [
+        {
+          "pk_m": 17023.0,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m",
+          "pk_releve_m": 17028
+        },
+        {
+          "pk_m": 17085.0,
+          "decalage_m": 4.0,
+          "type": "poteau_bois",
+          "confiance": "moyenne",
+          "statut": "interpolé : poteaux lus sur la ligne entre ces deux PK, position individuelle non lue ; espacement supposé d'environ 45 m",
+          "pk_releve_m": 17090
+        }
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 17028-17090 : poteaux bois (ligne électrique) sur le talus, pylône bleu et blanc au loin ; ligne de poteaux de bois en haut du talus",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "calage": "PK de planche 17028 à 17090 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026)"
+    }
+  ],
+  "objets": [
+    {
+      "type": "panneau_radio_annonce_sur_mat",
+      "pk_m": 5170.0,
+      "cote": "droite",
+      "decalage_m": 1.0,
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 5150-5160 : panneau jaune carré à coins arrondis avec un éclair noir (panneau de radio du poste 4), cloué sur un tronc au bord de la route, environ 1,5 m de haut ; panneau jaune à éclair du poste radio 4, cloué sur un tronc",
+      "confiance": "élevée",
+      "nature": "rallye",
+      "pk_planche_m": 5160,
+      "calage": "PK de planche 5150 à 5160 converti en PK du tracé (écart de calage +0 à +0 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)"
+    },
+    {
+      "type": "cone",
+      "pk_m": 1107.0,
+      "cote": "gauche",
+      "decalage_m": 2.5,
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 1104-1107 : plot ou cône rouge et blanc posé sur l'herbe près de la rive (vidéo 82,1 à 82,5 s) ; plot rouge et blanc rendu par le cône orange du jeu",
+      "confiance": "élevée",
+      "nature": "rallye",
+      "pk_planche_m": 1107,
+      "calage": "PK de planche 1104 à 1107 converti en PK du tracé (écart de calage +0 à +0 m, table du 19/11/2026)"
+    },
+    {
+      "type": "panneau_radio",
+      "pk_m": 11542.8,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 11556-11568 : poste radio 8 : bannière rouge et blanche (panneau radio) et panneau jaune et rouge (médecin) sur potelet, sortie du champ vers 11570 ; bannière rouge et blanche du poste radio 8 rendue par le panneau radio du jeu ; le panneau jaune et rouge « médecin » du même potelet n'est pas rendu",
+      "confiance": "moyenne",
+      "nature": "rallye",
+      "pk_planche_m": 11568,
+      "calage": "PK de planche 11556 à 11568 converti en PK du tracé (écart de calage +25 à +25 m, table du 19/11/2026)"
+    },
+    {
+      "type": "panneau_radio_annonce",
+      "pk_m": 12965.8,
+      "cote": "droite",
+      "decalage_m": 3.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13038-13058 : panneau jaune et blanc de spéciale (radio / consigne) avec petit panneau rouge, près du pont 13051-13061",
+      "confiance": "moyenne",
+      "nature": "rallye",
+      "pk_planche_m": 13058,
+      "calage": "PK de planche 13038 à 13058 converti en PK du tracé (écart de calage +102 à +102 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "note": "rôle du panneau (annonce radio ou consigne) non tranché par le relevé ; rendu par le panneau jaune d'annonce radio ; le petit panneau rouge voisin n'est pas rendu ; le relevé dit « près du pont 13051-13061 » (PK du tracé BD TOPO) alors que le pont se voit sur les planches à 13152-13172 : le panneau est posé à son PK de planche converti (≈ 12 966), environ 90 m en amont du pont"
+    },
+    {
+      "type": "panneau_annonce_arrivee",
+      "pk_m": 16905.1,
+      "cote": "droite",
+      "decalage_m": 3.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16884-16900 : panneau jaune et blanc (consigne) en bordure, avant la zone d'arrivée",
+      "confiance": "moyenne",
+      "nature": "rallye",
+      "pk_planche_m": 16900,
+      "calage": "PK de planche 16884 à 16900 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "note": "relevé « panneau jaune et blanc (consigne) » à environ 40 m avant la ligne d'arrivée (PK 16932,9) : assimilé à l'annonce d'arrivée lancée, à confirmer"
+    },
+    {
+      "type": "panneau_arrivee",
+      "pk_m": 16923.0,
+      "cote": "gauche",
+      "decalage_m": 2.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16912-16928 : panneau rouge rond à barre blanche sur pied (arrivée) à gauche",
+      "confiance": "élevée",
+      "nature": "rallye",
+      "pk_planche_m": 16928,
+      "calage": "PK de planche 16912 à 16928 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026)",
+      "note": "panneau rouge rond à barre blanche sur pied, rendu par le panneau d'arrivée du jeu ; la ligne d'arrivée du projet est au PK 16932,9"
+    },
+    {
+      "type": "tente_pliante",
+      "pk_m": 17270.0,
+      "cote": "gauche",
+      "decalage_m": 5.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 17244-17275 : tente / barnum noir (poste de point stop) ; barnum noir du point stop rendu par la tente pliante blanche du jeu",
+      "confiance": "moyenne",
+      "nature": "rallye",
+      "pk_planche_m": 17275,
+      "calage": "PK de planche 17244 à 17275 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026)"
+    },
+    {
+      "type": "panneau_danger",
+      "pk_m": 4732.0,
+      "cote": "droite",
+      "decalage_m": 2.0,
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 4684-4722 : panneau de danger triangulaire sur mât, planté sur l'accotement (non lu), sort du champ vers PK 4720 ; symbole non lu",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_m": 4722,
+      "calage": "PK de planche 4684 à 4722 converti en PK du tracé (écart de calage +0 à +0 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)"
+    },
+    {
+      "type": "panneau_danger",
+      "pk_m": 4792.0,
+      "cote": "droite",
+      "decalage_m": 2.0,
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 4752-4782 : deuxième panneau triangulaire de danger sur mât, légèrement penché (non lu) ; symbole non lu, panneau légèrement penché",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_m": 4782,
+      "calage": "PK de planche 4752 à 4782 converti en PK du tracé (écart de calage +0 à +0 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)"
+    },
+    {
+      "type": "panneau_danger",
+      "pk_m": 11605.3,
+      "cote": "droite",
+      "decalage_m": 2.0,
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 11574-11622 : triangles de danger sur mât (succession de virages ou intersection), le dernier avec panonceau en dessous vers 11616-11620",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_m": 11622,
+      "calage": "PK de planche 11574 à 11622 converti en PK du tracé (écart de calage +25 à +27 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "note": "le relevé décrit plusieurs triangles (succession de virages ou intersection) entre 11574 et 11622 : seul le dernier (celui qui porte un panonceau), à la sortie du champ, est posé"
+    },
+    {
+      "type": "panneau_danger",
+      "pk_m": 16957.0,
+      "cote": "droite",
+      "decalage_m": 3.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16936-16952 : panneau routier fixe triangulaire blanc et rouge (danger) en bordure",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_m": 16952,
+      "calage": "PK de planche 16936 à 16952 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)"
+    },
+    {
+      "type": "balise_virage",
+      "pk_m": 8502.7,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 8484-8508 : panneau à chevrons bleus et blancs (balise d'épingle) sur le muret",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_m": 8508,
+      "calage": "PK de planche 8484 à 8508 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026)",
+      "note": "chevrons bleus et blancs de l'épingle, sur le muret"
+    },
+    {
+      "type": "balise_virage",
+      "pk_m": 14541.4,
+      "cote": "gauche",
+      "decalage_m": 3.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 14536-14554 : panneau jaune de virage (chevron) sur piquet",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_m": 14554,
+      "calage": "PK de planche 14536 à 14554 converti en PK du tracé (écart de calage +12 à +13 m, table du 19/11/2026)",
+      "note": "panneau jaune à chevron de virage sur piquet, rendu par la balise de virage du jeu"
+    },
+    {
+      "type": "balise_virage",
+      "pk_m": 17145.0,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 17150-17215 : série de 4 à 5 panneaux chevrons rouges et blancs (virage) sur piquets en bordure extérieure ; chevron 1/4 de la série de « 4 à 5 » panneaux rouges et blancs ; position individuelle non lue : répartis régulièrement du PK de début au PK de fin",
+      "confiance": "élevée pour l'existence de la série, moyenne pour la position",
+      "nature": "permanent",
+      "pk_planche_m": 17215,
+      "calage": "PK de planche 17150 à 17215 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt) ; chevron 1/4 réparti entre le PK de début et le PK de fin"
+    },
+    {
+      "type": "balise_virage",
+      "pk_m": 17170.0,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 17150-17215 : série de 4 à 5 panneaux chevrons rouges et blancs (virage) sur piquets en bordure extérieure ; chevron 2/4 de la série de « 4 à 5 » panneaux rouges et blancs ; position individuelle non lue : répartis régulièrement du PK de début au PK de fin",
+      "confiance": "élevée pour l'existence de la série, moyenne pour la position",
+      "nature": "permanent",
+      "pk_planche_m": 17215,
+      "calage": "PK de planche 17150 à 17215 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt) ; chevron 2/4 réparti entre le PK de début et le PK de fin"
+    },
+    {
+      "type": "balise_virage",
+      "pk_m": 17195.0,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 17150-17215 : série de 4 à 5 panneaux chevrons rouges et blancs (virage) sur piquets en bordure extérieure ; chevron 3/4 de la série de « 4 à 5 » panneaux rouges et blancs ; position individuelle non lue : répartis régulièrement du PK de début au PK de fin",
+      "confiance": "élevée pour l'existence de la série, moyenne pour la position",
+      "nature": "permanent",
+      "pk_planche_m": 17215,
+      "calage": "PK de planche 17150 à 17215 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt) ; chevron 3/4 réparti entre le PK de début et le PK de fin"
+    },
+    {
+      "type": "balise_virage",
+      "pk_m": 17220.0,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 17150-17215 : série de 4 à 5 panneaux chevrons rouges et blancs (virage) sur piquets en bordure extérieure ; chevron 4/4 de la série de « 4 à 5 » panneaux rouges et blancs ; position individuelle non lue : répartis régulièrement du PK de début au PK de fin",
+      "confiance": "élevée pour l'existence de la série, moyenne pour la position",
+      "nature": "permanent",
+      "pk_planche_m": 17215,
+      "calage": "PK de planche 17150 à 17215 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt) ; chevron 4/4 réparti entre le PK de début et le PK de fin"
+    },
+    {
+      "type": "arbre_de_bord",
+      "pk_m": 5650.0,
+      "cote": "droite",
+      "decalage_m": 2.0,
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 5610-5640 : grand pin ou chêne isolé au bord de la route, tronc à 2 m",
+      "confiance": "élevée",
+      "nature": "permanent",
+      "pk_planche_m": 5640,
+      "calage": "PK de planche 5610 à 5640 converti en PK du tracé (écart de calage +0 à +0 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "note": "grand pin ou chêne isolé, tronc à 2 m du bord"
+    },
+    {
+      "type": "poteau_beton",
+      "pk_m": 16403.1,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16384-16408 : poteaux gris (béton / bois), dont un près du bord à 16406 ; poteau près du bord à 16406 (a_verifier : matériau béton ou bois non lisible)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_m": 16406,
+      "calage": "PK de planche 16406 converti en PK du tracé (écart de calage +3 m, table du 19/11/2026)",
+      "note": "poteau gris posé en béton faute de lecture du matériau ; les autres poteaux du groupe 16384-16408 ne sont pas localisés"
+    },
+    {
+      "type": "panneau_danger",
+      "pk_m": -9.4,
+      "cote": "gauche",
+      "decalage_m": 1.7,
+      "source": "Street View géolocalisé, octobre 2025 (data/reference/zone_depart.json, objet « panneau », PK -11.4--7.4) : Panneau de danger triangulaire sur poteau grêle derrière la glissière (face vers l'aval, vu de dos depuis le sens de la course)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "calage": "posé d'après Street View géolocalisé (zone_depart.json), PK du projet sans correction de calage",
+      "lacet_en_plus_deg": 180.0,
+      "note": "face vers l'aval, vu de dos depuis le sens de la course"
+    },
+    {
+      "type": "panneau_danger",
+      "pk_m": 16909.6,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "source": "Street View géolocalisé, octobre 2025 (data/reference/zone_depart.json, objet « panneau », PK 16909.6-16909.6) : Panneau de danger triangulaire sur poteau mince, bord gauche, symbole illisible",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "calage": "posé d'après Street View géolocalisé (zone_depart.json), PK du projet sans correction de calage"
+    },
+    {
+      "type": "poteau_bois",
+      "pk_m": 11624.0,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "source": "Street View géolocalisé, octobre 2025 (data/reference/zone_depart.json, objet « poteau », PK 11624.0-11624.0) : Poteau de bois penché au bord gauche, portant une ligne aérienne qui traverse vers le nord-ouest",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "calage": "posé d'après Street View géolocalisé (zone_depart.json), PK du projet sans correction de calage",
+      "note": "poteau de bois penché portant une ligne aérienne non suivie"
+    },
+    {
+      "type": "poteau_beton",
+      "pk_m": 17322.5,
+      "cote": "gauche",
+      "decalage_m": 0.4,
+      "source": "Street View géolocalisé, octobre 2025 (data/reference/zone_depart.json, objet « poteau », PK 17322.5-17322.5) : Poteau gris à plaque et boîtier portant plusieurs câbles, au bord gauche, un peu avant le point stop",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "calage": "posé d'après Street View géolocalisé (zone_depart.json), PK du projet sans correction de calage"
+    }
+  ],
+  "non_poses": [
+    "PK 16934-16942 (planche, partie_3) gauche : panneau rouge et blanc « arrivée lancée » (confiance moyenne) : probablement le même panneau que celui du PK 16912-16928 (déjà posé), non posé en double.",
+    "PK 17348.5 (Street View, zone_depart.json) droite : panneau « Triangle de danger « succession de virages » (symbole en Z, bord rouge) sur un poteau de bois, au bord du talus derrière la dalle » ; confiance moyenne : au-delà de la fin de l'axe (PK 17327) : ne peut pas être posé",
+    "PK 11578.0 (Street View, zone_depart.json) droite : panneau « Panneau STOP (octogone rouge) sur poteau métallique, à l'angle de l'îlot, face tournée vers la route montante » ; confiance moyenne : panneau STOP : pas d'équivalent dans le catalogue du jeu",
+    "PK 11579.0 (Street View, zone_depart.json) droite : panneau « Poteau directionnel à deux lames blanches superposées (plaquettes orange au sommet) à la bouche de la D2 » ; confiance moyenne : poteau directionnel : pas d'équivalent dans le catalogue du jeu",
+    "PK 11577.0 (Street View, zone_depart.json) droite : panneau « Plaque jaune rectangulaire fixée au tronc d'un pin au bord de l'îlot gravillonné » ; confiance faible : plaque jaune sur tronc, confiance faible",
+    "PK 11586.9 (Street View, zone_depart.json) gauche : poteau « Poteau gris (béton ou acier) à plaque pâle portant une ligne aérienne, avec un second piquet de bois à plaquettes à côté, à l'intérieur de l'épingle » ; confiance faible : confiance faible",
+    "PK 16881 (Street View, zone_depart.json) gauche : poteau « Ligne aérienne sur poteaux minces de béton ou de bois, côté gauche, plantés sur le haut du talus, de l'entrée du talus rocheux au ralentisseur » ; confiance faible : ligne aérienne de confiance faible : les poteaux relevés sur la vidéo de course (PK 16090-17090) la remplacent",
+    "PK 16980 (Street View, zone_depart.json) droite : panneau « Panneau de danger triangulaire (courbe) sur poteau mince, bord droit au-delà de l'herbe » ; confiance faible : confiance faible",
+    "PK 17327.2 (Street View, zone_depart.json) gauche : cloture « Palissade de bois à chapeau ondulé au bord d'un petit sentier de gravier, à gauche » ; confiance faible : confiance faible",
+    "PK 17334.0 (Street View, zone_depart.json) gauche : panneau « Panneau rond clair sur piquet à l'entrée du sentier de gauche (interdiction ou information) » ; confiance faible : confiance faible",
+    "PK -20-8 (planche, partie_1) gauche : panneau_rallye « panneau blanc à bordure rouge « ATTENTION CELLULE - PASSAGE INTERDIT » sur grille de barrière, face à la route, environ 1,2 m de haut (images vidéo 30 à 44 s, voiture à l'arrêt) » ; confiance élevée : panneau « ATTENTION CELLULE - PASSAGE INTERDIT » sur grille : pas d'équivalent dans le jeu (chevalets de cellule non rendus)",
+    "PK 8-14 (planche, partie_1) droite : panneau_rallye « petit panneau rouge et blanc « ATTENTION CELLULE » posé au sol au bord de la chaussée, vu de loin depuis la ligne » ; confiance faible : confiance faible",
+    "PK 168-174 (planche, partie_1) droite : borne « poteau ou borne blanche sur l'accotement » ; confiance faible : confiance faible",
+    "PK 1086-1110 (planche, partie_1) droite : panneau « panneau fixe bleu et blanc sur piquet, devant le talus » ; confiance faible : confiance faible",
+    "PK 1260-1275 (planche, partie_1) droite : panneau « panneau rouge sur mât au loin (non lu) » ; confiance faible : confiance faible",
+    "PK 2220-2245 (planche, partie_1) droite : borne « borne ou poteau blanc sur l'herbe, au loin » ; confiance faible : confiance faible",
+    "PK 2436-2460 (planche, partie_1) droite : panneau « petit panneau sombre en losange sur mât, loin sur l'accotement (non lu) » ; confiance faible : confiance faible",
+    "PK 2490-2515 (planche, partie_1) droite : panneau « petit panneau jaune et rouge sur piquet à l'entrée du poste 2, vu de loin (non lu) » ; confiance faible : confiance faible",
+    "PK 2514-2530 (planche, partie_1) droite : panneau « panneau bleu rond ou carré sur piquet au bord de la chaussée (non lu) » ; confiance faible : confiance faible",
+    "PK 2826-2845 (planche, partie_1) droite : rocher « rochers bruns bas dans la pente de garrigue » ; confiance faible : confiance faible",
+    "PK 3228-3232 (planche, partie_1) droite : panneau « petit panneau bleu et blanc sur piquet devant le début du muret (non lu) » ; confiance faible : confiance faible",
+    "PK 3618-3640 (planche, partie_1) gauche : panneau « balise ou borne bleue et blanche (délinéateur) sur l'accotement herbeux, vue en avant au PK 3624-3630, passée vers 3685 » ; confiance faible : confiance faible",
+    "PK 3820-3835 (planche, partie_1) droite : panneau « balise ou borne bleue et blanche sur le haut du talus, vue de loin » ; confiance faible : confiance faible",
+    "PK 3950-3965 (planche, partie_1) gauche : panneau « balise bleue et blanche à l'entrée de la ligne droite, vue de loin » ; confiance faible : confiance faible",
+    "PK 3968-3985 (planche, partie_1) gauche : panneau « balise bleue et blanche (délinéateur) au bord de l'herbe » ; confiance moyenne : délinéateur bleu et blanc (poteau mince) : pas d'équivalent dans le jeu (la balise de virage du jeu est un panneau à chevrons)",
+    "PK 4006-4012 (planche, partie_1) gauche : panneau « balise bleue au bord de l'accotement » ; confiance faible : confiance faible",
+    "PK 4066-4112 (planche, partie_1) droite : panneau « panneau jaune carré posé en diagonale (panneau fixe de danger ou panneau d'intersection), vu de loin sur l'accotement herbeux » ; confiance faible : confiance faible",
+    "PK 4176-4182 (planche, partie_1) droite : panneau « panneau gris-blanc sur piquet à l'entrée de la glissière (vu de face, non lu) » ; confiance faible : confiance faible",
+    "PK 4965-4995 (planche, partie_1) droite : arbre_isole « arbre au feuillage orange vif, isolé à l'extérieur du virage » ; confiance moyenne : arbre à feuillage orange (feuillu) : arbre_de_bord est un pin ; le semis d'arbres issu du laser le rend",
+    "PK 5170-5185 (planche, partie_1) droite : panneau « panneau blanc rectangulaire sur piquet, loin sur l'accotement (non lu) » ; confiance faible : confiance faible",
+    "PK 6430-6465 (planche, partie_2) droite : rubalise « rubalise rouge tendue le long de l'accotement, avec panneau jaune carré sur piquet ; sortie du champ non lue » ; confiance faible : confiance faible",
+    "PK 6640-6700 (planche, partie_2) gauche : panneau « panneau jaune carré sur piquet vu en approche de l'épingle (non lu) » ; confiance faible : confiance faible",
+    "PK 6684-6700 (planche, partie_2) droite : panneau « triangle de danger rouge (virages) sur mât à l'extérieur de l'épingle, panneau bleu à chevrons derrière » ; confiance faible : confiance faible",
+    "PK 7186-7196 (planche, partie_2) droite : panneau « panneau bleu sur le talus et drapeau tricolore en haut de la paroi (non lus) » ; confiance faible : confiance faible",
+    "PK 7296-7316 (planche, partie_2) gauche : barriere « bande rouge et blanche au pied du virage (séparateurs plastique ou bordure peinte), à vérifier » ; confiance faible : confiance faible",
+    "PK 7915-7940 (planche, partie_2) droite : panneau « panneau jaune, rouge et blanc sur piquet planté sur la paroi (non lu) » ; confiance faible : confiance faible",
+    "PK 8008-8030 (planche, partie_2) droite : panneau « panneau bleu rectangulaire sur piquet (non lu) » ; confiance faible : confiance faible",
+    "PK 8240-8262 (planche, partie_2) gauche : panneau « triangle de danger (virage) sur le parapet, vu en approche dès 8208 » ; confiance faible : confiance faible",
+    "PK 8248-8275 (planche, partie_2) droite : rubalise « plaques ou chiffons rouges sur la paroi (peinture ou drapeaux), non lus » ; confiance faible : confiance faible",
+    "PK 8284-8300 (planche, partie_2) droite : panneau_rallye « panneau rose ou rouge fixé à un mur de moellons bas (radio ou public ?) » ; confiance faible : confiance faible",
+    "PK 9066-9072 (planche, partie_2) droite : panneau « panneau jaune en losange sur le talus (non lu) » ; confiance faible : confiance faible",
+    "PK 9570-9585 (planche, partie_2) gauche : barriere « éléments rouges et blancs (séparateurs ou plaque d'extrémité de glissière) » ; confiance faible : confiance faible",
+    "PK 10190-10198 (planche, partie_2) gauche : panneau « plaque jaune et blanche rectangulaire (rallye ou balise) sur le parapet, près de l'épingle » ; confiance faible : confiance faible",
+    "PK 11196-11200 (planche, partie_2) droite : barriere « élément rouge et blanc au loin (rubalise ou séparateur) » ; confiance faible : confiance faible",
+    "PK 11316-11326 (planche, partie_2) droite : panneau_rallye « panneau blanc à bordure rouge sur piquet bas (zone spectateurs, non lu) » ; confiance faible : confiance faible",
+    "PK 11320-11345 (planche, partie_2) gauche : rubalise « rubalise blanche ou verte tendue sur piquets à gauche » ; confiance faible : confiance faible",
+    "PK 11436-11446 (planche, partie_2) droite : panneau « panneau bleu rond ou triangle sur mât (non lu) » ; confiance faible : confiance faible",
+    "PK 11466-11494 (planche, partie_2) droite : panneau « panneau cédez-le-passage (triangle rouge pointe en bas) sur mât ; petit panneau jaune en dessous (non lu), en approche du carrefour D2 » ; confiance élevée : panneau cédez-le-passage (triangle pointe en bas) : pas d'équivalent dans le jeu",
+    "PK 11562-11566 (planche, partie_2) droite : panneau « panneau stop rouge (octogone) sur le côté du carrefour D2 (vu au loin) » ; confiance faible : confiance faible",
+    "PK 11716-11722 (planche, partie_3) gauche : rubalise « ruban rose/rouge au ras de la route » ; confiance faible : confiance faible",
+    "PK 12132-12165 (planche, partie_3) gauche : rocher « talus caillouteux bas de calcaire » ; confiance faible : confiance faible",
+    "PK 13555-13580 (planche, partie_3) gauche : panneau « petit panneau jaune (chevron ?) devant les bornes » ; confiance faible : confiance faible",
+    "PK 14632-14656 (planche, partie_3) droite : panneau « panneau bleu rond au loin » ; confiance faible : confiance faible",
+    "PK 14778-14800 (planche, partie_3) gauche : rocher « dalles calcaires claires » ; confiance faible : confiance faible",
+    "PK 14912-14922 (planche, partie_3) droite : borne « borne bleue et blanche (balise rayée) en bordure extérieure du virage » ; confiance moyenne : borne bleue et blanche (balise rayée, délinéateur) : pas d'équivalent dans le jeu",
+    "PK 15010-15018 (planche, partie_3) droite : panneau_rallye « petit panneau rouge et blanc fixé sur le mur » ; confiance faible : confiance faible",
+    "PK 15352-15374 (planche, partie_3) gauche : panneau_rallye « petit panneau jaune sur piquet à l'extérieur de l'épingle (non lu) » ; confiance faible : confiance faible",
+    "PK 16362-16376 (planche, partie_3) gauche : rocher « affleurements calcaires clairs » ; confiance faible : confiance faible",
+    "PK 16456-16462 (planche, partie_3) gauche : panneau « petit panneau de danger fixe (triangle blanc et rouge) sur le talus » ; confiance faible : confiance faible",
+    "PK 16460-16484 (planche, partie_3) gauche : poteau « poteau gris sur le talus » ; confiance faible : confiance faible",
+    "PK 16590-16720 (planche, partie_3) gauche : poteau « ligne de poteaux bois en haut du talus (non lisibles individuellement) » ; confiance faible : confiance faible",
+    "PK 16989-16995 (planche, partie_3) gauche : borne « borne blanche à tête rouge au bord de l'accotement » ; confiance faible : confiance faible",
+    "PK 17007-17013 (planche, partie_3) gauche : borne « borne blanche à tête rouge au bord de l'accotement » ; confiance faible : confiance faible",
+    "PK 17016-17034 (planche, partie_3) droite : rubalise « rubalise rouge et blanche tendue sur le bord droit (fermeture d'un chemin ?) » ; confiance faible : confiance faible",
+    "PK 17037-17043 (planche, partie_3) gauche : borne « borne blanche à tête rouge au bord de l'accotement » ; confiance faible : confiance faible",
+    "PK 17043-17049 (planche, partie_3) gauche : borne « borne blanche à tête rouge au bord de l'accotement » ; confiance faible : confiance faible",
+    "PK 17049-17055 (planche, partie_3) gauche : borne « borne blanche à tête rouge au bord de l'accotement » ; confiance faible : confiance faible",
+    "PK 17055-17061 (planche, partie_3) gauche : borne « borne blanche à tête rouge au bord de l'accotement » ; confiance faible : confiance faible",
+    "PK 17258-17276 (planche, partie_3) gauche : panneau_rallye « panneau STOP rouge rond sur pied » ; confiance élevée : panneau STOP rond rouge du point stop : pas d'équivalent dans le jeu",
+    "PK 17262-17352 (planche, partie_3) droite : panneau « panneau triangulaire fixe (double virage, flèche en N) sur mât » ; confiance élevée : triangle « double virage » : au-delà de la fin de l'axe (PK 17327), ne peut pas être posé",
+    "Véhicules garés (dépanneuse, fourgons, voitures de spectateurs, voitures de postes) et commissaires des postes 1 à 4 et 8 à 10 : non posés (véhicules et commissaires ne vont nulle part) ; les observations « public » sont également non posées (le public est géré par la construction).",
+    "PK 10-14 (planche, partie_1) gauche : cellule de chronométrage (trépied et boîtier sur la voie gauche), confiance élevée : pas d'équivalent dans le jeu, non posée ; panneau « ATTENTION CELLULE » du départ idem.",
+    "Peinture bleue en bombe sur la voie gauche, PK 3784-3812 (planche) : marquage de course, voir marquage_route.json (non_modelise).",
+    "Botte ronde ou ballot blanc-rosé au bord gauche, PK 1200-1208 (planche, partie_1, confiance moyenne) : pas d'équivalent dans le jeu.",
+    "Baril ou conteneur bleu des postes 3 et 4 (PK 4110-4125 et 5180-5205, confiance faible) : non posé.",
+    "Maison blanche à toit rouge, PK 9545-9560 droite (planche, partie_2, confiance élevée) : construction, hors de ce fichier.",
+    "Murs bas, murets, parapets et glissières vus sur la vidéo : traités par parois_rocheuses.json, ouvrages_parapets.json et glissieres.json, pas ici."
+  ],
+  "lignes_electriques_avant_le_releve_de_reconnaissances": [],
+  "rangees_avant_le_releve_de_reconnaissances": [],
+  "rangees": [],
+  "retires_apres_le_releve_de_reconnaissances": [],
+  "rochers": [
+    {
+      "pk_debut_m": 11815.7,
+      "pk_fin_m": 11827.6,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11856-11858 : borne blanche d'environ 1 m à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 11856,
+      "pk_planche_fin_m": 11858,
+      "calage": "PK de planche 11856 à 11858 converti en PK du tracé (écart de calage +40 à +40 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "nombre": 1,
+      "pas_m": 11.9
+    },
+    {
+      "pk_debut_m": 11850.6,
+      "pk_fin_m": 11864.4,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11893-11897 : borne blanche d'environ 1 m ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 11893,
+      "pk_planche_fin_m": 11897,
+      "calage": "PK de planche 11893 à 11897 converti en PK du tracé (écart de calage +42 à +43 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "nombre": 1,
+      "pas_m": 13.8
+    },
+    {
+      "pk_debut_m": 12942.2,
+      "pk_fin_m": 12971.7,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13044-13064 : bornes blanches alignées ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bornes alignées dont le nombre n'est pas compté : espacement de modélisation de 8 m",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13044,
+      "pk_planche_fin_m": 13064,
+      "calage": "PK de planche 13044 à 13064 converti en PK du tracé (écart de calage +102 à +102 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "pas_m": 8.0
+    },
+    {
+      "pk_debut_m": 13577.9,
+      "pk_fin_m": 13583.0,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13570-13574 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13570,
+      "pk_planche_fin_m": 13574,
+      "calage": "PK de planche 13570 à 13574 converti en PK du tracé (écart de calage -8 à -9 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 13600.9,
+      "pk_fin_m": 13606.0,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13588-13592 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13588,
+      "pk_planche_fin_m": 13592,
+      "calage": "PK de planche 13588 à 13592 converti en PK du tracé (écart de calage -13 à -14 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 13613.6,
+      "pk_fin_m": 13618.7,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13598-13602 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13598,
+      "pk_planche_fin_m": 13602,
+      "calage": "PK de planche 13598 à 13602 converti en PK du tracé (écart de calage -16 à -17 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 13631.5,
+      "pk_fin_m": 13636.6,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13612-13616 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13612,
+      "pk_planche_fin_m": 13616,
+      "calage": "PK de planche 13612 à 13616 converti en PK du tracé (écart de calage -19 à -21 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 13639.1,
+      "pk_fin_m": 13644.2,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13618-13622 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13618,
+      "pk_planche_fin_m": 13622,
+      "calage": "PK de planche 13618 à 13622 converti en PK du tracé (écart de calage -21 à -22 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 13646.8,
+      "pk_fin_m": 13651.9,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13624-13628 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13624,
+      "pk_planche_fin_m": 13628,
+      "calage": "PK de planche 13624 à 13628 converti en PK du tracé (écart de calage -23 à -24 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 14528.0,
+      "pk_fin_m": 14658.0,
+      "cote": "droite",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 14540-14662 : bornes béton blanc/gris d'environ 1 m, alignées en bordure extérieure du virage (au moins 4) ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); « au moins 4 » bornes alignées : 4 posées",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 14540,
+      "pk_planche_fin_m": 14662,
+      "calage": "PK de planche 14540 à 14662 converti en PK du tracé (écart de calage +12 à +14 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "nombre": 4,
+      "pas_m": 32.5
+    },
+    {
+      "pk_debut_m": 16973.0,
+      "pk_fin_m": 16979.0,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16978-16984 : borne blanche à bandes rouge et orange réfléchissantes ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bandes réfléchissantes rouge et orange",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 16978,
+      "pk_planche_fin_m": 16984,
+      "calage": "PK de planche 16978 à 16984 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 6.0
+    },
+    {
+      "pk_debut_m": 12972.4,
+      "pk_fin_m": 12972.4,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "nombre": 1,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13075 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13075,
+      "pk_planche_fin_m": 13075,
+      "calage": "PK de planche 13075 converti en PK du tracé (écart de calage +103 m, table du 19/11/2026)"
+    },
+    {
+      "pk_debut_m": 12985.0,
+      "pk_fin_m": 12985.0,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "nombre": 1,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13088 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13088,
+      "pk_planche_fin_m": 13088,
+      "calage": "PK de planche 13088 converti en PK du tracé (écart de calage +103 m, table du 19/11/2026)"
+    },
+    {
+      "pk_debut_m": 12990.9,
+      "pk_fin_m": 12990.9,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "nombre": 1,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13094 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13094,
+      "pk_planche_fin_m": 13094,
+      "calage": "PK de planche 13094 converti en PK du tracé (écart de calage +103 m, table du 19/11/2026)"
+    },
+    {
+      "pk_debut_m": 2736.0,
+      "pk_fin_m": 2780.0,
+      "cote": "droite",
+      "decalage_m": 3.0,
+      "hauteur_m": [
+        1.0,
+        2.0
+      ],
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 2736-2770 : affleurements calcaires gris de 1 à 2 m dans la garrigue ; hauteur tirée du texte (« 1 à 2 m »)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 2736,
+      "pk_planche_fin_m": 2770,
+      "calage": "PK de planche 2736 à 2770 converti en PK du tracé (écart de calage +0 à +0 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 6738.0,
+      "pk_fin_m": 6780.0,
+      "cote": "droite",
+      "decalage_m": 3.0,
+      "hauteur_m": [
+        1.5,
+        3.0
+      ],
+      "pas_m": 6.0,
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 6738-6770 : gros blocs calcaires arrondis de 1,5 à 3 m derrière un talus de pierres",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 6738,
+      "pk_planche_fin_m": 6770,
+      "calage": "PK de planche 6738 à 6770 converti en PK du tracé (écart de calage +0 à +0 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 11815.7,
+      "pk_fin_m": 11840.2,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        1.0,
+        2.0
+      ],
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11856-11882 : affleurement rocheux isolé à l'intérieur du virage",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 11856,
+      "pk_planche_fin_m": 11882,
+      "calage": "PK de planche 11856 à 11882 converti en PK du tracé (écart de calage +40 à +42 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 13000.6,
+      "pk_fin_m": 13029.7,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "hauteur_m": [
+        0.5,
+        1.5
+      ],
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13104-13134 : dalles et rochers calcaires clairs",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13104,
+      "pk_planche_fin_m": 13134,
+      "calage": "PK de planche 13104 à 13134 converti en PK du tracé (écart de calage +103 à +104 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 13815.2,
+      "pk_fin_m": 13843.3,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "hauteur_m": [
+        0.3,
+        1.0
+      ],
+      "pas_m": 3.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13756-13778 : dalles calcaires claires basses",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13756,
+      "pk_planche_fin_m": 13778,
+      "calage": "PK de planche 13756 à 13778 converti en PK du tracé (écart de calage -59 à -65 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 14016.4,
+      "pk_fin_m": 14105.0,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "hauteur_m": [
+        0.3,
+        1.0
+      ],
+      "pas_m": 3.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 14004-14100 : dalles et talus de calcaire beige clair",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 14004,
+      "pk_planche_fin_m": 14100,
+      "calage": "PK de planche 14004 à 14100 converti en PK du tracé (écart de calage -12 à -5 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 14821.2,
+      "pk_fin_m": 15073.9,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "hauteur_m": [
+        0.3,
+        1.0
+      ],
+      "pas_m": 4.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 14832-15080 : lapiaz : dalles et blocs calcaires clairs bas, garrigue",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 14832,
+      "pk_planche_fin_m": 15080,
+      "calage": "PK de planche 14832 à 15080 converti en PK du tracé (écart de calage +11 à +6 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 15188.0,
+      "pk_fin_m": 15226.8,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "hauteur_m": [
+        1.0,
+        2.0
+      ],
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 15192-15230 : talus rocheux bas, blocs gris et garrigue",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 15192,
+      "pk_planche_fin_m": 15230,
+      "calage": "PK de planche 15192 à 15230 converti en PK du tracé (écart de calage +4 à +3 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 15294.0,
+      "pk_fin_m": 15333.8,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.5,
+        1.5
+      ],
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 15296-15335 : talus rocheux et dalles calcaires claires",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 15296,
+      "pk_planche_fin_m": 15335,
+      "calage": "PK de planche 15296 à 15335 converti en PK du tracé (écart de calage +2 à +1 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 15484.0,
+      "pk_fin_m": 15522.0,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.5,
+        1.5
+      ],
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 15484-15522 : dalles et blocs calcaires bas, garrigue",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 15484,
+      "pk_planche_fin_m": 15522,
+      "calage": "PK de planche 15484 à 15522 converti en PK du tracé (écart de calage +0 à +0 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 15749.7,
+      "pk_fin_m": 15763.6,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.5,
+        1.5
+      ],
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 15750-15764 : blocs calcaires bas",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 15750,
+      "pk_planche_fin_m": 15764,
+      "calage": "PK de planche 15750 à 15764 converti en PK du tracé (écart de calage +0 à +0 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 16486.8,
+      "pk_fin_m": 16516.6,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.3,
+        1.5
+      ],
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16490-16520 : lapiaz calcaire clair, garrigue",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 16490,
+      "pk_planche_fin_m": 16520,
+      "calage": "PK de planche 16490 à 16520 converti en PK du tracé (écart de calage +3 à +3 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 16520.6,
+      "pk_fin_m": 16586.4,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        1.0,
+        3.0
+      ],
+      "pas_m": 6.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16524-16590 : lapiaz et rochers calcaires clairs",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 16524,
+      "pk_planche_fin_m": 16590,
+      "calage": "PK de planche 16524 à 16590 converti en PK du tracé (écart de calage +3 à +4 m, table du 19/11/2026) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 13738.7,
+      "pk_fin_m": 13779.3,
+      "cote": "droite",
+      "decalage_m": 6.0,
+      "hauteur_m": [
+        0.5,
+        1.0
+      ],
+      "pas_m": 3.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13696-13720 : dalles calcaires claires",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13696,
+      "pk_planche_fin_m": 13720,
+      "calage": "PK de planche 13696 à 13720 converti en PK du tracé (écart de calage -43 à -49 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt) ; pas_m = espacement de modélisation, non relevé"
+    },
+    {
+      "pk_debut_m": 17221.0,
+      "pk_fin_m": 17257.0,
+      "cote": "droite",
+      "decalage_m": 3.0,
+      "hauteur_m": [
+        1.5,
+        3.0
+      ],
+      "pas_m": 6.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 17226-17252 : talus rocheux clair beige, 2-3 m",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 17226,
+      "pk_planche_fin_m": 17252,
+      "calage": "PK de planche 17226 à 17252 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt) ; pas_m = espacement de modélisation, non relevé"
+    }
+  ],
+  "lisses": [
+    {
+      "genre": "lisse_bois",
+      "pk_debut_m": -146.4,
+      "pk_fin_m": -131.4,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "hauteur_m": 0.5,
+      "pas_m": 3.0,
+      "source": "Street View géolocalisé, octobre 2025 (data/reference/zone_depart.json, objet « cloture », PK -146.4--131.4) : Lisse basse en bois sur petits poteaux, bord droit, avec une balise orange",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "calage": "posé d'après Street View géolocalisé (zone_depart.json), PK du projet sans correction de calage ; pas des poteaux supposé (5 poteaux relevés sur 15 m)"
+    },
+    {
+      "genre": "lisse_bois",
+      "pk_debut_m": 11510.5,
+      "pk_fin_m": 11544.7,
+      "cote": "droite",
+      "decalage_m": 4.0,
+      "hauteur_m": 1.0,
+      "pas_m": 2.0,
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 11536-11560 : lisse de bois à poteaux et rubalise barrant l'accès du parking du carrefour (barrière horizontale devant les voitures) ; hauteur 1,0 m et pas 2 m supposés (valeurs des lisses du Grand Caunet)",
+      "confiance": "moyenne",
+      "nature": "rallye",
+      "pk_planche_debut_m": 11536,
+      "pk_planche_fin_m": 11560,
+      "calage": "PK de planche 11536 à 11560 converti en PK du tracé (écart de calage +26 à +25 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)"
+    },
+    {
+      "genre": "barriere_de_piste",
+      "pk_debut_m": 4788.0,
+      "pk_fin_m": 4796.0,
+      "cote": "gauche",
+      "decalage_m": 6.0,
+      "hauteur_m": 0.9,
+      "pas_m": 4.0,
+      "lisses_a_m": [
+        0.82
+      ],
+      "hauteur_lisse_m": 0.08,
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 4788-4796 : barrière rouge et blanche avec panneau, derrière le débouché de piste ; gabarit (hauteur, pas, lisse) repris de la barrière de piste du Grand Caunet, non mesuré",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 4788,
+      "pk_planche_fin_m": 4796,
+      "calage": "PK de planche 4788 à 4796 converti en PK du tracé (écart de calage +0 à +0 m, table du 19/11/2026)"
+    }
+  ],
+  "rubalises": [
+    {
+      "points": [
+        [
+          1024.0,
+          "gauche",
+          1.0
+        ],
+        [
+          1030.0,
+          "gauche",
+          1.0
+        ]
+      ],
+      "hauteur_m": 0.9,
+      "appui": "piquets",
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 1024-1030 : barrière ou ruban rouge et blanc au bord gauche (images 1020 et 1026) ; barrière ou ruban rouge et blanc ; hauteur et pas des piquets supposés",
+      "confiance": "moyenne",
+      "nature": "rallye",
+      "points_releves": [
+        [
+          1024,
+          "gauche",
+          1.0
+        ],
+        [
+          1030,
+          "gauche",
+          1.0
+        ]
+      ],
+      "calage": "PK de planche convertis en PK du tracé (table du 19/11/2026) ; côté gauche : pas de +10 m"
+    },
+    {
+      "points": [
+        [
+          11494.3,
+          "gauche",
+          3.0
+        ],
+        [
+          11542.8,
+          "gauche",
+          2.75
+        ],
+        [
+          11565.0,
+          "gauche",
+          2.5
+        ]
+      ],
+      "hauteur_m": 0.9,
+      "appui": "piquets",
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 11520-11570 : rubalise rouge tendue sur piquets le long de la route, de 11520 à 11590 environ ; vidéo de course 14/11/2026, partie_2, planche PK 11568-11590 : rubalise rouge continue sur piquets, côté intérieur de l'épingle ; deux relevés contigus fusionnés (décalage 3,0 puis 2,5 m, intérieur de l'épingle du carrefour) ; hauteur et pas des piquets supposés",
+      "confiance": "élevée",
+      "nature": "rallye",
+      "points_releves": [
+        [
+          11520,
+          "gauche",
+          3.0
+        ],
+        [
+          11568,
+          "gauche",
+          2.75
+        ],
+        [
+          11590,
+          "gauche",
+          2.5
+        ]
+      ],
+      "calage": "PK de planche convertis en PK du tracé (table du 19/11/2026) ; côté gauche : pas de +10 m"
+    },
+    {
+      "points": [
+        [
+          13008.4,
+          "gauche",
+          3.0
+        ],
+        [
+          13023.9,
+          "gauche",
+          3.0
+        ]
+      ],
+      "hauteur_m": 0.9,
+      "appui": "piquets",
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13112-13128 : rubalise verte sur piquets le long des rochers ; rubalise verte (le jeu n'a qu'un ruban) ; hauteur et pas des piquets supposés",
+      "confiance": "moyenne",
+      "nature": "rallye",
+      "points_releves": [
+        [
+          13112,
+          "gauche",
+          3.0
+        ],
+        [
+          13128,
+          "gauche",
+          3.0
+        ]
+      ],
+      "calage": "PK de planche convertis en PK du tracé (table du 19/11/2026) ; côté gauche : pas de +10 m"
+    },
+    {
+      "points": [
+        [
+          14902.7,
+          "gauche",
+          4.0
+        ],
+        [
+          14923.1,
+          "gauche",
+          4.0
+        ]
+      ],
+      "hauteur_m": 0.9,
+      "appui": "piquets",
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 14912-14932 : rubalise rouge sur piquets le long de la zone claire ; hauteur et pas des piquets supposés",
+      "confiance": "moyenne",
+      "nature": "rallye",
+      "points_releves": [
+        [
+          14912,
+          "gauche",
+          4.0
+        ],
+        [
+          14932,
+          "gauche",
+          4.0
+        ]
+      ],
+      "calage": "PK de planche convertis en PK du tracé (table du 19/11/2026) ; côté gauche : pas de +10 m"
+    },
+    {
+      "points": [
+        [
+          15334.8,
+          "gauche",
+          4.0
+        ],
+        [
+          15377.6,
+          "gauche",
+          4.0
+        ]
+      ],
+      "hauteur_m": 0.9,
+      "appui": "piquets",
+      "pas_m": 4.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 15336-15378 : rubalise rouge et blanche à double brin sur piquets à l'extérieur de l'épingle à droite ; double brin rendu en un seul ruban ; hauteur et pas des piquets supposés",
+      "confiance": "élevée",
+      "nature": "rallye",
+      "points_releves": [
+        [
+          15336,
+          "gauche",
+          4.0
+        ],
+        [
+          15378,
+          "gauche",
+          4.0
+        ]
+      ],
+      "calage": "PK de planche convertis en PK du tracé (table du 19/11/2026) ; côté gauche : pas de +10 m"
+    }
+  ],
+  "objets_du_rallye_avant_le_releve_de_course": [],
+  "types_de_rochers_du_jeu_abandonnes": {
+    "pourquoi": "vus en jeu le 13/11/2026 au soir : rochers ronds et sombres du jeu, alors que la reconnaissance montre des blocs et des affleurements de calcaire blanc ; remplacés par les blocs du projet (scripts/pierres_calcaires.py)",
+    "types": {
+      "rocher_a": {
+        "maillage_jeu": "/Game/Props/Nature/ForestRockWjxqcct/SM_ForestRockWjxqcct",
+        "description": "bloc de roche du jeu, 0.57 m de haut à l'échelle 1",
+        "lacet_relatif_deg": 0,
+        "lacet_aleatoire": true,
+        "enfoncement_m": 0.05,
+        "hauteur_native_m": 0.57,
+        "largeur_native_m": 1.1,
+        "hauteurs_rendues_m": [
+          0.31,
+          1.08
+        ],
+        "bornes_cm": {
+          "min": [
+            -61,
+            -49,
+            -5
+          ],
+          "max": [
+            61,
+            49,
+            57
+          ]
+        }
+      },
+      "rocher_b": {
+        "maillage_jeu": "/Game/Props/Nature/RockWjwvac3/SM_RockWjwvac3",
+        "description": "bloc de roche du jeu, 0.43 m de haut à l'échelle 1",
+        "lacet_relatif_deg": 0,
+        "lacet_aleatoire": true,
+        "enfoncement_m": 0.05,
+        "hauteur_native_m": 0.43,
+        "largeur_native_m": 0.9,
+        "hauteurs_rendues_m": [
+          0.24,
+          0.82
+        ],
+        "bornes_cm": {
+          "min": [
+            -49,
+            -41,
+            -5
+          ],
+          "max": [
+            49,
+            40,
+            43
+          ]
+        }
+      },
+      "rocher_c": {
+        "maillage_jeu": "/Game/Props/Nature/RockShopk/SM_RockShopk",
+        "description": "bloc de roche du jeu, 1.19 m de haut à l'échelle 1",
+        "lacet_relatif_deg": 0,
+        "lacet_aleatoire": true,
+        "enfoncement_m": 0.05,
+        "hauteur_native_m": 1.19,
+        "largeur_native_m": 1.4,
+        "hauteurs_rendues_m": [
+          0.65,
+          2.26
+        ],
+        "bornes_cm": {
+          "min": [
+            -58,
+            -81,
+            -6
+          ],
+          "max": [
+            62,
+            81,
+            119
+          ]
+        }
+      },
+      "rocher_d": {
+        "maillage_jeu": "/Game/Props/Nature/ForestRockWgqrfdi/SM_ForestRockWgqrfdi",
+        "description": "bloc de roche du jeu, 0.2 m de haut à l'échelle 1",
+        "lacet_relatif_deg": 0,
+        "lacet_aleatoire": true,
+        "enfoncement_m": 0.05,
+        "hauteur_native_m": 0.2,
+        "largeur_native_m": 0.44,
+        "hauteurs_rendues_m": [
+          0.11,
+          0.38
+        ],
+        "bornes_cm": {
+          "min": [
+            -24,
+            -23,
+            -3
+          ],
+          "max": [
+            20,
+            20,
+            20
+          ]
+        }
+      }
+    }
+  },
+  "retires_au_controle_du_14_11": [],
+  "types_de_poteaux_du_jeu_abandonnes": {
+    "poteau_beton": {
+      "maillage_jeu": "/Game/Props/MonteCarloProps/MonPylonB/SM_MonPylonB11",
+      "description": "fût de béton clair sans traverse, 9,2 m ramené à 7,8 m (échelle 0,85). Relevé du sixième essai (13/11/2026 au soir) : les poteaux « béton » sortaient en bois sombre et épais ; SM_MonPylonC11 est en fait un poteau de bois (sa texture est une bande de bois dans l'atlas de la famille C). La famille MonPylonB du jeu est tout en béton clair : SM_MonPylonB11 en est le fût simple (44 x 56 cm au pied), sans la large traverse de SM_MonPylonB15 qui paraissait démesurée le 13/11.",
+      "lacet_relatif_deg": 0,
+      "bornes_cm": {
+        "min": [
+          -22,
+          -28,
+          -19
+        ],
+        "max": [
+          22,
+          28,
+          917
+        ]
+      },
+      "collision": {
+        "forme": "cylinder",
+        "paroi": "PM_WallConcrete",
+        "diametre_m": 0.3,
+        "hauteur_m": 3.5,
+        "enfoui_m": 0.4
+      },
+      "cable": {
+        "hauteur_m": 7.4,
+        "ecarts_m": [
+          -0.2,
+          0.0,
+          0.2
+        ]
+      },
+      "maillage_jeu_avant_le_13_11": "/Game/Props/MonteCarloProps/MonPylonB/SM_MonPylonB15",
+      "enfoncement_m": 0.0,
+      "maillage_jeu_avant_le_13_11_soir": "/Game/Props/MonteCarloProps/MonPylonC/SM_MonPylonC9",
+      "maillage_jeu_jusqu_au_13_11_nuit": "/Game/Props/MonteCarloProps/MonPylonC/SM_MonPylonC11",
+      "echelle": 0.85
+    }
+  },
+  "commissaires_et_public_non_poses": {
+    "note": "Commissaires, officiels et public relevés sur la vidéo de course, NON POSÉS : le catalogue du jeu n'a aucune personne en maillage statique utilisable. Commissaires (Characters/Common/Marshal : SK_MarshalMale_*, SK_MarshalFemale_*) et public haute définition (Characters/Crowd_HiRes) sont des maillages squelettiques animés, posés par le jeu lui-même (Data/Marshals : BC_Marshal, séquences de départ et d'arrivée BC_MarshalStartEndSequence*, BC_StopMarshal*). Le public lointain (Data/Crowd/CrowdMeshes/*/SM_*_Generated) est fait de StaticMesh, mais animés par leur matériau (texture d'os, AnimToTexture, interrupteur CrowdCustomData) avec des données par instance fournies par le système de foule du jeu (Mass, DA_CrowdSetup) ; posé seul, sans ces données ni la texture d'animation, son allure est imprévisible (pose de référence bras écartés, 1,06 m d'envergure lue dans ses bornes, ou sommets écrasés). Depuis le 14/11/2026 (docs/15_commissaires_et_public.md, méthode A), les 10 personnages animés du niveau persistant de Hafren South (parc d'assistance : 4 commissaires BC_Marshal_C, 6 spectateurs BC_HighResCrowd_C) sont déplacés à ces places par l'étape 1 (acr-ref stage-build --characters 1, retouche pc/patches/0005-personnages.patch) : champ « personnages » de chaque entrée (étiquettes d'acteurs du jeu ; liste vide = place non pourvue), « decalages_m » (un décalage par personne), « glissement_m » (groupe décalé le long de la route), « regard_amont_m » (point de l'axe regardé, en amont ; 15 m par défaut). Positions calculées par scripts/mobilier.py, personnages().",
+    "liste": [
+      {
+        "pk_m": 1.0,
+        "cote": "droite",
+        "decalage_m": 3.0,
+        "role": "officiel du départ près de la cellule « ATTENTION CELLULE »",
+        "source": "vidéo de course 14/11/2026 (Tom Pieri, BMW M3 E30), data/reference/releve_course/partie_1.json PK 0-12",
+        "personnages": [
+          "BC_Marshal113"
+        ],
+        "regard_amont_m": 3.0
+      },
+      {
+        "pk_m": 400.0,
+        "cote": "gauche",
+        "decalage_m": 3.0,
+        "role": "foule alignée derrière le bord gauche après la première épingle (2 sur 15 à 25)",
+        "source": "vidéo de course 14/11/2026 (Tom Pieri, BMW M3 E30), data/reference/releve_course/partie_1.json PK 376-430",
+        "personnages": [
+          "BC_HighResCrowd",
+          "BC_HighResCrowd3"
+        ],
+        "regard_amont_m": 20.0
+      },
+      {
+        "pk_m": 1215.0,
+        "cote": "gauche",
+        "decalage_m": 4.0,
+        "role": "poste 1 : deux commissaires près du 4x4 rouge, à l'épingle",
+        "source": "vidéo de course 14/11/2026 (Tom Pieri, BMW M3 E30), data/reference/releve_course/partie_1.json PK 1210-1220",
+        "personnages": [
+          "BC_Marshal111",
+          "BC_Marshal112"
+        ],
+        "regard_amont_m": 20.0
+      },
+      {
+        "pk_m": 8002.0,
+        "cote": "gauche",
+        "decalage_m": 5.0,
+        "role": "public sur le parking du col de l'Espigoulier",
+        "source": "vidéo de course 14/11/2026 (Tom Pieri, BMW M3 E30), data/reference/releve_course/partie_2.json PK 7992-8012",
+        "personnages": [
+          "BC_HighResCrowd2",
+          "BC_HighResCrowd5"
+        ],
+        "regard_amont_m": 20.0
+      },
+      {
+        "pk_m": 11560.0,
+        "cote": "gauche",
+        "decalage_m": 3.0,
+        "role": "poste 8 (radio) au carrefour D2 / D45A",
+        "source": "vidéo de course 14/11/2026 (Tom Pieri, BMW M3 E30), data/reference/releve_course/partie_2.json PK 11556-11568",
+        "personnages": [
+          "BC_Marshal110"
+        ],
+        "regard_amont_m": 15.0
+      },
+      {
+        "pk_m": 16920.0,
+        "cote": "droite",
+        "decalage_m": 4.0,
+        "role": "public à l'arrivée lancée (2 sur 6 à 8)",
+        "source": "vidéo de course 14/11/2026 (Tom Pieri, BMW M3 E30), data/reference/releve_course/partie_3.json PK 16900-16935",
+        "personnages": [
+          "BC_HighResCrowd4",
+          "BC_HighResCrowd6"
+        ],
+        "regard_amont_m": 20.0
+      }
+    ],
+    "note_sainte_baume": "19/11/2026 : la liste héritée du Grand Caunet (PK 1, 27, 3650, 6509, 6573, 6736, avec personnages BC_Marshal* / BC_HighResCrowd*) a été vidée : ses PK ne sont pas ceux de La Sainte Baume. Commissaires, officiels et public ne sont pas posés par ce fichier."
+  },
+  "vehicules_du_jeu": {
+    "note": "Feux des véhicules non conduisibles du jeu (Props/NonDrivableVehicles), relus le 15/11/2026 avec acr-ref sur les archives d'origine (construction 25170642). Chaque maillage a trois emplacements de matériau ; celui des feux (« feux », numéro d'emplacement) est rendu par une variante de M_NonDriveableVehicleGlass, dont le jeu a jusqu'à quatre versions par véhicule (…MiscAllLightsOff, …MiscAllLightsOn, …NormalLightsOnly, …EmergencyLightsOnly) qui ne diffèrent que par leurs static switch : UseEmissives (faux dans le maître) allume les feux, Enable1002 à Enable1005 choisissent les groupes de feux, UseBlinking1003 fait clignoter le groupe 1003 (clignotants et feux de détresse). SM_MpvA porte par défaut MI_MpvAMiscAllLightsOn (UseEmissives, Enable1002 à 1004, UseBlinking1003) : posé tel quel, le monospace avait ses feux allumés et ses clignotants en marche (essai de la seizième version, 15/11/2026 : « sur certains véhicules statiques, les clignotants sont allumés ») ; les six autres maillages portent déjà la variante éteinte. Le studio ne compte jamais sur la variante par défaut : dans Hafren South, Bollène, Sisteron, Elatia et Loutraki, chacun de ses véhicules (acteurs BC_*, dont 30 BC_MpvA à Elatia et Loutraki) remplace l'emplacement des feux par la variante « …MiscAllLightsOff » (OverrideMaterials du composant de maillage ; aucune donnée de primitive : dans ces deux maîtres, les indices 9 et 10 ne servent qu'à la poussière), et cache les projecteurs du Blueprint (bVisible faux) ; seuls deux camions d'assistance de Bollène sont allumés. 16_paquet_unreal.py écrit ce remplacement dans le manifeste pour chacun de nos véhicules, construire_niveau.py pose la variante éteinte du jeu sur l'emplacement, et relire_decor.py vérifie dans le niveau cuit qu'aucun emplacement d'un véhicule n'est rendu par une variante à UseEmissives. « emplacements » : noms des emplacements du maillage du jeu, dans l'ordre (le factice en reçoit autant).",
+    "maitre_des_feux": "/Game/Props/NonDrivableVehicles/MasterMaterial/M_NonDriveableVehicleGlass",
+    "maillages": {
+      "/Game/Props/NonDrivableVehicles/HatchbackA/SM_HatchbackA": {
+        "emplacements": [
+          "interior",
+          "glass",
+          "low"
+        ],
+        "feux": 0,
+        "feux_par_defaut": "/Game/Props/NonDrivableVehicles/HatchbackA/MI_HatchbackAMiscAllLightsOff",
+        "feux_eteints": "/Game/Props/NonDrivableVehicles/HatchbackA/MI_HatchbackAMiscAllLightsOff"
+      },
+      "/Game/Props/NonDrivableVehicles/MpvA/SM_MpvA": {
+        "emplacements": [
+          "body",
+          "GlassLight",
+          "Glass"
+        ],
+        "feux": 1,
+        "feux_par_defaut": "/Game/Props/NonDrivableVehicles/MpvA/MI_MpvAMiscAllLightsOn",
+        "feux_eteints": "/Game/Props/NonDrivableVehicles/MpvA/MI_MpvAMiscAllLightsOff"
+      },
+      "/Game/Props/NonDrivableVehicles/SecurityCarA/SM_SecurityCarA": {
+        "emplacements": [
+          "SecurityCarAMain",
+          "SecurityCarAMisc",
+          "SecurityCarAGlass"
+        ],
+        "feux": 1,
+        "feux_par_defaut": "/Game/Props/NonDrivableVehicles/SecurityCarA/MI_SecurityCarAMiscAllLightsOff",
+        "feux_eteints": "/Game/Props/NonDrivableVehicles/SecurityCarA/MI_SecurityCarAMiscAllLightsOff"
+      },
+      "/Game/Props/NonDrivableVehicles/SedanB/SM_SedanB": {
+        "emplacements": [
+          "body",
+          "Glass",
+          "lightandGlass"
+        ],
+        "feux": 2,
+        "feux_par_defaut": "/Game/Props/NonDrivableVehicles/SedanB/MI_SedanBMiscAllLightsOff",
+        "feux_eteints": "/Game/Props/NonDrivableVehicles/SedanB/MI_SedanBMiscAllLightsOff"
+      },
+      "/Game/Props/NonDrivableVehicles/StationWagonA/SM_StationWagon": {
+        "emplacements": [
+          "body",
+          "lightandGlass",
+          "Glass"
+        ],
+        "feux": 1,
+        "feux_par_defaut": "/Game/Props/NonDrivableVehicles/StationWagonA/MI_StationWagonAMiscAllLightsOff",
+        "feux_eteints": "/Game/Props/NonDrivableVehicles/StationWagonA/MI_StationWagonAMiscAllLightsOff"
+      },
+      "/Game/Props/NonDrivableVehicles/SuvA/SM_SuvA": {
+        "emplacements": [
+          "MI_SuvAMain",
+          "MI_SuvAMisc",
+          "MI_SuvAGlass"
+        ],
+        "feux": 1,
+        "feux_par_defaut": "/Game/Props/NonDrivableVehicles/SuvA/MI_SuvAMiscAllLightsOff",
+        "feux_eteints": "/Game/Props/NonDrivableVehicles/SuvA/MI_SuvAMiscAllLightsOff"
+      },
+      "/Game/Props/NonDrivableVehicles/VanA/SM_VanCrew": {
+        "emplacements": [
+          "MI_VanAGlass",
+          "alt",
+          "low_001"
+        ],
+        "feux": 1,
+        "feux_par_defaut": "/Game/Props/NonDrivableVehicles/VanA/MI_VanAMiscAllLightsOff",
+        "feux_eteints": "/Game/Props/NonDrivableVehicles/VanA/MI_VanAMiscAllLightsOff"
+      }
+    }
+  }
+}

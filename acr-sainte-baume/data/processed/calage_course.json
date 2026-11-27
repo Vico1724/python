@@ -1,0 +1,4779 @@
+{
+ "video": "ES8 La Sainte Baume  Tom Pieri - Fabien Cortes  M3 E30.mp4",
+ "duree_s": 780.6,
+ "images_par_s": 29.97,
+ "pas_s": 0.2,
+ "echelle_deg_par_px": -0.50068,
+ "cout_moyen_par_pas": 25.076,
+ "residu_de_rotation_deg": {
+  "ecart_type": 3.503,
+  "p95": 6.471
+ },
+ "pk_au_debut_m": -896.0,
+ "pk_a_la_fin_m": 18148.4,
+ "vitesse_kmh": {
+  "mediane": 90.9,
+  "max": 180.0
+ },
+ "biais_fixe_deg_par_pas": 0.3547,
+ "biais_par_metre_deg": -0.07756,
+ "derive_totale_deg": 106.1,
+ "virages": {
+  "nombre": 170,
+  "ecart_absolu_median_deg": 46.3,
+  "ecart_p90_deg": 146.5,
+  "ecart_max_deg": 240.2,
+  "detail": [
+   {
+    "pk_debut": -160,
+    "pk_fin": -80,
+    "sens": "gauche",
+    "trace_deg": 22.8,
+    "camera_deg": 2.2,
+    "ecart_deg": -20.5
+   },
+   {
+    "pk_debut": -80,
+    "pk_fin": 5,
+    "sens": "droite",
+    "trace_deg": -168.8,
+    "camera_deg": -11.5,
+    "ecart_deg": 157.3
+   },
+   {
+    "pk_debut": 5,
+    "pk_fin": 137,
+    "sens": "gauche",
+    "trace_deg": 33.2,
+    "camera_deg": -15.9,
+    "ecart_deg": -49.1
+   },
+   {
+    "pk_debut": 137,
+    "pk_fin": 170,
+    "sens": "droite",
+    "trace_deg": -30.3,
+    "camera_deg": -6.8,
+    "ecart_deg": 23.4
+   },
+   {
+    "pk_debut": 170,
+    "pk_fin": 195,
+    "sens": "gauche",
+    "trace_deg": 16.4,
+    "camera_deg": -8.4,
+    "ecart_deg": -24.8
+   },
+   {
+    "pk_debut": 195,
+    "pk_fin": 252,
+    "sens": "droite",
+    "trace_deg": -0.2,
+    "camera_deg": -22.3,
+    "ecart_deg": -22.0
+   },
+   {
+    "pk_debut": 252,
+    "pk_fin": 340,
+    "sens": "gauche",
+    "trace_deg": 205.7,
+    "camera_deg": 26.4,
+    "ecart_deg": -179.2
+   },
+   {
+    "pk_debut": 340,
+    "pk_fin": 444,
+    "sens": "droite",
+    "trace_deg": -36.4,
+    "camera_deg": 50.0,
+    "ecart_deg": 86.4
+   },
+   {
+    "pk_debut": 444,
+    "pk_fin": 493,
+    "sens": "gauche",
+    "trace_deg": 26.9,
+    "camera_deg": -3.4,
+    "ecart_deg": -30.3
+   },
+   {
+    "pk_debut": 493,
+    "pk_fin": 581,
+    "sens": "droite",
+    "trace_deg": -39.0,
+    "camera_deg": -16.3,
+    "ecart_deg": 22.7
+   },
+   {
+    "pk_debut": 581,
+    "pk_fin": 739,
+    "sens": "gauche",
+    "trace_deg": 51.7,
+    "camera_deg": -12.8,
+    "ecart_deg": -64.5
+   },
+   {
+    "pk_debut": 739,
+    "pk_fin": 773,
+    "sens": "droite",
+    "trace_deg": -14.7,
+    "camera_deg": 11.5,
+    "ecart_deg": 26.2
+   },
+   {
+    "pk_debut": 773,
+    "pk_fin": 864,
+    "sens": "gauche",
+    "trace_deg": 31.1,
+    "camera_deg": 7.4,
+    "ecart_deg": -23.6
+   },
+   {
+    "pk_debut": 864,
+    "pk_fin": 905,
+    "sens": "droite",
+    "trace_deg": -32.9,
+    "camera_deg": 4.4,
+    "ecart_deg": 37.3
+   },
+   {
+    "pk_debut": 905,
+    "pk_fin": 1025,
+    "sens": "gauche",
+    "trace_deg": 23.4,
+    "camera_deg": 6.0,
+    "ecart_deg": -17.5
+   },
+   {
+    "pk_debut": 1025,
+    "pk_fin": 1086,
+    "sens": "droite",
+    "trace_deg": -25.6,
+    "camera_deg": -8.8,
+    "ecart_deg": 16.8
+   },
+   {
+    "pk_debut": 1086,
+    "pk_fin": 1176,
+    "sens": "gauche",
+    "trace_deg": 31.1,
+    "camera_deg": 36.9,
+    "ecart_deg": 5.8
+   },
+   {
+    "pk_debut": 1176,
+    "pk_fin": 1253,
+    "sens": "droite",
+    "trace_deg": -185.0,
+    "camera_deg": -9.8,
+    "ecart_deg": 175.2
+   },
+   {
+    "pk_debut": 1253,
+    "pk_fin": 1365,
+    "sens": "gauche",
+    "trace_deg": 149.7,
+    "camera_deg": 17.8,
+    "ecart_deg": -131.9
+   },
+   {
+    "pk_debut": 1365,
+    "pk_fin": 1420,
+    "sens": "droite",
+    "trace_deg": -8.4,
+    "camera_deg": -8.8,
+    "ecart_deg": -0.4
+   },
+   {
+    "pk_debut": 1420,
+    "pk_fin": 1552,
+    "sens": "gauche",
+    "trace_deg": 22.0,
+    "camera_deg": -17.1,
+    "ecart_deg": -39.1
+   },
+   {
+    "pk_debut": 1552,
+    "pk_fin": 1582,
+    "sens": "droite",
+    "trace_deg": -21.7,
+    "camera_deg": -7.3,
+    "ecart_deg": 14.4
+   },
+   {
+    "pk_debut": 1582,
+    "pk_fin": 1677,
+    "sens": "gauche",
+    "trace_deg": 29.3,
+    "camera_deg": 16.0,
+    "ecart_deg": -13.3
+   },
+   {
+    "pk_debut": 1677,
+    "pk_fin": 1716,
+    "sens": "droite",
+    "trace_deg": -53.8,
+    "camera_deg": -1.9,
+    "ecart_deg": 51.9
+   },
+   {
+    "pk_debut": 1716,
+    "pk_fin": 1738,
+    "sens": "droite",
+    "trace_deg": -3.9,
+    "camera_deg": -8.2,
+    "ecart_deg": -4.3
+   },
+   {
+    "pk_debut": 1738,
+    "pk_fin": 1781,
+    "sens": "droite",
+    "trace_deg": -47.2,
+    "camera_deg": -11.5,
+    "ecart_deg": 35.7
+   },
+   {
+    "pk_debut": 1781,
+    "pk_fin": 1850,
+    "sens": "gauche",
+    "trace_deg": 37.2,
+    "camera_deg": 24.4,
+    "ecart_deg": -12.7
+   },
+   {
+    "pk_debut": 1850,
+    "pk_fin": 1896,
+    "sens": "droite",
+    "trace_deg": -46.0,
+    "camera_deg": -13.1,
+    "ecart_deg": 33.0
+   },
+   {
+    "pk_debut": 1896,
+    "pk_fin": 2063,
+    "sens": "gauche",
+    "trace_deg": 88.6,
+    "camera_deg": 1.9,
+    "ecart_deg": -86.8
+   },
+   {
+    "pk_debut": 2063,
+    "pk_fin": 2120,
+    "sens": "droite",
+    "trace_deg": -57.1,
+    "camera_deg": 21.3,
+    "ecart_deg": 78.4
+   },
+   {
+    "pk_debut": 2120,
+    "pk_fin": 2184,
+    "sens": "gauche",
+    "trace_deg": 39.2,
+    "camera_deg": 3.1,
+    "ecart_deg": -36.2
+   },
+   {
+    "pk_debut": 2184,
+    "pk_fin": 2211,
+    "sens": "droite",
+    "trace_deg": -19.6,
+    "camera_deg": -22.6,
+    "ecart_deg": -3.0
+   },
+   {
+    "pk_debut": 2211,
+    "pk_fin": 2346,
+    "sens": "gauche",
+    "trace_deg": 72.4,
+    "camera_deg": 13.5,
+    "ecart_deg": -58.8
+   },
+   {
+    "pk_debut": 2346,
+    "pk_fin": 2396,
+    "sens": "droite",
+    "trace_deg": -23.8,
+    "camera_deg": -1.5,
+    "ecart_deg": 22.3
+   },
+   {
+    "pk_debut": 2396,
+    "pk_fin": 2484,
+    "sens": "gauche",
+    "trace_deg": 20.7,
+    "camera_deg": 1.7,
+    "ecart_deg": -18.9
+   },
+   {
+    "pk_debut": 2484,
+    "pk_fin": 2616,
+    "sens": "droite",
+    "trace_deg": -20.2,
+    "camera_deg": 14.2,
+    "ecart_deg": 34.4
+   },
+   {
+    "pk_debut": 2616,
+    "pk_fin": 2849,
+    "sens": "gauche",
+    "trace_deg": 192.8,
+    "camera_deg": -4.3,
+    "ecart_deg": -197.1
+   },
+   {
+    "pk_debut": 2849,
+    "pk_fin": 3264,
+    "sens": "droite",
+    "trace_deg": -208.1,
+    "camera_deg": 18.4,
+    "ecart_deg": 226.5
+   },
+   {
+    "pk_debut": 3264,
+    "pk_fin": 3403,
+    "sens": "gauche",
+    "trace_deg": 203.1,
+    "camera_deg": 24.7,
+    "ecart_deg": -178.4
+   },
+   {
+    "pk_debut": 3403,
+    "pk_fin": 3529,
+    "sens": "droite",
+    "trace_deg": -195.9,
+    "camera_deg": -12.7,
+    "ecart_deg": 183.2
+   },
+   {
+    "pk_debut": 3529,
+    "pk_fin": 3577,
+    "sens": "gauche",
+    "trace_deg": 24.7,
+    "camera_deg": 7.0,
+    "ecart_deg": -17.8
+   },
+   {
+    "pk_debut": 3577,
+    "pk_fin": 3720,
+    "sens": "droite",
+    "trace_deg": -67.5,
+    "camera_deg": 7.1,
+    "ecart_deg": 74.6
+   },
+   {
+    "pk_debut": 3720,
+    "pk_fin": 3885,
+    "sens": "gauche",
+    "trace_deg": 219.8,
+    "camera_deg": 38.2,
+    "ecart_deg": -181.5
+   },
+   {
+    "pk_debut": 3885,
+    "pk_fin": 4105,
+    "sens": "droite",
+    "trace_deg": -236.5,
+    "camera_deg": -45.7,
+    "ecart_deg": 190.8
+   },
+   {
+    "pk_debut": 4105,
+    "pk_fin": 4295,
+    "sens": "gauche",
+    "trace_deg": 211.2,
+    "camera_deg": 11.1,
+    "ecart_deg": -200.1
+   },
+   {
+    "pk_debut": 4295,
+    "pk_fin": 4430,
+    "sens": "droite",
+    "trace_deg": -191.6,
+    "camera_deg": -23.8,
+    "ecart_deg": 167.8
+   },
+   {
+    "pk_debut": 4430,
+    "pk_fin": 4530,
+    "sens": "gauche",
+    "trace_deg": 70.6,
+    "camera_deg": 14.0,
+    "ecart_deg": -56.6
+   },
+   {
+    "pk_debut": 4530,
+    "pk_fin": 4920,
+    "sens": "droite",
+    "trace_deg": -122.8,
+    "camera_deg": -21.5,
+    "ecart_deg": 101.3
+   },
+   {
+    "pk_debut": 4920,
+    "pk_fin": 5008,
+    "sens": "gauche",
+    "trace_deg": 91.0,
+    "camera_deg": 23.1,
+    "ecart_deg": -67.9
+   },
+   {
+    "pk_debut": 5008,
+    "pk_fin": 5057,
+    "sens": "droite",
+    "trace_deg": -52.7,
+    "camera_deg": -14.7,
+    "ecart_deg": 38.1
+   },
+   {
+    "pk_debut": 5057,
+    "pk_fin": 5100,
+    "sens": "gauche",
+    "trace_deg": 49.2,
+    "camera_deg": 14.4,
+    "ecart_deg": -34.8
+   },
+   {
+    "pk_debut": 5100,
+    "pk_fin": 5187,
+    "sens": "droite",
+    "trace_deg": -87.7,
+    "camera_deg": -21.9,
+    "ecart_deg": 65.9
+   },
+   {
+    "pk_debut": 5187,
+    "pk_fin": 5338,
+    "sens": "gauche",
+    "trace_deg": 266.7,
+    "camera_deg": 26.5,
+    "ecart_deg": -240.2
+   },
+   {
+    "pk_debut": 5338,
+    "pk_fin": 5396,
+    "sens": "droite",
+    "trace_deg": -65.9,
+    "camera_deg": -6.7,
+    "ecart_deg": 59.1
+   },
+   {
+    "pk_debut": 5396,
+    "pk_fin": 5461,
+    "sens": "gauche",
+    "trace_deg": 69.4,
+    "camera_deg": 2.9,
+    "ecart_deg": -66.5
+   },
+   {
+    "pk_debut": 5461,
+    "pk_fin": 5516,
+    "sens": "droite",
+    "trace_deg": -83.7,
+    "camera_deg": -25.8,
+    "ecart_deg": 57.9
+   },
+   {
+    "pk_debut": 5516,
+    "pk_fin": 5566,
+    "sens": "gauche",
+    "trace_deg": 70.4,
+    "camera_deg": 31.9,
+    "ecart_deg": -38.5
+   },
+   {
+    "pk_debut": 5566,
+    "pk_fin": 5684,
+    "sens": "droite",
+    "trace_deg": -239.4,
+    "camera_deg": -13.8,
+    "ecart_deg": 225.6
+   },
+   {
+    "pk_debut": 5684,
+    "pk_fin": 5735,
+    "sens": "gauche",
+    "trace_deg": 83.5,
+    "camera_deg": 23.6,
+    "ecart_deg": -59.9
+   },
+   {
+    "pk_debut": 5735,
+    "pk_fin": 5783,
+    "sens": "droite",
+    "trace_deg": -57.3,
+    "camera_deg": -26.5,
+    "ecart_deg": 30.9
+   },
+   {
+    "pk_debut": 5783,
+    "pk_fin": 5852,
+    "sens": "gauche",
+    "trace_deg": 70.7,
+    "camera_deg": 16.8,
+    "ecart_deg": -53.9
+   },
+   {
+    "pk_debut": 5852,
+    "pk_fin": 6039,
+    "sens": "droite",
+    "trace_deg": -99.4,
+    "camera_deg": -13.9,
+    "ecart_deg": 85.5
+   },
+   {
+    "pk_debut": 6039,
+    "pk_fin": 6085,
+    "sens": "gauche",
+    "trace_deg": 58.4,
+    "camera_deg": 24.6,
+    "ecart_deg": -33.8
+   },
+   {
+    "pk_debut": 6085,
+    "pk_fin": 6257,
+    "sens": "droite",
+    "trace_deg": -111.6,
+    "camera_deg": -21.8,
+    "ecart_deg": 89.8
+   },
+   {
+    "pk_debut": 6257,
+    "pk_fin": 6571,
+    "sens": "gauche",
+    "trace_deg": 129.2,
+    "camera_deg": 17.2,
+    "ecart_deg": -112.0
+   },
+   {
+    "pk_debut": 6571,
+    "pk_fin": 6671,
+    "sens": "droite",
+    "trace_deg": -9.9,
+    "camera_deg": -24.3,
+    "ecart_deg": -14.5
+   },
+   {
+    "pk_debut": 6671,
+    "pk_fin": 6755,
+    "sens": "gauche",
+    "trace_deg": 183.3,
+    "camera_deg": 22.4,
+    "ecart_deg": -160.8
+   },
+   {
+    "pk_debut": 6755,
+    "pk_fin": 7188,
+    "sens": "droite",
+    "trace_deg": -100.7,
+    "camera_deg": -30.9,
+    "ecart_deg": 69.9
+   },
+   {
+    "pk_debut": 7188,
+    "pk_fin": 7301,
+    "sens": "gauche",
+    "trace_deg": 93.2,
+    "camera_deg": 33.6,
+    "ecart_deg": -59.6
+   },
+   {
+    "pk_debut": 7301,
+    "pk_fin": 7373,
+    "sens": "droite",
+    "trace_deg": -76.1,
+    "camera_deg": -32.3,
+    "ecart_deg": 43.9
+   },
+   {
+    "pk_debut": 7373,
+    "pk_fin": 7493,
+    "sens": "gauche",
+    "trace_deg": 84.0,
+    "camera_deg": 17.7,
+    "ecart_deg": -66.4
+   },
+   {
+    "pk_debut": 7493,
+    "pk_fin": 7530,
+    "sens": "droite",
+    "trace_deg": -13.3,
+    "camera_deg": -27.0,
+    "ecart_deg": -13.7
+   },
+   {
+    "pk_debut": 7530,
+    "pk_fin": 7570,
+    "sens": "gauche",
+    "trace_deg": 2.0,
+    "camera_deg": 6.6,
+    "ecart_deg": 4.6
+   },
+   {
+    "pk_debut": 7570,
+    "pk_fin": 7694,
+    "sens": "droite",
+    "trace_deg": -90.7,
+    "camera_deg": -8.9,
+    "ecart_deg": 81.8
+   },
+   {
+    "pk_debut": 7694,
+    "pk_fin": 7821,
+    "sens": "gauche",
+    "trace_deg": 99.4,
+    "camera_deg": 22.7,
+    "ecart_deg": -76.7
+   },
+   {
+    "pk_debut": 7821,
+    "pk_fin": 7911,
+    "sens": "droite",
+    "trace_deg": -21.8,
+    "camera_deg": -31.1,
+    "ecart_deg": -9.3
+   },
+   {
+    "pk_debut": 7911,
+    "pk_fin": 8002,
+    "sens": "gauche",
+    "trace_deg": 31.8,
+    "camera_deg": 12.7,
+    "ecart_deg": -19.2
+   },
+   {
+    "pk_debut": 8002,
+    "pk_fin": 8157,
+    "sens": "droite",
+    "trace_deg": -59.9,
+    "camera_deg": -22.5,
+    "ecart_deg": 37.4
+   },
+   {
+    "pk_debut": 8157,
+    "pk_fin": 8219,
+    "sens": "gauche",
+    "trace_deg": 14.5,
+    "camera_deg": 16.0,
+    "ecart_deg": 1.5
+   },
+   {
+    "pk_debut": 8219,
+    "pk_fin": 8551,
+    "sens": "droite",
+    "trace_deg": -211.3,
+    "camera_deg": -5.1,
+    "ecart_deg": 206.1
+   },
+   {
+    "pk_debut": 8551,
+    "pk_fin": 8635,
+    "sens": "gauche",
+    "trace_deg": 61.4,
+    "camera_deg": 19.8,
+    "ecart_deg": -41.6
+   },
+   {
+    "pk_debut": 8635,
+    "pk_fin": 8695,
+    "sens": "droite",
+    "trace_deg": -37.4,
+    "camera_deg": -9.5,
+    "ecart_deg": 27.9
+   },
+   {
+    "pk_debut": 8695,
+    "pk_fin": 8873,
+    "sens": "gauche",
+    "trace_deg": 109.8,
+    "camera_deg": 16.7,
+    "ecart_deg": -93.0
+   },
+   {
+    "pk_debut": 8873,
+    "pk_fin": 8964,
+    "sens": "droite",
+    "trace_deg": -89.6,
+    "camera_deg": -34.3,
+    "ecart_deg": 55.2
+   },
+   {
+    "pk_debut": 8964,
+    "pk_fin": 9011,
+    "sens": "gauche",
+    "trace_deg": 65.9,
+    "camera_deg": 23.7,
+    "ecart_deg": -42.2
+   },
+   {
+    "pk_debut": 9011,
+    "pk_fin": 9045,
+    "sens": "droite",
+    "trace_deg": -53.1,
+    "camera_deg": -26.9,
+    "ecart_deg": 26.1
+   },
+   {
+    "pk_debut": 9045,
+    "pk_fin": 9078,
+    "sens": "gauche",
+    "trace_deg": 29.1,
+    "camera_deg": 21.1,
+    "ecart_deg": -8.0
+   },
+   {
+    "pk_debut": 9078,
+    "pk_fin": 9135,
+    "sens": "droite",
+    "trace_deg": -12.1,
+    "camera_deg": -10.2,
+    "ecart_deg": 1.9
+   },
+   {
+    "pk_debut": 9135,
+    "pk_fin": 9150,
+    "sens": "gauche",
+    "trace_deg": 6.2,
+    "camera_deg": -4.1,
+    "ecart_deg": -10.3
+   },
+   {
+    "pk_debut": 9150,
+    "pk_fin": 9251,
+    "sens": "droite",
+    "trace_deg": -23.0,
+    "camera_deg": -11.0,
+    "ecart_deg": 12.0
+   },
+   {
+    "pk_debut": 9251,
+    "pk_fin": 9281,
+    "sens": "gauche",
+    "trace_deg": 78.1,
+    "camera_deg": 19.5,
+    "ecart_deg": -58.6
+   },
+   {
+    "pk_debut": 9281,
+    "pk_fin": 9332,
+    "sens": "droite",
+    "trace_deg": -24.2,
+    "camera_deg": -20.7,
+    "ecart_deg": 3.6
+   },
+   {
+    "pk_debut": 9332,
+    "pk_fin": 9368,
+    "sens": "gauche",
+    "trace_deg": 46.5,
+    "camera_deg": 21.7,
+    "ecart_deg": -24.9
+   },
+   {
+    "pk_debut": 9368,
+    "pk_fin": 9484,
+    "sens": "droite",
+    "trace_deg": -32.3,
+    "camera_deg": -7.8,
+    "ecart_deg": 24.5
+   },
+   {
+    "pk_debut": 9484,
+    "pk_fin": 9554,
+    "sens": "gauche",
+    "trace_deg": 92.3,
+    "camera_deg": 30.2,
+    "ecart_deg": -62.1
+   },
+   {
+    "pk_debut": 9554,
+    "pk_fin": 9593,
+    "sens": "droite",
+    "trace_deg": -66.8,
+    "camera_deg": -23.9,
+    "ecart_deg": 42.8
+   },
+   {
+    "pk_debut": 9593,
+    "pk_fin": 9654,
+    "sens": "gauche",
+    "trace_deg": 6.3,
+    "camera_deg": 16.8,
+    "ecart_deg": 10.4
+   },
+   {
+    "pk_debut": 9654,
+    "pk_fin": 9872,
+    "sens": "droite",
+    "trace_deg": -160.9,
+    "camera_deg": -14.7,
+    "ecart_deg": 146.2
+   },
+   {
+    "pk_debut": 9872,
+    "pk_fin": 9924,
+    "sens": "gauche",
+    "trace_deg": 69.8,
+    "camera_deg": 25.9,
+    "ecart_deg": -43.9
+   },
+   {
+    "pk_debut": 9924,
+    "pk_fin": 9963,
+    "sens": "droite",
+    "trace_deg": -4.2,
+    "camera_deg": -16.1,
+    "ecart_deg": -12.0
+   },
+   {
+    "pk_debut": 9963,
+    "pk_fin": 9992,
+    "sens": "gauche",
+    "trace_deg": 73.3,
+    "camera_deg": 29.4,
+    "ecart_deg": -43.9
+   },
+   {
+    "pk_debut": 9992,
+    "pk_fin": 10181,
+    "sens": "droite",
+    "trace_deg": -119.6,
+    "camera_deg": -22.1,
+    "ecart_deg": 97.5
+   },
+   {
+    "pk_debut": 10181,
+    "pk_fin": 10229,
+    "sens": "gauche",
+    "trace_deg": 112.9,
+    "camera_deg": 21.3,
+    "ecart_deg": -91.7
+   },
+   {
+    "pk_debut": 10229,
+    "pk_fin": 10307,
+    "sens": "droite",
+    "trace_deg": -70.6,
+    "camera_deg": -13.4,
+    "ecart_deg": 57.1
+   },
+   {
+    "pk_debut": 10307,
+    "pk_fin": 10430,
+    "sens": "gauche",
+    "trace_deg": 118.2,
+    "camera_deg": 27.9,
+    "ecart_deg": -90.3
+   },
+   {
+    "pk_debut": 10430,
+    "pk_fin": 10471,
+    "sens": "droite",
+    "trace_deg": -33.0,
+    "camera_deg": -9.7,
+    "ecart_deg": 23.4
+   },
+   {
+    "pk_debut": 10471,
+    "pk_fin": 10543,
+    "sens": "gauche",
+    "trace_deg": 68.8,
+    "camera_deg": 27.9,
+    "ecart_deg": -40.9
+   },
+   {
+    "pk_debut": 10543,
+    "pk_fin": 10645,
+    "sens": "droite",
+    "trace_deg": -118.2,
+    "camera_deg": -13.8,
+    "ecart_deg": 104.4
+   },
+   {
+    "pk_debut": 10645,
+    "pk_fin": 10746,
+    "sens": "gauche",
+    "trace_deg": 118.2,
+    "camera_deg": 35.4,
+    "ecart_deg": -82.8
+   },
+   {
+    "pk_debut": 10746,
+    "pk_fin": 10810,
+    "sens": "droite",
+    "trace_deg": -53.7,
+    "camera_deg": -17.1,
+    "ecart_deg": 36.6
+   },
+   {
+    "pk_debut": 10810,
+    "pk_fin": 10879,
+    "sens": "gauche",
+    "trace_deg": 41.8,
+    "camera_deg": 24.1,
+    "ecart_deg": -17.7
+   },
+   {
+    "pk_debut": 10879,
+    "pk_fin": 11034,
+    "sens": "droite",
+    "trace_deg": -69.7,
+    "camera_deg": -29.2,
+    "ecart_deg": 40.5
+   },
+   {
+    "pk_debut": 11034,
+    "pk_fin": 11117,
+    "sens": "gauche",
+    "trace_deg": 63.3,
+    "camera_deg": 18.3,
+    "ecart_deg": -44.9
+   },
+   {
+    "pk_debut": 11117,
+    "pk_fin": 11225,
+    "sens": "droite",
+    "trace_deg": -144.1,
+    "camera_deg": -31.3,
+    "ecart_deg": 112.7
+   },
+   {
+    "pk_debut": 11225,
+    "pk_fin": 11381,
+    "sens": "gauche",
+    "trace_deg": 159.7,
+    "camera_deg": 30.8,
+    "ecart_deg": -128.8
+   },
+   {
+    "pk_debut": 11381,
+    "pk_fin": 11471,
+    "sens": "droite",
+    "trace_deg": -48.4,
+    "camera_deg": -31.0,
+    "ecart_deg": 17.4
+   },
+   {
+    "pk_debut": 11471,
+    "pk_fin": 11590,
+    "sens": "gauche",
+    "trace_deg": 163.3,
+    "camera_deg": 33.3,
+    "ecart_deg": -130.0
+   },
+   {
+    "pk_debut": 11590,
+    "pk_fin": 11780,
+    "sens": "droite",
+    "trace_deg": -72.7,
+    "camera_deg": 11.1,
+    "ecart_deg": 83.8
+   },
+   {
+    "pk_debut": 11780,
+    "pk_fin": 11964,
+    "sens": "gauche",
+    "trace_deg": 119.1,
+    "camera_deg": -0.8,
+    "ecart_deg": -119.9
+   },
+   {
+    "pk_debut": 11964,
+    "pk_fin": 12164,
+    "sens": "droite",
+    "trace_deg": -55.7,
+    "camera_deg": -1.8,
+    "ecart_deg": 53.9
+   },
+   {
+    "pk_debut": 12164,
+    "pk_fin": 12260,
+    "sens": "gauche",
+    "trace_deg": 72.4,
+    "camera_deg": -2.2,
+    "ecart_deg": -74.6
+   },
+   {
+    "pk_debut": 12260,
+    "pk_fin": 12321,
+    "sens": "droite",
+    "trace_deg": -32.4,
+    "camera_deg": 25.8,
+    "ecart_deg": 58.2
+   },
+   {
+    "pk_debut": 12321,
+    "pk_fin": 12377,
+    "sens": "gauche",
+    "trace_deg": 38.0,
+    "camera_deg": -18.9,
+    "ecart_deg": -56.9
+   },
+   {
+    "pk_debut": 12377,
+    "pk_fin": 12439,
+    "sens": "droite",
+    "trace_deg": -60.0,
+    "camera_deg": -22.8,
+    "ecart_deg": 37.2
+   },
+   {
+    "pk_debut": 12439,
+    "pk_fin": 12504,
+    "sens": "gauche",
+    "trace_deg": 83.2,
+    "camera_deg": 8.3,
+    "ecart_deg": -74.9
+   },
+   {
+    "pk_debut": 12504,
+    "pk_fin": 12548,
+    "sens": "droite",
+    "trace_deg": -32.1,
+    "camera_deg": 28.1,
+    "ecart_deg": 60.2
+   },
+   {
+    "pk_debut": 12548,
+    "pk_fin": 12655,
+    "sens": "gauche",
+    "trace_deg": 29.9,
+    "camera_deg": -10.0,
+    "ecart_deg": -39.9
+   },
+   {
+    "pk_debut": 12655,
+    "pk_fin": 12782,
+    "sens": "droite",
+    "trace_deg": -92.1,
+    "camera_deg": 23.8,
+    "ecart_deg": 115.9
+   },
+   {
+    "pk_debut": 12782,
+    "pk_fin": 12848,
+    "sens": "gauche",
+    "trace_deg": 23.8,
+    "camera_deg": -8.5,
+    "ecart_deg": -32.3
+   },
+   {
+    "pk_debut": 12848,
+    "pk_fin": 13004,
+    "sens": "droite",
+    "trace_deg": -57.7,
+    "camera_deg": 8.0,
+    "ecart_deg": 65.7
+   },
+   {
+    "pk_debut": 13004,
+    "pk_fin": 13172,
+    "sens": "gauche",
+    "trace_deg": 68.8,
+    "camera_deg": -4.6,
+    "ecart_deg": -73.4
+   },
+   {
+    "pk_debut": 13172,
+    "pk_fin": 13221,
+    "sens": "droite",
+    "trace_deg": -9.0,
+    "camera_deg": -0.1,
+    "ecart_deg": 9.0
+   },
+   {
+    "pk_debut": 13221,
+    "pk_fin": 13388,
+    "sens": "gauche",
+    "trace_deg": 29.2,
+    "camera_deg": 11.0,
+    "ecart_deg": -18.2
+   },
+   {
+    "pk_debut": 13388,
+    "pk_fin": 13514,
+    "sens": "droite",
+    "trace_deg": -25.5,
+    "camera_deg": -2.4,
+    "ecart_deg": 23.1
+   },
+   {
+    "pk_debut": 13514,
+    "pk_fin": 13571,
+    "sens": "gauche",
+    "trace_deg": 22.4,
+    "camera_deg": 17.1,
+    "ecart_deg": -5.3
+   },
+   {
+    "pk_debut": 13571,
+    "pk_fin": 13886,
+    "sens": "droite",
+    "trace_deg": -107.5,
+    "camera_deg": -0.6,
+    "ecart_deg": 106.9
+   },
+   {
+    "pk_debut": 13886,
+    "pk_fin": 13954,
+    "sens": "gauche",
+    "trace_deg": 13.7,
+    "camera_deg": -13.2,
+    "ecart_deg": -26.9
+   },
+   {
+    "pk_debut": 13954,
+    "pk_fin": 14044,
+    "sens": "droite",
+    "trace_deg": -35.3,
+    "camera_deg": 8.1,
+    "ecart_deg": 43.4
+   },
+   {
+    "pk_debut": 14044,
+    "pk_fin": 14059,
+    "sens": "droite",
+    "trace_deg": -5.5,
+    "camera_deg": -5.7,
+    "ecart_deg": -0.2
+   },
+   {
+    "pk_debut": 14059,
+    "pk_fin": 14113,
+    "sens": "droite",
+    "trace_deg": -63.8,
+    "camera_deg": -14.5,
+    "ecart_deg": 49.3
+   },
+   {
+    "pk_debut": 14113,
+    "pk_fin": 14309,
+    "sens": "gauche",
+    "trace_deg": 92.9,
+    "camera_deg": 31.9,
+    "ecart_deg": -61.0
+   },
+   {
+    "pk_debut": 14309,
+    "pk_fin": 14395,
+    "sens": "droite",
+    "trace_deg": -54.3,
+    "camera_deg": -15.4,
+    "ecart_deg": 39.0
+   },
+   {
+    "pk_debut": 14395,
+    "pk_fin": 14425,
+    "sens": "gauche",
+    "trace_deg": 5.0,
+    "camera_deg": 9.6,
+    "ecart_deg": 4.6
+   },
+   {
+    "pk_debut": 14425,
+    "pk_fin": 14499,
+    "sens": "droite",
+    "trace_deg": -44.0,
+    "camera_deg": -12.4,
+    "ecart_deg": 31.6
+   },
+   {
+    "pk_debut": 14499,
+    "pk_fin": 14631,
+    "sens": "gauche",
+    "trace_deg": 114.8,
+    "camera_deg": 1.4,
+    "ecart_deg": -113.5
+   },
+   {
+    "pk_debut": 14631,
+    "pk_fin": 14877,
+    "sens": "droite",
+    "trace_deg": -55.9,
+    "camera_deg": 3.0,
+    "ecart_deg": 58.9
+   },
+   {
+    "pk_debut": 14877,
+    "pk_fin": 15056,
+    "sens": "gauche",
+    "trace_deg": 123.0,
+    "camera_deg": 4.1,
+    "ecart_deg": -118.9
+   },
+   {
+    "pk_debut": 15056,
+    "pk_fin": 15190,
+    "sens": "droite",
+    "trace_deg": -81.2,
+    "camera_deg": 9.8,
+    "ecart_deg": 91.0
+   },
+   {
+    "pk_debut": 15190,
+    "pk_fin": 15298,
+    "sens": "gauche",
+    "trace_deg": 87.2,
+    "camera_deg": 0.9,
+    "ecart_deg": -86.3
+   },
+   {
+    "pk_debut": 15298,
+    "pk_fin": 15426,
+    "sens": "droite",
+    "trace_deg": -138.4,
+    "camera_deg": -5.6,
+    "ecart_deg": 132.7
+   },
+   {
+    "pk_debut": 15426,
+    "pk_fin": 15526,
+    "sens": "gauche",
+    "trace_deg": 150.7,
+    "camera_deg": 37.0,
+    "ecart_deg": -113.7
+   },
+   {
+    "pk_debut": 15526,
+    "pk_fin": 15606,
+    "sens": "droite",
+    "trace_deg": -17.1,
+    "camera_deg": 38.2,
+    "ecart_deg": 55.3
+   },
+   {
+    "pk_debut": 15606,
+    "pk_fin": 15637,
+    "sens": "gauche",
+    "trace_deg": 45.3,
+    "camera_deg": -2.3,
+    "ecart_deg": -47.7
+   },
+   {
+    "pk_debut": 15637,
+    "pk_fin": 15801,
+    "sens": "droite",
+    "trace_deg": -180.4,
+    "camera_deg": -30.8,
+    "ecart_deg": 149.6
+   },
+   {
+    "pk_debut": 15801,
+    "pk_fin": 15963,
+    "sens": "gauche",
+    "trace_deg": 106.3,
+    "camera_deg": 14.1,
+    "ecart_deg": -92.3
+   },
+   {
+    "pk_debut": 15963,
+    "pk_fin": 16212,
+    "sens": "droite",
+    "trace_deg": -94.2,
+    "camera_deg": -12.9,
+    "ecart_deg": 81.2
+   },
+   {
+    "pk_debut": 16212,
+    "pk_fin": 16245,
+    "sens": "gauche",
+    "trace_deg": 14.2,
+    "camera_deg": 4.8,
+    "ecart_deg": -9.3
+   },
+   {
+    "pk_debut": 16245,
+    "pk_fin": 16387,
+    "sens": "droite",
+    "trace_deg": -31.8,
+    "camera_deg": -5.3,
+    "ecart_deg": 26.5
+   },
+   {
+    "pk_debut": 16387,
+    "pk_fin": 16416,
+    "sens": "gauche",
+    "trace_deg": 13.1,
+    "camera_deg": -9.3,
+    "ecart_deg": -22.4
+   },
+   {
+    "pk_debut": 16416,
+    "pk_fin": 16447,
+    "sens": "droite",
+    "trace_deg": -32.7,
+    "camera_deg": 24.8,
+    "ecart_deg": 57.6
+   },
+   {
+    "pk_debut": 16447,
+    "pk_fin": 16562,
+    "sens": "gauche",
+    "trace_deg": 60.8,
+    "camera_deg": 28.8,
+    "ecart_deg": -32.0
+   },
+   {
+    "pk_debut": 16562,
+    "pk_fin": 16612,
+    "sens": "droite",
+    "trace_deg": -94.8,
+    "camera_deg": -18.2,
+    "ecart_deg": 76.6
+   },
+   {
+    "pk_debut": 16612,
+    "pk_fin": 16704,
+    "sens": "gauche",
+    "trace_deg": 32.8,
+    "camera_deg": 1.1,
+    "ecart_deg": -31.6
+   },
+   {
+    "pk_debut": 16704,
+    "pk_fin": 16733,
+    "sens": "droite",
+    "trace_deg": -74.8,
+    "camera_deg": -0.0,
+    "ecart_deg": 74.8
+   },
+   {
+    "pk_debut": 16733,
+    "pk_fin": 16763,
+    "sens": "gauche",
+    "trace_deg": 7.1,
+    "camera_deg": 11.9,
+    "ecart_deg": 4.8
+   },
+   {
+    "pk_debut": 16763,
+    "pk_fin": 16783,
+    "sens": "droite",
+    "trace_deg": -12.8,
+    "camera_deg": 5.3,
+    "ecart_deg": 18.1
+   },
+   {
+    "pk_debut": 16783,
+    "pk_fin": 16944,
+    "sens": "gauche",
+    "trace_deg": 55.3,
+    "camera_deg": 10.6,
+    "ecart_deg": -44.7
+   },
+   {
+    "pk_debut": 16944,
+    "pk_fin": 17157,
+    "sens": "droite",
+    "trace_deg": -183.8,
+    "camera_deg": -9.1,
+    "ecart_deg": 174.7
+   },
+   {
+    "pk_debut": 17157,
+    "pk_fin": 17252,
+    "sens": "gauche",
+    "trace_deg": 17.7,
+    "camera_deg": 24.3,
+    "ecart_deg": 6.6
+   },
+   {
+    "pk_debut": 17252,
+    "pk_fin": 17300,
+    "sens": "droite",
+    "trace_deg": -17.1,
+    "camera_deg": 22.7,
+    "ecart_deg": 39.8
+   }
+  ]
+ },
+ "reperes": [
+  {
+   "t_s": 44.4,
+   "pk_m": 7.6,
+   "repere": "départ, la voiture franchit la ligne (immobile jusqu'à 44,25 s, image décalée à 44,5 s)",
+   "confiance": "élevée",
+   "pk_partie1_m": 0,
+   "ecart_avant_correction_m": -1184.8
+  },
+  {
+   "t_s": 57.9,
+   "pk_m": 319.6,
+   "repere": "épingle gauche 312, corde contre le rocher à gauche, public sur l'éperon (cf. Street View PK 300)",
+   "confiance": "élevée",
+   "pk_partie1_m": 312,
+   "ecart_avant_correction_m": -973.3
+  },
+  {
+   "t_s": 86.5,
+   "pk_m": 1212.6,
+   "repere": "épingle droite 1205 (poste 1), voiture rouge du poste visible à gauche à 85,5-86 s",
+   "confiance": "élevée",
+   "pk_partie1_m": 1205,
+   "ecart_avant_correction_m": -656.6
+  },
+  {
+   "t_s": 92.6,
+   "pk_m": 1319.6,
+   "repere": "épingle gauche 1312, mains croisées",
+   "confiance": "élevée",
+   "pk_partie1_m": 1312,
+   "ecart_avant_correction_m": -687.6
+  },
+  {
+   "t_s": 139.7,
+   "pk_m": 2636.6,
+   "repere": "épingle gauche 2629, mains croisées, muret blanc à l'extérieur",
+   "confiance": "élevée",
+   "pk_partie1_m": 2629,
+   "ecart_avant_correction_m": -472.0
+  },
+  {
+   "t_s": 165.5,
+   "pk_m": 3284.6,
+   "repere": "épingle gauche 3277",
+   "confiance": "élevée",
+   "pk_partie1_m": 3277,
+   "ecart_avant_correction_m": -178.3
+  },
+  {
+   "t_s": 172.9,
+   "pk_m": 3440.6,
+   "repere": "épingle droite 3433, muret blanc",
+   "confiance": "élevée",
+   "pk_partie1_m": 3433,
+   "ecart_avant_correction_m": -212.5
+  },
+  {
+   "t_s": 185.8,
+   "pk_m": 3749.6,
+   "repere": "épingle gauche 3742",
+   "confiance": "élevée",
+   "pk_partie1_m": 3742,
+   "ecart_avant_correction_m": -24.2
+  },
+  {
+   "t_s": 194.4,
+   "pk_m": 3913.6,
+   "repere": "épingle droite 3906, muret blanc",
+   "confiance": "élevée",
+   "pk_partie1_m": 3906,
+   "ecart_avant_correction_m": -13.2
+  },
+  {
+   "t_s": 204.0,
+   "pk_m": 4149.6,
+   "repere": "épingle gauche 4142, commissaires en orange du poste 3 dans le virage",
+   "confiance": "moyenne",
+   "pk_partie1_m": 4142,
+   "ecart_avant_correction_m": -3.8
+  },
+  {
+   "t_s": 214.8,
+   "pk_m": 4359.6,
+   "repere": "épingle droite 4352, mains croisées, notes du copilote",
+   "confiance": "élevée",
+   "pk_partie1_m": 4352,
+   "ecart_avant_correction_m": -25.8
+  },
+  {
+   "t_s": 248.2,
+   "pk_m": 5194.6,
+   "repere": "épingle gauche 5187 (poste 4 : bâche bleue et personnes vues à 246,5-247 s)",
+   "confiance": "moyenne",
+   "pk_partie1_m": 5187,
+   "ecart_avant_correction_m": -12.2
+  },
+  {
+   "t_s": 268.3,
+   "pk_m": 5582.6,
+   "repere": "épingle droite 5575 (251°), plus forte rotation à droite de la seconde moitié",
+   "confiance": "moyenne",
+   "pk_partie1_m": 5575,
+   "ecart_avant_correction_m": -12.4
+  },
+  {
+   "t_s": 314.5,
+   "pk_m": 6703.6,
+   "repere": "épingle gauche 6696, plus forte rotation à gauche entre 5575 et la fin",
+   "confiance": "moyenne",
+   "pk_partie1_m": 6696,
+   "ecart_avant_correction_m": -11.0
+  },
+  {
+   "t_s": 471.5,
+   "pk_m": 10613.0,
+   "repere": "virage droite 10613 (129°), bras gauche par-dessus le volant à 471-472 s, enchaîné aussitôt à gauche",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 11.0
+  },
+  {
+   "t_s": 474.0,
+   "pk_m": 10649.0,
+   "repere": "virage gauche 10649 (110°) enchaîné après la droite 10613, bras droit en haut du volant",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": -6.3
+  },
+  {
+   "t_s": 499.0,
+   "pk_m": 11262.0,
+   "repere": "virage gauche 11262 (164°), dernier grand virage avant le carrefour D45A",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": -12.2
+  },
+  {
+   "t_s": 512.5,
+   "pk_m": 11568.0,
+   "repere": "carrefour D2 / D45A : épingle gauche 179°, voitures garées et rubalise (poste 8) à 510-511 s, panneau rond rouge frôlé à gauche à 512,5 s (cf. Street View PK 11553)",
+   "confiance": "élevée",
+   "ecart_avant_correction_m": 9.1
+  },
+  {
+   "t_s": 519.5,
+   "pk_m": 11729.0,
+   "repere": "épingle droite 11729 (r 14 m), première de la D45A, bras gauche par-dessus le volant",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 132.8
+  },
+  {
+   "t_s": 524.3,
+   "pk_m": 11859.0,
+   "repere": "virage gauche 11859 (86°), bras droit en haut du volant",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 167.3
+  },
+  {
+   "t_s": 545.0,
+   "pk_m": 12450.0,
+   "repere": "épingle gauche 12450 (r 14 m) juste après la droite 12415 vue à 542,3 s, spectateurs à droite",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 407.6
+  },
+  {
+   "t_s": 582.0,
+   "pk_m": 13592.0,
+   "repere": "virage droite 13592 (109°) suivi de la longue ligne droite 13650-13950 (583-591 s)",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 893.1
+  },
+  {
+   "t_s": 601.0,
+   "pk_m": 14177.0,
+   "repere": "long virage gauche 14177 (104°)",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1131.0
+  },
+  {
+   "t_s": 614.0,
+   "pk_m": 14579.0,
+   "repere": "virage gauche 14579 (112°), poste 10 (voiture bleue, panneau bleu) passé à 615,5-616 s",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1175.3
+  },
+  {
+   "t_s": 628.3,
+   "pk_m": 14981.0,
+   "repere": "virage gauche 14981 (122°), bras droit en haut du volant de 627,5 à 629 s",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1252.5
+  },
+  {
+   "t_s": 637.8,
+   "pk_m": 15231.0,
+   "repere": "virage gauche 15231 (85°), après la droite 15166",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1231.9
+  },
+  {
+   "t_s": 645.0,
+   "pk_m": 15379.0,
+   "repere": "épingle droite 15379 (145°), rubalise à 644 s",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1305.9
+  },
+  {
+   "t_s": 650.0,
+   "pk_m": 15426.0,
+   "repere": "épingle gauche 15426 (150°), poste 11 : voitures garées à gauche et panneau bleu à 648-648,5 s, commissaire à 649 s",
+   "confiance": "élevée",
+   "ecart_avant_correction_m": 1250.5
+  },
+  {
+   "t_s": 659.5,
+   "pk_m": 15652.0,
+   "repere": "épingle droite 15652 (152°, r 9 m), bras gauche par-dessus le volant de 658,5 à 660,5 s",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1325.2
+  },
+  {
+   "t_s": 670.0,
+   "pk_m": 15909.0,
+   "repere": "virage gauche 15909 (117°), bras droit en haut du volant de 668,5 à 670,5 s",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1357.7
+  },
+  {
+   "t_s": 677.0,
+   "pk_m": 16084.0,
+   "repere": "virage droite 16084 (76°), bras gauche par-dessus le volant",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1417.6
+  },
+  {
+   "t_s": 698.5,
+   "pk_m": 16671.0,
+   "repere": "virage gauche 16671 (56°), enchaîné avec l'épingle droite 16699",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1518.4
+  },
+  {
+   "t_s": 700.7,
+   "pk_m": 16699.0,
+   "repere": "épingle droite 16699 (r 13 m), dernière épingle avant l'arrivée",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1520.5
+  },
+  {
+   "t_s": 704.5,
+   "pk_m": 16786.0,
+   "repere": "virage gauche 16786 (57°), sortie vers la ligne droite d'arrivée",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1571.7
+  },
+  {
+   "t_s": 708.4,
+   "pk_m": 16933.0,
+   "repere": "arrivée lancée : voiture des chronométreurs et panneau rouge à gauche à 708,2-708,5 s, public à droite, panneau triangle juste après (cf. Street View PK 16953)",
+   "confiance": "élevée",
+   "ecart_avant_correction_m": 1692.6
+  },
+  {
+   "t_s": 737.0,
+   "pk_m": 17316.0,
+   "repere": "point stop : véhicules et officiels (gilet orange) à 733-736 s, voiture arrêtée, vitre ouverte à partir de 740 s",
+   "confiance": "moyenne",
+   "ecart_avant_correction_m": 1820.4
+  }
+ ],
+ "table_t_s_pk_m": [
+  [
+   0.0,
+   -896.0
+  ],
+  [
+   1.0,
+   -892.7
+  ],
+  [
+   2.0,
+   -890.1
+  ],
+  [
+   3.0,
+   -887.9
+  ],
+  [
+   4.0,
+   -884.4
+  ],
+  [
+   5.0,
+   -883.4
+  ],
+  [
+   6.01,
+   -882.6
+  ],
+  [
+   7.01,
+   -879.4
+  ],
+  [
+   8.01,
+   -877.4
+  ],
+  [
+   9.01,
+   -875.7
+  ],
+  [
+   10.01,
+   -875.6
+  ],
+  [
+   11.01,
+   -875.6
+  ],
+  [
+   12.01,
+   -874.0
+  ],
+  [
+   13.01,
+   -871.4
+  ],
+  [
+   14.01,
+   -870.4
+  ],
+  [
+   15.02,
+   -860.2
+  ],
+  [
+   16.02,
+   -832.0
+  ],
+  [
+   17.02,
+   -809.8
+  ],
+  [
+   18.02,
+   -792.6
+  ],
+  [
+   19.02,
+   -766.5
+  ],
+  [
+   20.02,
+   -743.4
+  ],
+  [
+   21.02,
+   -720.6
+  ],
+  [
+   22.02,
+   -691.5
+  ],
+  [
+   23.02,
+   -660.1
+  ],
+  [
+   24.02,
+   -632.7
+  ],
+  [
+   25.03,
+   -604.1
+  ],
+  [
+   26.03,
+   -572.1
+  ],
+  [
+   27.03,
+   -547.8
+  ],
+  [
+   28.03,
+   -518.7
+  ],
+  [
+   29.03,
+   -482.8
+  ],
+  [
+   30.03,
+   -447.8
+  ],
+  [
+   31.03,
+   -412.8
+  ],
+  [
+   32.03,
+   -377.8
+  ],
+  [
+   33.03,
+   -342.6
+  ],
+  [
+   34.03,
+   -308.6
+  ],
+  [
+   35.04,
+   -275.7
+  ],
+  [
+   36.04,
+   -240.8
+  ],
+  [
+   37.04,
+   -205.3
+  ],
+  [
+   38.04,
+   -176.1
+  ],
+  [
+   39.04,
+   -150.9
+  ],
+  [
+   40.04,
+   -120.9
+  ],
+  [
+   41.04,
+   -90.3
+  ],
+  [
+   42.04,
+   -64.5
+  ],
+  [
+   43.04,
+   -33.9
+  ],
+  [
+   44.04,
+   0.0
+  ],
+  [
+   45.05,
+   24.1
+  ],
+  [
+   46.05,
+   40.4
+  ],
+  [
+   47.05,
+   58.8
+  ],
+  [
+   48.05,
+   77.2
+  ],
+  [
+   49.05,
+   93.8
+  ],
+  [
+   50.05,
+   109.7
+  ],
+  [
+   51.05,
+   127.3
+  ],
+  [
+   52.05,
+   147.8
+  ],
+  [
+   53.05,
+   166.0
+  ],
+  [
+   54.05,
+   185.7
+  ],
+  [
+   55.05,
+   205.9
+  ],
+  [
+   56.06,
+   239.5
+  ],
+  [
+   57.06,
+   280.5
+  ],
+  [
+   58.06,
+   326.0
+  ],
+  [
+   59.06,
+   360.1
+  ],
+  [
+   60.06,
+   385.1
+  ],
+  [
+   61.06,
+   421.4
+  ],
+  [
+   62.06,
+   464.7
+  ],
+  [
+   63.06,
+   506.7
+  ],
+  [
+   64.06,
+   551.6
+  ],
+  [
+   65.06,
+   598.0
+  ],
+  [
+   66.07,
+   644.6
+  ],
+  [
+   67.07,
+   687.5
+  ],
+  [
+   68.07,
+   729.8
+  ],
+  [
+   69.07,
+   770.6
+  ],
+  [
+   70.07,
+   799.1
+  ],
+  [
+   71.07,
+   831.8
+  ],
+  [
+   72.07,
+   860.6
+  ],
+  [
+   73.07,
+   880.0
+  ],
+  [
+   74.07,
+   892.9
+  ],
+  [
+   75.08,
+   906.6
+  ],
+  [
+   76.08,
+   930.4
+  ],
+  [
+   77.08,
+   959.6
+  ],
+  [
+   78.08,
+   983.2
+  ],
+  [
+   79.08,
+   1007.5
+  ],
+  [
+   80.08,
+   1030.4
+  ],
+  [
+   81.08,
+   1064.5
+  ],
+  [
+   82.08,
+   1096.3
+  ],
+  [
+   83.08,
+   1128.0
+  ],
+  [
+   84.08,
+   1160.8
+  ],
+  [
+   85.09,
+   1190.3
+  ],
+  [
+   86.09,
+   1207.8
+  ],
+  [
+   87.09,
+   1212.4
+  ],
+  [
+   88.09,
+   1212.4
+  ],
+  [
+   89.09,
+   1221.7
+  ],
+  [
+   90.09,
+   1248.6
+  ],
+  [
+   91.09,
+   1279.1
+  ],
+  [
+   92.09,
+   1308.7
+  ],
+  [
+   93.09,
+   1332.4
+  ],
+  [
+   94.09,
+   1354.1
+  ],
+  [
+   95.09,
+   1383.7
+  ],
+  [
+   96.1,
+   1418.4
+  ],
+  [
+   97.1,
+   1439.6
+  ],
+  [
+   98.1,
+   1463.0
+  ],
+  [
+   99.1,
+   1487.9
+  ],
+  [
+   100.1,
+   1522.0
+  ],
+  [
+   101.1,
+   1550.8
+  ],
+  [
+   102.1,
+   1584.8
+  ],
+  [
+   103.1,
+   1615.4
+  ],
+  [
+   104.1,
+   1636.5
+  ],
+  [
+   105.11,
+   1656.6
+  ],
+  [
+   106.11,
+   1690.6
+  ],
+  [
+   107.11,
+   1730.2
+  ],
+  [
+   108.11,
+   1768.5
+  ],
+  [
+   109.11,
+   1807.8
+  ],
+  [
+   110.11,
+   1846.7
+  ],
+  [
+   111.11,
+   1885.8
+  ],
+  [
+   112.11,
+   1918.3
+  ],
+  [
+   113.11,
+   1951.4
+  ],
+  [
+   114.11,
+   1991.2
+  ],
+  [
+   115.12,
+   2029.1
+  ],
+  [
+   116.12,
+   2052.4
+  ],
+  [
+   117.12,
+   2064.2
+  ],
+  [
+   118.12,
+   2077.2
+  ],
+  [
+   119.12,
+   2091.1
+  ],
+  [
+   120.12,
+   2097.2
+  ],
+  [
+   121.12,
+   2102.4
+  ],
+  [
+   122.12,
+   2119.0
+  ],
+  [
+   123.12,
+   2155.5
+  ],
+  [
+   124.12,
+   2195.7
+  ],
+  [
+   125.12,
+   2235.3
+  ],
+  [
+   126.13,
+   2274.8
+  ],
+  [
+   127.13,
+   2314.4
+  ],
+  [
+   128.13,
+   2354.0
+  ],
+  [
+   129.13,
+   2393.6
+  ],
+  [
+   130.13,
+   2433.9
+  ],
+  [
+   131.13,
+   2468.6
+  ],
+  [
+   132.13,
+   2481.9
+  ],
+  [
+   133.13,
+   2489.1
+  ],
+  [
+   134.13,
+   2500.1
+  ],
+  [
+   135.13,
+   2515.3
+  ],
+  [
+   136.14,
+   2532.5
+  ],
+  [
+   137.14,
+   2562.5
+  ],
+  [
+   138.14,
+   2588.6
+  ],
+  [
+   139.14,
+   2615.4
+  ],
+  [
+   140.14,
+   2656.5
+  ],
+  [
+   141.14,
+   2703.4
+  ],
+  [
+   142.14,
+   2750.0
+  ],
+  [
+   143.14,
+   2794.8
+  ],
+  [
+   144.14,
+   2835.2
+  ],
+  [
+   145.15,
+   2865.5
+  ],
+  [
+   146.15,
+   2881.5
+  ],
+  [
+   147.15,
+   2899.0
+  ],
+  [
+   148.15,
+   2917.7
+  ],
+  [
+   149.15,
+   2933.5
+  ],
+  [
+   150.15,
+   2950.9
+  ],
+  [
+   151.15,
+   2973.7
+  ],
+  [
+   152.15,
+   2993.4
+  ],
+  [
+   153.15,
+   3015.1
+  ],
+  [
+   154.15,
+   3047.1
+  ],
+  [
+   155.16,
+   3077.7
+  ],
+  [
+   156.16,
+   3103.5
+  ],
+  [
+   157.16,
+   3140.3
+  ],
+  [
+   158.16,
+   3167.0
+  ],
+  [
+   159.16,
+   3181.0
+  ],
+  [
+   160.16,
+   3195.4
+  ],
+  [
+   161.16,
+   3210.6
+  ],
+  [
+   162.16,
+   3229.6
+  ],
+  [
+   163.16,
+   3247.8
+  ],
+  [
+   164.16,
+   3261.4
+  ],
+  [
+   165.16,
+   3279.0
+  ],
+  [
+   166.17,
+   3284.6
+  ],
+  [
+   167.17,
+   3287.7
+  ],
+  [
+   168.17,
+   3309.5
+  ],
+  [
+   169.17,
+   3338.2
+  ],
+  [
+   170.17,
+   3365.6
+  ],
+  [
+   171.17,
+   3394.1
+  ],
+  [
+   172.17,
+   3421.0
+  ],
+  [
+   173.17,
+   3453.5
+  ],
+  [
+   174.17,
+   3498.2
+  ],
+  [
+   175.18,
+   3525.8
+  ],
+  [
+   176.18,
+   3552.0
+  ],
+  [
+   177.18,
+   3586.7
+  ],
+  [
+   178.18,
+   3608.9
+  ],
+  [
+   179.18,
+   3629.8
+  ],
+  [
+   180.18,
+   3648.2
+  ],
+  [
+   181.18,
+   3665.2
+  ],
+  [
+   182.18,
+   3684.9
+  ],
+  [
+   183.18,
+   3701.6
+  ],
+  [
+   184.18,
+   3720.9
+  ],
+  [
+   185.19,
+   3738.3
+  ],
+  [
+   186.19,
+   3752.0
+  ],
+  [
+   187.19,
+   3763.3
+  ],
+  [
+   188.19,
+   3777.2
+  ],
+  [
+   189.19,
+   3794.5
+  ],
+  [
+   190.19,
+   3823.4
+  ],
+  [
+   191.19,
+   3846.3
+  ],
+  [
+   192.19,
+   3876.8
+  ],
+  [
+   193.19,
+   3901.3
+  ],
+  [
+   194.19,
+   3911.6
+  ],
+  [
+   195.19,
+   3922.2
+  ],
+  [
+   196.2,
+   3940.4
+  ],
+  [
+   197.2,
+   3971.9
+  ],
+  [
+   198.2,
+   4008.5
+  ],
+  [
+   199.2,
+   4045.3
+  ],
+  [
+   200.2,
+   4076.3
+  ],
+  [
+   201.2,
+   4095.5
+  ],
+  [
+   202.2,
+   4121.5
+  ],
+  [
+   203.2,
+   4141.4
+  ],
+  [
+   204.2,
+   4150.7
+  ],
+  [
+   205.21,
+   4157.3
+  ],
+  [
+   206.21,
+   4166.3
+  ],
+  [
+   207.21,
+   4180.2
+  ],
+  [
+   208.21,
+   4205.3
+  ],
+  [
+   209.21,
+   4235.2
+  ],
+  [
+   210.21,
+   4267.6
+  ],
+  [
+   211.21,
+   4300.4
+  ],
+  [
+   212.21,
+   4325.7
+  ],
+  [
+   213.21,
+   4345.1
+  ],
+  [
+   214.21,
+   4355.2
+  ],
+  [
+   215.22,
+   4364.7
+  ],
+  [
+   216.22,
+   4377.5
+  ],
+  [
+   217.22,
+   4396.1
+  ],
+  [
+   218.22,
+   4426.2
+  ],
+  [
+   219.22,
+   4457.2
+  ],
+  [
+   220.22,
+   4486.6
+  ],
+  [
+   221.22,
+   4520.6
+  ],
+  [
+   222.22,
+   4556.4
+  ],
+  [
+   223.22,
+   4589.1
+  ],
+  [
+   224.22,
+   4621.0
+  ],
+  [
+   225.22,
+   4656.5
+  ],
+  [
+   226.23,
+   4691.9
+  ],
+  [
+   227.23,
+   4727.3
+  ],
+  [
+   228.23,
+   4762.7
+  ],
+  [
+   229.23,
+   4798.2
+  ],
+  [
+   230.23,
+   4832.7
+  ],
+  [
+   231.23,
+   4859.6
+  ],
+  [
+   232.23,
+   4873.9
+  ],
+  [
+   233.23,
+   4896.5
+  ],
+  [
+   234.23,
+   4927.7
+  ],
+  [
+   235.24,
+   4941.7
+  ],
+  [
+   236.24,
+   4957.3
+  ],
+  [
+   237.24,
+   4988.6
+  ],
+  [
+   238.24,
+   5010.0
+  ],
+  [
+   239.24,
+   5023.5
+  ],
+  [
+   240.24,
+   5045.7
+  ],
+  [
+   241.24,
+   5069.2
+  ],
+  [
+   242.24,
+   5104.5
+  ],
+  [
+   243.24,
+   5132.7
+  ],
+  [
+   244.24,
+   5146.3
+  ],
+  [
+   245.25,
+   5154.6
+  ],
+  [
+   246.25,
+   5175.9
+  ],
+  [
+   247.25,
+   5190.6
+  ],
+  [
+   248.25,
+   5194.8
+  ],
+  [
+   249.25,
+   5200.8
+  ],
+  [
+   250.25,
+   5207.0
+  ],
+  [
+   251.25,
+   5210.3
+  ],
+  [
+   252.25,
+   5231.3
+  ],
+  [
+   253.25,
+   5258.9
+  ],
+  [
+   254.25,
+   5277.8
+  ],
+  [
+   255.25,
+   5308.4
+  ],
+  [
+   256.26,
+   5338.9
+  ],
+  [
+   257.26,
+   5361.0
+  ],
+  [
+   258.26,
+   5389.5
+  ],
+  [
+   259.26,
+   5415.1
+  ],
+  [
+   260.26,
+   5439.2
+  ],
+  [
+   261.26,
+   5462.0
+  ],
+  [
+   262.26,
+   5469.3
+  ],
+  [
+   263.26,
+   5489.5
+  ],
+  [
+   264.26,
+   5519.0
+  ],
+  [
+   265.26,
+   5534.2
+  ],
+  [
+   266.27,
+   5556.5
+  ],
+  [
+   267.27,
+   5574.7
+  ],
+  [
+   268.27,
+   5582.4
+  ],
+  [
+   269.27,
+   5587.9
+  ],
+  [
+   270.27,
+   5596.7
+  ],
+  [
+   271.27,
+   5608.1
+  ],
+  [
+   272.27,
+   5635.1
+  ],
+  [
+   273.27,
+   5669.3
+  ],
+  [
+   274.27,
+   5696.9
+  ],
+  [
+   275.27,
+   5709.9
+  ],
+  [
+   276.28,
+   5733.1
+  ],
+  [
+   277.28,
+   5752.7
+  ],
+  [
+   278.28,
+   5758.5
+  ],
+  [
+   279.28,
+   5779.4
+  ],
+  [
+   280.28,
+   5804.7
+  ],
+  [
+   281.28,
+   5825.8
+  ],
+  [
+   282.28,
+   5856.3
+  ],
+  [
+   283.28,
+   5890.5
+  ],
+  [
+   284.28,
+   5922.9
+  ],
+  [
+   285.29,
+   5950.5
+  ],
+  [
+   286.29,
+   5967.2
+  ],
+  [
+   287.29,
+   5983.8
+  ],
+  [
+   288.29,
+   6005.3
+  ],
+  [
+   289.29,
+   6027.9
+  ],
+  [
+   290.29,
+   6052.5
+  ],
+  [
+   291.29,
+   6082.6
+  ],
+  [
+   292.29,
+   6116.7
+  ],
+  [
+   293.29,
+   6141.6
+  ],
+  [
+   294.29,
+   6151.0
+  ],
+  [
+   295.3,
+   6162.1
+  ],
+  [
+   296.3,
+   6191.8
+  ],
+  [
+   297.3,
+   6226.9
+  ],
+  [
+   298.3,
+   6259.1
+  ],
+  [
+   299.3,
+   6278.4
+  ],
+  [
+   300.3,
+   6303.9
+  ],
+  [
+   301.3,
+   6338.0
+  ],
+  [
+   302.3,
+   6365.3
+  ],
+  [
+   303.3,
+   6395.5
+  ],
+  [
+   304.3,
+   6426.7
+  ],
+  [
+   305.31,
+   6449.4
+  ],
+  [
+   306.31,
+   6478.2
+  ],
+  [
+   307.31,
+   6513.8
+  ],
+  [
+   308.31,
+   6548.1
+  ],
+  [
+   309.31,
+   6583.0
+  ],
+  [
+   310.31,
+   6617.1
+  ],
+  [
+   311.31,
+   6650.3
+  ],
+  [
+   312.31,
+   6681.7
+  ],
+  [
+   313.31,
+   6699.2
+  ],
+  [
+   314.31,
+   6703.1
+  ],
+  [
+   315.31,
+   6706.7
+  ],
+  [
+   316.32,
+   6715.3
+  ],
+  [
+   317.32,
+   6734.9
+  ],
+  [
+   318.32,
+   6768.2
+  ],
+  [
+   319.32,
+   6803.7
+  ],
+  [
+   320.32,
+   6839.0
+  ],
+  [
+   321.32,
+   6873.4
+  ],
+  [
+   322.32,
+   6907.2
+  ],
+  [
+   323.32,
+   6942.3
+  ],
+  [
+   324.32,
+   6977.4
+  ],
+  [
+   325.32,
+   7012.8
+  ],
+  [
+   326.33,
+   7046.7
+  ],
+  [
+   327.33,
+   7073.1
+  ],
+  [
+   328.33,
+   7102.9
+  ],
+  [
+   329.33,
+   7138.5
+  ],
+  [
+   330.33,
+   7166.4
+  ],
+  [
+   331.33,
+   7184.3
+  ],
+  [
+   332.33,
+   7193.0
+  ],
+  [
+   333.33,
+   7205.9
+  ],
+  [
+   334.33,
+   7222.6
+  ],
+  [
+   335.33,
+   7243.0
+  ],
+  [
+   336.34,
+   7279.0
+  ],
+  [
+   337.34,
+   7307.9
+  ],
+  [
+   338.34,
+   7321.5
+  ],
+  [
+   339.34,
+   7346.7
+  ],
+  [
+   340.34,
+   7382.9
+  ],
+  [
+   341.34,
+   7403.9
+  ],
+  [
+   342.34,
+   7421.4
+  ],
+  [
+   343.34,
+   7453.9
+  ],
+  [
+   344.34,
+   7485.4
+  ],
+  [
+   345.35,
+   7517.6
+  ],
+  [
+   346.35,
+   7551.4
+  ],
+  [
+   347.35,
+   7578.6
+  ],
+  [
+   348.35,
+   7605.8
+  ],
+  [
+   349.35,
+   7628.4
+  ],
+  [
+   350.35,
+   7652.9
+  ],
+  [
+   351.35,
+   7677.7
+  ],
+  [
+   352.35,
+   7703.3
+  ],
+  [
+   353.35,
+   7722.2
+  ],
+  [
+   354.35,
+   7748.7
+  ],
+  [
+   355.36,
+   7780.3
+  ],
+  [
+   356.36,
+   7798.9
+  ],
+  [
+   357.36,
+   7821.4
+  ],
+  [
+   358.36,
+   7856.2
+  ],
+  [
+   359.36,
+   7891.2
+  ],
+  [
+   360.36,
+   7924.9
+  ],
+  [
+   361.36,
+   7958.3
+  ],
+  [
+   362.36,
+   7991.0
+  ],
+  [
+   363.36,
+   8020.1
+  ],
+  [
+   364.36,
+   8050.2
+  ],
+  [
+   365.37,
+   8083.6
+  ],
+  [
+   366.37,
+   8118.3
+  ],
+  [
+   367.37,
+   8153.4
+  ],
+  [
+   368.37,
+   8188.8
+  ],
+  [
+   369.37,
+   8223.2
+  ],
+  [
+   370.37,
+   8246.0
+  ],
+  [
+   371.37,
+   8264.3
+  ],
+  [
+   372.37,
+   8283.5
+  ],
+  [
+   373.37,
+   8298.9
+  ],
+  [
+   374.37,
+   8328.7
+  ],
+  [
+   375.38,
+   8364.5
+  ],
+  [
+   376.38,
+   8399.7
+  ],
+  [
+   377.38,
+   8434.8
+  ],
+  [
+   378.38,
+   8470.2
+  ],
+  [
+   379.38,
+   8499.5
+  ],
+  [
+   380.38,
+   8516.0
+  ],
+  [
+   381.38,
+   8530.0
+  ],
+  [
+   382.38,
+   8558.3
+  ],
+  [
+   383.38,
+   8592.5
+  ],
+  [
+   384.38,
+   8614.5
+  ],
+  [
+   385.38,
+   8625.1
+  ],
+  [
+   386.39,
+   8645.3
+  ],
+  [
+   387.39,
+   8670.7
+  ],
+  [
+   388.39,
+   8704.1
+  ],
+  [
+   389.39,
+   8739.3
+  ],
+  [
+   390.39,
+   8771.7
+  ],
+  [
+   391.39,
+   8794.5
+  ],
+  [
+   392.39,
+   8812.2
+  ],
+  [
+   393.39,
+   8833.4
+  ],
+  [
+   394.39,
+   8848.4
+  ],
+  [
+   395.39,
+   8876.9
+  ],
+  [
+   396.4,
+   8896.5
+  ],
+  [
+   397.4,
+   8913.5
+  ],
+  [
+   398.4,
+   8939.9
+  ],
+  [
+   399.4,
+   8973.0
+  ],
+  [
+   400.4,
+   8992.2
+  ],
+  [
+   401.4,
+   9003.1
+  ],
+  [
+   402.4,
+   9027.0
+  ],
+  [
+   403.4,
+   9048.7
+  ],
+  [
+   404.4,
+   9065.2
+  ],
+  [
+   405.41,
+   9085.3
+  ],
+  [
+   406.41,
+   9114.3
+  ],
+  [
+   407.41,
+   9147.1
+  ],
+  [
+   408.41,
+   9180.9
+  ],
+  [
+   409.41,
+   9215.6
+  ],
+  [
+   410.41,
+   9241.7
+  ],
+  [
+   411.41,
+   9260.5
+  ],
+  [
+   412.41,
+   9268.4
+  ],
+  [
+   413.41,
+   9287.2
+  ],
+  [
+   414.41,
+   9316.9
+  ],
+  [
+   415.42,
+   9343.7
+  ],
+  [
+   416.42,
+   9360.3
+  ],
+  [
+   417.42,
+   9380.4
+  ],
+  [
+   418.42,
+   9414.8
+  ],
+  [
+   419.42,
+   9448.7
+  ],
+  [
+   420.42,
+   9480.3
+  ],
+  [
+   421.42,
+   9500.0
+  ],
+  [
+   422.42,
+   9516.0
+  ],
+  [
+   423.42,
+   9535.1
+  ],
+  [
+   424.42,
+   9560.5
+  ],
+  [
+   425.43,
+   9582.4
+  ],
+  [
+   426.43,
+   9589.2
+  ],
+  [
+   427.43,
+   9612.8
+  ],
+  [
+   428.43,
+   9646.1
+  ],
+  [
+   429.43,
+   9680.2
+  ],
+  [
+   430.43,
+   9713.9
+  ],
+  [
+   431.43,
+   9745.9
+  ],
+  [
+   432.43,
+   9773.8
+  ],
+  [
+   433.43,
+   9797.9
+  ],
+  [
+   434.43,
+   9827.9
+  ],
+  [
+   435.44,
+   9851.0
+  ],
+  [
+   436.44,
+   9867.1
+  ],
+  [
+   437.44,
+   9896.0
+  ],
+  [
+   438.44,
+   9913.4
+  ],
+  [
+   439.44,
+   9918.0
+  ],
+  [
+   440.44,
+   9936.5
+  ],
+  [
+   441.44,
+   9967.0
+  ],
+  [
+   442.44,
+   9980.9
+  ],
+  [
+   443.44,
+   9988.4
+  ],
+  [
+   444.44,
+   10009.9
+  ],
+  [
+   445.44,
+   10028.9
+  ],
+  [
+   446.45,
+   10051.5
+  ],
+  [
+   447.45,
+   10081.4
+  ],
+  [
+   448.45,
+   10108.5
+  ],
+  [
+   449.45,
+   10115.6
+  ],
+  [
+   450.45,
+   10128.3
+  ],
+  [
+   451.45,
+   10159.5
+  ],
+  [
+   452.45,
+   10191.3
+  ],
+  [
+   453.45,
+   10209.0
+  ],
+  [
+   454.45,
+   10222.5
+  ],
+  [
+   455.45,
+   10249.7
+  ],
+  [
+   456.46,
+   10263.1
+  ],
+  [
+   457.46,
+   10275.7
+  ],
+  [
+   458.46,
+   10308.1
+  ],
+  [
+   459.46,
+   10335.1
+  ],
+  [
+   460.46,
+   10350.8
+  ],
+  [
+   461.46,
+   10373.7
+  ],
+  [
+   462.46,
+   10401.8
+  ],
+  [
+   463.46,
+   10424.1
+  ],
+  [
+   464.46,
+   10449.2
+  ],
+  [
+   465.47,
+   10476.7
+  ],
+  [
+   466.47,
+   10498.3
+  ],
+  [
+   467.47,
+   10512.5
+  ],
+  [
+   468.47,
+   10539.8
+  ],
+  [
+   469.47,
+   10576.0
+  ],
+  [
+   470.47,
+   10600.5
+  ],
+  [
+   471.47,
+   10612.7
+  ],
+  [
+   472.47,
+   10619.1
+  ],
+  [
+   473.47,
+   10638.3
+  ],
+  [
+   474.47,
+   10657.3
+  ],
+  [
+   475.48,
+   10664.3
+  ],
+  [
+   476.48,
+   10680.3
+  ],
+  [
+   477.48,
+   10713.1
+  ],
+  [
+   478.48,
+   10747.5
+  ],
+  [
+   479.48,
+   10771.9
+  ],
+  [
+   480.48,
+   10791.5
+  ],
+  [
+   481.48,
+   10818.0
+  ],
+  [
+   482.48,
+   10841.4
+  ],
+  [
+   483.48,
+   10874.1
+  ],
+  [
+   484.48,
+   10909.4
+  ],
+  [
+   485.49,
+   10943.0
+  ],
+  [
+   486.49,
+   10967.1
+  ],
+  [
+   487.49,
+   10995.3
+  ],
+  [
+   488.49,
+   11029.2
+  ],
+  [
+   489.49,
+   11056.0
+  ],
+  [
+   490.49,
+   11074.6
+  ],
+  [
+   491.49,
+   11099.8
+  ],
+  [
+   492.49,
+   11126.5
+  ],
+  [
+   493.49,
+   11144.8
+  ],
+  [
+   494.49,
+   11162.2
+  ],
+  [
+   495.5,
+   11177.6
+  ],
+  [
+   496.5,
+   11199.6
+  ],
+  [
+   497.5,
+   11223.9
+  ],
+  [
+   498.5,
+   11253.8
+  ],
+  [
+   499.5,
+   11267.4
+  ],
+  [
+   500.5,
+   11276.7
+  ],
+  [
+   501.5,
+   11298.7
+  ],
+  [
+   502.5,
+   11330.3
+  ],
+  [
+   503.5,
+   11357.9
+  ],
+  [
+   504.5,
+   11391.4
+  ],
+  [
+   505.5,
+   11417.1
+  ],
+  [
+   506.51,
+   11448.7
+  ],
+  [
+   507.51,
+   11485.5
+  ],
+  [
+   508.51,
+   11513.7
+  ],
+  [
+   509.51,
+   11536.7
+  ],
+  [
+   510.51,
+   11554.4
+  ],
+  [
+   511.51,
+   11563.3
+  ],
+  [
+   512.51,
+   11568.3
+  ],
+  [
+   513.51,
+   11593.3
+  ],
+  [
+   514.51,
+   11618.8
+  ],
+  [
+   515.51,
+   11639.0
+  ],
+  [
+   516.52,
+   11657.7
+  ],
+  [
+   517.52,
+   11677.7
+  ],
+  [
+   518.52,
+   11699.9
+  ],
+  [
+   519.52,
+   11729.4
+  ],
+  [
+   520.52,
+   11750.5
+  ],
+  [
+   521.52,
+   11780.3
+  ],
+  [
+   522.52,
+   11817.1
+  ],
+  [
+   523.52,
+   11842.9
+  ],
+  [
+   524.52,
+   11865.5
+  ],
+  [
+   525.52,
+   11899.3
+  ],
+  [
+   526.53,
+   11926.4
+  ],
+  [
+   527.53,
+   11942.7
+  ],
+  [
+   528.53,
+   11955.8
+  ],
+  [
+   529.53,
+   11973.2
+  ],
+  [
+   530.53,
+   11996.5
+  ],
+  [
+   531.53,
+   12034.1
+  ],
+  [
+   532.53,
+   12066.8
+  ],
+  [
+   533.53,
+   12100.4
+  ],
+  [
+   534.53,
+   12138.1
+  ],
+  [
+   535.53,
+   12167.9
+  ],
+  [
+   536.54,
+   12186.8
+  ],
+  [
+   537.54,
+   12212.1
+  ],
+  [
+   538.54,
+   12247.7
+  ],
+  [
+   539.54,
+   12278.7
+  ],
+  [
+   540.54,
+   12298.6
+  ],
+  [
+   541.54,
+   12326.2
+  ],
+  [
+   542.54,
+   12362.2
+  ],
+  [
+   543.54,
+   12394.3
+  ],
+  [
+   544.54,
+   12430.0
+  ],
+  [
+   545.54,
+   12476.7
+  ],
+  [
+   546.55,
+   12524.9
+  ],
+  [
+   547.55,
+   12572.8
+  ],
+  [
+   548.55,
+   12607.7
+  ],
+  [
+   549.55,
+   12643.7
+  ],
+  [
+   550.55,
+   12685.3
+  ],
+  [
+   551.55,
+   12712.9
+  ],
+  [
+   552.55,
+   12740.5
+  ],
+  [
+   553.55,
+   12773.3
+  ],
+  [
+   554.55,
+   12807.3
+  ],
+  [
+   555.56,
+   12830.7
+  ],
+  [
+   556.56,
+   12859.4
+  ],
+  [
+   557.56,
+   12898.1
+  ],
+  [
+   558.56,
+   12926.3
+  ],
+  [
+   559.56,
+   12949.1
+  ],
+  [
+   560.56,
+   12981.8
+  ],
+  [
+   561.56,
+   13021.9
+  ],
+  [
+   562.56,
+   13053.6
+  ],
+  [
+   563.56,
+   13074.6
+  ],
+  [
+   564.56,
+   13102.0
+  ],
+  [
+   565.57,
+   13133.6
+  ],
+  [
+   566.57,
+   13154.5
+  ],
+  [
+   567.57,
+   13169.6
+  ],
+  [
+   568.57,
+   13187.0
+  ],
+  [
+   569.57,
+   13211.1
+  ],
+  [
+   570.57,
+   13251.1
+  ],
+  [
+   571.57,
+   13285.9
+  ],
+  [
+   572.57,
+   13300.7
+  ],
+  [
+   573.57,
+   13330.4
+  ],
+  [
+   574.57,
+   13367.2
+  ],
+  [
+   575.58,
+   13392.3
+  ],
+  [
+   576.58,
+   13423.3
+  ],
+  [
+   577.58,
+   13461.7
+  ],
+  [
+   578.58,
+   13505.4
+  ],
+  [
+   579.58,
+   13532.0
+  ],
+  [
+   580.58,
+   13552.2
+  ],
+  [
+   581.58,
+   13581.3
+  ],
+  [
+   582.58,
+   13602.4
+  ],
+  [
+   583.58,
+   13619.2
+  ],
+  [
+   584.58,
+   13634.5
+  ],
+  [
+   585.59,
+   13656.3
+  ],
+  [
+   586.59,
+   13678.0
+  ],
+  [
+   587.59,
+   13697.7
+  ],
+  [
+   588.59,
+   13725.8
+  ],
+  [
+   589.59,
+   13763.0
+  ],
+  [
+   590.59,
+   13805.7
+  ],
+  [
+   591.59,
+   13843.1
+  ],
+  [
+   592.59,
+   13881.9
+  ],
+  [
+   593.59,
+   13924.0
+  ],
+  [
+   594.59,
+   13970.9
+  ],
+  [
+   595.6,
+   14018.5
+  ],
+  [
+   596.6,
+   14055.8
+  ],
+  [
+   597.6,
+   14076.9
+  ],
+  [
+   598.6,
+   14101.0
+  ],
+  [
+   599.6,
+   14131.7
+  ],
+  [
+   600.6,
+   14161.0
+  ],
+  [
+   601.6,
+   14200.8
+  ],
+  [
+   602.6,
+   14239.0
+  ],
+  [
+   603.6,
+   14274.4
+  ],
+  [
+   604.6,
+   14310.6
+  ],
+  [
+   605.61,
+   14339.1
+  ],
+  [
+   606.61,
+   14356.0
+  ],
+  [
+   607.61,
+   14389.4
+  ],
+  [
+   608.61,
+   14425.4
+  ],
+  [
+   609.61,
+   14449.8
+  ],
+  [
+   610.61,
+   14473.0
+  ],
+  [
+   611.61,
+   14504.0
+  ],
+  [
+   612.61,
+   14535.4
+  ],
+  [
+   613.61,
+   14566.5
+  ],
+  [
+   614.61,
+   14601.5
+  ],
+  [
+   615.62,
+   14640.4
+  ],
+  [
+   616.62,
+   14667.4
+  ],
+  [
+   617.62,
+   14685.4
+  ],
+  [
+   618.62,
+   14713.4
+  ],
+  [
+   619.62,
+   14734.1
+  ],
+  [
+   620.62,
+   14753.5
+  ],
+  [
+   621.62,
+   14774.9
+  ],
+  [
+   622.62,
+   14802.6
+  ],
+  [
+   623.62,
+   14829.6
+  ],
+  [
+   624.62,
+   14859.0
+  ],
+  [
+   625.62,
+   14880.6
+  ],
+  [
+   626.63,
+   14912.6
+  ],
+  [
+   627.63,
+   14953.8
+  ],
+  [
+   628.63,
+   14991.8
+  ],
+  [
+   629.63,
+   15024.6
+  ],
+  [
+   630.63,
+   15057.4
+  ],
+  [
+   631.63,
+   15090.4
+  ],
+  [
+   632.63,
+   15120.8
+  ],
+  [
+   633.63,
+   15149.6
+  ],
+  [
+   634.63,
+   15178.9
+  ],
+  [
+   635.63,
+   15207.1
+  ],
+  [
+   636.64,
+   15227.9
+  ],
+  [
+   637.64,
+   15230.8
+  ],
+  [
+   638.64,
+   15243.6
+  ],
+  [
+   639.64,
+   15263.5
+  ],
+  [
+   640.64,
+   15287.2
+  ],
+  [
+   641.64,
+   15308.5
+  ],
+  [
+   642.64,
+   15325.6
+  ],
+  [
+   643.64,
+   15350.6
+  ],
+  [
+   644.64,
+   15374.2
+  ],
+  [
+   645.64,
+   15378.6
+  ],
+  [
+   646.65,
+   15383.2
+  ],
+  [
+   647.65,
+   15401.0
+  ],
+  [
+   648.65,
+   15411.8
+  ],
+  [
+   649.65,
+   15421.8
+  ],
+  [
+   650.65,
+   15441.4
+  ],
+  [
+   651.65,
+   15458.2
+  ],
+  [
+   652.65,
+   15472.3
+  ],
+  [
+   653.65,
+   15486.5
+  ],
+  [
+   654.65,
+   15498.2
+  ],
+  [
+   655.65,
+   15518.9
+  ],
+  [
+   656.66,
+   15556.8
+  ],
+  [
+   657.66,
+   15599.5
+  ],
+  [
+   658.66,
+   15635.3
+  ],
+  [
+   659.66,
+   15653.4
+  ],
+  [
+   660.66,
+   15666.8
+  ],
+  [
+   661.66,
+   15697.8
+  ],
+  [
+   662.66,
+   15736.4
+  ],
+  [
+   663.66,
+   15772.3
+  ],
+  [
+   664.66,
+   15791.9
+  ],
+  [
+   665.66,
+   15808.4
+  ],
+  [
+   666.67,
+   15838.1
+  ],
+  [
+   667.67,
+   15864.9
+  ],
+  [
+   668.67,
+   15887.1
+  ],
+  [
+   669.67,
+   15903.7
+  ],
+  [
+   670.67,
+   15926.2
+  ],
+  [
+   671.67,
+   15950.9
+  ],
+  [
+   672.67,
+   15967.5
+  ],
+  [
+   673.67,
+   15981.2
+  ],
+  [
+   674.67,
+   16002.2
+  ],
+  [
+   675.68,
+   16036.5
+  ],
+  [
+   676.68,
+   16073.7
+  ],
+  [
+   677.68,
+   16104.1
+  ],
+  [
+   678.68,
+   16138.7
+  ],
+  [
+   679.68,
+   16177.1
+  ],
+  [
+   680.68,
+   16216.9
+  ],
+  [
+   681.68,
+   16256.6
+  ],
+  [
+   682.68,
+   16296.3
+  ],
+  [
+   683.68,
+   16336.0
+  ],
+  [
+   684.68,
+   16375.7
+  ],
+  [
+   685.69,
+   16416.5
+  ],
+  [
+   686.69,
+   16449.0
+  ],
+  [
+   687.69,
+   16458.7
+  ],
+  [
+   688.69,
+   16465.7
+  ],
+  [
+   689.69,
+   16476.6
+  ],
+  [
+   690.69,
+   16484.7
+  ],
+  [
+   691.69,
+   16496.4
+  ],
+  [
+   692.69,
+   16513.6
+  ],
+  [
+   693.69,
+   16541.7
+  ],
+  [
+   694.69,
+   16579.7
+  ],
+  [
+   695.7,
+   16606.5
+  ],
+  [
+   696.7,
+   16628.7
+  ],
+  [
+   697.7,
+   16657.3
+  ],
+  [
+   698.7,
+   16672.4
+  ],
+  [
+   699.7,
+   16686.0
+  ],
+  [
+   700.7,
+   16699.0
+  ],
+  [
+   701.7,
+   16728.0
+  ],
+  [
+   702.7,
+   16755.0
+  ],
+  [
+   703.7,
+   16770.5
+  ],
+  [
+   704.7,
+   16794.0
+  ],
+  [
+   705.71,
+   16833.2
+  ],
+  [
+   706.71,
+   16869.5
+  ],
+  [
+   707.71,
+   16907.9
+  ],
+  [
+   708.71,
+   16936.7
+  ],
+  [
+   709.71,
+   16956.9
+  ],
+  [
+   710.71,
+   16986.6
+  ],
+  [
+   711.71,
+   17016.6
+  ],
+  [
+   712.71,
+   17034.7
+  ],
+  [
+   713.71,
+   17056.5
+  ],
+  [
+   714.71,
+   17081.3
+  ],
+  [
+   715.72,
+   17094.7
+  ],
+  [
+   716.72,
+   17104.9
+  ],
+  [
+   717.72,
+   17114.7
+  ],
+  [
+   718.72,
+   17125.6
+  ],
+  [
+   719.72,
+   17134.5
+  ],
+  [
+   720.72,
+   17148.8
+  ],
+  [
+   721.72,
+   17172.9
+  ],
+  [
+   722.72,
+   17192.5
+  ],
+  [
+   723.72,
+   17201.3
+  ],
+  [
+   724.72,
+   17208.1
+  ],
+  [
+   725.73,
+   17214.2
+  ],
+  [
+   726.73,
+   17218.7
+  ],
+  [
+   727.73,
+   17223.1
+  ],
+  [
+   728.73,
+   17228.8
+  ],
+  [
+   729.73,
+   17234.6
+  ],
+  [
+   730.73,
+   17241.3
+  ],
+  [
+   731.73,
+   17248.6
+  ],
+  [
+   732.73,
+   17254.5
+  ],
+  [
+   733.73,
+   17259.0
+  ],
+  [
+   734.73,
+   17265.4
+  ],
+  [
+   735.74,
+   17277.4
+  ],
+  [
+   736.74,
+   17306.0
+  ],
+  [
+   737.74,
+   17342.1
+  ],
+  [
+   738.74,
+   17365.1
+  ],
+  [
+   739.74,
+   17375.1
+  ],
+  [
+   740.74,
+   17385.3
+  ],
+  [
+   741.74,
+   17407.2
+  ],
+  [
+   742.74,
+   17437.8
+  ],
+  [
+   743.74,
+   17452.2
+  ],
+  [
+   744.74,
+   17469.7
+  ],
+  [
+   745.75,
+   17485.6
+  ],
+  [
+   746.75,
+   17487.3
+  ],
+  [
+   747.75,
+   17490.6
+  ],
+  [
+   748.75,
+   17491.7
+  ],
+  [
+   749.75,
+   17493.0
+  ],
+  [
+   750.75,
+   17496.7
+  ],
+  [
+   751.75,
+   17500.3
+  ],
+  [
+   752.75,
+   17508.4
+  ],
+  [
+   753.75,
+   17514.8
+  ],
+  [
+   754.75,
+   17524.8
+  ],
+  [
+   755.75,
+   17539.6
+  ],
+  [
+   756.76,
+   17562.2
+  ],
+  [
+   757.76,
+   17581.9
+  ],
+  [
+   758.76,
+   17593.8
+  ],
+  [
+   759.76,
+   17618.3
+  ],
+  [
+   760.76,
+   17648.2
+  ],
+  [
+   761.76,
+   17676.8
+  ],
+  [
+   762.76,
+   17701.3
+  ],
+  [
+   763.76,
+   17729.1
+  ],
+  [
+   764.76,
+   17740.2
+  ],
+  [
+   765.76,
+   17755.9
+  ],
+  [
+   766.77,
+   17785.0
+  ],
+  [
+   767.77,
+   17815.8
+  ],
+  [
+   768.77,
+   17849.7
+  ],
+  [
+   769.77,
+   17883.8
+  ],
+  [
+   770.77,
+   17911.8
+  ],
+  [
+   771.77,
+   17920.3
+  ],
+  [
+   772.77,
+   17922.7
+  ],
+  [
+   773.77,
+   17930.9
+  ],
+  [
+   774.77,
+   17958.3
+  ],
+  [
+   775.77,
+   17994.7
+  ],
+  [
+   776.78,
+   18028.7
+  ],
+  [
+   777.78,
+   18056.5
+  ],
+  [
+   778.78,
+   18084.5
+  ],
+  [
+   779.78,
+   18118.6
+  ]
+ ]
+}

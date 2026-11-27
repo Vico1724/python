@@ -1,0 +1,44 @@
+{
+  "_note": "PROPOSITION du 27/11/2026, NON UTILISÉE par défaut : rallye à part pour la montée (lieu propre au menu, plaque et fond neutres de pc/etape2_unreal/outils/images_rallye.py). Lu par acr-ref rally-tables (retouches 0007, 0009, 0010) comme rallye_grand_caunet.json du Grand Caunet. Les lignes « template » sont celles du lieu et de la spéciale du mod BioBio (registre) : sans ce mod, rally-tables n'a pas de modèle, et ce rallye à part n'est possible qu'avec un autre modèle à étudier. À décider par le directeur (docs/ETAT.md, décision 10) ; par défaut la montée rejoint « Sainte Baume Rallye » (table commune) ou le lieu Alsace du jeu (table autonome).",
+  "template_tracks": [
+    "SandoChlBio",
+    "SandoChlBioRev"
+  ],
+  "location": {
+    "row": "MonteeCeyreste",
+    "template": "SandoChile",
+    "template_default_variant": "SandoChlBioFull",
+    "template_logo": "SandoChile",
+    "template_country": "Chile",
+    "template_surface": "Gravel",
+    "name": "Montées historiques de Provence",
+    "trivia": "Montée historique de Ceyreste (Bouches-du-Rhône) : la D3 du carrefour du Plan de Masse vers le Grand Caunet, environ 3 km, +155 m, huit épingles. Reconstituée d'après les données publiques de l'IGN (relevé laser LiDAR HD, BD TOPO, photographie aérienne) et l'imagerie de rue libre Panoramax. Asphalte. Essai libre seulement.",
+    "country": "France",
+    "surface": "Tarmac",
+    "logo": {
+      "package": "/Game/Environments/MonteeCeyreste/UI/T_MonteeCeyresteLogo",
+      "asset": "T_MonteeCeyresteLogo"
+    },
+    "background": {
+      "package": "/Game/Environments/MonteeCeyreste/UI/T_MonteeCeyresteFond",
+      "asset": "T_MonteeCeyresteFond"
+    }
+  },
+  "track": {
+    "row": "Ceyreste",
+    "template": "SandoChlBio",
+    "template_level": "SandoChlBio",
+    "template_location": "SandoChile",
+    "template_variant": "SandoChlBioFull",
+    "template_weather_distribution": "Wales",
+    "template_optimal_air_temperature": 5.0,
+    "name": "Montée historique de Ceyreste",
+    "level": "Ceyreste",
+    "host": "WalesS4HafrenSouth",
+    "level_package": "/Game/AcrXs/Stages/Ceyreste/Ceyreste",
+    "variant": "CeyresteFullForward",
+    "variant_template": "WelesS4HafrenSouthFullForward",
+    "weather_distribution": "Alsace",
+    "optimal_air_temperature": 30.0
+  }
+}

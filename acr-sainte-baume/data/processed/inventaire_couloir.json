@@ -1,0 +1,67 @@
+{
+  "rayon_couloir_m": 300,
+  "couches": {
+    "batiment": 82,
+    "bdforet_formation_vegetale": 88,
+    "construction_lineaire": 30,
+    "construction_ponctuelle": 6,
+    "construction_surfacique": 0,
+    "detail_orographique": 13,
+    "equipement_de_transport": 1,
+    "haie": 19,
+    "lieu_dit_non_habite": 2,
+    "ligne_electrique": 2,
+    "ligne_orographique": 10,
+    "reservoir": 0,
+    "surface_hydrographique": 1,
+    "terrain_de_sport": 0,
+    "troncon_de_route": 386,
+    "troncon_hydrographique": 47,
+    "zone_d_activite": 5,
+    "zone_de_vegetation": 100
+  },
+  "batiments": {
+    "a_moins_de_25_m": 4,
+    "a_moins_de_50_m": 22,
+    "a_moins_de_100_m": 34,
+    "a_moins_de_300_m": 82
+  },
+  "bdforet_formation_vegetale_part_dans_100m_pct": {
+    "Forêt ouverte de feuillus purs": 15.3,
+    "Forêt fermée de chênes sempervirents purs": 14.4,
+    "Lande": 13.8,
+    "Forêt ouverte à mélange de feuillus et conifères": 12.4,
+    "Forêt fermée à mélange de feuillus": 10.9,
+    "Forêt fermée à mélange de conifères prépondérants et feuillus": 7.2,
+    "Forêt fermée à mélange de feuillus prépondérants et conifères": 7.0,
+    "Forêt fermée de chênes décidus purs": 4.7,
+    "Forêt fermée de pin dAlep pur": 3.4,
+    "Forêt ouverte de conifères purs": 2.0
+  },
+  "zone_de_vegetation_part_dans_100m_pct": {
+    "Forêt fermée de feuillus": 30.0,
+    "Forêt ouverte": 29.7,
+    "Forêt fermée mixte": 14.2,
+    "Lande ligneuse": 13.8,
+    "Forêt fermée de conifères": 3.4,
+    "Haie": 0.3,
+    "Bois": 0.0
+  },
+  "carrefours_dans_es": {
+    "Sentier": 28,
+    "Chemin": 10,
+    "Route empierrée": 6,
+    "Route à 1 chaussée": 2
+  },
+  "hauteur_vegetation_m": {
+    "bande_m": "5 à 30 m de l'axe",
+    "part_couvert_sup_2m_pct": 46,
+    "mediane_des_arbres_m": 4.7,
+    "p90_des_arbres_m": 9.4,
+    "max_m": 19.8
+  },
+  "communes_longueur_axe_complet_m": {
+    "Gémenos (13042)": 8522,
+    "Auriol (13007)": 8952
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "note": "MISE À JOUR du 19/11/2026 (La Sainte Baume) : les deux tronçons PROVISOIRES sont remplacés par les tronçons relevés (vidéo de course, partie_1 à 3, et Street View pour le départ, le carrefour, l'arrivée et le stop). Ordre des tronçons : le dernier l'emporte (rives avant rive_gauche / rive_droite). Là où rien n'a été lu finement, T1 / T2 de la norme sont gardés avec la provenance « supposé (norme) ». Note d'origine : SQUELETTE créé par creer_speciale.py le 18/11/2026 pour La Sainte Baume : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Paramètres du marquage au sol lus par scripts/11_route_ouvrages.py. Chaque valeur porte sa provenance : « norme » (règle française, texte cité), « vidéo » (vu sur la vidéo embarquée n° 2, 2025, ES 1 ; t en secondes, PK ≈ (t - 11) / 323 x 6736 à ±150 m), « supposé » (choix par défaut, ni mesuré ni vu), « non vérifié » (la vidéo ne permet pas de trancher).",
+  "sources": {
+    "norme": "Instruction interministérielle sur la signalisation routière (IISR), 7e partie « Marques sur chaussées », arrêté du 16 février 1988 modifié. Valeurs reprises de mémoire et des guides Cerema qui la citent, texte consolidé non consulté depuis le serveur : à revérifier avant de les tenir pour sûres.",
+    "video": "Vidéo embarquée n° 2 (docs/references_videos.md), images extraites dans un dossier temporaire, hors dépôt.",
+    "video_course_sainte_baume": "Vidéo de course du 14/11/2026 (Sainte-Baume Rallye 2026, ES 8), releve_course/partie_1 à 3 (marquage, bords_par_troncon) ; PK de planche convertis en PK du tracé par la table de calage du 19/11/2026 ; Street View d'octobre 2025 pour le départ, le carrefour D2 / D45A, l'arrivée et le stop (zone_depart.json, chaussee.marquage)."
+  },
+  "modulations": {
+    "T1": {
+      "trait_m": 3.0,
+      "intervalle_m": 10.0,
+      "usage": "ligne axiale discontinue hors agglomération (norme)"
+    },
+    "T3": {
+      "trait_m": 3.0,
+      "intervalle_m": 1.33,
+      "usage": "ligne d'annonce d'une ligne continue (norme) ; non placée : voir non_modelise"
+    },
+    "T2": {
+      "trait_m": 3.0,
+      "intervalle_m": 3.5,
+      "usage": "ligne de rive discontinue (norme)"
+    },
+    "continue": {
+      "usage": "ligne continue"
+    },
+    "aucune": {
+      "usage": "pas de marquage"
+    }
+  },
+  "geometrie": {
+    "largeur_unite_u_m": {
+      "valeur": 0.06,
+      "provenance": "norme (u = 6 cm sur les routes autres qu'autoroutes et voies rapides)"
+    },
+    "largeur_axiale_m": {
+      "valeur": 0.12,
+      "provenance": "supposé (2u) ; la vidéo montre une axiale de largeur comparable aux rives, sans mesure possible"
+    },
+    "largeur_rive_m": {
+      "valeur": 0.12,
+      "provenance": "supposé (2u)"
+    },
+    "rive_axe_depuis_bord_m": {
+      "valeur": 0.25,
+      "provenance": "supposé ; la vidéo montre les rives à quelques dizaines de centimètres du bord de l'enrobé"
+    },
+    "hauteur_au_dessus_chaussee_m": {
+      "valeur": 0.015,
+      "provenance": "choix de modélisation (évite le scintillement sans relief visible)"
+    },
+    "couleur_rgb": {
+      "valeur": [
+        0.86,
+        0.86,
+        0.84
+      ],
+      "provenance": "blanc légèrement usé (vidéo : lignes usées par endroits)"
+    }
+  },
+  "regle_ouvrages": {
+    "rives": "continue",
+    "marge_m": 15,
+    "provenance": "vidéo : rives continues vues au droit des ouvrages PK ≈ 1661 (t ≈ 88 s), 2602 (t ≈ 135 s), 2777 (t ≈ 143 s), 5554 (t ≈ 278 s) ; supposé pour les autres ; marge de 15 m supposée ; valeurs reprises du Grand Caunet pour La Sainte Baume, non revérifiées (aucune lecture de rive au droit des ponts BD TOPO relevée dans la vidéo de course)"
+  },
+  "troncons": [
+    {
+      "pk_debut_m": -160,
+      "pk_fin_m": 0,
+      "ligne": "axiale",
+      "type": "T1",
+      "provenance": "supposé (norme) ; Street View octobre 2025 (zone_depart.json) : axiale à tirets en courbe dans l'épingle du départ (PK -69), pas de marquage propre au départ ; rien d'autre lu avant la ligne"
+    },
+    {
+      "pk_debut_m": 0.0,
+      "pk_fin_m": 2442.0,
+      "ligne": "axiale",
+      "type": "T1",
+      "provenance": "vidéo de course 14/11/2026, partie_1, marquage (confiance moyenne) : axiale T1 ; types non lus finement (a_verifier : T1 et T2 supposés)",
+      "pk_planche_m": [
+        0,
+        2442
+      ]
+    },
+    {
+      "pk_debut_m": 2442.0,
+      "pk_fin_m": 5796.0,
+      "ligne": "axiale",
+      "type": "T1",
+      "provenance": "supposé (norme) ; partie_1, bords_par_troncon : « axiale T1 » sans lecture fine (un marquage axial discontinu net est noté vers le PK 5500, confiance faible)",
+      "pk_planche_m": [
+        2442,
+        5796
+      ]
+    },
+    {
+      "pk_debut_m": 5796.0,
+      "pk_fin_m": 11601.0,
+      "ligne": "axiale",
+      "type": "T1",
+      "provenance": "vidéo de course 14/11/2026, partie_2, marquage (confiance moyenne) : axiale T1 sur 5796-11640",
+      "pk_planche_m": [
+        5796,
+        11628
+      ]
+    },
+    {
+      "pk_debut_m": 11601.0,
+      "pk_fin_m": 17347.0,
+      "ligne": "axiale",
+      "type": "aucune",
+      "provenance": "Street View 2025 (PK 12 500, 13 500, 14 500, 15 500, 16 000, 16 500, 16 900 vers l'avant) : la D45A n'a pas de ligne axiale, seulement des rives ; corrigé le 19/11/2026 (le report avait mis T1). vidéo de course 14/11/2026, partie_3, marquage (confiance moyenne) : axiale T1 sur 11628-17352, « route large » vers 17250-17352 ; Street View : axiale à tirets à l'arrivée et au stop",
+      "pk_planche_m": [
+        11628,
+        17352
+      ],
+      "ancien_type": "T1"
+    },
+    {
+      "pk_debut_m": -160,
+      "pk_fin_m": 33,
+      "ligne": "rives",
+      "type": "continue",
+      "provenance": "Street View octobre 2025 (zone_depart.json) : lignes de rive blanches continues des deux côtés sur tout le parcours relevé du départ (PK -157 à +33) ; la vidéo de course 0-33 donne seulement « T2 supposé »"
+    },
+    {
+      "pk_debut_m": -10.4,
+      "pk_fin_m": 15.6,
+      "ligne": "rive_droite",
+      "type": "aucune",
+      "provenance": "Street View octobre 2025 (zone_depart.json) : rive droite interrompue par l'aire de départ (PK -10 à +16)"
+    },
+    {
+      "pk_debut_m": 33.0,
+      "pk_fin_m": 2442.0,
+      "ligne": "rives",
+      "type": "T2",
+      "provenance": "vidéo de course 14/11/2026, partie_1, marquage (confiance moyenne) : rives T2 ; types non lus finement (a_verifier : T1 et T2 supposés)",
+      "pk_planche_m": [
+        33,
+        2442
+      ]
+    },
+    {
+      "pk_debut_m": 2442.0,
+      "pk_fin_m": 5796.0,
+      "ligne": "rives",
+      "type": "T2",
+      "provenance": "supposé (norme) ; partie_1, bords_par_troncon : « rives T2 » sans lecture fine",
+      "pk_planche_m": [
+        2442,
+        5796
+      ]
+    },
+    {
+      "pk_debut_m": 5796.0,
+      "pk_fin_m": 11612.3,
+      "ligne": "rives",
+      "type": "continue",
+      "provenance": "vidéo de course 14/11/2026, partie_2, marquage : rives continues sur 5796-11500 (confiance moyenne), 11500-11640 (faible) ; carrefour D2 / D45A confirmé continu par Street View",
+      "pk_planche_m": [
+        5796,
+        11640
+      ]
+    },
+    {
+      "pk_debut_m": 11612.3,
+      "pk_fin_m": 17347.0,
+      "ligne": "rives",
+      "type": "T2",
+      "provenance": "vidéo de course 14/11/2026, partie_3, marquage (confiance moyenne) : rives T2 sur 11628-17352 ; affiné ci-dessous par les relevés bords_par_troncon (rive gauche continue, rives continues par endroits) ; rive droite non lue en dehors de ces endroits : T2 retenu, supposé (norme)",
+      "pk_planche_m": [
+        11640,
+        17352
+      ]
+    },
+    {
+      "pk_debut_m": 11668.8,
+      "pk_fin_m": 15247.1,
+      "ligne": "rive_gauche",
+      "type": "continue",
+      "provenance": "vidéo de course 14/11/2026, partie_3, bords_par_troncon : « rive gauche continue » (11700-15250 ; « absente par endroits » vers 12000-12240, non localisé) ; contredit le résumé « rives T2 » de la même partie : le plus détaillé est retenu",
+      "pk_planche_m": [
+        11700,
+        15250
+      ]
+    },
+    {
+      "pk_debut_m": 14528.0,
+      "pk_fin_m": 14686.7,
+      "ligne": "rives",
+      "type": "continue",
+      "provenance": "vidéo de course 14/11/2026, partie_3, bords_par_troncon : « rives continues » (14540-14700)",
+      "pk_planche_m": [
+        14540,
+        14700
+      ]
+    },
+    {
+      "pk_debut_m": 15247.1,
+      "pk_fin_m": 15334.8,
+      "ligne": "rives",
+      "type": "T2",
+      "provenance": "vidéo de course 14/11/2026, partie_3, bords_par_troncon : « rives T2 » (15250-15336)",
+      "pk_planche_m": [
+        15250,
+        15336
+      ]
+    },
+    {
+      "pk_debut_m": 15334.8,
+      "pk_fin_m": 17347.0,
+      "ligne": "rive_gauche",
+      "type": "continue",
+      "provenance": "vidéo de course 14/11/2026, partie_3, bords_par_troncon : « rive gauche continue » (15336-17352) ; contredit le résumé « rives T2 » de la même partie : le plus détaillé est retenu",
+      "pk_planche_m": [
+        15336,
+        17352
+      ]
+    },
+    {
+      "pk_debut_m": 16930.0,
+      "pk_fin_m": 17095.0,
+      "ligne": "rives",
+      "type": "continue",
+      "provenance": "vidéo de course 14/11/2026, partie_3, bords_par_troncon : « rives continues » (16935-17100)",
+      "pk_planche_m": [
+        16935,
+        17100
+      ]
+    },
+    {
+      "pk_debut_m": 16830,
+      "pk_fin_m": 17050,
+      "ligne": "rives",
+      "type": "continue",
+      "provenance": "Street View octobre 2025 (zone_depart.json) : lignes de rive blanches continues des deux côtés à l'arrivée"
+    },
+    {
+      "pk_debut_m": 17240,
+      "pk_fin_m": 17347,
+      "ligne": "rives",
+      "type": "continue",
+      "provenance": "Street View octobre 2025 (zone_depart.json) : ligne de rive blanche vue au point stop (PK 17290) ; lignes de rive continues des deux côtés sur le parcours relevé"
+    },
+    {
+      "pk_debut_m": 11500,
+      "pk_fin_m": 11650,
+      "ligne": "rives",
+      "type": "continue",
+      "provenance": "Street View octobre 2025 (zone_depart.json) : lignes de rive blanches continues des deux côtés au carrefour D2 / D45A"
+    }
+  ],
+  "non_modelise": [
+    "Lignes continues et lignes d'annonce T3 dans les courbes : T3 est posé automatiquement dans les virages (rayon sous RAYON_T3_M) ; aucune ligne continue d'axe lue sur la vidéo, hors « ligne continue sur le carrefour (non vue) » PK 11500-11640 (partie_2).",
+    "Ligne d'arrêt blanche en travers de la voie d'arrivée au carrefour D2 / D45A (PK 11560-11570, Street View) : non modélisée.",
+    "Peinture bleue en bombe sur la voie gauche, PK 3784-3812 (planche, partie_1, confiance moyenne), et marque au sol en chevrons ou flèche sur l'axe vers PK 13662 (partie_3, non lue) : marquages de course ou non identifiés, non modélisés.",
+    "Rive « absente par endroits » vers PK 12000-12240 (partie_3) : non localisée, rive continue posée sur tout le tronçon.",
+    "Usure, rapiéçages et effacement partiel (rendu uniforme)."
+  ],
+  "zones_hachurees": []
+}

@@ -1,0 +1,284 @@
+{
+  "cree_le": "2026-11-18T20:40:11",
+  "source": "C:\\Users\\Clement\\Desktop\\Projet_grand_caunet\\projets\\python\\acr-grand-caunet",
+  "speciale": "sainte_baume",
+  "valeurs_derivees": {
+    "nom_unreal": "SainteBaume",
+    "grilles": {
+      "grille0": [
+        913500.0,
+        6246000.0
+      ],
+      "loin0": [
+        881000,
+        6214000
+      ],
+      "origine_locale": [
+        900000.0,
+        6240000.0
+      ]
+    }
+  },
+  "regles": [
+    {
+      "fichier": "scripts/acr_geo.py",
+      "repere": "OFFICIAL = REF / \"es_grand_caunet_2026_officiel.json\"",
+      "change": true
+    },
+    {
+      "fichier": "scripts/acr_geo.py",
+      "repere": "BBOX_LONLAT = (5.610, 43.225, 5.685, 43.268)",
+      "change": true
+    },
+    {
+      "fichier": "scripts/02_trace_es.py",
+      "repere": "STAGE_ROADS = {\"D3D\", \"D1\", \"D3\"}",
+      "change": true
+    },
+    {
+      "fichier": "scripts/02_trace_es.py",
+      "repere": "ES Le Grand Caunet 2026",
+      "change": true
+    },
+    {
+      "fichier": "scripts/06_figures.py",
+      "repere": "Sainte-Baume Rallye 2026",
+      "change": false
+    },
+    {
+      "fichier": "scripts/09_export_stage_ir.py",
+      "repere": "STAGE_ID = \"grand_caunet_rally_01_route_0\"",
+      "change": true
+    },
+    {
+      "fichier": "scripts/09_export_stage_ir.py",
+      "repere": "NOM = \"Le Grand Caunet\"",
+      "change": true
+    },
+    {
+      "fichier": "scripts/09_export_stage_ir.py",
+      "repere": "\"name\": \"Le Grand Caunet, Bouches-du-Rhône, France\"",
+      "change": true
+    },
+    {
+      "fichier": "scripts/09_export_stage_ir.py",
+      "repere": "SPLITS = (\"INTER2\", \"INTER6\")",
+      "change": true
+    },
+    {
+      "fichier": "pc/scripts/commun.ps1",
+      "repere": "$script:IdSpeciale = 'grand_caunet_rally_01_route_0'",
+      "change": true
+    },
+    {
+      "fichier": "pc/scripts/commun.ps1",
+      "repere": "$script:IdAjout = 'AcrXsGrandCaunet'",
+      "change": true
+    },
+    {
+      "fichier": "pc/scripts/6_table_asphalte.ps1",
+      "repere": "[double]$LongueurKm = 6.738",
+      "change": true
+    },
+    {
+      "fichier": "pc/scripts/6_table_asphalte.ps1",
+      "repere": "6_table_asphalte.ps1 -LongueurKm 6.738",
+      "change": true
+    },
+    {
+      "fichier": "scripts/16_paquet_unreal.py",
+      "repere": "GRILLE0 = (913500.0, 6240500.0)",
+      "change": true
+    },
+    {
+      "fichier": "scripts/16_paquet_unreal.py",
+      "repere": "LOIN0 = (880000, 6210000)",
+      "change": true
+    },
+    {
+      "fichier": "scripts/14_textures_sol.py",
+      "repere": "ORIGINE_LOCALE = (900000.0, 6240000.0)",
+      "change": false
+    },
+    {
+      "fichier": "scripts/16_paquet_unreal.py",
+      "repere": "PK_E3 = 1653.0",
+      "change": true
+    },
+    {
+      "fichier": "scripts/16_paquet_unreal.py",
+      "repere": "PK_E4 = (1600.0, 1800.0)",
+      "change": true
+    },
+    {
+      "fichier": "scripts/16_paquet_unreal.py",
+      "repere": "\"figure\": {\"pk\": (2100.0, 2400.0)",
+      "change": true
+    },
+    {
+      "fichier": "scripts/16_paquet_unreal.py",
+      "repere": "(\"arrivée (PK 6736)\", 6736.0)",
+      "change": true
+    },
+    {
+      "fichier": "scripts/11_route_ouvrages.py",
+      "repere": "route = \"D3D\" if c < dflt[\"pk_limite_D3D_D1_m\"] else \"D1\"",
+      "change": true
+    },
+    {
+      "fichier": "scripts/11_route_ouvrages.py",
+      "repere": "    d3d = min((d for d in decks if d[\"cfg\"][\"route\"] == \"D3D\"), key=lambda d: ab",
+      "change": true
+    },
+    {
+      "fichier": "scripts/07_chaussee_precise.py",
+      "repere": "half = 30 if r[\"numero\"] == \"D1\" else JUNCTION_HALF",
+      "change": true
+    },
+    {
+      "fichier": "scripts/15b_sols_du_jeu.py",
+      "repere": "ZD_FENETRE_L93 = (916950.0, 6240930.0, 917070.0, 6241070.0)",
+      "change": true
+    },
+    {
+      "fichier": "scripts/15b_sols_du_jeu.py",
+      "repere": "^ZD_VOIES_L93 = \\[.*?^\\]\\r?\\n",
+      "change": true
+    },
+    {
+      "fichier": "scripts/aplanissements.py",
+      "repere": "NOTES = (\"parking du Grand Caunet\", \"accès nord du parking\")",
+      "change": true
+    },
+    {
+      "fichier": "scripts/12_carrefours_annexes.py",
+      "repere": "^PROLONGEMENTS = \\{.*?^\\}\\r?\\n",
+      "change": true
+    },
+    {
+      "fichier": "scripts/25_recaler_objets_reco.py",
+      "repere": "CARREFOUR = (3600.0, 3712.0)",
+      "change": true
+    },
+    {
+      "fichier": "scripts/06_figures.py",
+      "repere": "((\"D3D\\nForêt de Font-Blanche\", 1500, -150, 0), (\"Le Lion d'Or\\n(carrefour D3D /",
+      "change": true
+    },
+    {
+      "fichier": "scripts/06_figures.py",
+      "repere": "f\"point bas {z[i]:.0f} m\\n(Le Lion d'Or)\"",
+      "change": true
+    },
+    {
+      "fichier": "scripts/07_chaussee_precise.py",
+      "repere": ", (3620.0, \"carrefour du Lion d'Or\")]",
+      "change": true
+    },
+    {
+      "fichier": "scripts/07_chaussee_precise.py",
+      "repere": "\"approche : contrôle horaire, carrefour D3 / D3D\"",
+      "change": true
+    },
+    {
+      "fichier": "scripts/07_chaussee_precise.py",
+      "repere": "\"approche : parking\"",
+      "change": true
+    },
+    {
+      "fichier": "scripts/07_chaussee_precise.py",
+      "repere": "PK_MIN, PK_MAX = -200.0, 7460.0",
+      "change": true
+    },
+    {
+      "fichier": "scripts/07_chaussee_precise.py",
+      "repere": "\"longueur_officielle_m\": 6702,",
+      "change": true
+    },
+    {
+      "fichier": "scripts/02_trace_es.py",
+      "repere": "\"longueur_officielle_m\": 6702,",
+      "change": true
+    },
+    {
+      "fichier": "scripts/11_route_ouvrages.py",
+      "repere": "        ent = min(cfg[\"ouvrages\"], key=lambda o: abs(o[\"pk_centre_m\"] - c))\r\n   ",
+      "change": true
+    },
+    {
+      "fichier": "scripts/09_export_stage_ir.py",
+      "repere": "\"service_park\": parc_assistance(ch, A, G, ref),",
+      "change": true
+    },
+    {
+      "fichier": "pc/scripts/7_tout_refaire.ps1",
+      "repere": "-Personnages -CellulesDecor '1LS8FPM8JIMX697U3QIPKC01K' -ExclureVisuels 'Z:\\acrx",
+      "change": false
+    }
+  ],
+  "squelettes": [
+    "aires_et_pistes.json",
+    "aspect_chaussee.json",
+    "bords_vegetation.json",
+    "calage_reco_reperes.json",
+    "carrefours_annexes.json",
+    "chaussee_corrections.json",
+    "glissieres.json",
+    "marquage_route.json",
+    "mobilier_bord_de_route.json",
+    "notes_copilote_retouches.json",
+    "ouvrages_parapets.json",
+    "parois_rocheuses.json",
+    "zone_depart.json"
+  ],
+  "rallye_propre": {
+    "lieu": "Sainte Baume Rallye",
+    "ligne": "SainteBaume",
+    "spéciale": "La Sainte Baume",
+    "météo": "Alsace",
+    "logo": "Sainte-Baume ou plaque écrite"
+  },
+  "powershell_verifie": true,
+  "restes_a_regarder": [
+    "pc/etape2_unreal/outils/decor_hybride.py:99: out = {\"description\": \"décor du Grand Caunet dans le repère du clone de Hafren South (voie hybride)\",",
+    "pc/etape2_unreal/outils/images_rallye.py:1: \"\"\"Images du rallye propre de la spéciale : logo (plaque du menu) et fond du lieu (docs/19_rallye_propre.md du Grand Caunet).",
+    "pc/etape2_unreal/outils/images_rallye.py:3: Version générique, posée par skill-speciale-rallye/scripts/creer_speciale.py à la place de celle du Grand Caunet. Elle lit",
+    "pc/etape2_unreal/outils/relire_decor.py:202: \"p. ex. le décor du Grand Caunet dont le niveau d'une spéciale d'essai reprend les éléments\")",
+    "pc/etape2_unreal/scripts_editeur/importer_ui.py:2: chaine_decor.ps1 avant la cuisson. Importe les images du rallye propre au Grand Caunet (docs/19_rallye_propre.md) :",
+    "pc/etape2_unreal/scripts_pc/chaine_decor.ps1:24: dont le niveau reprend les éléments du décor du Grand Caunet (livrés par zz_gc_gc_P).",
+    "pc/etape2_unreal/scripts_pc/choisir_decor.ps1:34: mur invisible du Lion d'Or supprimé, branche barrée, parapets ; jamais vue en jeu",
+    "pc/etape2_unreal/scripts_pc/choisir_decor.ps1:38: corrigés, ponts, zone de départ, décor de course, Lion d'Or ; jamais vue en jeu",
+    "pc/etape2_unreal/scripts_pc/choisir_decor.ps1:54: sol_jeu_cycle5_du_13_11  cinquième version : carrefour du Lion d'Or repris, versants boisés, roche sur les",
+    "pc/etape2_unreal/scripts_pc/choisir_decor.ps1:76: et la table commune du menu ; l'installer ne retire pas le Grand Caunet. Revenir ensuite à une ancienne version du",
+    "pc/etape2_unreal/scripts_pc/choisir_decor.ps1:77: Grand Caunet remettrait une table commune sans la spéciale ajoutée (elle disparaît du menu, rien ne casse).",
+    "pc/etape2_unreal/scripts_pc/choisir_decor.ps1:110: Ok \"décor « $Decor » installé ($($lot.Count) fichiers). Lancer le jeu (Steam hors ligne), Free Practice, rallye « Sainte Baume Rallye » > Le",
+    "pc/scripts/4_construire.ps1:18: .PARAMETER Noms       renomme la variante en « Le Grand Caunet » (table de textes ST_Track, livrée en entier)",
+    "pc/scripts/4_construire.ps1:36: par défaut $script:IdAjout de commun.ps1, vide pour le Grand Caunet). La route est construite comme",
+    "pc/scripts/4_construire.ps1:39: ni du Grand Caunet n'est remplacé. Sortie : construction\\ajout_<id>\\dist\\zz_acrxs_<id>_P.* et <id>.json",
+    "pc/scripts/4_construire.ps1:69: if ($Noms) { $Noms = $false; Attention \"-Noms ignoré en mode ajout : ST_Track est livré en entier et le Grand Caunet le livre déjà ; le nom ",
+    "pc/scripts/4_construire.ps1:269: Ok \"Grand Caunet sur sa copie $Ajout : $nomRoute copié dans $distGc\"",
+    "pc/scripts/4_construire.ps1:272: Ok \"table commune du menu : refaite à l'installation par 6_table_asphalte.ps1 du Grand Caunet, avec $(Join-Path $dist \"$($Ajout.ToLower()).j",
+    "pc/scripts/6_table_asphalte.ps1:22: lieu « Le Grand Caunet » et sa spéciale, d'après pc\\scripts\\rallye_sainte_baume.json ; notre variante quitte",
+    "pc/scripts/6_table_asphalte.ps1:28: copie de Hafren South, sa spéciale (copie de celle du Grand Caunet) et sa variante (copie de notre ligne en asphalte)",
+    "pc/scripts/6_table_asphalte.ps1:32: Grand Caunet sur sa propre copie (essai du directeur du 18/11/2026, docs/20, § 20.8) : quand la configuration du",
+    "pc/scripts/6_table_asphalte.ps1:60: Echec \"mode ajout ($($script:IdAjout)) : la table commune du menu est faite par 6_table_asphalte.ps1 du Grand Caunet (installer_auto.ps1 du ",
+    "pc/scripts/6_table_asphalte.ps1:109: Ok \"Grand Caunet sur sa propre copie : variante $Ligne copiée de $modele, qui reste intacte (niveau $($cfgRallye.track.level))\"",
+    "pc/scripts/pneus_asphalte.py:4: le Grand Caunet est tout en asphalte. La spéciale remplace la variante galloise WelesS4HafrenSouthFullForward, dont la",
+    "scripts/07b_regulariser_chaussee.py:8: - les sections dessinées à la main (approche, carrefour du Lion d'Or) ont aussi des cassures, mais voulues.",
+    "scripts/12_carrefours_annexes.py:3: Au carrefour du Lion d'Or, la chaussée de la spéciale (07, zone 2 des corrections) suit la",
+    "scripts/12_carrefours_annexes.py:469: txt += [(\"D3D (arrivée)\", ch[\"A\"][np.argmin(np.abs(ch[\"pk\"] - s_a + 14))]),",
+    "scripts/13_paysage_lointain.py:10: point de la route, même sans arbres : la crête du Grand Caunet et de la Canaille la cache.",
+    "scripts/15_vues_decor.py:4: l'axe), regard 35 m devant : pinède dense de la D3D, pont à parapets de pierre, épingle,",
+    "scripts/15_vues_decor.py:5: carrefour du Lion d'Or, montée ouverte de la D1, arrivée.",
+    "scripts/15_vues_decor.py:461: \"\"\"PK des six vues. Pinède : fenêtre de la D3D la plus dense en pins à moins de 20 m ;",
+    "scripts/15_vues_decor.py:477: return {\"pinede_d3d\": (p_pin, VISEE), \"pont_pierre_1653\": (1615, 38.0), \"epingle_2225\": (2192, 26.0),",
+    "scripts/16_paquet_unreal.py:3695: \"essais\": {\"E3\": {\"description\": \"la dalle de 500 m qui contient le pont de pierre du PK 1653, avec sa photo et son \"",
+    "scripts/25_recaler_objets_reco.py:15: - le carrefour du Lion d'Or (PK 3600 à 3712) : ses objets sont posés d'après le plan du carrefour, repris à part ;",
+    "scripts/25_recaler_objets_reco.py:55: e[\"calage\"] = \"laissé en place : carrefour du Lion d'Or, posé d'après le plan du carrefour\"",
+    "scripts/25_recaler_objets_reco.py:111: e[\"calage\"] = \"laissé en place : carrefour du Lion d'Or, posé d'après le plan du carrefour\"",
+    "scripts/aplanissements.py:1: \"\"\"Terrains aplanis : emprises où le relief du MNT LiDAR est remplacé par un plan (parking du Grand Caunet).",
+    "scripts/aplanissements.py:10: data/reference/aires_et_pistes.json qui le prolongent jusqu'au bord de chaussée (notes « parking du Grand Caunet »",
+    "scripts/aplanissements.py:85: _zones.append({\"nom\": \"parking du Grand Caunet\", \"poly\": poly, \"large\": large, \"coef\": coef, \"origine\": (x0, y0),"
+  ],
+  "erreurs": []
+}
