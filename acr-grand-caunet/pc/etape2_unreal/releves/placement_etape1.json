@@ -1,5 +1,5 @@
 {
- "source": "rubrique placement de Z:\\acrxs\\construction\\stage-grandcaunet.report.json (acr-ref stage-build, étape 1), relevée le 17/11/2026 15:10 par pc/etape2_unreal/outils/relever_placement.py",
+ "source": "rubrique placement de Z:\\acrxs\\construction\\ajout_acrxsgrandcaunet\\stage-grandcaunet.report.json (acr-ref stage-build, étape 1), relevée le 18/11/2026 13:33 par pc/etape2_unreal/outils/relever_placement.py",
  "lecture": "à passer à construire_niveau.py --placement : pose le décor dans le repère physique du mod de l'étape 1. À relever après CHAQUE construction de l'étape 1 : le placement suit l'emprise de la route.",
  "placement": {
   "formula": "physics = R_y(theta) * (dr2 - (cx, 0, cz)) + (tx, dy, tz); UE cm = (px, pz, py) * 100; R_y: x' = cos*x + sin*z, z' = -sin*x + cos*z",
@@ -39,8 +39,7 @@
   "package_root": null,
   "bounds": true,
   "bounds_margin_m": 400,
-  "scenery": "Z:\\acrxs\\construction\\scenery-hybride.toml",
-  "names": "C:\\Users\\Clement\\Desktop\\Projet_grand_caunet\\projets\\python\\acr-grand-caunet\\pc\\config\\noms-grand-caunet.toml",
+  "scenery": "Z:\\acrxs\\construction\\ajout_acrxsgrandcaunet\\scenery-hybride.toml",
   "sky": "Z:\\acrxs\\acr-extrastages\\config\\sky.toml",
   "sky_section": "france",
   "characters": true,

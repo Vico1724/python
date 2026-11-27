@@ -374,3 +374,111 @@ Vérifications faites avec le code du build 18 repris de git, sur les mêmes don
 - les troncs de la physique ne diffèrent qu'entre les PK −165 et −86.
 
 **Vingt et unième version, installée le 17 novembre** : la vingtième, avec les arbres du build 18 au-delà du PK +30 (section 17.5). Construite en 83 min. Route physique ALL PASS (officiels, parc d'assistance, ligne idéale de 932 points), table conforme, relecture du décor conforme. Le journal confirme 73 512 sujets du build 18 et 1 677 sujets de la zone de départ, ainsi que 1 153 troncs dans la physique. La vingtième, jamais vue en jeu, est gardée sous `sol_jeu_cycle20_du_17_11`. Pour l'essai, mettre « Adhérence de départ » sur Optimale. Jamais vue en jeu.
+
+**Vingt-deuxième version, installée le 17 novembre au soir** : la vingt et unième, rangée dans son propre rallye (`docs/19_rallye_propre.md`).
+- Au menu Essai libre, le rallye « Sainte Baume Rallye » porte le drapeau français, une plaque faite avec les logos du roadbook et une photographie aérienne en fond. Il contient la spéciale « Le Grand Caunet ». Le pays de Galles ne garde que Hafren Sud inverse.
+- Le conteneur des tables livre cinq tables, relues conformes. Le décor a été recuit avec la plaque et le fond (relecture conforme). La route physique est celle du build 21.
+- En parallèle : `docs/18_asphalte_parametres_non_reglables.md` recense ce qui agit sur l'adhérence de l'asphalte.
+- La vingt et unième est gardée sous `sol_jeu_cycle21_du_17_11`. La vingt-deuxième n'a jamais été vue en jeu.
+
+**Vingt-troisième version, installée le 17 novembre au soir** : la vingt-deuxième avec une météo d'été, sur décision du directeur (`docs/18`, § 18.5). La variante passe de la configuration météo MonteCarlo à Alsace (`6_table_asphalte.ps1 -Meteo`, défaut Alsace). Notre spéciale tire son temps comme l'Alsace et prend 30 °C de température de référence, comme Munster (`rallye_grand_caunet.json`). Seul le conteneur des tables change, relu conforme ; le décor et la route physique sont ceux du build 22. La vingt-deuxième est gardée sous `sol_jeu_cycle22_du_17_11`. Jamais vue en jeu.
+
+**Vingt-quatrième version, installée le 18 novembre au matin** : corrections de l'essai de la vingt-deuxième (section 18). Construite en 86 min. Route physique ALL PASS : les six générateurs de foule de l'arrivée enfoncés de 1 000 m, tous les officiels à 0,6 m au moins hors de la chaussée (sauf le commissaire du STOP), parc d'assistance et officiels chargés. Zone de départ : mur de soutènement prolongé jusqu'au monolithe, rampe en `beton_rampe`. Logo : la plaque officielle du rallye sans le rond du numéro. Table conforme (météo Alsace, 30 °C), relecture du décor conforme. La vingt-troisième est gardée sous `sol_jeu_cycle23_du_17_11`. Jamais vue en jeu.
+
+## 18. Essai de la vingt-deuxième version (17 novembre au soir, captures `Essaiev22`)
+
+Retour du directeur :
+- « pas mal de bugs au niveau du placement des commissaires et du public » ;
+- à la zone de départ, un mur manquant et « une sorte de bande blanche allant vers le portail » ;
+- un logo du rallye fourni, à reprendre (supprimer le rond blanc, améliorer la qualité) ;
+- feu vert pour la météo Alsace et la température de référence à 30 °C.
+
+### 18.1 Public et commissaires de l'arrivée
+
+Les captures montrent, à l'arrivée et dans la zone du STOP :
+- des rangées droites de spectateurs qui flottent au-dessus du talus ou s'enfoncent dans l'herbe ;
+- une rangée en travers de la route juste après le panneau ARRIVÉE ;
+- des commissaires sur la chaussée.
+
+**Cause.** La cellule d'arrivée galloise (0QY7) contient six générateurs de foule (`BC_CrowdSystemSpawnerBakedActor_C`). Chacun fige ses personnages autour de lui, à plat, comme sur la piste forestière large du pays de Galles. Déplacés en bloc vers notre route étroite entre deux talus, ils débordent ou flottent. L'un d'eux n'a pas de rotation enregistrée : il est resté orienté comme au pays de Galles, en travers de notre route. Les commissaires qui étaient sur la piste galloise, à 1,2 à 1,7 m de son axe, ont été reportés à l'échelle, donc sur notre chaussée plus large.
+
+**Correction** (`Officials.cs`, retouche `pc\patches\0008-officiels-arrivee.patch`) :
+- les générateurs de foule sont enfoncés de 1 000 m, comme les portiques gallois. Le public de l'arrivée reste celui que nous plaçons nous-mêmes (méthode A, `docs/15`) ;
+- tout officiel se tient à 0,6 m au moins au-delà du bord de notre chaussée. Seul le commissaire du STOP fait exception, car il se tient sur la route dans le jeu lui-même.
+
+### 18.2 Zone de départ
+
+- **Mur manquant.** Le mur de soutènement sud du parking commençait à 6 m du monolithe. La capture Street View 6 le montre partant du monolithe, à droite du portail. Un premier point est ajouté au bout nord du monolithe (`data/reference/zone_depart.json`).
+- **Bande blanche.** C'est la rampe en béton de l'entrée de la propriété : elle avait la texture du béton banché très clair des ponceaux. Elle a maintenant sa propre matière, `beton_rampe`, un béton gris beige sali comme sur la capture 6 (`scripts/12_carrefours_annexes.py`).
+
+### 18.3 Logo du rallye
+
+Le logo est la plaque officielle du Sainte-Baume Rallye 2026, fournie par le directeur (`pc\etape2_unreal\ui\source\saintebaume26.webp`, 500 × 225). `pc\etape2_unreal\outils\logo_sainte_baume.py` la traite ainsi :
+- agrandissement × 4 avec débruitage et accentuation ;
+- suppression du rond blanc du numéro et de la bosse qu'il faisait dans le contour ;
+- prolongement du dégradé du panneau gauche, et reprise de la photo à droite ;
+- liseré redessiné ;
+- réduction au format des plaques du jeu (485 × 218).
+
+Un vrai gain de définition, au-delà de l'image fournie, demanderait un outil d'agrandissement par apprentissage, à installer avec l'accord du directeur. Le format du jeu (485 × 218) est de toute façon plus petit que l'image fournie.
+
+## 19. Essai de la vingt-quatrième version (18 novembre au matin)
+
+Retour du directeur, avec deux captures :
+- « petit bug graphique » au parapet du PK 6,1 km ;
+- le commissaire du départ doit être « axé sur le milieu de la route » (tourné vers lui, voir § 19.1), et ne pas flotter ;
+- feu vert pour mettre le logo du rallye sur la voiture.
+
+### 19.1 Commissaire du départ
+
+C'est le commissaire du STOP du départ (`BC_StopMarshalStartSequence_C`), le seul officiel avec celui de la zone d'arrivée à se tenir sur la route dans le jeu. Il était reporté à l'écart gallois de l'axe mis à l'échelle (4,7 m à gauche, dans la largeur de la zone de départ). Il était aussi à la hauteur galloise au-dessus du sol, plafonnée à 25 cm : il flottait donc de 25 cm.
+
+**Première correction** (`Officials.cs`) : les commissaires du STOP étaient placés sur l'axe de notre route, les pieds sur la chaussée. C'est la version installée par le mode copie.
+
+**Essai du 18/11 après-midi** : « le commissaire est encore plus au milieu ». D'après le directeur, il se tient d'abord à droite de la route. Quand la voiture se met en position, il marche vers ce qu'il croit être le bord, et qui est en fait le milieu de la route.
+
+**Explication** : ce commissaire joue une séquence animée par rapport à son acteur. Il se tient d'abord à environ 3 m à droite de son acteur, puis marche jusqu'à lui. Au pays de Galles, l'acteur est à 3,28 m à gauche de l'axe. Le commissaire part donc de l'axe, devant la voiture, puis s'écarte vers la gauche. Placer l'acteur sur l'axe le faisait partir du bord droit et finir au milieu. Mettre l'écart gallois à l'échelle de notre route plus large (4,74 m au build 24) le décalait aussi de l'axe.
+
+**Correction retenue** (`Officials.cs`, retouche `0010-plaques-et-stop.patch`) : les commissaires du STOP gardent exactement leur écart gallois, sans mise à l'échelle :
+- 3,28 m à gauche pour celui du départ ;
+- 0,16 m pour celui de l'arrivée.
+
+Ils gardent aussi leur orientation galloise par rapport à la route, et ont les pieds au sol (hauteur nulle). Les autres officiels restent au moins à 0,6 m au-delà du bord.
+
+Le résultat est à vérifier en jeu : le commissaire du départ doit partir de l'axe, devant la voiture, puis s'écarter à gauche. Il finit environ 8 cm à l'intérieur du bord gauche de notre route, qui est plus large que celle de Hafren.
+
+### 19.2 Parapet du PK 6 092
+
+Depuis le 15/11, le début du parapet droit du ponceau 6 100 était modélisé en trois pièces : un about de béton (0,95 m), un retour de moellons vers l'extérieur et le parapet bas (`ouvrages_parapets.json`). La capture montre un scintillement et un coin sombre à leur jonction.
+
+Le directeur ne voit sur place que le parapet, sans bloc de béton devant, et le montre par des photos Street View d'octobre 2025. La relecture des recadrages de la reconnaissance (PK 6 084 à 6 091) lui donne raison. Le « bloc » est le bout du parapet lui-même : il est à bout franc, avec une face de béton clair vers le trafic et un parement de moellons côté extérieur. Il n'y a pas d'ouvrage en travers.
+
+**Correction** : l'about et le retour sont retirés. Le parapet part du PK 6 091,3 et commence par sa pente (biseau), comme sur place (précision du directeur). Les deux pièces retirées sont gardées dans l'entrée, sous `avant_l_essai_v24_bis`.
+
+### 19.3 Plaque de rallye sur la voiture
+
+Le jeu colle sur la voiture les deux images de la ligne de `DT_StickersTrackLogos` (Customization) qui porte le nom du lieu. Sans cette ligne, il prend la ligne `Default`, aux couleurs du jeu. Relevé sur les plaques d'Alsace le 18/11 :
+- **« round »** : la plaque à dôme, 800 × 351. Elle est réglée comme les images des lieux (BGRA, `TC_EditorIcon`, groupe UI) ;
+- **« Wide »** : un bandeau rectangulaire de 800 × 240, avec un liseré, compressé en DXT5 avec les réglages par défaut.
+
+Fait :
+- `pc\etape2_unreal\outils\plaques_voiture.py` fait les deux images à partir du logo :
+  - la ronde est la plaque officielle sans le rond du numéro ;
+  - la large est le corps de la plaque, sous le dôme, dans un liseré rouge sombre ;
+- `importer_ui.py` les importe et le décor les cuit ;
+- `acr-ref rally-tables` ajoute la ligne `GrandCaunet`, à partir de la section `sticker` du fichier de configuration du rallye. La table n'est pas dans le mod registre de BioBio : elle est lue dans le jeu d'origine (`--sticker-game`).
+
+Relecture hors jeu : la table remise en conteneur et relue par-dessus le jeu a sept lignes, dont `GrandCaunet`, qui renvoie aux deux textures.
+
+### 19.4 Build 25 installé
+
+**Installé le 18/11/2026 vers 19 h 50**, jeu fermé :
+- décor cuit à 14 h 28 ;
+- route physique et tables refaites à 19 h 43, après la correction du commissaire.
+
+Contrôles hors jeu : aucune ligne FAIL, contrôle de la copie ALL PASS, relecture des tables conforme (48 lignes de départ identiques, plaques de la voiture, rallye propre).
+
+La version précédente, le build 24 sur sa copie vu en jeu le 18/11, est gardée sous `sol_jeu_copie_du_18_11`. Le build 25 n'a jamais été vu en jeu. À regarder :
+- le commissaire du STOP du départ : dans l'axe, puis s'écarte à gauche ;
+- le parapet du PK 6 091 ;
+- les plaques sur la voiture.

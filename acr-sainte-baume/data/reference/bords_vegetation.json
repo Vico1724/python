@@ -1,0 +1,263 @@
+{
+  "note": "MISE À JOUR du 19/11/2026 (La Sainte Baume) : zones tirées de bords_par_troncon et de paysage de la vidéo de course du 14/11/2026 (releve_course/partie_1 à 3 ; PK de planche convertis en PK du tracé par la table de calage, sans le +10 m des objets de droite : ce sont des zones, pas des objets ; PK de planche gardés dans pk_planche). Pas de relevé de reconnaissances. Hors de ces zones, la règle générale s'applique. « haie_au_ras » n'est posée que là où le relevé parle d'une haie sans bande d'herbe chiffrée ; les haies derrière une bande d'herbe de 2 à 3 m (PK 6260-6460) sont la règle générale. Pas de zone « clair » ni « pinede_claire » (non demandées, non relevées avec assez de netteté). Note d'origine : SQUELETTE créé par creer_speciale.py le 18/11/2026 pour La Sainte Baume : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Nature du bord de route, là où le relevé laser ne suffit pas à la dire : le laser mesure le dessus de la végétation, pas ce qu'il y a dessous, et il est plus ancien que la reconnaissance. Lu par scripts/regles_arbres.py (bords_vegetation), utilisé par 16_paquet_unreal.py (sous-bois, haies, arbres du décor) et par 09_export_stage_ir.py (troncs de la physique). Hors de ces zones, règle générale tirée du même relevé : une bande d'herbe de 2 à 3 m, puis un fourré dense. PK à ±20 m (une paire tous les 40 m).",
+  "genres": {
+    "haie_au_ras": "haie dense et irrégulière de 3 à 5 m à moins d'un mètre de la chaussée (effet de couloir)",
+    "ouvert": "plateau ou pré ouvert : pas de sous-bois au bord, un arbre sur quatre gardé à moins de 16 m du bord",
+    "clair": "sous-bois clair ou accotement dégagé : pas de buissons au bord, les arbres restent",
+    "pinede_claire": "pinède à hauts troncs nus : très peu de sous-bois"
+  },
+  "zones": [
+    {
+      "pk": [
+        11601.0,
+        11668.8
+      ],
+      "cote": "les deux",
+      "genre": "haie_au_ras",
+      "source": "vidéo de course 14/11/2026, partie_3, bords_par_troncon PK 11628-11700 (planche), gauche et droite : « accotement herbeux, haies de chênes en automne » / « accotement herbeux, haie » ; largeur de l'accotement non lue, haie prise au ras",
+      "confiance": "moyenne",
+      "pk_planche": [
+        11628,
+        11700
+      ]
+    },
+    {
+      "pk": [
+        11706.5,
+        11791.2
+      ],
+      "cote": "droite",
+      "genre": "haie_au_ras",
+      "source": "vidéo de course 14/11/2026, partie_3, bords_par_troncon PK 11740-11830 (planche), droite : « accotement herbeux, haie » ; largeur de l'accotement non lue, haie prise au ras",
+      "confiance": "faible",
+      "pk_planche": [
+        11740,
+        11830
+      ]
+    },
+    {
+      "pk": [
+        11791.2,
+        11951.4
+      ],
+      "cote": "gauche",
+      "genre": "haie_au_ras",
+      "source": "vidéo de course 14/11/2026, partie_3, bords_par_troncon PK 11830-12000 (planche), gauche : « talus rocheux bas, haie »",
+      "confiance": "moyenne",
+      "pk_planche": [
+        11830,
+        12000
+      ]
+    },
+    {
+      "pk": [
+        720.0,
+        1030.0
+      ],
+      "cote": "gauche",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_1, bords_par_troncon PK 720-1030 (planche), gauche : « accotement ouvert de terre et d'herbe 2 à 5 m, pente vers la vallée, ni mur ni glissière » ; paysage 700-1210 : garrigue basse, vallée ouverte à gauche",
+      "confiance": "moyenne",
+      "pk_planche": [
+        720,
+        1030
+      ]
+    },
+    {
+      "pk": [
+        1345.0,
+        2160.0
+      ],
+      "cote": "droite",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_1, bords_par_troncon PK 1345-2160 (planche), droite : « accotement ouvert herbeux » puis « herbe large, accotement ouvert, vue sur la vallée » ; paysage 1210-2160 : garrigue et pins clairsemés, vue très ouverte",
+      "confiance": "moyenne",
+      "pk_planche": [
+        1345,
+        2160
+      ]
+    },
+    {
+      "pk": [
+        2360.0,
+        2442.0
+      ],
+      "cote": "droite",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_1, bords_par_troncon PK 2360-2442 (planche), droite : « ensuite herbe large » après le muret gris ; paysage 2160-2442 : garrigue ouverte (croupe boisée à droite)",
+      "confiance": "faible",
+      "pk_planche": [
+        2360,
+        2442
+      ]
+    },
+    {
+      "pk": [
+        3545.0,
+        3655.0
+      ],
+      "cote": "droite",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_1, bords_par_troncon PK 3545-3655 (planche), droite : « herbe et garrigue, accotement ouvert »",
+      "confiance": "moyenne",
+      "pk_planche": [
+        3545,
+        3655
+      ]
+    },
+    {
+      "pk": [
+        3960.0,
+        4090.0
+      ],
+      "cote": "droite",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_1, bords_par_troncon PK 3960-4090 (planche), droite : « accotement d'herbe, vallée ouverte » ; paysage 3960-4150 : couloir assez ouvert",
+      "confiance": "moyenne",
+      "pk_planche": [
+        3960,
+        4090
+      ]
+    },
+    {
+      "pk": [
+        4350.0,
+        4830.0
+      ],
+      "cote": "droite",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_1, bords_par_troncon PK 4350-4830 (planche), droite : paysage 4350-4830 : plateau de garrigue ouverte, vue très dégagée ; bords 4420-4860 : accotement d'herbe, herbe et garrigue",
+      "confiance": "moyenne",
+      "pk_planche": [
+        4350,
+        4830
+      ]
+    },
+    {
+      "pk": [
+        5940.0,
+        6260.0
+      ],
+      "cote": "droite",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_2, bords_par_troncon PK 5940-6260 (planche), droite : « herbe et buissons, garrigue ouverte, forêt de chênes verts » ; paysage 5796-6260 : garrigue ouverte",
+      "confiance": "faible",
+      "pk_planche": [
+        5940,
+        6260
+      ]
+    },
+    {
+      "pk": [
+        8028.3,
+        8137.5
+      ],
+      "cote": "gauche",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_2, bords_par_troncon PK 8030-8140 (planche), gauche : « herbe et garrigue, pente douce sur le côté gauche »",
+      "confiance": "moyenne",
+      "pk_planche": [
+        8030,
+        8140
+      ]
+    },
+    {
+      "pk": [
+        11791.2,
+        11951.4
+      ],
+      "cote": "droite",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_3, bords_par_troncon PK 11830-12000 (planche), droite : « accotement ouvert, garrigue »",
+      "confiance": "moyenne",
+      "pk_planche": [
+        11830,
+        12000
+      ]
+    },
+    {
+      "pk": [
+        11951.4,
+        13045.3
+      ],
+      "cote": "gauche",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_3, bords_par_troncon PK 12000-13150 (planche), gauche : « prairie / talus herbeux, garrigue », « talus de terre rouge, aire sableuse », « garrigue ouverte puis blocs », « prairie, talus sableux » ; paysage 12000-13530 : garrigue ouverte, pins d'Alep isolés",
+      "confiance": "moyenne",
+      "pk_planche": [
+        12000,
+        13150
+      ]
+    },
+    {
+      "pk": [
+        12177.4,
+        13743.8
+      ],
+      "cote": "droite",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_3, bords_par_troncon PK 12240-13700 (planche), droite : « accotement ouvert, gravier », « accotement herbeux », « garrigue », « garrigue ouverte descendante » ; paysage 12000-13530 : garrigue ouverte",
+      "confiance": "moyenne",
+      "pk_planche": [
+        12240,
+        13700
+      ]
+    },
+    {
+      "pk": [
+        13526.9,
+        13743.8
+      ],
+      "cote": "gauche",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_3, bords_par_troncon PK 13530-13700 (planche), gauche : « prairie, bornes blanches en virage »",
+      "confiance": "moyenne",
+      "pk_planche": [
+        13530,
+        13700
+      ]
+    },
+    {
+      "pk": [
+        14341.3,
+        14528.0
+      ],
+      "cote": "droite",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_3, bords_par_troncon PK 14345-14540 (planche), droite : « garrigue ouverte, accotement herbeux »",
+      "confiance": "moyenne",
+      "pk_planche": [
+        14345,
+        14540
+      ]
+    },
+    {
+      "pk": [
+        14528.0,
+        14900.7
+      ],
+      "cote": "les deux",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_3, bords_par_troncon PK 14540-14910 (planche), les deux : paysage 14540-14910 : garrigue ouverte avec bornes, grande vue ; bords : accotements herbeux, garrigue, dalles basses",
+      "confiance": "moyenne",
+      "pk_planche": [
+        14540,
+        14910
+      ]
+    },
+    {
+      "pk": [
+        15247.1,
+        15334.8
+      ],
+      "cote": "droite",
+      "genre": "ouvert",
+      "source": "vidéo de course 14/11/2026, partie_3, bords_par_troncon PK 15250-15336 (planche), droite : « mur bas de pierre, garrigue ouverte »",
+      "confiance": "moyenne",
+      "pk_planche": [
+        15250,
+        15336
+      ]
+    }
+  ]
+}

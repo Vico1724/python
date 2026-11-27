@@ -1,0 +1,314 @@
+diff --git a/tools/acr-additive/Registry.cs b/tools/acr-additive/Registry.cs
+index 26a7d7a..3d8d322 100644
+--- a/tools/acr-additive/Registry.cs
++++ b/tools/acr-additive/Registry.cs
+@@ -49,6 +49,8 @@ internal sealed class StageSpec
+         public string? StageName;
+         public float? Length;              // km, menu only (the HUD uses the route spline)
+         public List<string>? DataLayers;   // DT_DataLayers rows; default: the template's
++        public string? DataLayersFrom;     // DT_TracksVariants row whose DataLayers value is copied as is (patch 0011: a
++                                           // stage grafted onto another host level, e.g. AlsaceS2MunsterFullForward)
+     }
+ 
+     /// Loads a spec. Stage display names are not stored in the (committed) specs: a ported stage's empty Track.Name /
+@@ -244,7 +246,9 @@ internal static class Registry
+                 foreach (var f in MenuLocations.VariantSurfaceFields)
+                     r.Set(I("DBTrackVariant", f), CopyValue(src, I("DBTrackVariant", f)));
+             }
+-            if (v.DataLayers is { } dl)
++            if (v.DataLayersFrom is { } dlFrom)
++                r.Set(I("DBTrackVariant", "DataLayers"), CopyValue(vars[dlFrom], I("DBTrackVariant", "DataLayers")));
++            else if (v.DataLayers is { } dl)
+             {
+                 // FTrackVariantDataLayers {Common: FDataLayersList {Value: TArray<FDBReference>}, RaceEventTypes: TMap}
+                 using var ms = new MemoryStream();
+diff --git a/tools/acr-ref/Bounds.cs b/tools/acr-ref/Bounds.cs
+index 85cd374..e625dab 100644
+--- a/tools/acr-ref/Bounds.cs
++++ b/tools/acr-ref/Bounds.cs
+@@ -12,9 +12,10 @@ internal static class Bounds
+ {
+     public const double DefaultMarginM = 400;
+     // host box: centre and half extents in UE cm, as stored (floats; the doubles are the exact floats)
+-    const float HostHx = 142493.75f, HostHy = 150590.53f, HostHz = 11444.36f;
+-    const float HostLx = -62302.863f, HostLy = 54206.09f, HostLz = 41972.54f;
+-    const string GameplayCell = "22VG0QIP9ATUQI633K86KWPFP";
++    // Not const (patch 0011, host-dress): set from the [bounds] section for another host level.
++    internal static float HostHx = 142493.75f, HostHy = 150590.53f, HostHz = 11444.36f;
++    internal static float HostLx = -62302.863f, HostLy = 54206.09f, HostLz = 41972.54f;
++    internal static string GameplayCell = "22VG0QIP9ATUQI633K86KWPFP";
+ 
+     sealed record Half(double Hx, double Hy, double Hz, double Lx, double Ly, double Lz);
+ 
+diff --git a/tools/acr-ref/Scenery.cs b/tools/acr-ref/Scenery.cs
+index 5d97c86..4d68d74 100644
+--- a/tools/acr-ref/Scenery.cs
++++ b/tools/acr-ref/Scenery.cs
+@@ -19,8 +19,9 @@ namespace AcrRef;
+ ///   bHidden is also set, which hides all its components in game.
+ internal static class Scenery
+ {
+-    public const string PersistentLevel = "acr/Content/Levels/WalesS4HafrenSouth.umap";
+-    public const string Persistent = @"acr\Content\Levels\WalesS4HafrenSouth";
++    // Not const (patch 0011, host-dress): another host level can be dressed with the same rules.
++    public static string PersistentLevel = "acr/Content/Levels/WalesS4HafrenSouth.umap";
++    public static string Persistent = @"acr\Content\Levels\WalesS4HafrenSouth";
+     const string CellClass = "WorldPartitionRuntimeLevelStreamingCell";
+     // WorldPartitionRuntimeLevelStreamingCell slots (acr-ref schema): 0 LevelStreaming, 1 bIsAlwaysLoaded,
+     // 2 bIsSpatiallyLoaded, 3 DataLayers, 4 bClientOnlyVisible, 5 bIsHLOD, 6 bBlockOnSlowLoading, 7 ContentBundleID,
+@@ -153,6 +154,36 @@ internal static class Scenery
+ 
+     internal const string CellExportClass = CellClass;
+ 
++    /// Data layers of a named streaming cell export (patch 0011, host-dress [cells_set]); returns (before, after).
++    internal static (List<string> before, List<string> after) SetCellLayers(LegacyPackage pkg, string cell, IReadOnlyList<string> layers)
++    {
++        for (int e = 0; e < pkg.ExportCount; e++)
++        {
++            if (pkg.ExportClass(e) != CellClass || pkg.ExportName(e) != cell) continue;
++            var d = pkg.GetExportData(e);
++            var c = ParseCell(d);
++            var now = Layers(pkg, d, c);
++            pkg.SetExportData(e, WithLayers(pkg, d, c, layers));
++            return (now, layers.ToList());
++        }
++        throw new InvalidDataException($"streaming cell {cell} not found in the persistent level");
++    }
++
++    /// Data layers of every streaming cell export with a LevelStreaming (patch 0011).
++    internal static Dictionary<string, List<string>> AllCellLayers(LegacyPackage pkg)
++    {
++        var r = new Dictionary<string, List<string>>();
++        for (int e = 0; e < pkg.ExportCount; e++)
++        {
++            if (pkg.ExportClass(e) != CellClass) continue;
++            var d = pkg.GetExportData(e);
++            var c = ParseCell(d);
++            if (!c.Values.ContainsKey(0)) continue;
++            r[pkg.ExportName(e)] = Layers(pkg, d, c);
++        }
++        return r;
++    }
++
+     /// The cell export with bIsAlwaysLoaded set (a non-zero bool: its slot gets one value byte among the values).
+     internal static byte[] WithAlwaysLoaded(byte[] d)
+     {
+@@ -366,6 +397,51 @@ internal static class Scenery
+         return null;
+     }
+ 
++    /// Patch 0011 (host-dress [desactiver]): the export with a bool property set to false (its slot marked zero, its one value
++    /// byte removed), or null when it is not set (already false). Throws when a value before it has no fixed size here.
++    internal static byte[]? WithBoolFalse(CUE4Parse.MappingsProvider.TypeMappings mappings, string cls, byte[] d, string property)
++    {
++        if (BoolSlot(mappings, cls, property) is not { } slot) throw new InvalidDataException($"{cls}: no property {property} in the mappings");
++        int pos = 0;
++        var slots = Unv.ReadHeader(d, ref pos);
++        if (!slots.Any(x => x.Index == slot && !x.Zero)) return null;
++        int at = pos;
++        foreach (var x in slots.Where(x => x.Index < slot && !x.Zero))
++        {
++            if (FixedSize(mappings, cls, x.Index) is not { } n)
++                throw new InvalidDataException($"{cls}.{property}: the value of slot {x.Index} ({SlotName(mappings, cls, x.Index)}) before it has no fixed size");
++            at += n;
++        }
++        if (d[at] != 1) throw new InvalidDataException($"{cls}.{property}: value byte {d[at]} instead of 1");
++        using var ms = new MemoryStream();
++        using var w = new BinaryWriter(ms);
++        Unv.WriteHeader(w, slots.Where(x => x.Index != slot).Append(new Unv.Slot(slot, true)).OrderBy(x => x.Index).ToList());
++        w.Write(d, pos, at - pos);
++        w.Write(d, at + 1, d.Length - at - 1);
++        return ms.ToArray();
++    }
++
++    /// Patch 0011: is the bool property set (non-zero slot) on this export?
++    internal static bool BoolSet(CUE4Parse.MappingsProvider.TypeMappings mappings, string cls, byte[] d, string property)
++    {
++        if (BoolSlot(mappings, cls, property) is not { } slot) return false;
++        int pos = 0;
++        return Unv.ReadHeader(d, ref pos).Any(x => x.Index == slot && !x.Zero);
++    }
++
++    static int? BoolSlot(CUE4Parse.MappingsProvider.TypeMappings mappings, string cls, string property)
++    {
++        if (!mappings.Types.TryGetValue(cls, out var s)) return null;
++        int b = 0;
++        for (var cur = s; cur is not null; cur = cur.Super?.Value)
++        {
++            foreach (var (i, p) in cur.Properties)
++                if (p.Name == property && p.MappingType.Type == "BoolProperty") return b + i;
++            b += cur.PropertyCount;
++        }
++        return null;
++    }
++
+     static string SlotName(CUE4Parse.MappingsProvider.TypeMappings mappings, string cls, int slot)
+     {
+         if (!mappings.Types.TryGetValue(cls, out var s)) return "?";
+diff --git a/tools/acr-ref/Program.cs b/tools/acr-ref/Program.cs
+index 9fc2a6a..5f4cc70 100644
+--- a/tools/acr-ref/Program.cs
++++ b/tools/acr-ref/Program.cs
+@@ -60,6 +60,7 @@ internal static class Program
+                 "legacy-export-diff" => TerrainCompare.ExportDiff(opts),
+                 "ground-lod-test" => TerrainCompare.LodTest(opts),
+                 "bounds-probe" => Bounds.Probe(opts),
++                "host-dress" => HostDress.Run(opts),
+                 "stage-fit" => StageFit.Run(opts),
+                 "rally-tables" => Rally.Run(opts),
+                 _ => Fail($"unknown command '{args[0]}'"),
+@@ -93,6 +94,8 @@ internal static class Program
+         DR2 stage port (host: Hafren South forward; see docs/decisions.md D6, mods/stage/build.ps1):
+           acr-ref stage-build    --ir <work/ir/stage> --legacy <retoc legacy root> --out <mod root> [--report f.json] [--keep-pacenotes 1]
+                                  [--keep-variants 1]   leave DT_TracksVariants unchanged and unshipped (stage-verify: same flag)
++          acr-ref host-dress     --legacy <root> --level <acr\Content\Levels\X> --scenery <host.toml> --world <stage-build report.json>
++                                 --out <root> [--report f.json]   another host level dressed for a stage built on Hafren South (patch 0011)
+           acr-ref stage-fit      [--ir-root work/ir] [--out work/acr/fit-report.json] [--margin 400] [--max-length 9000] [--filter <regex>]
+           acr-ref rally-tables   --game <view> --legacy <dir with legacy track-selection tables> --config <rally.json> [--out report.json]
+                                  read-only: placement + physics world box per stage (stage-build --bounds 1), long/tall stages flagged
+diff --git a/tools/acr-ref/HostDress.cs b/tools/acr-ref/HostDress.cs
+new file mode 100644
+index 0000000..dfb557f
+--- /dev/null
++++ b/tools/acr-ref/HostDress.cs
+@@ -0,0 +1,140 @@
++using System.Globalization;
++using System.Text.Json;
++using System.Text.Json.Nodes;
++
++namespace AcrRef;
++
++/// host-dress (patch 0011 of the acr-sainte-baume kit): dresses ANOTHER host level of the game (first use: Alsace S2
++/// "Munster") so that a stage already built by stage-build on Hafren South can be grafted onto it.
++///
++/// stage-build still runs on Hafren South (its gameplay cell, BakedData and officials cells are the proven ones); the
++/// kit's greffe_munster.ps1 then copies those packages into a relocated copy of the other level, in place of some of its
++/// top-level (non-spatial) cells. This command prepares that level's persistent package, from its legacy extraction:
++///   1. scenery (Scenery.Build with this level's path): every streaming cell outside [cells] keep loses its forward
++///      layers (only its reverse layers stay, or hidden_layer), persistent actors matched by [persistent] are hidden;
++///   2. cells_set: the kept cells that receive a grafted package get the forward layers listed for them (e.g. a
++///      reverse-only top-level cell becomes a forward one, to hold the stage scenery or the officials);
++///   3. bounds (Bounds.Build with this level's box): its PhysicsWorldBounds becomes the world box of the stage-build
++///      report, so the physics world is the one the stage was placed in;
++///   4. the same checks as stage-check for scenery and bounds, plus the cells_set layers, re-read from the output.
++///
++/// The level's own BakedData, pacenotes and gameplay cells are not touched: the graft replaces them.
++internal static class HostDress
++{
++    public static int Run(Options o)
++    {
++        string Need(string k) => o.Named.TryGetValue(k, out var v) ? v : throw new ArgumentException($"host-dress needs --{k}");
++        var legacy = Need("legacy");
++        var level = Need("level").Replace('/', '\\').TrimEnd('\\');
++        var outRoot = o.Out ?? throw new ArgumentException("host-dress needs --out <legacy root>");
++        var cfg = Toml.Load(Need("scenery"));
++        var stageReport = JsonNode.Parse(File.ReadAllText(Need("world")))!;
++
++        Scenery.Persistent = level;
++        Scenery.PersistentLevel = level.Replace('\\', '/') + ".umap";
++        var he = cfg.Arr("bounds", "host_half_extents_cm").Select(Convert.ToDouble).ToArray();
++        var hc = cfg.Arr("bounds", "host_centre_cm").Select(Convert.ToDouble).ToArray();
++        if (he.Length != 3 || hc.Length != 3) throw new FormatException("[bounds] host_half_extents_cm / host_centre_cm: 3 numbers each (UE cm, as stored)");
++        Bounds.HostHx = (float)he[0]; Bounds.HostHy = (float)he[1]; Bounds.HostHz = (float)he[2];
++        Bounds.HostLx = (float)hc[0]; Bounds.HostLy = (float)hc[1]; Bounds.HostLz = (float)hc[2];
++        Bounds.GameplayCell = cfg.Str("cells", "gameplay_cell");
++
++        var wnode = stageReport["bounds"]?["world"] ?? stageReport["placement"]?["world"]
++                    ?? throw new InvalidDataException("--world: no bounds.world / placement.world in the stage-build report");
++        var world = StageBuild.World.FromJson(wnode);
++        if (world.IsHost) throw new InvalidDataException("--world: the stage-build report kept Hafren South's own box (built without --bounds 1)");
++
++        var keep = cfg.Arr("cells", "keep").Cast<string>().ToHashSet();
++        var set = cfg["cells_set"].ToDictionary(kv => kv.Key, kv => ((object[])kv.Value).Cast<string>().ToList());
++        foreach (var c in set.Keys)
++            if (!keep.Contains(c)) throw new FormatException($"[cells_set] {c} must also be listed in [cells] keep");
++        if (!keep.Contains(Bounds.GameplayCell)) throw new FormatException($"[cells] gameplay_cell {Bounds.GameplayCell} must be listed in keep");
++
++        var report = new JsonObject { ["command"] = "host-dress (patch 0011)", ["level"] = level, ["world"] = world.ToJson() };
++        Directory.CreateDirectory(outRoot);
++        report["scenery"] = Scenery.Build(legacy, outRoot, cfg, o.Usmap, actorHidden: true);
++        report["bounds"] = Bounds.Build(legacy, outRoot, world, o);
++
++        var dest = HostPaths.Resolve(outRoot, Scenery.Persistent);
++        var pkg = new LegacyPackage(dest);
++        var moved = new JsonObject();
++        foreach (var (cell, layers) in set)
++        {
++            var (before, after) = Scenery.SetCellLayers(pkg, cell, layers);
++            moved[cell] = $"{Short(before)} -> {Short(after)}";
++            Console.WriteLine($"cells_set: {cell} {Short(before)} -> {Short(after)}");
++        }
++        // [desactiver] "<export class>" = "<bool property>" : the property set to false on every export of that class
++        // (Munster: the sun's precomputed shadows, baked on the Vosges relief; the TrackAvatar's instance culling along the
++        // spline, not set on Hafren South where the stage was validated)
++        var mappings = new CUE4Parse.MappingsProvider.Usmap.FileUsmapTypeMappingsProvider(o.Usmap, StringComparer.OrdinalIgnoreCase).MappingsForGame!;
++        var off = cfg["desactiver"].Select(kv => (cls: kv.Key, prop: (string)kv.Value)).ToList();
++        var offReport = new JsonObject();
++        foreach (var (cls, prop) in off)
++        {
++            int changed = 0;
++            for (int e = 0; e < pkg.ExportCount; e++)
++            {
++                if (pkg.ExportClass(e) != cls) continue;
++                if (Scenery.WithBoolFalse(mappings, cls, pkg.GetExportData(e), prop) is { } nd) { pkg.SetExportData(e, nd); changed++; }
++            }
++            if (changed == 0) throw new InvalidDataException($"[desactiver] {cls}.{prop}: set on no export (wrong class or already false)");
++            offReport[$"{cls}.{prop}"] = changed;
++            Console.WriteLine($"desactiver: {cls}.{prop} = false on {changed} export(s)");
++        }
++        pkg.SaveTo(dest);
++        report["cells_set"] = moved;
++        report["desactiver"] = offReport;
++
++        // checks, re-read from the written package
++        var w = new StringWriter();
++        var sw = new StringWriter();
++        int fail = Scenery.Check(outRoot, cfg, o.Usmap, sw, report["scenery"]);
++        // components whose bVisible is explicitly true cannot be zeroed in place (Scenery leaves them, "explicitly_visible_left");
++        // [persistent] tolerate_visible lists the component classes accepted that way (e.g. the headlights of the
++        // service park vehicles of Munster, 5 km from any stage, whose meshes are hidden)
++        var tolerate = cfg["persistent"].TryGetValue("tolerate_visible", out var tv) ? ((object[])tv).Cast<string>().ToHashSet() : [];
++        var left = report["scenery"]?["persistent"]?["explicitly_visible_left"]?.AsObject();
++        int leftN = left?.Sum(kv => kv.Value!.GetValue<int>()) ?? 0;
++        bool tolerated = left is not null && leftN > 0 && left.All(kv => tolerate.Contains(kv.Key));
++        foreach (var line in sw.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries))
++        {
++            var l = line.TrimEnd('\r');
++            var m = System.Text.RegularExpressions.Regex.Match(l, @"^FAIL scenery: (\d+) of (\d+) scene components");
++            if (m.Success && tolerated && int.Parse(m.Groups[2].Value) - int.Parse(m.Groups[1].Value) == leftN)
++            {
++                w.WriteLine("PASS" + l[4..] + $" (tolerated, explicitly visible: {string.Join(", ", left!.Select(kv => $"{kv.Value} {kv.Key}"))})");
++                fail--;
++            }
++            else w.WriteLine(l);
++        }
++        fail += Bounds.Check(outRoot, world, report["bounds"]!, w);
++        var all = Scenery.AllCellLayers(new LegacyPackage(dest));
++        void C(bool ok, string msg) { w.WriteLine($"{(ok ? "PASS" : "FAIL")} {msg}"); if (!ok) fail++; }
++        foreach (var (cell, layers) in set)
++            C(all.TryGetValue(cell, out var now) && now.SequenceEqual(layers), $"cells_set: {cell} carries {Short(layers)}");
++        var reread = new LegacyPackage(dest);
++        foreach (var (cls, prop) in off)
++        {
++            var ex = Enumerable.Range(0, reread.ExportCount).Where(e => reread.ExportClass(e) == cls).ToList();
++            int still = ex.Count(e => Scenery.BoolSet(mappings, cls, reread.GetExportData(e), prop));
++            C(ex.Count > 0 && still == 0, $"desactiver: {cls}.{prop} false on all {ex.Count} export(s) of the class");
++        }
++        var forward = cfg.Arr("cells", "forward_layers").Cast<string>().ToHashSet();
++        var loaded = all.Where(kv => kv.Value.Count == 0 || kv.Value.Any(forward.Contains)).Select(kv => kv.Key).ToHashSet();
++        C(loaded.SetEquals(keep), $"forward variant streams exactly the kept cells ({loaded.Count}: {string.Join(", ", loaded.OrderBy(x => x))})");
++        Console.Write(w.ToString());
++        report["checks"] = new JsonArray(w.ToString().Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(x => (JsonNode?)x.TrimEnd('\r')).ToArray());
++        report["failures"] = fail;
++        if (o.Named.TryGetValue("report", out var rp))
++            File.WriteAllText(rp, report.ToJsonString(new JsonSerializerOptions { WriteIndented = true }));
++        Console.WriteLine(fail == 0 ? "host-dress: ALL PASS" : $"host-dress: {fail} FAIL");
++        return fail == 0 ? 0 : 1;
++    }
++
++    static string Short(IEnumerable<string> l)
++    {
++        var a = l.ToList();
++        return a.Count == 0 ? "none" : string.Join("+", a.Select(x => x.Replace("DataLayer_", "")[..Math.Min(4, x.Replace("DataLayer_", "").Length)]));
++    }
++}

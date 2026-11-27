@@ -1,0 +1,27 @@
+{
+ "1300.0": {
+  "pixels_roche": 7474,
+  "pixels_envers": 3,
+  "part_envers": 0.0004
+ },
+ "1250.0": {
+  "pixels_roche": 18700,
+  "pixels_envers": 0,
+  "part_envers": 0.0
+ },
+ "400.0": {
+  "pixels_roche": 23194,
+  "pixels_envers": 0,
+  "part_envers": 0.0
+ },
+ "2700.0": {
+  "pixels_roche": 466,
+  "pixels_envers": 0,
+  "part_envers": 0.0
+ },
+ "8700.0": {
+  "pixels_roche": 38475,
+  "pixels_envers": 0,
+  "part_envers": 0.0
+ }
+}

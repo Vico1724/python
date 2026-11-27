@@ -1,0 +1,141 @@
+{
+  "rallye": "Sainte-Baume Rallye 2026",
+  "dates": "14 novembre 2026 (ES 8 à 9 h 39, ES 11 à 14 h 01)",
+  "epreuve": "E.S. 8, 11 - La Sainte Baume",
+  "longueur_officielle_km": 16.802,
+  "revetement": "asphalte",
+  "source": {
+    "document": "Roadbook SBRC 2026.pdf (organisateur), carte p. 80 et cases p. 81-83 ; relu par agent le 18/11/2026 (Z:/Projet_sainte_baume/es8_roadbook.json)",
+    "note": "PK en km depuis le départ ; coordonnées telles qu'imprimées (indicatives, les PK font foi). CH : longitude 5.65712 (p. 79 ; la carte imprime 5.64712, hors route). INTER10 : latitude 43.33308 (carte ; la case imprime 43.31308). INTER9 : PK 12,615 des cases (la carte imprime 12,915), vérifié par le calage."
+  },
+  "points": [
+    {
+      "id": "CH",
+      "pk_km": -0.132,
+      "lat": 43.29502,
+      "lon": 5.65712,
+      "role": "controle_horaire",
+      "label": "C.H. 8"
+    },
+    {
+      "id": "DEPART",
+      "pk_km": 0.0,
+      "lat": 43.2929,
+      "lon": 5.65795,
+      "role": "depart",
+      "label": "Départ de l'ES 8 (D.E.S.)"
+    },
+    {
+      "id": "INTER1",
+      "pk_km": 1.205,
+      "lat": 43.29954,
+      "lon": 5.66055,
+      "role": "intermediaire",
+      "label": "Poste 1"
+    },
+    {
+      "id": "INTER2",
+      "pk_km": 2.505,
+      "lat": 43.30576,
+      "lon": 5.66811,
+      "role": "intermediaire",
+      "label": "Poste 2"
+    },
+    {
+      "id": "INTER3",
+      "pk_km": 4.092,
+      "lat": 43.30826,
+      "lon": 5.66574,
+      "role": "intermediaire",
+      "label": "Poste 3"
+    },
+    {
+      "id": "INTER4",
+      "pk_km": 5.18,
+      "lat": 43.31303,
+      "lon": 5.66823,
+      "role": "intermediaire",
+      "label": "Poste 4"
+    },
+    {
+      "id": "INTER5",
+      "pk_km": 6.664,
+      "lat": 43.31394,
+      "lon": 5.67446,
+      "role": "intermediaire",
+      "label": "Poste 5"
+    },
+    {
+      "id": "INTER6",
+      "pk_km": 7.962,
+      "lat": 43.31609,
+      "lon": 5.66195,
+      "role": "intermediaire",
+      "label": "Poste 6 (carte : PK 7,952)"
+    },
+    {
+      "id": "INTER7",
+      "pk_km": 9.051,
+      "lat": 43.31981,
+      "lon": 5.66463,
+      "role": "intermediaire",
+      "label": "Poste 7"
+    },
+    {
+      "id": "INTER8",
+      "pk_km": 11.461,
+      "lat": 43.3293,
+      "lon": 5.68058,
+      "role": "intermediaire",
+      "label": "Poste 8 (radio + médecin), carrefour D2 / D45A vers Auriol"
+    },
+    {
+      "id": "INTER9",
+      "pk_km": 12.915,
+      "lat": 43.32752,
+      "lon": 5.66646,
+      "role": "intermediaire",
+      "label": "Poste 9 (PK 12,915 de la carte ; les cases impriment 12,615, démenti par le tracé : écart de 386 m)"
+    },
+    {
+      "id": "INTER10",
+      "pk_km": 14.473,
+      "lat": 43.33308,
+      "lon": 5.65811,
+      "role": "intermediaire",
+      "label": "Poste 10"
+    },
+    {
+      "id": "INTER11",
+      "pk_km": 15.306,
+      "lat": 43.33487,
+      "lon": 5.65182,
+      "role": "intermediaire",
+      "label": "Poste 11"
+    },
+    {
+      "id": "ARRIVEE",
+      "pk_km": 16.802,
+      "lat": 43.34192,
+      "lon": 5.65136,
+      "role": "arrivee",
+      "label": "Arrivée lancée (A.E.S. 8)"
+    },
+    {
+      "id": "RALENTISSEUR",
+      "pk_km": 16.902,
+      "lat": 43.34269,
+      "lon": 5.65184,
+      "role": "liaison",
+      "label": "Ralentisseur : chicane de cônes après l'arrivée"
+    },
+    {
+      "id": "STOP",
+      "pk_km": 17.179,
+      "lat": 43.34123,
+      "lon": 5.65177,
+      "role": "point_stop",
+      "label": "Point stop (C.P.S. 8)"
+    }
+  ]
+}

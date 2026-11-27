@@ -1,0 +1,3063 @@
+{
+ "note": "SQUELETTE créé par creer_speciale.py le 18/11/2026 pour La Sainte Baume 1 : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Inventaire fait le 14/11/2026 sur 24 captures Street View (oct. 2025) fournies par le directeur, lues en copies réduites. La position et le cap de chaque vue sont tirés de l'adresse Google visible en haut de chaque capture (latitude, longitude, cap, champ vertical), convertis en Lambert-93 et projetés sur chaussee_precise.csv (prolongé en ligne droite avant le PK -170). Les objets sont placés en croisant la direction de visée (champ horizontal déduit du champ vertical et du format de l'image), la distance au sol (caméra ≈ 2,5 m) et une vue de dessus fabriquée pour l'occasion (orthophoto IGN 20 cm, MNS − MNT LiDAR 50 cm, BD TOPO), à plat et dépliée le long de l'axe. Contrôle : la direction du cabanon tagué sur la capture 3 tombe à 0,5 m de son emprise BD TOPO. Limites : PK à ±3-5 m pour les objets vus sur deux vues, ±5-10 m sur une seule vue ; décalages latéraux à ±2-3 m ; hauteurs estimées d'après les voitures (1,5 m), les portes et portails (2 m) et la largeur de chaussée ; murs minces mal rendus par le LiDAR. Pour les murs et la lisse, emprise_l93 est une polyligne ; pour les points isolés, un seul point. Rien n'est modélisé ici ; aucune donnée existante n'a été modifiée. Côtés dans le sens de la course.",
+ "sens_des_captures": "Les numéros suivent le sens de la marche vers le départ : (3) au PK -162 juste après le carrefour avec la D3, (4) PK -143, (5) PK -111, (6) PK -90, (7) PK -70, (8) PK -60, puis plusieurs vues par panorama : (9)-(11) PK -40, (12)-(15) PK -30, (16)-(18) PK -19, (19)-(22) PK -9, (23)-(26) PK +2, au départ. Vérifié par les coordonnées de chaque vue, dont le PK croît strictement d'un panorama au suivant ; les vues d'un même panorama regardent dans plusieurs directions.",
+ "captures": [
+  {
+   "fichier": "PK-0156_gauche.jpg",
+   "position_pk_m": -156,
+   "pk_csv_camera_m": -161.4,
+   "decalage_camera_axe_m": 0.3,
+   "regard": "gauche",
+   "cap_regard_deg": 349.1,
+   "zone": "carrefours",
+   "montre": "Regard à gauche (nord) au carrefour de sentier : talus rocheux blanc taillé dans le calcaire (image surexposée) dominé de pins, fossé en pied, départ de sentier avec une poutre de bois couchée au sol en bas à gauche.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.2,
+   "id_image": "M5sOPOPmCz3eMTq192si5w",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0155_avant.jpg",
+   "position_pk_m": -155,
+   "pk_csv_camera_m": -161.4,
+   "decalage_camera_axe_m": 0.3,
+   "regard": "avant",
+   "cap_regard_deg": 79.1,
+   "zone": "depart",
+   "montre": "Route montante vers l'est, étroite ; à gauche talus rocheux blanc taillé (≈ 3 m), à droite sous-bois de pins et chênes avec une lisse basse en bois sur petits poteaux et une balise orange au bord, ligne de rive blanche continue.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.1,
+   "id_image": "M5sOPOPmCz3eMTq192si5w",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0140_avant.jpg",
+   "position_pk_m": -140,
+   "pk_csv_camera_m": -141.1,
+   "decalage_camera_axe_m": -2.0,
+   "regard": "avant",
+   "cap_regard_deg": 71.4,
+   "zone": "depart",
+   "montre": "Talus rocheux blanc à gauche, grand pin et sous-bois épais à droite, accotement de terre brune sans glissière ; la route tourne à gauche au loin.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.6,
+   "id_image": "wYaDOwIeFHDzwVpbXcESpw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0125_avant.jpg",
+   "position_pk_m": -125,
+   "pk_csv_camera_m": -130.9,
+   "decalage_camera_axe_m": -1.1,
+   "regard": "avant",
+   "cap_regard_deg": 60.9,
+   "zone": "depart",
+   "montre": "Même talus rocheux à gauche (pins en haut), talus boisé dense à droite avec accotement de terre ; ligne de rive blanche à droite.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.8,
+   "id_image": "4pt0CvKFsvuK6tauKoWFCg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0110_avant.jpg",
+   "position_pk_m": -110,
+   "pk_csv_camera_m": -109.8,
+   "decalage_camera_axe_m": -0.8,
+   "regard": "avant",
+   "cap_regard_deg": 52.3,
+   "zone": "depart",
+   "montre": "Talus rocheux blanc ensoleillé à gauche (strates penchées), feuillus clairs à droite, accotement herbeux ; la route monte vers un virage à droite.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.7,
+   "id_image": "xaMruaJKoNAap2Cl0zWL0A",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0095_avant.jpg",
+   "position_pk_m": -95,
+   "pk_csv_camera_m": -98.9,
+   "decalage_camera_axe_m": -1.5,
+   "regard": "avant",
+   "cap_regard_deg": 48.2,
+   "zone": "depart",
+   "montre": "Talus rocheux blanc stratifié à gauche, arbre à feuilles larges à droite ; au fond, éléments de béton blancs sur le bord extérieur de l'épingle.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 1.1,
+   "id_image": "s37ZWUEkSmDvwMSiIws8kg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0080_avant.jpg",
+   "position_pk_m": -80,
+   "pk_csv_camera_m": -88.1,
+   "decalage_camera_axe_m": -0.1,
+   "regard": "avant",
+   "cap_regard_deg": 69.9,
+   "zone": "depart",
+   "montre": "Entrée de l'épingle : à l'extérieur du virage une glissière en éléments de béton blancs, à droite l'extrémité claire d'un parapet de maçonnerie couvert de lierre sous un arbre (petit pont), fossé herbeux ; talus rocheux à gauche.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 4.9,
+   "id_image": "LtOqiEqrQR2VxDnRFjeAPw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0065_avant.jpg",
+   "position_pk_m": -65,
+   "pk_csv_camera_m": -67.3,
+   "decalage_camera_axe_m": -1.4,
+   "regard": "avant",
+   "cap_regard_deg": 133.6,
+   "zone": "depart",
+   "montre": "Sommet de l'épingle : glissière de béton basse, beige, qui suit tout le bord extérieur (gauche) de la courbe ; en face talus rocheux et garrigue ; chaussée large avec marquage axial en courbe.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.8,
+   "id_image": "QFFUiKgxMcINWeUOYmVBkg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0050_avant.jpg",
+   "position_pk_m": -50,
+   "pk_csv_camera_m": -48.6,
+   "decalage_camera_axe_m": -0.5,
+   "regard": "avant",
+   "cap_regard_deg": 187.4,
+   "zone": "depart",
+   "montre": "Sortie d'épingle vers le sud : glissière de béton à gauche au pied d'un talus rocheux sombre, bande d'herbe verte et accotement à droite, pins en contre-jour.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.3,
+   "id_image": "hL3vnCtwryNTqpXB3aBUsw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0035_avant.jpg",
+   "position_pk_m": -35,
+   "pk_csv_camera_m": -38.7,
+   "decalage_camera_axe_m": 1.0,
+   "regard": "avant",
+   "cap_regard_deg": 209.1,
+   "zone": "depart",
+   "montre": "Route sous les pins ; glissière de béton claire à gauche au pied d'un talus rocheux stratifié, accotement herbeux vert à droite.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.8,
+   "id_image": "c6ehILUY0k8K1F2MZB-owg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0020_avant.jpg",
+   "position_pk_m": -20,
+   "pk_csv_camera_m": -17.6,
+   "decalage_camera_axe_m": 1.2,
+   "regard": "avant",
+   "cap_regard_deg": 218.9,
+   "zone": "depart",
+   "montre": "Même glissière de béton à gauche, panneau de danger vu de dos (poteau grêle) derrière elle, talus rocheux sombre ; à droite aire de terre et gravier sous les pins.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.8,
+   "id_image": "wVUKyrAs2sY9cO2ShlHUxw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK-0005_avant.jpg",
+   "position_pk_m": -5,
+   "pk_csv_camera_m": -7.3,
+   "decalage_camera_axe_m": 1.0,
+   "regard": "avant",
+   "cap_regard_deg": 220.8,
+   "zone": "depart",
+   "montre": "Glissière de béton à gauche au pied du talus rocheux, pins qui surplombent la route, aire de terre et gravier à droite.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.3,
+   "id_image": "-0I3hce51CN3m6SrIreDmw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+0000_avant.jpg",
+   "position_pk_m": 0,
+   "pk_csv_camera_m": 2.6,
+   "decalage_camera_axe_m": 0.8,
+   "regard": "avant",
+   "cap_regard_deg": 224.1,
+   "zone": "parcours",
+   "montre": "Au départ : route droite vers le sud-ouest ; glissière de béton à gauche, talus rocheux, grands pins au-dessus de la chaussée ; à droite l'aire de gravier et de terre.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.2,
+   "id_image": "ijp4yl7tmsHVT3FsGCV0HA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+0000_droite.jpg",
+   "position_pk_m": 0,
+   "pk_csv_camera_m": 2.6,
+   "decalage_camera_axe_m": 0.8,
+   "regard": "droite",
+   "cap_regard_deg": 314.1,
+   "zone": "depart",
+   "montre": "Regard à droite (nord-ouest) : aire de gravier et de terre battue de 4 à 5 m de large le long de la route sous de grands pins d'Alep, ligne de rive blanche qui s'interrompt, sous-bois derrière.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.2,
+   "id_image": "ijp4yl7tmsHVT3FsGCV0HA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+0000_arriere.jpg",
+   "position_pk_m": 0,
+   "pk_csv_camera_m": 2.6,
+   "decalage_camera_axe_m": 0.8,
+   "regard": "arriere",
+   "cap_regard_deg": 44.1,
+   "zone": "depart",
+   "montre": "Regard vers l'arrière : la route remonte vers l'épingle ; glissière de béton claire à nervures côté droit de l'image (= côté gauche de la course), talus rocheux et pins derrière, petit panneau triangulaire sur poteau derrière la glissière.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.2,
+   "id_image": "ijp4yl7tmsHVT3FsGCV0HA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+0000_gauche.jpg",
+   "position_pk_m": 0,
+   "pk_csv_camera_m": 2.6,
+   "decalage_camera_axe_m": 0.8,
+   "regard": "gauche",
+   "cap_regard_deg": 134.1,
+   "zone": "depart",
+   "montre": "Regard à gauche (sud-est) : talus rocheux de strates calcaires (≈ 3-4 m) avec blocs détachés, pierres alignées en gradins en haut à droite (restanque ou strates), garrigue et pins au sommet ; glissière en pied.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.2,
+   "id_image": "ijp4yl7tmsHVT3FsGCV0HA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+0010_avant.jpg",
+   "position_pk_m": 10,
+   "pk_csv_camera_m": 12.2,
+   "decalage_camera_axe_m": 1.2,
+   "regard": "avant",
+   "cap_regard_deg": 221.0,
+   "zone": "depart",
+   "montre": "Après le départ : glissière de béton à gauche, talus rocheux, route sous les pins en contre-jour, ligne de rive droite blanche et accotement de terre à droite.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.7,
+   "id_image": "85bPUBBw7f4vB8i79B_oXg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+0296_droite.jpg",
+   "position_pk_m": 296,
+   "pk_csv_camera_m": 297.7,
+   "decalage_camera_axe_m": -1.6,
+   "regard": "droite",
+   "cap_regard_deg": 206.3,
+   "zone": "carrefours",
+   "montre": "Regard à droite (cap 206°) à un virage : muret de maçonnerie bas (≈ 0,6 m, chaperon) le long du bord extérieur, pilier de pierre carré coiffé d'un petit toit (oratoire ?) derrière, feuillus, lignes aériennes dans le ciel.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 1.4,
+   "id_image": "jQDttxVc45f-unCAn1tZ6A",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+0315_droite.jpg",
+   "position_pk_m": 315,
+   "pk_csv_camera_m": 322.8,
+   "decalage_camera_axe_m": -3.5,
+   "regard": "droite",
+   "cap_regard_deg": 124.2,
+   "zone": "carrefours",
+   "montre": "Regard à droite : talus rocheux calcaire stratifié (≈ 3 m) à gauche de l'image, pylône de ligne haute tension au loin, versant boisé ; pas d'objet de bord de route.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 6.5,
+   "id_image": "Nb-4jDpLTFoqgg2CPe9OKQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+1022_gauche.jpg",
+   "position_pk_m": 1022,
+   "pk_csv_camera_m": 1026.7,
+   "decalage_camera_axe_m": 1.6,
+   "regard": "gauche",
+   "cap_regard_deg": 269.4,
+   "zone": "carrefours",
+   "montre": "Regard à gauche : chemin herbeux fermé par une barrière métallique noire à plaque jaune et disque rouge d'interdiction, à quelques mètres de la rive ; crête rocheuse et pinède au fond.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.1,
+   "id_image": "IO9GiizqfeMnb3E76WfIJQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+1201_gauche.jpg",
+   "position_pk_m": 1201,
+   "pk_csv_camera_m": 1204.9,
+   "decalage_camera_axe_m": 0.5,
+   "regard": "gauche",
+   "cap_regard_deg": 356.0,
+   "zone": "carrefours",
+   "montre": "Regard à gauche : grande aire de gravier blanc au débouché de la route empierrée SB 102 (voiture garée, transitoire), petits panneaux jaunes sur poteaux au fond ; falaise au loin.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.0,
+   "id_image": "3XTCUy-DCOZa2OAZT78asA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+1303_droite.jpg",
+   "position_pk_m": 1303,
+   "pk_csv_camera_m": 1301.9,
+   "decalage_camera_axe_m": -1.4,
+   "regard": "droite",
+   "cap_regard_deg": 212.2,
+   "zone": "carrefours",
+   "montre": "Regard à droite : aire de gravier et de terre en bord de chaussée sous des chênes verts, petit panneau jaune sur poteau au fond (route empierrée HC 285).",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 4.6,
+   "id_image": "m4noh0CYlNEVeJZwr2emkA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+2025_droite.jpg",
+   "position_pk_m": 2025,
+   "pk_csv_camera_m": 2029.4,
+   "decalage_camera_axe_m": 2.2,
+   "regard": "droite",
+   "cap_regard_deg": 124.4,
+   "zone": "carrefours",
+   "montre": "Regard à droite : aire de gravier gris-beige élargie à l'extérieur du lacet, quelques blocs en bordure, barre rocheuse au fond.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 4.3,
+   "id_image": "rTgt8r1OYc_eYmJktDNOqQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+2087_gauche.jpg",
+   "position_pk_m": 2087,
+   "pk_csv_camera_m": 2090.8,
+   "decalage_camera_axe_m": 0.3,
+   "regard": "gauche",
+   "cap_regard_deg": 325.7,
+   "zone": "carrefours",
+   "montre": "Regard à gauche : talus de terre et pierres sous des chênes verts épais ; départ de sentier non visible.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 4.6,
+   "id_image": "-DdlMK1r4DGhIW7aolOHfQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+2246_droite.jpg",
+   "position_pk_m": 2246,
+   "pk_csv_camera_m": 2254.3,
+   "decalage_camera_axe_m": 2.1,
+   "regard": "droite",
+   "cap_regard_deg": 116.8,
+   "zone": "carrefours",
+   "montre": "Regard à droite : muret de moellons maçonnés à chaperon (≈ 0,6-0,8 m) le long du bord extérieur de la chaussée, vue sur la vallée.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.0,
+   "id_image": "H8w5zaSPzwM59sZvvvuGow",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+2432_droite.jpg",
+   "position_pk_m": 2432,
+   "pk_csv_camera_m": 2445.1,
+   "decalage_camera_axe_m": 0.3,
+   "regard": "droite",
+   "cap_regard_deg": 81.7,
+   "zone": "carrefours",
+   "montre": "Regard à droite : accotement gravillonné blanc de 1,5 à 2 m, petit poteau blanc au pied d'arbustes, garrigue haute.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.5,
+   "id_image": "OIU7uPRfWLqFWEDZrvVwLg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+2541_droite.jpg",
+   "position_pk_m": 2541,
+   "pk_csv_camera_m": 2546.8,
+   "decalage_camera_axe_m": -2.7,
+   "regard": "droite",
+   "cap_regard_deg": 93.6,
+   "zone": "carrefours",
+   "montre": "Regard à droite : talus de terre et rochers bas couvert de garrigue ; ligne de rive blanche.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.7,
+   "id_image": "dmlMJwjqA8RlZUh5rv5sWw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+2620_droite.jpg",
+   "position_pk_m": 2620,
+   "pk_csv_camera_m": 2628.0,
+   "decalage_camera_axe_m": 1.1,
+   "regard": "droite",
+   "cap_regard_deg": 72.8,
+   "zone": "carrefours",
+   "montre": "Regard à droite : talus rocheux calcaire bas (≈ 2 m) couvert de garrigue.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 1.3,
+   "id_image": "C9APjX-ups6OqXQelnIRpQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+2648_droite.jpg",
+   "position_pk_m": 2648,
+   "pk_csv_camera_m": 2657.0,
+   "decalage_camera_axe_m": 1.7,
+   "regard": "droite",
+   "cap_regard_deg": 335.6,
+   "zone": "carrefours",
+   "montre": "Regard à droite : talus de terre ocre et garrigue basse au-dessus de la rive, pas de barrière.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 1.8,
+   "id_image": "tv5txWG1jSL7Twcr9EwkDA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+3125_gauche.jpg",
+   "position_pk_m": 3125,
+   "pk_csv_camera_m": 3138.4,
+   "decalage_camera_axe_m": 0.9,
+   "regard": "gauche",
+   "cap_regard_deg": 258.0,
+   "zone": "carrefours",
+   "montre": "Regard à gauche : versant boisé en pente avec un rocher en haut ; image floue (mouvement) ; rien au bord de la chaussée.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.1,
+   "id_image": "rXAxUEMPznQcWN1iqfgDLg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+5189_droite.jpg",
+   "position_pk_m": 5189,
+   "pk_csv_camera_m": 5208.6,
+   "decalage_camera_axe_m": -0.3,
+   "regard": "droite",
+   "cap_regard_deg": 116.7,
+   "zone": "carrefours",
+   "montre": "Regard à droite : débouché d'un chemin (HC 284) fermé par une barrière de bois à lisses portant un petit disque rouge, voiture garée à droite (transitoire), gravier au débouché.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 1.5,
+   "id_image": "OBGz14rLOrxq8ZFiJjnYjQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+5563_gauche.jpg",
+   "position_pk_m": 5563,
+   "pk_csv_camera_m": 5582.2,
+   "decalage_camera_axe_m": 2.8,
+   "regard": "gauche",
+   "cap_regard_deg": 188.4,
+   "zone": "carrefours",
+   "montre": "Regard à gauche : accotement gravillonné sans barrière avec vue sur la vallée et la barre rocheuse ; versant boisé.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 4.2,
+   "id_image": "swn0_01XA-M_eM6tHrxClA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+6388_droite.jpg",
+   "position_pk_m": 6388,
+   "pk_csv_camera_m": 6410.5,
+   "decalage_camera_axe_m": -1.2,
+   "regard": "droite",
+   "cap_regard_deg": 201.6,
+   "zone": "carrefours",
+   "montre": "Regard à droite : accotement gravillonné large où une voiture est garée (transitoire), chênes ; pas de glissière.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 1.8,
+   "id_image": "KFW1Xtt1kG5krcp2dGB6Uw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+6462_gauche.jpg",
+   "position_pk_m": 6462,
+   "pk_csv_camera_m": 6481.9,
+   "decalage_camera_axe_m": -0.1,
+   "regard": "gauche",
+   "cap_regard_deg": 325.8,
+   "zone": "carrefours",
+   "montre": "Regard à gauche : végétation dense (touffes d'herbe haute, chênes), gravillon en bord ; véhicule garé au bord de l'image (transitoire).",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.4,
+   "id_image": "3wK_etvzNmo9Ofj23izxnw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+6531_droite.jpg",
+   "position_pk_m": 6531,
+   "pk_csv_camera_m": 6554.6,
+   "decalage_camera_axe_m": -2.4,
+   "regard": "droite",
+   "cap_regard_deg": 140.0,
+   "zone": "carrefours",
+   "montre": "Regard à droite : accotement de terre et graviers, vue dégagée sur la vallée et une barre rocheuse.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.0,
+   "id_image": "3J6irH6gePcjJO23D1auYQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+6690_droite.jpg",
+   "position_pk_m": 6690,
+   "pk_csv_camera_m": 6707.5,
+   "decalage_camera_axe_m": 1.1,
+   "regard": "droite",
+   "cap_regard_deg": 84.9,
+   "zone": "carrefours",
+   "montre": "Regard à droite : accotement gravillonné blanc devant une haie de chênes, départ d'une route empierrée ; une barre basse (barrière ?) au fond à gauche.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.6,
+   "id_image": "HhX6Vkvfq6-4B_vbQRdVDA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7862_avant.jpg",
+   "position_pk_m": 7862,
+   "pk_csv_camera_m": 7877.7,
+   "decalage_camera_axe_m": 2.1,
+   "regard": "avant",
+   "cap_regard_deg": 256.7,
+   "zone": "arrivee",
+   "montre": "Route vers l'ouest-sud-ouest ; à droite talus rocheux calcaire beige (≈ 2 m) surmonté de garrigue, à gauche versant ouvert sur la vallée avec buissons, aucune glissière ; ligne de rive blanche à droite.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.6,
+   "id_image": "m3WLgSaGmYwCV6FhHlX7Jw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7882_avant.jpg",
+   "position_pk_m": 7882,
+   "pk_csv_camera_m": 7898.1,
+   "decalage_camera_axe_m": 2.7,
+   "regard": "avant",
+   "cap_regard_deg": 265.6,
+   "zone": "arrivee",
+   "montre": "Même configuration : talus rocheux à strates à droite, vide ouvert sur la vallée à gauche sans barrière, route qui tourne légèrement à gauche.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.8,
+   "id_image": "UnoQqaJQJ4zytdSiyFbCow",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7902_avant.jpg",
+   "position_pk_m": 7902,
+   "pk_csv_camera_m": 7918.7,
+   "decalage_camera_axe_m": 2.3,
+   "regard": "avant",
+   "cap_regard_deg": 267.4,
+   "zone": "arrivee",
+   "montre": "Grand pin d'Alep au sommet du talus rocheux à droite ; au loin à gauche début d'un parapet clair en bord de vide.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.0,
+   "id_image": "WcfvYT7-x-t3kJv8YmAbzw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7922_avant.jpg",
+   "position_pk_m": 7922,
+   "pk_csv_camera_m": 7939.2,
+   "decalage_camera_axe_m": 1.1,
+   "regard": "avant",
+   "cap_regard_deg": 252.1,
+   "zone": "arrivee",
+   "montre": "Parapet de maçonnerie clair à chaperon en bord extérieur gauche, talus rocheux à droite surmonté de pins et de garrigue.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.6,
+   "id_image": "2B-ChBi4q07KLxcCI8y-2A",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7942_avant.jpg",
+   "position_pk_m": 7942,
+   "pk_csv_camera_m": 7960.2,
+   "decalage_camera_axe_m": 1.3,
+   "regard": "avant",
+   "cap_regard_deg": 251.7,
+   "zone": "arrivee",
+   "montre": "Parapet bas clair à gauche au bord du vide, talus rocheux ensoleillé à droite avec un grand pin d'Alep au-dessus.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.5,
+   "id_image": "ZBuDwaSgVM0_nzxAD0OldQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7962_avant.jpg",
+   "position_pk_m": 7962,
+   "pk_csv_camera_m": 7980.8,
+   "decalage_camera_axe_m": 0.7,
+   "regard": "avant",
+   "cap_regard_deg": 237.3,
+   "zone": "arrivee",
+   "montre": "Zone d'arrivée : virage à gauche, parapet clair à gauche, talus rocheux à droite, crête boisée au fond ; soleil de face.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.0,
+   "id_image": "diWYUeC_-qFl8jQPzuLOGg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7962_droite.jpg",
+   "position_pk_m": 7962,
+   "pk_csv_camera_m": 7980.8,
+   "decalage_camera_axe_m": 0.7,
+   "regard": "droite",
+   "cap_regard_deg": 327.3,
+   "zone": "arrivee",
+   "montre": "Regard à droite (nord-ouest) : talus rocheux calcaire blanc-beige (≈ 3 m) dominé par la garrigue et un grand pin, ligne de rive blanche qui change de direction ; le parapet gauche apparaît à droite de l'image.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.0,
+   "id_image": "diWYUeC_-qFl8jQPzuLOGg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7962_arriere.jpg",
+   "position_pk_m": 7962,
+   "pk_csv_camera_m": 7980.8,
+   "decalage_camera_axe_m": 0.7,
+   "regard": "arriere",
+   "cap_regard_deg": 57.3,
+   "zone": "arrivee",
+   "montre": "Regard vers l'arrière : parapet de maçonnerie à chaperon béton tout le long du bord (côté droit de l'image = gauche de la course), talus rocheux et grand pin à gauche, aiguille rocheuse sur la crête au fond.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.0,
+   "id_image": "diWYUeC_-qFl8jQPzuLOGg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7962_gauche.jpg",
+   "position_pk_m": 7962,
+   "pk_csv_camera_m": 7980.8,
+   "decalage_camera_axe_m": 0.7,
+   "regard": "gauche",
+   "cap_regard_deg": 147.3,
+   "zone": "arrivee",
+   "montre": "Regard à gauche (sud-est) : vide sur la vallée, arbre à feuilles caduques au bord ; horizon montagneux ; aucun objet de bord de route.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.0,
+   "id_image": "diWYUeC_-qFl8jQPzuLOGg",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7976_avant.jpg",
+   "position_pk_m": 7976,
+   "pk_csv_camera_m": 7991.3,
+   "decalage_camera_axe_m": 0.3,
+   "regard": "avant",
+   "cap_regard_deg": 227.7,
+   "zone": "carrefours",
+   "montre": "Vers l'ouest-sud-ouest : parapet bas clair à gauche, talus rocheux à droite, route qui monte vers la crête.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 4.1,
+   "id_image": "EzntcG4xqwsqkG4eiamlng",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7977_droite.jpg",
+   "position_pk_m": 7977,
+   "pk_csv_camera_m": 8001.1,
+   "decalage_camera_axe_m": 1.1,
+   "regard": "droite",
+   "cap_regard_deg": 316.8,
+   "zone": "carrefours",
+   "montre": "Regard à droite (nord-ouest) : talus rocheux calcaire jaune-beige (≈ 3 m) surmonté de garrigue et d'un pin ; ligne de rive blanche.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 4.9,
+   "id_image": "XzPIa47IV62BRdWbJPOp2Q",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7982_avant.jpg",
+   "position_pk_m": 7982,
+   "pk_csv_camera_m": 8001.1,
+   "decalage_camera_axe_m": 1.1,
+   "regard": "avant",
+   "cap_regard_deg": 228.6,
+   "zone": "arrivee",
+   "montre": "La route monte vers le col ; le parapet de gauche s'arrête, un empierrement et une aire de gravier s'ouvrent à gauche ; talus rocheux à droite.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 0.5,
+   "id_image": "XzPIa47IV62BRdWbJPOp2Q",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+7991_gauche.jpg",
+   "position_pk_m": 7991,
+   "pk_csv_camera_m": 8012.6,
+   "decalage_camera_axe_m": 1.8,
+   "regard": "gauche",
+   "cap_regard_deg": 149.1,
+   "zone": "carrefours",
+   "montre": "Regard à gauche (sud-est) : muret de pierre à chaperon clair et face couverte de graffitis au bord d'une aire de gravier gris-beige (accès à la piste du parking), rangée de blocs calcaires en bordure, vue sur la vallée et la barre rocheuse.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.1,
+   "id_image": "tpVTdgHJnMOICFVIk2FHqA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+8002_avant.jpg",
+   "position_pk_m": 8002,
+   "pk_csv_camera_m": 8023.0,
+   "decalage_camera_axe_m": 1.2,
+   "regard": "avant",
+   "cap_regard_deg": 256.5,
+   "zone": "arrivee",
+   "montre": "Après l'accès de gauche : route droite vers l'ouest, talus bas de roche blanche à droite, végétation et cèdres à gauche sans glissière ; pin isolé au fond.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 1.1,
+   "id_image": "zbQsbczOZvfg7ubU71QRPQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+8002_droite.jpg",
+   "position_pk_m": 8002,
+   "pk_csv_camera_m": 8023.0,
+   "decalage_camera_axe_m": 1.2,
+   "regard": "droite",
+   "cap_regard_deg": 346.5,
+   "zone": "carrefours",
+   "montre": "Regard à droite (nord-nord-ouest) : talus bas de roche blanche avec un sentier qui monte dans la garrigue, gravier au pied.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 1.1,
+   "id_image": "zbQsbczOZvfg7ubU71QRPQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+8022_avant.jpg",
+   "position_pk_m": 8022,
+   "pk_csv_camera_m": 8043.8,
+   "decalage_camera_axe_m": 1.3,
+   "regard": "avant",
+   "cap_regard_deg": 264.2,
+   "zone": "arrivee",
+   "montre": "Route droite vers l'ouest : talus rocheux bas à droite, versant boisé à gauche, pin isolé au fond.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.2,
+   "id_image": "CYIlxC566O6btjHzjvcbUw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+8042_avant.jpg",
+   "position_pk_m": 8042,
+   "pk_csv_camera_m": 8064.7,
+   "decalage_camera_axe_m": 1.7,
+   "regard": "avant",
+   "cap_regard_deg": 268.7,
+   "zone": "arrivee",
+   "montre": "Route vers l'ouest, grand pin à droite au-dessus d'un talus bas de pierres claires herbeux ; versant boisé à gauche sans barrière.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.6,
+   "id_image": "wqgyk659RqM2xuWsZTWXsw",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+8062_avant.jpg",
+   "position_pk_m": 8062,
+   "pk_csv_camera_m": 8085.5,
+   "decalage_camera_axe_m": 1.8,
+   "regard": "avant",
+   "cap_regard_deg": 275.3,
+   "zone": "arrivee",
+   "montre": "Même route : talus bas de pierres claires à droite sous la garrigue, pin isolé, versant boisé à gauche ; aucune glissière.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 4.7,
+   "id_image": "G531z2rcNOyJ-hxYbaEmZA",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+8338_avant.jpg",
+   "position_pk_m": 8338,
+   "pk_csv_camera_m": 8358.0,
+   "decalage_camera_axe_m": 1.1,
+   "regard": "avant",
+   "cap_regard_deg": 356.8,
+   "zone": "stop",
+   "montre": "Route vers le nord, rocher calcaire stratifié (≈ 2-3 m) et garrigue à droite ; à gauche petit parapet bas clair au loin, vue dégagée.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 2.1,
+   "id_image": "AAggwMH9nJPcYbR1YXKJ-Q",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  },
+  {
+   "fichier": "PK+8362_avant.jpg",
+   "position_pk_m": 8362,
+   "pk_csv_camera_m": 8380.1,
+   "decalage_camera_axe_m": 1.4,
+   "regard": "avant",
+   "cap_regard_deg": 358.9,
+   "zone": "stop",
+   "montre": "Même route (point stop) : talus rocheux à strates à droite, parapet bas en béton ou maçonnerie à gauche à quelques dizaines de mètres, vue dégagée sur la crête.",
+   "source": "google",
+   "date_prise": "2025-10",
+   "distance_m": 3.8,
+   "id_image": "39kcRU0Fi-T5e9-O8rBugQ",
+   "attribution": "© 2026 Google",
+   "confiance": "bonne"
+  }
+ ],
+ "objets": [
+  {
+   "genre": "talus",
+   "description": "Talus rocheux taillé dans le calcaire blanc (strates penchées), côté gauche de la route d'approche ; ce n'est pas un parapet ni un mur",
+   "cote": "gauche",
+   "pk_debut_m": -165,
+   "pk_fin_m": -88,
+   "decalage_bord_m": 0.8,
+   "emprise_l93": [
+    [
+     915718.1,
+     6247618.9
+    ],
+    [
+     915724.0,
+     6247618.7
+    ],
+    [
+     915730.0,
+     6247619.0
+    ],
+    [
+     915735.3,
+     6247619.9
+    ],
+    [
+     915740.6,
+     6247622.0
+    ],
+    [
+     915745.7,
+     6247624.6
+    ],
+    [
+     915750.4,
+     6247628.1
+    ],
+    [
+     915755.7,
+     6247632.0
+    ],
+    [
+     915760.4,
+     6247635.9
+    ],
+    [
+     915765.6,
+     6247640.1
+    ],
+    [
+     915770.6,
+     6247643.9
+    ],
+    [
+     915775.3,
+     6247647.6
+    ],
+    [
+     915779.0,
+     6247651.5
+    ]
+   ],
+   "hauteur_m": 4.0,
+   "longueur_m": 77,
+   "profondeur_m": null,
+   "materiau": "roche calcaire taillée, strates fracturées, garrigue et pins au sommet",
+   "couleurs": "blanc à blanc crème au soleil, gris-vert à l'ombre",
+   "details": "Coupe de 3 à 6 m le long du bord gauche, pente ≈ 60-70°, fossé étroit en pied ; sert de mur naturel, sans parapet. Début avant le PK -165 (hors axe).",
+   "captures": [
+    "PK-0156_gauche",
+    "PK-0155_avant",
+    "PK-0140_avant",
+    "PK-0125_avant",
+    "PK-0110_avant",
+    "PK-0095_avant",
+    "PK-0080_avant"
+   ],
+   "confiance": "bonne",
+   "teinte_rvb": {
+    "soleil": [
+     240,
+     236,
+     227
+    ],
+    "ombre": [
+     137,
+     136,
+     122
+    ],
+    "mesure": "médiane des pixels : captures PK-0155 et PK-0140 (soleil), PK-0095 (ombre)"
+   }
+  },
+  {
+   "genre": "talus",
+   "description": "Talus rocheux en strates calcaires, côté gauche, dominant la glissière de béton ; ce n'est pas un parapet",
+   "cote": "gauche",
+   "pk_debut_m": -58,
+   "pk_fin_m": 25,
+   "decalage_bord_m": 1.5,
+   "emprise_l93": [
+    [
+     915810.1,
+     6247644.5
+    ],
+    [
+     915810.5,
+     6247637.0
+    ],
+    [
+     915809.5,
+     6247629.4
+    ],
+    [
+     915806.5,
+     6247622.4
+    ],
+    [
+     915803.1,
+     6247616.7
+    ],
+    [
+     915799.3,
+     6247611.0
+    ],
+    [
+     915794.8,
+     6247605.6
+    ],
+    [
+     915790.7,
+     6247601.2
+    ],
+    [
+     915786.9,
+     6247596.2
+    ],
+    [
+     915782.3,
+     6247591.1
+    ],
+    [
+     915778.4,
+     6247586.6
+    ],
+    [
+     915774.8,
+     6247581.8
+    ],
+    [
+     915771.7,
+     6247576.9
+    ],
+    [
+     915768.7,
+     6247571.3
+    ]
+   ],
+   "hauteur_m": 5.0,
+   "longueur_m": 83,
+   "profondeur_m": null,
+   "materiau": "calcaire stratifié, blocs détachés, garrigue et pins ; quelques gradins de pierres alignés vers le PK 0 (restanque ou strates)",
+   "couleurs": "gris-brun sombre à l'ombre, blocs blancs par endroits",
+   "details": "Hauteur 3 à 6 m, pente raide, juste derrière la glissière ; en pied une petite zone de pierres et de terre. Fin au-delà du PK +25 non vue.",
+   "captures": [
+    "PK-0065_avant",
+    "PK-0050_avant",
+    "PK-0035_avant",
+    "PK-0020_avant",
+    "PK-0005_avant",
+    "PK+0000_avant",
+    "PK+0000_gauche",
+    "PK+0000_arriere",
+    "PK+0010_avant"
+   ],
+   "confiance": "bonne",
+   "teinte_rvb": {
+    "ombre": [
+     79,
+     94,
+     88
+    ],
+    "ombre_2": [
+     102,
+     100,
+     104
+    ],
+    "mesure": "médiane des pixels : captures PK-0050 et PK-0020 (talus à l'ombre ; mêlé de végétation, au soleil non mesuré)"
+   }
+  },
+  {
+   "genre": "barriere",
+   "description": "Glissière de béton basse, claire, à nervures horizontales, sur le bord extérieur gauche de l'épingle puis le long du talus jusqu'au départ (élément parapet routier, sans vide derrière du PK -50 au PK +25 : talus rocheux)",
+   "cote": "gauche",
+   "pk_debut_m": -77,
+   "pk_fin_m": 25,
+   "decalage_bord_m": 0.4,
+   "emprise_l93": [
+    [
+     915791.5,
+     6247658.3
+    ],
+    [
+     915796.5,
+     6247657.8
+    ],
+    [
+     915801.5,
+     6247656.2
+    ],
+    [
+     915806.0,
+     6247652.6
+    ],
+    [
+     915808.1,
+     6247647.7
+    ],
+    [
+     915809.3,
+     6247642.7
+    ],
+    [
+     915809.4,
+     6247638.0
+    ],
+    [
+     915809.1,
+     6247633.4
+    ],
+    [
+     915808.1,
+     6247628.6
+    ],
+    [
+     915806.3,
+     6247624.3
+    ],
+    [
+     915804.1,
+     6247620.5
+    ],
+    [
+     915802.0,
+     6247617.0
+    ],
+    [
+     915799.7,
+     6247613.4
+    ],
+    [
+     915797.0,
+     6247609.8
+    ],
+    [
+     915794.1,
+     6247606.5
+    ],
+    [
+     915791.3,
+     6247603.5
+    ],
+    [
+     915788.9,
+     6247600.8
+    ],
+    [
+     915786.5,
+     6247597.6
+    ],
+    [
+     915783.6,
+     6247594.1
+    ],
+    [
+     915780.8,
+     6247591.2
+    ],
+    [
+     915778.3,
+     6247588.3
+    ],
+    [
+     915775.9,
+     6247585.1
+    ],
+    [
+     915773.6,
+     6247582.1
+    ],
+    [
+     915771.6,
+     6247578.8
+    ],
+    [
+     915769.6,
+     6247575.4
+    ],
+    [
+     915767.7,
+     6247571.8
+    ]
+   ],
+   "hauteur_m": 0.8,
+   "longueur_m": 102,
+   "profondeur_m": 0.25,
+   "materiau": "béton armé préfabriqué (profil à nervures), éléments blancs plus anciens à l'apex de l'épingle",
+   "couleurs": "beige clair au soleil, brun-gris à l'ombre ; blocs de l'épingle blanc crème",
+   "details": "Hauteur ≈ 0,75-0,85 m ; au sommet de l'épingle (PK -77…-55) la glissière borde le vide extérieur et se compose de blocs blancs jointifs ; ensuite elle sépare la chaussée du talus ; pied à ≈ 0,3-0,5 m de la ligne de rive. Début lu sur PK-0080/PK-0095 (blocs au fond), continuité vue sur PK-0065 à PK+0010 ; fin au-delà du PK +25 non vue.",
+   "captures": [
+    "PK-0095_avant",
+    "PK-0080_avant",
+    "PK-0065_avant",
+    "PK-0050_avant",
+    "PK-0035_avant",
+    "PK-0020_avant",
+    "PK-0005_avant",
+    "PK+0000_avant",
+    "PK+0000_arriere",
+    "PK+0010_avant"
+   ],
+   "confiance": "bonne",
+   "teinte_rvb": {
+    "soleil": [
+     210,
+     196,
+     167
+    ],
+    "soleil_2": [
+     178,
+     162,
+     133
+    ],
+    "ombre": [
+     118,
+     109,
+     85
+    ],
+    "blocs_blancs_soleil": [
+     236,
+     229,
+     215
+    ],
+    "mesure": "médiane des pixels : PK+0000_arriere (dessus au soleil, face à l'ombre), PK-0080 (blocs blancs) ; couleurs Street View, dominante chaude"
+   }
+  },
+  {
+   "genre": "autre",
+   "description": "Petit pont (BD TOPO « Pont », 9,9 m, hauteur sous tablier 2,1 m) sur un ravin au sommet de l'épingle",
+   "cote": "axe",
+   "pk_debut_m": -77,
+   "pk_fin_m": -66,
+   "decalage_bord_m": 0.0,
+   "emprise_l93": [
+    [
+     915791.5,
+     6247654.6
+    ],
+    [
+     915801.4,
+     6247650.7
+    ]
+   ],
+   "hauteur_m": null,
+   "longueur_m": 9.9,
+   "profondeur_m": null,
+   "materiau": "dalle routière sur ouvrage ; parapets : blocs de béton à gauche, maçonnerie à droite",
+   "couleurs": "voir glissière de béton et parapet droit",
+   "details": "L'axe passe sur l'ouvrage (centré, PK -77…-66) ; chaussée plus étroite (≈ 6,6 m) ; pas de vue de dessous (ravin boisé).",
+   "captures": [
+    "PK-0080_avant",
+    "PK-0065_avant"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "mur",
+   "description": "Parapet de maçonnerie clair à l'extrémité droite du petit pont, couvert de lierre (seule l'extrémité éclairée est lisible)",
+   "cote": "droite",
+   "pk_debut_m": -78,
+   "pk_fin_m": -68,
+   "decalage_bord_m": 0.2,
+   "emprise_l93": [
+    [
+     915790.8,
+     6247651.2
+    ],
+    [
+     915794.5,
+     6247650.5
+    ],
+    [
+     915797.4,
+     6247648.6
+    ]
+   ],
+   "hauteur_m": 1.0,
+   "longueur_m": 10,
+   "profondeur_m": 0.3,
+   "materiau": "maçonnerie de pierre enduite ou béton clair, lierre",
+   "couleurs": "gris clair éclairé, vert sombre dans le lierre",
+   "details": "Pilier clair large ≈ 0,3 m, haut ≈ 1 m, au bord droit de la chaussée sous un arbre ; reste du parapet masqué par la végétation. Positionné à ±5 m.",
+   "captures": [
+    "PK-0080_avant"
+   ],
+   "confiance": "faible",
+   "teinte_rvb": {
+    "soleil": [
+     116,
+     124,
+     116
+    ],
+    "ombre": [
+     36,
+     42,
+     34
+    ],
+    "mesure": "médiane des pixels sur PK-0080 (extrémité éclairée ; ombre = lierre)"
+   }
+  },
+  {
+   "genre": "cloture",
+   "description": "Lisse basse en bois sur petits poteaux, bord droit, avec une balise orange",
+   "cote": "droite",
+   "pk_debut_m": -154,
+   "pk_fin_m": -139,
+   "decalage_bord_m": 1.5,
+   "emprise_l93": [
+    [
+     915729.1,
+     6247607.7
+    ],
+    [
+     915732.3,
+     6247608.0
+    ],
+    [
+     915735.8,
+     6247608.5
+    ],
+    [
+     915739.5,
+     6247609.5
+    ],
+    [
+     915742.7,
+     6247610.9
+    ],
+    [
+     915745.5,
+     6247612.2
+    ]
+   ],
+   "hauteur_m": 0.5,
+   "longueur_m": 15,
+   "profondeur_m": 0.1,
+   "materiau": "bois rond, balise plastique",
+   "couleurs": "bois gris-brun, balise orange",
+   "details": "≈ 5 poteaux espacés de 3 m, lisse unique ; s'arrête avant le PK -140 (absente sur PK-0140). Hauteur estimée d'après la chaussée.",
+   "captures": [
+    "PK-0155_avant"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "aire",
+   "description": "Aire de gravier et de terre battue en bord droit, sous de grands pins (le départ s'y fait)",
+   "cote": "droite",
+   "pk_debut_m": -18,
+   "pk_fin_m": 8,
+   "decalage_bord_m": 0.0,
+   "emprise_l93": [
+    [
+     915787.8,
+     6247610.0
+    ],
+    [
+     915786.4,
+     6247608.5
+    ],
+    [
+     915784.9,
+     6247607.0
+    ],
+    [
+     915783.6,
+     6247605.3
+    ],
+    [
+     915782.3,
+     6247603.6
+    ],
+    [
+     915781.1,
+     6247602.1
+    ],
+    [
+     915780.0,
+     6247600.6
+    ],
+    [
+     915778.8,
+     6247599.2
+    ],
+    [
+     915777.4,
+     6247597.8
+    ],
+    [
+     915776.0,
+     6247596.3
+    ],
+    [
+     915774.6,
+     6247594.7
+    ],
+    [
+     915773.3,
+     6247593.1
+    ],
+    [
+     915772.0,
+     6247591.6
+    ],
+    [
+     915770.8,
+     6247590.0
+    ],
+    [
+     915767.2,
+     6247592.8
+    ],
+    [
+     915768.5,
+     6247594.4
+    ],
+    [
+     915769.8,
+     6247596.0
+    ],
+    [
+     915771.2,
+     6247597.6
+    ],
+    [
+     915772.7,
+     6247599.3
+    ],
+    [
+     915774.2,
+     6247600.9
+    ],
+    [
+     915775.4,
+     6247602.2
+    ],
+    [
+     915776.5,
+     6247603.4
+    ],
+    [
+     915777.5,
+     6247604.8
+    ],
+    [
+     915778.7,
+     6247606.3
+    ],
+    [
+     915780.0,
+     6247608.1
+    ],
+    [
+     915781.5,
+     6247609.9
+    ],
+    [
+     915783.1,
+     6247611.6
+    ],
+    [
+     915784.5,
+     6247613.1
+    ]
+   ],
+   "hauteur_m": null,
+   "longueur_m": 26,
+   "profondeur_m": 4.5,
+   "materiau": "gravier calcaire et terre battue, aiguilles de pin",
+   "couleurs": "beige gris, gris foncé à l'ombre",
+   "details": "Bande de 3 à 5 m de large le long de la rive droite ; la ligne de rive blanche s'interrompt ; des pins la surplombent. Limite lue sur l'ortho (±1,5 m) car l'arbre masque le sol ; au-delà du PK +8, accotement de terre jusqu'au PK +20.",
+   "captures": [
+    "PK-0020_avant",
+    "PK-0005_avant",
+    "PK+0000_avant",
+    "PK+0000_droite",
+    "PK+0010_avant"
+   ],
+   "confiance": "moyenne",
+   "teinte_rvb": {
+    "ombre": [
+     100,
+     97,
+     92
+    ],
+    "mesure": "médiane des pixels sur PK+0000_droite (gravier à l'ombre ; au soleil non mesuré)"
+   }
+  },
+  {
+   "genre": "panneau",
+   "description": "Panneau de danger triangulaire sur poteau grêle derrière la glissière (face vers l'aval, vu de dos depuis le sens de la course)",
+   "cote": "gauche",
+   "pk_debut_m": -19,
+   "pk_fin_m": -15,
+   "decalage_bord_m": 1.7,
+   "emprise_l93": [
+    [
+     915793.0,
+     6247603.5
+    ]
+   ],
+   "hauteur_m": 1.8,
+   "longueur_m": 0.7,
+   "profondeur_m": null,
+   "materiau": "acier",
+   "couleurs": "dos gris ; face blanche à bord rouge côté aval",
+   "details": "Symbole non lisible (virage probable) ; lu sur PK-0020 (dos) et PK+0000_arriere (face).",
+   "captures": [
+    "PK-0020_avant",
+    "PK+0000_arriere"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "arbre_remarquable",
+   "description": "Voûte de grands pins d'Alep au-dessus de la chaussée, départ au PK -40",
+   "cote": "droite",
+   "pk_debut_m": -42,
+   "pk_fin_m": 25,
+   "decalage_bord_m": 2.0,
+   "emprise_l93": null,
+   "hauteur_m": 15,
+   "longueur_m": null,
+   "profondeur_m": null,
+   "materiau": "pins d'Alep, chênes verts",
+   "couleurs": "vert sombre",
+   "details": "Troncs penchés vers la chaussée des deux côtés du PK -40 au PK +25 environ ; la voûte masque le soleil et fait des plaques d'ombre dures.",
+   "captures": [
+    "PK-0035_avant",
+    "PK-0020_avant",
+    "PK-0005_avant",
+    "PK+0000_avant",
+    "PK+0000_droite",
+    "PK+0010_avant"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "arbre_remarquable",
+   "description": "Grand pin d'Alep à gros tronc au bord de l'aire de départ",
+   "cote": "droite",
+   "pk_debut_m": 0,
+   "pk_fin_m": 4,
+   "decalage_bord_m": 6.0,
+   "emprise_l93": [
+    [
+     915770.8,
+     6247599.5
+    ]
+   ],
+   "hauteur_m": 16,
+   "longueur_m": null,
+   "profondeur_m": null,
+   "materiau": "pin d'Alep",
+   "couleurs": "écorce brun-gris",
+   "details": "Tronc Ø ≈ 0,5 m à ≈ 6 m du bord, couronne large au-dessus de l'aire ; vu sur PK+0000_droite. Position ±4 m.",
+   "captures": [
+    "PK+0000_droite"
+   ],
+   "confiance": "faible"
+  },
+  {
+   "genre": "autre",
+   "description": "Ligne de départ (PK 0) : aucun marquage de départ, aucun objet particulier visible sur Street View",
+   "cote": "droite",
+   "pk_debut_m": 0,
+   "pk_fin_m": 0,
+   "decalage_bord_m": 0.0,
+   "emprise_l93": [
+    [
+     915778.0,
+     6247594.4
+    ]
+   ],
+   "hauteur_m": 0,
+   "longueur_m": null,
+   "profondeur_m": null,
+   "materiau": "aucun",
+   "couleurs": "aucune",
+   "details": "PK 0 de chaussee_precise.csv = départ officiel (calage_es.json, 915778.9 ; 6247593.6) ; le jour de la course la rubalise et le décor viennent d'ailleurs.",
+   "captures": [
+    "PK+0000_avant",
+    "PK+0000_droite"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "talus",
+   "description": "Talus rocheux taillé en strates de calcaire beige, côté droit, de l'approche à l'arrivée ; ce n'est pas un mur ni un parapet",
+   "cote": "droite",
+   "pk_debut_m": 7870,
+   "pk_fin_m": 8045,
+   "decalage_bord_m": 1.0,
+   "emprise_l93": [
+    [
+     916151.8,
+     6250012.6
+    ],
+    [
+     916145.9,
+     6250011.0
+    ],
+    [
+     916140.1,
+     6250009.5
+    ],
+    [
+     916134.5,
+     6250008.3
+    ],
+    [
+     916128.6,
+     6250007.5
+    ],
+    [
+     916122.8,
+     6250006.7
+    ],
+    [
+     916117.0,
+     6250006.4
+    ],
+    [
+     916110.8,
+     6250005.9
+    ],
+    [
+     916104.8,
+     6250005.2
+    ],
+    [
+     916098.9,
+     6250004.7
+    ],
+    [
+     916092.9,
+     6250004.3
+    ],
+    [
+     916086.3,
+     6250003.1
+    ],
+    [
+     916080.3,
+     6250001.1
+    ],
+    [
+     916074.6,
+     6249998.9
+    ],
+    [
+     916069.1,
+     6249996.9
+    ],
+    [
+     916063.3,
+     6249994.9
+    ],
+    [
+     916057.6,
+     6249992.7
+    ],
+    [
+     916051.7,
+     6249990.5
+    ],
+    [
+     916045.9,
+     6249987.2
+    ],
+    [
+     916041.1,
+     6249983.7
+    ],
+    [
+     916035.9,
+     6249979.5
+    ],
+    [
+     916031.6,
+     6249974.6
+    ],
+    [
+     916028.1,
+     6249970.0
+    ],
+    [
+     916024.3,
+     6249966.8
+    ],
+    [
+     916019.6,
+     6249964.1
+    ],
+    [
+     916014.6,
+     6249962.2
+    ],
+    [
+     916009.3,
+     6249960.8
+    ],
+    [
+     916003.7,
+     6249959.9
+    ],
+    [
+     915997.8,
+     6249959.2
+    ],
+    [
+     915991.9,
+     6249958.8
+    ]
+   ],
+   "hauteur_m": 3.0,
+   "longueur_m": 175,
+   "profondeur_m": null,
+   "materiau": "calcaire stratifié beige-blanc, garrigue et pins au sommet",
+   "couleurs": "blanc crème à beige jaune au soleil",
+   "details": "Hauteur 2 à 4 m, plus haute vers l'arrivée (PK 7955…8000, ≈ 4 m), plus basse après l'accès de gauche (PK 8025…8045, 1,5-2 m) ; pied à 0,5-1,5 m de la ligne de rive (petit fossé). Début lu sur PK+7862 (le talus commence à quelques mètres devant la caméra, avant n'est pas vu).",
+   "captures": [
+    "PK+7862_avant",
+    "PK+7882_avant",
+    "PK+7902_avant",
+    "PK+7922_avant",
+    "PK+7942_avant",
+    "PK+7962_avant",
+    "PK+7962_droite",
+    "PK+7977_droite",
+    "PK+7982_avant",
+    "PK+8002_avant"
+   ],
+   "confiance": "bonne",
+   "teinte_rvb": {
+    "soleil": [
+     188,
+     163,
+     128
+    ],
+    "soleil_2": [
+     200,
+     183,
+     154
+    ],
+    "soleil_3": [
+     220,
+     208,
+     187
+    ],
+    "ombre": null,
+    "mesure": "médiane des pixels sur PK+7942, PK+7882 et PK+7962_droite ; roche à l'ombre non mesurée (pas de plage nette)"
+   }
+  },
+  {
+   "genre": "mur",
+   "description": "Parapet de maçonnerie de moellons à chaperon béton, bord extérieur gauche, dans la courbe d'arrivée ; se termine à l'accès de gauche",
+   "cote": "gauche",
+   "pk_debut_m": 7938,
+   "pk_fin_m": 8010,
+   "decalage_bord_m": 0.3,
+   "emprise_l93": [
+    [
+     916086.4,
+     6249996.8
+    ],
+    [
+     916082.7,
+     6249995.6
+    ],
+    [
+     916079.0,
+     6249994.3
+    ],
+    [
+     916075.2,
+     6249992.9
+    ],
+    [
+     916071.3,
+     6249991.6
+    ],
+    [
+     916067.5,
+     6249990.4
+    ],
+    [
+     916063.8,
+     6249989.2
+    ],
+    [
+     916060.1,
+     6249987.7
+    ],
+    [
+     916056.3,
+     6249986.3
+    ],
+    [
+     916053.0,
+     6249984.8
+    ],
+    [
+     916049.7,
+     6249982.8
+    ],
+    [
+     916046.9,
+     6249980.3
+    ],
+    [
+     916043.9,
+     6249977.8
+    ],
+    [
+     916041.1,
+     6249975.3
+    ],
+    [
+     916038.7,
+     6249972.5
+    ],
+    [
+     916036.4,
+     6249969.4
+    ],
+    [
+     916034.1,
+     6249966.1
+    ],
+    [
+     916031.0,
+     6249962.7
+    ],
+    [
+     916027.5,
+     6249959.9
+    ]
+   ],
+   "hauteur_m": 0.7,
+   "longueur_m": 72,
+   "profondeur_m": 0.35,
+   "materiau": "maçonnerie de moellons ou béton projeté à chaperon plat",
+   "couleurs": "beige crème, chaperon blanc cassé ; face à l'ombre grise",
+   "details": "Hauteur ≈ 0,6-0,8 m côté route (> 1 m côté vide), épaisseur ≈ 0,3-0,4 m ; protège un vide sur la vallée ; il se termine vers le PK 8010, au début de l'aire de gravier de gauche ; face de la fin couverte de graffitis. Début lu sur PK+7902/7922 (apparaît devant la caméra), fin sur PK+7982 ; PK à ±5 m.",
+   "captures": [
+    "PK+7902_avant",
+    "PK+7922_avant",
+    "PK+7942_avant",
+    "PK+7962_avant",
+    "PK+7962_arriere",
+    "PK+7976_avant",
+    "PK+7982_avant",
+    "PK+7991_gauche"
+   ],
+   "confiance": "bonne",
+   "teinte_rvb": {
+    "soleil": [
+     193,
+     182,
+     159
+    ],
+    "chaperon_soleil": [
+     239,
+     234,
+     224
+    ],
+    "ombre": [
+     100,
+     93,
+     87
+    ],
+    "mur_graffitis_chaperon": [
+     238,
+     233,
+     215
+    ],
+    "mur_graffitis_face": [
+     185,
+     173,
+     147
+    ],
+    "mesure": "médiane des pixels : PK+7962_arriere (face au soleil, ombre, chaperon), PK+7991_gauche (extrémité à graffitis)"
+   }
+  },
+  {
+   "genre": "aire",
+   "description": "Entrée de la piste vers le parking du col (gauche) : aire de gravier gris-beige et début de piste empierrée",
+   "cote": "gauche",
+   "pk_debut_m": 8008,
+   "pk_fin_m": 8030,
+   "decalage_bord_m": 0.0,
+   "emprise_l93": [
+    [
+     916020,
+     6249957
+    ],
+    [
+     916031,
+     6249961
+    ],
+    [
+     916031,
+     6249955
+    ],
+    [
+     916030,
+     6249947
+    ],
+    [
+     916029,
+     6249938
+    ],
+    [
+     916022,
+     6249938
+    ],
+    [
+     916021,
+     6249947
+    ],
+    [
+     916020,
+     6249955
+    ]
+   ],
+   "hauteur_m": null,
+   "longueur_m": 22,
+   "profondeur_m": 8,
+   "materiau": "gravier et terre compactés, rangée de blocs calcaires en bordure",
+   "couleurs": "beige gris",
+   "details": "Piste de 6 à 7 m de large qui part vers le sud-est en descendant vers le parking ; apron triangulaire au débouché ; blocs alignés en bordure (≈ 0,5 m). Polygone lu sur l'ortho (±2 m). Une voiture garée sur l'ortho est transitoire.",
+   "captures": [
+    "PK+7982_avant",
+    "PK+7991_gauche",
+    "PK+8002_avant"
+   ],
+   "confiance": "moyenne",
+   "teinte_rvb": {
+    "soleil": [
+     202,
+     189,
+     164
+    ],
+    "mesure": "médiane des pixels sur PK+7991_gauche (gravier au soleil)"
+   }
+  },
+  {
+   "genre": "parking",
+   "description": "Parking du Col de l'Espigoulier (BD TOPO, localisation fictive de 5 m ; surface lue sur l'ortho), à l'écart de la route",
+   "cote": "gauche",
+   "pk_debut_m": 8020,
+   "pk_fin_m": 8040,
+   "decalage_bord_m": 55,
+   "emprise_l93": [
+    [
+     916000,
+     6249897
+    ],
+    [
+     916010,
+     6249903
+    ],
+    [
+     916018,
+     6249905
+    ],
+    [
+     916024,
+     6249898
+    ],
+    [
+     916026,
+     6249888
+    ],
+    [
+     916020,
+     6249884
+    ],
+    [
+     916010,
+     6249880
+    ],
+    [
+     915996,
+     6249880
+    ],
+    [
+     915993,
+     6249886
+    ],
+    [
+     915998,
+     6249892
+    ]
+   ],
+   "hauteur_m": null,
+   "longueur_m": 33,
+   "profondeur_m": 25,
+   "materiau": "gravier et terre",
+   "couleurs": "beige gris",
+   "details": "À 55-65 m de l'axe, par la piste qui descend vers le sud ; quatre véhicules sur l'ortho (transitoires) ; hors de l'emprise de course, à ne figurer que pour l'arrière-plan. Surface non vue depuis la route (seule la piste est visible).",
+   "captures": [
+    "PK+7991_gauche"
+   ],
+   "confiance": "faible"
+  },
+  {
+   "genre": "autre",
+   "description": "Départ d'un sentier qui monte dans la garrigue depuis le talus droit",
+   "cote": "droite",
+   "pk_debut_m": 8020,
+   "pk_fin_m": 8026,
+   "decalage_bord_m": 1.0,
+   "emprise_l93": [
+    [
+     916012.2,
+     6249963.6
+    ]
+   ],
+   "hauteur_m": 0,
+   "longueur_m": 5,
+   "profondeur_m": 1.0,
+   "materiau": "terre et pierres",
+   "couleurs": "blanc crème",
+   "details": "Cicatrice claire sur le talus bas ; BD TOPO : sentier au PK 8002 (échelle officielle).",
+   "captures": [
+    "PK+8002_droite"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "talus",
+   "description": "Talus bas de pierres claires herbeux, côté droit, après l'accès de gauche",
+   "cote": "droite",
+   "pk_debut_m": 8045,
+   "pk_fin_m": 8100,
+   "decalage_bord_m": 1.0,
+   "emprise_l93": [
+    [
+     915991.9,
+     6249958.8
+    ],
+    [
+     915985.6,
+     6249958.3
+    ],
+    [
+     915979.5,
+     6249957.8
+    ],
+    [
+     915973.5,
+     6249957.5
+    ],
+    [
+     915967.7,
+     6249957.5
+    ],
+    [
+     915961.7,
+     6249957.7
+    ],
+    [
+     915955.6,
+     6249958.1
+    ],
+    [
+     915949.8,
+     6249958.7
+    ],
+    [
+     915943.9,
+     6249959.7
+    ],
+    [
+     915938.1,
+     6249961.1
+    ]
+   ],
+   "hauteur_m": 1.2,
+   "longueur_m": 55,
+   "profondeur_m": null,
+   "materiau": "pierres calcaires claires en strates ; peut-être un soutènement de pierre sèche",
+   "couleurs": "beige clair",
+   "details": "Hauteur 1 à 1,5 m, herbeux en haut ; l'aspect évoque un soutènement bas de pierres, non tranché ; ce n'est pas un parapet.",
+   "captures": [
+    "PK+8022_avant",
+    "PK+8042_avant",
+    "PK+8062_avant"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "arbre_remarquable",
+   "description": "Grand pin d'Alep penché au sommet du talus droit, avant la courbe d'arrivée",
+   "cote": "droite",
+   "pk_debut_m": 7926,
+   "pk_fin_m": 7932,
+   "decalage_bord_m": 4.0,
+   "emprise_l93": [
+    [
+     916094.1,
+     6250007.4
+    ]
+   ],
+   "hauteur_m": 11,
+   "longueur_m": null,
+   "profondeur_m": null,
+   "materiau": "pin d'Alep",
+   "couleurs": "vert sombre, écorce rousse",
+   "details": "Vu sur PK+7902 à ≈ 10 m ; dépasse de la garrigue ; sert de repère.",
+   "captures": [
+    "PK+7902_avant",
+    "PK+7922_avant"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "arbre_remarquable",
+   "description": "Grand pin d'Alep au sommet du talus droit à l'entrée du virage d'arrivée",
+   "cote": "droite",
+   "pk_debut_m": 7964,
+   "pk_fin_m": 7972,
+   "decalage_bord_m": 3.5,
+   "emprise_l93": [
+    [
+     916055.4,
+     6249994.6
+    ]
+   ],
+   "hauteur_m": 12,
+   "longueur_m": null,
+   "profondeur_m": null,
+   "materiau": "pin d'Alep",
+   "couleurs": "vert, tronc brun",
+   "details": "Vu sur PK+7942 (à ≈ 8 m) et PK+7962_arriere (à droite du talus) ; position ±5 m.",
+   "captures": [
+    "PK+7942_avant",
+    "PK+7962_arriere"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "autre",
+   "description": "Aiguille rocheuse sur la crête (repère lointain)",
+   "cote": "droite",
+   "pk_debut_m": 7981,
+   "pk_fin_m": 7981,
+   "decalage_bord_m": 150,
+   "emprise_l93": null,
+   "hauteur_m": 20,
+   "longueur_m": null,
+   "profondeur_m": null,
+   "materiau": "calcaire",
+   "couleurs": "beige",
+   "details": "Vue depuis le PK csv 7981 au cap 57° ; distance inconnue (≥ 150 m) ; à ne poser que dans le décor lointain.",
+   "captures": [
+    "PK+7962_arriere"
+   ],
+   "confiance": "faible"
+  },
+  {
+   "genre": "autre",
+   "description": "Ligne d'arrivée : PK officiel 7 962 = PK 7 981,1 sur chaussee_precise.csv ; aucun marquage ni objet visible sur Street View",
+   "cote": "droite",
+   "pk_debut_m": 7981.1,
+   "pk_fin_m": 7981.1,
+   "decalage_bord_m": 0.0,
+   "emprise_l93": [
+    [
+     916045.7,
+     6249982.9
+    ]
+   ],
+   "hauteur_m": 0,
+   "longueur_m": null,
+   "profondeur_m": null,
+   "materiau": "aucun",
+   "couleurs": "aucune",
+   "details": "Le projet mesure 7 981,2 m entre les lignes de chaussee_precise.csv, contre 7 962 m officiels : tous les PK de ce fichier sont sur l'échelle de chaussee_precise.csv ; les PK de l'index Street View sont sur l'échelle officielle.",
+   "captures": [
+    "PK+7962_avant",
+    "PK+7962_droite",
+    "PK+7962_arriere",
+    "PK+7962_gauche"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "talus",
+   "description": "Talus rocheux taillé en strates de calcaire, côté droit, au point stop",
+   "cote": "droite",
+   "pk_debut_m": 8335,
+   "pk_fin_m": 8400,
+   "decalage_bord_m": 1.0,
+   "emprise_l93": [
+    [
+     915756.4,
+     6250058.3
+    ],
+    [
+     915755.6,
+     6250064.5
+    ],
+    [
+     915755.2,
+     6250070.9
+    ],
+    [
+     915754.9,
+     6250077.4
+    ],
+    [
+     915754.4,
+     6250084.0
+    ],
+    [
+     915753.6,
+     6250090.5
+    ],
+    [
+     915752.8,
+     6250096.9
+    ],
+    [
+     915752.2,
+     6250103.2
+    ],
+    [
+     915751.9,
+     6250109.7
+    ],
+    [
+     915751.6,
+     6250116.1
+    ],
+    [
+     915751.6,
+     6250122.3
+    ]
+   ],
+   "hauteur_m": 2.5,
+   "longueur_m": 65,
+   "profondeur_m": null,
+   "materiau": "calcaire stratifié beige-gris, garrigue",
+   "couleurs": "beige gris, clair au soleil",
+   "details": "Hauteur 2 à 3 m ; ce n'est pas un parapet ; limites mal définies (vues à distance).",
+   "captures": [
+    "PK+8338_avant",
+    "PK+8362_avant"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "mur",
+   "description": "Petit parapet bas clair à gauche, devant le point stop",
+   "cote": "gauche",
+   "pk_debut_m": 8358,
+   "pk_fin_m": 8400,
+   "decalage_bord_m": 0.3,
+   "emprise_l93": [
+    [
+     915747.8,
+     6250080.3
+    ],
+    [
+     915747.4,
+     6250084.5
+    ],
+    [
+     915746.9,
+     6250088.6
+    ],
+    [
+     915746.5,
+     6250092.8
+    ],
+    [
+     915746.1,
+     6250097.0
+    ],
+    [
+     915745.8,
+     6250101.3
+    ],
+    [
+     915745.6,
+     6250105.6
+    ],
+    [
+     915745.4,
+     6250109.8
+    ],
+    [
+     915745.3,
+     6250114.0
+    ],
+    [
+     915745.1,
+     6250118.3
+    ],
+    [
+     915745.2,
+     6250122.6
+    ]
+   ],
+   "hauteur_m": 0.7,
+   "longueur_m": 42,
+   "profondeur_m": 0.3,
+   "materiau": "béton ou maçonnerie à chaperon",
+   "couleurs": "beige clair",
+   "details": "Vu à ≈ 20-25 m de la caméra sur deux images ; début au PK ≈ 8358, fin non vue ; composition non tranchée ; à l'identique du parapet de l'arrivée.",
+   "captures": [
+    "PK+8338_avant",
+    "PK+8362_avant"
+   ],
+   "confiance": "faible"
+  },
+  {
+   "genre": "autre",
+   "description": "Point stop : PK officiel 8 362 = PK 8 383,6 sur chaussee_precise.csv ; aucun marquage visible sur Street View",
+   "cote": "droite",
+   "pk_debut_m": 8383.6,
+   "pk_fin_m": 8383.6,
+   "decalage_bord_m": 0.0,
+   "emprise_l93": [
+    [
+     915748.5,
+     6250106.1
+    ]
+   ],
+   "hauteur_m": 0,
+   "longueur_m": null,
+   "profondeur_m": null,
+   "materiau": "aucun",
+   "couleurs": "aucune",
+   "details": "Point visé par l'index (PK 8 362) projeté sur chaussee_precise.csv : 8 383,6 ; la caméra est à 3,8 m.",
+   "captures": [
+    "PK+8362_avant"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "mur",
+   "description": "Muret de maçonnerie bas, chaperon plat, le long du bord extérieur de l'épingle",
+   "cote": "droite",
+   "pk_debut_m": 292,
+   "pk_fin_m": 304,
+   "decalage_bord_m": 0.4,
+   "emprise_l93": [
+    [
+     915686.2,
+     6247321.7
+    ],
+    [
+     915689.3,
+     6247318.7
+    ],
+    [
+     915693.2,
+     6247316.7
+    ],
+    [
+     915697.1,
+     6247315.9
+    ],
+    [
+     915700.8,
+     6247315.7
+    ]
+   ],
+   "hauteur_m": 0.6,
+   "longueur_m": 12,
+   "profondeur_m": 0.3,
+   "materiau": "moellons maçonnés, chaperon",
+   "couleurs": "gris-beige",
+   "details": "Parapet bas (< 0,7 m) devant un fossé herbeux ; vu à ≈ 6 m ; PK ±4 m.",
+   "captures": [
+    "PK+0296_droite"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "barriere",
+   "description": "Barrière de piste DFCI : tubes noirs, plaque jaune et disque rouge d'interdiction",
+   "cote": "gauche",
+   "pk_debut_m": 1028,
+   "pk_fin_m": 1033,
+   "decalage_bord_m": 3.0,
+   "emprise_l93": [
+    [
+     915950.5,
+     6247966.3
+    ]
+   ],
+   "hauteur_m": 1.1,
+   "longueur_m": 4.5,
+   "profondeur_m": 0.2,
+   "materiau": "acier",
+   "couleurs": "noir, plaque jaune, disque rouge",
+   "details": "Ferme un chemin herbeux à ≈ 3 m de la rive (rubalise sans objet) ; position tirée d'un seul cap et d'une distance estimée (±4 m) ; champ de l'image supposé 90°.",
+   "captures": [
+    "PK+1022_gauche"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "aire",
+   "description": "Grande aire de gravier blanc à l'extérieur de l'épingle, débouché de la route empierrée SB 102",
+   "cote": "gauche",
+   "pk_debut_m": 1195,
+   "pk_fin_m": 1215,
+   "decalage_bord_m": 0.0,
+   "emprise_l93": [
+    [
+     915971.5,
+     6248124
+    ],
+    [
+     915972,
+     6248132
+    ],
+    [
+     915975,
+     6248138
+    ],
+    [
+     915979,
+     6248144
+    ],
+    [
+     915980.5,
+     6248150
+    ],
+    [
+     915984,
+     6248150
+    ],
+    [
+     915984.5,
+     6248142
+    ],
+    [
+     915988,
+     6248136
+    ],
+    [
+     915990,
+     6248131
+    ],
+    [
+     915986,
+     6248130
+    ],
+    [
+     915982,
+     6248130.5
+    ],
+    [
+     915977,
+     6248129
+    ],
+    [
+     915973,
+     6248125
+    ]
+   ],
+   "hauteur_m": null,
+   "longueur_m": 25,
+   "profondeur_m": 20,
+   "materiau": "gravier calcaire blanc compacté",
+   "couleurs": "blanc",
+   "details": "≈ 400 m² puis la piste (8-10 m de large) continue vers le nord ; panneaux jaunes sur poteaux au fond ; une voiture garée sur la capture est transitoire. Polygone lu sur l'ortho (±2 m).",
+   "captures": [
+    "PK+1201_gauche"
+   ],
+   "confiance": "moyenne",
+   "teinte_rvb": {
+    "soleil": [
+     225,
+     223,
+     216
+    ],
+    "mesure": "médiane des pixels sur PK+1201_gauche"
+   }
+  },
+  {
+   "genre": "aire",
+   "description": "Aire de gravier à l'extérieur du lacet, départ de la route empierrée HC 285",
+   "cote": "droite",
+   "pk_debut_m": 1296,
+   "pk_fin_m": 1325,
+   "decalage_bord_m": 0.0,
+   "emprise_l93": [
+    [
+     916000,
+     6248038
+    ],
+    [
+     915998,
+     6248031
+    ],
+    [
+     916000,
+     6248025
+    ],
+    [
+     916005,
+     6248020
+    ],
+    [
+     916009,
+     6248014
+    ],
+    [
+     916012,
+     6248010
+    ],
+    [
+     916016,
+     6248010
+    ],
+    [
+     916016,
+     6248018
+    ],
+    [
+     916013,
+     6248024
+    ],
+    [
+     916014,
+     6248028
+    ],
+    [
+     916019,
+     6248030
+    ],
+    [
+     916027,
+     6248033
+    ],
+    [
+     916033,
+     6248036
+    ],
+    [
+     916026,
+     6248034
+    ],
+    [
+     916016,
+     6248033
+    ],
+    [
+     916007,
+     6248035
+    ]
+   ],
+   "hauteur_m": null,
+   "longueur_m": 30,
+   "profondeur_m": 10,
+   "materiau": "gravier et terre",
+   "couleurs": "beige clair",
+   "details": "Elle borde le lacet puis la piste (≈ 6 m) descend vers le sud ; petit panneau jaune au fond. Polygone lu sur l'ortho (±2 m).",
+   "captures": [
+    "PK+1303_droite"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "aire",
+   "description": "Aire de gravier élargie à l'extérieur du lacet",
+   "cote": "droite",
+   "pk_debut_m": 2022,
+   "pk_fin_m": 2040,
+   "decalage_bord_m": 0.0,
+   "emprise_l93": [
+    [
+     916467,
+     6248415
+    ],
+    [
+     916474,
+     6248413
+    ],
+    [
+     916481,
+     6248411
+    ],
+    [
+     916485,
+     6248412
+    ],
+    [
+     916488,
+     6248420
+    ],
+    [
+     916490,
+     6248430
+    ],
+    [
+     916489,
+     6248438
+    ],
+    [
+     916487,
+     6248436
+    ],
+    [
+     916484,
+     6248427
+    ],
+    [
+     916480,
+     6248421
+    ],
+    [
+     916473,
+     6248418
+    ]
+   ],
+   "hauteur_m": null,
+   "longueur_m": 28,
+   "profondeur_m": 6,
+   "materiau": "gravier calcaire",
+   "couleurs": "gris beige",
+   "details": "Quelques blocs calcaires en bordure ; polygone lu sur l'ortho (±2 m).",
+   "captures": [
+    "PK+2025_droite"
+   ],
+   "confiance": "moyenne",
+   "teinte_rvb": {
+    "soleil": [
+     207,
+     198,
+     183
+    ],
+    "mesure": "médiane des pixels sur PK+2025_droite"
+   }
+  },
+  {
+   "genre": "mur",
+   "description": "Muret de moellons maçonnés à chaperon le long du bord extérieur d'une courbe",
+   "cote": "droite",
+   "pk_debut_m": 2246,
+   "pk_fin_m": 2264,
+   "decalage_bord_m": 0.6,
+   "emprise_l93": [
+    [
+     916620.1,
+     6248576.0
+    ],
+    [
+     916622.4,
+     6248578.9
+    ],
+    [
+     916624.3,
+     6248582.1
+    ],
+    [
+     916625.6,
+     6248585.3
+    ],
+    [
+     916626.5,
+     6248588.5
+    ],
+    [
+     916627.2,
+     6248591.9
+    ],
+    [
+     916627.5,
+     6248595.4
+    ]
+   ],
+   "hauteur_m": 0.7,
+   "longueur_m": 18,
+   "profondeur_m": 0.3,
+   "materiau": "moellons maçonnés, chaperon plat",
+   "couleurs": "gris-beige",
+   "details": "Parapet bas de 0,6 à 0,8 m en bord de vallée ; vu à ≈ 5 m ; PK ±4 m ; à l'identique du parapet d'arrivée.",
+   "captures": [
+    "PK+2246_droite"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "barriere",
+   "description": "Barrière de bois à lisses (chemin HC 284), petit disque rouge d'interdiction",
+   "cote": "droite",
+   "pk_debut_m": 5205,
+   "pk_fin_m": 5212,
+   "decalage_bord_m": 5.0,
+   "emprise_l93": [
+    [
+     916558.8,
+     6249640.7
+    ]
+   ],
+   "hauteur_m": 1.0,
+   "longueur_m": 3.5,
+   "profondeur_m": 0.1,
+   "materiau": "bois",
+   "couleurs": "bois brun, disque rouge",
+   "details": "Ferme le débouché d'un chemin ; position tirée d'un seul cap et d'une distance estimée (±4 m).",
+   "captures": [
+    "PK+5189_droite"
+   ],
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "aire",
+   "description": "Élargissement gravillonné où l'on gare à l'extérieur de la courbe (stationnement informel)",
+   "cote": "droite",
+   "pk_debut_m": 6470,
+   "pk_fin_m": 6492,
+   "decalage_bord_m": 0.0,
+   "emprise_l93": [
+    [
+     916852,
+     6249611
+    ],
+    [
+     916858,
+     6249614
+    ],
+    [
+     916866,
+     6249618
+    ],
+    [
+     916870,
+     6249616
+    ],
+    [
+     916868,
+     6249610
+    ],
+    [
+     916860,
+     6249606
+    ],
+    [
+     916852,
+     6249606
+    ]
+   ],
+   "hauteur_m": null,
+   "longueur_m": 18,
+   "profondeur_m": 6,
+   "materiau": "gravier et terre",
+   "couleurs": "beige gris",
+   "details": "Voitures garées sur l'ortho et sur Street View (transitoires) ; limites ±3 m.",
+   "captures": [
+    "PK+6388_droite",
+    "PK+6462_gauche"
+   ],
+   "confiance": "faible"
+  }
+ ],
+ "sol": [
+  {
+   "pk_debut_m": -165,
+   "pk_fin_m": -92,
+   "cote": "gauche",
+   "nature": "fossé étroit de terre et de pierres en pied du talus rocheux",
+   "largeur_m": 0.8
+  },
+  {
+   "pk_debut_m": -165,
+   "pk_fin_m": -140,
+   "cote": "droite",
+   "nature": "terre brune et feuilles sous la lisse basse",
+   "largeur_m": 1.5
+  },
+  {
+   "pk_debut_m": -140,
+   "pk_fin_m": -92,
+   "cote": "droite",
+   "nature": "accotement de terre brune, puis herbe sèche et sous-bois",
+   "largeur_m": 1.5
+  },
+  {
+   "pk_debut_m": -92,
+   "pk_fin_m": -77,
+   "cote": "droite",
+   "nature": "herbe et fossé feuillu devant le talus boisé",
+   "largeur_m": 2.0
+  },
+  {
+   "pk_debut_m": -77,
+   "pk_fin_m": -55,
+   "cote": "gauche",
+   "nature": "enrobé de la chaussée jusqu'à la glissière de béton (pas d'accotement)",
+   "largeur_m": 0.3
+  },
+  {
+   "pk_debut_m": -77,
+   "pk_fin_m": -55,
+   "cote": "droite",
+   "nature": "herbe, fossé et terre sous les arbres (intérieur de l'épingle)",
+   "largeur_m": 3.0
+  },
+  {
+   "pk_debut_m": -55,
+   "pk_fin_m": -20,
+   "cote": "droite",
+   "nature": "herbe verte et terre, accotement herbeux le long de la route",
+   "largeur_m": 3.0
+  },
+  {
+   "pk_debut_m": -55,
+   "pk_fin_m": 25,
+   "cote": "gauche",
+   "nature": "enrobé jusqu'au pied de la glissière de béton (0,3-0,5 m)",
+   "largeur_m": 0.4
+  },
+  {
+   "pk_debut_m": -18,
+   "pk_fin_m": 8,
+   "cote": "droite",
+   "nature": "gravier calcaire et terre battue (aire de départ), à l'ombre des pins",
+   "largeur_m": 4.5
+  },
+  {
+   "pk_debut_m": 8,
+   "pk_fin_m": 25,
+   "cote": "droite",
+   "nature": "terre et aiguilles de pin, accotement étroit",
+   "largeur_m": 2.0
+  },
+  {
+   "pk_debut_m": 7870,
+   "pk_fin_m": 7938,
+   "cote": "gauche",
+   "nature": "accotement de terre sèche et cailloux, garrigue basse, vide sur la vallée (sans barrière)",
+   "largeur_m": 1.5
+  },
+  {
+   "pk_debut_m": 7938,
+   "pk_fin_m": 8010,
+   "cote": "gauche",
+   "nature": "enrobé jusqu'au parapet de maçonnerie (0,3-0,5 m)",
+   "largeur_m": 0.4
+  },
+  {
+   "pk_debut_m": 8008,
+   "pk_fin_m": 8030,
+   "cote": "gauche",
+   "nature": "gravier et terre compactés (entrée de la piste du parking)",
+   "largeur_m": 8.0
+  },
+  {
+   "pk_debut_m": 8030,
+   "pk_fin_m": 8110,
+   "cote": "gauche",
+   "nature": "accotement de terre sèche et cailloux, garrigue et cèdres, sans barrière",
+   "largeur_m": 1.5
+  },
+  {
+   "pk_debut_m": 7870,
+   "pk_fin_m": 8045,
+   "cote": "droite",
+   "nature": "fossé étroit de terre et de cailloux en pied du talus rocheux",
+   "largeur_m": 1.0
+  },
+  {
+   "pk_debut_m": 8045,
+   "pk_fin_m": 8110,
+   "cote": "droite",
+   "nature": "bande d'herbe sèche et de cailloux au pied du talus bas",
+   "largeur_m": 1.0
+  },
+  {
+   "pk_debut_m": 8335,
+   "pk_fin_m": 8358,
+   "cote": "gauche",
+   "nature": "accotement de terre sèche et cailloux, vide sur la vallée (sans barrière)",
+   "largeur_m": 1.5
+  },
+  {
+   "pk_debut_m": 8358,
+   "pk_fin_m": 8400,
+   "cote": "gauche",
+   "nature": "enrobé jusqu'au parapet bas (0,3-0,5 m)",
+   "largeur_m": 0.4
+  },
+  {
+   "pk_debut_m": 8335,
+   "pk_fin_m": 8400,
+   "cote": "droite",
+   "nature": "fossé étroit de terre et de cailloux en pied du talus rocheux",
+   "largeur_m": 1.0
+  },
+  {
+   "pk_debut_m": 290,
+   "pk_fin_m": 306,
+   "cote": "droite",
+   "nature": "enrobé gravillonné jusqu'au muret ; fossé herbeux derrière",
+   "largeur_m": 0.5
+  },
+  {
+   "pk_debut_m": 1195,
+   "pk_fin_m": 1215,
+   "cote": "gauche",
+   "nature": "gravier blanc (aire SB 102)",
+   "largeur_m": 20.0
+  },
+  {
+   "pk_debut_m": 1296,
+   "pk_fin_m": 1325,
+   "cote": "droite",
+   "nature": "gravier et terre (aire HC 285)",
+   "largeur_m": 10.0
+  },
+  {
+   "pk_debut_m": 2022,
+   "pk_fin_m": 2040,
+   "cote": "droite",
+   "nature": "gravier gris-beige (aire élargie)",
+   "largeur_m": 6.0
+  }
+ ],
+ "chaussee": {
+  "largeur_m": 6.4,
+  "marquage": "Lignes de rive blanches continues des deux côtés, interrompues aux accès (bouche du parking PK -68…-52, aires de droite PK -32…-12 et -3…+12) ; ligne axiale continue du carrefour jusqu'au virage du parking (PK ≈ -65), puis discontinue à tirets longs ; flèche de rabattement dans la voie de droite vers le PK -55 ; petit repère jaune-vert peint au bout de la rive droite au PK ≈ 0 (départ). Le « D3D » posé sur la chaussée dans les captures est une étiquette de Google, pas une peinture.",
+  "remarques": "Largeur lue dans chaussee_precise.csv : 5,8-6,5 m du PK -170 au PK -80 (5,3 m au PK -120, valeur douteuse du tracé à la main), élargissement à 7,3-8,4 m dans le virage du parking (PK -70…-55), 6,4-6,9 m du PK -40 au départ. Enrobé gris clair usé, quelques reprises ; départ de la D3D en Y avec îlot et bretelle sur la D3 (PK -170…-145). Les positions de la caméra Google tombent à ≈ 2 m à gauche de l'axe dessiné du PK -40 au départ : soit la voiture roulait près de la rive gauche, soit l'axe de la zone d'approche est décalé ; les décalages latéraux de l'inventaire sont à ±2-3 m."
+ },
+ "a_verifier": [
+  "Échelles de PK : l'index Street View est sur l'échelle officielle (arrivée 7 962), chaussee_precise.csv est plus longue (7 981,2 m entre les lignes). Tous les pk_debut_m, pk_fin_m et pk_m de ce fichier, ainsi que pk_csv_camera_m des captures, sont sur chaussee_precise.csv ; position_pk_m des captures reste celui de l'index. Écart entre la caméra projetée et l'index : de -6 à +3 m dans l'approche et au départ, ≈ +10 m vers le PK 3 000, de +16 à +22 m de 5 000 à 8 400 (arrivée : PK 7 962 officiel = 7 981,1 ; stop : 8 362 officiel = 8 383,6).",
+  "Largeur et centrage de la chaussée au départ : chaussee_precise.csv donne 8,4-9,5 m entre les bords du PK -60 au PK +20 (axe d'approche tracé à la main) alors que l'asphalte visible fait ≈ 6,5 m. Les emprises du départ sont posées sur un bord visible à 3,3 m de l'axe décalé de -0,6 m (déduit des positions caméra) ; decalage_bord_m est mesuré depuis ce bord visible ; ±1,5 m.",
+  "Axe d'approche avant le PK -60 : la caméra tombe de 0,1 à 2 m de l'axe, d'un côté ou de l'autre ; les décalages latéraux des objets du PK -165 au PK -60 sont à ±2-3 m.",
+  "Nature de la glissière de gauche au départ : béton préfabriqué à nervures (PK-0020, PK+0000_arriere) mais bois-métal possible vu de loin ; extrémités (PK -77 et au-delà du PK +25) non vues ; hauteur ≈ 0,8 m estimée.",
+  "Petit pont du PK -77…-66 (BD TOPO, 9,9 m, 2,1 m sous tablier) : parapet gauche en blocs de béton (lu), parapet droit en maçonnerie caché par le lierre ; aucun relevé de dessous ; confiance faible pour le droit.",
+  "Hauteurs des talus rocheux : estimées d'après la largeur de chaussée (5-6 m) ; ils ne sont pas des parapets et ne doivent pas être modélisés comme tels.",
+  "Panneau de danger du PK -17 (face vers l'aval) : symbole illisible ; non indispensable.",
+  "Lisse de bois à droite du PK -154 au PK -139 : lue sur une seule image, 5 poteaux ; hauteur ≈ 0,5 m.",
+  "Aire de départ (droite, PK -18…+8) : limites lues sur l'ortho à l'ombre des pins, ±1,5 m ; à gauche de l'ortho la couture n'est pas visible ; au-delà du PK +20 un élargissement revêtu (≈ 7 × 6 m, PK ≈ +28…+35) apparaît sur l'ortho à droite, non vu sur Street View.",
+  "Parapet de gauche à l'arrivée : début (PK 7 938) et fin (PK 8 010) à ±5 m ; seule la face à graffitis de la fin est lisible de près ; matière (moellons enduits ou béton) non tranchée ; chaperon blanc cassé ; hauteur 0,6-0,8 m estimée.",
+  "Talus droit PK 8 045…8 100 (pierres claires, 1-1,5 m) : soutènement de pierre sèche ou talus rocheux ? non tranché.",
+  "Parking du Col de l'Espigoulier : emprise BD TOPO fictive (5 × 5 m), surface lue sur l'ortho à 55-65 m de la route ; véhicules sur l'ortho et Street View transitoires ; structure circulaire au bord (citerne ?) non identifiée.",
+  "Point stop (PK csv 8 383,6) : parapet de gauche vu à 20-25 m seulement, fin non vue ; talus droit à limites floues.",
+  "Cap des captures : 'regard' reprend l'index (avant, arriere, gauche, droite). Les captures 'gauche'/'droite' regardent à 90° du sens de la course ; les objets qu'elles montrent sont positionnés avec un champ de 90° supposé (non fourni par l'index), distance estimée.",
+  "Carrefours : seuls les objets permanents sont relevés (aires, barrières, muret) ; les sentiers de carrefours_es.csv ne montrent rien de modélisable sur les captures (talus, garrigue).",
+  "Oratoire du PK 299 : coiffe, matière et position (un seul cap, 14 m estimés) incertaines ; lignes aériennes visibles dans le ciel mais non relevées ; pylône haute tension au loin sur PK+0315_droite (cap 124°), non relevé.",
+  "Les captures sont de 2025-10 (Street View) ; véhicules garés, voitures sur les aires, promeneurs et le soleil rasant ne sont pas des éléments de la course et n'ont pas été relevés.",
+  "Teintes RVB : médianes de pixels Street View (JPEG, balance des blancs automatique, dominante chaude) ; l'ombre n'a pas pu être mesurée sur le talus d'arrivée (pas de plage nette) ; aucun enduit de bâtiment à mesurer, aucun bâtiment à moins de 150 m de l'axe aux deux bouts.",
+  "Rubriques inchangées du squelette : 'note', 'sens_des_captures' et 'chaussee' (marquage, remarques) restent le texte du Grand Caunet (parking, repère jaune-vert, D3D) et ne décrivent pas La Sainte Baume 1 ; 'constructions_note' idem (liste des bâtiments BD TOPO écartés). À réécrire par l'auteur du squelette."
+ ],
+ "constructions": [
+  {
+   "nom": "oratoire ou pilier de pierre coiffé d'un petit toit (PK 299, à 12 m de l'axe)",
+   "type": "bloc",
+   "centre_l93": [
+    915693.8,
+    6247309.0
+   ],
+   "direction": [
+    1.0,
+    0.0
+   ],
+   "longueur_m": 1.5,
+   "largeur_m": 1.5,
+   "hauteur_m": 3.0,
+   "materiau": "pierre_claire",
+   "materiau_collision": "pierre",
+   "toit": "deux_pans",
+   "teinte": "pierre beige à joints clairs, non mesurée (image à contre-jour)",
+   "pk_m": 299.2,
+   "distance_axe_m": 12.2,
+   "source": "Street View PK+0296_droite (cap 206°, caméra à 1,4 m du point visé) : pilier carré en moellons, coiffe non lisible ; position tirée d'un cap et d'une distance estimée (champ 90° supposé)",
+   "confiance": "faible"
+  },
+  {
+   "nom": "structure circulaire (citerne ou bassin ?) au bord du parking du col",
+   "type": "bloc",
+   "polygone_l93": [
+    [
+     915994.5,
+     6249882.0
+    ],
+    [
+     915994.1,
+     6249883.5
+    ],
+    [
+     915993.0,
+     6249884.6
+    ],
+    [
+     915991.5,
+     6249885.0
+    ],
+    [
+     915990.0,
+     6249884.6
+    ],
+    [
+     915988.9,
+     6249883.5
+    ],
+    [
+     915988.5,
+     6249882.0
+    ],
+    [
+     915988.9,
+     6249880.5
+    ],
+    [
+     915990.0,
+     6249879.4
+    ],
+    [
+     915991.5,
+     6249879.0
+    ],
+    [
+     915993.0,
+     6249879.4
+    ],
+    [
+     915994.1,
+     6249880.5
+    ]
+   ],
+   "hauteur_m": null,
+   "materiau": "pierre ou béton",
+   "materiau_collision": "beton",
+   "teinte": "non mesurée (ortho seule)",
+   "pk_m": 8050.9,
+   "distance_axe_m": 73.1,
+   "source": "orthophoto 20 cm seule (cercle Ø ≈ 6 m avec ombre portée à 55-65 m de l'axe) ; non visible sur Street View ; hauteur inconnue",
+   "confiance": "faible"
+  }
+ ],
+ "constructions_note": "Volumes qui ne suivent pas la route, construits par scripts/12_carrefours_annexes.py (section « constructions de la zone de départ ») dans modele/annexes.glb (décor) et annexes_collision.glb (physique). Coordonnées Lambert-93. Types : batiment (polygone extrudé du pied au toit ; hauteur_m = faîtage au-dessus du terrain, calculée sur le MNS - MNT LiDAR quand elle vaut null), mur (polyligne extrudée, hauteur depuis le pied le plus bas), portail, bloc (pilier, monolithe), rampe (dalle drapée sur le terrain, sans collision), barriere. Les murs le long de la route sont dans ouvrages_parapets.json, la lisse et les petits objets dans mobilier_bord_de_route.json, les aires dans aires_et_pistes.json. Bâtiments BD TOPO écartés : batiment.21721022 (PK -188.7, 36.7 m) : hors des PK -170 à +20 (en projection sur l'axe prolongé); batiment.30852864 (PK -133.8, 24.9 m) : MNS - MNT nul sur l'emprise : pas de volume bâti dans le relevé LiDAR; batiment.48031274 (PK -183.5, 32.5 m) : hors des PK -170 à +20 (en projection sur l'axe prolongé)"
+}

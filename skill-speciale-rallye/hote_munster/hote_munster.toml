@@ -1,0 +1,56 @@
+# Hôte « Munster » (Alsace S2, niveau du jeu /Game/Levels/AlsaceS2Munster) : réglages de acr-ref host-dress
+# (retouche 0011), lus par greffe_munster.ps1. Relevés le 25/11/2026 sur le jeu 25170642 (phys_cmp\lvl_AlsaceS2Munster.json,
+# survey_persistant.txt, docs/21_etude_hote_munster.md du Grand Caunet).
+#
+# Calques de Munster (WorldDataLayers) :
+#   A734 FullForwardGameplayActors   A409 FullForwardRallyProps      <- les deux seuls chargés par notre variante
+#   C1EE FullReverseGameplayActors   0AB7 FullReverseRallyProps
+#   990B Cut1ForwardGameplayActors   46F8 Cut1ForwardRallyProps      237B Cut1ReverseGameplayActors   C566 Cut1ReverseRallyProps
+#   069E Cut2ForwardGameplayActors   2B38 Cut2ForwardRallyProps      0BF1 Cut2ReverseGameplayActors   4FDD Cut2ReverseRallyProps
+
+[cells]
+# Cellule de jeu de l'aller complet (6 RaceSector, PacenoteSetupActor, PlayerStart) : elle reçoit la cellule de jeu
+# construite sur Hafren (22VG…). Munster répartit sa propre spéciale sur 5 cellules (D2JQ, 42OA, 5D0B, 1XA5, DPTS) :
+# les quatre autres perdent leurs calques aller et ne se chargent plus.
+gameplay_cell = "D2JQMCALY1NBU69PBHEHCE3DW"
+# Cellules du dernier niveau de la grille (une case couvre tout le monde : toujours à portée), non spatiales :
+#   D2JQ  jeu (cellule 22VG de Hafren)
+#   AE9Y  décor (FullReverseGameplayActors d'origine -> FullForwardRallyProps) : pointe vers le décor cuit 1LS8…
+#   69JP  officiels du départ (Cut1ReverseGameplayActors d'origine -> FullForwardGameplayActors) : cellule A0I1 de Hafren
+#   0N8A  officiels de l'arrivée (Cut2ReverseGameplayActors d'origine -> FullForwardGameplayActors) : cellule 0QY7 de Hafren
+keep = ["D2JQMCALY1NBU69PBHEHCE3DW", "AE9YTP5INQ12MTYV1Q07NQ9SX", "69JPWJZ5Y8BD1EM0C24DUACC6", "0N8AQVJ7YD78A7YCKXH4IQ0OG"]
+# calques que notre variante (FullForward) n'active pas : une cellule qui n'a que ceux-là ne se charge jamais
+reverse_layers = ["DataLayer_C1EE3E6548E244F2461AB499F254AD3C", "DataLayer_0AB7DCE042349ECE7529478D2CBAEDB3", "DataLayer_990B29F44EC14792EE8BA4A2FC978F44", "DataLayer_46F891C54317C34BBCCD6AAA3827271E", "DataLayer_237BDB304F0358716481A2BCAFDB6BC7", "DataLayer_C566EE3C4FED3BB48CC8E3A973604966", "DataLayer_069E649540084475BB4FD8820B707796", "DataLayer_2B381EA84CFB4080A4FDBF8BB5580AAB", "DataLayer_0BF146FC4AACD87D99669DADB5CC966E", "DataLayer_4FDD4D734BD7EB561C79609E03D07C44"]
+hidden_layer = "DataLayer_0AB7DCE042349ECE7529478D2CBAEDB3"
+# calques chargés par notre variante (contrôle : seules les cellules gardées en portent)
+forward_layers = ["DataLayer_A734C0A140CBDD643D051DBDDF717AD8", "DataLayer_A40964F54B9FF5FB74CF87AFA536D8F3"]
+
+[cells_set]
+"AE9YTP5INQ12MTYV1Q07NQ9SX" = ["DataLayer_A40964F54B9FF5FB74CF87AFA536D8F3"]
+"69JPWJZ5Y8BD1EM0C24DUACC6" = ["DataLayer_A734C0A140CBDD643D051DBDDF717AD8"]
+"0N8AQVJ7YD78A7YCKXH4IQ0OG" = ["DataLayer_A734C0A140CBDD643D051DBDDF717AD8"]
+
+[persistent]
+# Acteurs toujours chargés du niveau persistant rendus invisibles. Gardés : ciel, météo, lumière du soleil, captures de
+# reflets, sons d'ambiance, gestionnaires (surface, traces, rubalises, foule d'Alsace, replays, caméras), points de départ.
+# Cachés : relief lointain (115 tuiles SM_AlsaceS2MunsterTerrain de 2 km), 254 HLOD (arbres et route de Munster), lisières,
+# parc d'assistance (à X -8,5 km, tentes, camions, outils, commissaires, mécaniciens), bâtiments, arbres isolés, décalques.
+hide_actor_classes = ["WorldPartitionHLOD", "BP_TreelinesContainer_C", "StaticMeshActor", "DecalActor", "BC_ServiceParkTent_C", "BC_ServiceTruck_C", "BC_CanopyTent_C", "BC_TiresRack_C", "BC_SplineMeshDeformFuelHoseBlack_C", "BC_MeshArrayFuelMat_C", "BC_HatchbackA_C", "BC_SuvA_C", "BC_VanA_C", "BC_Ambulance_C", "BC_SecurityCarA_C", "BC_HighResCrowd_C", "BC_Marshal_C", "BC_Mechanic_C", "BC_CoDriver_C", "BC_MarshalStartEndSequenceDoc_C", "SpotLight", "RectLight"]
+# acteurs d'une autre classe dont un composant référence un de ces maillages (arbres « Actor » isolés, herbes)
+tolerate_visible = ["SpotLightComponent"]
+hide_meshes = ["^SM_AlsaceS2MunsterTerrain", "^SM_(Spruce|Larch|Silverbirch|Blackmaple|Blackpine|Beech|BGBlackmaple)", "^SM_Greengrass", "^SM_Grass", "^SM_Treeline", "^SM_AlsaceServiceParkTerrain", "^SM_FraChaBld", "^SM_MonSisRadioTower"]
+
+[bounds]
+# PhysicsWorldBounds de Munster tel qu'il est stocké (UE cm) : demi-côtés du Model_1 et position du BrushComponent0.
+# host-dress le remplace par la boîte du monde de la construction sur Hafren (rapport de stage-build, bounds.world).
+host_half_extents_cm = [302295.0, 136210.11, 39728.426]
+host_centre_cm = [-305127.3, -382.85547, 82314.945]
+
+[desactiver]
+# Propriétés booléennes mises à faux sur toutes les instances de la classe (acr-ref host-dress, retouche 0011).
+# Ombres précalculées du soleil : quatre textures cuites sur le relief vosgien de Munster (475 à 1 160 m), qui
+# tomberaient sur notre décor sans rapport avec lui. Le soleil garde ses ombres en temps réel.
+"DirectionalLightComponent" = "bUsePrecomputedShadows"
+# Élimination d'instances le long de la spline par le TrackAvatar de Munster (distance 35) : réglage absent sur
+# Hafren South, où la spéciale est construite et validée ; elle pourrait retirer notre végétation près de la route.
+"BC_TrackAvatar_C" = "bPerformInstanceSplineCulling"

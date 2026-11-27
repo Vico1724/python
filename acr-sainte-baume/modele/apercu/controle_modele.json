@@ -1,0 +1,176 @@
+{
+  "repere": {
+    "origine": {
+      "description": "axe de la chaussée au PK 0 (départ de l'ES)",
+      "lambert93_x_m": 915782.833,
+      "lambert93_y_m": 6247600.245,
+      "lon": 5.65797092,
+      "lat": 43.29488159,
+      "altitude_m": 274.945,
+      "systeme_altimetrique": "NGF-IGN69 (altitudes du MNT LiDAR HD)"
+    },
+    "unites": "mètres",
+    "axes": {
+      "X": "est",
+      "Y": "haut (altitude - altitude d'origine)",
+      "Z": "sud (-Z = nord)",
+      "repere": "direct (main droite), convention glTF 2.0 +Y vers le haut"
+    },
+    "passage_lambert93_vers_gltf": "X = x_L93 - x0 ; Y = z - z0 ; Z = -(y_L93 - y0)",
+    "passage_gltf_vers_lambert93": "x_L93 = X + x0 ; y_L93 = y0 - Z ; z = Y + z0",
+    "x0": 915782.833,
+    "y0": 6247600.245,
+    "z0": 274.945,
+    "nord": "nord Lambert-93 (convergence des méridiens d'environ -0,9° ici, non corrigée)"
+  },
+  "complet": {
+    "bandes_m": [
+      [
+        15,
+        1
+      ],
+      [
+        60,
+        1.5
+      ],
+      [
+        130.0,
+        2
+      ]
+    ],
+    "texture_px_par_dalle": 2048,
+    "terrain": {
+      "sommets": 1134238,
+      "triangles": 2054460,
+      "dalles": 39,
+      "sommets_de_bord": 34788,
+      "recalage_bords_mnt_m": {
+        "median_abs": 0.011,
+        "p95_abs": 0.108,
+        "max_abs": 4.91
+      }
+    },
+    "relecture": {
+      "route": {
+        "taille_mo": 2.52,
+        "maillages": 1,
+        "sommets": 52467,
+        "triangles": 69952,
+        "nan": false,
+        "bornes_min": [
+          -1010.2000122070312,
+          -11.699999809265137,
+          -5342.0
+        ],
+        "bornes_max": [
+          1718.0999755859375,
+          456.70001220703125,
+          284.20001220703125
+        ],
+        "triangles_normale_vers_le_haut_pct": 100.0
+      },
+      "terrain": {
+        "taille_mo": 91.15,
+        "maillages": 39,
+        "sommets": 1056565,
+        "triangles": 2054460,
+        "nan": false,
+        "bornes_min": [
+          -1136.800048828125,
+          -48.70000076293945,
+          -5467.7998046875
+        ],
+        "bornes_max": [
+          1845.199951171875,
+          548.5999755859375,
+          408.20001220703125
+        ]
+      },
+      "ecart_bords_route_terrain_hors_ponts": {
+        "bords_testes": 34788,
+        "sommets_partages_pct": 99.81,
+        "ecart_vertical_max_m": 0.183,
+        "ecart_vertical_p99_m": 0.0
+      }
+    }
+  },
+  "apercu": {
+    "bandes_m": [
+      [
+        15,
+        2
+      ],
+      [
+        40,
+        4
+      ],
+      [
+        130.0,
+        8
+      ]
+    ],
+    "texture_px_par_dalle": 512,
+    "terrain": {
+      "sommets": 313588,
+      "triangles": 424466,
+      "dalles": 39,
+      "sommets_de_bord": 34788,
+      "recalage_bords_mnt_m": {
+        "median_abs": 0.011,
+        "p95_abs": 0.108,
+        "max_abs": 4.91
+      }
+    },
+    "relecture": {
+      "route": {
+        "taille_mo": 2.52,
+        "maillages": 1,
+        "sommets": 52467,
+        "triangles": 69952,
+        "nan": false,
+        "bornes_min": [
+          -1010.2000122070312,
+          -11.699999809265137,
+          -5342.0
+        ],
+        "bornes_max": [
+          1718.0999755859375,
+          456.70001220703125,
+          284.20001220703125
+        ],
+        "triangles_normale_vers_le_haut_pct": 100.0
+      },
+      "terrain": {
+        "taille_mo": 15.77,
+        "maillages": 39,
+        "sommets": 233883,
+        "triangles": 424466,
+        "nan": false,
+        "bornes_min": [
+          -1134.800048828125,
+          -48.400001525878906,
+          -5463.7998046875
+        ],
+        "bornes_max": [
+          1841.199951171875,
+          548.5999755859375,
+          408.20001220703125
+        ]
+      },
+      "ecart_bords_route_terrain_hors_ponts": {
+        "bords_testes": 34788,
+        "sommets_partages_pct": 99.802,
+        "ecart_vertical_max_m": 0.045,
+        "ecart_vertical_p99_m": 0.0
+      }
+    }
+  },
+  "rendus_webgl": false,
+  "vues_rapprochees_pk": {
+    "pont": [
+      15672,
+      15689
+    ],
+    "virage": 11579
+  }
+}

@@ -12,6 +12,8 @@
        donc ce relevé AVANT la pose. Si le placement a bougé, il est simplement repris par la pose qui suit ;
     3. pc\etape2_unreal\scripts_pc\chaine_decor.ps1 -SansPaquet (55 à 75 minutes).
   À lancer après scripts\07b_regulariser_chaussee.py si la route a changé. Journal : -Journal.
+  Mode ajout ($script:IdAjout de pc\scripts\commun.ps1, docs\20_plusieurs_speciales.md) : 4_construire.ps1 et
+  chaine_decor.ps1 le lisent eux-mêmes ; ici, seul le rapport relu par relever_placement.py change de dossier.
 
 .EXAMPLE
   pwsh -ExecutionPolicy Bypass -File pc\scripts\7_tout_refaire.ps1 -Journal C:\tmp\v8.log
@@ -20,6 +22,8 @@ param([string]$Journal = (Join-Path $env:TEMP 'grand_caunet_tout_refaire.log'))
 $ErrorActionPreference = 'Continue'
 $env:PYTHONIOENCODING = 'utf-8'
 $racine = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+. "$PSScriptRoot\commun.ps1"
+$rapportEtape1 = Join-Path $script:TravailParDefaut ('construction\' + $(if ($script:IdAjout) { "ajout_$($script:IdAjout.ToLower())\" } else { '' }) + 'stage-grandcaunet.report.json')
 Set-Location $racine
 $t0 = Get-Date
 function Court([string]$l, [int]$n = 240) { $l.Substring(0, [Math]::Min($n, $l.Length)) }
@@ -37,10 +41,10 @@ if (Get-Process -Name 'acr', 'acr-Win64-Shipping' -ErrorAction SilentlyContinue)
 } else {
     $j1 = [IO.Path]::ChangeExtension($Journal, '.etape1.log')
     # -CellulesOfficiels : officiels du départ (A0I1) et de l'arrivée (0QY7) de Hafren, reportés chez nous (docs\15, méthode B)
-    pwsh -ExecutionPolicy Bypass -Command "& 'pc\scripts\4_construire.ps1' -Noms -Ciel -Asphalte -Personnages -CellulesDecor '1LS8FPM8JIMX697U3QIPKC01K' -ExclureVisuels 'Z:\acrxs\unreal\hybride\zones_complet.json' -CellulesOfficiels 'A0I1JHQ2458PSST2XD0UTWQ2I','0QY7AIYF1F7BYQ1BH0V2NX22R'" *> $j1
+    pwsh -ExecutionPolicy Bypass -Command "& 'pc\scripts\4_construire.ps1' -Ciel -Asphalte -Personnages -CellulesDecor '1LS8FPM8JIMX697U3QIPKC01K' -ExclureVisuels 'Z:\acrxs\unreal\hybride\zones_complet.json' -CellulesOfficiels 'A0I1JHQ2458PSST2XD0UTWQ2I','0QY7AIYF1F7BYQ1BH0V2NX22R'" *> $j1
     "route physique : code $LASTEXITCODE ; lignes FAIL : $((Select-String -Path $j1 -Pattern '^FAIL|ÉCHEC' | Measure-Object).Count)"
     Select-String -Path $j1 -Pattern 'notre conteneur passe devant|autres identiques|^FAIL|ÉCHEC' | Select-Object -Last 4 | ForEach-Object { Court $_.Line }
-    python pc\etape2_unreal\outils\relever_placement.py 2>&1 | Select-Object -Last 2 | ForEach-Object { Court "$_" }
+    python pc\etape2_unreal\outils\relever_placement.py --rapport $rapportEtape1 2>&1 | Select-Object -Last 2 | ForEach-Object { Court "$_" }
 }
 pwsh -ExecutionPolicy Bypass -File pc\etape2_unreal\scripts_pc\chaine_decor.ps1 -SansPaquet 2>&1
 "durée de tout : $([int]((Get-Date) - $t0).TotalMinutes) min"

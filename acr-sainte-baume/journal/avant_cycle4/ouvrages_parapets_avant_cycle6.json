@@ -1,0 +1,2143 @@
+{
+  "note": "SQUELETTE créé par creer_speciale.py le 18/11/2026 pour La Sainte Baume : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Parapets des ouvrages de l'ES, lus par scripts/11_route_ouvrages.py. Chaque entrée est rattachée au tablier détecté sur l'axe précis (logique de 08_modele_3d.py) dont le centre est le plus proche de pk_centre_m (à 40 m près). Relevé sur la vidéo embarquée n° 2 (2025, ES 1, régularité) image par image ; temps vidéo t en secondes, PK estimé par PK ≈ (t - 11) / 323 x 6736 à ±150 m près, l'appariement vidéo / ouvrage se fait par l'ordre de passage et la forme du virage. Hauteurs et épaisseurs estimées à l'œil (référence : hauteur du capot ≈ 0,8 m, largeur d'une voie ≈ 3 m), incertitude ±0,15 m sur la hauteur, ±0,1 m sur l'épaisseur. Hauteur comptée depuis le bord de chaussée.",
+  "types": {
+    "pierre_des_blancs": "maçonnerie de moellons calcaires gris, dés (potelets) de béton peints en blanc tous les 3 à 4 m et chaperon blanc",
+    "pierre": "maçonnerie de moellons, chaperon de pierre ou de béton gris, sans dés blancs nets",
+    "beton": "béton lisse banché, couleur gris clair",
+    "aucun": "pas de parapet vu de ce côté (talus rocheux ou terrain au niveau de la chaussée)"
+  },
+  "valeurs_par_defaut": {
+    "pk_limite_D3D_D1_m": 11568,
+    "prolongement_par_defaut_m": 2.0,
+    "D2": {
+      "type": "pierre_des_blancs",
+      "hauteur_m": 0.75,
+      "epaisseur_m": 0.45,
+      "statut": "supposé (repris du Grand Caunet)"
+    },
+    "D45A": {
+      "type": "beton",
+      "hauteur_m": 0.7,
+      "epaisseur_m": 0.3,
+      "statut": "supposé (repris du Grand Caunet)"
+    }
+  },
+  "ouvrages": [
+    {
+      "pk_centre_m": -62,
+      "route": "D2",
+      "bdtopo_pk": "-67--57",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.8,
+        "epaisseur_m": 0.25,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": -69.4,
+        "pk_fin_m": 32.6,
+        "confiance": "bonne",
+        "source": "zone_depart.json (Street View, PK du projet)",
+        "note": "Glissière de béton basse, claire, à nervures horizontales, sur le bord extérieur gauche de l'épingle puis le long du talus jusqu'au départ (élément parapet routier, sans vide derrière du PK -42 au PK +33 : talus rocheux) ; épaisseur de la source",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)"
+      },
+      "droite": {
+        "type": "pierre_des_blancs",
+        "hauteur_m": 0.75,
+        "epaisseur_m": 0.45,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)",
+        "pk_debut_m": -69.0,
+        "pk_fin_m": -55.0
+      },
+      "bdtopo_pk_note": "PK négatifs : bornes écrites par côté (pk_debut_m / pk_fin_m), regles_arbres.py ne sait pas lire « -67--57 »"
+    },
+    {
+      "pk_centre_m": 10353,
+      "route": "D2",
+      "bdtopo_pk": "10347-10359",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": 10344.1,
+        "pk_fin_m": 10364.1,
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 10380-10400",
+        "pk_planche_debut_m": 10380,
+        "pk_planche_fin_m": 10400,
+        "note": "pont de pierre : parapet de moellons bas à chaperon clair, vu entre 10390 et 10397 ; épaisseur supposée",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)"
+      },
+      "droite": {
+        "type": "pierre_des_blancs",
+        "hauteur_m": 0.75,
+        "epaisseur_m": 0.45,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)"
+      }
+    },
+    {
+      "pk_centre_m": 10825,
+      "route": "D2",
+      "bdtopo_pk": "10818-10832",
+      "gauche": {
+        "type": "pierre_des_blancs",
+        "hauteur_m": 0.75,
+        "epaisseur_m": 0.45,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)"
+      },
+      "droite": {
+        "type": "pierre_des_blancs",
+        "hauteur_m": 0.75,
+        "epaisseur_m": 0.45,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)"
+      }
+    },
+    {
+      "pk_centre_m": 11729,
+      "route": "D45A",
+      "bdtopo_pk": "11722-11736",
+      "gauche": {
+        "type": "aucun",
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "glissiere": true,
+        "note": "glissière métallique sur ou devant le pont (voir glissieres.json), pas de parapet maçonné vu : glissière métallique devant le public, avant et sur le pont BD TOPO 11722-11736"
+      },
+      "droite": {
+        "type": "beton",
+        "hauteur_m": 0.7,
+        "epaisseur_m": 0.3,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)",
+        "note": "objet vu avec une confiance faible (11680.1-11712.1) : non posé, valeurs par défaut (glissière métallique en face dans le virage, côté extérieur)"
+      }
+    },
+    {
+      "pk_centre_m": 12704,
+      "route": "D45A",
+      "bdtopo_pk": "12695-12714",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.65,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": 12676.7,
+        "pk_fin_m": 12726.4,
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 12770-12822",
+        "pk_planche_debut_m": 12770,
+        "pk_planche_fin_m": 12822,
+        "note": "parapet bas de pierre / béton clair (pont vu à ce PK) ; épaisseur supposée",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)"
+      },
+      "droite": {
+        "type": "beton",
+        "hauteur_m": 0.7,
+        "epaisseur_m": 0.3,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)",
+        "note": "objet vu avec une confiance faible (12695.5-12726.4) : non posé, valeurs par défaut (parapet bas de pierre en entrée de pont, bloc d'angle)"
+      }
+    },
+    {
+      "pk_centre_m": 13056,
+      "route": "D45A",
+      "bdtopo_pk": "13051-13061",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.65,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": 13047.2,
+        "pk_fin_m": 13070.0,
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 13152-13172",
+        "pk_planche_debut_m": 13152,
+        "pk_planche_fin_m": 13172,
+        "note": "blocs / parapets clairs de chaque côté (pont vu à ce PK) ; épaisseur supposée",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.65,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": 13047.2,
+        "pk_fin_m": 13082.8,
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 13152-13172",
+        "pk_planche_debut_m": 13152,
+        "pk_planche_fin_m": 13172,
+        "note": "blocs / parapets clairs de chaque côté (pont vu à ce PK) ; épaisseur supposée",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)"
+      }
+    },
+    {
+      "pk_centre_m": 13864,
+      "route": "D45A",
+      "bdtopo_pk": "13850-13879",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": 13845.9,
+        "pk_fin_m": 13875.9,
+        "confiance": "élevée",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 13780-13810",
+        "pk_planche_debut_m": 13780,
+        "pk_planche_fin_m": 13810,
+        "note": "parapet de pierre/béton clair avec chaperon (pont de 28 m vu à ce PK) ; épaisseur supposée",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)",
+        "avant_revue_v3": {
+          "hauteur_m": 0.7
+        },
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": 13856.1,
+        "pk_fin_m": 13884.6,
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 13788-13812",
+        "pk_planche_debut_m": 13788,
+        "pk_planche_fin_m": 13812,
+        "note": "parapet de même facture (pont) ; épaisseur supposée",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)",
+        "avant_revue_v3": {
+          "hauteur_m": 0.7
+        },
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+      }
+    },
+    {
+      "pk_centre_m": 13972,
+      "route": "D45A",
+      "bdtopo_pk": "13967-13978",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.7,
+        "epaisseur_m": 0.3,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": 13884.6,
+        "pk_fin_m": 13973.7,
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 13812-13935",
+        "pk_planche_debut_m": 13812,
+        "pk_planche_fin_m": 13935,
+        "note": "mur / parapet bas continu en bordure de ravin, pierre avec chaperon ; épaisseur supposée",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)",
+        "ajustement": "début ramené à la fin du parapet du pont précédent (recouvrement)",
+        "avant_revue_v3": {
+          "hauteur_m": 0.65
+        },
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+      }
+    },
+    {
+      "pk_centre_m": 14036,
+      "route": "D45A",
+      "bdtopo_pk": "14030-14042",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.7,
+        "epaisseur_m": 0.3,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)"
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "revue v3 : pas de parapet droit entre 13974 et 14160 (Street View PK 14013, 14034 droite et 14105 : accotement herbeux) ; le vrai parapet commence à 14164 (tronçon 14164,1-14259,9, Street View PK 14205)",
+        "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 13909, 14013, 14034 droite, 14105, 14205 ; vidéo de course 14/11/2026 (figures/course) planches 13968-14004 (rien à droite)",
+        "confiance": "moyenne",
+        "avant_revue_v3": {
+          "type": "pierre",
+          "hauteur_m": 0.65,
+          "epaisseur_m": 0.4,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "pk_debut_m": 13973.7,
+          "pk_fin_m": 14085.0,
+          "confiance": "moyenne",
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 13935-14070",
+          "pk_planche_debut_m": 13935,
+          "pk_planche_fin_m": 14070,
+          "note": "mur / parapet bas de pierre en bordure du virage ; épaisseur supposée",
+          "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)",
+          "ajustement": "début ramené à la fin du parapet du pont précédent (recouvrement)"
+        }
+      }
+    },
+    {
+      "pk_centre_m": 14144,
+      "route": "D45A",
+      "bdtopo_pk": "14138-14149",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": 14139.0,
+        "pk_fin_m": 14152.6,
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 14134-14148",
+        "pk_planche_debut_m": 14134,
+        "pk_planche_fin_m": 14148,
+        "note": "parapet bas de béton gris (pont 14138-14149) ; épaisseur supposée",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)"
+      },
+      "droite": {
+        "type": "beton",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": 14141.0,
+        "pk_fin_m": 14160.2,
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 14136-14146",
+        "pk_planche_debut_m": 14136,
+        "pk_planche_fin_m": 14146,
+        "note": "parapet bas de béton gris ; épaisseur supposée",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)"
+      }
+    },
+    {
+      "pk_centre_m": 15162,
+      "route": "D45A",
+      "bdtopo_pk": "15156-15168",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.7,
+        "epaisseur_m": 0.3,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)"
+      },
+      "droite": {
+        "type": "beton",
+        "hauteur_m": 0.7,
+        "epaisseur_m": 0.3,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)",
+        "note": "un mur relevé à 20 m du tablier (15188.0-15257.3) ne touche pas le tablier : gardé dans parapets_hors_tablier"
+      }
+    },
+    {
+      "pk_centre_m": 15359,
+      "route": "D45A",
+      "bdtopo_pk": "15352-15366",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "pk_debut_m": 15361.3,
+        "pk_fin_m": 15384.7,
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 15362-15385",
+        "pk_planche_debut_m": 15362,
+        "pk_planche_fin_m": 15385,
+        "note": "muret / parapet béton clair, ~0,5 m, à l'extérieur de l'épingle (pont BD TOPO 15352-15366) ; épaisseur supposée",
+        "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)"
+      },
+      "droite": {
+        "type": "beton",
+        "hauteur_m": 0.7,
+        "epaisseur_m": 0.3,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)"
+      }
+    },
+    {
+      "pk_centre_m": 15669,
+      "route": "D45A",
+      "bdtopo_pk": "15654-15684",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.7,
+        "epaisseur_m": 0.3,
+        "statut": "supposé (rien vu sur la vidéo de course 14/11/2026 ; valeurs par défaut de la route)"
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "revue v3 : parapet porté par le tronçon hors tablier 15528-15681,9 (fusion)",
+        "avant_revue_v3": {
+          "type": "pierre",
+          "hauteur_m": 0.85,
+          "epaisseur_m": 0.4,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "pk_debut_m": 15606.0,
+          "pk_fin_m": 15681.9,
+          "confiance": "moyenne",
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 15606-15672",
+          "pk_planche_debut_m": 15606,
+          "pk_planche_fin_m": 15672,
+          "note": "mur / parapet de pierre jointée (maçonnerie visible), ~1 m, à l'apex de l'épingle (pont BD TOPO 15654-15684) ; épaisseur supposée",
+          "rattache_au_pont": "relevé à 0 m du tablier BD TOPO (le relevé l'emporte)"
+        }
+      }
+    }
+  ],
+  "vus_mais_non_modelises": [
+    "droite -146.4--131.4 (PK tracé) : non posé, lisse basse en bois sur petits poteaux : ni parapet ni glissière métallique. Lisse basse en bois sur petits poteaux, bord droit, avec une balise orange",
+    "droite -70.4--60.4 (PK tracé) : non posé, confiance faible (extrémité vue sous le lierre) : le parapet droit du petit pont reste aux valeurs par défaut. Parapet de maçonnerie clair à l'extrémité droite du petit pont, couvert de lierre (seule l'extrémité éclairée est lisible)",
+    "gauche 1030.0-1065.0 (PK tracé, planche 1030-1065) : non posé, confiance faible. muret béton bas rose à la rive",
+    "gauche 1730.0-1760.0 (PK tracé, planche 1730-1760) : non posé, confiance faible. bourrelet ou muret bas rosé à la rive (peu net)",
+    "droite 1815.0-1850.0 (PK tracé, planche 1815-1840) : non posé, confiance faible. bloc ou muret blanc bas au loin sur l'extérieur du virage (début d'un parapet ?)",
+    "droite 1836.0-1880.0 (PK tracé, planche 1836-1870) : non posé, confiance faible. muret de pierre brune bas à l'extérieur de l'épingle (vu de loin)",
+    "gauche 1878.0-1900.0 (PK tracé, planche 1878-1900) : non posé, confiance faible. bordure rose basse à la rive",
+    "gauche 2088.0-2106.0 (PK tracé, planche 2088-2106) : non posé, confiance faible. bordure rose basse à la rive",
+    "gauche 2178.0-2232.0 (PK tracé, planche 2178-2232) : non posé, confiance faible. bordure rose basse à la rive",
+    "droite 2268.0-2370.0 (PK tracé, planche 2268-2360) : non posé, confiance faible. muret de pierre ou de béton gris bas à l'extérieur des virages, vu de loin",
+    "gauche 2532.0-2575.0 (PK tracé, planche 2532-2575) : non posé, confiance faible. bordure rose ou muret béton bas à la rive, derrière genêts jaunes",
+    "gauche 2622.0-2662.0 (PK tracé, planche 2622-2662) : non posé, bordure béton de plain-pied (0,1 à 0,3 m) à l'intérieur d'une épingle : trop basse pour un mur ou un parapet. bordure béton blanche courbe, avec îlot d'herbe, à l'intérieur de l'épingle gauche (de plain-pied avec le bord)",
+    "gauche 2705.0-2770.0 (PK tracé, planche 2705-2770) : non posé, confiance faible. bordure rose à la rive, bande gravillonnée grise 1 à 3 m",
+    "gauche 3204.0-3235.0 (PK tracé, planche 3204-3235) : non posé, confiance faible. bordure rose basse à la rive",
+    "gauche 3250.0-3290.0 (PK tracé, planche 3250-3290) : non posé, bordure béton de plain-pied (0,1 à 0,3 m) à l'intérieur d'une épingle : trop basse pour un mur ou un parapet. bordure béton courbe claire et îlot d'herbe à l'intérieur de l'épingle gauche",
+    "gauche 3294.0-3310.0 (PK tracé, planche 3294-3310) : non posé, confiance faible. bordure rose basse à la rive",
+    "droite 3670.0-3725.0 (PK tracé, planche 3670-3715) : non posé, confiance faible. mur de pierres sèches brunes bas, en retrait dans la pente, sur la colline d'en face (vu de loin)",
+    "droite 3885.0-3928.0 (PK tracé, planche 3885-3918) : non posé, bordure béton de plain-pied (0,1 à 0,3 m) à l'intérieur d'une épingle : trop basse pour un mur ou un parapet. bordure béton blanche courbe avec îlot d'herbe, à l'intérieur de l'épingle droite du PK 3906",
+    "gauche 4182.0-4210.0 (PK tracé, planche 4182-4210) : non posé, confiance faible. bordure béton rose à la rive, pente boisée derrière",
+    "droite 4340.0-4400.0 (PK tracé, planche 4340-4390) : non posé, bordure béton de plain-pied (0,1 à 0,3 m) à l'intérieur d'une épingle : trop basse pour un mur ou un parapet. bordure béton blanche courbe et îlot d'herbe à l'intérieur de l'épingle droite du PK 4360",
+    "gauche 4570.0-4575.0 (PK tracé, planche 4570-4575) : non posé, confiance faible. bordure rose basse à la rive",
+    "gauche 5200.0-5206.0 (PK tracé, planche 5200-5206) : non posé, confiance faible. bordure rose basse à la rive",
+    "gauche 5320.0-5345.0 (PK tracé, planche 5320-5345) : non posé, confiance faible. bordure rose basse à la rive",
+    "gauche 5460.0-5470.0 (PK tracé, planche 5460-5470) : non posé, confiance faible. bordure rose basse à la rive",
+    "gauche 5584.0-5590.0 (PK tracé, planche 5584-5590) : non posé, confiance faible. bordure rose basse à la rive",
+    "gauche 5630.0-5640.0 (PK tracé, planche 5630-5640) : non posé, confiance faible. bordure rose basse à la rive",
+    "gauche 5740.0-5756.0 (PK tracé, planche 5740-5756) : non posé, confiance faible. bordure rose basse à la rive",
+    "droite 5814.0-5880.0 (PK tracé, planche 5814-5870) : non posé, confiance faible. parapet bas à chaperon clair vu de loin sur l'extérieur du virage (hauteur non mesurable)",
+    "gauche 6330.0-6370.0 (PK tracé, planche 6330-6370) : non posé, confiance faible. muret de pierre sèche bas coiffé de buissons, puis talus rocheux",
+    "gauche 9237.5-9267.0 (PK tracé, planche 9255-9285) : non posé, confiance faible. court tronçon de parapet de béton avec bloc blanc au début vers 9258",
+    "gauche 10137.6-10157.2 (PK tracé, planche 10170-10190) : non posé, confiance faible. glissière métallique courbe à l'extérieur d'épingle",
+    "droite 11580.0-11582.0 (PK tracé) : non posé, confiance faible, à 11,6 m du bord, bornes incohérentes (11580-11582 pour 15,7 m de long). Muret de béton bas devant un grillage et une haie, au nord du carrefour, en bordure de la propriété de la villa",
+    "droite 11680.1-11712.1 (PK tracé, planche 11712-11736) : non posé, confiance faible. glissière métallique en face dans le virage, côté extérieur",
+    "droite 12695.5-12726.4 (PK tracé, planche 12790-12812) : non posé, confiance faible. parapet bas de pierre en entrée de pont, bloc d'angle",
+    "droite 14250.3-14350.8 (PK tracé, planche 14250-14345) : non posé, glissière en bois sur poteaux : le code ne pose que la glissière métallique GS2. glissière / lisse en bois sur poteaux, bord de ravin",
+    "droite 15660.0-15684.9 (PK tracé, planche 15660-15675) : non posé, confiance faible. angle de parapet béton clair à l'entrée de l'ouvrage",
+    "droite 15861.2-15884.1 (PK tracé, planche 15862-15875) : non posé, confiance faible. mur bas de pierre au bord du ravin à droite",
+    "droite 16024.6-16064.4 (PK tracé, planche 16026-16056) : non posé, confiance faible. muret bas de pierre parmi les arbres",
+    "droite 16174.0-16207.9 (PK tracé, planche 16176-16200) : non posé, confiance faible. petit mur de pierre bas",
+    "droite 17077.0-17105.0 (PK tracé, planche 17082-17100) : non posé, confiance faible. glissière métallique basse à l'intérieur du virage de 185°, avec rubalise rouge et blanche",
+    "droite 4990.0-5045.0 (PK tracé) : non posé (revue v3), bordure béton blanche basse (≤ 0,2 m) et herbe à l'intérieur du virage à droite du PK 5000 : trop basse pour un parapet ; l'ancien mur posé là (début du parapet 5005-5135) a été retiré (Street View PK 5019, vidéo de course planches 5004-5016)",
+    "gauche 3384.0-3420.0 (PK tracé) : retiré à la revue v3, bordure rose-blanche basse de plain-pied (0,1 à 0,2 m), pas un muret : Street View PK 3407 (accotement herbeux sans muret), vidéo de course planches 3384-3414 (bordure seule)",
+    "droite 2580.0-2680.0 (PK tracé) : retiré à la revue v3, pas de muret : rive droite de l'épingle gauche du PK 2650 = talus taillé dans le rocher calcaire clair avec accotement d'herbe et de gravier (le « muret blanc vu de loin » était le rocher) ; remplacé par une paroi rocheuse dans parois_rocheuses.json (2600-2665)"
+  ],
+  "note_releve_video": "Mise à jour du 11/11/2026 d'après le relevé vidéo systématique (data/reference/releve_video.json, docs/08_releve_video.md), où chaque objet est localisé à ±10 m environ (±20 m sur le premier kilomètre et demi). Les parapets qui ne sont pas portés par un tablier détecté, ou qui sont décalés de leur pont, sont décrits dans « parapets_hors_tablier » (bornes en PK de l'axe précis, PK 0 = ligne de départ).",
+  "parapets_hors_tablier": [
+    {
+      "pk_debut_m": 32.6,
+      "pk_fin_m": 213.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 6-213",
+        "pk_planche_debut_m": 6,
+        "pk_planche_fin_m": 213,
+        "note": "glissière ou muret béton bas, clair, d'environ 0,5 m, continu, au pied d'un talus rocheux (confirmé Street View PK 0 et 100) ; fin vers le PK 213 (plus de béton à partir du PK 216) ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "ajustement": "début ramené à la fin du parapet du pont voisin"
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 6-213",
+      "pk_planche_debut_m": 6,
+      "pk_planche_fin_m": 213,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 262.0,
+      "pk_fin_m": 322.0,
+      "route": "D2",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 262-312",
+        "pk_planche_debut_m": 262,
+        "pk_planche_fin_m": 312,
+        "note": "muret bas à l'extérieur de l'épingle, avec un pilier de pierre carré (borne maçonnée) en bout de muret vers le PK 285-300 (vu de loin) ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 1.5
+        }
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 262-312",
+      "pk_planche_debut_m": 262,
+      "pk_planche_fin_m": 312,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 396.0,
+      "pk_fin_m": 430.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 396-430",
+        "pk_planche_debut_m": 396,
+        "pk_planche_fin_m": 430,
+        "note": "muret béton bas rose-beige au ras de la rive, la foule est derrière ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
+        "decalage_m": 0.2
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 396-430",
+      "pk_planche_debut_m": 396,
+      "pk_planche_fin_m": 430,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 432.0,
+      "pk_fin_m": 590.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.45,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 432-590",
+        "pk_planche_debut_m": 432,
+        "pk_planche_fin_m": 590,
+        "note": "muret béton bas clair (0,4 à 0,5 m) en bord de vallée boisée ; épaisseur supposée",
+        "decalage_m": 0.3
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 432-590",
+      "pk_planche_debut_m": 432,
+      "pk_planche_fin_m": 590,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 1152.0,
+      "pk_fin_m": 1214.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 1152-1214",
+        "pk_planche_debut_m": 1152,
+        "pk_planche_fin_m": 1214,
+        "note": "muret béton bas rose à la rive, extérieur de l'épingle ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
+        "decalage_m": 0.2
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 1152-1214",
+      "pk_planche_debut_m": 1152,
+      "pk_planche_fin_m": 1214,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 1796.0,
+      "pk_fin_m": 1840.0,
+      "route": "D2",
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "decalage_m": 0.3,
+        "note": "parapet bas maçonné à chaperon clair côté vallon, à l'extérieur du virage à droite ; hauteur lue sur Street View (≈ 0,6 m), épaisseur supposée",
+        "statut": "vu sur Street View 2025 / LiDAR (revue v3)",
+        "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 1808 (parapet de la voiture jusqu'au virage), 1708 et 1901 (rien) ; vidéo de course 14/11/2026 (figures/course) planches 1794-1830 (muret bas devant à droite ; relevé brut 1815-1880, confiance faible) ; MNT/MNS LiDAR HD 50 cm (rive droite au-dessus d'un vide de 1 à 2,5 m de 1798 à 1830)",
+        "confiance": "moyenne"
+      },
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 1808 (parapet de la voiture jusqu'au virage), 1708 et 1901 (rien) ; vidéo de course 14/11/2026 (figures/course) planches 1794-1830 (muret bas devant à droite ; relevé brut 1815-1880, confiance faible) ; MNT/MNS LiDAR HD 50 cm (rive droite au-dessus d'un vide de 1 à 2,5 m de 1798 à 1830)",
+      "revue_v3": "ajouté (écart PK 1800 droite, gravité 2)",
+      "avant_revue_v3": null
+    },
+    {
+      "pk_debut_m": 2124.0,
+      "pk_fin_m": 2195.0,
+      "route": "D2",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 2124-2185",
+        "pk_planche_debut_m": 2124,
+        "pk_planche_fin_m": 2185,
+        "note": "parapet béton gris-blanc bas, biseau à l'extrémité (vu de loin, début vers PK 2125) ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 2124-2185",
+      "pk_planche_debut_m": 2124,
+      "pk_planche_fin_m": 2185,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 2250.0,
+      "pk_fin_m": 2272.0,
+      "route": "D2",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 2250-2262",
+        "pk_planche_debut_m": 2250,
+        "pk_planche_fin_m": 2262,
+        "note": "extrémité de parapet blanc (bloc blanc en biseau) vue de loin, début d'un muret ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 1.0
+        }
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 2250-2262",
+      "pk_planche_debut_m": 2250,
+      "pk_planche_fin_m": 2262,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 3228.0,
+      "pk_fin_m": 3310.0,
+      "route": "D2",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 3228-3300",
+        "pk_planche_debut_m": 3228,
+        "pk_planche_fin_m": 3300,
+        "note": "muret béton gris-blanc bas (0,5 à 0,6 m) continu à l'extérieur de l'épingle gauche du PK 3277 ; extrémité en biseau vers 3228 ; pierre en bloc au début ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 3228-3300",
+      "pk_planche_debut_m": 3228,
+      "pk_planche_fin_m": 3300,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 3428.0,
+      "pk_fin_m": 3545.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "élevée",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 3395-3545",
+        "pk_planche_debut_m": 3395,
+        "pk_planche_fin_m": 3545,
+        "note": "muret béton blanc bas, 0,4 à 0,6 m, longue courbe à l'extérieur de l'épingle droite du PK 3433 (visible à chaque image 3420-3540) ; le bord gauche de la chaussée est une bordure rose-blanche ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "ajustement": "début ramené à la fin du mur précédent du même côté (recouvrement)",
+        "biseau_m": 2.0
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 3395-3545",
+      "pk_planche_debut_m": 3395,
+      "pk_planche_fin_m": 3545,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)",
+      "avant_revue_v3": {
+        "pk_debut_m": 3420.0,
+        "pk_fin_m": 3545.0,
+        "route": "D2",
+        "gauche": {
+          "type": "beton",
+          "hauteur_m": 0.5,
+          "epaisseur_m": 0.3,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "confiance": "élevée",
+          "source": "vidéo de course 14/11/2026, partie_1, planche PK 3395-3545",
+          "pk_planche_debut_m": 3395,
+          "pk_planche_fin_m": 3545,
+          "note": "muret béton blanc bas, 0,4 à 0,6 m, longue courbe à l'extérieur de l'épingle droite du PK 3433 (visible à chaque image 3420-3540) ; le bord gauche de la chaussée est une bordure rose-blanche ; épaisseur supposée",
+          "decalage_m": 0.3,
+          "ajustement": "début ramené à la fin du mur précédent du même côté (recouvrement)"
+        },
+        "droite": {
+          "type": "aucun",
+          "statut": "rien relevé de ce côté"
+        },
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 3395-3545",
+        "pk_planche_debut_m": 3395,
+        "pk_planche_fin_m": 3545,
+        "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+      },
+      "revue_v3": "début reculé de 3420 à 3428 avec un biseau de 2 m : la vidéo montre le muret blanc commencer en avant de la voiture vers 3426-3432 ; la revue (« muret en trop ») n'est suivie que pour la partie 3384-3428, le muret lui-même existe (visible à chaque image 3426-3486)",
+      "source_revue_v3": "vidéo de course 14/11/2026 (figures/course) planches 3384-3486 ; Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 3407 ; ortho 20 cm (liseré blanc le long de la rive extérieure de l'épingle)",
+      "confiance_revue_v3": "bonne"
+    },
+    {
+      "pk_debut_m": 3905.0,
+      "pk_fin_m": 3965.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.65,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "élevée",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 3905-3965",
+        "pk_planche_debut_m": 3905,
+        "pk_planche_fin_m": 3965,
+        "note": "muret béton blanc bas (0,5 à 0,8 m), long, à l'extérieur de l'épingle droite du PK 3906 ; fin ou changement d'aspect vers 3950 (muret beige en gradins) ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "sans_biseau_fin": true,
+        "revue_v3_raccord": "revue v3 : raccord à PK 3965.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 3905-3965",
+      "pk_planche_debut_m": 3905,
+      "pk_planche_fin_m": 3965,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 3965.0,
+      "pk_fin_m": 3970.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 3956-3970",
+        "pk_planche_debut_m": 3956,
+        "pk_planche_fin_m": 3970,
+        "note": "fin du muret béton blanc avec un bloc d'extrémité biseauté (images 3960 et 3966) ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "ajustement": "début ramené à la fin du mur précédent du même côté (recouvrement)",
+        "sans_biseau_debut": true,
+        "revue_v3_raccord": "revue v3 : raccord à PK 3965.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 3956-3970",
+      "pk_planche_debut_m": 3956,
+      "pk_planche_fin_m": 3970,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 4312.0,
+      "pk_fin_m": 4350.0,
+      "route": "D2",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 4312-4350",
+        "pk_planche_debut_m": 4312,
+        "pk_planche_fin_m": 4350,
+        "note": "muret de maçonnerie grise bas (0,5 à 0,6 m) à l'extérieur de l'épingle droite du PK 4360, vu de loin à partir de 4314 ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "sans_biseau_fin": true,
+        "revue_v3_raccord": "revue v3 : raccord à PK 4350.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.6
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 4312-4350",
+      "pk_planche_debut_m": 4312,
+      "pk_planche_fin_m": 4350,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 4350.0,
+      "pk_fin_m": 4380.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 4350-4380",
+        "pk_planche_debut_m": 4350,
+        "pk_planche_fin_m": 4380,
+        "note": "muret béton blanc bas et bordure rose-blanche à l'extérieur de l'épingle droite ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "sans_biseau_debut": true,
+        "revue_v3_raccord": "revue v3 : raccord à PK 4350.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre"
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 4350-4380",
+      "pk_planche_debut_m": 4350,
+      "pk_planche_fin_m": 4380,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 4386.0,
+      "pk_fin_m": 4455.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.35,
+        "epaisseur_m": 0.25,
+        "decalage_m": 0.0,
+        "biseau_m": 1.5,
+        "note": "muret / caniveau béton bas au pied de la paroi rocheuse ; hauteur lue ≈ 0,3-0,4 m",
+        "statut": "vu sur Street View 2025 / LiDAR (revue v3)",
+        "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 4421 ; MNT/MNS LiDAR HD 50 cm (la pente rocheuse monte dès 0,5 m de la rive de 4388 à 4450)",
+        "confiance": "moyenne"
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 4421 ; MNT/MNS LiDAR HD 50 cm (la pente rocheuse monte dès 0,5 m de la rive de 4388 à 4450)",
+      "revue_v3": "ajouté (écart PK 4400 gauche : muret de pied non modélisé)",
+      "avant_revue_v3": null
+    },
+    {
+      "pk_debut_m": 4905.0,
+      "pk_fin_m": 4965.0,
+      "route": "D2",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "beton",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 4905-4955",
+        "pk_planche_debut_m": 4905,
+        "pk_planche_fin_m": 4955,
+        "note": "muret béton gris clair bas (0,5 à 0,6 m) à l'extérieur du virage à gauche, vu de loin ; extrémité avec bloc blanc (images 4902 à 4944) ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.6
+        }
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 4905-4955",
+      "pk_planche_debut_m": 4905,
+      "pk_planche_fin_m": 4955,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 5060.0,
+      "pk_fin_m": 5115.0,
+      "route": "D2",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 5005-5125",
+        "pk_planche_debut_m": 5005,
+        "pk_planche_fin_m": 5125,
+        "note": "parapet de maçonnerie à chaperon de béton gris clair, 0,6 m, long et continu à l'extérieur de la route en descente dans la forêt, vue de loin à chaque image (Street View PK 5000 : bordure blanche courbe à droite) ; épaisseur supposée",
+        "decalage_m": 0.3
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 5005-5125",
+      "pk_planche_debut_m": 5005,
+      "pk_planche_fin_m": 5125,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)",
+      "avant_revue_v3": {
+        "pk_debut_m": 5005.0,
+        "pk_fin_m": 5135.0,
+        "route": "D2",
+        "gauche": {
+          "type": "aucun",
+          "statut": "rien relevé de ce côté"
+        },
+        "droite": {
+          "type": "pierre",
+          "hauteur_m": 0.6,
+          "epaisseur_m": 0.4,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "confiance": "moyenne",
+          "source": "vidéo de course 14/11/2026, partie_1, planche PK 5005-5125",
+          "pk_planche_debut_m": 5005,
+          "pk_planche_fin_m": 5125,
+          "note": "parapet de maçonnerie à chaperon de béton gris clair, 0,6 m, long et continu à l'extérieur de la route en descente dans la forêt, vue de loin à chaque image (Street View PK 5000 : bordure blanche courbe à droite) ; épaisseur supposée",
+          "decalage_m": 0.5
+        },
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 5005-5125",
+        "pk_planche_debut_m": 5005,
+        "pk_planche_fin_m": 5125,
+        "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+      },
+      "revue_v3": "début avancé de 5005 à 5060 et fin ramenée de 5135 à 5115 : entre 5000 et 5045 la rive droite (intérieur du virage à droite) n'a qu'une bordure blanche basse et de l'herbe ; le parapet ne commence qu'où la rive surplombe le ravin",
+      "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 5019 (bordure blanche, herbe) et 5114 (plus de parapet devant) ; vidéo de course 14/11/2026 (figures/course) planches 5004-5106 (herbe et bordure à 5004-5016, parapet devant à partir de 5022, le long de la rive de 5064 à 5106) ; MNT/MNS LiDAR HD 50 cm : rive droite au-dessus d'un vide de 1,4 à 5 m de 5064 à 5112, plate de 4980 à 5058",
+      "confiance_revue_v3": "bonne"
+    },
+    {
+      "pk_debut_m": 5688.0,
+      "pk_fin_m": 5722.0,
+      "route": "D2",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.85,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 5688-5712",
+        "pk_planche_debut_m": 5688,
+        "pk_planche_fin_m": 5712,
+        "note": "mur de pierres claires à chaperon, épais, 0,8 à 1 m, à l'extérieur de l'épingle gauche ; une personne en rouge est debout derrière ou dessus (public ou commissaire) ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 1.0
+        }
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 5688-5712",
+      "pk_planche_debut_m": 5688,
+      "pk_planche_fin_m": 5712,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 5795.0,
+      "pk_fin_m": 5880.0,
+      "route": "D2",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 5795-5870",
+        "pk_planche_debut_m": 5795,
+        "pk_planche_fin_m": 5870,
+        "note": "parapet de pierre ou de béton clair à chaperon, 0,6 m, continu à l'extérieur du virage en descente, vu de loin (images 5796 à 5862) ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "source": "vidéo de course 14/11/2026, partie_1, planche PK 5795-5870",
+      "pk_planche_debut_m": 5795,
+      "pk_planche_fin_m": 5870,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 6182.0,
+      "pk_fin_m": 6250.0,
+      "route": "D2",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 3.5,
+        "epaisseur_m": 0.6,
+        "decalage_m": 0.2,
+        "biseau_m": 3.0,
+        "note": "mur de soutènement en moellons calcaires maçonnés au ras de la rive gauche ; hauteur lue 3 à 4 m (Street View, LiDAR), épaisseur supposée",
+        "statut": "vu sur Street View 2025 / LiDAR (revue v3)",
+        "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 6216 (mur de la voiture jusqu'à 30-40 m devant) ; vidéo de course 14/11/2026 (figures/course) planches 6186-6228 (maçonnerie visible à 6204-6228) ; MNT/MNS LiDAR HD 50 cm (marche de 2,5 à 4 m entre 0,5 et 2 m de la rive, de 6180 à 6255)",
+        "confiance": "bonne"
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 6216 (mur de la voiture jusqu'à 30-40 m devant) ; vidéo de course 14/11/2026 (figures/course) planches 6186-6228 (maçonnerie visible à 6204-6228) ; MNT/MNS LiDAR HD 50 cm (marche de 2,5 à 4 m entre 0,5 et 2 m de la rive, de 6180 à 6255)",
+      "revue_v3": "ajouté (écart PK 6200 gauche, gravité 2) ; la paroi rocheuse 6156-6260 est ramenée à 6156-6182",
+      "avant_revue_v3": null
+    },
+    {
+      "pk_debut_m": 7104.0,
+      "pk_fin_m": 7160.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 7104-7160",
+        "pk_planche_debut_m": 7104,
+        "pk_planche_fin_m": 7160,
+        "note": "parapet bas de béton gris clair le long du ravin ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.6
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 7104-7160",
+      "pk_planche_debut_m": 7104,
+      "pk_planche_fin_m": 7160,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 7255.0,
+      "pk_fin_m": 7350.0,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 7255-7350",
+        "pk_planche_debut_m": 7255,
+        "pk_planche_fin_m": 7350,
+        "note": "parapet de béton clair, début en biseau blanc vers 7258 ; chaperon gris, environ 0,6 m ; ravin derrière ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 7255-7350",
+      "pk_planche_debut_m": 7255,
+      "pk_planche_fin_m": 7350,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 7736.0,
+      "pk_fin_m": 7832.0,
+      "route": "D2",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 7736-7810",
+        "pk_planche_debut_m": 7736,
+        "pk_planche_fin_m": 7810,
+        "note": "parapet de moellons à chaperon béton clair (début en bloc blanc vers 7734), environ 0,6 m ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 7736-7810",
+      "pk_planche_debut_m": 7736,
+      "pk_planche_fin_m": 7810,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)",
+      "avant_revue_v3": {
+        "pk_debut_m": 7736.0,
+        "pk_fin_m": 7809.9,
+        "route": "D2",
+        "gauche": {
+          "type": "pierre",
+          "hauteur_m": 0.6,
+          "epaisseur_m": 0.4,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "confiance": "moyenne",
+          "source": "vidéo de course 14/11/2026, partie_2, planche PK 7736-7810",
+          "pk_planche_debut_m": 7736,
+          "pk_planche_fin_m": 7810,
+          "note": "parapet de moellons à chaperon béton clair (début en bloc blanc vers 7734), environ 0,6 m ; épaisseur supposée",
+          "decalage_m": 0.5
+        },
+        "droite": {
+          "type": "aucun",
+          "statut": "rien relevé de ce côté"
+        },
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 7736-7810",
+        "pk_planche_debut_m": 7736,
+        "pk_planche_fin_m": 7810,
+        "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+      },
+      "revue_v3": "fin prolongée de 7809,9 à 7832 : le parapet continue le long du virage",
+      "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 7809 (parapet devant à gauche sur 20-25 m) ; vidéo de course 14/11/2026 (figures/course) planches 7776-7812 ; MNT/MNS LiDAR HD 50 cm (rive gauche au-dessus d'un vide de 0,5 à 2,5 m jusqu'à 7828, plate à 7834)",
+      "confiance_revue_v3": "moyenne"
+    },
+    {
+      "pk_debut_m": 7931.0,
+      "pk_fin_m": 8018.4,
+      "route": "D2",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "élevée",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 7932-8020",
+        "pk_planche_debut_m": 7932,
+        "pk_planche_fin_m": 8020,
+        "note": "parapet de moellons à chaperon béton clair, 0,6-0,7 m ; début vers 7934 par un biseau, fin vers 8018 ; rive du ravin du col ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "avant_revue_v3": {
+          "hauteur_m": 0.65
+        },
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 7932-8020",
+      "pk_planche_debut_m": 7932,
+      "pk_planche_fin_m": 8020,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 8137.5,
+      "pk_fin_m": 8256.7,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "élevée",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 8140-8260",
+        "pk_planche_debut_m": 8140,
+        "pk_planche_fin_m": 8260,
+        "note": "parapet bas de béton gris à chaperon clair, continu ; ravin et vue lointaine derrière ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 8140-8260",
+      "pk_planche_debut_m": 8140,
+      "pk_planche_fin_m": 8260,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 8276.5,
+      "pk_fin_m": 8342.0,
+      "route": "D2",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 8280-8346",
+        "pk_planche_debut_m": 8280,
+        "pk_planche_fin_m": 8346,
+        "note": "parapet à petites bornes de pierre claire rapprochées, 0,6 m ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "sans_biseau_fin": true,
+        "revue_v3_raccord": "revue v3 : raccord à PK 8342.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 8280-8346",
+      "pk_planche_debut_m": 8280,
+      "pk_planche_fin_m": 8346,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 8342.0,
+      "pk_fin_m": 8465.1,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 8346-8470",
+        "pk_planche_debut_m": 8346,
+        "pk_planche_fin_m": 8470,
+        "note": "parapet bas continu en béton gris, herbe derrière ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "sans_biseau_debut": true,
+        "revue_v3_raccord": "revue v3 : raccord à PK 8342.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.6
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 8346-8470",
+      "pk_planche_debut_m": 8346,
+      "pk_planche_fin_m": 8470,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 8475.1,
+      "pk_fin_m": 8504.7,
+      "route": "D2",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 8480-8510",
+        "pk_planche_debut_m": 8480,
+        "pk_planche_fin_m": 8510,
+        "note": "muret de moellons bas bordant l'extérieur de l'épingle à droite ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 1.0
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 8480-8510",
+      "pk_planche_debut_m": 8480,
+      "pk_planche_fin_m": 8510,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 8508.6,
+      "pk_fin_m": 8612.0,
+      "route": "D2",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "élevée",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 8514-9030",
+        "pk_planche_debut_m": 8514,
+        "pk_planche_fin_m": 9030,
+        "note": "longue suite de parapets de moellons à chaperon béton clair (0,6-0,8 m), peu interrompue ; ravin boisé et vue sur la vallée ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "avant_revue_v3": {
+          "hauteur_m": 0.7
+        },
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 8514-9030",
+      "pk_planche_debut_m": 8514,
+      "pk_planche_fin_m": 9030,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)",
+      "avant_revue_v3": {
+        "pk_debut_m": 8508.6,
+        "pk_fin_m": 9016.2,
+        "route": "D2",
+        "gauche": {
+          "type": "pierre",
+          "hauteur_m": 0.7,
+          "epaisseur_m": 0.4,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "confiance": "élevée",
+          "source": "vidéo de course 14/11/2026, partie_2, planche PK 8514-9030",
+          "pk_planche_debut_m": 8514,
+          "pk_planche_fin_m": 9030,
+          "note": "longue suite de parapets de moellons à chaperon béton clair (0,6-0,8 m), peu interrompue ; ravin boisé et vue sur la vallée ; épaisseur supposée",
+          "decalage_m": 0.5
+        },
+        "droite": {
+          "type": "aucun",
+          "statut": "rien relevé de ce côté"
+        },
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 8514-9030",
+        "pk_planche_debut_m": 8514,
+        "pk_planche_fin_m": 9030,
+        "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+      },
+      "revue_v3": "coupé en deux : interruption 8612-8630 (accotement herbeux élargi, sans parapet) ; voir l'entrée 8630-9016,2",
+      "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 8620 (bord herbeux, aire élargie) ; vidéo de course 14/11/2026 (figures/course) planches 8532-8670 (parapet le long de la voiture jusqu'à la planche 8616, rien à 8622-8634, de nouveau à partir de 8640 ; planche ≈ tracé + 6 à 14 m ici) ; MNT/MNS LiDAR HD 50 cm (pas de vide à gauche entre 8562 et 8640)",
+      "confiance_revue_v3": "moyenne"
+    },
+    {
+      "pk_debut_m": 8630.0,
+      "pk_fin_m": 9016.2,
+      "route": "D2",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "élevée",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 8514-9030",
+        "pk_planche_debut_m": 8514,
+        "pk_planche_fin_m": 9030,
+        "note": "longue suite de parapets de moellons à chaperon béton clair (0,6-0,8 m), peu interrompue ; ravin boisé et vue sur la vallée ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "avant_revue_v3": {
+          "hauteur_m": 0.7
+        },
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 8514-9030",
+      "pk_planche_debut_m": 8514,
+      "pk_planche_fin_m": 9030,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)",
+      "avant_revue_v3": {
+        "pk_debut_m": 8508.6,
+        "pk_fin_m": 9016.2,
+        "route": "D2",
+        "gauche": {
+          "type": "pierre",
+          "hauteur_m": 0.7,
+          "epaisseur_m": 0.4,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "confiance": "élevée",
+          "source": "vidéo de course 14/11/2026, partie_2, planche PK 8514-9030",
+          "pk_planche_debut_m": 8514,
+          "pk_planche_fin_m": 9030,
+          "note": "longue suite de parapets de moellons à chaperon béton clair (0,6-0,8 m), peu interrompue ; ravin boisé et vue sur la vallée ; épaisseur supposée",
+          "decalage_m": 0.5
+        },
+        "droite": {
+          "type": "aucun",
+          "statut": "rien relevé de ce côté"
+        },
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 8514-9030",
+        "pk_planche_debut_m": 8514,
+        "pk_planche_fin_m": 9030,
+        "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+      },
+      "revue_v3": "seconde moitié de l'ancien 8508,6-9016,2, reprise après l'aire herbeuse 8612-8630",
+      "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 8620 (bord herbeux, aire élargie) ; vidéo de course 14/11/2026 (figures/course) planches 8532-8670 (parapet le long de la voiture jusqu'à la planche 8616, rien à 8622-8634, de nouveau à partir de 8640 ; planche ≈ tracé + 6 à 14 m ici) ; MNT/MNS LiDAR HD 50 cm (pas de vide à gauche entre 8562 et 8640)",
+      "confiance_revue_v3": "moyenne"
+    },
+    {
+      "pk_debut_m": 9022.1,
+      "pk_fin_m": 9085.0,
+      "route": "D2",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 9036-9100",
+        "pk_planche_debut_m": 9036,
+        "pk_planche_fin_m": 9100,
+        "note": "parapet de moellons à chaperon clair ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "sans_biseau_fin": true,
+        "revue_v3_raccord": "revue v3 : raccord à PK 9085.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 9036-9100",
+      "pk_planche_debut_m": 9036,
+      "pk_planche_fin_m": 9100,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 9085.0,
+      "pk_fin_m": 9153.9,
+      "route": "D2",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 9100-9170",
+        "pk_planche_debut_m": 9100,
+        "pk_planche_fin_m": 9170,
+        "note": "parapet de béton gris clair, plus bas et plus lisse, ravin derrière ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "sans_biseau_debut": true,
+        "revue_v3_raccord": "revue v3 : raccord à PK 9085.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.6
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 9100-9170",
+      "pk_planche_debut_m": 9100,
+      "pk_planche_fin_m": 9170,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 9565.1,
+      "pk_fin_m": 10285.1,
+      "route": "D2",
+      "gauche": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "élevée",
+        "source": "vidéo de course 14/11/2026, partie_2, planche PK 9588-9900",
+        "pk_planche_debut_m": 9588,
+        "pk_planche_fin_m": 9900,
+        "note": "parapet de moellons à chaperon béton clair, 0,6-0,8 m, continu sur plus de 300 m ; vallée profonde derrière ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "avant_revue_v3": {
+          "hauteur_m": 0.7
+        },
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_2, planche PK 9588-9900",
+      "pk_planche_debut_m": 9588,
+      "pk_planche_fin_m": 9900,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)",
+      "avant_revue_v3": [
+        {
+          "pk_debut_m": 9565.1,
+          "pk_fin_m": 9872.0,
+          "route": "D2",
+          "gauche": {
+            "type": "pierre",
+            "hauteur_m": 0.6,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "élevée",
+            "source": "vidéo de course 14/11/2026, partie_2, planche PK 9588-9900",
+            "pk_planche_debut_m": 9588,
+            "pk_planche_fin_m": 9900,
+            "note": "parapet de moellons à chaperon béton clair, 0,6-0,8 m, continu sur plus de 300 m ; vallée profonde derrière ; épaisseur supposée",
+            "decalage_m": 0.5,
+            "avant_revue_v3": {
+              "hauteur_m": 0.7
+            },
+            "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+          },
+          "droite": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "source": "vidéo de course 14/11/2026, partie_2, planche PK 9588-9900",
+          "pk_planche_debut_m": 9588,
+          "pk_planche_fin_m": 9900,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+        },
+        {
+          "pk_debut_m": 9872.0,
+          "pk_fin_m": 10285.1,
+          "route": "D2",
+          "gauche": {
+            "type": "pierre",
+            "hauteur_m": 0.6,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "élevée",
+            "source": "vidéo de course 14/11/2026, partie_2, planche PK 9900-10320",
+            "pk_planche_debut_m": 9900,
+            "pk_planche_fin_m": 10320,
+            "note": "parapet continu de moellons ou de béton clair, ravin à gauche ; épaisseur supposée",
+            "decalage_m": 0.5,
+            "avant_revue_v3": {
+              "hauteur_m": 0.65
+            },
+            "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+          },
+          "droite": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "source": "vidéo de course 14/11/2026, partie_2, planche PK 9900-10320",
+          "pk_planche_debut_m": 9900,
+          "pk_planche_fin_m": 10320,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+        }
+      ],
+      "revue_v3": "fusion des segments 9565,1-9872 et 9872-10285,1 (même parapet de moellons, mêmes hauteur et recul ; deux biseaux se rejoignaient au raccord)",
+      "source_revue_v3": "vidéo de course 14/11/2026 (figures/course) planches 9588-10320",
+      "confiance_revue_v3": "élevée"
+    },
+    {
+      "pk_debut_m": 14164.1,
+      "pk_fin_m": 14259.9,
+      "route": "D45A",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 14160-14250",
+        "pk_planche_debut_m": 14160,
+        "pk_planche_fin_m": 14250,
+        "note": "mur bas de pierre avec chaperon, en bordure de ravin ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "avant_revue_v3": {
+          "hauteur_m": 0.65
+        },
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+      },
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 14160-14250",
+      "pk_planche_debut_m": 14160,
+      "pk_planche_fin_m": 14250,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 14900.7,
+      "pk_fin_m": 15079.0,
+      "route": "D45A",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 14910-15075",
+        "pk_planche_debut_m": 14910,
+        "pk_planche_fin_m": 15075,
+        "note": "mur bas de pierre avec chaperon en bordure extérieure du lacet ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "avant_revue_v3": {
+          "hauteur_m": 0.65
+        },
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+      },
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 14910-15075",
+      "pk_planche_debut_m": 14910,
+      "pk_planche_fin_m": 15075,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+    },
+    {
+      "pk_debut_m": 15188.0,
+      "pk_fin_m": 15298.1,
+      "route": "D45A",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 15192-15250",
+        "pk_planche_debut_m": 15192,
+        "pk_planche_fin_m": 15250,
+        "note": "mur bas de pierre avec chaperon en bordure du lacet (à l'extérieur) ; épaisseur supposée",
+        "decalage_m": 0.3
+      },
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 15192-15250",
+      "pk_planche_debut_m": 15192,
+      "pk_planche_fin_m": 15250,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)",
+      "avant_revue_v3": [
+        {
+          "pk_debut_m": 15188.0,
+          "pk_fin_m": 15257.3,
+          "route": "D45A",
+          "gauche": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "droite": {
+            "type": "pierre",
+            "hauteur_m": 0.65,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "moyenne",
+            "source": "vidéo de course 14/11/2026, partie_3, planche PK 15192-15250",
+            "pk_planche_debut_m": 15192,
+            "pk_planche_fin_m": 15250,
+            "note": "mur bas de pierre avec chaperon en bordure du lacet (à l'extérieur) ; épaisseur supposée",
+            "decalage_m": 0.3
+          },
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 15192-15250",
+          "pk_planche_debut_m": 15192,
+          "pk_planche_fin_m": 15250,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+        },
+        {
+          "pk_debut_m": 15257.3,
+          "pk_fin_m": 15298.1,
+          "route": "D45A",
+          "gauche": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "droite": {
+            "type": "pierre",
+            "hauteur_m": 0.65,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "moyenne",
+            "source": "vidéo de course 14/11/2026, partie_3, planche PK 15250-15290",
+            "pk_planche_debut_m": 15250,
+            "pk_planche_fin_m": 15290,
+            "note": "mur bas de pierre au bord du ravin (fin du mur du lacet) ; épaisseur supposée",
+            "decalage_m": 0.3,
+            "ajustement": "début ramené à la fin du mur précédent du même côté (recouvrement)"
+          },
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 15250-15290",
+          "pk_planche_debut_m": 15250,
+          "pk_planche_fin_m": 15290,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+        }
+      ],
+      "revue_v3": "fusion des deux segments 15188-15257,3 et 15257,3-15298,1 (leurs biseaux se rejoignaient au raccord : pli en zigzag) ; hauteur 0,6 m",
+      "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 15208 (parapet bas continu) ; vidéo de course 14/11/2026 (figures/course) planches 15192-15290",
+      "confiance_revue_v3": "moyenne"
+    },
+    {
+      "pk_debut_m": 15418.0,
+      "pk_fin_m": 15450.0,
+      "route": "D45A",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 15408-15440",
+        "pk_planche_debut_m": 15408,
+        "pk_planche_fin_m": 15440,
+        "note": "mur bas de pierre avec chaperon au bord extérieur du lacet à gauche ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "biseau_m": 3.0
+      },
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 15408-15440",
+      "pk_planche_debut_m": 15408,
+      "pk_planche_fin_m": 15440,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)",
+      "avant_revue_v3": {
+        "pk_debut_m": 15408.0,
+        "pk_fin_m": 15450.0,
+        "route": "D45A",
+        "gauche": {
+          "type": "aucun",
+          "statut": "rien relevé de ce côté"
+        },
+        "droite": {
+          "type": "pierre",
+          "hauteur_m": 0.65,
+          "epaisseur_m": 0.4,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "confiance": "moyenne",
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 15408-15440",
+          "pk_planche_debut_m": 15408,
+          "pk_planche_fin_m": 15440,
+          "note": "mur bas de pierre avec chaperon au bord extérieur du lacet à gauche ; épaisseur supposée",
+          "decalage_m": 0.3
+        },
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 15408-15440",
+        "pk_planche_debut_m": 15408,
+        "pk_planche_fin_m": 15440,
+        "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+      },
+      "revue_v3": "début reculé de 15408 à 15418 et biseau de 3 m (bout carré à l'intérieur du virage) ; hauteur 0,6 m",
+      "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 15413 (pas de parapet à hauteur de la voiture, il commence quelques mètres devant) ; vidéo de course 14/11/2026 (figures/course) planches 15408-15440",
+      "confiance_revue_v3": "moyenne"
+    },
+    {
+      "pk_debut_m": 15528.0,
+      "pk_fin_m": 15802.0,
+      "route": "D45A",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 15528-15660",
+        "pk_planche_debut_m": 15528,
+        "pk_planche_fin_m": 15660,
+        "note": "mur bas de pierre avec chaperon bordant le lacet, devenant mur de soutènement jointé vers 15606-15654 ; épaisseur supposée",
+        "decalage_m": 0.3,
+        "ajustement": "fin ramenée au début du parapet du pont voisin"
+      },
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 15528-15660",
+      "pk_planche_debut_m": 15528,
+      "pk_planche_fin_m": 15660,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)",
+      "avant_revue_v3": [
+        {
+          "pk_debut_m": 15528.0,
+          "pk_fin_m": 15606.0,
+          "route": "D45A",
+          "gauche": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "droite": {
+            "type": "pierre",
+            "hauteur_m": 0.75,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "moyenne",
+            "source": "vidéo de course 14/11/2026, partie_3, planche PK 15528-15660",
+            "pk_planche_debut_m": 15528,
+            "pk_planche_fin_m": 15660,
+            "note": "mur bas de pierre avec chaperon bordant le lacet, devenant mur de soutènement jointé vers 15606-15654 ; épaisseur supposée",
+            "decalage_m": 0.3,
+            "ajustement": "fin ramenée au début du parapet du pont voisin"
+          },
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 15528-15660",
+          "pk_planche_debut_m": 15528,
+          "pk_planche_fin_m": 15660,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+        },
+        {
+          "pk_debut_m": 15683.9,
+          "pk_fin_m": 15809.4,
+          "route": "D45A",
+          "gauche": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "droite": {
+            "type": "pierre",
+            "hauteur_m": 0.65,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "moyenne",
+            "source": "vidéo de course 14/11/2026, partie_3, planche PK 15684-15800",
+            "pk_planche_debut_m": 15684,
+            "pk_planche_fin_m": 15800,
+            "note": "long mur bas de pierre / béton clair bordant le ravin (vue lointaine sur les montagnes) ; épaisseur supposée",
+            "decalage_m": 0.3
+          },
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 15684-15800",
+          "pk_planche_debut_m": 15684,
+          "pk_planche_fin_m": 15800,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+        }
+      ],
+      "revue_v3": "prolongé jusqu'à 15681,9 et fusionné avec le parapet droit du pont 15654-15684 (15606-15681,9, posé sans recul et à 0,85 m : décrochement de 0,3 m face au trafic au raccord) ; hauteur 0,6 m ; puis fusionné avec 15683,9-15802 (même mur bas après la culée du pont, 2 m de vide et deux biseaux au raccord)",
+      "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 15613 (parapet bas continu jusqu'à l'épingle) ; vidéo de course 14/11/2026 (figures/course) planches 15528-15672 ; Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 15717 (parapet bas continu)",
+      "confiance_revue_v3": "moyenne"
+    },
+    {
+      "pk_debut_m": 15763.6,
+      "pk_fin_m": 15783.5,
+      "route": "D45A",
+      "gauche": {
+        "type": "beton",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.3,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 15764-15784",
+        "pk_planche_debut_m": 15764,
+        "pk_planche_fin_m": 15784,
+        "note": "parapet bas béton beige (petit ouvrage) ; épaisseur supposée",
+        "decalage_m": 0.3
+      },
+      "droite": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 15764-15784",
+      "pk_planche_debut_m": 15764,
+      "pk_planche_fin_m": 15784,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+    },
+    {
+      "pk_debut_m": 15868.0,
+      "pk_fin_m": 15953.9,
+      "route": "D45A",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 15876-15900",
+        "pk_planche_debut_m": 15876,
+        "pk_planche_fin_m": 15900,
+        "note": "mur bas de pierre extérieur du lacet ; épaisseur supposée",
+        "decalage_m": 0.3
+      },
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 15876-15900",
+      "pk_planche_debut_m": 15876,
+      "pk_planche_fin_m": 15900,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)",
+      "avant_revue_v3": [
+        {
+          "pk_debut_m": 15875.2,
+          "pk_fin_m": 15909.1,
+          "route": "D45A",
+          "gauche": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "droite": {
+            "type": "pierre",
+            "hauteur_m": 0.65,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "moyenne",
+            "source": "vidéo de course 14/11/2026, partie_3, planche PK 15876-15900",
+            "pk_planche_debut_m": 15876,
+            "pk_planche_fin_m": 15900,
+            "note": "mur bas de pierre extérieur du lacet ; épaisseur supposée",
+            "decalage_m": 0.3
+          },
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 15876-15900",
+          "pk_planche_debut_m": 15876,
+          "pk_planche_fin_m": 15900,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+        },
+        {
+          "pk_debut_m": 15909.1,
+          "pk_fin_m": 15953.9,
+          "route": "D45A",
+          "gauche": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "droite": {
+            "type": "pierre",
+            "hauteur_m": 0.55,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "moyenne",
+            "source": "vidéo de course 14/11/2026, partie_3, planche PK 15900-15945",
+            "pk_planche_debut_m": 15900,
+            "pk_planche_fin_m": 15945,
+            "note": "muret / parapet bas en bordure du lacet ; épaisseur supposée",
+            "decalage_m": 0.3,
+            "ajustement": "début ramené à la fin du mur précédent du même côté (recouvrement)"
+          },
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 15900-15945",
+          "pk_planche_debut_m": 15900,
+          "pk_planche_fin_m": 15945,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+        }
+      ],
+      "revue_v3": "fusion des segments 15875,2-15909,1 et 15909,1-15953,9 ; début avancé à 15868 (mur vu devant dès les planches 15864-15870, relevé brut 15862-15875) ; hauteur 0,6 m",
+      "source_revue_v3": "vidéo de course 14/11/2026 (figures/course) planches 15864-15906 ; Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 15914",
+      "confiance_revue_v3": "moyenne"
+    },
+    {
+      "pk_debut_m": 16398.0,
+      "pk_fin_m": 16835.4,
+      "route": "D45A",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.6,
+        "epaisseur_m": 0.4,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "vidéo de course 14/11/2026, partie_3, planche PK 16434-16520",
+        "pk_planche_debut_m": 16434,
+        "pk_planche_fin_m": 16520,
+        "note": "murs bas de pierre à l'extérieur des lacets, avec coin maçonné vers 16458 ; épaisseur supposée",
+        "decalage_m": 0.3
+      },
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16434-16520",
+      "pk_planche_debut_m": 16434,
+      "pk_planche_fin_m": 16520,
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)",
+      "avant_revue_v3": [
+        {
+          "pk_debut_m": 16431.0,
+          "pk_fin_m": 16526.6,
+          "route": "D45A",
+          "gauche": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "droite": {
+            "type": "pierre",
+            "hauteur_m": 0.75,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "moyenne",
+            "source": "vidéo de course 14/11/2026, partie_3, planche PK 16434-16520",
+            "pk_planche_debut_m": 16434,
+            "pk_planche_fin_m": 16520,
+            "note": "murs bas de pierre à l'extérieur des lacets, avec coin maçonné vers 16458 ; épaisseur supposée",
+            "decalage_m": 0.3
+          },
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 16434-16520",
+          "pk_planche_debut_m": 16434,
+          "pk_planche_fin_m": 16520,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+        },
+        {
+          "pk_debut_m": 16526.6,
+          "pk_fin_m": 16596.3,
+          "route": "D45A",
+          "gauche": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "droite": {
+            "type": "pierre",
+            "hauteur_m": 0.8,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "moyenne",
+            "source": "vidéo de course 14/11/2026, partie_3, planche PK 16524-16590",
+            "pk_planche_debut_m": 16524,
+            "pk_planche_fin_m": 16590,
+            "note": "mur maçonné de pierre avec chaperon à l'extérieur des lacets, genêts jaunes derrière ; épaisseur supposée",
+            "decalage_m": 0.3,
+            "ajustement": "début ramené à la fin du mur précédent du même côté (recouvrement)"
+          },
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 16524-16590",
+          "pk_planche_debut_m": 16524,
+          "pk_planche_fin_m": 16590,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+        },
+        {
+          "pk_debut_m": 16596.3,
+          "pk_fin_m": 16835.4,
+          "route": "D45A",
+          "gauche": {
+            "type": "aucun",
+            "statut": "rien relevé de ce côté"
+          },
+          "droite": {
+            "type": "pierre",
+            "hauteur_m": 0.65,
+            "epaisseur_m": 0.4,
+            "statut": "vu sur la vidéo de course 14/11/2026",
+            "confiance": "élevée",
+            "source": "vidéo de course 14/11/2026, partie_3, planche PK 16590-16830",
+            "pk_planche_debut_m": 16590,
+            "pk_planche_fin_m": 16830,
+            "note": "long mur bas de pierre avec chaperon clair en bordure de ravin (vue sur la vallée) ; épaisseur supposée",
+            "decalage_m": 0.3,
+            "ajustement": "début ramené à la fin du mur précédent du même côté (recouvrement)"
+          },
+          "source": "vidéo de course 14/11/2026, partie_3, planche PK 16590-16830",
+          "pk_planche_debut_m": 16590,
+          "pk_planche_fin_m": 16830,
+          "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+        }
+      ],
+      "revue_v3": "fusion des trois segments 16431-16526,6, 16526,6-16596,3 et 16596,3-16835,4 (pied décroché aux raccords) ; début avancé de 16431 à 16398 : le parapet bas en pierre longe la voiture dès le premier plan sur Street View PK 16414 ; hauteur 0,6 m (0,75 et 0,8 auparavant)",
+      "source_revue_v3": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 16414 (parapet dès le premier plan) ; vidéo de course 14/11/2026 (figures/course) planches 16434-16596 ; MNT/MNS LiDAR HD 50 cm (marche MNS-MNT de 0,5 à 1,3 m à 0,5-1 m de la rive à partir de 16388, vide à partir de 16412)",
+      "confiance_revue_v3": "moyenne"
+    },
+    {
+      "pk_debut_m": 16842.0,
+      "pk_fin_m": 16863.1,
+      "route": "D45A",
+      "gauche": {
+        "type": "aucun",
+        "statut": "rien relevé de ce côté"
+      },
+      "droite": {
+        "type": "pierre",
+        "hauteur_m": 0.5,
+        "epaisseur_m": 0.35,
+        "statut": "vu sur la vidéo de course 14/11/2026",
+        "confiance": "moyenne",
+        "source": "zone_depart.json (Street View, PK du projet)",
+        "note": "Parapet bas de moellons maçonnés à chaperon clair, bord droit, au-dessus du vide ; ce n'est pas un mur de soutènement haut ; épaisseur supposée",
+        "decalage_m": 0.3
+      },
+      "source": "zone_depart.json (Street View, PK du projet)",
+      "calage": "PK du projet (zone_depart.json)"
+    }
+  ],
+  "parapets_hors_tablier_avant_le_releve_de_reconnaissances": [],
+  "note_releve_course": "Relevé de la vidéo de course du 14/11/2026 (releve_course/partie_1 à 3.json ; zone_depart.json pour le départ et l'arrivée). PK convertis en PK du tracé par la table d'écarts de la consigne ; +10 m ajoutés au PK de fin des objets du côté droit. Un parapet relevé à moins de 10 m du tablier d'un pont BD TOPO (ouvrages_es.csv) est rattaché à ce pont ; entre 10 et 40 m il reste hors tablier (il ne touche pas le tablier). Ponts sans relevé : valeurs par défaut de la route, statut « supposé ». Hauteur = milieu de l'intervalle estimé ; épaisseur supposée (0,4 m pierre, 0,3 m béton). Les murets et glissières béton sont ici (type beton). Les objets de confiance faible ne sont pas posés (vus_mais_non_modelises).",
+  "retires_revue_v3": [
+    {
+      "pk_debut_m": 3384.0,
+      "pk_fin_m": 3420.0,
+      "cote": "gauche",
+      "raison": "bordure rose-blanche basse de plain-pied (0,1 à 0,2 m), pas un muret : Street View PK 3407 (accotement herbeux sans muret), vidéo de course planches 3384-3414 (bordure seule)",
+      "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 3407 ; vidéo de course 14/11/2026 (figures/course) planches 3384-3420",
+      "confiance": "bonne",
+      "avant_revue_v3": {
+        "pk_debut_m": 3384.0,
+        "pk_fin_m": 3420.0,
+        "route": "D2",
+        "gauche": {
+          "type": "beton",
+          "hauteur_m": 0.5,
+          "epaisseur_m": 0.3,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "confiance": "moyenne",
+          "source": "vidéo de course 14/11/2026, partie_1, planche PK 3384-3420",
+          "pk_planche_debut_m": 3384,
+          "pk_planche_fin_m": 3420,
+          "note": "bordure béton rose-blanc basse à la rive, à l'extérieur de l'épingle droite du PK 3433 ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
+          "decalage_m": 0.1
+        },
+        "droite": {
+          "type": "aucun",
+          "statut": "rien relevé de ce côté"
+        },
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 3384-3420",
+        "pk_planche_debut_m": 3384,
+        "pk_planche_fin_m": 3420,
+        "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne)"
+      }
+    },
+    {
+      "pk_debut_m": 2580.0,
+      "pk_fin_m": 2680.0,
+      "cote": "droite",
+      "raison": "pas de muret : rive droite de l'épingle gauche du PK 2650 = talus taillé dans le rocher calcaire clair avec accotement d'herbe et de gravier (le « muret blanc vu de loin » était le rocher) ; remplacé par une paroi rocheuse dans parois_rocheuses.json (2600-2665)",
+      "source": "Street View 2025-10 (sainte_baume_streetview, PK projeté sur l'axe) PK 2604 avant, 2627 et 2656 droite ; ortho 20 cm ; MNT/MNS LiDAR HD 50 cm (talus qui monte de 3 à 8 m à 3-6 m de la rive, aucune marche de mur)",
+      "confiance": "bonne",
+      "avant_revue_v3": {
+        "pk_debut_m": 2580.0,
+        "pk_fin_m": 2680.0,
+        "route": "D2",
+        "gauche": {
+          "type": "aucun",
+          "statut": "rien relevé de ce côté"
+        },
+        "droite": {
+          "type": "beton",
+          "hauteur_m": 0.6,
+          "epaisseur_m": 0.3,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "confiance": "moyenne",
+          "source": "vidéo de course 14/11/2026, partie_1, planche PK 2580-2670",
+          "pk_planche_debut_m": 2580,
+          "pk_planche_fin_m": 2670,
+          "note": "muret béton blanc bas, continu, à l'extérieur de l'épingle gauche du PK 2629 (visible de loin à chaque image 2580-2658) ; épaisseur supposée",
+          "decalage_m": 0.5
+        },
+        "source": "vidéo de course 14/11/2026, partie_1, planche PK 2580-2670",
+        "pk_planche_debut_m": 2580,
+        "pk_planche_fin_m": 2670,
+        "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+      }
+    }
+  ],
+  "note_revue_v3": "Corrigé le 19/11/2026 d'après la revue hors jeu v3 du 19/11/2026 (data/reference/revue_finition_v3.json), vérifié sur Street View 2025, la vidéo de course, le LiDAR et l'ortho. Chaque entrée changée garde son état antérieur dans avant_revue_v3 (et revue_v3, source_revue_v3, confiance_revue_v3) ; les entrées retirées sont dans retires_revue_v3. Les murs hauts vus à PK 14000, 15000 et 15200 droite viennent pour l'essentiel des murs de soutènement BD TOPO posés par murs() de scripts/11_route_ouvrages.py (13886-14040, 14966-15053, 15158-15264 droite, 1,3 m au moins au-dessus du pied), que ce fichier ne commande pas.",
+  "murs_bdtopo_ignores": [
+    "CONSLINE0000000040293165",
+    "CONSLINE0000000040293160",
+    "CONSLINE0000000040293159"
+  ],
+  "_murs_bdtopo_ignores": "Murs de soutènement BD TOPO que 11 ne pose pas (revue de finition v3, 19/11/2026) : PK 13 886-14 040 droite (rien sur Street View 14013-14105), PK 14 966-15 053 et 15 158-15 264 droite (parapet bas de pierre, posé à 0,6 m dans parapets_hors_tablier).",
+  "note_cycle4": "22/11/2026, cycle 4 : reculs relevés sur la vidéo de course ramenés à 0,3 m au plus (« fossé » entre la route et le mur à l'essai de la v3 ; Street View PK 2 259 et 7 809 : mur au ras de l'enrobé, accotement plat de 30 à 50 cm). Les valeurs relevées sont gardées dans 'releve_avant_cycle4'. Le terrain est aplani jusqu'au mur (08_modele_3d.py)."
+}

@@ -1,0 +1,64 @@
+{
+  "_note": "Rallye propre au Grand Caunet (demande du directeur, 17/11/2026) : lu par acr-ref rally-tables depuis 6_table_asphalte.ps1. Les lignes « template » sont celles du lieu et de la spéciale de BioBio (mod registre installé chez le directeur), dont les textes sont libres ; voir docs/19_rallye_propre.md. Depuis le 18/11/2026 (docs/20_plusieurs_speciales.md, § 20.8), la spéciale a sa propre copie de Hafren South : rally-tables crée la variante AcrXsGrandCaunetFullForward en copiant WelesS4HafrenSouthFullForward (variant_template), qui reste au pays de Galles, intacte, et ajoute le niveau AcrXsGrandCaunet (level_package) à DT_Levels.",
+  "template_tracks": [
+    "SandoChlBio",
+    "SandoChlBioRev"
+  ],
+  "location": {
+    "row": "GrandCaunet",
+    "template": "SandoChile",
+    "template_default_variant": "SandoChlBioFull",
+    "template_logo": "SandoChile",
+    "template_country": "Chile",
+    "template_surface": "Gravel",
+    "name": "Sainte Baume Rallye",
+    "trivia": "Rallye de la Sainte-Baume (ASA Marseille Provence Métropole). Sa spéciale du Grand Caunet (Var) est reconstituée d'après les données publiques de l'IGN (relevé laser LiDAR HD, BD TOPO, photographie aérienne) et les vidéos des reconnaissances. Asphalte, 6,7 km. Essai libre seulement.",
+    "country": "France",
+    "surface": "Tarmac",
+    "logo": {
+      "package": "/Game/Environments/GrandCaunet/UI/T_GrandCaunetLogo",
+      "asset": "T_GrandCaunetLogo"
+    },
+    "background": {
+      "package": "/Game/Environments/GrandCaunet/UI/T_GrandCaunetFond",
+      "asset": "T_GrandCaunetFond"
+    }
+  },
+  "track": {
+    "row": "GrandCaunet",
+    "template": "SandoChlBio",
+    "template_level": "SandoChlBio",
+    "template_location": "SandoChile",
+    "template_variant": "SandoChlBioFull",
+    "template_weather_distribution": "Wales",
+    "template_optimal_air_temperature": 5.0,
+    "name": "Le Grand Caunet",
+    "level": "AcrXsGrandCaunet",
+    "host": "WalesS4HafrenSouth",
+    "level_package": "/Game/AcrXs/Stages/AcrXsGrandCaunet/AcrXsGrandCaunet",
+    "variant": "AcrXsGrandCaunetFullForward",
+    "variant_template": "WelesS4HafrenSouthFullForward",
+    "weather_distribution": "Alsace",
+    "optimal_air_temperature": 30.0
+  },
+  "sticker": {
+    "_note": "plaques de rallye de la voiture (DT_StickersTrackLogos, ligne au nom du lieu), depuis le build 25 ; ligne modèle Alsace ; images faites par pc/etape2_unreal/outils/plaques_voiture.py",
+    "template": "Alsace",
+    "template_round": {
+      "package": "/Game/VehiclesShared/Textures/RallyPlates/T_AlsaceRound_B",
+      "asset": "T_AlsaceRound_B"
+    },
+    "template_wide": {
+      "package": "/Game/VehiclesShared/Textures/RallyPlates/T_AlsaceWide_B",
+      "asset": "T_AlsaceWide_B"
+    },
+    "round": {
+      "package": "/Game/Environments/GrandCaunet/UI/T_GrandCaunetPlaqueRonde",
+      "asset": "T_GrandCaunetPlaqueRonde"
+    },
+    "wide": {
+      "package": "/Game/Environments/GrandCaunet/UI/T_GrandCaunetPlaqueLarge",
+      "asset": "T_GrandCaunetPlaqueLarge"
+    }
+  }
+}

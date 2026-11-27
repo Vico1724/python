@@ -1,0 +1,4244 @@
+{
+ "source": "chaussee_precise.csv",
+ "points": 17489,
+ "tolerances_m": {
+  "lidar+ortho": 0.2,
+  "lidar": 0.25,
+  "ortho": 0.4,
+  "video": 0.5,
+  "interpole": 0.5,
+  "manuel": 0.0
+ },
+ "lambda_axe": 8.0,
+ "lambda_bord": 3000.0,
+ "cassures_artificielles": [
+  {
+   "pk_debut": 1202,
+   "pk_fin": 1202,
+   "source": "interpole"
+  },
+  {
+   "pk_debut": 2100,
+   "pk_fin": 2105,
+   "source": "interpole"
+  },
+  {
+   "pk_debut": 3311,
+   "pk_fin": 3312,
+   "source": "lidar+ortho"
+  },
+  {
+   "pk_debut": 3444,
+   "pk_fin": 3445,
+   "source": "lidar+ortho"
+  },
+  {
+   "pk_debut": 3914,
+   "pk_fin": 3914,
+   "source": "lidar"
+  },
+  {
+   "pk_debut": 5059,
+   "pk_fin": 5061,
+   "source": "ortho"
+  },
+  {
+   "pk_debut": 6714,
+   "pk_fin": 6714,
+   "source": "interpole"
+  },
+  {
+   "pk_debut": 9259,
+   "pk_fin": 9260,
+   "source": "lidar"
+  },
+  {
+   "pk_debut": 9534,
+   "pk_fin": 9534,
+   "source": "lidar+ortho"
+  },
+  {
+   "pk_debut": 11575,
+   "pk_fin": 11585,
+   "source": "interpole"
+  },
+  {
+   "pk_debut": 12420,
+   "pk_fin": 12422,
+   "source": "lidar+ortho"
+  },
+  {
+   "pk_debut": 12565,
+   "pk_fin": 12569,
+   "source": "lidar+ortho"
+  },
+  {
+   "pk_debut": 14522,
+   "pk_fin": 14528,
+   "source": "lidar+ortho"
+  },
+  {
+   "pk_debut": 15665,
+   "pk_fin": 15672,
+   "source": "interpole"
+  }
+ ],
+ "deplacement_par_source": {
+  "interpole": {
+   "points": 3940,
+   "axe": {
+    "moyen_m": 0.016,
+    "max_m": 0.319
+   },
+   "gauche": {
+    "moyen_m": 0.109,
+    "max_m": 0.458
+   },
+   "droite": {
+    "moyen_m": 0.107,
+    "max_m": 0.492
+   }
+  },
+  "lidar": {
+   "points": 9233,
+   "axe": {
+    "moyen_m": 0.016,
+    "max_m": 0.211
+   },
+   "gauche": {
+    "moyen_m": 0.096,
+    "max_m": 0.25
+   },
+   "droite": {
+    "moyen_m": 0.095,
+    "max_m": 0.25
+   }
+  },
+  "lidar+ortho": {
+   "points": 2886,
+   "axe": {
+    "moyen_m": 0.02,
+    "max_m": 0.194
+   },
+   "gauche": {
+    "moyen_m": 0.087,
+    "max_m": 0.2
+   },
+   "droite": {
+    "moyen_m": 0.087,
+    "max_m": 0.199
+   }
+  },
+  "manuel": {
+   "points": 182,
+   "axe": {
+    "moyen_m": 0.0,
+    "max_m": 0.0
+   },
+   "gauche": {
+    "moyen_m": 0.0,
+    "max_m": 0.0
+   },
+   "droite": {
+    "moyen_m": 0.0,
+    "max_m": 0.0
+   }
+  },
+  "ortho": {
+   "points": 1248,
+   "axe": {
+    "moyen_m": 0.023,
+    "max_m": 0.225
+   },
+   "gauche": {
+    "moyen_m": 0.11,
+    "max_m": 0.392
+   },
+   "droite": {
+    "moyen_m": 0.108,
+    "max_m": 0.394
+   }
+  }
+ },
+ "deplacement_max_m": {
+  "axe": 0.319,
+  "gauche": 0.458,
+  "droite": 0.492
+ },
+ "cap_avant_hors_manuel": {
+  "axe": {
+   "cassures_sup_5_deg": 21,
+   "ecart_type_deg": 0.74,
+   "max_deg": 11.73
+  },
+  "gauche": {
+   "cassures_sup_5_deg": 343,
+   "ecart_type_deg": 1.26,
+   "max_deg": 15.31
+  },
+  "droite": {
+   "cassures_sup_5_deg": 275,
+   "ecart_type_deg": 1.22,
+   "max_deg": 11.32
+  }
+ },
+ "cap_apres_hors_manuel": {
+  "axe": {
+   "cassures_sup_5_deg": 2,
+   "ecart_type_deg": 0.6,
+   "max_deg": 10.66
+  },
+  "gauche": {
+   "cassures_sup_5_deg": 12,
+   "ecart_type_deg": 0.65,
+   "max_deg": 17.36
+  },
+  "droite": {
+   "cassures_sup_5_deg": 10,
+   "ecart_type_deg": 0.62,
+   "max_deg": 10.43
+  }
+ },
+ "virages": {
+  "nombre_avant": 251,
+  "nombre_apres": 256,
+  "nets_avant": 217,
+  "nets_apres": 214,
+  "controles_sur_le_rayon": 202,
+  "pres_d_une_cassure": 54,
+  "ecart_de_rayon_median_pct": 0.6,
+  "ecart_de_rayon_max_pct": 6.0,
+  "detail": [
+   {
+    "pk": -137,
+    "sens": "gauche",
+    "cap_avant_deg": 46.3,
+    "cap_apres_deg": 46.4,
+    "rayon_avant_m": 31.5,
+    "rayon_apres_m": 31.8,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": -47,
+    "sens": "droite",
+    "cap_avant_deg": -177.4,
+    "cap_apres_deg": -177.5,
+    "rayon_avant_m": 8.8,
+    "rayon_apres_m": 8.9,
+    "ecart_rayon_pct": 0.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 17,
+    "sens": "gauche",
+    "cap_avant_deg": 14.0,
+    "cap_apres_deg": 14.1,
+    "rayon_avant_m": 52.5,
+    "rayon_apres_m": 53.4,
+    "ecart_rayon_pct": 1.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 54,
+    "sens": "gauche",
+    "cap_avant_deg": 12.6,
+    "cap_apres_deg": 12.3,
+    "rayon_avant_m": 76.8,
+    "rayon_apres_m": 72.2,
+    "ecart_rayon_pct": -6.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 75,
+    "sens": "droite",
+    "cap_avant_deg": -6.6,
+    "cap_apres_deg": -6.7,
+    "rayon_avant_m": 84.7,
+    "rayon_apres_m": 110.8,
+    "ecart_rayon_pct": 30.8,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 120,
+    "sens": "gauche",
+    "cap_avant_deg": 25.6,
+    "cap_apres_deg": 25.6,
+    "rayon_avant_m": 29.6,
+    "rayon_apres_m": 29.7,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 146,
+    "sens": "droite",
+    "cap_avant_deg": -35.5,
+    "cap_apres_deg": -35.5,
+    "rayon_avant_m": 16.7,
+    "rayon_apres_m": 16.8,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 184,
+    "sens": "gauche",
+    "cap_avant_deg": 21.2,
+    "cap_apres_deg": 21.1,
+    "rayon_avant_m": 28.8,
+    "rayon_apres_m": 29.4,
+    "ecart_rayon_pct": 1.9,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 224,
+    "sens": "droite",
+    "cap_avant_deg": -17.3,
+    "cap_apres_deg": -17.2,
+    "rayon_avant_m": 39.1,
+    "rayon_apres_m": 39.7,
+    "ecart_rayon_pct": 1.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 307,
+    "sens": "gauche",
+    "cap_avant_deg": 201.7,
+    "cap_apres_deg": 201.6,
+    "rayon_avant_m": 12.5,
+    "rayon_apres_m": 12.5,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 358,
+    "sens": "droite",
+    "cap_avant_deg": -29.9,
+    "cap_apres_deg": -30.1,
+    "rayon_avant_m": 37.8,
+    "rayon_apres_m": 38.5,
+    "ecart_rayon_pct": 1.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 402,
+    "sens": "gauche",
+    "cap_avant_deg": 8.2,
+    "cap_apres_deg": 8.0,
+    "rayon_avant_m": 127.6,
+    "rayon_apres_m": 130.0,
+    "ecart_rayon_pct": 1.9,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 429,
+    "sens": "droite",
+    "cap_avant_deg": -22.6,
+    "cap_apres_deg": -22.7,
+    "rayon_avant_m": 38.5,
+    "rayon_apres_m": 38.9,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 480,
+    "sens": "gauche",
+    "cap_avant_deg": 34.2,
+    "cap_apres_deg": 34.2,
+    "rayon_avant_m": 28.1,
+    "rayon_apres_m": 28.3,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 506,
+    "sens": "droite",
+    "cap_avant_deg": -11.5,
+    "cap_apres_deg": -11.5,
+    "rayon_avant_m": 43.9,
+    "rayon_apres_m": 44.4,
+    "ecart_rayon_pct": 1.3,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 524,
+    "sens": "droite",
+    "cap_avant_deg": -12.1,
+    "cap_apres_deg": -12.1,
+    "rayon_avant_m": 39.1,
+    "rayon_apres_m": 40.1,
+    "ecart_rayon_pct": 2.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 550,
+    "sens": "droite",
+    "cap_avant_deg": -30.0,
+    "cap_apres_deg": -30.0,
+    "rayon_avant_m": 31.6,
+    "rayon_apres_m": 31.7,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 595,
+    "sens": "gauche",
+    "cap_avant_deg": 24.6,
+    "cap_apres_deg": 24.6,
+    "rayon_avant_m": 45.5,
+    "rayon_apres_m": 46.2,
+    "ecart_rayon_pct": 1.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 646,
+    "sens": "gauche",
+    "cap_avant_deg": 14.4,
+    "cap_apres_deg": 14.6,
+    "rayon_avant_m": 55.3,
+    "rayon_apres_m": 55.5,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 714,
+    "sens": "gauche",
+    "cap_avant_deg": 10.3,
+    "cap_apres_deg": 10.2,
+    "rayon_avant_m": 73.0,
+    "rayon_apres_m": 75.3,
+    "ecart_rayon_pct": 3.2,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 756,
+    "sens": "droite",
+    "cap_avant_deg": -19.7,
+    "cap_apres_deg": -19.7,
+    "rayon_avant_m": 69.9,
+    "rayon_apres_m": 70.2,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 809,
+    "sens": "gauche",
+    "cap_avant_deg": 20.6,
+    "cap_apres_deg": 20.7,
+    "rayon_avant_m": 57.2,
+    "rayon_apres_m": 58.2,
+    "ecart_rayon_pct": 1.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 839,
+    "sens": "gauche",
+    "cap_avant_deg": 12.0,
+    "cap_apres_deg": 12.0,
+    "rayon_avant_m": 52.1,
+    "rayon_apres_m": 53.7,
+    "ecart_rayon_pct": 3.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 888,
+    "sens": "droite",
+    "cap_avant_deg": -32.6,
+    "cap_apres_deg": -32.6,
+    "rayon_avant_m": 23.4,
+    "rayon_apres_m": 23.6,
+    "ecart_rayon_pct": 0.9,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1010,
+    "sens": "gauche",
+    "cap_avant_deg": 26.2,
+    "cap_apres_deg": 26.0,
+    "rayon_avant_m": 47.5,
+    "rayon_apres_m": 47.6,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1061,
+    "sens": "droite",
+    "cap_avant_deg": -30.5,
+    "cap_apres_deg": -30.6,
+    "rayon_avant_m": 42.9,
+    "rayon_apres_m": 42.9,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1111,
+    "sens": "gauche",
+    "cap_avant_deg": 26.4,
+    "cap_apres_deg": 26.5,
+    "rayon_avant_m": 34.5,
+    "rayon_apres_m": 34.6,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1211,
+    "sens": "droite",
+    "cap_avant_deg": -189.7,
+    "cap_apres_deg": -189.6,
+    "rayon_avant_m": 11.0,
+    "rayon_apres_m": 11.4,
+    "ecart_rayon_pct": 3.5,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 1261,
+    "sens": "gauche",
+    "cap_avant_deg": 10.8,
+    "cap_apres_deg": 10.8,
+    "rayon_avant_m": 45.8,
+    "rayon_apres_m": 46.0,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 1309,
+    "sens": "gauche",
+    "cap_avant_deg": 141.3,
+    "cap_apres_deg": 141.4,
+    "rayon_avant_m": 14.6,
+    "rayon_apres_m": 14.7,
+    "ecart_rayon_pct": 0.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1412,
+    "sens": "droite",
+    "cap_avant_deg": -11.5,
+    "cap_apres_deg": -11.5,
+    "rayon_avant_m": 39.8,
+    "rayon_apres_m": 40.2,
+    "ecart_rayon_pct": 0.9,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 1501,
+    "sens": "gauche",
+    "cap_avant_deg": 22.1,
+    "cap_apres_deg": 22.1,
+    "rayon_avant_m": 33.0,
+    "rayon_apres_m": 33.3,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1569,
+    "sens": "droite",
+    "cap_avant_deg": -26.0,
+    "cap_apres_deg": -26.0,
+    "rayon_avant_m": 32.8,
+    "rayon_apres_m": 32.8,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1634,
+    "sens": "gauche",
+    "cap_avant_deg": 39.2,
+    "cap_apres_deg": 39.2,
+    "rayon_avant_m": 30.0,
+    "rayon_apres_m": 30.5,
+    "ecart_rayon_pct": 1.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1692,
+    "sens": "droite",
+    "cap_avant_deg": -59.7,
+    "cap_apres_deg": -59.7,
+    "rayon_avant_m": 17.2,
+    "rayon_apres_m": 17.6,
+    "ecart_rayon_pct": 2.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1727,
+    "sens": "gauche",
+    "cap_avant_deg": 9.9,
+    "cap_apres_deg": 9.9,
+    "rayon_avant_m": 70.7,
+    "rayon_apres_m": 70.7,
+    "ecart_rayon_pct": -0.0,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 1758,
+    "sens": "droite",
+    "cap_avant_deg": -55.2,
+    "cap_apres_deg": -55.2,
+    "rayon_avant_m": 23.0,
+    "rayon_apres_m": 23.4,
+    "ecart_rayon_pct": 1.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1795,
+    "sens": "gauche",
+    "cap_avant_deg": 18.8,
+    "cap_apres_deg": 18.8,
+    "rayon_avant_m": 44.0,
+    "rayon_apres_m": 44.2,
+    "ecart_rayon_pct": 0.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1836,
+    "sens": "gauche",
+    "cap_avant_deg": 26.2,
+    "cap_apres_deg": 26.3,
+    "rayon_avant_m": 37.0,
+    "rayon_apres_m": 37.3,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 1874,
+    "sens": "droite",
+    "cap_avant_deg": -55.7,
+    "cap_apres_deg": -55.6,
+    "rayon_avant_m": 24.0,
+    "rayon_apres_m": 24.0,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 2029,
+    "sens": "gauche",
+    "cap_avant_deg": 91.5,
+    "cap_apres_deg": 91.8,
+    "rayon_avant_m": 18.8,
+    "rayon_apres_m": 19.1,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 2089,
+    "sens": "droite",
+    "cap_avant_deg": -71.0,
+    "cap_apres_deg": -71.6,
+    "rayon_avant_m": 15.7,
+    "rayon_apres_m": 17.1,
+    "ecart_rayon_pct": 9.2,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 2139,
+    "sens": "gauche",
+    "cap_avant_deg": 46.0,
+    "cap_apres_deg": 45.7,
+    "rayon_avant_m": 28.4,
+    "rayon_apres_m": 28.9,
+    "ecart_rayon_pct": 1.7,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 2195,
+    "sens": "droite",
+    "cap_avant_deg": -22.7,
+    "cap_apres_deg": -22.7,
+    "rayon_avant_m": 31.0,
+    "rayon_apres_m": 31.3,
+    "ecart_rayon_pct": 0.9,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 2267,
+    "sens": "gauche",
+    "cap_avant_deg": 74.7,
+    "cap_apres_deg": 74.7,
+    "rayon_avant_m": 22.5,
+    "rayon_apres_m": 22.6,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 2372,
+    "sens": "droite",
+    "cap_avant_deg": -27.7,
+    "cap_apres_deg": -27.7,
+    "rayon_avant_m": 56.4,
+    "rayon_apres_m": 57.7,
+    "ecart_rayon_pct": 2.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 2410,
+    "sens": "gauche",
+    "cap_avant_deg": 12.0,
+    "cap_apres_deg": 12.0,
+    "rayon_avant_m": 87.1,
+    "rayon_apres_m": 87.6,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 2529,
+    "sens": "droite",
+    "cap_avant_deg": -9.8,
+    "cap_apres_deg": -9.6,
+    "rayon_avant_m": 69.0,
+    "rayon_apres_m": 69.9,
+    "ecart_rayon_pct": 1.3,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 2644,
+    "sens": "gauche",
+    "cap_avant_deg": 156.7,
+    "cap_apres_deg": 156.7,
+    "rayon_avant_m": 11.2,
+    "rayon_apres_m": 11.2,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 2780,
+    "sens": "gauche",
+    "cap_avant_deg": 8.7,
+    "cap_apres_deg": 8.8,
+    "rayon_avant_m": 104.7,
+    "rayon_apres_m": 101.5,
+    "ecart_rayon_pct": -3.1,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 2812,
+    "sens": "gauche",
+    "cap_avant_deg": 12.7,
+    "cap_apres_deg": 12.7,
+    "rayon_avant_m": 75.2,
+    "rayon_apres_m": 76.6,
+    "ecart_rayon_pct": 1.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 2834,
+    "sens": "gauche",
+    "cap_avant_deg": 11.7,
+    "cap_apres_deg": 11.4,
+    "rayon_avant_m": 79.7,
+    "rayon_apres_m": 80.1,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 3005,
+    "sens": "droite",
+    "cap_avant_deg": -161.0,
+    "cap_apres_deg": -161.0,
+    "rayon_avant_m": 19.7,
+    "rayon_apres_m": 19.8,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 3087,
+    "sens": "droite",
+    "cap_avant_deg": -10.9,
+    "cap_apres_deg": -10.3,
+    "rayon_avant_m": 53.7,
+    "rayon_apres_m": 55.4,
+    "ecart_rayon_pct": 3.1,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 3231,
+    "sens": "droite",
+    "cap_avant_deg": -33.5,
+    "cap_apres_deg": -33.9,
+    "rayon_avant_m": 36.3,
+    "rayon_apres_m": 37.3,
+    "ecart_rayon_pct": 2.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 3305,
+    "sens": "gauche",
+    "cap_avant_deg": 185.2,
+    "cap_apres_deg": 185.1,
+    "rayon_avant_m": 14.2,
+    "rayon_apres_m": 14.3,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 3379,
+    "sens": "gauche",
+    "cap_avant_deg": 32.1,
+    "cap_apres_deg": 32.1,
+    "rayon_avant_m": 30.9,
+    "rayon_apres_m": 31.3,
+    "ecart_rayon_pct": 1.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 3447,
+    "sens": "droite",
+    "cap_avant_deg": -201.2,
+    "cap_apres_deg": -201.1,
+    "rayon_avant_m": 10.6,
+    "rayon_apres_m": 10.8,
+    "ecart_rayon_pct": 1.6,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 3539,
+    "sens": "gauche",
+    "cap_avant_deg": 18.5,
+    "cap_apres_deg": 18.3,
+    "rayon_avant_m": 33.9,
+    "rayon_apres_m": 34.5,
+    "ecart_rayon_pct": 1.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 3567,
+    "sens": "gauche",
+    "cap_avant_deg": 12.6,
+    "cap_apres_deg": 12.6,
+    "rayon_avant_m": 58.8,
+    "rayon_apres_m": 58.9,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 3627,
+    "sens": "droite",
+    "cap_avant_deg": -17.0,
+    "cap_apres_deg": -17.1,
+    "rayon_avant_m": 51.6,
+    "rayon_apres_m": 51.7,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 3691,
+    "sens": "droite",
+    "cap_avant_deg": -54.4,
+    "cap_apres_deg": -54.5,
+    "rayon_avant_m": 39.1,
+    "rayon_apres_m": 39.4,
+    "ecart_rayon_pct": 0.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 3767,
+    "sens": "gauche",
+    "cap_avant_deg": 202.6,
+    "cap_apres_deg": 202.6,
+    "rayon_avant_m": 14.9,
+    "rayon_apres_m": 14.9,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 3858,
+    "sens": "gauche",
+    "cap_avant_deg": 20.1,
+    "cap_apres_deg": 20.1,
+    "rayon_avant_m": 43.2,
+    "rayon_apres_m": 44.4,
+    "ecart_rayon_pct": 2.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 3924,
+    "sens": "droite",
+    "cap_avant_deg": -196.6,
+    "cap_apres_deg": -196.5,
+    "rayon_avant_m": 10.5,
+    "rayon_apres_m": 10.8,
+    "ecart_rayon_pct": 2.3,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 4089,
+    "sens": "droite",
+    "cap_avant_deg": -39.1,
+    "cap_apres_deg": -39.1,
+    "rayon_avant_m": 21.6,
+    "rayon_apres_m": 21.7,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 4164,
+    "sens": "gauche",
+    "cap_avant_deg": 188.9,
+    "cap_apres_deg": 189.0,
+    "rayon_avant_m": 15.7,
+    "rayon_apres_m": 15.7,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 4226,
+    "sens": "gauche",
+    "cap_avant_deg": 17.5,
+    "cap_apres_deg": 17.6,
+    "rayon_avant_m": 31.9,
+    "rayon_apres_m": 32.0,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 4385,
+    "sens": "droite",
+    "cap_avant_deg": -190.3,
+    "cap_apres_deg": -190.0,
+    "rayon_avant_m": 14.5,
+    "rayon_apres_m": 14.5,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 4486,
+    "sens": "gauche",
+    "cap_avant_deg": 74.0,
+    "cap_apres_deg": 74.1,
+    "rayon_avant_m": 29.1,
+    "rayon_apres_m": 29.5,
+    "ecart_rayon_pct": 1.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 4567,
+    "sens": "droite",
+    "cap_avant_deg": -22.1,
+    "cap_apres_deg": -22.1,
+    "rayon_avant_m": 54.8,
+    "rayon_apres_m": 54.8,
+    "ecart_rayon_pct": -0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 4615,
+    "sens": "droite",
+    "cap_avant_deg": -12.2,
+    "cap_apres_deg": -12.3,
+    "rayon_avant_m": 58.1,
+    "rayon_apres_m": 58.7,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 4885,
+    "sens": "droite",
+    "cap_avant_deg": -84.5,
+    "cap_apres_deg": -84.8,
+    "rayon_avant_m": 20.6,
+    "rayon_apres_m": 20.7,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 4968,
+    "sens": "gauche",
+    "cap_avant_deg": 85.6,
+    "cap_apres_deg": 85.7,
+    "rayon_avant_m": 16.8,
+    "rayon_apres_m": 17.0,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5034,
+    "sens": "droite",
+    "cap_avant_deg": -76.8,
+    "cap_apres_deg": -76.1,
+    "rayon_avant_m": 15.0,
+    "rayon_apres_m": 15.0,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 5066,
+    "sens": "gauche",
+    "cap_avant_deg": 49.1,
+    "cap_apres_deg": 49.7,
+    "rayon_avant_m": 11.5,
+    "rayon_apres_m": 12.3,
+    "ecart_rayon_pct": 6.9,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 5157,
+    "sens": "droite",
+    "cap_avant_deg": -99.8,
+    "cap_apres_deg": -99.7,
+    "rayon_avant_m": 18.1,
+    "rayon_apres_m": 18.2,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5215,
+    "sens": "gauche",
+    "cap_avant_deg": 180.9,
+    "cap_apres_deg": 180.9,
+    "rayon_avant_m": 11.0,
+    "rayon_apres_m": 11.0,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5275,
+    "sens": "gauche",
+    "cap_avant_deg": 88.3,
+    "cap_apres_deg": 88.4,
+    "rayon_avant_m": 13.5,
+    "rayon_apres_m": 13.5,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5328,
+    "sens": "gauche",
+    "cap_avant_deg": 10.2,
+    "cap_apres_deg": 10.3,
+    "rayon_avant_m": 69.1,
+    "rayon_apres_m": 73.8,
+    "ecart_rayon_pct": 6.8,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 5369,
+    "sens": "droite",
+    "cap_avant_deg": -73.6,
+    "cap_apres_deg": -73.6,
+    "rayon_avant_m": 19.4,
+    "rayon_apres_m": 19.5,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5441,
+    "sens": "gauche",
+    "cap_avant_deg": 76.3,
+    "cap_apres_deg": 76.4,
+    "rayon_avant_m": 15.9,
+    "rayon_apres_m": 15.8,
+    "ecart_rayon_pct": -0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5484,
+    "sens": "droite",
+    "cap_avant_deg": -98.4,
+    "cap_apres_deg": -98.4,
+    "rayon_avant_m": 13.6,
+    "rayon_apres_m": 13.7,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5536,
+    "sens": "gauche",
+    "cap_avant_deg": 75.4,
+    "cap_apres_deg": 75.5,
+    "rayon_avant_m": 14.0,
+    "rayon_apres_m": 14.2,
+    "ecart_rayon_pct": 1.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5601,
+    "sens": "droite",
+    "cap_avant_deg": -199.9,
+    "cap_apres_deg": -199.9,
+    "rayon_avant_m": 11.6,
+    "rayon_apres_m": 11.6,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5666,
+    "sens": "droite",
+    "cap_avant_deg": -40.7,
+    "cap_apres_deg": -40.7,
+    "rayon_avant_m": 25.7,
+    "rayon_apres_m": 25.9,
+    "ecart_rayon_pct": 0.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5718,
+    "sens": "gauche",
+    "cap_avant_deg": 89.7,
+    "cap_apres_deg": 89.7,
+    "rayon_avant_m": 15.8,
+    "rayon_apres_m": 15.8,
+    "ecart_rayon_pct": -0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5766,
+    "sens": "droite",
+    "cap_avant_deg": -69.1,
+    "cap_apres_deg": -69.2,
+    "rayon_avant_m": 14.8,
+    "rayon_apres_m": 14.9,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5827,
+    "sens": "gauche",
+    "cap_avant_deg": 77.2,
+    "cap_apres_deg": 77.2,
+    "rayon_avant_m": 21.6,
+    "rayon_apres_m": 21.7,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 5997,
+    "sens": "droite",
+    "cap_avant_deg": -88.7,
+    "cap_apres_deg": -88.8,
+    "rayon_avant_m": 21.2,
+    "rayon_apres_m": 21.3,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 6061,
+    "sens": "gauche",
+    "cap_avant_deg": 65.1,
+    "cap_apres_deg": 65.0,
+    "rayon_avant_m": 20.3,
+    "rayon_apres_m": 20.4,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 6167,
+    "sens": "droite",
+    "cap_avant_deg": -89.9,
+    "cap_apres_deg": -89.9,
+    "rayon_avant_m": 17.2,
+    "rayon_apres_m": 17.2,
+    "ecart_rayon_pct": -0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 6244,
+    "sens": "droite",
+    "cap_avant_deg": -18.2,
+    "cap_apres_deg": -18.3,
+    "rayon_avant_m": 55.9,
+    "rayon_apres_m": 55.9,
+    "ecart_rayon_pct": -0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 6283,
+    "sens": "gauche",
+    "cap_avant_deg": 53.1,
+    "cap_apres_deg": 53.0,
+    "rayon_avant_m": 28.5,
+    "rayon_apres_m": 28.5,
+    "ecart_rayon_pct": -0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 6363,
+    "sens": "gauche",
+    "cap_avant_deg": 9.5,
+    "cap_apres_deg": 9.4,
+    "rayon_avant_m": 39.5,
+    "rayon_apres_m": 40.7,
+    "ecart_rayon_pct": 3.1,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 6454,
+    "sens": "gauche",
+    "cap_avant_deg": 52.9,
+    "cap_apres_deg": 52.9,
+    "rayon_avant_m": 28.9,
+    "rayon_apres_m": 28.9,
+    "ecart_rayon_pct": 0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 6718,
+    "sens": "gauche",
+    "cap_avant_deg": 179.0,
+    "cap_apres_deg": 179.1,
+    "rayon_avant_m": 8.8,
+    "rayon_apres_m": 9.1,
+    "ecart_rayon_pct": 2.8,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 6887,
+    "sens": "droite",
+    "cap_avant_deg": -28.9,
+    "cap_apres_deg": -28.9,
+    "rayon_avant_m": 38.5,
+    "rayon_apres_m": 38.8,
+    "ecart_rayon_pct": 0.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 6942,
+    "sens": "droite",
+    "cap_avant_deg": -37.4,
+    "cap_apres_deg": -37.6,
+    "rayon_avant_m": 52.2,
+    "rayon_apres_m": 52.3,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7087,
+    "sens": "droite",
+    "cap_avant_deg": -13.4,
+    "cap_apres_deg": -13.5,
+    "rayon_avant_m": 32.6,
+    "rayon_apres_m": 32.7,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7218,
+    "sens": "gauche",
+    "cap_avant_deg": 91.4,
+    "cap_apres_deg": 91.4,
+    "rayon_avant_m": 20.0,
+    "rayon_apres_m": 20.0,
+    "ecart_rayon_pct": -0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7270,
+    "sens": "gauche",
+    "cap_avant_deg": 10.6,
+    "cap_apres_deg": 10.6,
+    "rayon_avant_m": 67.0,
+    "rayon_apres_m": 68.5,
+    "ecart_rayon_pct": 2.2,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 7322,
+    "sens": "droite",
+    "cap_avant_deg": -73.2,
+    "cap_apres_deg": -73.2,
+    "rayon_avant_m": 21.6,
+    "rayon_apres_m": 21.6,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7417,
+    "sens": "gauche",
+    "cap_avant_deg": 77.4,
+    "cap_apres_deg": 77.4,
+    "rayon_avant_m": 21.3,
+    "rayon_apres_m": 21.3,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7484,
+    "sens": "gauche",
+    "cap_avant_deg": 12.4,
+    "cap_apres_deg": 12.4,
+    "rayon_avant_m": 40.9,
+    "rayon_apres_m": 41.5,
+    "ecart_rayon_pct": 1.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7520,
+    "sens": "droite",
+    "cap_avant_deg": -17.8,
+    "cap_apres_deg": -17.8,
+    "rayon_avant_m": 46.6,
+    "rayon_apres_m": 47.4,
+    "ecart_rayon_pct": 1.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7555,
+    "sens": "gauche",
+    "cap_avant_deg": 15.3,
+    "cap_apres_deg": 15.3,
+    "rayon_avant_m": 69.7,
+    "rayon_apres_m": 70.3,
+    "ecart_rayon_pct": 0.9,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7580,
+    "sens": "droite",
+    "cap_avant_deg": -20.4,
+    "cap_apres_deg": -20.4,
+    "rayon_avant_m": 32.6,
+    "rayon_apres_m": 32.6,
+    "ecart_rayon_pct": 0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7634,
+    "sens": "droite",
+    "cap_avant_deg": -21.3,
+    "cap_apres_deg": -21.3,
+    "rayon_avant_m": 41.8,
+    "rayon_apres_m": 41.9,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7655,
+    "sens": "droite",
+    "cap_avant_deg": -16.1,
+    "cap_apres_deg": -16.2,
+    "rayon_avant_m": 36.0,
+    "rayon_apres_m": 36.7,
+    "ecart_rayon_pct": 1.9,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7678,
+    "sens": "droite",
+    "cap_avant_deg": -38.8,
+    "cap_apres_deg": -38.9,
+    "rayon_avant_m": 22.8,
+    "rayon_apres_m": 22.8,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7713,
+    "sens": "gauche",
+    "cap_avant_deg": 39.7,
+    "cap_apres_deg": 39.7,
+    "rayon_avant_m": 25.0,
+    "rayon_apres_m": 25.1,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7804,
+    "sens": "gauche",
+    "cap_avant_deg": 54.7,
+    "cap_apres_deg": 54.7,
+    "rayon_avant_m": 18.2,
+    "rayon_apres_m": 18.3,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7837,
+    "sens": "droite",
+    "cap_avant_deg": -15.4,
+    "cap_apres_deg": -15.4,
+    "rayon_avant_m": 82.2,
+    "rayon_apres_m": 82.7,
+    "ecart_rayon_pct": 0.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7938,
+    "sens": "gauche",
+    "cap_avant_deg": 16.2,
+    "cap_apres_deg": 16.3,
+    "rayon_avant_m": 36.0,
+    "rayon_apres_m": 36.6,
+    "ecart_rayon_pct": 1.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 7984,
+    "sens": "gauche",
+    "cap_avant_deg": 29.9,
+    "cap_apres_deg": 29.9,
+    "rayon_avant_m": 32.6,
+    "rayon_apres_m": 33.0,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8021,
+    "sens": "droite",
+    "cap_avant_deg": -47.2,
+    "cap_apres_deg": -47.3,
+    "rayon_avant_m": 26.3,
+    "rayon_apres_m": 26.5,
+    "ecart_rayon_pct": 0.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8096,
+    "sens": "droite",
+    "cap_avant_deg": -9.9,
+    "cap_apres_deg": -9.5,
+    "rayon_avant_m": 90.8,
+    "rayon_apres_m": 87.9,
+    "ecart_rayon_pct": -3.2,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 8245,
+    "sens": "droite",
+    "cap_avant_deg": -51.6,
+    "cap_apres_deg": -51.7,
+    "rayon_avant_m": 35.2,
+    "rayon_apres_m": 35.2,
+    "ecart_rayon_pct": -0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8282,
+    "sens": "droite",
+    "cap_avant_deg": -23.1,
+    "cap_apres_deg": -23.1,
+    "rayon_avant_m": 29.8,
+    "rayon_apres_m": 30.3,
+    "ecart_rayon_pct": 1.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8318,
+    "sens": "droite",
+    "cap_avant_deg": -11.6,
+    "cap_apres_deg": -11.7,
+    "rayon_avant_m": 80.7,
+    "rayon_apres_m": 80.9,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 8338,
+    "sens": "droite",
+    "cap_avant_deg": -9.2,
+    "cap_apres_deg": -9.0,
+    "rayon_avant_m": 130.1,
+    "rayon_apres_m": 124.8,
+    "ecart_rayon_pct": -4.1,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 8519,
+    "sens": "droite",
+    "cap_avant_deg": -118.0,
+    "cap_apres_deg": -118.0,
+    "rayon_avant_m": 15.8,
+    "rayon_apres_m": 15.9,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8560,
+    "sens": "gauche",
+    "cap_avant_deg": 10.4,
+    "cap_apres_deg": 10.4,
+    "rayon_avant_m": 64.5,
+    "rayon_apres_m": 65.2,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 8621,
+    "sens": "gauche",
+    "cap_avant_deg": 53.7,
+    "cap_apres_deg": 53.6,
+    "rayon_avant_m": 14.1,
+    "rayon_apres_m": 14.3,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8653,
+    "sens": "droite",
+    "cap_avant_deg": -45.6,
+    "cap_apres_deg": -45.4,
+    "rayon_avant_m": 24.0,
+    "rayon_apres_m": 24.3,
+    "ecart_rayon_pct": 1.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8759,
+    "sens": "gauche",
+    "cap_avant_deg": 18.3,
+    "cap_apres_deg": 18.3,
+    "rayon_avant_m": 47.0,
+    "rayon_apres_m": 48.0,
+    "ecart_rayon_pct": 1.9,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8798,
+    "sens": "gauche",
+    "cap_avant_deg": 20.3,
+    "cap_apres_deg": 20.3,
+    "rayon_avant_m": 21.8,
+    "rayon_apres_m": 21.9,
+    "ecart_rayon_pct": 0.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8847,
+    "sens": "gauche",
+    "cap_avant_deg": 75.3,
+    "cap_apres_deg": 75.4,
+    "rayon_avant_m": 17.8,
+    "rayon_apres_m": 17.8,
+    "ecart_rayon_pct": 0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8917,
+    "sens": "droite",
+    "cap_avant_deg": -96.4,
+    "cap_apres_deg": -96.4,
+    "rayon_avant_m": 25.1,
+    "rayon_apres_m": 25.3,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 8997,
+    "sens": "gauche",
+    "cap_avant_deg": 69.2,
+    "cap_apres_deg": 69.2,
+    "rayon_avant_m": 15.0,
+    "rayon_apres_m": 15.1,
+    "ecart_rayon_pct": 0.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9029,
+    "sens": "droite",
+    "cap_avant_deg": -68.4,
+    "cap_apres_deg": -68.4,
+    "rayon_avant_m": 16.7,
+    "rayon_apres_m": 16.8,
+    "ecart_rayon_pct": 0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9060,
+    "sens": "gauche",
+    "cap_avant_deg": 49.6,
+    "cap_apres_deg": 49.6,
+    "rayon_avant_m": 14.7,
+    "rayon_apres_m": 14.8,
+    "ecart_rayon_pct": 0.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9083,
+    "sens": "droite",
+    "cap_avant_deg": -12.5,
+    "cap_apres_deg": -12.6,
+    "rayon_avant_m": 25.7,
+    "rayon_apres_m": 26.1,
+    "ecart_rayon_pct": 1.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9142,
+    "sens": "gauche",
+    "cap_avant_deg": 11.9,
+    "cap_apres_deg": 11.7,
+    "rayon_avant_m": 34.2,
+    "rayon_apres_m": 34.3,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 9162,
+    "sens": "droite",
+    "cap_avant_deg": -10.0,
+    "cap_apres_deg": -10.2,
+    "rayon_avant_m": 86.3,
+    "rayon_apres_m": 102.8,
+    "ecart_rayon_pct": 19.1,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 9236,
+    "sens": "droite",
+    "cap_avant_deg": -33.9,
+    "cap_apres_deg": -33.8,
+    "rayon_avant_m": 16.9,
+    "rayon_apres_m": 17.1,
+    "ecart_rayon_pct": 1.5,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 9265,
+    "sens": "gauche",
+    "cap_avant_deg": 83.9,
+    "cap_apres_deg": 84.1,
+    "rayon_avant_m": 12.6,
+    "rayon_apres_m": 12.6,
+    "ecart_rayon_pct": -0.1,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 9294,
+    "sens": "droite",
+    "cap_avant_deg": -15.6,
+    "cap_apres_deg": -15.7,
+    "rayon_avant_m": 36.9,
+    "rayon_apres_m": 37.1,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9322,
+    "sens": "droite",
+    "cap_avant_deg": -22.1,
+    "cap_apres_deg": -22.0,
+    "rayon_avant_m": 36.5,
+    "rayon_apres_m": 36.7,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9353,
+    "sens": "gauche",
+    "cap_avant_deg": 56.0,
+    "cap_apres_deg": 56.1,
+    "rayon_avant_m": 23.3,
+    "rayon_apres_m": 23.5,
+    "ecart_rayon_pct": 0.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9389,
+    "sens": "droite",
+    "cap_avant_deg": -10.6,
+    "cap_apres_deg": -10.7,
+    "rayon_avant_m": 42.9,
+    "rayon_apres_m": 43.6,
+    "ecart_rayon_pct": 1.7,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 9458,
+    "sens": "droite",
+    "cap_avant_deg": -52.2,
+    "cap_apres_deg": -52.2,
+    "rayon_avant_m": 32.5,
+    "rayon_apres_m": 32.9,
+    "ecart_rayon_pct": 1.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9499,
+    "sens": "gauche",
+    "cap_avant_deg": 47.3,
+    "cap_apres_deg": 47.4,
+    "rayon_avant_m": 22.9,
+    "rayon_apres_m": 23.0,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9539,
+    "sens": "gauche",
+    "cap_avant_deg": 51.1,
+    "cap_apres_deg": 51.0,
+    "rayon_avant_m": 19.6,
+    "rayon_apres_m": 19.1,
+    "ecart_rayon_pct": -2.2,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 9580,
+    "sens": "droite",
+    "cap_avant_deg": -77.4,
+    "cap_apres_deg": -77.4,
+    "rayon_avant_m": 12.3,
+    "rayon_apres_m": 12.3,
+    "ecart_rayon_pct": 0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9632,
+    "sens": "gauche",
+    "cap_avant_deg": 27.3,
+    "cap_apres_deg": 27.3,
+    "rayon_avant_m": 56.5,
+    "rayon_apres_m": 56.8,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9674,
+    "sens": "droite",
+    "cap_avant_deg": -23.0,
+    "cap_apres_deg": -23.0,
+    "rayon_avant_m": 75.7,
+    "rayon_apres_m": 76.2,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9714,
+    "sens": "droite",
+    "cap_avant_deg": -11.3,
+    "cap_apres_deg": -11.3,
+    "rayon_avant_m": 55.7,
+    "rayon_apres_m": 57.0,
+    "ecart_rayon_pct": 2.2,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 9766,
+    "sens": "droite",
+    "cap_avant_deg": -87.0,
+    "cap_apres_deg": -87.0,
+    "rayon_avant_m": 39.0,
+    "rayon_apres_m": 39.5,
+    "ecart_rayon_pct": 1.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9852,
+    "sens": "droite",
+    "cap_avant_deg": -46.9,
+    "cap_apres_deg": -47.0,
+    "rayon_avant_m": 22.5,
+    "rayon_apres_m": 23.0,
+    "ecart_rayon_pct": 2.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9908,
+    "sens": "gauche",
+    "cap_avant_deg": 72.1,
+    "cap_apres_deg": 72.2,
+    "rayon_avant_m": 13.5,
+    "rayon_apres_m": 13.5,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9943,
+    "sens": "droite",
+    "cap_avant_deg": -27.1,
+    "cap_apres_deg": -27.1,
+    "rayon_avant_m": 37.1,
+    "rayon_apres_m": 37.2,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 9975,
+    "sens": "gauche",
+    "cap_avant_deg": 80.3,
+    "cap_apres_deg": 80.4,
+    "rayon_avant_m": 9.5,
+    "rayon_apres_m": 9.5,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10005,
+    "sens": "droite",
+    "cap_avant_deg": -37.3,
+    "cap_apres_deg": -37.3,
+    "rayon_avant_m": 26.5,
+    "rayon_apres_m": 26.6,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10097,
+    "sens": "droite",
+    "cap_avant_deg": -58.4,
+    "cap_apres_deg": -58.3,
+    "rayon_avant_m": 17.4,
+    "rayon_apres_m": 17.6,
+    "ecart_rayon_pct": 1.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10165,
+    "sens": "droite",
+    "cap_avant_deg": -40.3,
+    "cap_apres_deg": -40.3,
+    "rayon_avant_m": 21.0,
+    "rayon_apres_m": 21.2,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10205,
+    "sens": "gauche",
+    "cap_avant_deg": 119.2,
+    "cap_apres_deg": 119.3,
+    "rayon_avant_m": 17.8,
+    "rayon_apres_m": 17.8,
+    "ecart_rayon_pct": 0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10252,
+    "sens": "droite",
+    "cap_avant_deg": -83.1,
+    "cap_apres_deg": -83.1,
+    "rayon_avant_m": 14.8,
+    "rayon_apres_m": 14.8,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10333,
+    "sens": "gauche",
+    "cap_avant_deg": 62.9,
+    "cap_apres_deg": 62.9,
+    "rayon_avant_m": 22.6,
+    "rayon_apres_m": 22.9,
+    "ecart_rayon_pct": 1.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10369,
+    "sens": "gauche",
+    "cap_avant_deg": 20.9,
+    "cap_apres_deg": 20.9,
+    "rayon_avant_m": 29.8,
+    "rayon_apres_m": 30.0,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10419,
+    "sens": "gauche",
+    "cap_avant_deg": 47.1,
+    "cap_apres_deg": 47.2,
+    "rayon_avant_m": 15.4,
+    "rayon_apres_m": 15.4,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10451,
+    "sens": "droite",
+    "cap_avant_deg": -56.6,
+    "cap_apres_deg": -56.7,
+    "rayon_avant_m": 22.1,
+    "rayon_apres_m": 22.3,
+    "ecart_rayon_pct": 0.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10494,
+    "sens": "gauche",
+    "cap_avant_deg": 69.8,
+    "cap_apres_deg": 69.7,
+    "rayon_avant_m": 21.8,
+    "rayon_apres_m": 22.3,
+    "ecart_rayon_pct": 2.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10609,
+    "sens": "droite",
+    "cap_avant_deg": -124.3,
+    "cap_apres_deg": -124.3,
+    "rayon_avant_m": 21.5,
+    "rayon_apres_m": 21.6,
+    "ecart_rayon_pct": 0.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10665,
+    "sens": "gauche",
+    "cap_avant_deg": 97.2,
+    "cap_apres_deg": 97.2,
+    "rayon_avant_m": 15.4,
+    "rayon_apres_m": 15.5,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10717,
+    "sens": "gauche",
+    "cap_avant_deg": 20.6,
+    "cap_apres_deg": 20.6,
+    "rayon_avant_m": 52.4,
+    "rayon_apres_m": 53.1,
+    "ecart_rayon_pct": 1.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10781,
+    "sens": "droite",
+    "cap_avant_deg": -62.2,
+    "cap_apres_deg": -62.2,
+    "rayon_avant_m": 30.4,
+    "rayon_apres_m": 31.0,
+    "ecart_rayon_pct": 1.9,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10827,
+    "sens": "gauche",
+    "cap_avant_deg": 41.9,
+    "cap_apres_deg": 41.9,
+    "rayon_avant_m": 30.6,
+    "rayon_apres_m": 30.7,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 10966,
+    "sens": "droite",
+    "cap_avant_deg": -65.0,
+    "cap_apres_deg": -65.2,
+    "rayon_avant_m": 28.5,
+    "rayon_apres_m": 28.7,
+    "ecart_rayon_pct": 0.9,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11087,
+    "sens": "gauche",
+    "cap_avant_deg": 59.9,
+    "cap_apres_deg": 59.9,
+    "rayon_avant_m": 17.3,
+    "rayon_apres_m": 17.2,
+    "ecart_rayon_pct": -0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11160,
+    "sens": "droite",
+    "cap_avant_deg": -131.1,
+    "cap_apres_deg": -131.0,
+    "rayon_avant_m": 23.3,
+    "rayon_apres_m": 23.3,
+    "ecart_rayon_pct": -0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11215,
+    "sens": "droite",
+    "cap_avant_deg": -21.4,
+    "cap_apres_deg": -21.4,
+    "rayon_avant_m": 34.2,
+    "rayon_apres_m": 34.2,
+    "ecart_rayon_pct": 0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11293,
+    "sens": "gauche",
+    "cap_avant_deg": 134.2,
+    "cap_apres_deg": 134.2,
+    "rayon_avant_m": 18.7,
+    "rayon_apres_m": 18.7,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11342,
+    "sens": "gauche",
+    "cap_avant_deg": 32.0,
+    "cap_apres_deg": 32.1,
+    "rayon_avant_m": 21.3,
+    "rayon_apres_m": 21.5,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11402,
+    "sens": "droite",
+    "cap_avant_deg": -15.3,
+    "cap_apres_deg": -15.4,
+    "rayon_avant_m": 27.6,
+    "rayon_apres_m": 27.8,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11444,
+    "sens": "droite",
+    "cap_avant_deg": -34.9,
+    "cap_apres_deg": -34.7,
+    "rayon_avant_m": 38.6,
+    "rayon_apres_m": 39.1,
+    "ecart_rayon_pct": 1.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11559,
+    "sens": "gauche",
+    "cap_avant_deg": 163.8,
+    "cap_apres_deg": 164.8,
+    "rayon_avant_m": 5.7,
+    "rayon_apres_m": 6.2,
+    "ecart_rayon_pct": 8.2,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 11600,
+    "sens": "droite",
+    "cap_avant_deg": -4.4,
+    "cap_apres_deg": -2.5,
+    "rayon_avant_m": 79.1,
+    "rayon_apres_m": 72.9,
+    "ecart_rayon_pct": -7.9,
+    "pres_d_une_cassure": true,
+    "franc": false
+   },
+   {
+    "pk": 11662,
+    "sens": "droite",
+    "cap_avant_deg": -33.9,
+    "cap_apres_deg": -34.1,
+    "rayon_avant_m": 31.0,
+    "rayon_apres_m": 31.7,
+    "ecart_rayon_pct": 2.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11745,
+    "sens": "droite",
+    "cap_avant_deg": -66.8,
+    "cap_apres_deg": -66.8,
+    "rayon_avant_m": 13.0,
+    "rayon_apres_m": 13.1,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11787,
+    "sens": "gauche",
+    "cap_avant_deg": 10.6,
+    "cap_apres_deg": 10.6,
+    "rayon_avant_m": 47.1,
+    "rayon_apres_m": 48.1,
+    "ecart_rayon_pct": 2.1,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 11877,
+    "sens": "gauche",
+    "cap_avant_deg": 89.1,
+    "cap_apres_deg": 89.2,
+    "rayon_avant_m": 19.8,
+    "rayon_apres_m": 19.8,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11949,
+    "sens": "gauche",
+    "cap_avant_deg": 25.5,
+    "cap_apres_deg": 25.5,
+    "rayon_avant_m": 31.6,
+    "rayon_apres_m": 31.8,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 11989,
+    "sens": "droite",
+    "cap_avant_deg": -33.0,
+    "cap_apres_deg": -33.1,
+    "rayon_avant_m": 23.7,
+    "rayon_apres_m": 23.9,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 12146,
+    "sens": "droite",
+    "cap_avant_deg": -28.3,
+    "cap_apres_deg": -28.2,
+    "rayon_avant_m": 33.0,
+    "rayon_apres_m": 33.6,
+    "ecart_rayon_pct": 1.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 12209,
+    "sens": "gauche",
+    "cap_avant_deg": 79.1,
+    "cap_apres_deg": 79.0,
+    "rayon_avant_m": 33.6,
+    "rayon_apres_m": 34.9,
+    "ecart_rayon_pct": 3.9,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 12292,
+    "sens": "droite",
+    "cap_avant_deg": -38.9,
+    "cap_apres_deg": -38.9,
+    "rayon_avant_m": 44.3,
+    "rayon_apres_m": 44.4,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 12338,
+    "sens": "gauche",
+    "cap_avant_deg": 35.9,
+    "cap_apres_deg": 35.9,
+    "rayon_avant_m": 36.9,
+    "rayon_apres_m": 37.1,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 12426,
+    "sens": "droite",
+    "cap_avant_deg": -56.8,
+    "cap_apres_deg": -57.6,
+    "rayon_avant_m": 11.5,
+    "rayon_apres_m": 12.6,
+    "ecart_rayon_pct": 9.2,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 12472,
+    "sens": "gauche",
+    "cap_avant_deg": 94.2,
+    "cap_apres_deg": 94.4,
+    "rayon_avant_m": 19.0,
+    "rayon_apres_m": 19.0,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 12531,
+    "sens": "droite",
+    "cap_avant_deg": -30.9,
+    "cap_apres_deg": -31.0,
+    "rayon_avant_m": 17.6,
+    "rayon_apres_m": 17.8,
+    "ecart_rayon_pct": 1.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 12577,
+    "sens": "gauche",
+    "cap_avant_deg": 29.0,
+    "cap_apres_deg": 29.5,
+    "rayon_avant_m": 23.6,
+    "rayon_apres_m": 30.3,
+    "ecart_rayon_pct": 28.1,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 12719,
+    "sens": "droite",
+    "cap_avant_deg": -79.7,
+    "cap_apres_deg": -79.7,
+    "rayon_avant_m": 24.1,
+    "rayon_apres_m": 24.4,
+    "ecart_rayon_pct": 0.9,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 12801,
+    "sens": "gauche",
+    "cap_avant_deg": 7.8,
+    "cap_apres_deg": 8.0,
+    "rayon_avant_m": 64.1,
+    "rayon_apres_m": 67.3,
+    "ecart_rayon_pct": 4.9,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 12830,
+    "sens": "gauche",
+    "cap_avant_deg": 19.2,
+    "cap_apres_deg": 18.9,
+    "rayon_avant_m": 46.3,
+    "rayon_apres_m": 46.3,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 12986,
+    "sens": "droite",
+    "cap_avant_deg": -59.1,
+    "cap_apres_deg": -59.2,
+    "rayon_avant_m": 23.3,
+    "rayon_apres_m": 23.3,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 13019,
+    "sens": "gauche",
+    "cap_avant_deg": 43.3,
+    "cap_apres_deg": 43.3,
+    "rayon_avant_m": 14.6,
+    "rayon_apres_m": 14.8,
+    "ecart_rayon_pct": 1.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 13145,
+    "sens": "gauche",
+    "cap_avant_deg": 18.8,
+    "cap_apres_deg": 18.9,
+    "rayon_avant_m": 34.0,
+    "rayon_apres_m": 34.5,
+    "ecart_rayon_pct": 1.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 13194,
+    "sens": "droite",
+    "cap_avant_deg": -11.4,
+    "cap_apres_deg": -11.4,
+    "rayon_avant_m": 47.1,
+    "rayon_apres_m": 48.2,
+    "ecart_rayon_pct": 2.4,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 13230,
+    "sens": "gauche",
+    "cap_avant_deg": 10.0,
+    "cap_apres_deg": 10.1,
+    "rayon_avant_m": 65.7,
+    "rayon_apres_m": 66.2,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 13291,
+    "sens": "droite",
+    "cap_avant_deg": -9.6,
+    "cap_apres_deg": -8.6,
+    "rayon_avant_m": 87.7,
+    "rayon_apres_m": 105.8,
+    "ecart_rayon_pct": 20.7,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 13359,
+    "sens": "gauche",
+    "cap_avant_deg": 13.6,
+    "cap_apres_deg": 13.7,
+    "rayon_avant_m": 65.9,
+    "rayon_apres_m": 67.1,
+    "ecart_rayon_pct": 1.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 13500,
+    "sens": "droite",
+    "cap_avant_deg": -26.2,
+    "cap_apres_deg": -26.0,
+    "rayon_avant_m": 33.4,
+    "rayon_apres_m": 33.8,
+    "ecart_rayon_pct": 1.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 13528,
+    "sens": "gauche",
+    "cap_avant_deg": 21.8,
+    "cap_apres_deg": 21.8,
+    "rayon_avant_m": 39.0,
+    "rayon_apres_m": 39.0,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 13558,
+    "sens": "gauche",
+    "cap_avant_deg": 16.3,
+    "cap_apres_deg": 16.2,
+    "rayon_avant_m": 38.1,
+    "rayon_apres_m": 38.7,
+    "ecart_rayon_pct": 1.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 13595,
+    "sens": "droite",
+    "cap_avant_deg": -71.7,
+    "cap_apres_deg": -71.7,
+    "rayon_avant_m": 20.1,
+    "rayon_apres_m": 20.2,
+    "ecart_rayon_pct": 0.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 13639,
+    "sens": "droite",
+    "cap_avant_deg": -37.8,
+    "cap_apres_deg": -37.8,
+    "rayon_avant_m": 25.7,
+    "rayon_apres_m": 25.7,
+    "ecart_rayon_pct": -0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 13942,
+    "sens": "gauche",
+    "cap_avant_deg": 12.6,
+    "cap_apres_deg": 12.6,
+    "rayon_avant_m": 63.1,
+    "rayon_apres_m": 64.7,
+    "ecart_rayon_pct": 2.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 13992,
+    "sens": "droite",
+    "cap_avant_deg": -36.8,
+    "cap_apres_deg": -36.8,
+    "rayon_avant_m": 20.7,
+    "rayon_apres_m": 21.0,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 14070,
+    "sens": "droite",
+    "cap_avant_deg": -36.3,
+    "cap_apres_deg": -36.2,
+    "rayon_avant_m": 23.0,
+    "rayon_apres_m": 23.0,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 14102,
+    "sens": "droite",
+    "cap_avant_deg": -32.1,
+    "cap_apres_deg": -32.1,
+    "rayon_avant_m": 25.7,
+    "rayon_apres_m": 26.1,
+    "ecart_rayon_pct": 1.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 14138,
+    "sens": "gauche",
+    "cap_avant_deg": 14.6,
+    "cap_apres_deg": 14.6,
+    "rayon_avant_m": 71.9,
+    "rayon_apres_m": 72.1,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 14183,
+    "sens": "gauche",
+    "cap_avant_deg": 52.6,
+    "cap_apres_deg": 52.7,
+    "rayon_avant_m": 25.5,
+    "rayon_apres_m": 25.9,
+    "ecart_rayon_pct": 1.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 14226,
+    "sens": "gauche",
+    "cap_avant_deg": 16.5,
+    "cap_apres_deg": 16.5,
+    "rayon_avant_m": 70.2,
+    "rayon_apres_m": 70.6,
+    "ecart_rayon_pct": 0.5,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 14252,
+    "sens": "gauche",
+    "cap_avant_deg": 17.8,
+    "cap_apres_deg": 17.8,
+    "rayon_avant_m": 34.3,
+    "rayon_apres_m": 34.8,
+    "ecart_rayon_pct": 1.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 14329,
+    "sens": "droite",
+    "cap_avant_deg": -53.2,
+    "cap_apres_deg": -53.1,
+    "rayon_avant_m": 27.0,
+    "rayon_apres_m": 27.0,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 14384,
+    "sens": "droite",
+    "cap_avant_deg": -7.5,
+    "cap_apres_deg": -8.2,
+    "rayon_avant_m": 66.7,
+    "rayon_apres_m": 92.3,
+    "ecart_rayon_pct": 38.4,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 14403,
+    "sens": "gauche",
+    "cap_avant_deg": 11.4,
+    "cap_apres_deg": 10.3,
+    "rayon_avant_m": 89.2,
+    "rayon_apres_m": 62.9,
+    "ecart_rayon_pct": -29.5,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 14445,
+    "sens": "droite",
+    "cap_avant_deg": -48.1,
+    "cap_apres_deg": -48.1,
+    "rayon_avant_m": 24.1,
+    "rayon_apres_m": 24.3,
+    "ecart_rayon_pct": 0.7,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 14566,
+    "sens": "gauche",
+    "cap_avant_deg": 111.3,
+    "cap_apres_deg": 111.2,
+    "rayon_avant_m": 24.2,
+    "rayon_apres_m": 24.5,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 14643,
+    "sens": "droite",
+    "cap_avant_deg": -9.3,
+    "cap_apres_deg": -9.3,
+    "rayon_avant_m": 73.2,
+    "rayon_apres_m": 74.2,
+    "ecart_rayon_pct": 1.4,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 14670,
+    "sens": "droite",
+    "cap_avant_deg": -20.7,
+    "cap_apres_deg": -20.8,
+    "rayon_avant_m": 24.8,
+    "rayon_apres_m": 25.4,
+    "ecart_rayon_pct": 2.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 14691,
+    "sens": "droite",
+    "cap_avant_deg": -11.7,
+    "cap_apres_deg": -11.8,
+    "rayon_avant_m": 61.0,
+    "rayon_apres_m": 61.6,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 14717,
+    "sens": "droite",
+    "cap_avant_deg": -10.5,
+    "cap_apres_deg": -10.5,
+    "rayon_avant_m": 39.9,
+    "rayon_apres_m": 40.3,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 15006,
+    "sens": "gauche",
+    "cap_avant_deg": 116.9,
+    "cap_apres_deg": 116.9,
+    "rayon_avant_m": 19.2,
+    "rayon_apres_m": 19.3,
+    "ecart_rayon_pct": 0.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 15088,
+    "sens": "droite",
+    "cap_avant_deg": -18.6,
+    "cap_apres_deg": -18.6,
+    "rayon_avant_m": 31.6,
+    "rayon_apres_m": 31.5,
+    "ecart_rayon_pct": -0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 15173,
+    "sens": "droite",
+    "cap_avant_deg": -64.3,
+    "cap_apres_deg": -64.3,
+    "rayon_avant_m": 18.5,
+    "rayon_apres_m": 18.5,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 15230,
+    "sens": "gauche",
+    "cap_avant_deg": 94.6,
+    "cap_apres_deg": 94.4,
+    "rayon_avant_m": 24.5,
+    "rayon_apres_m": 24.7,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 15307,
+    "sens": "droite",
+    "cap_avant_deg": -8.3,
+    "cap_apres_deg": -9.3,
+    "rayon_avant_m": 44.7,
+    "rayon_apres_m": 75.2,
+    "ecart_rayon_pct": 68.0,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 15389,
+    "sens": "droite",
+    "cap_avant_deg": -147.8,
+    "cap_apres_deg": -147.7,
+    "rayon_avant_m": 15.4,
+    "rayon_apres_m": 15.4,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 15453,
+    "sens": "gauche",
+    "cap_avant_deg": 146.8,
+    "cap_apres_deg": 146.8,
+    "rayon_avant_m": 12.2,
+    "rayon_apres_m": 12.2,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 15550,
+    "sens": "droite",
+    "cap_avant_deg": -27.5,
+    "cap_apres_deg": -27.7,
+    "rayon_avant_m": 29.3,
+    "rayon_apres_m": 30.0,
+    "ecart_rayon_pct": 2.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 15622,
+    "sens": "gauche",
+    "cap_avant_deg": 51.0,
+    "cap_apres_deg": 51.0,
+    "rayon_avant_m": 19.6,
+    "rayon_apres_m": 19.9,
+    "ecart_rayon_pct": 1.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 15674,
+    "sens": "droite",
+    "cap_avant_deg": -153.7,
+    "cap_apres_deg": -153.7,
+    "rayon_avant_m": 9.6,
+    "rayon_apres_m": 11.1,
+    "ecart_rayon_pct": 15.8,
+    "pres_d_une_cassure": true,
+    "franc": true
+   },
+   {
+    "pk": 15779,
+    "sens": "droite",
+    "cap_avant_deg": -50.3,
+    "cap_apres_deg": -50.4,
+    "rayon_avant_m": 33.8,
+    "rayon_apres_m": 34.3,
+    "ecart_rayon_pct": 1.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 15920,
+    "sens": "gauche",
+    "cap_avant_deg": 110.0,
+    "cap_apres_deg": 110.1,
+    "rayon_avant_m": 19.5,
+    "rayon_apres_m": 19.6,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16012,
+    "sens": "droite",
+    "cap_avant_deg": -11.3,
+    "cap_apres_deg": -11.2,
+    "rayon_avant_m": 41.9,
+    "rayon_apres_m": 43.1,
+    "ecart_rayon_pct": 2.6,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 16093,
+    "sens": "droite",
+    "cap_avant_deg": -71.7,
+    "cap_apres_deg": -71.7,
+    "rayon_avant_m": 16.7,
+    "rayon_apres_m": 16.7,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16236,
+    "sens": "gauche",
+    "cap_avant_deg": 14.9,
+    "cap_apres_deg": 14.9,
+    "rayon_avant_m": 32.8,
+    "rayon_apres_m": 32.8,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16328,
+    "sens": "droite",
+    "cap_avant_deg": -22.0,
+    "cap_apres_deg": -22.0,
+    "rayon_avant_m": 54.1,
+    "rayon_apres_m": 54.1,
+    "ecart_rayon_pct": 0.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16380,
+    "sens": "droite",
+    "cap_avant_deg": -12.6,
+    "cap_apres_deg": -12.7,
+    "rayon_avant_m": 31.6,
+    "rayon_apres_m": 30.7,
+    "ecart_rayon_pct": -2.8,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16402,
+    "sens": "gauche",
+    "cap_avant_deg": 26.1,
+    "cap_apres_deg": 26.2,
+    "rayon_avant_m": 34.5,
+    "rayon_apres_m": 34.5,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16431,
+    "sens": "droite",
+    "cap_avant_deg": -45.0,
+    "cap_apres_deg": -45.0,
+    "rayon_avant_m": 20.3,
+    "rayon_apres_m": 20.4,
+    "ecart_rayon_pct": 0.6,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16460,
+    "sens": "gauche",
+    "cap_avant_deg": 13.0,
+    "cap_apres_deg": 12.9,
+    "rayon_avant_m": 80.8,
+    "rayon_apres_m": 80.5,
+    "ecart_rayon_pct": -0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16537,
+    "sens": "gauche",
+    "cap_avant_deg": 60.9,
+    "cap_apres_deg": 60.9,
+    "rayon_avant_m": 28.1,
+    "rayon_apres_m": 28.3,
+    "ecart_rayon_pct": 1.0,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16587,
+    "sens": "droite",
+    "cap_avant_deg": -101.3,
+    "cap_apres_deg": -101.4,
+    "rayon_avant_m": 20.0,
+    "rayon_apres_m": 20.0,
+    "ecart_rayon_pct": 0.4,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16677,
+    "sens": "gauche",
+    "cap_avant_deg": 46.4,
+    "cap_apres_deg": 46.4,
+    "rayon_avant_m": 33.3,
+    "rayon_apres_m": 33.8,
+    "ecart_rayon_pct": 1.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16718,
+    "sens": "droite",
+    "cap_avant_deg": -76.9,
+    "cap_apres_deg": -76.9,
+    "rayon_avant_m": 15.1,
+    "rayon_apres_m": 15.1,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16746,
+    "sens": "gauche",
+    "cap_avant_deg": 25.9,
+    "cap_apres_deg": 26.0,
+    "rayon_avant_m": 24.7,
+    "rayon_apres_m": 25.0,
+    "ecart_rayon_pct": 1.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16773,
+    "sens": "droite",
+    "cap_avant_deg": -17.3,
+    "cap_apres_deg": -17.3,
+    "rayon_avant_m": 44.4,
+    "rayon_apres_m": 44.5,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16819,
+    "sens": "gauche",
+    "cap_avant_deg": 54.8,
+    "cap_apres_deg": 54.8,
+    "rayon_avant_m": 50.1,
+    "rayon_apres_m": 50.2,
+    "ecart_rayon_pct": 0.2,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 16932,
+    "sens": "gauche",
+    "cap_avant_deg": 11.3,
+    "cap_apres_deg": 9.7,
+    "rayon_avant_m": 107.6,
+    "rayon_apres_m": 102.5,
+    "ecart_rayon_pct": -4.8,
+    "pres_d_une_cassure": false,
+    "franc": false
+   },
+   {
+    "pk": 17115,
+    "sens": "droite",
+    "cap_avant_deg": -184.3,
+    "cap_apres_deg": -184.4,
+    "rayon_avant_m": 14.8,
+    "rayon_apres_m": 14.8,
+    "ecart_rayon_pct": 0.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 17201,
+    "sens": "gauche",
+    "cap_avant_deg": 19.8,
+    "cap_apres_deg": 19.5,
+    "rayon_avant_m": 84.4,
+    "rayon_apres_m": 88.0,
+    "ecart_rayon_pct": 4.3,
+    "pres_d_une_cassure": false,
+    "franc": true
+   },
+   {
+    "pk": 17279,
+    "sens": "droite",
+    "cap_avant_deg": -14.4,
+    "cap_apres_deg": -14.1,
+    "rayon_avant_m": 53.8,
+    "rayon_apres_m": 53.8,
+    "ecart_rayon_pct": 0.1,
+    "pres_d_une_cassure": false,
+    "franc": true
+   }
+  ]
+ },
+ "longueur_es_m": {
+  "avant": 16948.47,
+  "apres": 16945.84
+ },
+ "largeur_m": {
+  "mediane_avant": 6.4,
+  "mediane_apres": 6.37,
+  "saut_max_avant": 0.43,
+  "saut_max_apres": 0.28
+ },
+ "profil_en_travers": {
+  "toit_admis_pct": [
+   -4.5,
+   3.0
+  ],
+  "saut_de_devers_max_pct_par_m": 4.0,
+  "metres_repris": 1652,
+  "troncons": [
+   {
+    "pk_debut": 97,
+    "pk_fin": 104,
+    "correction_max_gauche_m": 0.16,
+    "correction_max_droite_m": 0.03
+   },
+   {
+    "pk_debut": 157,
+    "pk_fin": 167,
+    "correction_max_gauche_m": 0.08,
+    "correction_max_droite_m": 0.55
+   },
+   {
+    "pk_debut": 270,
+    "pk_fin": 288,
+    "correction_max_gauche_m": 0.09,
+    "correction_max_droite_m": 0.76
+   },
+   {
+    "pk_debut": 1033,
+    "pk_fin": 1042,
+    "correction_max_gauche_m": 0.35,
+    "correction_max_droite_m": 0.06
+   },
+   {
+    "pk_debut": 1128,
+    "pk_fin": 1143,
+    "correction_max_gauche_m": 0.05,
+    "correction_max_droite_m": 0.77
+   },
+   {
+    "pk_debut": 1215,
+    "pk_fin": 1227,
+    "correction_max_gauche_m": 0.47,
+    "correction_max_droite_m": 0.04
+   },
+   {
+    "pk_debut": 1268,
+    "pk_fin": 1302,
+    "correction_max_gauche_m": 0.04,
+    "correction_max_droite_m": 1.16
+   },
+   {
+    "pk_debut": 1615,
+    "pk_fin": 1633,
+    "correction_max_gauche_m": 0.1,
+    "correction_max_droite_m": 1.13
+   },
+   {
+    "pk_debut": 1677,
+    "pk_fin": 1683,
+    "correction_max_gauche_m": 0.07,
+    "correction_max_droite_m": 0.14
+   },
+   {
+    "pk_debut": 2177,
+    "pk_fin": 2183,
+    "correction_max_gauche_m": 0.05,
+    "correction_max_droite_m": 0.37
+   },
+   {
+    "pk_debut": 2191,
+    "pk_fin": 2201,
+    "correction_max_gauche_m": 0.31,
+    "correction_max_droite_m": 0.05
+   },
+   {
+    "pk_debut": 2214,
+    "pk_fin": 2221,
+    "correction_max_gauche_m": 0.16,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 2777,
+    "pk_fin": 2783,
+    "correction_max_gauche_m": 0.06,
+    "correction_max_droite_m": 0.05
+   },
+   {
+    "pk_debut": 4123,
+    "pk_fin": 4129,
+    "correction_max_gauche_m": 0.06,
+    "correction_max_droite_m": 0.12
+   },
+   {
+    "pk_debut": 4374,
+    "pk_fin": 4385,
+    "correction_max_gauche_m": 0.21,
+    "correction_max_droite_m": 0.07
+   },
+   {
+    "pk_debut": 4967,
+    "pk_fin": 4974,
+    "correction_max_gauche_m": 0.03,
+    "correction_max_droite_m": 0.32
+   },
+   {
+    "pk_debut": 5045,
+    "pk_fin": 5119,
+    "correction_max_gauche_m": 2.43,
+    "correction_max_droite_m": 4.73
+   },
+   {
+    "pk_debut": 5392,
+    "pk_fin": 5420,
+    "correction_max_gauche_m": 0.1,
+    "correction_max_droite_m": 2.02
+   },
+   {
+    "pk_debut": 5441,
+    "pk_fin": 5469,
+    "correction_max_gauche_m": 0.07,
+    "correction_max_droite_m": 2.0
+   },
+   {
+    "pk_debut": 5523,
+    "pk_fin": 5532,
+    "correction_max_gauche_m": 0.35,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 5556,
+    "pk_fin": 5578,
+    "correction_max_gauche_m": 0.64,
+    "correction_max_droite_m": 0.08
+   },
+   {
+    "pk_debut": 5684,
+    "pk_fin": 5708,
+    "correction_max_gauche_m": 1.05,
+    "correction_max_droite_m": 0.05
+   },
+   {
+    "pk_debut": 5730,
+    "pk_fin": 5757,
+    "correction_max_gauche_m": 1.47,
+    "correction_max_droite_m": 0.08
+   },
+   {
+    "pk_debut": 5777,
+    "pk_fin": 5806,
+    "correction_max_gauche_m": 0.94,
+    "correction_max_droite_m": 0.63
+   },
+   {
+    "pk_debut": 6018,
+    "pk_fin": 6026,
+    "correction_max_gauche_m": 0.35,
+    "correction_max_droite_m": 0.1
+   },
+   {
+    "pk_debut": 6185,
+    "pk_fin": 6194,
+    "correction_max_gauche_m": 0.24,
+    "correction_max_droite_m": 0.03
+   },
+   {
+    "pk_debut": 6571,
+    "pk_fin": 6590,
+    "correction_max_gauche_m": 0.59,
+    "correction_max_droite_m": 0.07
+   },
+   {
+    "pk_debut": 6664,
+    "pk_fin": 6674,
+    "correction_max_gauche_m": 0.06,
+    "correction_max_droite_m": 0.15
+   },
+   {
+    "pk_debut": 6726,
+    "pk_fin": 6735,
+    "correction_max_gauche_m": 0.18,
+    "correction_max_droite_m": 0.05
+   },
+   {
+    "pk_debut": 6947,
+    "pk_fin": 6957,
+    "correction_max_gauche_m": 0.06,
+    "correction_max_droite_m": 0.27
+   },
+   {
+    "pk_debut": 6959,
+    "pk_fin": 6976,
+    "correction_max_gauche_m": 0.12,
+    "correction_max_droite_m": 0.07
+   },
+   {
+    "pk_debut": 7042,
+    "pk_fin": 7069,
+    "correction_max_gauche_m": 0.05,
+    "correction_max_droite_m": 1.8
+   },
+   {
+    "pk_debut": 7101,
+    "pk_fin": 7112,
+    "correction_max_gauche_m": 0.29,
+    "correction_max_droite_m": 0.03
+   },
+   {
+    "pk_debut": 7143,
+    "pk_fin": 7160,
+    "correction_max_gauche_m": 0.05,
+    "correction_max_droite_m": 0.15
+   },
+   {
+    "pk_debut": 7186,
+    "pk_fin": 7195,
+    "correction_max_gauche_m": 0.33,
+    "correction_max_droite_m": 0.11
+   },
+   {
+    "pk_debut": 7238,
+    "pk_fin": 7248,
+    "correction_max_gauche_m": 0.12,
+    "correction_max_droite_m": 0.06
+   },
+   {
+    "pk_debut": 7433,
+    "pk_fin": 7439,
+    "correction_max_gauche_m": 0.06,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 7730,
+    "pk_fin": 7745,
+    "correction_max_gauche_m": 0.29,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 7900,
+    "pk_fin": 7913,
+    "correction_max_gauche_m": 0.16,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 8053,
+    "pk_fin": 8069,
+    "correction_max_gauche_m": 0.05,
+    "correction_max_droite_m": 0.5
+   },
+   {
+    "pk_debut": 8354,
+    "pk_fin": 8365,
+    "correction_max_gauche_m": 0.05,
+    "correction_max_droite_m": 0.36
+   },
+   {
+    "pk_debut": 8407,
+    "pk_fin": 8416,
+    "correction_max_gauche_m": 0.02,
+    "correction_max_droite_m": 0.19
+   },
+   {
+    "pk_debut": 8422,
+    "pk_fin": 8428,
+    "correction_max_gauche_m": 0.12,
+    "correction_max_droite_m": 0.01
+   },
+   {
+    "pk_debut": 8492,
+    "pk_fin": 8502,
+    "correction_max_gauche_m": 0.13,
+    "correction_max_droite_m": 0.14
+   },
+   {
+    "pk_debut": 8653,
+    "pk_fin": 8664,
+    "correction_max_gauche_m": 0.14,
+    "correction_max_droite_m": 0.03
+   },
+   {
+    "pk_debut": 8775,
+    "pk_fin": 8782,
+    "correction_max_gauche_m": 0.15,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 8793,
+    "pk_fin": 8802,
+    "correction_max_gauche_m": 0.08,
+    "correction_max_droite_m": 0.21
+   },
+   {
+    "pk_debut": 9027,
+    "pk_fin": 9035,
+    "correction_max_gauche_m": 0.05,
+    "correction_max_droite_m": 0.09
+   },
+   {
+    "pk_debut": 9167,
+    "pk_fin": 9173,
+    "correction_max_gauche_m": 0.09,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 9264,
+    "pk_fin": 9277,
+    "correction_max_gauche_m": 0.21,
+    "correction_max_droite_m": 0.11
+   },
+   {
+    "pk_debut": 9281,
+    "pk_fin": 9305,
+    "correction_max_gauche_m": 0.53,
+    "correction_max_droite_m": 0.05
+   },
+   {
+    "pk_debut": 9633,
+    "pk_fin": 9642,
+    "correction_max_gauche_m": 0.09,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 9901,
+    "pk_fin": 9907,
+    "correction_max_gauche_m": 0.03,
+    "correction_max_droite_m": 0.12
+   },
+   {
+    "pk_debut": 10190,
+    "pk_fin": 10201,
+    "correction_max_gauche_m": 0.31,
+    "correction_max_droite_m": 0.27
+   },
+   {
+    "pk_debut": 10445,
+    "pk_fin": 10461,
+    "correction_max_gauche_m": 0.21,
+    "correction_max_droite_m": 0.07
+   },
+   {
+    "pk_debut": 10851,
+    "pk_fin": 10857,
+    "correction_max_gauche_m": 0.07,
+    "correction_max_droite_m": 0.08
+   },
+   {
+    "pk_debut": 10920,
+    "pk_fin": 10934,
+    "correction_max_gauche_m": 0.11,
+    "correction_max_droite_m": 0.12
+   },
+   {
+    "pk_debut": 11062,
+    "pk_fin": 11088,
+    "correction_max_gauche_m": 0.14,
+    "correction_max_droite_m": 1.39
+   },
+   {
+    "pk_debut": 11210,
+    "pk_fin": 11243,
+    "correction_max_gauche_m": 0.26,
+    "correction_max_droite_m": 0.84
+   },
+   {
+    "pk_debut": 11421,
+    "pk_fin": 11440,
+    "correction_max_gauche_m": 0.33,
+    "correction_max_droite_m": 0.05
+   },
+   {
+    "pk_debut": 11494,
+    "pk_fin": 11500,
+    "correction_max_gauche_m": 0.01,
+    "correction_max_droite_m": 0.09
+   },
+   {
+    "pk_debut": 11614,
+    "pk_fin": 11621,
+    "correction_max_gauche_m": 0.01,
+    "correction_max_droite_m": 0.08
+   },
+   {
+    "pk_debut": 11642,
+    "pk_fin": 11651,
+    "correction_max_gauche_m": 0.19,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 11708,
+    "pk_fin": 11724,
+    "correction_max_gauche_m": 0.29,
+    "correction_max_droite_m": 0.05
+   },
+   {
+    "pk_debut": 11834,
+    "pk_fin": 11845,
+    "correction_max_gauche_m": 0.39,
+    "correction_max_droite_m": 0.15
+   },
+   {
+    "pk_debut": 12039,
+    "pk_fin": 12051,
+    "correction_max_gauche_m": 0.76,
+    "correction_max_droite_m": 0.56
+   },
+   {
+    "pk_debut": 12205,
+    "pk_fin": 12219,
+    "correction_max_gauche_m": 0.36,
+    "correction_max_droite_m": 0.26
+   },
+   {
+    "pk_debut": 12561,
+    "pk_fin": 12569,
+    "correction_max_gauche_m": 0.2,
+    "correction_max_droite_m": 0.15
+   },
+   {
+    "pk_debut": 12651,
+    "pk_fin": 12677,
+    "correction_max_gauche_m": 0.66,
+    "correction_max_droite_m": 0.58
+   },
+   {
+    "pk_debut": 12852,
+    "pk_fin": 12861,
+    "correction_max_gauche_m": 0.07,
+    "correction_max_droite_m": 0.13
+   },
+   {
+    "pk_debut": 12925,
+    "pk_fin": 12937,
+    "correction_max_gauche_m": 0.25,
+    "correction_max_droite_m": 0.03
+   },
+   {
+    "pk_debut": 13138,
+    "pk_fin": 13170,
+    "correction_max_gauche_m": 0.11,
+    "correction_max_droite_m": 0.13
+   },
+   {
+    "pk_debut": 13432,
+    "pk_fin": 13444,
+    "correction_max_gauche_m": 0.02,
+    "correction_max_droite_m": 0.13
+   },
+   {
+    "pk_debut": 13892,
+    "pk_fin": 13900,
+    "correction_max_gauche_m": 0.02,
+    "correction_max_droite_m": 0.22
+   },
+   {
+    "pk_debut": 13913,
+    "pk_fin": 13943,
+    "correction_max_gauche_m": 0.67,
+    "correction_max_droite_m": 0.65
+   },
+   {
+    "pk_debut": 13947,
+    "pk_fin": 13973,
+    "correction_max_gauche_m": 0.13,
+    "correction_max_droite_m": 0.62
+   },
+   {
+    "pk_debut": 13990,
+    "pk_fin": 14013,
+    "correction_max_gauche_m": 0.5,
+    "correction_max_droite_m": 0.46
+   },
+   {
+    "pk_debut": 14054,
+    "pk_fin": 14065,
+    "correction_max_gauche_m": 0.31,
+    "correction_max_droite_m": 0.28
+   },
+   {
+    "pk_debut": 14160,
+    "pk_fin": 14171,
+    "correction_max_gauche_m": 0.42,
+    "correction_max_droite_m": 0.27
+   },
+   {
+    "pk_debut": 14326,
+    "pk_fin": 14336,
+    "correction_max_gauche_m": 0.33,
+    "correction_max_droite_m": 0.03
+   },
+   {
+    "pk_debut": 14360,
+    "pk_fin": 14366,
+    "correction_max_gauche_m": 0.03,
+    "correction_max_droite_m": 0.08
+   },
+   {
+    "pk_debut": 14408,
+    "pk_fin": 14419,
+    "correction_max_gauche_m": 0.14,
+    "correction_max_droite_m": 0.41
+   },
+   {
+    "pk_debut": 14422,
+    "pk_fin": 14436,
+    "correction_max_gauche_m": 0.54,
+    "correction_max_droite_m": 0.07
+   },
+   {
+    "pk_debut": 14440,
+    "pk_fin": 14450,
+    "correction_max_gauche_m": 0.16,
+    "correction_max_droite_m": 0.15
+   },
+   {
+    "pk_debut": 14479,
+    "pk_fin": 14498,
+    "correction_max_gauche_m": 0.39,
+    "correction_max_droite_m": 0.07
+   },
+   {
+    "pk_debut": 14512,
+    "pk_fin": 14539,
+    "correction_max_gauche_m": 0.3,
+    "correction_max_droite_m": 0.05
+   },
+   {
+    "pk_debut": 14727,
+    "pk_fin": 14735,
+    "correction_max_gauche_m": 0.32,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 14934,
+    "pk_fin": 14941,
+    "correction_max_gauche_m": 0.21,
+    "correction_max_droite_m": 0.02
+   },
+   {
+    "pk_debut": 15185,
+    "pk_fin": 15191,
+    "correction_max_gauche_m": 0.02,
+    "correction_max_droite_m": 0.14
+   },
+   {
+    "pk_debut": 15281,
+    "pk_fin": 15301,
+    "correction_max_gauche_m": 0.03,
+    "correction_max_droite_m": 0.44
+   },
+   {
+    "pk_debut": 15442,
+    "pk_fin": 15475,
+    "correction_max_gauche_m": 0.53,
+    "correction_max_droite_m": 0.23
+   },
+   {
+    "pk_debut": 15498,
+    "pk_fin": 15505,
+    "correction_max_gauche_m": 0.06,
+    "correction_max_droite_m": 0.2
+   },
+   {
+    "pk_debut": 15727,
+    "pk_fin": 15738,
+    "correction_max_gauche_m": 0.01,
+    "correction_max_droite_m": 0.06
+   },
+   {
+    "pk_debut": 15753,
+    "pk_fin": 15771,
+    "correction_max_gauche_m": 1.97,
+    "correction_max_droite_m": 0.66
+   },
+   {
+    "pk_debut": 15832,
+    "pk_fin": 15841,
+    "correction_max_gauche_m": 0.02,
+    "correction_max_droite_m": 0.16
+   },
+   {
+    "pk_debut": 15850,
+    "pk_fin": 15856,
+    "correction_max_gauche_m": 0.01,
+    "correction_max_droite_m": 0.07
+   },
+   {
+    "pk_debut": 15925,
+    "pk_fin": 15933,
+    "correction_max_gauche_m": 0.03,
+    "correction_max_droite_m": 0.11
+   },
+   {
+    "pk_debut": 16089,
+    "pk_fin": 16097,
+    "correction_max_gauche_m": 0.05,
+    "correction_max_droite_m": 0.28
+   },
+   {
+    "pk_debut": 16228,
+    "pk_fin": 16249,
+    "correction_max_gauche_m": 0.05,
+    "correction_max_droite_m": 0.56
+   },
+   {
+    "pk_debut": 16507,
+    "pk_fin": 16514,
+    "correction_max_gauche_m": 0.01,
+    "correction_max_droite_m": 0.13
+   },
+   {
+    "pk_debut": 16618,
+    "pk_fin": 16627,
+    "correction_max_gauche_m": 0.02,
+    "correction_max_droite_m": 0.2
+   },
+   {
+    "pk_debut": 16640,
+    "pk_fin": 16651,
+    "correction_max_gauche_m": 0.01,
+    "correction_max_droite_m": 0.32
+   },
+   {
+    "pk_debut": 16709,
+    "pk_fin": 16725,
+    "correction_max_gauche_m": 0.09,
+    "correction_max_droite_m": 0.4
+   },
+   {
+    "pk_debut": 16761,
+    "pk_fin": 16775,
+    "correction_max_gauche_m": 0.07,
+    "correction_max_droite_m": 0.56
+   },
+   {
+    "pk_debut": 16786,
+    "pk_fin": 16792,
+    "correction_max_gauche_m": 0.01,
+    "correction_max_droite_m": 0.12
+   },
+   {
+    "pk_debut": 17090,
+    "pk_fin": 17129,
+    "correction_max_gauche_m": 0.43,
+    "correction_max_droite_m": 0.85
+   },
+   {
+    "pk_debut": 17223,
+    "pk_fin": 17234,
+    "correction_max_gauche_m": 0.18,
+    "correction_max_droite_m": 0.03
+   },
+   {
+    "pk_debut": 17288,
+    "pk_fin": 17294,
+    "correction_max_gauche_m": 0.19,
+    "correction_max_droite_m": 0.02
+   }
+  ],
+  "devers_extreme_avant_pct": 150.4,
+  "devers_extreme_apres_pct": 17.8
+ },
+ "profil_en_long": {
+  "lambda_axe": 4000.0,
+  "tolerance_axe_m": 0.05,
+  "lambda_devers": 1000.0,
+  "tolerance_devers_pct": 2.0,
+  "deplacement_axe_m": {
+   "moyen": 0.0029,
+   "max": 0.033
+  },
+  "deplacement_bords_m": {
+   "moyen": 0.011,
+   "max": 0.377
+  },
+  "acceleration_verticale_a_90_kmh_g": {
+   "axe_avant": [
+    0.187,
+    6.38,
+    "maximum au PK 16949"
+   ],
+   "axe_apres": [
+    0.095,
+    2.16,
+    "maximum au PK 17113"
+   ],
+   "bord_gauche_avant": [
+    0.473,
+    7.2,
+    "maximum au PK 16949"
+   ],
+   "bord_gauche_apres": [
+    0.182,
+    2.16,
+    "maximum au PK 17113"
+   ],
+   "bord_droit_avant": [
+    0.489,
+    5.19,
+    "maximum au PK 1949"
+   ],
+   "bord_droit_apres": [
+    0.181,
+    2.16,
+    "maximum au PK 17113"
+   ]
+  },
+  "devers_aberrants": {
+   "metres": 892,
+   "troncons": [
+    [
+     -146,
+     -141
+    ],
+    [
+     -127,
+     -112
+    ],
+    [
+     -53,
+     -47
+    ],
+    [
+     52,
+     57
+    ],
+    [
+     70,
+     76
+    ],
+    [
+     290,
+     296
+    ],
+    [
+     327,
+     334
+    ],
+    [
+     524,
+     530
+    ],
+    [
+     586,
+     590
+    ],
+    [
+     625,
+     632
+    ],
+    [
+     1009,
+     1015
+    ],
+    [
+     1020,
+     1027
+    ],
+    [
+     1029,
+     1034
+    ],
+    [
+     1401,
+     1408
+    ],
+    [
+     1654,
+     1660
+    ],
+    [
+     1815,
+     1824
+    ],
+    [
+     1830,
+     1835
+    ],
+    [
+     1946,
+     1952
+    ],
+    [
+     2546,
+     2550
+    ],
+    [
+     3140,
+     3144
+    ],
+    [
+     4501,
+     4508
+    ],
+    [
+     5120,
+     5125
+    ],
+    [
+     5313,
+     5321
+    ],
+    [
+     5329,
+     5333
+    ],
+    [
+     5772,
+     5778
+    ],
+    [
+     5935,
+     5941
+    ],
+    [
+     6029,
+     6033
+    ],
+    [
+     6240,
+     6246
+    ],
+    [
+     6405,
+     6409
+    ],
+    [
+     6989,
+     6993
+    ],
+    [
+     7011,
+     7018
+    ],
+    [
+     7032,
+     7038
+    ],
+    [
+     7114,
+     7120
+    ],
+    [
+     7172,
+     7177
+    ],
+    [
+     7182,
+     7186
+    ],
+    [
+     7289,
+     7293
+    ],
+    [
+     7430,
+     7434
+    ],
+    [
+     7987,
+     7991
+    ],
+    [
+     8448,
+     8453
+    ],
+    [
+     8455,
+     8460
+    ],
+    [
+     8486,
+     8490
+    ],
+    [
+     8540,
+     8546
+    ],
+    [
+     8786,
+     8797
+    ],
+    [
+     8827,
+     8834
+    ],
+    [
+     8908,
+     8912
+    ],
+    [
+     8966,
+     8984
+    ],
+    [
+     9062,
+     9070
+    ],
+    [
+     9084,
+     9091
+    ],
+    [
+     9105,
+     9111
+    ],
+    [
+     9158,
+     9169
+    ],
+    [
+     9248,
+     9256
+    ],
+    [
+     9420,
+     9424
+    ],
+    [
+     9682,
+     9686
+    ],
+    [
+     9852,
+     9858
+    ],
+    [
+     9867,
+     9878
+    ],
+    [
+     9932,
+     9944
+    ],
+    [
+     10198,
+     10204
+    ],
+    [
+     10226,
+     10233
+    ],
+    [
+     10333,
+     10338
+    ],
+    [
+     10377,
+     10383
+    ],
+    [
+     10397,
+     10404
+    ],
+    [
+     10406,
+     10415
+    ],
+    [
+     10438,
+     10442
+    ],
+    [
+     10464,
+     10469
+    ],
+    [
+     10710,
+     10715
+    ],
+    [
+     10831,
+     10838
+    ],
+    [
+     11034,
+     11038
+    ],
+    [
+     11253,
+     11258
+    ],
+    [
+     11368,
+     11376
+    ],
+    [
+     11490,
+     11497
+    ],
+    [
+     11945,
+     11951
+    ],
+    [
+     12307,
+     12312
+    ],
+    [
+     12317,
+     12322
+    ],
+    [
+     12412,
+     12419
+    ],
+    [
+     12526,
+     12532
+    ],
+    [
+     12689,
+     12693
+    ],
+    [
+     12729,
+     12734
+    ],
+    [
+     12823,
+     12829
+    ],
+    [
+     13380,
+     13387
+    ],
+    [
+     13767,
+     13772
+    ],
+    [
+     13842,
+     13850
+    ],
+    [
+     13870,
+     13881
+    ],
+    [
+     13978,
+     13982
+    ],
+    [
+     14062,
+     14068
+    ],
+    [
+     14146,
+     14153
+    ],
+    [
+     14367,
+     14371
+    ],
+    [
+     14399,
+     14406
+    ],
+    [
+     14569,
+     14577
+    ],
+    [
+     14737,
+     14743
+    ],
+    [
+     14746,
+     14750
+    ],
+    [
+     14794,
+     14800
+    ],
+    [
+     14828,
+     14834
+    ],
+    [
+     15051,
+     15055
+    ],
+    [
+     15115,
+     15121
+    ],
+    [
+     15157,
+     15163
+    ],
+    [
+     15237,
+     15241
+    ],
+    [
+     15246,
+     15250
+    ],
+    [
+     15269,
+     15277
+    ],
+    [
+     15394,
+     15402
+    ],
+    [
+     15542,
+     15548
+    ],
+    [
+     15618,
+     15623
+    ],
+    [
+     15627,
+     15633
+    ],
+    [
+     15656,
+     15663
+    ],
+    [
+     15793,
+     15800
+    ],
+    [
+     15855,
+     15859
+    ],
+    [
+     15981,
+     15986
+    ],
+    [
+     16127,
+     16133
+    ],
+    [
+     16165,
+     16174
+    ],
+    [
+     16200,
+     16204
+    ],
+    [
+     16311,
+     16324
+    ],
+    [
+     16338,
+     16343
+    ],
+    [
+     16345,
+     16352
+    ],
+    [
+     16371,
+     16377
+    ],
+    [
+     16397,
+     16404
+    ],
+    [
+     16432,
+     16437
+    ],
+    [
+     16578,
+     16591
+    ],
+    [
+     16593,
+     16598
+    ],
+    [
+     16630,
+     16634
+    ],
+    [
+     16652,
+     16658
+    ],
+    [
+     16774,
+     16780
+    ],
+    [
+     16860,
+     16868
+    ],
+    [
+     17054,
+     17058
+    ],
+    [
+     17282,
+     17288
+    ]
+   ]
+  }
+ },
+ "echecs": []
+}

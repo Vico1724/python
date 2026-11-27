@@ -1,0 +1,191 @@
+{
+ "note": "Rempli le 19/11/2026 pour La Sainte Baume (carrefour D2 / D45A au PK ≈ 11 580 ; accès au parking du col au PK ≈ 8 015, laissé inactif : piste de gravier, pas d'enrobé). Lu par scripts/12_carrefours_annexes.py. Coordonnées Lambert-93 (EPSG:2154) en mètres, PK du projet (data/processed/chaussee_precise.csv, PK 0 = départ). Chaque élément porte sa source (ortho IGN 20 cm data/raw/ortho_20cm.tif, MNT LiDAR HD 50 cm, BD TOPO troncon_de_route, Street View d'octobre 2025 de sainte_baume_streetview, relevés data/reference/zone_depart.json et releve_course/partie_1-2.json) ou « supposé ». Les polygones de surface peuvent déborder sur la chaussée de la spéciale le long de la fermeture : le script la retranche, ce qui recolle exactement leur bord sur la ligne de fermeture (bord droit). Note d'origine (squelette du 18/11/2026, rubriques du Grand Caunet) : pour ajouter un carrefour, un objet de plus dans « carrefours » (actif = true).",
+ "balisage_par_defaut": {
+  "rubalise": {
+   "decalage_bord_m": 0.6,
+   "pas_poteaux_m": 3.0,
+   "hauteur_m": 1.0,
+   "famille_jeu": "rubalise sur piquets (RallyProps/TapePlasticPoleA + acteur de ruban)",
+   "maillage_jeu": "acr/Content/Props/RallyProps/TapePlasticPoleA/SM_PlasticTapePoleA",
+   "acteur_ruban_jeu": "acr/Content/Data/Environments/Common/BC_NarrowTapeActor"
+  },
+  "distance_min_obstacle_m": 0.8,
+  "remarque": "Valeurs et décision du directeur reprises du Grand Caunet (12/11/2026 : piquets et rubalise seulement ; dimensions des maillages du jeu inconnues). La Sainte Baume, vidéo de course du 14/11/2026 (releve_course/partie_2.json, PK de planche, en avance d'environ 25 m sur le tracé) : rubalise rouge sur piquets à gauche, à l'intérieur de l'épingle D2 / D45A (planches 11 520-11 590), lisse de bois et rubalise devant le parking du carrefour à droite (planches 11 536-11 560), bannière du poste 8 radio à gauche ; la fermeture de la D2 vers Plan-d'Aups elle-même n'est pas visible (côté droit caché par le montant) : sa rubalise est posée par 12 le long de la fermeture, par défaut."
+ },
+ "carrefours": [
+  {
+   "nom": "D2 / D45A",
+   "actif": true,
+   "pk": [
+    11555,
+    11600
+   ],
+   "plan": "Épingle à gauche (≈ 179°, rayon ≈ 6 m) : la spéciale arrive du col par la D2 (route de Gémenos, BD TOPO TRONROUT0000000040933761), franchit la ligne d'arrêt (STOP) et tourne à gauche sur la D45A vers Auriol (TRONROUT0000000040933760). La route principale du carrefour est l'alignement D45A - D2 vers Plan-d'Aups (TRONROUT0000000328275317 puis 0040933762), qui part tout droit vers l'est-nord-est depuis le bord extérieur (droit) de l'épingle : c'est la branche fermée à la course. Elle est large de 6,2-6,4 m entre la bordure béton de l'îlot (côté sud-est) et son bord nord-ouest, rives blanches discontinues. Au sud-est de sa bouche, un îlot de sable et de gravier clair bordé de béton (panneau STOP à son angle, poteau directionnel, plaque jaune sur un pin) sert de parking au public ; il est décrit par aires_et_pistes.json (emprise « pierre », PK 11 548-11 580) et n'est pas modélisé ici. Au nord, muret de béton bas et villa (zone_depart.json, objets et constructions). À l'est du nœud BD TOPO (917522,6 ; 6251524,7) partent une route empierrée vers le sud-est et un chemin vers le nord (accès des maisons), non modélisés. L'amorce revêtue va jusqu'à 3,5 m au-delà de ce nœud ; le prolongement de la D2 (décor seul) repart de ce nœud (speciale.json, rubrique prolongements).",
+   "fermetures": [
+    {
+     "nom": "bouche de la D2 vers Plan-d'Aups (bord extérieur de l'épingle)",
+     "de": [
+      917495.75,
+      6251507.08
+     ],
+     "a": [
+      917486.26,
+      6251511.36
+     ],
+     "source": "de : PK 11 575, bord droit de chaussee_precise.csv au droit de l'angle de l'îlot (bout est de la ligne d'arrêt, ortho 20 cm) ; a : PK 11 583,5 (12 le ramène au sommet de bord le plus proche, PK 11 583), où le bord nord-ouest de la D2 (ortho) rejoint le bord droit. Fermeture réelle (rubalise ou barrière du poste 8) non vue : supposée en travers de la bouche."
+    }
+   ],
+   "surfaces_revetues": [
+    {
+     "nom": "bouche et amorce de 38 m de la D2 vers Plan-d'Aups",
+     "polygone": [
+      [
+       917495.32,
+       6251506.82
+      ],
+      [
+       917498.6,
+       6251510.6
+      ],
+      [
+       917507.0,
+       6251514.5
+      ],
+      [
+       917519.0,
+       6251519.7
+      ],
+      [
+       917526.0,
+       6251522.73
+      ],
+      [
+       917523.46,
+       6251528.6
+      ],
+      [
+       917516.7,
+       6251525.6
+      ],
+      [
+       917489.4,
+       6251513.7
+      ],
+      [
+       917486.3,
+       6251512.32
+      ],
+      [
+       917486.37,
+       6251510.87
+      ],
+      [
+       917487.57,
+       6251511.07
+      ],
+      [
+       917488.82,
+       6251511.09
+      ],
+      [
+       917490.08,
+       6251510.88
+      ],
+      [
+       917491.28,
+       6251510.45
+      ],
+      [
+       917492.38,
+       6251509.83
+      ],
+      [
+       917493.35,
+       6251509.07
+      ],
+      [
+       917494.21,
+       6251508.21
+      ],
+      [
+       917494.97,
+       6251507.29
+      ]
+     ],
+     "source": "ortho IGN 20 cm : bord sud-est = ligne d'arrêt blanche (917492,5 ; 6251508 à 917498 ; 6251510,3) prolongée par la bordure béton de l'îlot (917507 ; 6251514,5 à 917519 ; 6251519,7) et, au-delà du nœud, bord de l'enrobé (917527,7 ; 6251523,3) ; bord nord-ouest = bord de l'enrobé lu au carrefour (917487,6 ; 6251512,85 et 917489,4 ; 6251513,7) et 0,3 m au-delà des tirets de rive vus de 917516 à 917524 (entre les deux, sous la cime d'un pin, tracé droit supposé) ; largeur 6,2-6,4 m (BD TOPO : 4,5 m sur le tronçon 328275317, 6,5 m au-delà ; carrefours_es.csv 4,5 m). Angle sud-ouest de l'îlot (917498,6 ; 6251510,6) sous la cime d'un pin : supposé au bout de la ligne d'arrêt. Le côté ouest longe le bord droit de la chaussée de la spéciale à 0,5 m à l'intérieur (retranché par 12) entre les PK 11 575 et 11 583,5. Street View PK+11553_avant et PK+11568_droite (ligne d'arrêt, bordure de l'îlot, rive blanche de la D2).",
+     "a_verifier": "Le bord nord-ouest de l'enrobé du carrefour est à 0,7-1,3 m au-delà du bord droit de chaussee_precise.csv à l'ouest du PK 11 583,5 (début de la D45A) : cette bande n'est pas couverte ici (calage latéral de la chaussée, voir zone_depart.json, « Calage latéral »)."
+    }
+   ],
+   "etiquettes": [
+    [
+     "D2 depuis le col (spéciale)",
+     [
+      917497.3,
+      6251485.0
+     ]
+    ],
+    [
+     "D45A vers Auriol (spéciale)",
+     [
+      917470.0,
+      6251500.0
+     ]
+    ],
+    [
+     "D2 vers Plan-d'Aups (fermée)",
+     [
+      917512.0,
+      6251521.5
+     ]
+    ]
+   ],
+   "rendus": [
+    {
+     "nom": "d2_plongeante",
+     "type": "plongeante",
+     "hauteur_m": 40,
+     "recul_m": 30,
+     "lateral_m": 0
+    },
+    {
+     "nom": "d2_conducteur",
+     "type": "conducteur",
+     "pk": 11550,
+     "regard_pk": 11580,
+     "decalage_m": 1.4,
+     "regard_decalage_m": 3.0,
+     "fov": 80
+    }
+   ],
+   "source": "ortho IGN 20 cm (data/raw/ortho_20cm.tif), MNT LiDAR HD 50 cm (terrain plat à ±0,3 m sur la bouche : ne marque pas les bords), BD TOPO (data/processed/couloir/troncon_de_route.geojson), chaussee_precise.csv, Street View oct. 2025 (PK+11553_avant, PK+11568_droite), zone_depart.json (zone « carrefour »), releve_course/partie_2.json (planches 11 460-11 640)",
+   "a_verifier": [
+    "Nom des branches : le roadbook met la D2 avant le carrefour et la D45A après (repris ici) ; carrefours_es.csv appelle D2 la branche de droite ; la BD TOPO appelle D2 à la fois la route de Gémenos (arrivée) et la route de Plan-d'Aups (branche fermée).",
+    "Forme exacte de la fermeture (rubalise, barrière, véhicule) et position du poste 8 : non vues sur la vidéo (côté droit masqué).",
+    "plan_figure de 12 ajoute aux étiquettes ci-dessus trois légendes écrites pour le Lion d'Or (« D3D (arrivée) », « D1 vers l'ouest », « D1 vers le nord (fermée) ») dès qu'il y a une fermeture : elles seront fausses sur la figure de ce carrefour."
+   ],
+   "cle": "d2_d45a"
+  },
+  {
+   "nom": "Accès au parking du col",
+   "actif": false,
+   "pk": [
+    8005,
+    8025
+   ],
+   "plan": "Sur la gauche (sud) de la D2, juste après la fin du parapet de moellons du col (PK ≈ 8 011 sur l'ortho), une piste de 4 à 6 m (BD TOPO « Route à 1 chaussée », largeur 3 m : TRONROUT0000000040937831, 0040943276, 0040943278, 101 m au total) descend vers le sud jusqu'au parking du col (voitures garées vers 916012 ; 6249890-6249905). Sa bouche touche le bord gauche de la chaussée entre les PK ≈ 8 010 (bord est, ≈ 916029 ; 6249958) et ≈ 8 021 (bord ouest, ≈ 916019 ; 6249950) ; bord est bordé de blocs calcaires blancs.",
+   "fermetures": [],
+   "raccords": [
+    {
+     "cote": "gauche",
+     "pk": [
+      8010,
+      8021
+     ]
+    }
+   ],
+   "surfaces_revetues": [],
+   "source": "ortho IGN 20 cm ; Street View PK+7999_gauche (oct. 2025) ; BD TOPO ; releve_course/partie_1.json (planches 7 995-8 030 : « piste d'accès du parking du col », matière lue « goudron », confiance moyenne)",
+   "desactive": "le 19/11/2026 : pas de surface revêtue. Street View PK+7999_gauche montre une piste de gravier et de cailloux calcaires jusqu'au bord de la route ; sur l'ortho, sa teinte est celle du gravier (RVB médian 192, 185, 175, chaude) et non de l'enrobé de la D2 (170, 165, 161, neutre). La lecture « goudron » de la vidéo (aires_et_pistes.json, aires_revetues_non_retenues) est donc contredite : cette bouche relève d'une emprise de gravier (« pierre », genre « piste ») dans aires_et_pistes.json, pas de 12. Aucun prolongement proposé. Si l'entrée était activée telle quelle, 12 échouerait (ni surface ni terre-plein) ; et une fermeture du côté gauche ne peut pas y être décrite (12 ne pose fermetures et rubalise que le long du bord droit)."
+  }
+ ]
+}

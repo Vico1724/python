@@ -1,0 +1,59 @@
+{
+ "conteneur": {
+  "fichiers": 2342,
+  "hors_de_notre_dossier": 0
+ },
+ "niveau": {
+  "non_relu": "exported 0, failed 1 -> Z:\\acrxs\\unreal\\relecture\\niveau",
+  "attendus": 969,
+  "attendues": 10387438,
+  "composants_a_disparition_reglee": 0,
+  "herbes_mal_reglees": []
+ },
+ "sol": {
+  "mode": "jeu",
+  "variantes": 73,
+  "variantes_non_conformes": [],
+  "masques": 142,
+  "format_des_masques_du_jeu": {
+   "format": "PF_DXT5",
+   "virtuelle": true,
+   "compression": "TC_Masks",
+   "srgb": false,
+   "adressage": "TA_Clamp",
+   "couches": 1,
+   "dalle": 128,
+   "bordure": 4,
+   "types_de_couche": [
+    "PF_DXT5"
+   ],
+   "codecs": [
+    "RawGPU"
+   ],
+   "octets_par_dalle": [
+    18496
+   ]
+  },
+  "masques_de_format_different": [],
+  "ecart_moyen_au_fichier_source_sur_255": 2.51,
+  "maillages": 201,
+  "maillages_a_mauvaise_couleur_de_sommet": []
+ },
+ "variantes_heritees_du_jeu": {
+  "controlees": 6,
+  "non_conformes": []
+ },
+ "erreurs": [],
+ "reglages_du_jeu": {
+  "variantes": 79,
+  "controlees": 11,
+  "manques": [],
+  "parents": [
+   "MI_BolleneAsphalt1",
+   "MI_BolleneRockfacesParent",
+   "MI_MonBolConcreteWallsA",
+   "MI_MonBolStoneWallsA",
+   "MI_MonteCarloS1BolleneTerrainFirstChild"
+  ]
+ }
+}
