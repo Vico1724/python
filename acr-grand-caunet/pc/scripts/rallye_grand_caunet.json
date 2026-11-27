@@ -6,6 +6,8 @@
   ],
   "modeles_du_jeu": {
     "_note": "Lignes modèles prises dans le jeu lui-même (lieu Alsace, spéciale de Munster), utilisées par 6_table_asphalte.ps1 quand aucun registre BioBio fait pour la version installée n'est là (27/11/2026, retouche 0012 de rally-tables : poignées par table, variantes en trop retirées ; skill-speciale-rallye/mise_a_jour_jeu/LISEZMOI.md § 4.2). Ces clés remplacent celles de même nom ; le reste de la configuration ne change pas. Au menu, nos spéciales prennent alors la carte et l'image de Munster au lieu de celles de BioBio.",
+    "par_defaut": true,
+    "_par_defaut": "Décision du directeur du 27/11/2026, après l'essai au menu : garder le menu sans BioBio. true : ces lignes modèles servent toujours, même avec un registre BioBio à jour installé (comme -ModelesDuJeu) ; false : le registre BioBio sert quand il est à jour.",
     "template_tracks": ["Munster", "Saverne"],
     "location": {
       "template": "Alsace",

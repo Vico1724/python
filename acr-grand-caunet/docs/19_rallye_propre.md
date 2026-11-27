@@ -94,5 +94,7 @@ La retouche a été appliquée dans `Z:\acrxs\acr-extrastages`. `acr-ref` a ét�
 
 **Vu en jeu par le directeur le 27/11/2026 : « ça marche ».** La table sans BioBio reste installée.
 
+**Décision du directeur, le même soir : garder le menu sans BioBio.** Elle est inscrite dans `rallye_grand_caunet.json` (`modeles_du_jeu.par_defaut` : `true`). Toute table refaite part désormais des lignes modèles du jeu, même avec le registre BioBio installé et à jour. C'est le cas des spéciales installées par le skill, de `4_construire.ps1 -Asphalte` et de la reconstruction après une mise à jour. Les fichiers de BioBio restent dans `Paks`, sans effet sur le menu. Pour revenir à BioBio : `par_defaut` à `false`, puis refaire la table. La table refaite sans option est identique, empreinte par empreinte, à celle qui est installée.
+
 - **À regarder** (liste de l'essai) : en essai libre, le lieu « Sainte Baume Rallye » (drapeau français, notre logo et notre fond) avec ses 4 spéciales, chacune avec la carte et l'image de Munster ; l'Alsace avec Munster et Saverne ; le pays de Galles avec Hafren Sud dans les deux sens ; le Chili de BioBio absent. Lancer une spéciale pour voir qu'elle se charge, avec la plaque Grand Caunet sur la voiture.
 - **Retour à la table avec BioBio** (jeu fermé) : supprimer les trois fichiers de `~mods`, puis y copier ceux de `Z:\acrxs\unreal\dist\table_biobio_avant_essai_20261127`. Ne pas copier par-dessus : ce sont des liens physiques, et la copie écraserait aussi la version rangée.

@@ -36,7 +36,8 @@
   Galles. Le niveau de la copie (track.level_package) s'ajoute à DT_Levels, que le conteneur livre alors toujours.
 
   Sans BioBio (27/11/2026, docs/19 § 19.5) : si aucun registre n'est installé, si le registre installé n'a pas toutes
-  les lignes du jeu (fait pour une autre version du jeu, la 0.6 sur la 0.7 par exemple), ou avec -ModelesDuJeu, la table
+  les lignes du jeu (fait pour une autre version du jeu, la 0.6 sur la 0.7 par exemple), avec -ModelesDuJeu, ou si
+  modeles_du_jeu.par_defaut est vrai (décision du directeur du 27/11/2026 : menu sans BioBio), la table
   part de celle du jeu et les lignes modèles sont celles du jeu : lieu Alsace et spéciale de Munster (rubrique
   modeles_du_jeu de rallye_grand_caunet.json, qui remplace les clés template_* ; retouche 0012 de rally-tables). Le lieu
   de BioBio disparaît alors du menu ; nos spéciales y prennent la carte et l'image de Munster.
@@ -48,7 +49,7 @@ param([string]$Jeu, [string]$Travail, [double]$LongueurKm = 6.738, [string]$Lign
       [string]$Meteo = 'Alsace', [switch]$SansRallye,   # Alsace depuis le build 23 (météo d'été ; MonteCarlo = hiver : docs/18)
       [string]$Rallye = (Join-Path $PSScriptRoot 'rallye_grand_caunet.json'),   # configuration météo de la ligne (Wales d'origine : 4 °C, essai de la 17) ; '' pour la garder
       [string]$Ajouts, [switch]$SansAjouts,   # dossier des spécifications des spéciales ajoutées (par défaut <Travail>\construction\speciales_ajoutees)
-      [switch]$ModelesDuJeu)   # lignes modèles du jeu (modeles_du_jeu de la configuration) même si un registre BioBio à jour est installé
+      [switch]$ModelesDuJeu)   # lignes modèles du jeu même si un registre BioBio à jour est installé (déjà le cas avec modeles_du_jeu.par_defaut)
 . "$PSScriptRoot\commun.ps1"
 $ErrorActionPreference = 'Stop'
 if (-not $Jeu) { $Jeu = $script:JeuParDefaut }
@@ -103,13 +104,14 @@ foreach ($u in $autres) {
     if ($rows -and $rows.$Ligne) { $source = $u.BaseName; break }
 }
 $cfgBrute = if (-not $SansRallye) { Get-Content $Rallye -Raw -Encoding utf8 | ConvertFrom-Json } else { $null }
+$choix = if ($ModelesDuJeu) { '-ModelesDuJeu' } elseif ($cfgBrute -and $cfgBrute.modeles_du_jeu.par_defaut) { 'modeles_du_jeu.par_defaut, décision du 27/11/2026' } else { $null }
 if ($source) {
     # un registre fait pour une autre version du jeu cacherait des lignes du jeu (la Suède de la 0.7, par exemple)
     New-Vue (Join-Path $work 'vue_jeu_seul') @(Get-ChildItem $vanilla -File) | Out-Null
     $rowsJeu = Read-Ligne (Join-Path $work 'vue_jeu_seul') (Join-Path $work 'vue_jeu_seul\table.json')
     $absentes = @($rowsJeu.PSObject.Properties.Name | Where-Object { -not $rows.$_ })
     if ($absentes) { Attention "le mod $source n'a pas $($absentes.Count) ligne(s) du jeu ($(($absentes | Select-Object -First 6) -join ', ')) : fait pour une autre version, il est laissé de côté (son lieu disparaît du menu)"; $source = $null }
-    elseif ($ModelesDuJeu) { Ok "le mod $source est laissé de côté (-ModelesDuJeu) : son lieu disparaît du menu"; $source = $null }
+    elseif ($choix) { Ok "le mod $source est laissé de côté ($choix) : son lieu disparaît du menu"; $source = $null }
 }
 if ($source) {
     Ok "table livrée par le mod $source : on part d'elle ($(@($rows.PSObject.Properties).Count) lignes)"

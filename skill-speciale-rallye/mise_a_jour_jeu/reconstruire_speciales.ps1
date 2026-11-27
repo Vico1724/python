@@ -104,9 +104,10 @@ Etape "Lignes modèles de la table commune"
 $rallye = Get-Content (Join-Path $script:GrandCaunet 'pc\scripts\rallye_grand_caunet.json') -Raw -Encoding utf8 | ConvertFrom-Json
 $registre = @(Get-ChildItem (Get-Paks) -File -Filter 'pakchunk99-SandoRegistry*.utoc')
 $avec0012 = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes((Join-Path $script:Travail 'bin\acr-ref\acr-ref.dll'))).Contains('SwapHandle')   # nom de méthode de la retouche 0012
-if (-not $registre) {
-    if (-not $rallye.modeles_du_jeu -or -not $avec0012) { Echec "registre BioBio absent, et pas de lignes modèles du jeu (modeles_du_jeu de rallye_grand_caunet.json, ou acr-ref sans la retouche 0012)" }
-    Ok "registre BioBio absent : la table part des lignes modèles du jeu (lieu $($rallye.modeles_du_jeu.location.template), spéciale $($rallye.modeles_du_jeu.track.template)) ; BioBio n'aura pas de lieu au menu"
+if (-not $registre -or $rallye.modeles_du_jeu.par_defaut) {
+    if (-not $rallye.modeles_du_jeu -or -not $avec0012) { Echec "pas de lignes modèles du jeu (modeles_du_jeu de rallye_grand_caunet.json, ou acr-ref sans la retouche 0012) alors qu'elles doivent servir" }
+    $pourquoi = if ($rallye.modeles_du_jeu.par_defaut) { "choix du 27/11/2026 (modeles_du_jeu.par_defaut)" } else { "registre BioBio absent" }
+    Ok "$pourquoi : la table part des lignes modèles du jeu (lieu $($rallye.modeles_du_jeu.location.template), spéciale $($rallye.modeles_du_jeu.track.template)) ; BioBio n'a pas de lieu au menu"
 } else {
     Ok "registre BioBio présent : $($registre[0].Name) du $($registre[0].LastWriteTime.ToString('dd/MM/yyyy')). S'il lui manque des lignes du jeu (autre version), 6_table_asphalte.ps1 le laisse de côté et prend les lignes modèles du jeu"
 }

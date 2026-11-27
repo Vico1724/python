@@ -84,7 +84,9 @@ Le rapport, `RAPPORT.md`, donne un verdict par sujet : ✅ rien à faire, 🔧 �
 
 ### 4.2 BioBio
 
-Notre table commune remplace en entier celle du registre BioBio. Pour garder BioBio au menu, `6_table_asphalte.ps1` part donc de son registre quand il est installé et fait pour la version du jeu. Sinon, depuis le 27/11/2026, elle part de la table du jeu : le lieu « Sainte Baume Rallye » est alors copié du lieu Alsace, et nos spéciales de la spéciale de Munster (retouche 0012, docs/19 § 19.5 du Grand Caunet). Nos spéciales gardent donc leur menu dans tous les cas. Seul BioBio en dépend :
+**Depuis le 27/11/2026, le menu est sans BioBio, par décision du directeur** (`modeles_du_jeu.par_defaut` dans `rallye_grand_caunet.json`, docs/19 § 19.5 du Grand Caunet). La table part de celle du jeu : le lieu « Sainte Baume Rallye » est copié du lieu Alsace, et nos spéciales de la spéciale de Munster (retouche 0012). Rien n'est donc à décider à la mise à jour. Le registre BioBio peut rester de côté.
+
+Si `par_defaut` repasse à `false`, `6_table_asphalte.ps1` repart du registre BioBio quand il est installé et fait pour la version du jeu, et des lignes du jeu sinon. Nos spéciales gardent leur menu dans tous les cas. Seul BioBio en dépend :
 
 1. **L'auteur de BioBio publie une version pour la nouvelle version du jeu** : l'installer dans `Paks` comme d'habitude, puis reconstruire. BioBio revient au menu, à côté de nos spéciales.
 2. **Pas de nouvelle version de BioBio** : reconstruire sans lui. Nos spéciales sont au menu, avec la carte et l'image de Munster ; BioBio n'y est pas.
