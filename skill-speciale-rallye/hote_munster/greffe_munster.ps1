@@ -171,7 +171,10 @@ if (-not (Test-Path (Join-Path $munster 'acr\Content\Levels\AlsaceS2Munster.umap
     Write-VanillaStamp $munster $paks
 }
 $cellules = @(Get-ChildItem (Join-Path $munster 'acr\Content\Levels\AlsaceS2Munster\_Generated_') -Filter '*.umap')
-if ($cellules.Count -ne 512) { Echec "$($cellules.Count) cellules de Munster au lieu de 512 : le jeu a changé, relever à nouveau hote_munster.toml" }
+# cellules attendues selon la version du jeu : 512 en 25170642 (0.6) ; 509 en 26756580 (0.7, 27/11/2026 : 8KE3, DK09 et
+# DKVC retirées, aucune n'est gardée ni citée par hote_munster.toml)
+$attendues = @{ '25170642' = 512; '26756580' = 509 }[$buildUsmap]
+if (-not $attendues -or $cellules.Count -ne $attendues) { Echec "$($cellules.Count) cellules de Munster (attendues pour la version $buildUsmap : $attendues) : le jeu a changé, relever à nouveau hote_munster.toml" }
 Ok "$($cellules.Count) cellules de Munster d'origine"
 
 Etape "Habillage du persistant de Munster (acr-ref host-dress, retouche 0011)"

@@ -352,7 +352,7 @@ def main():
     mu = munster
     nm = [f"{v['quoi']} ({v['etat']})" for p, v in nommes.items() if p.startswith(M) and v["etat"] != "inchangé"]
     if mu["cellules_apres"] != 512 or mu["ids_absents"] or nm:
-        V.append(("Munster (greffe)", "a_faire", f"{mu['cellules_avant']} → {mu['cellules_apres']} cellules (greffe_munster.ps1 en attend 512) ; "
+        V.append(("Munster (greffe)", "a_faire", f"{mu['cellules_avant']} → {mu['cellules_apres']} cellules (greffe_munster.ps1 a un nombre attendu par version : 512 en 0.6, 509 en 0.7) ; "
                   f"cellules de hote_munster.toml absentes : {liste_md(mu['ids_absents'], 10)} ; {liste_md(nm, 6, str)}. "
                   "Relever à nouveau hote_munster.toml (acr-grand-caunet/docs/21 § 21.11) avant de refaire la greffe."))
     else:

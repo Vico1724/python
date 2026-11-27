@@ -173,3 +173,34 @@ Ce qui n'a pas pu être essayé sans la vraie mise à jour :
 - `acr-mappings dump` sur une autre version, et `--allow-build-mismatch` ;
 - le comportement réel de Steam (remplacement ou modification sur place des fichiers) ;
 - la conduite de la 0.7.
+
+## 9. Le passage réel à la 0.7 (27/11/2026)
+
+**Version** : 25170642 → **26756580** (manifeste 281689506583320103), 10,3 Go téléchargés. Steam a remplacé les fichiers : l'instantané de la 0.6 est intact (`Z:\acrxs\versions_jeu\25170642\jeu`). Le rapport est dans `Z:\acrxs\versions_jeu\26756580\RAPPORT.md`.
+
+**Diagnostic, sans point bloquant :**
+
+- **Fichier de correspondance** : `acr-mappings` a d'abord refusé la version, puis l'a lue avec `--allow-build-mismatch`. Le fichier est validé. Aucun type des tables du menu n'a changé.
+- **Tables** : seule la Suède s'ajoute (2 spéciales, 14 variantes, 1 lieu, 1 plaque).
+- **Hafren South** : les maillages de la route et du terrain passent de `MeshesTrack/Splits` à `GeneratedSplits`. 58 cellules, la BakedData et les officiels changent. La cellule du décor `1LS8…` ne change pas.
+- **Munster** : 3 cellules sont retirées (512 → 509), aucune n'est utilisée par la greffe.
+- **Physique** : 55 paquets de surfaces changent, dont `PM_SurfaceTarmacSmooth` (nouveaux paramètres de frottement) et le registre des surfaces (pourcentages d'adhérence).
+- **Décors** : les 199 éléments du jeu cités par nos décors existent tous. 61 ont changé, dont des matériaux maîtres : c'est à regarder en jeu.
+
+**Ce qu'il a fallu corriger pour reconstruire :**
+
+| Arrêt | Cause | Correction |
+|---|---|---|
+| `surface-map-check` : 7 FAIL | `PM_SurfaceSnow` et `PM_SurfaceDeepSnow` n'existent plus (neiges de la Suède). | Retouche **0013** de `config/surface-map.toml` : `PM_SurfaceSnowSweden`, `PM_SurfaceDeepSnowSweden`, `PM_SurfaceSnowBankSweden` (bords de neige), `PM_SurfaceIceLivigno` (glace). Nos spéciales n'ont pas de neige. |
+| `stage-build` : « DMSplineComponent property 2 before SplineCurves » | `DMSplineComponent` perd ses propriétés propres (8 → 1) : `SplineCurves` passe du rang 9 au rang 2, `MetaData` du rang 7 au rang 0. `Splines.cs` les avait en dur. | Retouche **0014** : rangs lus dans le fichier de correspondance (valeurs de la 0.6 en secours). |
+| `greffe_munster.ps1` attend 512 cellules | 509 en 0.7 | Nombre attendu selon la version (512 / 509). L'habillage passe en entier : 418 cellules mises de côté, les mêmes 895 acteurs cachés. |
+
+Les autres propriétés qu'`acr-ref` lit à des rangs fixes n'ont pas changé : `SplineMeshComponent` (murs de réapparition), `WorldPartitionRuntimeLevelStreamingCell` (cellules), `DMSplineMetadata` (gomme). `acr-ref` est reconstruit sur la copie propre (`Z:\acrxs\construction\acrxs_0012` : 0001 à 0010, 0012, 0014). Les versions précédentes sont gardées dans `bin\acr-ref.avant_0012` et `bin\acr-ref.avant_0014`.
+
+**Reconstruction et installation** : Mazaugues-Rougiers 44 s, la Sainte Baume 55 s, la greffe 29 s, le Grand Caunet et la table 51 s. Les décors sont en place. La table garde les 11 spéciales, 60 variantes et 6 lieux du jeu. Le tout est installé depuis `Z:\acrxs\unreal\dist\maj_26756580_20261127_2351`. La relecture de ce que le jeu charge est conforme : 7 lieux, dont la Suède et « Sainte Baume Rallye » avec ses 4 spéciales.
+
+**Reste à faire en jeu :**
+
+- l'essai du § 5 ;
+- l'aspect des décors (matériaux maîtres du jeu changés) ;
+- les nouvelles mesures d'adhérence et de retour de force.

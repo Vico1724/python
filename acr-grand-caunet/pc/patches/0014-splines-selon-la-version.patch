@@ -1,0 +1,59 @@
+diff --git a/tools/acr-ref/Program.cs b/tools/acr-ref/Program.cs
+index 9fc2a6a..b50db3d 100644
+--- a/tools/acr-ref/Program.cs
++++ b/tools/acr-ref/Program.cs
+@@ -22,6 +22,8 @@ internal static class Program
+         var opts = Options.Parse(args.Skip(1).ToArray());
+         try
+         {
++            // property slots that moved between game builds, read from the usmap (0014)
++            Splines.UsmapPath = opts.Usmap;
+             return args[0] switch
+             {
+                 "list" => List(opts),
+diff --git a/tools/acr-ref/Splines.cs b/tools/acr-ref/Splines.cs
+index bd25bd5..68c2c48 100644
+--- a/tools/acr-ref/Splines.cs
++++ b/tools/acr-ref/Splines.cs
+@@ -200,7 +200,40 @@ internal static class Splines
+         public byte[] Suffix = [];     // values after SplineCurves + object GUID flag
+     }
+ 
+-    public const int SlotSplineCurves = 9, SlotMetaData = 7;
++    // Slots of MetaData and SplineCurves in the component's unversioned header: 7 and 9 in game build 25170642 (0.6),
++    // 0 and 2 in 26756580 (0.7 drops the component's own SamplingPrecision, SideDistRay*, SplineData). Read from the
++    // usmap (Program sets UsmapPath; read on first use, 0014, 27/11/2026); the 0.6 values stay the fallback.
++    public static string? UsmapPath;
++    static int slotSplineCurves = 9, slotMetaData = 7;
++    static bool slotsRead;
++    public static int SlotSplineCurves { get { ReadSlots(); return slotSplineCurves; } }
++    public static int SlotMetaData { get { ReadSlots(); return slotMetaData; } }
++
++    static void ReadSlots()
++    {
++        if (slotsRead) return;
++        slotsRead = true;
++        if (UsmapPath is null || !File.Exists(UsmapPath)) return;
++        InitSlots(UsmapPath);
++    }
++
++    static void InitSlots(string usmap)
++    {
++        var m = new CUE4Parse.MappingsProvider.Usmap.FileUsmapTypeMappingsProvider(usmap, StringComparer.OrdinalIgnoreCase).MappingsForGame;
++        if (m is null || !m.Types.TryGetValue("DMSplineComponent", out var s)) return;
++        int baseIndex = 0, curves = -1, meta = -1;
++        for (var cur = s; cur is not null; cur = cur.Super?.Value)
++        {
++            foreach (var (index, p) in cur.Properties)
++            {
++                if (cur.Name == "DMSplineComponent" && p.Name == "MetaData") meta = baseIndex + index;
++                if (cur.Name == "SplineComponent" && p.Name == "SplineCurves") curves = baseIndex + index;
++            }
++            baseIndex += cur.PropertyCount;
++        }
++        if (curves >= 0) slotSplineCurves = curves;
++        if (meta >= 0) slotMetaData = meta;
++    }
+ 
+     public static bool HasSplineCurves(byte[] d)
+     {
