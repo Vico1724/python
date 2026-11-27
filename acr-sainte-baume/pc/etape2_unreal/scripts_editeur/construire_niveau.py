@@ -33,6 +33,7 @@ Options : --manifeste (défaut : ../echantillon/manifeste.json), --etendue E3|E4
 """
 import argparse
 import csv
+import hashlib
 import json
 import math
 import os
@@ -54,6 +55,87 @@ TOL_BORNES_CM = 2.0
 M_SIMPLE = "/Game/Materials/General/Masters/M_Simple"
 PARAM_RELIEF = "Simple_Normal_Texture"
 RELIEF_PLAT = "T_GC_Relief_Plat"
+
+# --- cycle 7 de La Sainte Baume (25/11/2026) : fluidité sans perte de végétation, feuillages qui disparaissaient ---
+# Fondu près de la caméra des feuillages SpeedTree du jeu (M_SpeedTree : de 600 à 200 cm de la caméra, static switch
+# CameraFadeEnable actif sur les pins d'Alep, érables, oliviers et Boxthorn). Nos plantes au ras de la route
+# s'effaçaient au passage. Nos variantes « _Proche » du feuillage ne s'effacent que caméra dans la plante.
+FONDU_PROCHE_CM = {"Camera Fade Start": 30.0, "Camera Fade End": 80.0}
+DOSSIER_FEUILLAGES = "/Game/Environments/SainteBaume/Foliage/Materials"
+# Cases des composants d'instances : un composant par (groupe, maillage, case de 500 m). Avant : un composant pour
+# toute la spéciale (versants, arbres) ou pour 2 km (tapis). L'élimination hors du champ et derrière le relief
+# (r.DMOcclusion du jeu) se fait par composant : des cases plus petites écartent ce qui est caché derrière les crêtes.
+CASES_INSTANCES_CM = (50000.0, 100000.0, 200000.0, 400000.0)   # la plus petite qui garde assez d'instances par case
+CASE_MOYENNE_MIN = 1500              # instances par composant, en moyenne, au moins (pas des milliers de petits composants)
+CASE_SEUIL_INSTANCES = 3000          # en dessous : un seul composant
+# Distance des niveaux de détail des instances, par groupe (InstanceLODDistanceScale). Le jeu double ces distances
+# pour les plantes en qualité Ultra (TreeModelQuality@2 : foliage.LODDistanceScaleOverride=2) : le tapis de touffes
+# tous les 1,6 m restait en pleine géométrie (3 200 triangles) jusqu'à 90 m. À 0,5, l'imposteur du jeu prend le
+# relais vers 45 m, comme pour une touffe isolée du studio. Le nombre et la place des touffes ne changent pas.
+# Cycle 8 : touffes à échelle uniforme (Boxthorn03, 4 800 triangles au plus près) : l'imposteur a la même forme que la
+# touffe, le relais peut venir plus tôt sans changement visible ; buissons du couloir aussi.
+ECHELLE_LOD = {"GC_Tapis": 0.4, "GC_Arbustes": 0.6}
+# Niveaux de détail fabriqués par le moteur pour nos maillages les plus lourds (parois : 12,6 M triangles, falaises
+# lointaines : 1,8 M), qui n'en avaient qu'un : (part des triangles, taille à l'écran).
+LODS_AUTO = {"prefixes": ("SM_SainteBaumeRock_", "SM_SainteBaumeCliff", "SM_SainteBaumeTalusRoche"),
+             "paliers": ((1.0, 1.0), (0.5, 0.30), (0.25, 0.12), (0.1, 0.04))}
+
+
+# --- construction incrémentale (26/11/2026, --incremental, défaut de chaine_decor.ps1) ---
+# La v8 a passé 3 h 10 dans l'éditeur, dont 1 h 43 pour les 131 parois et 42 min pour le relief lointain, alors que
+# seules les tables de végétation avaient changé : la chaîne vidait les dossiers du décor et réimportait tout. Désormais
+# un maillage ou une texture du projet est gardé tel quel si son fichier source a le même contenu (SHA-1) et ses
+# réglages d'import la même signature que lors de son import (Saved/SainteBaume/empreintes_imports.json). Sinon il est
+# supprimé et réimporté. Les éléments des dossiers gérés absents du manifeste sont supprimés (rien de périmé n'est cuit).
+DOSSIERS_GERES = ("Road", "Bridges", "Props", "FarRing", "Terrain", "Junctions")   # sous la racine du manifeste
+# signature des réglages appliqués à l'import d'un maillage (v_regler_maillage) : la changer réimporte tout
+REGLAGES_MAILLAGE = "sans-collision;sans-nanite;sans-champ-de-distance"
+
+
+def empreinte_fichier(f):
+    h = hashlib.sha1()
+    with open(f, "rb") as fh:
+        for bloc in iter(lambda: fh.read(1 << 22), b""):
+            h.update(bloc)
+    return f"{os.path.getsize(f)}:{h.hexdigest()}"
+
+
+def v_fichier_asset(chemin):
+    """Fichier .uasset d'un élément /Game/... du projet (None si le chemin du contenu est inconnu)."""
+    try:
+        contenu = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir())
+    except Exception:
+        return None
+    return os.path.join(contenu, *chemin[len("/Game/"):].split("/")) + ".uasset"
+
+
+def v_nombre_lods(sm):
+    try:
+        return unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).get_lod_count(sm)
+    except Exception:
+        return 0
+
+
+def v_chemin_objet(o):
+    try:
+        return o.get_path_name() if o is not None else None
+    except Exception:
+        return None
+
+
+def v_chemin_materiau_0(sm):
+    try:
+        return v_chemin_objet(sm.get_material(0))
+    except Exception:
+        return None
+
+
+def charger_vegetation_du_jeu():
+    f = os.path.join(KIT, "releves", "vegetation_du_jeu.json")
+    if not os.path.exists(f):
+        return {}
+    with open(f, encoding="utf-8") as h:
+        return json.load(h).get("maillages", {})
 
 
 # =====================================================================================================
@@ -130,6 +212,27 @@ def v_regler_maillage(sm):
     ns = sm.get_editor_property("nanite_settings")
     ns.set_editor_property("enabled", False)
     sm.set_editor_property("nanite_settings", ns)
+    # Pas de champ de distance (26/11/2026, axe 1 de l'optimisation) : le jeu les désactive (r.DistanceFields=0 dans
+    # son DefaultEngine.ini, [SystemSettings]) ; le projet Unreal, commun au Grand Caunet, les fabrique pour tout
+    # maillage (r.GenerateMeshDistanceFields=True). Ils pesaient environ 2 Go dans le paquet du décor et 51 min de
+    # calcul par construction complète, sans rien à l'écran. Réglage par maillage : le projet commun n'est pas touché.
+    bs = sub.get_lod_build_settings(sm, 0)
+    if bs.get_editor_property("distance_field_resolution_scale") != 0.0:
+        bs.set_editor_property("distance_field_resolution_scale", 0.0)
+        sub.set_lod_build_settings(sm, 0, bs)
+
+
+def v_lods_auto(sm, paliers):
+    """Niveaux de détail réduits par le moteur (réduction quadrique), tailles à l'écran imposées. Renvoie le nombre de
+    niveaux. [à vérifier : StaticMeshReductionOptions (UE 5) ou EditorScriptingMeshReductionOptions (UE 4)]"""
+    sub = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    for opt_cls, set_cls in (("StaticMeshReductionOptions", "StaticMeshReductionSettings"),
+                             ("EditorScriptingMeshReductionOptions", "EditorScriptingMeshReductionSettings")):
+        if hasattr(unreal, opt_cls) and hasattr(unreal, set_cls):
+            reglages = [getattr(unreal, set_cls)(percent_triangles=float(p), screen_size=float(s)) for p, s in paliers]
+            opts = getattr(unreal, opt_cls)(auto_compute_lod_screen_size=False, reduction_settings=reglages)
+            return sub.set_lods(sm, opts)
+    raise RuntimeError("options de réduction introuvables dans cette version")
 
 
 def v_bornes_maillage(sm):
@@ -278,9 +381,16 @@ def v_ajouter_instances(comp, transfos):
     comp.add_instances(transfos, False, True)          # (transforms, renvoyer les indices, espace monde)
 
 
-def v_transfo(pos, lacet, echelle, tangage=0.0, roulis=0.0):
+def v_transfo(pos, lacet, echelle, tangage=0.0, roulis=0.0, echelle_z=None):
+    """`echelle_z` (cycle 6 de La Sainte Baume) : échelle verticale distincte, pour les touffes aplaties du tapis végétal."""
     return unreal.Transform(location=unreal.Vector(*pos), rotation=unreal.Rotator(roll=roulis, pitch=tangage, yaw=lacet),
-                            scale=unreal.Vector(echelle, echelle, echelle))
+                            scale=unreal.Vector(echelle, echelle, echelle if echelle_z is None else echelle_z))
+
+
+def v_position_transfo(t):
+    """Position d'une transformation (unreal.Transform.translation ; « location » dans le faux module d'essai)."""
+    p = getattr(t, "translation", None)
+    return p if p is not None else t.location
 
 
 def v_poser_decalque(mi, pos, rotation, demi_taille_cm, couleur, ordre, label, dossier_outliner):
@@ -321,6 +431,8 @@ def arguments():
     ap.add_argument("--max-instances", type=int, default=10 ** 9)
     ap.add_argument("--quitter", action="store_true", help="ferme l'éditeur à la fin (lancement par -ExecutePythonScript)")
     ap.add_argument("--niveau", help="chemin /Game/... du niveau à construire, à la place de celui du manifeste")
+    ap.add_argument("--incremental", action="store_true",
+                    help="garde les maillages et textures dont la source n'a pas changé (empreintes_imports.json)")
     return ap.parse_args(sys.argv[1:])
 
 
@@ -372,6 +484,77 @@ class Construction:
         self.rapport["alertes"].append(msg)
         v_journal(msg, "alerte")
 
+    # --- construction incrémentale ---
+    def f_empreintes(self):
+        return os.path.join(v_dossier_saved(), "empreintes_imports.json")
+
+    def empreintes(self):
+        if not hasattr(self, "_empreintes"):
+            self._empreintes, self._a_ecrire = {}, 0
+            f = self.f_empreintes()
+            if os.path.exists(f):
+                with open(f, encoding="utf-8") as h:
+                    self._empreintes = json.load(h)
+        return self._empreintes
+
+    def ecrire_empreintes(self):
+        if hasattr(self, "_empreintes"):
+            d = v_dossier_saved()
+            os.makedirs(d, exist_ok=True)
+            with open(self.f_empreintes() + ".tmp", "w", encoding="utf-8") as h:
+                json.dump(self._empreintes, h, ensure_ascii=False, indent=0, sort_keys=True)
+            os.replace(self.f_empreintes() + ".tmp", self.f_empreintes())
+            self._a_ecrire = 0
+
+    def noter(self, chemin, empreinte, reglages):
+        self.empreintes()[chemin] = [empreinte, reglages]
+        self._a_ecrire += 1
+        if self._a_ecrire >= 25:                 # un arrêt brutal de l'éditeur ne perd que les derniers
+            self.ecrire_empreintes()
+
+    def deja_importe(self, e, reglages):
+        """(vrai si l'élément du projet vient d'un fichier source de même contenu, importé avec les mêmes réglages,
+        empreinte du fichier source). Première construction incrémentale (pas d'empreinte notée) : l'élément est
+        gardé s'il a été enregistré après la dernière écriture de sa source."""
+        f = self.fichier(e)
+        h = empreinte_fichier(f)
+        if not self.a.incremental or not v_existe(e["chemin_ue"]):
+            return False, h
+        avant = self.empreintes().get(e["chemin_ue"])
+        if avant is not None:
+            return list(avant) == [h, reglages], h
+        disque = v_fichier_asset(e["chemin_ue"])
+        try:
+            return bool(disque) and os.path.getmtime(disque) > os.path.getmtime(f), h
+        except OSError:
+            return False, h
+
+    def reglages_maillage(self, e):
+        lods = LODS_AUTO["paliers"] if e["nom"].startswith(LODS_AUTO["prefixes"]) else ()
+        return f"{REGLAGES_MAILLAGE};lods={json.dumps(lods)}"
+
+    def purger(self):
+        """Construction complète incrémentale : supprime des dossiers gérés ce que le manifeste ne contient plus."""
+        if not self.a.incremental or self.a.etendue != "complet":
+            return
+        racine = self.man["chemins"]["racine"]
+        voulus = {e["chemin_ue"] for e in self.man["elements"] if e.get("chemin_ue")}
+        n = 0
+        for d in DOSSIERS_GERES:
+            try:
+                presents = v_lister(f"{racine}/{d}")
+            except Exception:                       # dossier absent
+                presents = []
+            for p in presents:
+                chemin = str(p).split(".")[0]
+                if chemin not in voulus:
+                    v_supprimer(chemin)
+                    self.empreintes().pop(chemin, None)
+                    n += 1
+        self.rapport["elements_purges"] = n
+        if n:
+            v_journal(f"{n} éléments absents du manifeste supprimés des dossiers du décor")
+
     def fichier(self, e):
         return os.path.normpath(os.path.join(self.base, *e["fichier"].split("/")))
 
@@ -422,6 +605,17 @@ class Construction:
     # --- textures ---
     def importer_texture(self, e):
         chemin = e["chemin_ue"]
+        reglages = json.dumps(e["import"], sort_keys=True)
+        garde, empreinte = self.deja_importe(e, reglages)
+        if garde:                                  # incrémental : même image, mêmes réglages
+            tex = v_charger(chemin)
+            if tex is not None:
+                self.noter(chemin, empreinte, reglages)
+                self.rapport["textures"] += 1
+                self.rapport["textures_gardees"] = self.rapport.get("textures_gardees", 0) + 1
+                return tex
+        if self.a.incremental and v_existe(chemin):
+            v_supprimer(chemin)                    # image ou réglages changés : réimport complet
         if not v_existe(chemin):
             v_dossier(e["destination"])
             v_importer_fichier(self.fichier(e), e["destination"], e["nom"])
@@ -431,12 +625,26 @@ class Construction:
             return None
         v_regler_texture(tex, e["import"])
         v_enregistrer(chemin)
+        self.noter(chemin, empreinte, reglages)
         self.rapport["textures"] += 1
         return tex
 
     # --- maillages ---
     def importer_maillage(self, e, controler=True):
         chemin = e["chemin_ue"]
+        reglages = self.reglages_maillage(e)
+        garde, empreinte = self.deja_importe(e, reglages)
+        if garde:                                  # incrémental : même fichier, mêmes réglages, ni import ni reconstruction
+            sm = v_charger(chemin)
+            if sm is not None:
+                if controler:
+                    self.controle_bornes(e, sm)
+                self.noter(chemin, empreinte, reglages)
+                self.rapport["maillages"] += 1
+                self.rapport["maillages_gardes"] = self.rapport.get("maillages_gardes", 0) + 1
+                return sm
+        if self.a.incremental and v_existe(chemin):
+            v_supprimer(chemin)                    # source ou réglages changés : réimport complet
         if not v_existe(chemin):
             tampon = f"{self.man['chemins'].get('editeur_seulement', self.man['chemins']['racine'])}/_Import/{e['nom']}"
             v_dossier(tampon)
@@ -455,12 +663,23 @@ class Construction:
             unreal.EditorAssetLibrary.delete_directory(tampon)
         sm = v_charger(chemin)
         v_regler_maillage(sm)
+        if e["nom"].startswith(LODS_AUTO["prefixes"]):
+            try:
+                n = v_lods_auto(sm, LODS_AUTO["paliers"])
+                self.rapport["maillages_avec_lods"] = self.rapport.get("maillages_avec_lods", 0) + (1 if n and n > 1 else 0)
+            except Exception as ex:                       # pas bloquant : le maillage reste à un seul niveau
+                if not self.rapport.get("lods_en_echec"):
+                    self.alerte(f"{e['nom']} : niveaux de détail non fabriqués ({ex})")
+                self.rapport["lods_en_echec"] = self.rapport.get("lods_en_echec", 0) + 1
         sec = v_nom_section(sm)
         if sec != e["section_materiau"]:
             self.alerte(f"{e['nom']} : section « {sec} » au lieu de « {e['section_materiau']} » (sans conséquence)")
         if controler:
             self.controle_bornes(e, sm)
         v_enregistrer(chemin)
+        lods_voulus = e["nom"].startswith(LODS_AUTO["prefixes"])
+        if not lods_voulus or v_nombre_lods(sm) > 1:     # niveaux de détail manqués : refaits à la prochaine construction
+            self.noter(chemin, empreinte, reglages)
         self.rapport["maillages"] += 1
         return sm
 
@@ -675,20 +894,89 @@ class Construction:
                         s = float(r["hauteur_voulue_m"]) * 100.0 / h_nat if h_nat and h_nat >= A.PLAT_CM else 1.0
                     reglages[(f"{prefixe}_{choisi}", f"{dossier}/{choisi}")] = e
                     groupes.setdefault((f"{prefixe}_{choisi}", f"{dossier}/{choisi}"), []).append(
-                        v_transfo(p, lacet, s, float(r.get("tangage_deg") or 0.0), float(r.get("roulis_deg") or 0.0)))
+                        v_transfo(p, lacet, s, float(r.get("tangage_deg") or 0.0), float(r.get("roulis_deg") or 0.0),
+                                  float(r["echelle_z"]) if r.get("echelle_z") else None))
                     reste -= 1
-        for (label, chemin), transfos in sorted(groupes.items()):
-            if not v_existe(chemin):
-                self.alerte(f"{chemin} : factice absent (lancer creer_factices.py) ; {len(transfos)} instances de {label} ignorées")
-                continue
-            acteur = v_poser_classe(unreal.Actor, (0.0, 0.0, 0.0), label, "SainteBaume/Vegetation")
-            comp = v_composant_instances(acteur, f"HISM_{chemin.rsplit('/', 1)[1]}", v_charger(chemin))
-            el = reglages.get((label, chemin), {})
+            if e.get("poser_aussitot"):
+                # cycle 6 : tapis végétal (plusieurs millions de touffes) : chaque table est posée dès qu'elle est lue
+                for cle in [c for c in groupes if reglages.get(c) is e]:
+                    self.poser_groupe(cle, groupes.pop(cle), e)
+        for cle, transfos in sorted(groupes.items()):
+            self.poser_groupe(cle, transfos, reglages.get(cle, {}))
+
+    def variante_proche(self, mi_jeu):
+        """Variante « _Proche » d'un feuillage du jeu (cycle 7) : hérite de tout, ne règle que le fondu près de la caméra.
+        Créée une fois par construction ; None si le factice du feuillage manque."""
+        if not hasattr(self, "_proches"):
+            self._proches = {}
+        if mi_jeu in self._proches:
+            return self._proches[mi_jeu]
+        mi = None
+        if v_existe(mi_jeu):
+            v_dossier(DOSSIER_FEUILLAGES)
+            nom = "MI_GC_" + mi_jeu.rsplit("/", 1)[1].replace("MI_", "", 1) + "_Proche"
+            mi = v_creer_variante(nom, DOSSIER_FEUILLAGES, v_charger(mi_jeu))
+            for p, valeur in FONDU_PROCHE_CM.items():
+                v_parametre_scalaire(mi, p, valeur)
+            v_enregistrer(f"{DOSSIER_FEUILLAGES}/{nom}")
+            self.rapport["feuillages_sans_fondu"] = self.rapport.get("feuillages_sans_fondu", 0) + 1
+        else:
+            self.alerte(f"{mi_jeu} : factice du feuillage absent (liste_factices.py puis creer_factices.py) ; fondu du jeu gardé")
+        self._proches[mi_jeu] = mi
+        return mi
+
+    def poser_groupe(self, cle, transfos, el):
+        """Un acteur et un composant d'instances par (étiquette, maillage, case de 500 m) depuis le cycle 7."""
+        label, chemin = cle
+        if not v_existe(chemin):
+            self.alerte(f"{chemin} : factice absent (lancer creer_factices.py) ; {len(transfos)} instances de {label} ignorées")
+            return
+        if not hasattr(self, "_veg_jeu"):
+            self._veg_jeu = charger_vegetation_du_jeu()
+        veg = self._veg_jeu.get(chemin) or {}
+        remplace = []                                   # (emplacement, variante « _Proche » du feuillage)
+        for i in veg.get("fondu_camera", []):
+            mi_jeu = veg["materiaux"][i]
+            if mi_jeu and not mi_jeu.endswith("Transition"):
+                mi = self.variante_proche(mi_jeu)
+                if mi is not None:
+                    remplace.append((i, mi))
+        echelle_lod = next((v for p, v in ECHELLE_LOD.items() if label.startswith(p)), None)
+        cases = {None: transfos}
+        if len(transfos) >= CASE_SEUIL_INSTANCES:
+            xy = [(p.x, p.y) for p in (v_position_transfo(t) for t in transfos)]
+            for cote in CASES_INSTANCES_CM:
+                cles = [(int(x // cote), int(y // cote)) for x, y in xy]
+                if len(transfos) / len(set(cles)) >= CASE_MOYENNE_MIN or cote == CASES_INSTANCES_CM[-1]:
+                    break
+            cases = {}
+            for c, t in zip(cles, transfos):
+                cases.setdefault(c, []).append(t)
+            if len(cases) == 1:
+                cases = {None: transfos}
+        sm = v_charger(chemin)
+        for case, lot in sorted(cases.items(), key=lambda kv: (kv[0] is not None, kv[0] or (0, 0))):
+            nom = label if case is None else f"{label}_c{case[0]}_{case[1]}"
+            acteur = v_poser_classe(unreal.Actor, (0.0, 0.0, 0.0), nom, "SainteBaume/Vegetation")
+            comp = v_composant_instances(acteur, f"HISM_{chemin.rsplit('/', 1)[1]}", sm)
             if el.get("distances_de_disparition_cm"):
                 v_regler_herbes(comp, el["distances_de_disparition_cm"], el.get("ombre_dynamique", True))
-            v_ajouter_instances(comp, transfos)
-            self.rapport["instances"] += len(transfos)
-            v_journal(f"{label} : {len(transfos)} instances")
+            for i, mi in remplace:
+                comp.set_material(i, mi)
+            if echelle_lod is not None:
+                try:
+                    comp.set_editor_property("instance_lod_distance_scale", float(echelle_lod))
+                except Exception as ex:
+                    if not self.rapport.get("echelle_lod_en_echec"):
+                        self.alerte(f"{nom} : InstanceLODDistanceScale non réglé ({ex})")
+                    self.rapport["echelle_lod_en_echec"] = self.rapport.get("echelle_lod_en_echec", 0) + 1
+            v_ajouter_instances(comp, lot)
+            self.rapport["composants_d_instances"] = self.rapport.get("composants_d_instances", 0) + 1
+        if remplace:
+            self.rapport["groupes_feuillage_proche"] = self.rapport.get("groupes_feuillage_proche", 0) + 1
+        self.rapport["instances"] += len(transfos)
+        v_journal(f"{label} : {len(transfos)} instances en {len(cases)} composant(s)"
+                  + (f", feuillage sans fondu sur {len(remplace)} emplacement(s)" if remplace else ""))
 
     def decalques(self):
         """Groupes « DecalGroup » du manifeste (scripts/16_paquet_unreal.py, details_de_chaussee) : un DecalActor par ligne,
@@ -726,16 +1014,22 @@ class Construction:
         if a.mire and not self.mire():
             return self.fin()
         tex_el, mi_el, mesh_el = self.selection()
-        v_journal(f"{a.etendue} : {len(tex_el)} textures, {len(mi_el)} variantes, {len(mesh_el)} maillages")
+        v_journal(f"{a.etendue} : {len(tex_el)} textures, {len(mi_el)} variantes, {len(mesh_el)} maillages"
+                  + (" (incrémental)" if a.incremental else ""))
+        self.purger()
         textures = {e["nom"]: self.importer_texture(e) for e in tex_el}
         variantes = {e["nom"]: self.variante(e, textures) for e in mi_el}
         maillages = {}
         for e in mesh_el:
             sm = self.importer_maillage(e)
             if e.get("materiau") in variantes:
-                v_affecter_materiau(sm, variantes[e["materiau"]])
-                v_enregistrer(e["chemin_ue"])
+                mi = variantes[e["materiau"]]
+                # même variante déjà posée (maillage gardé) : ne pas la reposer, ce qui reconstruirait le maillage
+                if v_chemin_materiau_0(sm) is None or v_chemin_materiau_0(sm) != v_chemin_objet(mi):
+                    v_affecter_materiau(sm, mi)
+                    v_enregistrer(e["chemin_ue"])
             maillages[e["nom"]] = sm
+        self.ecrire_empreintes()
         if not a.seulement_assets:
             # --niveau : voie hybride, le niveau prend le chemin d'une cellule de Hafren South (PROTOCOLE.md § 0 quater)
             niveau = a.niveau or self.man["essais"][a.etendue]["niveau"]
@@ -758,6 +1052,7 @@ class Construction:
         return self.fin()
 
     def fin(self):
+        self.ecrire_empreintes()
         self.rapport["fin"] = time.strftime("%Y-%m-%d %H:%M:%S")
         d = v_dossier_saved()
         os.makedirs(d, exist_ok=True)

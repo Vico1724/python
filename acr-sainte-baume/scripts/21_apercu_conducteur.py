@@ -46,7 +46,8 @@ class Recolte:
 def scene(ref):
     """[(positions glTF, triangles, teinte)] : terrain, chaussée, ouvrages, bande de bord, parois rocheuses."""
     out = []
-    for fichier, teinte in (("terrain_sol.glb", "terrain"), ("route.glb", "chaussee"), ("ouvrages.glb", "mur"), ("annexes.glb", "annexe"),
+    import os
+    for fichier, teinte in ((os.environ.get("APERCU_TERRAIN", "terrain_sol.glb"), "terrain"), ("route.glb", "chaussee"), ("ouvrages.glb", "mur"), ("annexes.glb", "annexe"),
                             ("balisage.glb", "mur")):
         for m in s16.lire_glb(s16.MOD / fichier):
             nom = str(m["mat"]["nom"]).lower() + " " + str(m["nom"]).lower()

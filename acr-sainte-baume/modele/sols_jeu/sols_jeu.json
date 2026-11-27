@@ -21,12 +21,12 @@
  ],
  "matiere_de_fond": "paillis (matière 1 du jeu) = 1 - somme des couches",
  "parts_moyennes": {
-  "paillis": 0.266,
+  "paillis": 0.302,
   "aiguilles_de_pin": 0.261,
-  "herbe_haute": 0.062,
-  "herbe_seche": 0.218,
-  "terre": 0.13,
-  "cailloux": 0.064
+  "herbe_haute": 0.024,
+  "herbe_seche": 0.204,
+  "terre": 0.133,
+  "cailloux": 0.075
  },
  "couleur_1m": {
   "fichier": "couleur_1m.npy",
@@ -60,5 +60,5 @@
  "accotement_m": 1.5,
  "graine": 20261112,
  "aires_de_gravier_de_la_zone_de_depart": {},
- "duree_s": 147
+ "duree_s": 151
 }

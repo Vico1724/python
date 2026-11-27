@@ -1,55 +1,14 @@
 {
  "conteneur": {
-  "fichiers": 3435,
+  "fichiers": 2342,
   "hors_de_notre_dossier": 0
  },
  "niveau": {
-  "maillages_poses": 1038,
-  "attendus": 1038,
-  "instances": 1042332,
-  "attendues": 1042332,
-  "composants_d_instances": 99,
-  "instances_hors_vegetation": {
-   "SM_MetalGuardrailASimpleBegin": 5,
-   "SM_MetalGuardrailASimpleCenter": 85,
-   "SM_MetalGuardrailASimpleEnd": 5,
-   "SM_SainteBaumeStoneA": 19426,
-   "SM_SainteBaumeStoneB": 19141,
-   "SM_SainteBaumeStoneC": 17162,
-   "SM_CanopyTent3mt": 1,
-   "SM_MonPylonC11": 12,
-   "SM_PlasticTapePoleA": 48,
-   "SM_RaceFlyingFinish": 1,
-   "SM_RacePreFlyingFinish": 1,
-   "SM_RaceRadioPointA": 1,
-   "SM_RaceRadioWarningA": 1,
-   "SM_RaceRadioWarningB": 1,
-   "SM_SainteBaumeBlocA": 75,
-   "SM_SainteBaumeBlocB": 79,
-   "SM_SainteBaumeBlocC": 63,
-   "SM_SainteBaumePoteauBeton": 2,
-   "SM_TrafficConeA": 1,
-   "SM_TrafficSignFraCurveMarkerD": 6,
-   "SM_TrafficSignFraDangerA": 6,
-   "SM_SainteBaumeStoneD": 5754
-  },
-  "composants_a_disparition_reglee": 40,
-  "herbes_mal_reglees": [],
-  "decalques": {
-   "poses": 365,
-   "attendus": 365,
-   "par_materiau": {
-    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalDirtDebree": 29,
-    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDecal_LightRubber": 97,
-    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltTiresMarksDecal": 218,
-    "/Game/Environments/RallyShared/DecalMaterialInstances/MI_PineNeedles": 10,
-    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalGravel": 3,
-    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_DirtDecal_MontecarloDirtOnAsphalt": 1,
-    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_DirtDecal_MontecarloDirtTracks01": 7
-   },
-   "sans_taille_propre": 0,
-   "vegetation_qui_recoit_les_decalques": []
-  }
+  "non_relu": "exported 0, failed 1 -> Z:\\acrxs\\unreal\\relecture\\niveau",
+  "attendus": 969,
+  "attendues": 10387438,
+  "composants_a_disparition_reglee": 0,
+  "herbes_mal_reglees": []
  },
  "sol": {
   "mode": "jeu",
@@ -76,7 +35,7 @@
    ]
   },
   "masques_de_format_different": [],
-  "ecart_moyen_au_fichier_source_sur_255": 3.55,
+  "ecart_moyen_au_fichier_source_sur_255": 2.51,
   "maillages": 201,
   "maillages_a_mauvaise_couleur_de_sommet": []
  },

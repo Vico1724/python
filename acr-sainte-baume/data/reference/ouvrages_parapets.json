@@ -439,8 +439,10 @@
         "pk_planche_debut_m": 6,
         "pk_planche_fin_m": 213,
         "note": "glissière ou muret béton bas, clair, d'environ 0,5 m, continu, au pied d'un talus rocheux (confirmé Street View PK 0 et 100) ; fin vers le PK 213 (plus de béton à partir du PK 216) ; épaisseur supposée",
-        "decalage_m": 0.3,
-        "ajustement": "début ramené à la fin du parapet du pont voisin"
+        "decalage_m": 0.0,
+        "ajustement": "début ramené à la fin du parapet du pont voisin",
+        "decalage_fin_m": 0.3,
+        "cycle6": "essai de la v5 : décrochement au PK 32,6 entre le mur de béton du départ (posé au bord) et ce parapet (30 cm en retrait) ; recul porté de 0 au début à 0,3 m à la fin"
       },
       "droite": {
         "type": "aucun",
@@ -469,7 +471,10 @@
         "pk_planche_debut_m": 262,
         "pk_planche_fin_m": 312,
         "note": "muret bas à l'extérieur de l'épingle, avec un pilier de pierre carré (borne maçonnée) en bout de muret vers le PK 285-300 (vu de loin) ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
-        "decalage_m": 1.5
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 1.5
+        }
       },
       "source": "vidéo de course 14/11/2026, partie_1, planche PK 262-312",
       "pk_planche_debut_m": 262,
@@ -591,7 +596,10 @@
         "pk_planche_debut_m": 2124,
         "pk_planche_fin_m": 2185,
         "note": "parapet béton gris-blanc bas, biseau à l'extrémité (vu de loin, début vers PK 2125) ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
-        "decalage_m": 0.5
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "source": "vidéo de course 14/11/2026, partie_1, planche PK 2124-2185",
       "pk_planche_debut_m": 2124,
@@ -616,7 +624,10 @@
         "pk_planche_debut_m": 2250,
         "pk_planche_fin_m": 2262,
         "note": "extrémité de parapet blanc (bloc blanc en biseau) vue de loin, début d'un muret ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
-        "decalage_m": 1.0
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 1.0
+        }
       },
       "source": "vidéo de course 14/11/2026, partie_1, planche PK 2250-2262",
       "pk_planche_debut_m": 2250,
@@ -641,7 +652,10 @@
         "pk_planche_debut_m": 3228,
         "pk_planche_fin_m": 3300,
         "note": "muret béton gris-blanc bas (0,5 à 0,6 m) continu à l'extérieur de l'épingle gauche du PK 3277 ; extrémité en biseau vers 3228 ; pierre en bloc au début ; épaisseur supposée",
-        "decalage_m": 0.5
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "source": "vidéo de course 14/11/2026, partie_1, planche PK 3228-3300",
       "pk_planche_debut_m": 3228,
@@ -718,9 +732,12 @@
         "pk_planche_debut_m": 3905,
         "pk_planche_fin_m": 3965,
         "note": "muret béton blanc bas (0,5 à 0,8 m), long, à l'extérieur de l'épingle droite du PK 3906 ; fin ou changement d'aspect vers 3950 (muret beige en gradins) ; épaisseur supposée",
-        "decalage_m": 0.5,
+        "decalage_m": 0.3,
         "sans_biseau_fin": true,
-        "revue_v3_raccord": "revue v3 : raccord à PK 3965.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre"
+        "revue_v3_raccord": "revue v3 : raccord à PK 3965.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -745,10 +762,13 @@
         "pk_planche_debut_m": 3956,
         "pk_planche_fin_m": 3970,
         "note": "fin du muret béton blanc avec un bloc d'extrémité biseauté (images 3960 et 3966) ; hauteur non relevée, 0,5 m supposé (muret bas) ; épaisseur supposée",
-        "decalage_m": 0.5,
+        "decalage_m": 0.3,
         "ajustement": "début ramené à la fin du mur précédent du même côté (recouvrement)",
         "sans_biseau_debut": true,
-        "revue_v3_raccord": "revue v3 : raccord à PK 3965.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre"
+        "revue_v3_raccord": "revue v3 : raccord à PK 3965.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -773,9 +793,12 @@
         "pk_planche_debut_m": 4312,
         "pk_planche_fin_m": 4350,
         "note": "muret de maçonnerie grise bas (0,5 à 0,6 m) à l'extérieur de l'épingle droite du PK 4360, vu de loin à partir de 4314 ; épaisseur supposée",
-        "decalage_m": 0.6,
+        "decalage_m": 0.3,
         "sans_biseau_fin": true,
-        "revue_v3_raccord": "revue v3 : raccord à PK 4350.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre"
+        "revue_v3_raccord": "revue v3 : raccord à PK 4350.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.6
+        }
       },
       "droite": {
         "type": "aucun",
@@ -854,7 +877,10 @@
         "pk_planche_debut_m": 4905,
         "pk_planche_fin_m": 4955,
         "note": "muret béton gris clair bas (0,5 à 0,6 m) à l'extérieur du virage à gauche, vu de loin ; extrémité avec bloc blanc (images 4902 à 4944) ; épaisseur supposée",
-        "decalage_m": 0.6
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.6
+        }
       },
       "source": "vidéo de course 14/11/2026, partie_1, planche PK 4905-4955",
       "pk_planche_debut_m": 4905,
@@ -932,7 +958,10 @@
         "pk_planche_debut_m": 5688,
         "pk_planche_fin_m": 5712,
         "note": "mur de pierres claires à chaperon, épais, 0,8 à 1 m, à l'extérieur de l'épingle gauche ; une personne en rouge est debout derrière ou dessus (public ou commissaire) ; épaisseur supposée",
-        "decalage_m": 1.0
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 1.0
+        }
       },
       "source": "vidéo de course 14/11/2026, partie_1, planche PK 5688-5712",
       "pk_planche_debut_m": 5688,
@@ -957,7 +986,10 @@
         "pk_planche_debut_m": 5795,
         "pk_planche_fin_m": 5870,
         "note": "parapet de pierre ou de béton clair à chaperon, 0,6 m, continu à l'extérieur du virage en descente, vu de loin (images 5796 à 5862) ; épaisseur supposée",
-        "decalage_m": 0.5
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "source": "vidéo de course 14/11/2026, partie_1, planche PK 5795-5870",
       "pk_planche_debut_m": 5795,
@@ -1001,7 +1033,10 @@
         "pk_planche_debut_m": 7104,
         "pk_planche_fin_m": 7160,
         "note": "parapet bas de béton gris clair le long du ravin ; épaisseur supposée",
-        "decalage_m": 0.6
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.6
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1026,7 +1061,10 @@
         "pk_planche_debut_m": 7255,
         "pk_planche_fin_m": 7350,
         "note": "parapet de béton clair, début en biseau blanc vers 7258 ; chaperon gris, environ 0,6 m ; ravin derrière ; épaisseur supposée",
-        "decalage_m": 0.5
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1051,7 +1089,10 @@
         "pk_planche_debut_m": 7736,
         "pk_planche_fin_m": 7810,
         "note": "parapet de moellons à chaperon béton clair (début en bloc blanc vers 7734), environ 0,6 m ; épaisseur supposée",
-        "decalage_m": 0.5
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1104,11 +1145,14 @@
         "pk_planche_debut_m": 7932,
         "pk_planche_fin_m": 8020,
         "note": "parapet de moellons à chaperon béton clair, 0,6-0,7 m ; début vers 7934 par un biseau, fin vers 8018 ; rive du ravin du col ; épaisseur supposée",
-        "decalage_m": 0.5,
+        "decalage_m": 0.3,
         "avant_revue_v3": {
           "hauteur_m": 0.65
         },
-        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1133,7 +1177,10 @@
         "pk_planche_debut_m": 8140,
         "pk_planche_fin_m": 8260,
         "note": "parapet bas de béton gris à chaperon clair, continu ; ravin et vue lointaine derrière ; épaisseur supposée",
-        "decalage_m": 0.5
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1158,9 +1205,12 @@
         "pk_planche_debut_m": 8280,
         "pk_planche_fin_m": 8346,
         "note": "parapet à petites bornes de pierre claire rapprochées, 0,6 m ; épaisseur supposée",
-        "decalage_m": 0.5,
+        "decalage_m": 0.3,
         "sans_biseau_fin": true,
-        "revue_v3_raccord": "revue v3 : raccord à PK 8342.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre"
+        "revue_v3_raccord": "revue v3 : raccord à PK 8342.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1185,9 +1235,12 @@
         "pk_planche_debut_m": 8346,
         "pk_planche_fin_m": 8470,
         "note": "parapet bas continu en béton gris, herbe derrière ; épaisseur supposée",
-        "decalage_m": 0.6,
+        "decalage_m": 0.3,
         "sans_biseau_debut": true,
-        "revue_v3_raccord": "revue v3 : raccord à PK 8342.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre"
+        "revue_v3_raccord": "revue v3 : raccord à PK 8342.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.6
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1212,7 +1265,10 @@
         "pk_planche_debut_m": 8480,
         "pk_planche_fin_m": 8510,
         "note": "muret de moellons bas bordant l'extérieur de l'épingle à droite ; épaisseur supposée",
-        "decalage_m": 1.0
+        "decalage_m": 0.3,
+        "releve_avant_cycle4": {
+          "decalage_m": 1.0
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1237,11 +1293,14 @@
         "pk_planche_debut_m": 8514,
         "pk_planche_fin_m": 9030,
         "note": "longue suite de parapets de moellons à chaperon béton clair (0,6-0,8 m), peu interrompue ; ravin boisé et vue sur la vallée ; épaisseur supposée",
-        "decalage_m": 0.5,
+        "decalage_m": 0.3,
         "avant_revue_v3": {
           "hauteur_m": 0.7
         },
-        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1294,11 +1353,14 @@
         "pk_planche_debut_m": 8514,
         "pk_planche_fin_m": 9030,
         "note": "longue suite de parapets de moellons à chaperon béton clair (0,6-0,8 m), peu interrompue ; ravin boisé et vue sur la vallée ; épaisseur supposée",
-        "decalage_m": 0.5,
+        "decalage_m": 0.3,
         "avant_revue_v3": {
           "hauteur_m": 0.7
         },
-        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1351,9 +1413,12 @@
         "pk_planche_debut_m": 9036,
         "pk_planche_fin_m": 9100,
         "note": "parapet de moellons à chaperon clair ; épaisseur supposée",
-        "decalage_m": 0.5,
+        "decalage_m": 0.3,
         "sans_biseau_fin": true,
-        "revue_v3_raccord": "revue v3 : raccord à PK 9085.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre"
+        "revue_v3_raccord": "revue v3 : raccord à PK 9085.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1378,9 +1443,12 @@
         "pk_planche_debut_m": 9100,
         "pk_planche_fin_m": 9170,
         "note": "parapet de béton gris clair, plus bas et plus lisse, ravin derrière ; épaisseur supposée",
-        "decalage_m": 0.6,
+        "decalage_m": 0.3,
         "sans_biseau_debut": true,
-        "revue_v3_raccord": "revue v3 : raccord à PK 9085.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre"
+        "revue_v3_raccord": "revue v3 : raccord à PK 9085.0 avec le tronçon voisin du même côté, sans biseau (le creux en V du raccord est retiré) ; avant : biseau d'un mètre",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.6
+        }
       },
       "droite": {
         "type": "aucun",
@@ -1405,11 +1473,14 @@
         "pk_planche_debut_m": 9588,
         "pk_planche_fin_m": 9900,
         "note": "parapet de moellons à chaperon béton clair, 0,6-0,8 m, continu sur plus de 300 m ; vallée profonde derrière ; épaisseur supposée",
-        "decalage_m": 0.5,
+        "decalage_m": 0.3,
         "avant_revue_v3": {
           "hauteur_m": 0.7
         },
-        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)"
+        "revue_v3_hauteur": "ramené à 0,6 m (parapet bas de bord de ravin, 0,5-0,7 m sur Street View 2025 ; l'ancienne valeur était le milieu de l'intervalle estimé sur la vidéo)",
+        "releve_avant_cycle4": {
+          "decalage_m": 0.5
+        }
       },
       "droite": {
         "type": "aucun",
@@ -2069,5 +2140,6 @@
     "CONSLINE0000000040293160",
     "CONSLINE0000000040293159"
   ],
-  "_murs_bdtopo_ignores": "Murs de soutènement BD TOPO que 11 ne pose pas (revue de finition v3, 19/11/2026) : PK 13 886-14 040 droite (rien sur Street View 14013-14105), PK 14 966-15 053 et 15 158-15 264 droite (parapet bas de pierre, posé à 0,6 m dans parapets_hors_tablier)."
+  "_murs_bdtopo_ignores": "Murs de soutènement BD TOPO que 11 ne pose pas (revue de finition v3, 19/11/2026) : PK 13 886-14 040 droite (rien sur Street View 14013-14105), PK 14 966-15 053 et 15 158-15 264 droite (parapet bas de pierre, posé à 0,6 m dans parapets_hors_tablier).",
+  "note_cycle4": "22/11/2026, cycle 4 : reculs relevés sur la vidéo de course ramenés à 0,3 m au plus (« fossé » entre la route et le mur à l'essai de la v3 ; Street View PK 2 259 et 7 809 : mur au ras de l'enrobé, accotement plat de 30 à 50 cm). Les valeurs relevées sont gardées dans 'releve_avant_cycle4'. Le terrain est aplani jusqu'au mur (08_modele_3d.py)."
 }

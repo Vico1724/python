@@ -37,3 +37,10 @@ paquet_unreal/
 *.avant_cycle*.tif
 *.original.tif
 VERROU.json
+# Photos de tiers (Wikimedia Commons, photos fournies par le directeur) : références visuelles seulement, droits d'auteur, jamais versionnées ni réutilisées comme textures
+figures/references_web/
+data/reference/photos_directeur_*/
+# Marqueurs de processus des constructions (les .debut, eux, sont versionnés)
+journal/*.pid
+# Sauvegardes de modèles avant un cycle : volumineuses (lointain_v8.glb : 155 Mo, au-delà de la limite de GitHub) et régénérables
+journal/**/*.glb

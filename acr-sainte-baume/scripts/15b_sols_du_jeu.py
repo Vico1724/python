@@ -190,10 +190,16 @@ def main():
     # (14/11/2026, test de la septième version : « versants beiges et nus » sous les arbres ; le fond pierreux, éclairci
     # pour les aires, ne doit pas y dominer : la litière couvre de nouveau l'essentiel du sol boisé)
     p["aiguilles_de_pin"] = arbres * (0.52 + 0.30 * melange) + garrigue * 0.18
-    p["herbe_haute"] = ouvert * vert * (0.25 + 0.60 * vigoureux) + arbres * 0.10 * (1.0 - melange)
-    p["herbe_seche"] = ouvert * vert * (0.75 - 0.60 * vigoureux) * (0.65 + 0.35 * b1) + garrigue * (0.30 + 0.15 * b2) + arbres * 0.14 * b1
-    p["terre"] = ouvert * (1.0 - vert) * (1.0 - clair)
-    p["cailloux"] = 0.35 * ouvert * (1.0 - vert) * clair + garrigue * 0.10 * (1.0 - b1)
+    # Cycle 4 de La Sainte Baume (essai de la v3, 22/11/2026 : « collines pas du tout boisées », pelouses vert gazon sur
+    # les versants). Sur ce calcaire, ce qui est vert et vigoureux en infrarouge hors des arbres n'est pas une prairie :
+    # c'est la garrigue (chêne kermès, romarin, genévrier ; photos du massif, Street View). Son sol est un cailloutis
+    # clair et de l'herbe sèche, avec de la litière sous les touffes ; le volume vient des buissons semés en 3D.
+    # L'herbe verte rase ne reste qu'en petite part, et sur l'accotement (plus bas).
+    p["herbe_haute"] = ouvert * vert * (0.05 + 0.10 * vigoureux) + arbres * 0.05 * (1.0 - melange)
+    p["herbe_seche"] = ouvert * vert * (0.55 - 0.15 * vigoureux) * (0.65 + 0.35 * b1) + garrigue * (0.30 + 0.15 * b2) + arbres * 0.14 * b1
+    p["aiguilles_de_pin"] += ouvert * vert * vigoureux * (0.20 + 0.15 * b2)
+    p["terre"] = ouvert * (1.0 - vert) * (1.0 - clair) + ouvert * vert * 0.06 * b2
+    p["cailloux"] = 0.35 * ouvert * (1.0 - vert) * clair + garrigue * 0.10 * (1.0 - b1) + ouvert * vert * 0.18 * (1.0 - b1)
     # couvert des arbres dans la fenêtre de la zone de départ (mélange des aires de gravier, plus bas)
     inv = ~tr
     cz0, lz0 = (int(np.floor(v)) for v in inv * (ZD_FENETRE_L93[0], ZD_FENETRE_L93[3]))
@@ -220,8 +226,8 @@ def main():
     # cycle 3 (captures du 20/11/2026 : pentes boisées devenues beige sable) : moins de terre, plus de litière et d'herbe
     p["cailloux"] += raide * (0.45 * nu + 0.06 * (1.0 - nu))
     p["terre"] += raide * (0.25 * nu + 0.05 * (1.0 - nu))
-    p["herbe_seche"] += raide * 0.18 * (1.0 - nu)
-    p["herbe_haute"] += raide * 0.13 * (1.0 - nu)
+    p["herbe_seche"] += raide * 0.25 * (1.0 - nu)          # cycle 4 : l'herbe verte des pentes passe à l'herbe sèche
+    p["herbe_haute"] += raide * 0.06 * (1.0 - nu)
     p["aiguilles_de_pin"] += raide * 0.28 * (1.0 - nu)
     del nu
     part_raide = float(raide.mean())

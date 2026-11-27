@@ -198,6 +198,9 @@ def main():
     loin = s16.lire_glb(s16.MOD / "lointain.glb")
     arbres = {} if a.sans_arbres else arbres_du_paquet(paquet)
     pentes = s16.Pentes() if a.direct else None
+    parts_automne = s16.PartsAutomne() if (a.direct and hasattr(s16, "PartsAutomne")) else None
+    from scipy.spatial import cKDTree as _KD
+    arbre_axe_g = _KD(A[:, [0, 2]])
     sortie = Path(a.sortie)
     sortie.mkdir(parents=True, exist_ok=True)
     for p in a.pk:
@@ -221,8 +224,13 @@ def main():
                 im = Image.open(io.BytesIO(m["mat"]["image"])).convert("RGB")
                 if d.min() > 2500 and im.width > 512:
                     im = im.reduce(im.width // 512)
+                im0 = im
                 im = s16.vue_rasante(im, float(np.ptp(g[:, 0])) / im.width)
-                im, _ = s16.teinte_falaises(im, m, ref, pentes)
+                if hasattr(s16, "automne_image"):                          # cycle 4 : automne et voile, comme le paquet
+                    im = s16.automne_image(im, m, ref, parts_automne)
+                im, _ = s16.teinte_falaises(im, m, ref, pentes, origine=im0)
+                if hasattr(s16, "voile_lointain"):
+                    im = s16.voile_lointain(im, m, ref, arbre_axe_g)
             else:
                 im = Image.open(fi if fi.exists() else io.BytesIO(m["mat"]["image"])).convert("RGB")
             if d.min() > 2500 and im.width > 512:                          # loin : inutile de garder toute l'image

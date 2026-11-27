@@ -104,3 +104,270 @@ Chaque choix : date, choix, raison, comment revenir dessus.
      - le critère de clarté du cycle 2 est abandonné.
    - **Pentes végétalisées** (`15b`) : terre de 0,22 à 0,05 ; litière 0,28, herbe sèche 0,18, herbe verte 0,13.
 42. **Installation de la v3** (20/11/2026, 21 h 19) : `sainte_baume_v3`, construite par la v6 (188 min, sans relance). Roche des talus : 46 090 faces, 737 440 triangles. Falaises : 501 508 faces en roche, 87 106 boisées laissées à la photo. Relief lointain : 4,85 millions de triangles.
+
+## 22/11/2026 — cycle 4 (essai de la v3, 19 captures du directeur, photos du massif)
+
+43. **Retour du directeur sur la v3.**
+   - Les parois sont mieux, mais manquent encore de qualité et de détail. Par endroits elles semblent creuses, avec des artefacts.
+   - Certains parapets sont séparés de la route par un fossé.
+   - Sur les reliefs, la végétation n'est pas réaliste : des collines nues, et des bois à limite nette et géométrique.
+   - Les captures (`C:\Users\Clement\Videos\NVIDIA\Assetto Corsa Rally\`, 22/11, 20 h 06-20 h 16, PK 0,1 à 8,7) ne sont pas exhaustives : il faut corriger par la cause, sur toute la spéciale.
+   - Le directeur a fourni quatre photos du massif (`data/reference/photos_directeur_20261122/`) et demandé une recherche de photos, d'où `STRATEGIE_RENDU.md`.
+   - Les cycles 4 et 5 de cette stratégie sont fusionnés : « la fluidité n'est pas un problème ».
+44. **Tâche planifiée de reprise non recréée.**
+   - Elle n'existe plus (aucune tâche listée).
+   - Lors des cycles précédents, les reprises horaires se sont arrêtées sur des demandes d'autorisation : environ 25 sessions interrompues, sans travail utile.
+   - Le cycle se fait dans la session du directeur. Si la limite des 5 heures tombe pendant une construction, la construction continue seule en arrière-plan, et la session suivante reprend à partir de ce fichier.
+45. **Diagnostic de la v3 (par la cause, sur toute la spéciale).**
+   - (a) **Trous blancs dans la roche des talus** : `roche_des_talus` orientait chaque petit triangle vers le haut. Les facettes en surplomb étaient retournées, donc invisibles en jeu, et l'on voyait le ciel au travers.
+   - (b) **Traînées et stries** : sur les parois du bord de route, la texture était dépliée le long de la route, et les côtés des blocs, face au pilote, étaient étirés de 3 à 6 fois. Sur la roche des talus, l'axe de projection était choisi sommet par sommet et se mélangeait dans un même triangle.
+   - (c) **Roche « creuse »** : les triangles des parois étaient retournés un à un vers la route, ce qui cassait l'orientation de la grille ; la moitié des côtés de blocs devenaient invisibles.
+   - (d) **Fossé devant les parapets** : 23 reculs de 0,5 à 1,5 m avaient été relevés sur la vidéo de course, et le terrain suivait la pente naturelle entre la route et le mur. Street View (PK 2 259 et 7 809) montre le mur au ras de l'enrobé.
+   - (e) **Collines nues, pelouses** : la garrigue, vigoureuse en infrarouge, était traduite en « herbe haute » vert gazon (`15b`).
+   - (f) **Bois à limites nettes** : la canopée lointaine était un aplat à 70 %, sur un seuil de couvert étroit ; les arbres 3D étaient coupés net (seuil de 3 m de végétation, fin à 650-880 m).
+   - (g) **Crêtes de lapiaz repeintes en gris-vert**, à 75 %.
+   - (h) **Ni automne ni voile atmosphérique.**
+46. **Corrections (construction v7, version installée prévue `sainte_baume_v4`).**
+   - **Roche** :
+     - orientation héritée du triangle d'origine (talus) ;
+     - un seul sens pour toute la grille d'une paroi ;
+     - texture projetée face par face sur huit directions verticales, ou vue de dessus pour les faces peu pentues (`uv_par_face`) ;
+     - facettes des talus en 6 × 6 au lieu de 4 × 4.
+   - **Teinte de la roche** (`MI_GC_Roche`) : clarté 2,55, saturation 0,32, teinte (1 ; 0,975 ; 0,93). Falaises lointaines : strates retirées, cannelures et coulures verticales, couleur (214, 212, 205).
+   - **Parapets** :
+     - reculs ramenés à 0,3 m au plus (valeurs relevées gardées dans `releve_avant_cycle4`) ;
+     - terrain posé à 3 cm sous le bord de chaussée jusqu'à 0,9 m derrière le recul (`08_modele_3d.py`, `accotements_de_parapets`) ;
+     - pierre plus claire (`MI_GC_Pierre` : 2,5 ; 0,5 ; teinte (1 ; 0,96 ; 0,88)).
+   - **Sol du couloir** (`15b`) : la garrigue passe à l'herbe sèche, au cailloutis et à la litière ; l'herbe verte rase reste à l'accotement et en petite part.
+   - **Relief lointain** (`vue_rasante`) :
+     - 55 % de photo dans la canopée ;
+     - rampe de couvert de 5 à 45 %, avec un bruit de lisière à 25 et 90 m ;
+     - calcaire clair gardé et ramené au gris calcaire (190, 188, 181) à 55 %, au lieu de la garrigue à 75 %.
+   - **Automne** (`AUTOMNE`, `PartsAutomne`, `automne_image`) : part de feuillus caducs par type de peuplement de la BD Forêt (0,04 à 0,85, 0,12 hors emprise).
+     - Arbres des versants : érable d'automne du jeu.
+     - Images lointaines : houppiers roux, orange et jaunes.
+   - **Végétation 3D des versants** :
+     - présence progressive selon la hauteur de végétation (1,5 à 4,5 m) ;
+     - arbres jusqu'à 900 m, frange jusqu'à 1 250 m, visibles jusqu'à 1,4-1,85 km ;
+     - buissons jusqu'à 750 m, tous les 3,0 m.
+   - **Voile atmosphérique** (`VOILE`) : peint dans les images lointaines au-delà de 3,5 km, jusqu'à 62 % vers un bleu-gris (168, 182, 198).
+   - **Contrôle** : `scripts/outils/controle_roche.py`.
+47. **Cache Zen vidé** à la demande du directeur (22/11/2026) : 15,4 Go dans `Zen\Data` (`Install` gardé). Il reste 67,5 Go libres sur C:.
+48. **Arbres 3D jusqu'à 4,3 km, frange jusqu'à 4,5 km** (question du directeur : « pourquoi seulement jusqu'à 900 m ? »).
+   - La limite de 650 à 900 m n'avait pas de raison de données : elle venait de la prudence sur la fluidité, héritée du Grand Caunet.
+   - La hauteur de végétation à 5 m couvre 4,6 km autour de la route, et un arbre de 12 m fait encore environ 6 pixels de haut à 4,5 km.
+   - **Bandes** : 9 m de pas jusqu'à 1,25 km, puis 10,5, 12 et 14 m ; présence progressive selon la hauteur de végétation. Environ 330 000 arbres de plus. Visibles jusqu'à 4,8-5,4 km.
+   - **Buissons** jusqu'à 1 km, tous les 3,2 m.
+   - **Surface lointaine** : elle reste au niveau du sol jusqu'à 4,3 km (`13_paysage_lointain.py`, `CANOPEE` : 4 300-4 500 m au lieu de 450-650 m), pour que les arbres ne soient pas posés sur la nappe de cimes. Au-delà, l'image seule.
+   - **Tirage** : la lecture point par point des rasters (`src.sample`) est remplacée par une indexation du raster lu une fois.
+49. **Relecture du niveau impossible au-delà d'environ 1,1 million d'instances** (23/11/2026, construction v7).
+   - `acr-ref export-many` échoue sur le niveau (`OutOfMemoryException` : le JSON dépasse la limite de 1 Go d'une chaîne .NET), et `export-info` refuse le paquet hérité de 230 Mo.
+   - `acr-ref` est dans `acr-extrastages`, que je ne touche pas.
+   - J'ai donc modifié notre `relire_decor.py` : si le niveau ne s'exporte pas, il le signale (`niveau.non_relu`), saute les contrôles qui en dépendent et finit par « RELECTURE CONFORME HORS NIVEAU ».
+   - Les nombres posés sont pris dans le rapport de l'éditeur (1 757 534 instances et 1 025 acteurs, comme le manifeste ; 0 alerte).
+   - v4 installée sur cette base ; dit dans le rapport.
+   - **Si un jour il faut relire le niveau** : soit un export par composant dans `acr-ref` (à demander), soit découper la végétation lointaine en plusieurs niveaux.
+50. **`installer_auto.ps1` en mode ajout** : passer `-GrandCaunet <chemin de acr-grand-caunet>`. Sa valeur par défaut, relative au dossier du skill, n'existe pas sur ce PC.
+51. **Cycle 5 : diagnostic de l'essai de la v4** (captures du 23/11/2026, `Z:\Projet_sainte_baume\test`, comparées aux vues Street View du directeur et aux nouvelles vues dans les 4 directions tous les 100 m).
+   - **Versants « tachetés »** :
+     - l'automne peignait des points orange sur la moitié du massif (mosaïque des images lointaines) ;
+     - en jeu, la végétation lointaine sortait gris-bleu (médiane 95, 97, 77), contre un vert-jaune franc sur Street View (103, 112, 69) ;
+     - les arbres 3D lointains, presque noirs (30, 31, 19), y faisaient des pois réguliers.
+   - **Triangles gris semés sur les versants** : la roche était choisie face par face. Une face raide isolée devenait une plaque triangulaire de roche, sur le terrain du couloir (roche des talus) comme sur le relief lointain (falaises).
+   - **Roche « en feuilles », creuse** (PK 1,3) : derrière chaque arête de banc, le replat redescendait jusqu'au terrain. Chaque arête était une lame mince devant un creux noir. Les décrochements et les joints creusaient en plus des fentes d'ombre.
+   - **Teinte** : roche beige-ocre au soleil, contre un calcaire presque blanc sur Street View (PK 1,3, à gauche).
+52. **Cycle 5 : corrections.**
+   - **Automne retiré** (`AUTOMNE["actif"]` à False) : ni points orange dans les images, ni érables jaunes.
+   - **Images lointaines** : pinède (64, 86, 38) au lieu de (62, 82, 52) ; correction de teinte de la végétation (0,94 ; 1,04 ; 0,78) ; voile atmosphérique dès 4,5 km, au plus 45 %, moins bleu.
+   - **Arbres 3D** :
+     - au-delà de 1,25 km, seulement dans les vrais bois (rampe de hauteur de végétation de 4 à 8 m), la garrigue y étant rendue par l'image ;
+     - 45 % de pins au lieu de 65 %.
+   - **Roche** :
+     - choix par plaques d'un seul tenant (`grandes_plaques`), d'au moins 30 m² sur les talus et 400 m² pour les falaises lointaines, sans face qui ait moins de 2 voisines ;
+     - le dessus des bancs reste au niveau de l'arête jusqu'au talus, et le pied du banc suivant ne replonge pas ;
+     - décrochements, joints et cassures réduits.
+   - **Matière** : `MI_GC_Roche` saturation 0,22, teinte (0,99 ; 0,975 ; 0,95), à mi-chemin entre la v4 (beige) et l'essai du 14/11 (gris bleuté à l'ombre).
+   - **Street View** : 4 directions tous les 100 m (`releve_streetview.py --pk`) ; il n'y avait jusque-là qu'une vue vers l'avant tous les 100 m.
+
+53. **Cycle 5 : tapis de garrigue** (annotation du directeur : « des buissons ponctuels avec une photo collée sur le sol », alors que la garrigue fait un tapis végétal épais).
+   - Les buissons partent dès 12 m de l'axe, et non plus à 135 m.
+   - Pas de 1,7 m jusqu'à 500 m, puis de 2,6 m jusqu'à 1 km (3,2 m partout en v4).
+   - Hauteur au moins 0,9 à 1,5 m, partout où le LiDAR voit de 0,25 à 3,5 m de végétation.
+   - Sont écartés le bâti et les murs (2 068 places), la roche nue (74 342 places) et les pentes de plus de 40°.
+   - Résultat : 2 422 570 buissons, contre 638 000 en v4, et 324 827 arbres. Le total passe à 3 421 484 instances (1 757 534 en v4). La fluidité n'est pas une contrainte (DECISIONS 48).
+54. **Cycle 5 : jonction route-parapet** (annotation : « bug de terrain entre route et parapet »).
+   - Le trou de la route dans le terrain s'étend à 0,5 m du bord. Entre ce trou et les premiers points de grille, le maillage tirait de longs triangles en dents de scie, qui remontaient devant le pied du mur (PK 0,1-0,2 à gauche par exemple).
+   - Ajout de points plats le long de chaque parapet, à 3 cm sous le bord de chaussée : à 0,15 m du bord et à 0,55 m derrière le mur (`PARAPET_POINTS_M`, `08_modele_3d.py`).
+   - Construction v8 : 8 637 et 9 079 points ajoutés (deux passes du terrain).
+55. **Constructions en priorité haute** (demande du directeur : « utiliser le max de ressource »). Windows ne transmet pas la classe de priorité aux processus enfants. Un surveillant relève donc tout l'arbre de la construction en « High » toutes les 30 s. Construction v8 : 171 min, contre 181 min pour la v7, avec deux fois plus d'instances.
+56. **v5 installée** (23/11/2026, 23 h 37 ; construction v8). Route physique sans FAIL, décalage 0,0 cm, 0 alerte, 3 421 484 instances et 958 acteurs comme le manifeste, relecture conforme hors niveau (DECISIONS 49).
+
+57. **Cycle 6 : diagnostic de l'essai de la v5** (9 captures du 23/11/2026, 23 h 49-23 h 55, `Z:\Projet_sainte_baume\test2`, PK 5,6-5,8 et vues de photo du relief ; comparées à Street View PK 5 500-5 800 dans les 4 directions).
+   - **Végétation manquante sur les reliefs** :
+     - au-delà de 1 km, la garrigue n'était que l'image lointaine (37 km² entre 1 et 4,3 km), en vert « pelouse » ;
+     - les bois n'avaient qu'un arbre tous les 10,5 à 14 m ;
+     - aucune végétation sur les pentes de plus de 40°, même boisées.
+   - **Garrigue ponctuelle, pois noirs** :
+     - les buissons du tapis (GroundCover/Willow) faisaient 1,3 m de large tous les 1,7 m ;
+     - ce sont des panneaux (matériau `Billboard_2K_Mat`, 58 triangles) rendus presque noirs en jeu, à côté d'arbustes Boxthorn bien éclairés (zoom de la capture 23.50.00) ;
+     - ils disparaissaient à 1,25 km de la caméra.
+   - **Raccords de couleur** : l'image lointaine basculait, sur un seuil de couvert, entre la photo du sol clair de la garrigue et le vert de pinède, d'où des plaques grises et vertes à bord net.
+   - **Coulures blanches** sur une grande pente boisée (23.50.32) : la teinte calcaire des falaises était posée sur des faces raides boisées restées dans l'image.
+   - **Contours de falaise en dents de scie** : la grille du relief lointain est de 8 à 16 m.
+   - **Parois du bord de route en escalier** : chaque banc était un front quasi vertical (2 à 9 cm de recul) surmonté d'un replat. Street View (PK 5 700 gauche) montre un talus de calcaire crème en lits fins, incliné de 60 à 75°.
+   - **Parapets du départ**, d'après l'aperçu hors jeu (`21_apercu_conducteur.py`, PK 15 à 500) :
+     - pointes sombres du terrain au pied du mur de pierre du PK 262-322, avec des points plats posés tous les 1 m seulement ;
+     - le mur de béton du départ (PK -69 à +33) et les murs d'entrée de pont, rangés dans « ouvrages », n'étaient pas lus par l'aplanissement.
+58. **Cycle 6 : tapis végétal 3D jusqu'à 4,5 km** (`TAPIS`, `tapis_vegetal`, `table_tapis`).
+   - **Maillages** : arbustes Boxthorn01/02 près de la route, Boxthorn03 (large) au-delà de 1 km, aplatis en touffes (échelles horizontale et verticale distinctes : colonne `echelle_z`, lue par `construire_niveau.py`).
+     - Le feuillage est éclairé comme celui des arbres. Les LOD 2 et 3 ne font que 8 et 10 triangles (relevé `acr-ref export`) : le coût de loin est faible.
+   - **Pas** : 1,6 m jusqu'à 150 m, puis 1,8 / 2,2 / 2,9 / 3,8 / 4,8 m jusqu'à 4,5 km. Largeur de 1,25 à 1,55 fois le pas : les touffes se touchent.
+   - **Végétation reconnue** : la plus haute des hauteurs de végétation LiDAR à 5 m et à 2 m.
+     - Sous les bois : un sous-étage à une place sur deux.
+     - Sur le « nu » du relevé (moins de 0,25 m) : touffes basses clairsemées (30 %), sauf sur la roche nue du couloir.
+     - Pentes de plus de 40° : seulement si le MNH à 2 m dépasse le seuil des falaises boisées (3 m + 2 m x tan(pente)).
+   - **Posé et affiché** : posé sur les maillages du terrain, visible jusqu'à 6 km, sans ombre portée. Une table par maillage et par tuile de 2 km, posée dans l'éditeur dès sa lecture (`poser_aussitot`).
+   - **Volume** : 9,2 millions de touffes. L'ancienne garrigue Willow est retirée. Les buissons relevés du couloir prennent aussi un Boxthorn aplati.
+59. **Cycle 6 : bois fermés.** Pas de 6,5 à 9,5 m au-delà de 650 m (10,5 à 14 avant), soit 515 000 arbres. Arbres gardés sur les pentes raides boisées, visibles jusqu'à 6 km.
+60. **Cycle 6 : sol sous la végétation** (`SOUS_VEG`, `sol_sous_vegetation`).
+   - **Images lointaines** :
+     - partout où le LiDAR voit de la végétation, une seule teinte de sous-bois olive sombre (68, 74, 45), bruitée à 6, 24 et 90 m, avec 30 % du détail de la photo ;
+     - fondue de 4,3 à 4,6 km dans la canopée de l'image (pinède ramenée à 64, 76, 42).
+   - **Couloir** : la carte de couleur du terrain du jeu vire au même sous-bois au-delà de 12 à 22 m de la route.
+   - **Pentes raides boisées** : plus de teinte calcaire.
+61. **Cycle 6 : relief lointain plus fin** (`13_paysage_lointain.py`). Pas de 4 m jusqu'à 2 km et de 8 m jusqu'à 4,5 km (4, 8 puis 16 m avant), et points ajoutés sur les versants raides jusqu'à 2 m.
+62. **Cycle 6 : parois du bord de route.**
+   - **Géométrie** :
+     - lits plus fins (« lite » 12 à 30 cm, « blocs » 35 à 70 cm) ;
+     - front penché en arrière de 58 à 80° (recul = épaisseur / tan(angle)) ;
+     - décrochements de 12 et 18 cm, blocs plus courts, pas de 15 cm.
+   - **Matière** : `MI_GC_Roche`, saturation 0,34, teinte (1 ; 0,955 ; 0,875), pour un calcaire crème au lieu du gris bleuté.
+63. **Cycle 6 : parapets.**
+   - Les murs des « ouvrages » bornés par côté sont aplanis à leur pied comme les parapets.
+   - Points plats tous les 25 cm le long du bord, sur 5 rangs : bord + 0,15 m, mi-recul, pied du mur + 0,05, + 0,55 et + 0,85 m.
+64. **Cycle 6 : parapet de départ sans décrochement** (`data/reference/ouvrages_parapets.json`). Le parapet gauche du PK 32,6-213 part du bord de route (décalage 0, puis 0,3 m à sa fin), dans le prolongement du mur du départ.
+65. **Cycle 6 : installation de `sainte_baume_v6`** (24/11/2026, 4 h 42 ; construction v9, 215 min).
+   - Contrôles : 0 FAIL, décalage 0,0 cm, 0 alerte, 10 387 438 instances et 969 acteurs (égaux au manifeste), relecture conforme hors niveau.
+   - Paquet de 6,6 Go. Il reste 32 Go sur Z: après l'installation. Les versions anciennes de `dist` (v1 à v4, environ 18 Go) pourront être retirées si la place manque, mais seulement avec l'accord de l'utilisateur.
+66. **Réglage d'adhérence du Grand Caunet** (25/11/2026, demande du directeur ; acr-grand-caunet `docs/24_comparaison_thierache.md` § 24.11).
+   - `IDEALE["gomme"]` de `scripts/09_export_stage_ir.py` passe à (0,8 ; 0,65 ; 0,4 ; 0,25 ; 0,17 ; 0,2) : la gomme de Munster et de Hafren Sud, la convention du Grand Caunet depuis le 20/11 (son `docs/23` § 23.14). Avant : (1,0 ; 0,95 ; 0,85 ; 0,7 ; 0,55 ; 0,5), « route très roulée », reprise du skill. `IDEALE` est maintenant identique à celle du Grand Caunet.
+   - Export régénéré : `collision.glb` et `objects_collision.glb` sont identiques à l'octet. Dans `stage.json`, seuls `ideal_line.skid_intensity` (0,17 à 0,69, médiane 0,33 ; avant 0,54 à 0,96, médiane 0,75) et sa médiane dans `bilan` changent. L'ancien export est gardé dans `Z:\acrxs\construction\sauvegarde_export_sb_avant_gomme_20261124`.
+   - Route physique reconstruite avec les options de la v6. 0 FAIL, copie ALL PASS. Le conteneur ne diffère de celui de la v6 que par la cellule `22VG0QIP9ATUQI633K86KWPFP`, et dans cette cellule, seul `SkidIntensity` change (relu par CUE4Parse). Le décor de la v6 est inchangé.
+   - Version `Z:\acrxs\unreal\dist\sainte_baume_v6_gomme_gc` (route neuve, décor de la v6 en lien dur, table commune Alsace du 25/11). Installée le 25/11 avec le Grand Caunet (`sol_jeu_gomme_munster`). Thiérache est mis de côté (sa table de menu et la nôtre s'excluent).
+   - Les autres paramètres d'adhérence étaient déjà ceux du Grand Caunet : `PM_SurfaceTarmacSmooth`, humidité de base 0, couloir de 1,5 à 6 m, météo Alsace, 30 °C, Tarmac, TarmacSnow.
+67. **Cycle 7 : diagnostic de l'essai de la v6** (25/11/2026 : « petit souci de fluidité », « lorsque je me rapproche de certaines végétations elles disparaissent » ; consigne : ne rien perdre en végétation).
+   - **Plantes qui disparaissent** : les feuillages SpeedTree du jeu ont le static switch `CameraFadeEnable`. Le maître `M_SpeedTree` les efface entre 600 et 200 cm de la caméra.
+     - C'est actif sur les pins d'Alep (sauf 07, 08, 12), les érables, les oliviers et les Boxthorn, mais pas sur les pins noirs, les cyprès ni les herbes : d'où « certaines » végétations.
+     - Nos touffes, buissons et arbres posés au ras de la route s'effaçaient au passage de la voiture.
+     - Relevé : `pc/etape2_unreal/outils/relever_vegetation_jeu.py` -> `releves/vegetation_du_jeu.json`.
+   - **Factices trop courts** : les arbres SpeedTree ne sont pas centrés sur leur pied. Les factices centrés étaient trop courts de 0,5 à 2 m d'un côté (AleppoPine10 : 1,5 m sous le pied ; Olivetree02 : 1,9 m de large ; Blackmaple01 : 0,96 m). Un composant d'instances trie et élimine avec ces bornes : on risquait des disparitions au bord de l'écran et derrière les crêtes.
+   - **Fluidité**, d'après la configuration du jeu (`DefaultEngine.ini` et `DefaultScalability.ini`, lus par acr-ref) :
+     - le jeu n'a ni Nanite, ni Lumen, ni lancer de rayons, ni ombres virtuelles ;
+     - en Ultra, `TreeModelQuality@2` double les distances des niveaux de détail des plantes (`foliage.LODDistanceScaleOverride=2`) ;
+     - le tapis (une touffe tous les 1,6 m) gardait donc la pleine géométrie (3 200 triangles par touffe) jusqu'à environ 90 m, soit environ 9 000 touffes autour de la voiture ;
+     - un seul composant d'instances couvrait 2 km de tapis, ou toute la spéciale pour les arbres des versants : l'élimination par composant (champ de vue, `r.DMOcclusion`) ne pouvait rien écarter ;
+     - les 131 parois (12,6 M triangles) et les 96 falaises lointaines (1,8 M) n'avaient qu'un niveau de détail.
+68. **Cycle 7 : corrections, sans retirer une seule plante** (décor reconstruit seul : `chaine_decor.ps1 -SansPaquet`, paquet de la v9 inchangé).
+   - **Feuillages « _Proche »** : variantes de nos plantes, filles du feuillage du jeu (`/Game/Environments/SainteBaume/Foliage/Materials/MI_GC_<…>LeafMat_Proche`). Elles ne règlent que le fondu, de 80 à 30 cm de la caméra. Elles sont posées sur l'emplacement du feuillage du niveau de détail 0 de chaque composant.
+     - Les feuillages de transition (niveau 1, au-delà de 25 m) gardent ceux du jeu.
+     - Factices : `M_SpeedTree` (deux nombres du fondu) et les 24 feuillages du jeu utilisés.
+   - **Vraies bornes et vrais emplacements** de matériau des maillages du jeu sur les factices. `creer_factices.py` prend les bornes avant les dimensions.
+   - **Cases de composants** : un composant par groupe, par maillage et par case. La case est la plus petite de 500 m, 1 km, 2 km ou 4 km qui garde en moyenne 1 500 instances par composant (`construire_niveau.py`, `CASES_INSTANCES_CM`).
+   - **Tapis** : `InstanceLODDistanceScale` 0,5 sur les composants `GC_Tapis`. L'imposteur du jeu prend le relais vers 45 m au lieu de 90 m. Les buissons du couloir et les arbres gardent les distances du jeu.
+   - **Niveaux de détail fabriqués par le moteur** pour les parois, talus rocheux et falaises : 100 %, 50 %, 25 % et 10 % des triangles, aux tailles à l'écran 1 ; 0,30 ; 0,12 et 0,04. Une paroi de 100 m reste entière jusqu'à environ 240 m.
+   - Vérifié dans l'éditeur (UE 5.6) avant la construction : `StaticMeshEditorSubsystem.set_lods`, `instance_lod_distance_scale`, et la variante de feuillage posée sur un emplacement.
+69. **Cycle 7 : installation de `sainte_baume_v7`** (25/11/2026, 4 h 10 ; décor v10, 195 min).
+   - Contrôles :
+     - 0 alerte ;
+     - 10 387 438 instances, autant que la v9, en 2 420 composants ;
+     - 22 feuillages « _Proche », posés dans 145 groupes ;
+     - 275 maillages avec niveaux de détail ;
+     - relecture conforme hors niveau ;
+     - les variantes cuites désignent le feuillage du jeu et ne portent que les deux nombres du fondu.
+   - L'éditeur s'est fermé avec le code -1073741819 après l'écriture du niveau. Comme d'habitude, ce n'est pas un échec : le rapport et le niveau étaient écrits.
+   - Paquet du décor de 8,3 Go (6,6 Go en v6), à cause des niveaux de détail des parois.
+   - **Installation** : seul `zz_gc_saintebaume_P` a été remplacé dans `~mods`, par des liens durs vers `Z:\acrxs\unreal\dist\sainte_baume_v7`. Restent inchangés :
+     - la route `zz_acrxs_saintebaume_P` (gomme du Grand Caunet, DECISIONS 66) ;
+     - la table du menu du 25/11 à 0 h 33, qui contient l'essai « La Sainte Baume (Munster) » d'une autre session ;
+     - le Grand Caunet.
+   - La greffe Munster désigne le même paquet de décor : elle profite aussi des corrections.
+   - Pas de `installer_auto.ps1` : il exige une route reconstruite après le début de la construction.
+   - **Retour en arrière** : remettre dans `~mods`, jeu fermé, les trois fichiers `zz_gc_saintebaume_P.*` de `dist\sainte_baume_v6_gomme_gc`.
+70. **Cycle 8 : végétation qui change en s'approchant** (essai de la v7, captures du 25/11/2026 à 20 h 17, de 21 à 5 km/h vers le mur du virage du départ).
+   - **Ce que montrent les captures** : de loin, le versant paraît couvert d'un tapis vert continu ; en s'approchant, on voit des touffes basses et séparées sur du sol nu.
+   - **Cause** : nos touffes étaient aplaties.
+     - Le tapis était posé à 0,4-0,55 en largeur et 0,2-0,3 en hauteur (Boxthorn01 : 3,9 × 3,5 m ramenés à 2,2 × 1 m). Les buissons du couloir l'étaient aussi.
+     - Le jeu les dessine aplaties en pleine géométrie. Mais son imposteur (`M_Impostor`, taille tirée d'`ObjectScale`) suppose une échelle uniforme, comme pour les plantes du studio : de loin, il les redessinait en buissons ronds et hauts.
+     - Le cycle 7, en avançant l'imposteur de 90 à 45 m, a rendu ce passage plus visible.
+   - **Correction : échelle uniforme** (`TAPIS["uniforme"]`), sans retirer de plantes.
+     - Le maillage est choisi d'après la forme voulue (hauteur / largeur) : en dessous de 0,72, le Boxthorn03 du jeu, naturellement large et bas (8,2 × 4,2 m) ; au-dessus, le Boxthorn01 ou 02, ronds.
+     - L'échelle unique couvre au moins la largeur et la hauteur voulues : une touffe de garrigue proche fait 2,2 × 1,1 m, sans déformation.
+     - Les buissons du couloir passent aussi au Boxthorn03, à échelle uniforme.
+   - Pour compenser le Boxthorn03, plus lourd (4 800 triangles de près), le relais de l'imposteur est réglé par groupe (`ECHELLE_LOD`) : 0,4 pour le tapis, 0,6 pour les buissons du couloir. L'imposteur a désormais la même forme que la touffe.
+71. **Cycle 8 : installation de `sainte_baume_v8`** (26/11/2026, 0 h 45 ; paquet refait, décor v11, 257 min).
+   - Contrôles :
+     - 0 alerte ;
+     - 10 387 438 instances, autant qu'avant, en 1 877 composants ;
+     - tapis : 7 986 925 Boxthorn03, 718 605 Boxthorn01 et 480 536 Boxthorn02 ;
+     - buissons du couloir : 185 553 Boxthorn03 ;
+     - toutes les échelles sont uniformes (contrôle sur les tables) ;
+     - relecture conforme hors niveau.
+   - Installée comme la v7 : seul `zz_gc_saintebaume_P` change dans `~mods`, par liens durs vers `dist\sainte_baume_v8`.
+   - Retour à la v7 : remettre les trois fichiers `zz_gc_saintebaume_P.*` de `dist\sainte_baume_v7`, jeu fermé.
+72. **Micro-relief de la chaussée physique, calé sur Munster** (26/11/2026, « Oui, étends-le » du directeur ; acr-grand-caunet `docs/24_comparaison_thierache.md` § 24.15 et 24.16).
+   - **Pourquoi** : les essais à pilote identique montrent le même pneu et le même retour de force qu'à Munster. La seule différence mesurée est une route de Munster plus bosselée. Au Grand Caunet, 3,3 mm de relief ont redonné cette texture sans changer la courbe du pneu.
+   - **Chaîne** : `pc/scripts/4_construire.ps1 -Relief` (3,3 mm par défaut, 0 = lisse) appelle `pc/scripts/rugosite_chaussee.py` sur la copie de travail du dossier d'échange, juste après sa copie ; l'export reste lisse.
+     - L'enrobé `TSD+` de collision.glb est découpé en 6 × 6 et reçoit un relief fixe : 80 ondes de 0,7 à 8 m, graine 1, nul à moins de 0,6 m des bords.
+     - Un dossier qui porte déjà `rugosite.json` n'est pas retraité.
+   - **Route construite** depuis l'export actuel (gomme de la décision 66), avec les options de la v6 :
+     - 70 297 → 2 530 692 triangles d'enrobé, 3,04 mm d'écart type ;
+     - 0 FAIL, copie ALL PASS ;
+     - seuls le BakedData (458 Mo contre 408) et les deux cellules d'officiels changent.
+   - **Installée le 26/11 à 19 h 54** : version `Z:\acrxs\unreal\dist\sainte_baume_v8_relief`, avec le décor de la v8 et la table commune en liens durs. Seul `zz_acrxs_saintebaume_P.*` change dans `~mods`.
+   - **Mesure au pilote automatique** (`telemetrie\auto_sbr_1.csv`) : la texture de Munster est retrouvée.
+     - Charge avant, part rapide p50 : 9,8 %, contre 9,1 % à Munster.
+     - `gVibrations` : 0,348, contre 0,335.
+     - Quand le pilote ne braque pas, part rapide au volant : 0,0057, contre 0,0052.
+     - La courbe du pneu est inchangée.
+     - Sur tout le passage, la part rapide au volant double, mais cela vient du braquage du pilote automatique, deux fois plus agité sur cette route.
+     - À juger au volant ; si c'est trop agité, reconstruire avec `-Relief 2.5`.
+   - **Retour à la route lisse** : remettre dans `~mods`, jeu fermé, les trois fichiers `zz_acrxs_saintebaume_P.*` de `dist\sainte_baume_v8`. Pour reconstruire lisse : `-Relief 0`.
+73. **Construction incrémentale du décor** (26/11/2026, « Oui, fais-le » du directeur, après « pourquoi le temps de rendu est-il si long ? »).
+   - **Mesure sur la v8** (journal de l'éditeur `acr-backup-2026.11.25-23.07.37.log`) : 4 h 17 en tout.
+     - Paquet : 35 min. Éditeur : 3 h 10. Cuisson : 29 min.
+     - Dans l'éditeur : les 131 parois 1 h 43 (construites deux fois chacune, plus les niveaux de détail ; la plus grosse demande 293 s par construction), le relief lointain 42 min, les falaises 16 min. Les 10,4 M instances ne prennent que 4 min 30.
+     - Les maillages sont traités un par un, et l'éditeur se sert surtout d'un seul des 16 fils du i7-10700.
+     - `chaine_decor.ps1` vidait les dossiers du décor et réimportait tout, même quand seules les tables de végétation changeaient (cycle 8).
+   - **Désormais** (`construire_niveau.py --incremental`, défaut de `chaine_decor.ps1`), un maillage ou une texture du projet est gardé, sans import, sans reconstruction et sans enregistrement, si deux conditions sont réunies :
+     - son fichier source a le même contenu (SHA-1) ;
+     - ses réglages d'import ont la même signature (sans collision ni Nanite, niveaux de détail de `LODS_AUTO`, réglages de texture du manifeste).
+   - Dans les autres cas, il est supprimé puis réimporté.
+   - Les empreintes sont dans `Z:\acrxs\unreal\acr\Saved\SainteBaume\empreintes_imports.json`.
+   - Première fois (pas d'empreinte) : l'élément est gardé s'il a été enregistré après la dernière écriture de sa source.
+   - Les éléments des dossiers gérés (Road, Bridges, Props, FarRing, Terrain, Junctions) absents du manifeste sont supprimés : rien de périmé n'est cuit.
+   - Une variante de matériau n'est reposée sur un maillage gardé que si elle a changé : la reposer reconstruirait le maillage.
+   - `chaine_decor.ps1 -Complet` retrouve l'ancien comportement (dossiers vidés, empreintes effacées, tout réimporté).
+   - Essai hors d'Unreal (faux module, deux constructions de suite) :
+     - la seconde garde 27 maillages sur 28 et les 57 textures ;
+     - la paroi est réimportée, car ses niveaux de détail ne se fabriquent pas dans le faux module : c'est le comportement voulu ;
+     - un élément périmé est purgé.
+   - Le faux module apprend les paramètres vectoriels et `clear_all_material_instance_parameters`.
+   - La cuisson reste complète (29 min). Les constructions parallèles et la construction unique des parois restent à faire.
+   - **Mesure réelle** (26/11/2026, de 20 h 52 à 21 h 05, `journal/decor_v12_incr.sortie.log`) : la chaîne du décor sans paquet prend **13 min**, contre 3 h 39 pour la v8 sans son paquet.
+     - Éditeur : 6 min 22 s, avec 977 maillages et 481 textures gardés. Cuisson : 2 min 08 s, au lieu de 29 min.
+     - 0 alerte, 10 387 438 instances, relecture conforme.
+     - Paquet comparé à celui de la v8 installée, chunk par chunk (`retoc list --hash`) : 3 chunks différents sur 3 320, à savoir le niveau (reconstruit, nouveaux identifiants d'acteurs) et les deux images du menu (réimportées à chaque fois). Tout le reste est identique à l'octet près.
+     - Rien n'a été installé : c'est la v8.
+74. **Optimisation en jeu, axes 1 et 2** (26-27/11/2026, « axe 1 et 2 direct » du directeur, sur une liste de huit axes sans perte visuelle).
+   - **Axe 1 : pas de champ de distance sur nos maillages** (`v_regler_maillage`, `distance_field_resolution_scale` 0 sur le niveau de détail 0).
+     - Le jeu désactive les champs de distance (`r.DistanceFields=0`, `[SystemSettings]` de son DefaultEngine.ini). Le projet Unreal commun en fabriquait pour tout maillage (`r.GenerateMeshDistanceFields=True`).
+     - Le réglage est fait maillage par maillage : le projet commun au Grand Caunet n'est pas touché.
+   - **Axe 2 : pas d'ombre portée** pour la chaussée, le marquage et les raccords des carrefours (`FAMILLES_SANS_OMBRE` de `16_paquet_unreal.py` : 184 pièces plates au sol, le terrain est troué sous la chaussée). Elles reçoivent toujours les ombres ; les ponts gardent la leur.
+   - **Construction v13** : paquet et décor, 232 min. Tous les maillages ont été réimportés une fois (signature `sans-champ-de-distance`) ; les 481 textures ont été gardées.
+   - **Contrôles** :
+     - 0 alerte, 10 387 438 instances, 969 acteurs, 275 maillages avec niveaux de détail ;
+     - relecture conforme hors niveau.
+   - **Paquet du décor : 8,31 Go -> 6,94 Go** (-1 371 Mo). Comparaison chunk par chunk avec la v8 (`retoc list --size`) : -1 321 Mo de BulkData, c'est-à-dire les champs de distance (par exemple le `.ubulk` de 1,1 Mo de la paroi 8760R a disparu), et -50 Mo de données d'export. Les maillages sont inchangés.
+   - **Reste à faire** : l'import construit encore un champ de distance par maillage (1 000 dans le journal), aussitôt retiré par le réglage. Il ne pèse que sur la durée d'une construction complète, pas sur le jeu ; une option d'import Interchange l'éviterait.
+   - **Installée** comme `sainte_baume_v9` (27/11/2026, 2 h 45 ; `dist\sainte_baume_v9`, liens durs). Seul le décor change. La route physique en place (`v8_relief`, DECISIONS 72), la table du menu et l'essai Munster sont inchangés.
+   - **Retour en arrière** : les trois fichiers `zz_gc_saintebaume_P.*` de `dist\sainte_baume_v8`, jeu fermé.

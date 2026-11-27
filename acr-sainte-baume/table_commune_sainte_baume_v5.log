@@ -1,0 +1,45 @@
+  OK   spéciales ajoutées au menu : SainteBaume (« La Sainte Baume »)
+
+=== Table de départ ===
+  OK   table livrée par le mod pakchunk99-SandoRegistry_2_P : on part d'elle (48 lignes)
+  OK   Grand Caunet sur sa propre copie : variante AcrXsGrandCaunetFullForward copiée de WelesS4HafrenSouthFullForward, qui reste intacte (niveau AcrXsGrandCaunet)
+  OK   notre ligne au départ : pneus GravelOnly, longueur 4.8 km ; ligne suivante : 
+
+=== Extraction et correction de la table ===
+  > Z:\acrxs\bin\retoc\bin\retoc.exe to-legacy --version UE5_6 --no-shaders --filter TrackSelection/DT_Tracks --filter Common/DT_Levels Z:\acrxs\construction\vue_registre\acr\Content\Paks Z:\acrxs\construction\table_legacy
+info: : Extracted 6 (0 failed) legacy assets to "Z:\\acrxs\\construction\\table_legacy"
+  > Z:\acrxs\bin\retoc\bin\retoc.exe to-legacy --version UE5_6 --no-shaders --filter Customization/DT_StickersTrackLogos Z:\acrxs\construction\vanilla\acr\Content\Paks Z:\acrxs\construction\table_legacy
+info: : Extracted 1 (0 failed) legacy assets to "Z:\\acrxs\\construction\\table_legacy"
+  > Z:\acrxs\bin\acr-ref\acr-ref.exe rally-tables --game Z:\acrxs\construction\vue_registre --usmap Z:\acrxs\mappings\acr_25170642.usmap --legacy Z:\acrxs\construction\table_mod --config C:\Users\Clement\Desktop\Projet_grand_caunet\projets\python\acr-grand-caunet\pc\scripts\rallye_grand_caunet.json --out Z:\acrxs\construction\rallye.json --sticker-game Z:\acrxs\construction\vanilla
+rally: DT_TracksLocationsLogos: 9 rows, + GrandCaunet -> /Game/Environments/GrandCaunet/UI/T_GrandCaunetLogo
+rally: DT_TracksLocationsBackgrounds: 9 rows, + GrandCaunet -> /Game/Environments/GrandCaunet/UI/T_GrandCaunetFond
+rally: DT_Levels: 12 rows, + AcrXsGrandCaunet -> /Game/AcrXs/Stages/AcrXsGrandCaunet/AcrXsGrandCaunet
+rally: DT_TracksLocations: 7 rows, + GrandCaunet (from SandoChile): track GrandCaunet, default AcrXsGrandCaunetFullForward, country France, surface Tarmac
+rally: DT_Tracks: 12 rows, + GrandCaunet (from SandoChlBio): level AcrXsGrandCaunet, location GrandCaunet, variant AcrXsGrandCaunetFullForward, weather Alsace, 30.0 degC; WalesS4HafrenSouth unchanged
+rally: DT_TracksVariants: 49 rows, + AcrXsGrandCaunetFullForward (from WelesS4HafrenSouthFullForward): Track GrandCaunet; WelesS4HafrenSouthFullForward unchanged
+rally: DT_StickersTrackLogos: 7 rows, + GrandCaunet (from Alsace): round T_GrandCaunetPlaqueRonde, wide T_GrandCaunetPlaqueLarge
+  > python C:\Users\Clement\Desktop\Projet_grand_caunet\projets\python\acr-grand-caunet\pc\scripts\pneus_asphalte.py Z:\acrxs\construction\table_mod --ligne AcrXsGrandCaunetFullForward --longueur-km 6.738 --longueur-d-origine-km 4.8 --derniere --meteo Alsace
+ligne AcrXsGrandCaunetFullForward : octets 27192 à 27714 du .uexp ; Gravel -> Tarmac : 5 renvois ; GravelOnly -> TarmacSnow : 1 renvois ; Wales -> Alsace : 1 renvois ; 4.8 km -> 6.738 km : 1 renvois
+écrit : Z:\acrxs\construction\table_mod\acr\Content\Data\Database\Main\TrackSelection\DT_TracksVariants.uexp
+  > Z:\acrxs\bin\acr-additive\acr-additive.exe registry --usmap Z:\acrxs\mappings\acr_25170642.usmap --legacy Z:\acrxs\construction\table_mod --out Z:\acrxs\construction\table_ajouts Z:\acrxs\construction\speciales_ajoutees\saintebaume.json
+stage SainteBaume: level /Game/AcrXs/Stages/SainteBaume/SainteBaume, location GrandCaunet, variants SainteBaumeFullForward
+Levels: 12 vanilla + 1 new rows -> Z:\acrxs\construction\table_ajouts\acr\Content\Data\Database\Main\Common\DT_Levels.uasset
+Tracks: 12 vanilla + 1 new rows -> Z:\acrxs\construction\table_ajouts\acr\Content\Data\Database\Main\TrackSelection\DT_Tracks.uasset
+TracksVariants: 49 vanilla + 1 new rows -> Z:\acrxs\construction\table_ajouts\acr\Content\Data\Database\Main\TrackSelection\DT_TracksVariants.uasset
+TracksLocations: 7 vanilla + 0 new rows -> Z:\acrxs\construction\table_ajouts\acr\Content\Data\Database\Main\TrackSelection\DT_TracksLocations.uasset
+
+=== Empaquetage ===
+  > Z:\acrxs\bin\retoc\bin\retoc.exe to-zen --version UE5_6 Z:\acrxs\construction\table_mod Z:\acrxs\construction\dist\zz_acrxs_grandcaunet_table_9_P.utoc
+
+=== Relecture : le jeu, ses mods installés hors de ~mods, et notre conteneur ===
+  OK   notre conteneur passe devant : surface Tarmac ; réglages Tarmac ; pneus TarmacSnow ; secteurs Tarmac,Tarmac,Tarmac ; météo Alsace ; longueur 6.738 km
+  OK   48 lignes de départ identiques, WelesS4HafrenSouthFullForward compris ; + AcrXsGrandCaunetFullForward + SainteBaumeFullForward
+  OK   zz_acrxs_grandcaunet_table_9_P.pak (347 octets)
+  OK   zz_acrxs_grandcaunet_table_9_P.ucas (61 972 octets)
+  OK   zz_acrxs_grandcaunet_table_9_P.utoc (1 171 octets)
+  OK   spéciale ajoutée « La Sainte Baume » (SainteBaume) : 16.973 km, pneus TarmacSnow, niveau /Game/AcrXs/Stages/SainteBaume/SainteBaume.SainteBaume
+  OK   GrandCaunet sur sa copie : niveau AcrXsGrandCaunet = /Game/AcrXs/Stages/AcrXsGrandCaunet/AcrXsGrandCaunet.AcrXsGrandCaunet ; nom de la variante « Le Grand Caunet »
+  OK   rallye propre : lieu « Sainte Baume Rallye » (France, Tarmac), spéciale « Le Grand Caunet » (AcrXsGrandCaunetFullForward) ; WalesS4HafrenSouth garde WelesS4HafrenSouthFullForward, WelesS4HafrenSouthFullReverse
+  OK   lieu « Sainte Baume Rallye » : 2 spéciales (GrandCaunet,SainteBaume)
+  OK   plaques de la voiture : T_GrandCaunetPlaqueRonde (ronde), T_GrandCaunetPlaqueLarge (large) ; les autres lignes de DT_StickersTrackLogos inchangées
+  OK   logo GrandCaunet, fond GrandCaunet ; météo tirée comme Alsace, 30 °C ; les autres lignes inchangées

@@ -232,9 +232,19 @@ def main():
         erreurs.append(f"fichiers livrés hors de notre dossier : {hors[:3]}")
 
     # niveau
-    ref("export-many", "--filter", "^acr/Content/" + re.escape(a.niveau[len("/Game/"):]) + "\\.umap$", "--out", str(trav / "niveau"))
-    niv = max(trav.joinpath("niveau").rglob("*.umap.json"), key=lambda f: f.stat().st_size)
-    j = json.loads(niv.read_text(encoding="utf-8-sig"))
+    sortie_niv = ref("export-many", "--filter", "^acr/Content/" + re.escape(a.niveau[len("/Game/"):]) + "\\.umap$", "--out", str(trav / "niveau"))
+    exports_niv = list(trav.joinpath("niveau").rglob("*.umap.json"))
+    if not exports_niv:
+        # 23/11/2026 (cycle 4) : au-delà d'environ 1,1 million d'instances, acr-ref ne sait plus écrire le niveau en JSON
+        # (OutOfMemoryException : une chaîne .NET ne dépasse pas 1 Go). Le niveau n'est alors pas relu ici : on le dit
+        # (avertissement, pas erreur) et on fait les autres contrôles ; le niveau est contrôlé par le rapport de
+        # construction de l'éditeur (alertes) et par controle_niveau_cuit.py.
+        bilan["niveau"] = {"non_relu": " ".join(sortie_niv.split())[-300:]}
+        j, hism, par = [], [], {}
+        print("AVERTISSEMENT : niveau non relu (export JSON impossible) ; voir bilan['niveau']", flush=True)
+    else:
+        j = json.loads(max(exports_niv, key=lambda f: f.stat().st_size).read_text(encoding="utf-8-sig"))
+    niveau_relu = bool(j)
     smc = [o for o in j if o["Type"] == "StaticMeshComponent" and (o.get("Properties") or {}).get("StaticMesh")]
     hism = [o for o in j if "InstancedStaticMeshComponent" in o["Type"] and (o.get("Properties") or {}).get("StaticMesh")]
     par = {}
@@ -246,12 +256,15 @@ def main():
     attendu_m = (sum(1 for e in man["elements"] if e["type"] == "StaticMesh" and e.get("acteur"))
                  + sum(e["nombre"] for e in man["elements"] if e["type"] == "InstanceGroup" and e.get("composant") == "acteurs"))
     attendu_i = sum(e["nombre"] for e in man["elements"] if e["type"] == "InstanceGroup" and e.get("composant") != "acteurs")
-    bilan["niveau"] = {"maillages_poses": len(smc), "attendus": attendu_m, "instances": sum(par.values()), "attendues": attendu_i,
-                       "composants_d_instances": len(hism),
-                       "instances_hors_vegetation": {k.rsplit("/", 1)[1]: v for k, v in par.items() if "/Foliage/" not in k}}
-    if len(smc) != attendu_m:
+    if niveau_relu:
+        bilan["niveau"] = {"maillages_poses": len(smc), "attendus": attendu_m, "instances": sum(par.values()), "attendues": attendu_i,
+                           "composants_d_instances": len(hism),
+                           "instances_hors_vegetation": {k.rsplit("/", 1)[1]: v for k, v in par.items() if "/Foliage/" not in k}}
+    else:
+        bilan["niveau"].update({"attendus": attendu_m, "attendues": attendu_i})
+    if niveau_relu and len(smc) != attendu_m:
         erreurs.append(f"{len(smc)} maillages posés pour {attendu_m} attendus")
-    if sum(par.values()) != attendu_i:
+    if niveau_relu and sum(par.values()) != attendu_i:
         erreurs.append(f"{sum(par.values())} instances pour {attendu_i} attendues")
     # herbes : distances de disparition et ombre, comme dans le jeu
     # (par dossier : pour les buissons, l'import choisit le maillage dans le dossier d'après la taille de l'arbuste)
@@ -276,7 +289,8 @@ def main():
             if d not in voulu[dossier] or (d and p.get("bCastDynamicShadow", True)):
                 mal.append(chemin.rsplit("/", 1)[1])
             vus[dossier].add(d)
-    mal += [f"{k.rsplit('/', 1)[1]} : aucun composant avec {list(d)}" for k, v in voulu.items() for d in v if d and d not in vus[k]]
+    if niveau_relu:
+        mal += [f"{k.rsplit('/', 1)[1]} : aucun composant avec {list(d)}" for k, v in voulu.items() for d in v if d and d not in vus[k]]
     bilan["niveau"]["herbes_mal_reglees"] = mal
     if mal:
         erreurs.append(f"herbes sans distance de disparition ou avec ombre : {mal}")
@@ -288,7 +302,7 @@ def main():
     # la variante de décalque du jeu (présente dans les archives du jeu, jamais dans notre conteneur) ; et, comme chez le
     # studio, la végétation à disparition réglée (herbes, buissons, feuilles) ne reçoit pas les décalques
     groupes_d = [e for e in man["elements"] if e["type"] == "DecalGroup"]
-    if groupes_d:
+    if groupes_d and niveau_relu:
         dec = [o for o in j if o["Type"] == "DecalComponent" and (o.get("Properties") or {}).get("DecalMaterial")]
         par_d = {}
         for o in dec:
@@ -314,7 +328,7 @@ def main():
     # véhicules du jeu aux feux éteints (15/11/2026, essai de la seizième version : « sur certains véhicules statiques,
     # les clignotants sont allumés ») : comme ceux du studio, chacun porte la variante « …MiscAllLightsOff » du jeu sur
     # l'emplacement des feux (OverrideMaterials), présente dans les archives du jeu et jamais dans notre conteneur
-    feux, err_feux = controler_feux(j, man, exporter)
+    feux, err_feux = controler_feux(j, man, exporter) if niveau_relu else ({}, [])
     if feux:
         bilan["niveau"]["vehicules"] = feux
         erreurs += err_feux
@@ -424,7 +438,10 @@ def main():
 
     (KIT / "releves" / "relecture_decor.json").write_text(json.dumps(bilan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(bilan, ensure_ascii=False, indent=1))
-    print("RELECTURE CONFORME" if not erreurs else f"RELECTURE : {len(erreurs)} ERREUR(S)")
+    if erreurs:
+        print(f"RELECTURE : {len(erreurs)} ERREUR(S)")
+    else:
+        print("RELECTURE CONFORME" if niveau_relu else "RELECTURE CONFORME HORS NIVEAU (niveau non relu : trop gros pour l'export JSON)")
     sys.exit(1 if erreurs else 0)
 
 

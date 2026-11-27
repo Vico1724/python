@@ -57,7 +57,7 @@ def maillage(objet, bornes=None):
     arbres seraient éliminés de l'affichage trop tôt."""
     if not EAL.does_asset_exist(objet):
         EAL.duplicate_asset("/Engine/BasicShapes/Cube", objet)
-    dim = DIMENSIONS.get(objet)
+    dim = None if bornes else DIMENSIONS.get(objet)     # cycle 7 : les vraies bornes du jeu d'abord (arbres décentrés)
     if dim:
         haut, largeur = dim
         sm = EAL.load_asset(objet)

@@ -27,6 +27,9 @@
   pwsh -ExecutionPolicy Bypass -File pc\etape2_unreal\scripts_pc\chaine_decor.ps1 -SansPaquet
 #>
 param([switch]$SansPaquet, [switch]$PrioriteBasse,
+      # -Complet : vide les dossiers du décor et réimporte tout (comportement d'avant le 26/11/2026). Sans lui, la pose est
+      # incrémentale : construire_niveau.py --incremental garde les maillages et textures dont la source n'a pas changé.
+      [switch]$Complet,
       [string]$Projet = 'Z:\acrxs\unreal\acr', [string]$Moteur = 'C:\Program Files\Epic Games\UE_5.6\Engine\Binaries\Win64',
       [string]$Cellule = '1LS8FPM8JIMX697U3QIPKC01K', [string]$Ajout, [switch]$NiveauSeul)
 $projetUnreal = $Projet
@@ -59,18 +62,25 @@ if (-not $NiveauSeul) {
     if ($LASTEXITCODE -ne 0) { "LISTE DES FACTICES EN ÉCHEC"; "FIN DE LA CHAÎNE"; exit 1 }
     & "$Moteur\UnrealEditor-Cmd.exe" "$Projet\acr.uproject" -run=pythonscript "-script=$rep/pc/etape2_unreal/scripts_editeur/creer_factices.py" -unattended -nosplash -nop4 -nullrhi 2>&1 | Out-Null
     "creer_factices : code $LASTEXITCODE"
-    foreach ($d in 'Road', 'Bridges', 'Props', 'FarRing', 'Terrain', 'Junctions') {
-        $p = "$Projet\Content\Environments\SainteBaume\$d"
-        if (Test-Path $p) { [IO.Directory]::Delete($p, $true) }
+    if ($Complet) {
+        foreach ($d in 'Road', 'Bridges', 'Props', 'FarRing', 'Terrain', 'Junctions') {
+            $p = "$Projet\Content\Environments\SainteBaume\$d"
+            if (Test-Path $p) { [IO.Directory]::Delete($p, $true) }
+        }
+        $emp = "$Projet\Saved\SainteBaume\empreintes_imports.json"
+        if (Test-Path $emp) { [IO.File]::Delete($emp) }
     }
 }
+$incremental = if ($Complet -or $NiveauSeul) { '' } else { ' --incremental' }
+"pose : $(if ($incremental) { 'incrémentale (maillages et textures inchangés gardés)' } else { 'complète' })"
 $rapport = "$Projet\Saved\SainteBaume\construire_niveau_complet.json"
 foreach ($f in ("$Projet\Content\" + ($niveau -replace '^/Game/', '') + '.umap'), $rapport) { if (Test-Path $f) { [IO.File]::Delete($f) } }
-& "$Moteur\UnrealEditor.exe" "$Projet\acr.uproject" "-ExecutePythonScript=$rep/pc/etape2_unreal/scripts_editeur/construire_niveau.py --manifeste $rep/paquet_unreal/manifeste.json --etendue complet --parent jeu --placement $rep/pc/etape2_unreal/releves/placement_etape1.json --niveau $niveau --sans-eclairage --quitter" -unattended -nosplash -nop4 2>&1 | Out-Null
+& "$Moteur\UnrealEditor.exe" "$Projet\acr.uproject" "-ExecutePythonScript=$rep/pc/etape2_unreal/scripts_editeur/construire_niveau.py --manifeste $rep/paquet_unreal/manifeste.json --etendue complet --parent jeu --placement $rep/pc/etape2_unreal/releves/placement_etape1.json --niveau $niveau --sans-eclairage --quitter$incremental" -unattended -nosplash -nop4 2>&1 | Out-Null
 "éditeur : code $LASTEXITCODE"
 if (-not (Test-Path $rapport)) { "PAS DE RAPPORT DE CONSTRUCTION"; "FIN DE LA CHAÎNE"; exit 1 }
 $r = Get-Content $rapport -Raw -Encoding utf8 | ConvertFrom-Json
 "construction : $($r.maillages) maillages, $($r.variantes) variantes, $($r.acteurs) acteurs, $($r.instances) instances ; bornes différentes : $(@($r.verdicts_bornes.differents).Count) ; alertes : $(@($r.alertes).Count)"
+if ($incremental) { "incrémental : $([int]$r.maillages_gardes) maillages et $([int]$r.textures_gardees) textures gardés, $([int]$r.elements_purges) éléments périmés supprimés ; durée de l'éditeur : $($r.debut) -> $($r.fin)" }
 @($r.alertes) | Select-Object -First 12 | ForEach-Object { "  alerte : " + (Court "$_") }
 # images du rallye propre (docs/19_rallye_propre.md) : logo et fond du lieu, importés dans Environments/SainteBaume/UI
 if (-not $NiveauSeul) {

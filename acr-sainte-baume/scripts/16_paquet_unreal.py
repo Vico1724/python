@@ -95,7 +95,10 @@ LOIN0 = (881000, 6214000)             # coin sud-ouest de la grille kilométriqu
 # au-delà du début et de la fin), mais aux bords nets du relevé. Le RGE ALTI à 5 m prend le relais au-delà, par un fondu
 # de 150 m avant le bord du relevé (fondu_m).
 FALAISE = {"pente_2m_deg": (55.0, 68.0), "pente_5m_deg": (46.0, 58.0), "fondu_m": 150.0,
-           "couleur": (218, 212, 198), "taux": 0.86, "elargir_m": 2.0, "strates_m": 3.4, "strates": 0.20}
+           "couleur": (214, 212, 205), "taux": 0.86, "elargir_m": 2.0, "strates_m": 3.4, "strates": 0.0,
+           # cycle 4 (photos du Bertagne, du Jouc de l'Aigle et de Roque Forcade) : grands pans gris clair à cannelures
+           # verticales et coulures sombres, presque pas de strates horizontales ; couleur moins chaude (218, 212, 198)
+           "cannelures_m": 1.8, "cannelures": 0.16, "coulures_m": 9.0, "coulures": 0.22}
 # faces du relief lointain rendues par la roche du jeu (--falaises-roche) ; 1 100 m jusqu'au 14/11/2026, 2 000 m depuis
 # que le relief lointain suit le relevé laser jusqu'à 2 km
 # Captures du directeur du 14/11/2026 (onzième version) : falaises lointaines en « dômes lisses blanc rosé » (texture de
@@ -107,6 +110,7 @@ FALAISE = {"pente_2m_deg": (55.0, 68.0), "pente_5m_deg": (46.0, 58.0), "fondu_m"
 FALAISE_ROCHE = {"pente_deg": 48.0, "a_m": 4500.0,   # cycle 3 : 4,5 km (2 km au Grand Caunet)
                   "uv_m": 17.5, "pente_bord_deg": 40.0, "anneaux": 1,
                  "coupe_m": 2.5, "coupe_par_m": 400.0,
+                 "plaque_min_m2": 400.0,   # cycle 5 : barres d'un seul tenant d'au moins 400 m² (grandes_plaques)
                  # cycle 3 : une face raide reste photo si elle est boisée (MNH LiDAR 2 m, photo verte et sombre)
                  "vegetation": {"mnh_m": 3.0, "vert_min": 0.035, "clarte_max": 0.42}}
 # Vu en jeu le 13/11/2026 : massifs lointains blancs, d'aspect enneigé, et rayés de bandes horizontales. Les bancs
@@ -166,6 +170,12 @@ HERBES = {"dossier": "/Game/Foliage/GroundCover", "bande_m": 14.0, "debut_m": 0.
 # portent pas d'ombre ; ici entre 150 et 220 m, parce qu'ils tiennent lieu de garrigue.
 BUISSONS = {"maillage": "/Game/Foliage/GroundCover/Willow/SM_Willow_03a", "hauteur_min_m": 0.55,
             "boxthorn_a_partir_de_m": 1.3, "disparition_cm": [15000, 22000]}
+# Cycle 6 (essai de la v5) : les Willow du jeu sont des panneaux (matériau Billboard_2K_Mat) rendus presque noirs ; les
+# buissons du relevé prennent un Boxthorn aplati (échelles horizontale et verticale distinctes), comme le tapis végétal.
+BUISSONS.update({"touffe_aplatie": "SM_Boxthorn01", "disparition_cm": [60000, 66000]})
+# cycle 8 : les buissons du couloir (largeur au moins 1,43 fois la hauteur) prennent le Boxthorn03, large et bas, à
+# échelle uniforme (TAPIS["uniforme"]) : ils ne changent plus de forme en passant à l'imposteur
+BUISSONS["touffe_aplatie"] = "SM_Boxthorn03"
 # Parapets, murs et tabliers : leur matière est héritée de deux matériaux de mur de Bollène (factices.json, role
 # parent_du_jeu). Lu dans le jeu le 12/11/2026 : les murs de pierre de Bollène sont dépliés à 5 m par unité et
 # peints de gris aux sommets (médiane 135, alpha 255) ; ses murs de béton à 3,14 m par unité, sans couleur. Nos
@@ -204,6 +214,10 @@ SOL_LISERE_M = (0.02, 0.40)           # liseré de pierraille : plein jusqu'à 1
 SOL_CARTE_PX = 4096
 SOL_CARTE_UNITE_M = 70.0              # côté de la carte = UVDivideWP x 70 m (relevé sur Hafren South et Bollène)
 SOL_CARTE_CIBLE = {"moyenne": 118.0}   # clarté moyenne visée sur le terrain, sur 255 (celle de Bollène est de 86,5)
+# Familles plates posées au sol, sans ombre portée (26/11/2026, axe 2 de l'optimisation) : chaussée, marquage, raccords
+# des carrefours. Leur ombre ne tombe jamais nulle part de visible (le terrain est troué sous la chaussée) ; elles
+# reçoivent toujours les ombres des autres. Les tabliers et parapets des ponts gardent la leur.
+FAMILLES_SANS_OMBRE = ("route", "annexes")
 IMPORT_MAILLAGE = {"collision": "aucune", "nanite": False, "generer_lightmap_uv": False, "importer_materiaux": False,
                    "importer_textures": False, "recalculer_normales": False, "recalculer_tangentes": True,
                    "combiner_maillages": True, "echelle_import": 1.0}
@@ -407,7 +421,7 @@ class Paquet:
              "import": IMPORT_MAILLAGE,
              "acteur": {"label": nom, "position_cm": pivot.tolist(), "rotation_deg": [0.0, 0.0, 0.0],
                         "echelle": [1.0, 1.0, 1.0], "collision": "NoCollision", "mobilite": "Static",
-                        "ombre_portee": not famille.startswith("lointain")},
+                        "ombre_portee": not famille.startswith("lointain") and famille not in FAMILLES_SANS_OMBRE},
              "bornes_locales_cm": {"min": np.round(loc.min(0), 1).tolist(), "max": np.round(loc.max(0), 1).tolist()},
              "sommets": int(len(f)), "triangles": int(len(t)), "essais": essais}
         if couleur is not None:
@@ -789,8 +803,73 @@ def bande_de_bord(ch, ref):
 # 0,5 m), altitude relue sur le MNT LiDAR à 50 cm, bancs horizontaux et blocs en relief (vers l'aval de la pente),
 # texture de roche dépliée sur la face (horizontale et altitude) et non plus projetée d'en haut. Les sommets du bord
 # de la sélection ne bougent pas : ni fente ni marche avec le terrain voisin.
-TALUS_ROCHE = {"pente_deg": 40.0, "masque": 0.35, "route_m": 6.0, "decoupe": 4, "uv_m": 3.0,
+TALUS_ROCHE = {"pente_deg": 40.0, "masque": 0.35, "route_m": 6.0, "decoupe": 6, "uv_m": 3.0,   # cycle 4 : 6 au lieu de 4 (facettes de 20 à 33 cm)
+               "plaque_min_m2": 30.0,   # cycle 5 : plaques d'un seul tenant d'au moins 30 m² (grandes_plaques)
                "banc_m": (0.5, 1.4), "saillie_m": 0.32, "bloc_m": 1.6, "grain_m": 0.06, "cellule_m": 350.0}
+
+
+def grandes_plaques(tri, pos, sel, aire_min_m2, voisins_min=2):
+    """Masque `sel` (booléen par face de `tri`) débarrassé des faces isolées (cycle 5).
+
+    Essai de la v4 (23/11/2026, PK 0,4 à 1,3) : « bugs graphiques », triangles gris clair semés sur les versants verts.
+    La roche était choisie face par face (pente, masque de roche nue) : une face raide isolée au milieu de la garrigue
+    devenait une plaque de roche triangulaire de 2 à 15 m, de couleur et de matière tranchées sur le sol. Une vraie
+    barre rocheuse est une plaque d'un seul tenant. On retire d'abord, plusieurs fois, les faces qui ont moins de
+    `voisins_min` voisines retenues (par une arête), puis les plaques d'un seul tenant de moins de `aire_min_m2`."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    sel = np.asarray(sel, bool).copy()
+    idx = np.flatnonzero(sel)
+    if len(idx) == 0:
+        return sel
+    t = tri[idx]
+    ar = np.vstack([np.sort(t[:, [0, 1]], 1), np.sort(t[:, [1, 2]], 1), np.sort(t[:, [2, 0]], 1)])
+    face = np.tile(np.arange(len(idx)), 3)
+    cle = ar[:, 0].astype(np.int64) * (int(tri.max()) + 1) + ar[:, 1]
+    ordre = np.argsort(cle, kind="stable")
+    cle_s, face_s = cle[ordre], face[ordre]
+    meme = cle_s[1:] == cle_s[:-1]
+    a, b = face_s[:-1][meme], face_s[1:][meme]                 # paires de faces qui partagent une arête
+    vivant = np.ones(len(idx), bool)
+    for _ in range(3):
+        nv = np.zeros(len(idx), int)
+        ok = vivant[a] & vivant[b]
+        np.add.at(nv, a[ok], 1)
+        np.add.at(nv, b[ok], 1)
+        vivant &= nv >= voisins_min
+    ok = vivant[a] & vivant[b]
+    g = coo_matrix((np.ones(int(ok.sum())), (a[ok], b[ok])), shape=(len(idx), len(idx)))
+    _, lab = connected_components(g, directed=False)
+    p3 = pos[t]
+    aire = 0.5 * np.linalg.norm(np.cross(p3[:, 1] - p3[:, 0], p3[:, 2] - p3[:, 0]), axis=1)
+    aire_lab = np.bincount(lab, weights=aire * vivant)
+    vivant &= aire_lab[lab] >= aire_min_m2
+    sel[idx[~vivant]] = False
+    return sel
+
+
+def uv_par_face(pos3, uv_m, origine):
+    """Coordonnées de texture d'une roche, face par face (cycle 4).
+
+    Essai de la v3 (22/11/2026) : traînées et stries sur les parois (PK 800, 7 800, 8 000, 8 700). Les parois du bord de
+    route dépliaient la texture le long de la route : les côtés des blocs, qui regardent le pilote, recevaient 12 cm de
+    texture étirés sur 40 à 80 cm. La roche des talus choisissait son axe de projection sommet par sommet : un même
+    triangle mélangeait deux repères. Depuis : projection par face, sur le plan vertical le plus proche parmi huit
+    directions (tous les 22,5 degrés, étirement en largeur au plus 2 %), u horizontal et v selon l'altitude ; une face
+    peu pentue (normale à plus de 0,75 vers le haut) est projetée vue de dessus. Les faces voisines de même direction
+    partagent le même repère, donc la texture est continue sur la face d'un banc ; les raccords ne tombent qu'aux
+    changements de direction, comme sur une vraie roche fracturée. `pos3` : (faces, 3, 3) ; renvoie (faces * 3, 2)."""
+    p = pos3 - np.asarray(origine, float)[None, None, :]
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    ang = np.round(np.arctan2(n[:, 2], n[:, 0]) / (np.pi / 8.0)) * (np.pi / 8.0)
+    tx, tz = -np.sin(ang), np.cos(ang)                         # tangente horizontale de la direction retenue
+    u = (p[:, :, 0] * tx[:, None] + p[:, :, 2] * tz[:, None])
+    v = -p[:, :, 1]
+    dessus = np.abs(n[:, 1]) > 0.75
+    u = np.where(dessus[:, None], p[:, :, 0], u)
+    v = np.where(dessus[:, None], p[:, :, 2], v)
+    return (np.stack([u, v], axis=2) / uv_m).reshape(-1, 2)
 
 
 def roche_des_talus(P, ref, pos, tri, ch):
@@ -814,7 +893,12 @@ def roche_des_talus(P, ref, pos, tri, ch):
     nu = np.zeros(len(tri), np.float32)
     nu[ok] = M[l[ok], c[ok]]
     loin = cKDTree(ch["A"][:, :2]).query(np.column_stack([x93, y93]))[0] > T["route_m"]
-    sel = np.flatnonzero(raide & (nu >= T["masque"]) & loin)
+    choix = raide & (nu >= T["masque"]) & loin
+    n_avant_plaques = int(choix.sum())
+    choix = grandes_plaques(tri, pos, choix, T["plaque_min_m2"])                 # cycle 5 : pas de face isolée
+    print(f"  roche des talus : {n_avant_plaques - int(choix.sum())} faces isolées laissées au terrain "
+          f"(plaques de moins de {T['plaque_min_m2']:.0f} m²), {int(choix.sum())} gardées")
+    sel = np.flatnonzero(choix)
     if len(sel) < 4:
         return garde
     garde[sel] = False
@@ -832,7 +916,15 @@ def roche_des_talus(P, ref, pos, tri, ch):
         return np.where(bad, defaut, v)
 
     # arêtes du bord de la sélection (une seule face sélectionnée) : leurs points restent sur l'arête d'origine
-    ts = tri[sel]
+    ts = tri[sel].copy()
+    # Cycle 4 (essai de la v3, 22/11/2026 : « trous blancs » dans la roche, PK 3 900 et 5 600) : l'orientation des
+    # petits triangles était forcée face par face vers le haut ; une facette en surplomb (relief des bancs sur un talus
+    # presque vertical) se retrouvait retournée, donc invisible pour le jeu, et l'on voyait le ciel au travers. Depuis,
+    # chaque triangle d'origine est orienté une fois (normale vers le haut, comme le terrain) et ses petits triangles
+    # héritent de ce sens : une facette en surplomb garde sa face visible tournée vers l'extérieur.
+    n0 = np.cross(pos[ts[:, 1]] - pos[ts[:, 0]], pos[ts[:, 2]] - pos[ts[:, 0]])
+    a_retourner = n0[:, 1] < 0
+    ts[a_retourner] = ts[a_retourner][:, [0, 2, 1]]
     aretes = np.sort(np.vstack([ts[:, [0, 1]], ts[:, [1, 2]], ts[:, [2, 0]]]), axis=1)
     u_, cnt = np.unique(aretes, axis=0, return_counts=True)
     bord = {(int(a), int(b)) for (a, b), k in zip(u_, cnt) if k == 1}
@@ -907,19 +999,15 @@ def roche_des_talus(P, ref, pos, tri, ch):
     V[:, 0] += d * aval_x
     V[:, 2] -= d * aval_y
     # normales, UV dépliées sur la face (horizontale le long de la courbe de niveau, altitude), couleur d'usure
+    # cycle 4 : la normale suit le sens des triangles (hérité du triangle d'origine), sans retournement face par face
     fnn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
-    fnn[fnn[:, 1] < 0] *= -1.0                      # normales vers le haut (même sens que le terrain)
     bon = np.linalg.norm(fnn, axis=1) > 1e-7
     F, fnn = F[bon], fnn[bon]
     vn = np.zeros_like(V)
     for q in range(3):
         np.add.at(vn, F[:, q], fnn)
     vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-9)
-    # orientation des triangles cohérente avec la normale vers le haut
-    envers = np.einsum("ij,ij->i", np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), fnn) < 0
-    F[envers] = F[envers][:, [0, 2, 1]]
-    # dépliage comme les falaises lointaines : le long de l'axe (est-ouest ou nord-sud) le plus parallèle à la face
-    selon_y = np.abs(aval_x) >= np.abs(aval_y)
+    P._controle_talus = {"faces": int(len(F)), "surplomb": int((fnn[:, 1] < 0).sum())}
     usure = np.clip(0.28 + 0.45 * _fbm(vx / 3.0, alt / 1.5, k_ + 23, 3), 0.0, 0.62)
     coul = np.column_stack([(255 * usure).astype(np.uint8), np.zeros(len(V), np.uint8), np.full(len(V), 255, np.uint8),
                             np.full(len(V), 255, np.uint8)])
@@ -936,9 +1024,7 @@ def roche_des_talus(P, ref, pos, tri, ch):
         fnf /= np.maximum(np.linalg.norm(fnf, axis=1, keepdims=True), 1e-9)
         # facettes franches : normale de face adoucie vers celle du sommet (roche fracturée)
         pos_r = V[Fi].reshape(-1, 3)
-        vi = Fi.ravel()
-        lx, ly = vx[vi] - float(vx[vi].min()), vy[vi] - float(vy[vi].min())     # origine locale à la maille
-        uv_loc = np.column_stack([np.where(selon_y[vi], ly, lx) / T["uv_m"], -(alt[vi] - float(alt[vi].min())) / T["uv_m"]])
+        uv_loc = uv_par_face(V[Fi], T["uv_m"], V[Fi].reshape(-1, 3).min(0))     # origine locale à la maille
         nrm_r = 0.6 * np.repeat(fnf, 3, axis=0) + 0.4 * vn[Fi].reshape(-1, 3)
         nrm_r /= np.maximum(np.linalg.norm(nrm_r, axis=1, keepdims=True), 1e-9)
         P.maillage(f"SM_{NOM}TalusRoche_{int(kc[0])}_{int(kc[1])}".replace("-", "m"), "parois", f"{UE}/Bridges/Meshes",
@@ -1027,6 +1113,21 @@ def terrain_jeu(P, ref, args, ch, ruban):
     gain = 1.0
     moy = carte[dedans].mean(0)
     carte = carte * (SOL_CARTE_CIBLE["moyenne"] / m_lum)
+    if SOUS_VEG.get("couloir"):
+        # Cycle 6 (essai de la v5 : sol gris clair de la photo entre les buissons, « photo collée ») : sous la végétation
+        # vue par le LiDAR, à plus de 12 m de la route, la carte du sol vire au sous-bois olive sombre, comme les images
+        # lointaines (SOUS_VEG) : le sol n'y est plus vu qu'entre les touffes du tapis végétal.
+        hv_c = HauteurVegetation()
+        h_c, _ = hv_c(x93.ravel(), y93.ravel())
+        a0, a1 = SOUS_VEG["mnh_m"]
+        w_c = np.clip((h_c.reshape(x93.shape) - a0) / (a1 - a0), 0.0, 1.0)
+        d_c = cKDTree(ch["A"][::2, :2]).query(np.column_stack([x93.ravel(), y93.ravel()]), distance_upper_bound=60.0)[0]
+        d_c = np.where(np.isfinite(d_c), d_c, 60.0).reshape(x93.shape)
+        r0, r1 = SOUS_VEG["couloir"]["route_m"]
+        w_c = ndi.gaussian_filter(w_c * w_c * (3 - 2 * w_c), 1.0) * np.clip((d_c - r0) / (r1 - r0), 0.0, 1.0)
+        k_c = (SOUS_VEG["couloir"]["taux"] * w_c)[..., None]
+        carte = carte * (1.0 - k_c) + carte * np.array(SOUS_VEG["couloir"]["teinte"], np.float32)[None, None, :] * k_c
+        print(f"  carte du sol : {100 * float((w_c > 0.5).mean()):.0f} % des pixels virés au sous-bois")
     carte = np.clip(carte, 0, 255).astype(np.uint8)
     P.texture("T_Sol_Carte", "terrain_jeu", tex_dest, Image.fromarray(carte, "RGB"), essais, adressage="Wrap", qualite=92)
     scal = {"UVDivideWP": float(diviseur), "U_Add": S * 50.0 - centre[0] * 100.0, "V_Add": S * 50.0 - centre[1] * 100.0}
@@ -1285,7 +1386,7 @@ class Pentes:
         return np.where(reste < 1.0, p / np.maximum(1.0 - reste, 1e-6), 0.0)
 
 
-def teinte_falaises(im, m, ref, pentes, origine=None):
+def teinte_falaises(im, m, ref, pentes, origine=None, hv=None):
     """Image de la dalle lointaine `m` avec ses versants très raides teintés de calcaire ; part de l'image teintée.
 
     La position Lambert-93 de chaque pixel vient des sommets de la dalle (u vers l'est, v vers le sud, origine en
@@ -1302,6 +1403,15 @@ def teinte_falaises(im, m, ref, pentes, origine=None):
     w, alt = pentes.roche(xx, yy)
     if w.max() <= 0:
         return im, 0.0
+    if hv is not None:
+        # Cycle 6 (capture 23.50.32 : coulures blanches sur une grande pente boisée) : une pente raide où le MNH à 2 m voit
+        # des arbres (même seuil que les falaises lointaines) n'est pas teintée de calcaire ; elle reçoit arbres et tapis.
+        h_, _ = hv(xx.ravel(), yy.ravel())
+        deg_ = pentes.degres(xx.ravel(), yy.ravel())
+        cy_ = np.clip(np.cos(np.radians(deg_)), 0.05, 1.0)
+        seuil_ = FALAISE_ROCHE["vegetation"]["mnh_m"] + 2.0 * np.sqrt(1.0 - cy_ * cy_) / cy_
+        boise_ = np.clip((h_ - seuil_ + 1.0) / 2.0, 0.0, 1.0).reshape(w.shape)
+        w = w * (1.0 - boise_)
     from scipy import ndimage
     r = FALAISE["elargir_m"] / max(abs(ax) / W, 1e-6)                     # en pixels de cette image
     if r >= 0.75:
@@ -1318,6 +1428,17 @@ def teinte_falaises(im, m, ref, pentes, origine=None):
     grain = 0.85 + 0.30 * (a.mean(2) / max(float(a.mean()), 1.0)).clip(0.5, 1.5) / 1.5
     # strates : bandes horizontales selon l'altitude, ondulées par le grain de l'image (une falaise calcaire est litée)
     grain = grain * (1.0 - FALAISE["strates"] * (0.5 + 0.5 * np.cos(2.0 * np.pi * alt / FALAISE["strates_m"] + 5.0 * grain)) ** 2)
+    # cycle 4 : cannelures et coulures verticales. Vue de dessus, une ligne de plus grande pente est perpendiculaire aux
+    # courbes de niveau : un bruit fonction de la seule position le long de la courbe de niveau dessine des traînées
+    # qui descendent la falaise.
+    gy_, gx_ = np.gradient(np.nan_to_num(alt.astype(np.float64)))
+    gn_ = np.maximum(np.hypot(gx_, gy_), 1e-9)
+    # les lignes de l'image vont vers le sud : la pente en Lambert 93 est (gx_, -gy_), la courbe de niveau (gy_, gx_)
+    cx_, cy_ = gy_ / gn_, gx_ / gn_
+    q_ = xx * cx_ + yy * cy_
+    cann = _bruit(q_ / FALAISE["cannelures_m"], 0.37, 61)
+    coul_ = _bruit(q_ / FALAISE["coulures_m"], (xx * gx_ - yy * gy_) / gn_ / 40.0, 67)
+    grain = grain * (1.0 - FALAISE["cannelures"] * cann ** 2) * (1.0 - FALAISE["coulures"] * np.clip((coul_ - 0.55) / 0.45, 0.0, 1.0))
     roche = np.array(FALAISE["couleur"], np.float32)[None, None, :] * grain[:, :, None]
     k = (FALAISE["taux"] * w)[:, :, None]
     return Image.fromarray(np.clip((1.0 - k) * a + k * roche + 0.5, 0, 255).astype(np.uint8), "RGB"), float((w > 0.5).mean())
@@ -1344,6 +1465,187 @@ RASANT = {"sombre": (0.58, 0.40), "couvert": (0.08, 0.34), "rayon_couvert_m": 14
           # plus sombre, et la forêt reçoit un moucheté de houppiers (amplitude, taille en mètres) au lieu d'un aplat.
           # Depuis le 14/11/2026 : amplitude 0,12 au lieu de 0,22, bruit à plusieurs échelles (facteur de taille, poids).
           "houppiers": (0.12, 3.2), "houppiers_echelles": ((1.0, 0.5), (2.5, 0.35), (8.0, 0.25))}
+# Cycle 4 de La Sainte Baume (essai de la v3, 22/11/2026, photos du massif et de Commons) :
+#  - forêts en aplat et limites « nettes et géométriques » : la photo ne comptait que pour 30 % de la canopée, et le
+#    couvert basculait entre 8 et 34 % ; depuis, 55 % de photo (son grain de houppiers et de clairières reste), une
+#    rampe de 5 à 45 % et un bruit à deux échelles (25 et 90 m) sur le couvert, qui découpe les lisières en plaques ;
+#  - crêtes et plateaux de lapiaz « poivre et sel » (calcaire blanc criblé de touffes sombres, Bertagne, Plan des
+#    Vaches) repeints à 75 % en garrigue gris-vert (règle du Grand Caunet, contre des sommets « enneigés ») : depuis, le
+#    calcaire clair est seulement ramené vers le gris calcaire vu de la route (moins blanc qu'au zénith), à 55 %, en
+#    gardant le détail de la photo, donc ses touffes sombres.
+RASANT.update({"part_de_la_photo": 0.55, "couvert": (0.05, 0.45), "bord_bruit": (0.10, 25.0, 90.0),
+               "nu_taux": 0.55, "calcaire": (190, 188, 181)})
+# Cycle 5 (essai de la v4 et vues Street View du 23/11/2026) : pinède plus chaude, moins bleue ; correction de teinte de
+# toute la végétation (rouge, vert, bleu), voir vue_rasante.
+RASANT.update({"foret": (64, 86, 38), "teinte_vegetale": (0.94, 1.04, 0.78)})
+
+
+# Voile atmosphérique peint dans les images lointaines (cycle 4). Photos du Pic de Bertagne vers le Garlaban, l'Étoile
+# et la Sainte-Victoire : au-delà de 4 à 5 km, les reliefs sont des silhouettes bleu-gris au contraste écrasé ; en jeu
+# (essai de la v3), ils restaient verts et ocre, contrastés jusqu'à l'horizon. Le brouillard du ciel de l'hôte gallois
+# n'est pas réglable sans réécrire son niveau : le voile est donc mis dans l'image, selon la distance à la route (la
+# route ne fait que quelques kilomètres : la distance à la route vaut, à peu près, celle au pilote).
+VOILE = {"de_m": 3500.0, "echelle_m": 9000.0, "max": 0.62, "couleur": (168, 182, 198)}
+# Cycle 5 : en jeu (v4), les versants à 1-3 km viraient au bleu-vert ; le ciel du jeu ajoute déjà son bleu. Voile plus
+# tardif, plus léger et moins bleu.
+VOILE.update({"de_m": 4500.0, "max": 0.45, "couleur": (174, 182, 188)})
+
+
+# Sol sous la végétation (cycle 6). Essai de la v5 : « certains raccords de couleur sur les pentes ne sont pas réalistes
+# ni beaux », « pas d'aspect photo collée, nulle part ». L'image lointaine passait, sur un seuil de couvert, de la photo
+# du sol clair de la garrigue (calcaire gris entre les touffes) au vert de pinède : plaques grises et vertes à bord net
+# (captures 23.50.00, 23.51.11). La végétation étant désormais en 3D jusqu'à 4,5 km (TAPIS, ARBRES_LOIN), l'image n'est
+# plus que le sol vu entre les touffes et les arbres : partout où le LiDAR voit de la végétation, une seule teinte de
+# sous-bois sombre (feuillage à l'ombre, litière), modulée d'un bruit à plusieurs échelles et d'un peu du détail de la
+# photo ; la même teinte au-delà, fondue de 4,3 à 4,6 km dans la canopée de l'image (RASANT["foret"], rapprochée).
+SOUS_VEG = {"couleur": (68, 74, 45), "mnh_m": (0.12, 0.6), "taux": 0.92, "detail": 0.30, "bruit": (0.10, (6.0, 24.0, 90.0)),
+            "fondu_m": (4300.0, 4600.0),
+            # carte du sol du couloir (terrain_jeu) : multipliée par "teinte" sous la végétation, au-delà de 12 à 22 m de la route
+            "couloir": {"route_m": (12.0, 22.0), "taux": 0.75, "teinte": (0.62, 0.68, 0.48)}}
+RASANT.update({"foret": (64, 76, 42)})
+
+
+class HauteurVegetation:
+    """Hauteur de végétation en un point Lambert-93 : la plus grande du MNH à 5 m et du MNS - MNT à 2 m (cycle 6)."""
+
+    def __init__(self):
+        import rasterio
+        self.v2 = Vegetation2m()
+        f = ROOT / "data" / "raw" / "lointain" / "mnh_5m.tif"
+        self.h5 = None
+        if f.exists():
+            with rasterio.open(f) as s:
+                h, self.t5, nd = s.read(1).astype(np.float32), s.transform, s.nodata
+            self.h5 = np.where((h > -100) & ((h != nd) if nd is not None else True), np.clip(h, 0, 40), np.nan).astype(np.float32)
+
+    def __call__(self, x, y):
+        x, y = np.asarray(x, float).ravel(), np.asarray(y, float).ravel()
+        h = self.v2.hauteur(x, y).astype(np.float32)
+        connu = h > 0
+        if self.h5 is not None:
+            c = np.floor((x - self.t5.c) / self.t5.a).astype(np.int64)
+            l = np.floor((y - self.t5.f) / self.t5.e).astype(np.int64)
+            ok = (c >= 0) & (l >= 0) & (c < self.h5.shape[1]) & (l < self.h5.shape[0])
+            v = np.full(len(x), np.nan, np.float32)
+            v[ok] = self.h5[l[ok], c[ok]]
+            connu |= np.isfinite(v)
+            h = np.maximum(h, np.nan_to_num(v))
+        return h, connu
+
+
+def sol_sous_vegetation(im, m, ref, hv, arbre_axe):
+    """Image de la dalle lointaine `m` : sol sous la végétation (SOUS_VEG) là où le LiDAR voit de la végétation."""
+    from scipy import ndimage
+    uv, g = m["uv"].astype(np.float64), m["pos"]
+    if np.ptp(uv[:, 0]) < 1e-6 or np.ptp(uv[:, 1]) < 1e-6:
+        return im
+    X, Y = g[:, 0] + ref["x0"], ref["y0"] - g[:, 2]
+    ax, bx = np.polyfit(uv[:, 0], X, 1)
+    ay, by = np.polyfit(uv[:, 1], Y, 1)
+    W, H = im.size
+    m_par_px = abs(ax) / W
+    # hauteur de végétation lue à 2 m au plus fin, puis ramenée à l'image
+    pas = max(1, int(round(2.0 / max(m_par_px, 1e-3))))
+    uu, vv = (np.arange(0, W, pas) + 0.5) / W, (np.arange(0, H, pas) + 0.5) / H
+    gx, gy = np.meshgrid(ax * uu + bx, ay * vv + by)
+    h, connu = hv(gx.ravel(), gy.ravel())
+    if not connu.any():
+        return im
+    a0, a1 = SOUS_VEG["mnh_m"]
+    w = np.clip((h - a0) / (a1 - a0), 0.0, 1.0).reshape(gx.shape)
+    w = ndimage.gaussian_filter(w * w * (3 - 2 * w), 0.8)
+    # fondu au bout des relevés laser
+    d = arbre_axe.query(np.column_stack([gx.ravel() - ref["x0"], -(gy.ravel() - ref["y0"])]))[0].reshape(gx.shape)
+    f0, f1 = SOUS_VEG["fondu_m"]
+    w = w * np.clip((f1 - d) / (f1 - f0), 0.0, 1.0) * connu.reshape(gx.shape)
+    if w.max() <= 0:
+        return im
+    w = np.asarray(Image.fromarray(w.astype(np.float32), "F").resize((W, H), Image.BILINEAR), np.float32)
+    a = np.asarray(im, np.float32) / 255.0
+    lum = a @ np.array([0.30, 0.59, 0.11], np.float32)
+    s_d = max(8.0 / max(m_par_px, 1e-3), 1.0)
+    detail = np.clip(lum / np.maximum(ndimage.gaussian_filter(lum, s_d), 1e-3), 0.6, 1.5) - 1.0
+    amp, echelles = SOUS_VEG["bruit"]
+    tir = np.random.default_rng(SEED + 301 + W * 3 + int(abs(bx)) % 997)
+    b = np.zeros(lum.shape, np.float32)
+    for e_ in echelles:
+        s_ = e_ / max(m_par_px, 1e-3) / 2.0
+        if s_ >= 0.75:
+            o = ndimage.gaussian_filter(tir.normal(0.0, 1.0, lum.shape).astype(np.float32), s_, mode="wrap")
+            b += o / max(float(o.std()), 1e-6)
+    b = np.clip(b / max(len(echelles), 1) ** 0.5, -2.0, 2.0)
+    c = np.array(SOUS_VEG["couleur"], np.float32) / 255.0
+    teinte = c[None, None, :] * (1.0 + SOUS_VEG["detail"] * detail + amp * b)[:, :, None]
+    k = (SOUS_VEG["taux"] * w)[:, :, None]
+    return Image.fromarray(np.clip(255.0 * (a * (1.0 - k) + teinte * k) + 0.5, 0, 255).astype(np.uint8), "RGB")
+
+
+def voile_lointain(im, m, ref, arbre_axe):
+    uv, g = m["uv"].astype(np.float64), m["pos"]
+    if np.ptp(uv[:, 0]) < 1e-6 or np.ptp(uv[:, 1]) < 1e-6:
+        return im
+    if float(arbre_axe.query(g[:, [0, 2]])[0].max()) < VOILE["de_m"]:
+        return im
+    ax, bx = np.polyfit(uv[:, 0], g[:, 0], 1)            # u -> x glTF
+    az, bz = np.polyfit(uv[:, 1], g[:, 2], 1)            # v -> z glTF
+    W, H = im.size
+    n = 48
+    uu, vv = (np.arange(n) + 0.5) / n, (np.arange(n) + 0.5) / n
+    gx, gz = np.meshgrid(ax * uu + bx, az * vv + bz)
+    d = arbre_axe.query(np.column_stack([gx.ravel(), gz.ravel()]))[0].reshape(n, n)
+    h = VOILE["max"] * (1.0 - np.exp(-np.maximum(d - VOILE["de_m"], 0.0) / VOILE["echelle_m"]))
+    hh = np.asarray(Image.fromarray(h.astype(np.float32), "F").resize((W, H), Image.BILINEAR), np.float32)[:, :, None]
+    a = np.asarray(im, np.float32) / 255.0                 # le mélange vers la couleur du voile écrase le contraste
+    c = np.array(VOILE["couleur"], np.float32) / 255.0
+    out = a * (1.0 - hh) + c * hh
+    return Image.fromarray(np.clip(255.0 * out + 0.5, 0, 255).astype(np.uint8), "RGB")
+
+
+def automne_image(im, m, ref, parts):
+    """Taches d'automne (AUTOMNE) sur l'image d'une dalle lointaine : là où l'image montre de la végétation, une part
+    des houppiers (la part de feuillus caducs de la BD Forêt) vire au roux, à l'orange ou au jaune. Cycle 4."""
+    uv, g = m["uv"].astype(np.float64), m["pos"]
+    if np.ptp(uv[:, 0]) < 1e-6 or np.ptp(uv[:, 1]) < 1e-6:
+        return im
+    X, Y = g[:, 0] + ref["x0"], ref["y0"] - g[:, 2]
+    ax, bx = np.polyfit(uv[:, 0], X, 1)
+    ay, by = np.polyfit(uv[:, 1], Y, 1)
+    W, H = im.size
+    m_par_px = abs(ax) / W
+    # part de caducs : échantillonnée sur une grille de 32 m au plus, puis agrandie (la BD Forêt est à l'hectare)
+    pas = max(1, int(round(32.0 / max(m_par_px, 1e-3))))
+    uu, vv = (np.arange(0, W, pas) + 0.5) / W, (np.arange(0, H, pas) + 0.5) / H
+    gx, gy = np.meshgrid(ax * uu + bx, ay * vv + by)
+    pg = parts(gx.ravel(), gy.ravel()).reshape(gx.shape)
+    from scipy import ndimage
+    part = ndimage.zoom(pg, (H / pg.shape[0], W / pg.shape[1]), order=1)[:H, :W]
+    if part.shape != (H, W):
+        part = np.pad(part, ((0, H - part.shape[0]), (0, W - part.shape[1])), mode="edge")
+    a = np.asarray(im, np.float32) / 255.0
+    lum = a @ np.array([0.30, 0.59, 0.11], np.float32)
+    # végétation seulement si le pixel est vert (excès de vert) : l'ombre d'une falaise est sombre mais grise ou bleutée
+    # (aperçu hors jeu du 22/11/2026, PK 3 400 : traînées rousses sur la face du Bertagne)
+    exg = 2.0 * a[:, :, 1] - a[:, :, 0] - a[:, :, 2]
+    veg = np.clip((0.55 - lum) / 0.2, 0.0, 1.0) * np.clip((exg - 0.005) / 0.04, 0.0, 1.0)
+    rng = np.random.default_rng(SEED + 211 + W * 7 + H)
+    s_h = 5.0 / max(m_par_px, 1e-3) / 2.0                   # houppiers de 5 m environ
+    if s_h >= 0.75:
+        o = ndimage.gaussian_filter(rng.normal(0.0, 1.0, (H, W)).astype(np.float32), s_h, mode="wrap")
+        o = (o - o.mean()) / max(float(o.std()), 1e-6)
+        from scipy.stats import norm as _norm
+        k = (o > _norm.ppf(1.0 - np.clip(part, 0.0, 0.98))).astype(np.float32)
+        k = ndimage.gaussian_filter(k, 0.6)
+    else:                                                   # pixel plus gros qu'un houppier : mélange proportionnel
+        o = ndimage.gaussian_filter(rng.normal(0.0, 1.0, (H, W)).astype(np.float32), max(30.0 / m_par_px / 2.0, 0.75), mode="wrap")
+        k = 0.6 * part * (0.6 + 0.4 * np.clip(o / max(float(o.std()), 1e-6), -1.5, 1.5))
+    choix = ndimage.gaussian_filter(rng.random((H, W)).astype(np.float32), max(s_h * 2.0, 0.75))
+    choix = (choix - choix.min()) / max(float(np.ptp(choix)), 1e-6)
+    t = np.array(AUTOMNE["teintes"], np.float32) / 255.0
+    teinte = np.where(choix[:, :, None] < 0.33, t[0], np.where(choix[:, :, None] < 0.66, t[1], t[2]))
+    rel = np.clip(lum / 0.30, 0.4, 1.6)[:, :, None]
+    kk = (AUTOMNE["taux_image"] * k * veg)[:, :, None]
+    out = a * (1.0 - kk) + teinte * rel * kk
+    return Image.fromarray(np.clip(255.0 * out + 0.5, 0, 255).astype(np.uint8), "RGB")
 
 
 def vue_rasante(im, m_par_px):
@@ -1364,6 +1666,16 @@ def vue_rasante(im, m_par_px):
     else:
         lum_veg, teinte_veg, detail = np.minimum(lum, s0), a, np.zeros_like(lum)
     c0, c1 = RASANT["couvert"]
+    if "bord_bruit" in RASANT:                      # cycle 4 : lisières en plaques irrégulières, pas en lignes
+        amp_b, l1, l2 = RASANT["bord_bruit"]
+        tir_b = np.random.default_rng(SEED + 7 + a.shape[1] * 13 + int(m_par_px * 1000))
+        bb = np.zeros(lum.shape, np.float32)
+        for l_, p_ in ((l1, 0.6), (l2, 0.4)):
+            s_ = l_ / m_par_px / 2.0
+            if s_ >= 0.75:
+                o = ndimage.gaussian_filter(tir_b.normal(0.0, 1.0, lum.shape).astype(np.float32), s_, mode="wrap")
+                bb += p_ * o / max(float(o.std()), 1e-6)
+        couvert = couvert + amp_b * np.clip(bb, -2.0, 2.0) * np.clip(couvert / 0.1, 0.0, 1.0)
     w = np.clip((couvert - c0) / (c1 - c0), 0.0, 1.0)
     w = (w * w * (3 - 2 * w))[:, :, None]
     foret = np.array(RASANT["foret"], np.float32) / 255.0
@@ -1388,6 +1700,13 @@ def vue_rasante(im, m_par_px):
     amp_h = amp_h * min(1.0, 2.0 / max(m_par_px, 1e-3))
     canopee = canopee * (1.0 + amp_h * np.clip(moucheté, -1.5, 1.5))[:, :, None]
     out = a * (1.0 - w) + canopee * w
+    if "teinte_vegetale" in RASANT:
+        # Cycle 5 : la végétation des images lointaines, une fois dans le jeu, sortait gris-bleu (médiane 95, 97, 77 sur
+        # les versants de la capture du PK 1,3) là où Street View montre un vert-jaune franc (103, 112, 69) : moins de
+        # bleu (rapport bleu/vert 0,79 contre 0,62), un peu moins de rouge. Correction posée sur la végétation seule
+        # (canopée et garrigue), pas sur la roche, les champs ni les villages.
+        vv = np.clip(np.maximum(w[:, :, 0], veg), 0.0, 1.0)[:, :, None]
+        out = out * (1.0 - vv) + out * np.array(RASANT["teinte_vegetale"], np.float32)[None, None, :] * vv
     # Rocher nu et pierraille vus du ciel : presque blancs sur la photo. Depuis la route, ces plateaux et ces crêtes sont
     # une garrigue gris-vert piquée de blanc ; rendus tels quels ils faisaient des sommets « enneigés » et des taches pâles
     # (relevé du sixième essai, PK 1040, 1600, 2080, 2800). Les pixels très clairs et peu colorés sont ramenés vers la
@@ -1395,8 +1714,13 @@ def vue_rasante(im, m_par_px):
     sat = (a.max(2) - a.min(2)) / np.maximum(a.max(2), 1e-3)
     nu = np.clip((lum - RASANT["nu_clair"][0]) / (RASANT["nu_clair"][1] - RASANT["nu_clair"][0]), 0.0, 1.0) * np.clip(1.0 - sat / 0.22, 0.0, 1.0)
     k = (RASANT["nu_taux"] * nu * (1.0 - w[:, :, 0]))[:, :, None]
-    garrigue = np.array(RASANT["garrigue"], np.float32) / 255.0
-    out = out * (1.0 - k) + (garrigue[None, None, :] * (0.85 + 0.5 * np.clip(detail, -0.15, 0.3))[:, :, None]) * k
+    if "calcaire" in RASANT:                        # cycle 4 : calcaire gris clair, détail de la photo gardé
+        calc = np.array(RASANT["calcaire"], np.float32) / 255.0
+        rel_l = np.clip(lum / max(float(np.median(lum[nu > 0.5])) if (nu > 0.5).any() else 0.65, 1e-3), 0.55, 1.35)
+        out = out * (1.0 - k) + (calc[None, None, :] * rel_l[:, :, None]) * k
+    else:
+        garrigue = np.array(RASANT["garrigue"], np.float32) / 255.0
+        out = out * (1.0 - k) + (garrigue[None, None, :] * (0.85 + 0.5 * np.clip(detail, -0.15, 0.3))[:, :, None]) * k
     return Image.fromarray(np.clip(255.0 * out + 0.5, 0, 255).astype(np.uint8), "RGB")
 
 
@@ -1490,6 +1814,8 @@ def lointain(P, ref, args, pkf):
     n_falaises = [0, 0, 0]
     n_falaises_boisees = [0]
     veg2m = Vegetation2m() if (not P.echantillon and args.falaises_roche) else None
+    parts_automne = None
+    hv_sous = [None]
     for m in ms:
         _, taille, kx, ky = m["nom"].split("_")
         kx, ky = int(kx), int(ky)
@@ -1508,15 +1834,25 @@ def lointain(P, ref, args, pkf):
         im0 = im
         if not P.echantillon and args.lointain_rasant:
             im = vue_rasante(im, float(np.ptp(g[:, 0])) / im.width)
+            if AUTOMNE.get("actif", True):
+                if parts_automne is None:
+                    parts_automne = PartsAutomne()
+                im = automne_image(im, m, ref, parts_automne)
         elif not P.echantillon and args.lointain_clarte:
             # même courbe pour toutes les dalles, pour ne pas créer de marche entre voisines : les forêts vues du ciel
             # sont très sombres sur la photo (66 sur 255 pour le massif au sud), et bleu ardoise une fois dans le jeu
             a = np.asarray(im, np.float32) / 255.0
             im = Image.fromarray(np.clip(255.0 * LOIN_GAIN * a ** LOIN_GAMMA + 0.5, 0, 255).astype(np.uint8), "RGB")
+        if not P.echantillon and args.lointain_rasant and SOUS_VEG.get("actif", True):
+            if hv_sous[0] is None:
+                hv_sous[0] = HauteurVegetation()
+            im = sol_sous_vegetation(im, m, ref, hv_sous[0], pkf.t)
         if pentes is not None:
-            im, part = teinte_falaises(im, m, ref, pentes, origine=im0)
+            im, part = teinte_falaises(im, m, ref, pentes, origine=im0, hv=hv_sous[0])
             if part > 0:
                 teintees.append((part, nom_t))
+        if not P.echantillon and args.lointain_rasant:
+            im = voile_lointain(im, m, ref, pkf.t)                 # cycle 4 : voile atmosphérique au-delà de 3,5 km
         P.texture(nom_t, "lointain", f"{UE}/FarRing/Textures", im, essais, adressage="Clamp",
                   px_max=256 if P.echantillon else None, qualite=90)
         if "T_GC_ORM_Lointain" not in P.vus:
@@ -1571,6 +1907,8 @@ def lointain(P, ref, args, pkf):
             # grille des triangles raides. La roche gagne les triangles voisins moyennement raides (éboulis au pied et
             # rebord au sommet), FALAISE_ROCHE["anneaux"] fois de proche en proche : le contour suit alors la pente
             # réelle du pied de la paroi. Ces triangles quittent la dalle comme les autres : ni trou ni recouvrement.
+            # cycle 5 : une face raide isolée dans la garrigue n'est pas une falaise (triangles gris semés, essai de la v4)
+            raide = grandes_plaques(tri_dalle, g, raide, FALAISE_ROCHE["plaque_min_m2"])
             if raide.any():
                 moyen = (fn[:, 1] < math.cos(math.radians(FALAISE_ROCHE["pente_bord_deg"]))) & (d_tri < FALAISE_ROCHE["a_m"])
                 for _ in range(FALAISE_ROCHE["anneaux"]):
@@ -1721,13 +2059,101 @@ class Sol:
 # droite. Depuis : semis plus serré, hauteurs et largeurs de houppier variées (l'import choisit le maillage du jeu
 # d'après elles : quinze pins différents au lieu d'un seul), et une frange au-delà de a_m où les arbres se raréfient
 # par plaques au lieu de s'arrêter net (distance de fin, pas).
-ARBRES_LOIN = {"de_m": 135.0, "a_m": 650.0, "bandes": [(300.0, 4.4), (450.0, 5.5), (650.0, 7.0)], "frange": (880.0, 9.0),
-               "mnh_min_m": 3.0, "part_pin": 0.65, "pente_max_deg": 40.0,
-               "hauteur_m": (4.0, 20.0), "disparition_cm": [95000, 130000],
+# Cycle 4, question du directeur (22/11/2026) : « pourquoi des arbres seulement jusqu'à 900 m ? ». Aucune raison de
+# données : la hauteur de végétation à 5 m (mnh_5m.tif) couvre 4,6 km autour de la route, et un arbre de 12 m y fait
+# encore 6 pixels de haut à l'écran (2 560 px pour 62 degrés). Les arbres 3D vont donc jusqu'à 4,3 km, frange jusqu'à
+# 4,5 km (environ 330 000 de plus), et la surface lointaine reste au niveau du sol jusque-là (13_paysage_lointain.py,
+# CANOPEE) : sinon les arbres seraient posés sur la nappe de cimes. Au-delà, l'image seule.
+ARBRES_LOIN = {"de_m": 135.0, "a_m": 4300.0, "bandes": [(300.0, 4.4), (450.0, 5.5), (650.0, 7.0), (900.0, 8.0), (1250.0, 9.0),
+                                                        (2000.0, 10.5), (3000.0, 12.0), (4300.0, 14.0)], "frange": (4500.0, 15.0),
+               "mnh_min_m": 3.0, "part_pin": 0.45, "pente_max_deg": 40.0,
+               # cycle 4 : présence progressive selon la hauteur de végétation (1,5 à 4,5 m), au lieu d'un seuil net
+               # à 3 m qui dessinait les lisières ; portée de 650 à 900 m, frange jusqu'à 1 250 m (fluidité non
+               # contraignante, décision du directeur du 22/11/2026)
+               "mnh_rampe_m": (1.5, 4.5),
+               # Cycle 5 (essai de la v4 : versants « tachetés », points sombres réguliers sur un sol clair). Au-delà de
+               # 1,25 km, un arbre de la garrigue haute (1,5 à 4 m) n'est plus qu'un point noir : la garrigue y est rendue
+               # par l'image seule, et seuls les vrais bois (MNH de 4 à 8 m et plus) gardent des arbres 3D, qui forment
+               # alors des masses (le MNH est lui-même groupé en bois). Pins ramenés de 65 à 45 % : de loin, les pins
+               # du jeu sont presque noirs, les chênes verts plus clairs, comme le manteau réel (Street View).
+               "rampe_au_loin": (1250.0, (4.0, 8.0)),
+               "hauteur_m": (4.0, 20.0), "disparition_cm": [480000, 540000],
                "pin": ("Foliage/Trees/AleppoPine", "SM_AleppoPine04", "pin d'Alep"),
                "feuillu": ("Foliage/Trees/Boxthorn", "SM_Boxthorn02", "chêne vert"),
-               "buissons": {"a_m": 450.0, "pas_m": 3.4, "mnh_m": (0.4, 3.0),   # cycle 2 : 380 m, 3,6 m, 0,5 m au Grand Caunet
-                             "hauteur_m": (0.6, 2.4), "disparition_cm": [36000, 46000]}}
+               "buissons": {"a_m": 1000.0, "pas_m": 3.2, "mnh_m": (0.4, 3.0),   # cycle 2 : 450 m, 3,4 m ; cycle 4 : 1 000 m, 3,2 m
+                             "hauteur_m": (0.6, 2.4), "disparition_cm": [105000, 125000]}}
+# Cycle 5 (annotations du directeur sur l'essai de la v4, 23/11/2026) : « la garrigue est mal représentée ; même si les
+# buissons ne sont pas hauts comme des arbres, ils forment un tapis végétal d'une épaisseur non négligeable ; ici on a
+# l'impression qu'hormis les arbres il y a des buissons ponctuels avec une photo collée sur le sol ». En v4 : un buisson
+# tous les 3,2 m (de 0,6 à 2,4 m, donc 0,6 à 2,5 m de large), soit 20 à 30 % du sol couvert, et rien avant 135 m de la
+# route. Désormais un tapis : dès 12 m de l'axe, un buisson tous les 1,7 m jusqu'à 500 m (ils se touchent), puis tous
+# les 2,6 m jusqu'à 1 km ; hauteur au moins 0,9 à 1,5 m (les buissons bas du jeu sont aussi les plus étroits) ;
+# garrigue reconnue dès 0,25 m de hauteur de végétation (le MNH à 5 m moyenne un tapis bas) et jusqu'à 3,5 m.
+ARBRES_LOIN["buissons"].update({"de_m": 12.0, "bandes": [(500.0, 1.7), (1000.0, 2.6)], "mnh_m": (0.25, 3.5),
+                                "hauteur_plancher_m": (0.9, 1.5)})
+# Cycle 6 (essai de la v5 : « il manque encore énormément de végétation sur les reliefs ») : au-delà de 1,25 km, un arbre
+# tous les 10,5 à 14 m, houppiers de 0,45 à 1 fois la hauteur : 15 à 25 % du sol couvert, des points sombres sur un
+# fond vert. Un bois de pins d'Alep ou de chênes verts est fermé : pas de 6,5 à 9,5 m, houppiers de 0,6 à 1,05 fois la
+# hauteur. Les pentes de plus de 40° gardent leurs arbres là où le MNH à 2 m les voit (règle des falaises lointaines).
+# Visibles jusqu'à 6 km.
+ARBRES_LOIN.update({"bandes": [(300.0, 4.4), (450.0, 5.5), (650.0, 6.5), (900.0, 7.0), (1250.0, 7.5), (2000.0, 8.0),
+                               (3000.0, 8.5), (4300.0, 9.5)], "frange": (4500.0, 10.5), "houppier": (0.6, 1.05),
+                    "raide_boise": True, "disparition_cm": [600000, 640000]})
+# Feuillus d'automne des versants (cycle 4). La course a lieu en novembre : la vidéo (PK 10 300) et les photos du
+# vallon de Saint-Pons montrent des taches rousses, orange et jaunes (chêne pubescent, érable de Montpellier, sumac
+# fustet) dans la garrigue et les bois. Part de feuillus caducs par type de peuplement de la BD Forêt (data/raw/
+# bdforet_formation_vegetale.geojson) ; hors de son emprise, "defaut".
+AUTOMNE = {"parts": {   # du plus précis au plus général : la première clé contenue dans le type l'emporte
+                     "feuillus prépondérants et conifères": 0.45, "mélange de feuillus et conifères": 0.35,
+                     "conifères prépondérants et feuillus": 0.2, "chênes décidus purs": 0.85, "feuillus purs": 0.6,
+                     "mélange de feuillus": 0.65, "chênes sempervirents": 0.08, "lande": 0.12,
+                     "pin d": 0.04, "pin sylvestre": 0.04, "conifères purs": 0.04, "mélange de conifères": 0.05},
+           "defaut": 0.12, "famille": "Foliage/Trees/BlackmapleMonteCarlo", "maillage": "SM_BlackmapleMonteCarlo02",
+           # teintes de la photo lointaine : roux, orange, jaune (mesurées sur la vidéo de course et Commons)
+           "teintes": ((150, 82, 44), (180, 112, 50), (178, 150, 64)), "taux_image": 0.35,   # 0,55 au premier aperçu : trop orange
+           # Cycle 5 (essai de la v4, 23/11/2026) : « couleurs tachetées vraiment pas belles ». Les images lointaines
+           # étaient criblées de points orange sur la moitié du massif, et les érables du jeu, jaune vif, sortaient comme
+           # des taches isolées. Les vues Street View d'octobre 2025 montrent des versants d'un vert continu, à peine
+           # quelques jaunissements. L'automne est donc retiré : images comme arbres.
+           "actif": False}
+
+
+class PartsAutomne:
+    """Part de feuillus caducs (AUTOMNE) en un point Lambert 93, d'après la BD Forêt."""
+
+    def __init__(self):
+        self.ok = False
+        f = ROOT / "data" / "raw" / "bdforet_formation_vegetale.geojson"
+        if not f.exists():
+            return
+        from shapely.geometry import shape
+        from shapely.ops import transform as s_transform
+        from shapely.strtree import STRtree
+        from pyproj import Transformer
+        tr = Transformer.from_crs(4326, 2154, always_xy=True).transform
+        self.geoms, self.parts = [], []
+        for ft in json.loads(f.read_text(encoding="utf-8"))["features"]:
+            tfv = (ft["properties"].get("tfv") or "").lower()
+            part = next((v for k, v in AUTOMNE["parts"].items() if k in tfv), AUTOMNE["defaut"])
+            if "ouverte" in tfv:
+                part *= 0.8
+            self.geoms.append(s_transform(tr, shape(ft["geometry"])))
+            self.parts.append(part)
+        self.arbre = STRtree(self.geoms)
+        self.emprise = __import__("shapely").ops.unary_union(self.geoms).envelope
+        self.parts = np.array(self.parts)
+        self.ok = True
+
+    def __call__(self, x, y):
+        x, y = np.atleast_1d(x), np.atleast_1d(y)
+        out = np.full(len(x), AUTOMNE["defaut"], np.float32)
+        if not self.ok:
+            return out
+        import shapely
+        pts = shapely.points(x, y)
+        i_pt, i_g = self.arbre.query(pts, predicate="within")
+        out[i_pt] = self.parts[i_g]
+        return out
 
 
 def arbres_lointains(ref):
@@ -1743,6 +2169,8 @@ def arbres_lointains(ref):
     pentes = Pentes()
     pentes = pentes if pentes.couches else None
     ecartes = [0]
+    rasters = {}
+    veg2 = [Vegetation2m() if ARBRES_LOIN.get("raide_boise") else None]
 
     def semis(de, a, pas):
         """Points d'une grille tirée au sort, entre `de` et `a` mètres de l'axe : x, y, distance, hauteur de végétation, sol."""
@@ -1756,51 +2184,254 @@ def arbres_lointains(ref):
         X, Y, d = X[sel], Y[sel], d[sel]
         out = []
         for fichier in (f_mnh, f_alt):
-            with rasterio.open(fichier) as src:
-                v = np.array([q[0] for q in src.sample(np.column_stack([X, Y]))], float)
-                out.append(np.where((v == src.nodata) | (v < -1000), np.nan, v))
+            # cycle 4 : lecture du raster une fois, puis indexation (src.sample, point par point, était trop lent pour
+            # des semis jusqu'à 4,5 km) ; même valeur que src.sample : le pixel qui contient le point
+            if fichier not in rasters:
+                with rasterio.open(fichier) as src:
+                    rasters[fichier] = (src.read(1).astype(np.float64), src.transform, src.nodata)
+            arr_, tr_, nd_ = rasters[fichier]
+            cc = np.floor((X - tr_.c) / tr_.a).astype(np.int64)
+            ll = np.floor((Y - tr_.f) / tr_.e).astype(np.int64)
+            dedans = (cc >= 0) & (ll >= 0) & (cc < arr_.shape[1]) & (ll < arr_.shape[0])
+            v = np.full(len(X), np.nan)
+            v[dedans] = arr_[ll[dedans], cc[dedans]]
+            out.append(np.where((v == nd_) | (v < -1000), np.nan, v))
         ok = np.isfinite(out[0]) & np.isfinite(out[1])
         # pas d'arbre ni de buisson sur une paroi (captures du directeur du 14/11/2026 : arbres plantés sur les faces de
         # roche) : le MNH à 5 m déborde des bois voisins sur la falaise ; la pente du relevé à 2 m l'écarte
         if pentes is not None:
-            raide = pentes.degres(X, Y) > ARBRES_LOIN["pente_max_deg"]
+            deg_ = pentes.degres(X, Y)
+            raide = deg_ > ARBRES_LOIN["pente_max_deg"]
+            if ARBRES_LOIN.get("raide_boise") and veg2[0] is not None:     # cycle 6 : pente raide mais boisée
+                cy_ = np.clip(np.cos(np.radians(deg_)), 0.05, 1.0)
+                seuil_ = FALAISE_ROCHE["vegetation"]["mnh_m"] + 2.0 * np.sqrt(1.0 - cy_ * cy_) / cy_
+                raide &= veg2[0].hauteur(X, Y) < seuil_
             ecartes[0] += int((ok & raide).sum())
             ok &= ~raide
         return X[ok], Y[ok], d[ok], out[0][ok], out[1][ok]
 
-    rows, n_pins = [], 0
+    rows, n_pins, n_automne = [], 0, 0
     de = ARBRES_LOIN["de_m"]
     fr_a, fr_pas = ARBRES_LOIN["frange"]
+    parts_automne = PartsAutomne()
     for a, pas in list(ARBRES_LOIN["bandes"]) + [(fr_a, fr_pas)]:
         X, Y, d, mnh, alt = semis(de, a, pas)
-        ok = mnh >= ARBRES_LOIN["mnh_min_m"]
+        if "mnh_rampe_m" in ARBRES_LOIN:                # cycle 4 : présence progressive, lisières sans ligne nette
+            r0, r1 = ARBRES_LOIN["mnh_rampe_m"]
+            if "rampe_au_loin" in ARBRES_LOIN and a > ARBRES_LOIN["rampe_au_loin"][0]:
+                r0, r1 = ARBRES_LOIN["rampe_au_loin"][1]
+            ok = rng.random(len(X)) < np.clip((mnh - r0) / (r1 - r0), 0.0, 1.0)
+        else:
+            ok = mnh >= ARBRES_LOIN["mnh_min_m"]
         if a == fr_a:                                   # frange : de moins en moins d'arbres, par plaques
             t_ = (d - ARBRES_LOIN["a_m"]) / (fr_a - ARBRES_LOIN["a_m"])
             plaque = 0.5 + 0.5 * _fbm(X / 70.0, Y / 70.0, 83, 3)
             ok &= rng.random(len(X)) < np.clip((1.0 - t_) * (0.35 + 1.1 * plaque), 0.0, 1.0)
         X, Y, d, mnh, alt = X[ok], Y[ok], d[ok], mnh[ok], alt[ok]
         haut = np.clip(mnh * rng.uniform(0.7, 1.2, len(X)), *ARBRES_LOIN["hauteur_m"])
-        larg = rng.uniform(0.45, 1.0, len(X))            # largeur du houppier rapportée à la hauteur
-        pin = rng.random(len(X)) < ARBRES_LOIN["part_pin"]
+        larg = rng.uniform(*ARBRES_LOIN.get("houppier", (0.45, 1.0)), len(X))   # largeur du houppier rapportée à la hauteur
+        caduc = rng.random(len(X)) < parts_automne(X, Y)          # cycle 4 : feuillus d'automne d'après la BD Forêt
+        if not AUTOMNE.get("actif", True):                        # cycle 5 : retiré (le tirage reste, pour la suite)
+            caduc[:] = False
+        pin = ~caduc & (rng.random(len(X)) < ARBRES_LOIN["part_pin"])
         n_pins += int(pin.sum())
+        n_automne += int(caduc.sum())
         for i in range(len(X)):
-            fam, elt, ess = ARBRES_LOIN["pin" if pin[i] else "feuillu"]
+            if caduc[i]:
+                fam, elt, ess = AUTOMNE["famille"], AUTOMNE["maillage"], "chêne pubescent"
+            else:
+                fam, elt, ess = ARBRES_LOIN["pin" if pin[i] else "feuillu"]
             rows.append({"x_l93": f"{X[i]:.2f}", "y_l93": f"{Y[i]:.2f}", "z_sol_m": f"{alt[i]:.2f}", "hauteur_m": f"{haut[i]:.1f}",
                          "diametre_houppier_m": f"{larg[i] * haut[i]:.1f}", "essence": ess, "famille_jeu": fam, "element_jeu_propose": elt,
                          "regle_essence": "versant lointain", "dist_axe_m": f"{d[i]:.1f}", "pk_m": "", "cote": "", "detection": "tirage"})
         de = a
+    if TAPIS.get("actif", True):                        # cycle 6 : la garrigue est le tapis végétal (tapis_vegetal)
+        print(f"  versants : {len(rows)} arbres entre {ARBRES_LOIN['de_m']:.0f} et {ARBRES_LOIN['a_m']:.0f} m de l'axe "
+              f"({n_pins} pins) ; {ecartes[0]} places écartées sur les pentes de roche")
+        return rows, []
     b = ARBRES_LOIN["buissons"]
-    X, Y, d, mnh, alt = semis(ARBRES_LOIN["de_m"], b["a_m"], b["pas_m"])
+    if "bandes" in b:                                   # cycle 5 : tapis de garrigue, par bandes de distance
+        parts_b, de_b = [], b["de_m"]
+        for a_b, pas_b in b["bandes"]:
+            parts_b.append(semis(de_b, a_b, pas_b))
+            de_b = a_b
+        X, Y, d, mnh, alt = (np.concatenate([q[i] for q in parts_b]) for i in range(5))
+    else:
+        X, Y, d, mnh, alt = semis(ARBRES_LOIN["de_m"], b["a_m"], b["pas_m"])
     ok = (mnh >= b["mnh_m"][0]) & (mnh < b["mnh_m"][1])
+    if b["de_m"] < ARBRES_LOIN["de_m"]:                 # cycle 5 : tapis jusqu'au couloir, donc hors des maisons et des murs
+        ok = hors_du_bati(X, Y, ok, "tapis de garrigue", True)
+        f_nu = ROOT / ROCHE_MASQUE["fichier"]           # ni sur la roche nue (parois et talus rocheux du couloir)
+        if f_nu.exists():
+            with rasterio.open(f_nu) as src_nu:
+                m_nu, t_nu = src_nu.read(1), src_nu.transform
+            cc = np.floor((X - t_nu.c) / t_nu.a).astype(np.int64)
+            ll = np.floor((Y - t_nu.f) / t_nu.e).astype(np.int64)
+            dd = (cc >= 0) & (ll >= 0) & (cc < m_nu.shape[1]) & (ll < m_nu.shape[0])
+            nu_ = np.zeros(len(X), bool)
+            nu_[dd] = m_nu[ll[dd], cc[dd]] >= ROCHE_MASQUE["seuil"]
+            print(f"  tapis de garrigue : {int((ok & nu_).sum())} places écartées de la roche nue")
+            ok &= ~nu_
     X, Y, d, mnh, alt = X[ok], Y[ok], d[ok], mnh[ok], alt[ok]
     haut = np.clip(mnh * rng.uniform(0.8, 1.2, len(X)), *b["hauteur_m"])
+    if "hauteur_plancher_m" in b:                       # cycle 5 : une garrigue basse reste un tapis épais
+        haut = np.maximum(haut, rng.uniform(*b["hauteur_plancher_m"], len(X)))
     buissons = [{"x_l93": f"{X[i]:.2f}", "y_l93": f"{Y[i]:.2f}", "z_sol_m": f"{alt[i]:.2f}", "hauteur_m": f"{haut[i]:.2f}",
                  "diametre_m": f"{1.1 * haut[i]:.2f}", "famille_jeu": "", "element_jeu_propose": "", "dist_axe_m": f"{d[i]:.1f}", "pk_m": ""}
                 for i in range(len(X))]
-    print(f"  versants : {len(rows)} arbres entre {ARBRES_LOIN['de_m']:.0f} et {ARBRES_LOIN['a_m']:.0f} m de l'axe ({n_pins} pins), "
+    print(f"  versants : {len(rows)} arbres entre {ARBRES_LOIN['de_m']:.0f} et {ARBRES_LOIN['a_m']:.0f} m de l'axe ({n_pins} pins, "
+          f"{n_automne} feuillus d'automne), "
           f"{len(buissons)} buissons de garrigue jusqu'à {b['a_m']:.0f} m ; {ecartes[0]} places écartées sur les pentes de plus de "
           f"{ARBRES_LOIN['pente_max_deg']:.0f} degrés")
     return rows, buissons
+
+
+# Tapis végétal des versants (cycle 6). Essai de la v5 (captures du 23/11/2026, 23 h 50) : « il manque encore énormément
+# de végétation sur les reliefs », « la garrigue ne doit pas être ponctuelle mais un tapis, même à cette distance », « je
+# ne veux pas de l'aspect photo collée, nulle part ; s'il doit y avoir de la végétation, tu la mets ». Causes relevées :
+#   - au-delà de 1 km, la garrigue n'était que l'image lointaine (37 km² de garrigue entre 1 et 4,3 km) ;
+#   - les buissons du tapis (GroundCover/Willow, attribution.py) faisaient 1,3 m de large tous les 1,7 m (40 % du sol),
+#     et ce sont des panneaux « Billboard_2K_Mat » rendus presque NOIRS en jeu (zoom de la capture 23.50.00 : pois noirs
+#     sur sol gris, à côté d'arbustes Boxthorn bien éclairés) ; ils disparaissaient à 1,25 km de la caméra ;
+#   - rien sur les pentes de plus de 40°, même boisées (397 771 places écartées).
+# Désormais : des arbustes du jeu (Boxthorn, feuillage éclairé ; LOD 2 et 3 de 8 à 10 triangles dès 15 à 25 m, donc
+# peu coûteux de loin), aplatis en touffes basses et larges (échelle horizontale et verticale distinctes, colonne
+# « echelle_z » lue par construire_niveau.py), assez larges pour se toucher : couverture de 1,25 à 1,55 fois le pas.
+# Pas croissant avec la distance à la route (un pixel vaut 0,4 m à 1 km, 1,6 m à 4 km), touffes d'autant plus larges.
+# Végétation reconnue sur la hauteur de végétation LiDAR à 5 m ET à 2 m (la plus haute des deux : le 5 m moyenne un
+# tapis bas). Sous les bois, un sous-étage à une place sur deux ; sur le « nu » du relevé (moins de 0,25 m), des touffes
+# basses clairsemées, sauf sur la roche nue du couloir et les pentes de roche. Pentes raides : la règle des falaises
+# lointaines (une face raide est boisée si le MNH à 2 m dépasse le seuil relevé de 2 m x tan(pente)) ; ailleurs rien.
+TAPIS = {"de_m": 12.0, "a_m": 4500.0,
+         # (distance à l'axe jusqu'où, pas en m)
+         "bandes": [(150.0, 1.6), (500.0, 1.8), (1000.0, 2.2), (2000.0, 2.9), (3000.0, 3.8), (4500.0, 4.8)],
+         "couvre": (1.25, 1.55), "mnh_m": 0.25, "hauteur_m": (0.6, 2.6), "plancher_m": (0.7, 1.15),
+         "sous_bois": {"mnh_m": 3.5, "part": 0.55, "hauteur_m": (1.0, 2.2)},
+         "nu": {"part": 0.30, "hauteur_m": (0.45, 0.85), "couvre": (0.7, 1.0), "pente_max_deg": 38.0},
+         "pente_max_deg": 40.0,
+         # (largeur, hauteur) en m des arbustes du jeu (releves/maillages_vegetation.json) ; près : 01 et 02, loin : 03 (large)
+         "maillages": {"SM_Boxthorn01": (3.857, 3.481), "SM_Boxthorn02": (5.309, 5.411), "SM_Boxthorn03": (8.227, 4.228)},
+         "dossier": "/Game/Foliage/Trees/Boxthorn", "loin_m": 1000.0,
+         "tuile_m": 2000.0, "disparition_cm": [600000, 640000],
+         # cycle 8 (essai de la v7, captures du 25/11 à 20 h 17) : échelle UNIFORME. Une touffe aplatie (échelle verticale
+         # à 0,2-0,3 pour 0,4-0,55 en largeur) était dessinée aplatie de près, mais son imposteur (M_Impostor, taille
+         # tirée d'ObjectScale) la redessinait en buisson rond et haut de loin : versant couvert de loin, sol nu entre
+         # des touffes plates en s'approchant. Le maillage est choisi d'après la forme voulue (hauteur / largeur) :
+         # Boxthorn03, large et bas (0,51), pour la garrigue ; Boxthorn01 et 02, ronds, pour les touffes hautes.
+         "uniforme": True, "rapport_bas_max": 0.72}
+
+
+def tapis_vegetal(ref):
+    """Tapis végétal des versants (TAPIS) : dict de tableaux Lambert-93 (x, y, z, distance, largeur, hauteur, maillage)."""
+    import rasterio
+    f_mnh, f_alt = ROOT / "data" / "raw" / "lointain" / "mnh_5m.tif", ROOT / "data" / "raw" / "lointain" / "rgealti_5m.tif"
+    if not (f_mnh.exists() and f_alt.exists()):
+        return None
+    with open(OUT / "chaussee_precise.csv", encoding="utf-8") as h:
+        axe = np.array([[float(r["x_axe"]), float(r["y_axe"])] for r in csv.DictReader(h)])
+    rng = np.random.default_rng(SEED + 61)
+    arbre_axe = cKDTree(axe[::3])
+    pentes = Pentes()
+    veg2 = Vegetation2m()
+    rasters = {}
+    for fichier in (f_mnh, f_alt):
+        with rasterio.open(fichier) as src:
+            rasters[fichier] = (src.read(1).astype(np.float32), src.transform, src.nodata)
+
+    def lire(fichier, X, Y):
+        arr_, tr_, nd_ = rasters[fichier]
+        cc = np.floor((X - tr_.c) / tr_.a).astype(np.int64)
+        ll = np.floor((Y - tr_.f) / tr_.e).astype(np.int64)
+        dedans = (cc >= 0) & (ll >= 0) & (cc < arr_.shape[1]) & (ll < arr_.shape[0])
+        v = np.full(len(X), np.nan, np.float32)
+        v[dedans] = arr_[ll[dedans], cc[dedans]]
+        if nd_ is not None:
+            v[v == nd_] = np.nan
+        v[v < -1000] = np.nan
+        return v
+
+    f_nu = ROOT / ROCHE_MASQUE["fichier"]
+    nu_r = None
+    if f_nu.exists():
+        with rasterio.open(f_nu) as src_nu:
+            nu_r = (src_nu.read(1), src_nu.transform)
+    vg = FALAISE_ROCHE["vegetation"]
+    morceaux = []
+    de = TAPIS["de_m"]
+    stats = {"raides": 0, "roche_nue": 0, "garrigue": 0, "sous_bois": 0, "nu": 0}
+    for a, pas in TAPIS["bandes"]:
+        # grille tirée au sort, par blocs de 1 km pour tenir en mémoire
+        x0, x1 = axe[:, 0].min() - a, axe[:, 0].max() + a
+        y0, y1 = axe[:, 1].min() - a, axe[:, 1].max() + a
+        for bx in np.arange(x0, x1, 1000.0):
+            for by in np.arange(y0, y1, 1000.0):
+                xs = np.arange(bx, min(bx + 1000.0, x1), pas)
+                ys = np.arange(by, min(by + 1000.0, y1), pas)
+                if not len(xs) or not len(ys):
+                    continue
+                X, Y = np.meshgrid(xs, ys)
+                X = (X + rng.uniform(-0.45, 0.45, X.shape) * pas).ravel()
+                Y = (Y + rng.uniform(-0.45, 0.45, Y.shape) * pas).ravel()
+                d = arbre_axe.query(np.column_stack([X, Y]), distance_upper_bound=a + 1.0)[0]
+                sel = (d >= de) & (d < a)
+                if not sel.any():
+                    continue
+                X, Y, d = X[sel], Y[sel], d[sel]
+                m5, alt = lire(f_mnh, X, Y), lire(f_alt, X, Y)
+                m2 = veg2.hauteur(X, Y)
+                ok = np.isfinite(m5) & np.isfinite(alt)
+                mnh = np.maximum(np.nan_to_num(m5), m2)
+                deg = pentes.degres(X, Y) if pentes.couches else np.zeros(len(X))
+                cy = np.clip(np.cos(np.radians(deg)), 0.05, 1.0)
+                seuil = vg["mnh_m"] + 2.0 * np.sqrt(1.0 - cy * cy) / cy
+                raide = (deg > TAPIS["pente_max_deg"]) & (m2 < seuil)
+                stats["raides"] += int((ok & raide).sum())
+                ok &= ~raide
+                if nu_r is not None:                     # ni sur la roche nue du couloir (parois et talus rocheux)
+                    m_nu, t_nu = nu_r
+                    cc = np.floor((X - t_nu.c) / t_nu.a).astype(np.int64)
+                    ll = np.floor((Y - t_nu.f) / t_nu.e).astype(np.int64)
+                    dd = (cc >= 0) & (ll >= 0) & (cc < m_nu.shape[1]) & (ll < m_nu.shape[0])
+                    nu_ = np.zeros(len(X), bool)
+                    nu_[dd] = m_nu[ll[dd], cc[dd]] >= ROCHE_MASQUE["seuil"]
+                    stats["roche_nue"] += int((ok & nu_).sum())
+                    ok &= ~nu_
+                gar = ok & (mnh >= TAPIS["mnh_m"]) & (mnh < TAPIS["sous_bois"]["mnh_m"])
+                sb = ok & (mnh >= TAPIS["sous_bois"]["mnh_m"]) & (rng.random(len(X)) < TAPIS["sous_bois"]["part"])
+                nu = ok & (mnh < TAPIS["mnh_m"]) & (deg < TAPIS["nu"]["pente_max_deg"]) & (rng.random(len(X)) < TAPIS["nu"]["part"])
+                haut = np.zeros(len(X), np.float32)
+                larg = np.zeros(len(X), np.float32)
+                haut[gar] = np.maximum(np.clip(mnh[gar] * rng.uniform(0.8, 1.15, int(gar.sum())), *TAPIS["hauteur_m"]),
+                                       rng.uniform(*TAPIS["plancher_m"], int(gar.sum())))
+                larg[gar] = pas * rng.uniform(*TAPIS["couvre"], int(gar.sum()))
+                haut[sb] = rng.uniform(*TAPIS["sous_bois"]["hauteur_m"], int(sb.sum()))
+                larg[sb] = pas * rng.uniform(*TAPIS["couvre"], int(sb.sum()))
+                haut[nu] = rng.uniform(*TAPIS["nu"]["hauteur_m"], int(nu.sum()))
+                larg[nu] = pas * rng.uniform(*TAPIS["nu"]["couvre"], int(nu.sum()))
+                stats["garrigue"] += int(gar.sum())
+                stats["sous_bois"] += int(sb.sum())
+                stats["nu"] += int(nu.sum())
+                k = gar | sb | nu
+                if k.any():
+                    morceaux.append((X[k], Y[k], alt[k], d[k], larg[k], haut[k]))
+        de = a
+    if not morceaux:
+        return None
+    X, Y, Z, D, L, H = (np.concatenate([m[i] for m in morceaux]) for i in range(6))
+    ok = hors_du_bati(X, Y, np.ones(len(X), bool), "tapis végétal", True)
+    X, Y, Z, D, L, H = X[ok], Y[ok], Z[ok], D[ok], L[ok], H[ok]
+    # maillage : près de la route, Boxthorn01 et 02 (touffes) ; au-delà de TAPIS["loin_m"], surtout Boxthorn03 (large)
+    t = rng.random(len(X))
+    noms = np.array(sorted(TAPIS["maillages"]))
+    if TAPIS.get("uniforme"):
+        # cycle 8 : forme voulue -> maillage ; bas et large : Boxthorn03 ; haut : Boxthorn01 ou 02 (ronds)
+        choix = np.where(H / np.maximum(L, 1e-3) < TAPIS["rapport_bas_max"], 2, np.where(t < 0.6, 0, 1))
+    else:
+        choix = np.where(D < TAPIS["loin_m"], np.where(t < 0.55, 0, 1), np.where(t < 0.6, 2, 0))
+    print(f"  tapis végétal : {len(X)} touffes de {TAPIS['de_m']:.0f} à {TAPIS['a_m']:.0f} m de l'axe "
+          f"({stats['garrigue']} de garrigue, {stats['sous_bois']} sous les bois, {stats['nu']} clairsemées sur le nu du relevé) ; "
+          f"écartées : {stats['raides']} sur des pentes de roche, {stats['roche_nue']} sur la roche nue du couloir")
+    return {"x": X, "y": Y, "z": Z, "d": D, "largeur": L, "hauteur": H, "maillage": noms[choix]}
 
 
 # Sous-bois de bord de route (--sous-bois) : vu sur les paires jeu / reconnaissance du 13/11/2026, la route réelle court
@@ -2074,7 +2705,9 @@ def instances(P, ref, sol, ruban, pkf, args):
     if degagee is not None:
         shapely.prepare(degagee)
 
-    def table(famille, rows, chemin_de, hauteur, extra_cols, sur_terrain=True, degagement=None, reglages=None, ajuster=None, sol_loin=None, lacets=None):
+    def table(famille, rows, chemin_de, hauteur, extra_cols, sur_terrain=True, degagement=None, reglages=None, ajuster=None, sol_loin=None, lacets=None,
+              ech_xyz=None):
+        """`ech_xyz(ligne, chemin)` (cycle 6) : (échelle horizontale, échelle verticale) fixées ici, ou None."""
         x = np.array([float(r["x_l93"]) for r in rows])
         y = np.array([float(r["y_l93"]) for r in rows])
         zc = np.array([float(r.get("z_sol_m") or r.get("z_m")) for r in rows])
@@ -2148,14 +2781,18 @@ def instances(P, ref, sol, ruban, pkf, args):
             out.parent.mkdir(parents=True, exist_ok=True)
             with open(out, "w", newline="", encoding="utf-8") as f:
                 w = csv.writer(f, lineterminator="\n")
-                avec_echelle = any(i in echelles for i in ids)
+                xyz = {i: ech_xyz(rows[i], chemin) for i in ids} if ech_xyz is not None else {}
+                xyz = {i: v for i, v in xyz.items() if v is not None}
+                avec_echelle = any(i in echelles for i in ids) or bool(xyz)
                 w.writerow(["id", "x_cm", "y_cm", "z_cm", "lacet_deg", "hauteur_voulue_m", "pk_m"] + extra_cols
-                           + (["echelle"] if avec_echelle else []))
+                           + (["echelle"] if avec_echelle else []) + (["echelle_z"] if xyz else []))
                 for i in ids:
                     r = rows[i]
+                    s_i = xyz[i][0] if i in xyz else echelles.get(i)
                     w.writerow([i, f"{ue[i, 0]:.1f}", f"{ue[i, 1]:.1f}", f"{ue[i, 2]:.1f}", f"{lacet[i]:.1f}",
                                 f"{h_voulue[i]:.2f}", f"{pk[i]:.0f}"] + [r.get(c, "") for c in extra_cols]
-                               + ([f"{echelles[i]:.3f}" if i in echelles else ""] if avec_echelle else []))
+                               + ([f"{s_i:.3f}" if s_i is not None else ""] if avec_echelle else [])
+                               + ([f"{xyz[i][1]:.3f}" if i in xyz else ""] if xyz else []))
             e = P.ajoute({"type": "InstanceGroup", "nom": f"GC_{famille.capitalize()}_{nom}", "maillage_jeu": chemin,
                           "present_au_catalogue": chemin in cat, "fichier": fichier.as_posix(), "nombre": int(len(ids)),
                           "composant": "HierarchicalInstancedStaticMeshComponent", "collision": "NoCollision",
@@ -2171,6 +2808,73 @@ def instances(P, ref, sol, ruban, pkf, args):
         if ajuster is not None:
             print(f"  {famille} : {int(sur_chaussee.sum())} retirés (sur la chaussée ou trop près), {reduits} réduits pour ne pas déborder, "
                   f"{choisis} posés avec un maillage choisi d'après sa forme")
+
+    def table_tapis(tp, sol_loin):
+        """Tapis végétal (TAPIS, cycle 6), en tableaux : plusieurs millions de touffes. Une table par maillage et par
+        tuile de TAPIS["tuile_m"] (des composants d'instances plus petits, que le moteur écarte mieux hors du champ) ;
+        échelle horizontale et verticale fixées ici, l'import ne rechoisit pas le maillage (« poser_aussitot » : posées
+        dès leur table lue, pour ne pas garder des millions de transformations en mémoire dans l'éditeur)."""
+        x, y = tp["x"], tp["y"]
+        g = m08.to_gltf(np.column_stack([x, y, tp["z"]]), ref).astype(float)
+        zs = np.full(len(g), np.nan)
+        pres = np.flatnonzero(tp["d"] < 900.0)
+        for i0 in range(0, len(pres), 500000):
+            ii = pres[i0:i0 + 500000]
+            zs[ii] = sol(g[ii, 0], g[ii, 2])
+        hors = np.flatnonzero(~np.isfinite(zs))
+        for i0 in range(0, len(hors), 500000):
+            ii = hors[i0:i0 + 500000]
+            zs[ii] = sol_loin(g[ii, 0], g[ii, 2])
+        n_raster = int((~np.isfinite(zs)).sum())
+        g[:, 1] = np.where(np.isfinite(zs), zs, g[:, 1]) - 0.05            # 5 cm dans le sol : pas de touffe en l'air
+        retire = shapely.contains_xy(ruban, x, y)
+        if degagee is not None:
+            retire |= shapely.contains_xy(degagee, x, y)
+        pres = np.flatnonzero((tp["d"] < 40.0) & ~retire)
+        retire[pres] |= shapely.distance(ruban, shapely.points(x[pres], y[pres])) < 0.5 * tp["largeur"][pres] + 0.6
+        ue = Axes.ue(g)
+        pk = pkf(g)
+        lacet = np.random.default_rng(SEED + 63).uniform(-180.0, 180.0, len(x))
+        dims = np.array([TAPIS["maillages"][m] for m in tp["maillage"]])
+        ech, ech_z = tp["largeur"] / dims[:, 0], tp["hauteur"] / dims[:, 1]
+        if TAPIS.get("uniforme"):                  # cycle 8 : au moins la largeur ET la hauteur voulues, sans déformer
+            ech = ech_z = np.maximum(ech, ech_z)
+        ti = np.floor((x - LOIN0[0]) / TAPIS["tuile_m"]).astype(int)
+        tj = np.floor((y - LOIN0[1]) / TAPIS["tuile_m"]).astype(int)
+        noms_m, i_m = np.unique(tp["maillage"], return_inverse=True)
+        cle = (i_m.astype(np.int64) * 1000 + (ti + 500)) * 1000 + (tj + 500)
+        gardes = np.flatnonzero(~retire)
+        ordre = gardes[np.argsort(cle[gardes], kind="stable")]
+        bornes = np.flatnonzero(np.diff(cle[ordre])) + 1
+        n_tables = n_poses = 0
+        for ids in np.split(ordre, bornes):
+            if not len(ids):
+                continue
+            c0 = int(cle[ids[0]])
+            nom, tuile = noms_m[c0 // 1000000], f"{(c0 // 1000) % 1000 - 500}_{c0 % 1000 - 500}"
+            chemin = f"{TAPIS['dossier']}/{nom}"
+            pk_sel = pk[ids]
+            essais = (["E4"] if ((pk_sel >= PK_E4[0]) & (pk_sel <= PK_E4[1])).any() else []) + ["complet"]
+            fichier = Path("instances") / "tapis" / f"{nom}_{tuile}.csv"
+            out = P.sortie / fichier
+            out.parent.mkdir(parents=True, exist_ok=True)
+            with open(out, "w", newline="", encoding="utf-8") as f:
+                f.write("id,x_cm,y_cm,z_cm,lacet_deg,hauteur_voulue_m,pk_m,echelle,echelle_z\n")
+                np.savetxt(f, np.column_stack([ids, ue[ids, 0], ue[ids, 1], ue[ids, 2], lacet[ids], tp["hauteur"][ids], pk[ids],
+                                               ech[ids], ech_z[ids]]),
+                           fmt=["%d", "%.1f", "%.1f", "%.1f", "%.1f", "%.2f", "%.0f", "%.3f", "%.3f"], delimiter=",")
+            e = P.ajoute({"type": "InstanceGroup", "nom": f"GC_Tapis_{tuile}_{nom}", "maillage_jeu": chemin,
+                          "present_au_catalogue": chemin in cat, "fichier": fichier.as_posix(), "nombre": int(len(ids)),
+                          "composant": "HierarchicalInstancedStaticMeshComponent", "collision": "NoCollision",
+                          "hauteur_native_cm": None, "poser_aussitot": True,
+                          "echelle": "fixée par le paquet (colonnes echelle et echelle_z : touffe aplatie, TAPIS)",
+                          "retirees_sur_chaussee": 0, "essais": essais,
+                          "distances_de_disparition_cm": TAPIS["disparition_cm"], "ombre_dynamique": False})
+            bilan[e["nom"]] = e["nombre"]
+            n_tables += 1
+            n_poses += len(ids)
+        print(f"  tapis végétal : {n_poses} touffes posées en {n_tables} tables ; {int(retire.sum())} retirées (chaussée, aires) ; "
+              f"{n_raster} posées à l'altitude du relevé faute de maillage")
 
     with open(OUT / "arbres.csv", encoding="utf-8") as f:
         semis = list(csv.DictReader(f))
@@ -2214,9 +2918,13 @@ def instances(P, ref, sol, ruban, pkf, args):
         sol_loin = Sol("lointain.glb", garder=lambda c: arbre_axe_g.query(c)[0] < ARBRES_LOIN["frange"][0] + 60.0)
         table("versants", loin, chemin_arbre, lambda r: float(r["hauteur_m"]), ["essence", "diametre_houppier_m"], sol_loin=sol_loin,
               reglages=lambda chemin: {"distances_de_disparition_cm": ARBRES_LOIN["disparition_cm"], "ombre_dynamique": False})
-        if loin_buissons:
+        if loin_buissons and not TAPIS.get("actif", True):
             table("garrigue", loin_buissons, lambda r: BUISSONS["maillage"], lambda r: float(r["hauteur_m"]), ["diametre_m"], sol_loin=sol_loin,
                   reglages=lambda chemin: {"distances_de_disparition_cm": ARBRES_LOIN["buissons"]["disparition_cm"], "ombre_dynamique": False})
+        if TAPIS.get("actif", True):
+            tp = tapis_vegetal(ref)
+            if tp is not None:
+                table_tapis(tp, sol_loin)
     with gzip.open(OUT / "arbustes.csv.gz", "rt", encoding="utf-8") as f:
         arbustes = list(csv.DictReader(f))
     buissons_jeu = args.buissons == "jeu" and not P.echantillon
@@ -2233,15 +2941,32 @@ def instances(P, ref, sol, ruban, pkf, args):
         h = float(r["hauteur_m"])
         if buissons_jeu and h >= BUISSONS["hauteur_min_m"] and (
                 h < BUISSONS["boxthorn_a_partir_de_m"] or zlib.crc32(f"{r['x_l93']}:{r['y_l93']}".encode()) % 4):
+            if BUISSONS.get("touffe_aplatie"):          # cycle 6 : les Willow sortaient noirs en jeu
+                return f"{TAPIS['dossier']}/{BUISSONS['touffe_aplatie']}"
             return BUISSONS["maillage"]
         return f"/Game/{r['famille_jeu']}/{r['element_jeu_propose']}"
+
+    def ech_arbuste(r, chemin):
+        """Touffe (cycle 6) : largeur au moins 1,3 fois la hauteur, hauteur relevée. Cycle 8 : échelle uniforme (voir
+        TAPIS["uniforme"]) sur le Boxthorn03, large et bas : au moins la largeur et la hauteur voulues."""
+        nom = chemin.rsplit("/", 1)[1]
+        if not BUISSONS.get("touffe_aplatie") or nom != BUISSONS["touffe_aplatie"]:
+            return None
+        l_m, h_m = TAPIS["maillages"][nom]
+        h = float(r["hauteur_m"])
+        larg = 1.1 * max(float(r.get("diametre_m") or 0.0), 1.3 * h)
+        if TAPIS.get("uniforme"):
+            s = max(larg / l_m, h / h_m)
+            return s, s
+        return larg / l_m, h / h_m
 
     table("arbustes", arbustes, chemin_arbuste,
           lambda r: float(r["hauteur_m"]), ["diametre_m"],
           # buissons et couvre-sols : leur demi-diamètre plus 0,5 m
           degagement=lambda r: 0.5 + 0.5 * float(r.get("diametre_m") or 0),
           reglages=lambda chemin: {"distances_de_disparition_cm": BUISSONS["disparition_cm"], "ombre_dynamique": False}
-          if chemin == BUISSONS["maillage"] else None)
+          if chemin in (BUISSONS["maillage"], f"{TAPIS['dossier']}/{BUISSONS.get('touffe_aplatie')}") else None,
+          ech_xyz=ech_arbuste)
     with open(OUT / "balisage.csv", encoding="utf-8") as f:
         bal = [r for r in csv.DictReader(f) if r["type"] == "piquet de rubalise"]
     table("balisage", bal, lambda r: "/Game/" + r["maillage_jeu_propose"][len("acr/Content/"):],
@@ -3285,14 +4010,26 @@ def objets_en_long(P, ref, sol, liste):
 # roche nue (scripts/outils/roche_nue.py : pente LiDAR, NDVI de l'ortho IRC, pas d'arbre) la voit, jusqu'à
 # "hauteur_max_m" ; portée en travers portée à 30 m. Au-dessus de "banc_haut"[0] m, les bancs s'épaississent jusqu'à
 # "banc_haut"[1] fois (vus de plus loin, et le nombre de triangles reste supportable).
+# Cycle 5 (essai de la v4, 23/11/2026, PK 1,3 : roche « en feuilles », fentes noires) : décrochement des blocs ramené de
+# 0,38 à 0,24 m (« lite ») et de 0,45 à 0,30 m (« blocs »), joints verticaux de 14 à 8 cm, cassures obliques de 22 à 12 cm ;
+# replat des bancs gardé à hauteur d'arête (voir le replat dans parois_rocheuses).
 ROCHE_MASQUE = {"fichier": "data/processed/roche_nue_50cm.tif", "seuil": 0.3, "trou_m": 1.5, "depart_max_m": 3.0,
                 "hauteur_max_m": 30.0, "banc_haut": (4.0, 2.2), "lissage": (9, 5)}
 ROCHE = {"pas_m": 0.125, "biseau_m": 7.0, "allonge_m": 6.0, "portee_m": 30.0, "pas_profil_m": 0.1, "enfoui_m": 0.45,
          "epaisseur_m": 0.16, "pente_deg": (9.0, 24.0), "plat_m": (2.0, 0.35), "uv_m": 2.5, "marge_chaussee_m": 0.3,
          "couleur_secours": (188, 182, 168),
-         "genres": {"lite": {"avance_m": 0.35, "banc_m": (0.18, 0.42), "front": 0.5, "decroche_m": 0.38, "bloc_m": (0.5, 1.5), "lacunes": 0.30},
-                    "blocs": {"avance_m": 0.5, "banc_m": (0.6, 1.1), "front": 0.25, "decroche_m": 0.45, "bloc_m": (1.2, 2.4), "lacunes": 0.2},
+         "genres": {"lite": {"avance_m": 0.35, "banc_m": (0.18, 0.42), "front": 0.5, "decroche_m": 0.24, "bloc_m": (0.5, 1.5), "lacunes": 0.30},
+                    "blocs": {"avance_m": 0.5, "banc_m": (0.6, 1.1), "front": 0.25, "decroche_m": 0.30, "bloc_m": (1.2, 2.4), "lacunes": 0.2},
                     "eboulis": {"avance_m": 0.45, "banc_m": (0.3, 0.45), "front": 1.0, "decroche_m": 0.22, "bloc_m": (0.6, 1.3), "lacunes": 0.08}}}
+# Cycle 6 (essai de la v5, captures du PK 5,8 : parois « trop en escalier et trop peu réalistes ») : chaque banc était un
+# front presque vertical (2 à 9 cm de recul en tout) surmonté d'un replat, d'où des marches régulières de 0,2 à 1 m.
+# Street View (PK 5 700, gauche ; PK 5 600 et 5 800) montre un talus de calcaire crème en lits fins (5 à 30 cm),
+# incliné de 60 à 75°, aux arêtes cassées, sans gradins. Désormais : lits plus fins, front penché en arrière d'un angle
+# tiré entre "front_deg" (le recul vaut l'épaisseur du banc divisée par la tangente de l'angle), blocs plus courts et
+# décrochements réduits ; pas de 15 cm le long de la route (12,5 avant) pour garder un nombre de triangles tenable.
+ROCHE["pas_m"] = 0.15
+ROCHE["genres"]["lite"].update({"banc_m": (0.12, 0.30), "decroche_m": 0.12, "bloc_m": (0.35, 1.1), "front_deg": (58.0, 80.0)})
+ROCHE["genres"]["blocs"].update({"banc_m": (0.35, 0.70), "decroche_m": 0.18, "bloc_m": (0.8, 1.8), "front_deg": (62.0, 82.0)})
 
 
 def _alea(i, j, k):
@@ -3541,6 +4278,7 @@ def parois_rocheuses(P, ref, sol):
         rang(np.full(ns, o0), 0.0, bords[0], np.zeros(ns, bool), 0.0, sous=0.40)   # jupe : 40 cm sous le terrain, sous chaque colonne
         ampl = np.clip(avance / g["avance_m"], 0.15, 1.0)
         o_rentre = o0 + (x_top + 0.3 / do) * do
+        z_replat = [None]
         for n in range(len(bords) - 1):
             ep = bords[n + 1] - bords[n]
             # joints de banc qui ondulent : grande ondulation, ondulation moyenne, et un fin tremblé de l'arête
@@ -3553,12 +4291,12 @@ def parois_rocheuses(P, ref, sol):
             dx = g["decroche_m"] * (_alea(bloc, float(n), k + 5) - 0.5) * 2.0                 # chaque bloc avance ou recule d'un coup
             dx += g["decroche_m"] * 0.8 * (_alea(bloc, float(n), k + 27) - 0.5) * 2.0 * (u % 1.0 - 0.5)   # et se présente de biais
             oblique = (S + 1.6 * bords[n] + 0.8 * n) / 6.1 + float(_alea(k, 9.0, 4.0))
-            dx -= 0.22 * np.clip((np.abs(oblique % 1.0 - 0.5) * 2.0 - 0.9) / 0.1, 0.0, 1.0)   # grandes cassures obliques
+            dx -= 0.12 * np.clip((np.abs(oblique % 1.0 - 0.5) * 2.0 - 0.9) / 0.1, 0.0, 1.0)   # grandes cassures obliques (0,22 avant le cycle 5)
             de_niveau = 0.07 * (_alea(bloc, n + 0.5, k + 19) - 0.5) * 2.0                     # dessus des blocs à des hauteurs inégales
             dx += 0.10 * (float(_alea(n, 2.0, k + 16)) - 0.5) * 2.0                          # un banc entier en saillie ou en retrait
             dx += 0.25 * _fbm(S / 2.6, 0.6 * n + 3.1 * k, k)                                 # grandes bosses
             dx += 0.07 * _fbm(S / 0.45, 1.3 * n + 0.7 * k, k + 41, 2)                        # grain : arêtes et éclats
-            dx -= 0.14 * np.clip((np.abs(u % 1.0 - 0.5) * 2.0 - 0.86) / 0.14, 0.0, 1.0)      # joints verticaux en creux
+            dx -= 0.08 * np.clip((np.abs(u % 1.0 - 0.5) * 2.0 - 0.86) / 0.14, 0.0, 1.0)      # joints verticaux en creux (0,14 avant le cycle 5 : fentes noires)
             dx *= ampl
             rentre = bas > z_top
             niv = 0.5 * (bas + hautb)
@@ -3568,6 +4306,8 @@ def parois_rocheuses(P, ref, sol):
             o_f = np.where(rentre, np.maximum(o_rentre, o_f), o_f)
             o_f = np.maximum(np.maximum(o_f, o_prec[0] + 0.005), ROCHE["marge_chaussee_m"])
             z_pied = np.minimum(bas, sol_en(o_f)) - 0.03
+            if z_replat[0] is not None:      # cycle 5 : le pied du banc suivant ne replonge pas sous le replat (pas de creux)
+                z_pied = np.where(rentre, z_pied, np.maximum(z_pied, z_replat[0] - 0.06))
             rang(o_f, z_pied, niv, rentre)
             # arête : hauteur du banc, au plus la hauteur relevée ; un front ne dépasse pas 1,3 fois son banc au-dessus de son pied (sinon lame mince)
             z_ar = np.minimum(hautb + de_niveau, z_top + 0.04)
@@ -3576,6 +4316,12 @@ def parois_rocheuses(P, ref, sol):
             fr = 0.5 + 0.22 * _fbm(S / 0.7, 1.9 * n + 0.4 * k, k + 51, 2)
             pen1 = 0.0125 + 0.0325 * _fbm(S / 0.5, 2.3 * n + k, k + 53, 2)
             pen2 = 0.0125 + 0.0325 * _fbm(S / 0.4, 2.9 * n + k, k + 57, 2)
+            if "front_deg" in g:                 # cycle 6 : front penché, recul = épaisseur / tan(angle)
+                fd0, fd1 = g["front_deg"]
+                ang = np.radians(fd0 + (fd1 - fd0) * _bruit(S / 1.7, 1.3 * n + 0.2 * k, k + 71))
+                recul = ep / np.tan(ang)
+                pen1 = recul * fr + 0.6 * pen1 - 0.0075
+                pen2 = recul * (1.0 - fr) + 0.6 * pen2 - 0.0075
             z_mi = z_pied + (z_ar - z_pied) * fr + 0.02 * _fbm(S / 0.3, 3.1 * n + k, k + 59, 2)
             z_mi = np.clip(z_mi, z_pied, z_ar)
             o_m = rang(o_f + pen1, z_mi, niv + 0.07, rentre, monte=True)
@@ -3587,7 +4333,13 @@ def parois_rocheuses(P, ref, sol):
                 qq = np.clip(q + 0.16 * _fbm(S / 0.6, 1.7 * n + 0.3 * kk, k + kk, 2), 0.1, 0.92)
                 o_q = o_a + (o_fin - o_a) * qq
                 z_q = np.minimum(sol_en(o_q) - 0.02 + 0.03 * _bruit(S / 0.35, 2.1 * n + kk, k + kk + 1), z_ar)
+                # Cycle 5 (essai de la v4, PK 1,3 : roche « en feuilles », qui « renvoie une impression de vide ») :
+                # entre l'arête et le point où le talus la rejoint, le terrain est plus bas que l'arête ; le replat
+                # drapé sur lui redescendait, et chaque arête devenait une lame mince devant un creux noir. Le dessus du
+                # banc reste désormais un replat, à quelques centimètres sous l'arête, jusqu'à ce que le talus le rejoigne.
+                z_q = np.maximum(z_q, z_ar - 0.03 - 0.05 * qq * _bruit(S / 0.5, 1.3 * n + kk, k + kk + 2))
                 rang(o_q, z_q, niv + 0.2, rentre)
+            z_replat[0] = z_q
         # Présence adoucie d'un rang et d'une station à l'autre. Vu en jeu le 13/11/2026 (quatrième version, PK 2000) : une
         # pointe de roche isolée, dressée comme une tente. C'était un sommet visible seul au milieu de voisins enfouis ;
         # la présence d'un sommet ne peut plus dépasser nettement celle de son voisinage.
@@ -3623,11 +4375,16 @@ def parois_rocheuses(P, ref, sol):
             garde[tri.ravel()] = True
             P.controle_parois.append({"pk": (pk0, pk1), "cote": cote, "S": S.copy(), "G": G.copy(), "garde": garde.reshape(ns, nr),
                                       "enfoui": enfoui.reshape(ns, nr), "o": np.einsum("srk,sk->sr", G - B[:, None, :], dehors)})
+        # Cycle 4 (essai de la v3 : roche « creuse », comme vide, PK 2 700) : chaque triangle était retourné à part
+        # vers la route et le haut. Les côtés des blocs, qui regardent le long de la route, tombaient au hasard d'un
+        # côté ou de l'autre : la moitié devenaient invisibles et l'on voyait l'intérieur de la peau. La nappe est une
+        # grille (stations x rangs) : son sens est le même partout ; on le choisit une fois pour toute la paroi.
         attendu = np.repeat(-dehors + haut[None, :], nr, axis=0)
         fn = np.cross(pos[tri[:, 1]] - pos[tri[:, 0]], pos[tri[:, 2]] - pos[tri[:, 0]])
-        envers = np.einsum("ij,ij->i", fn, attendu[tri[:, 0]]) < 0
-        tri[envers] = tri[envers][:, [0, 2, 1]]
-        fn[envers] *= -1.0
+        aire = np.linalg.norm(fn, axis=1)
+        if float(np.sum(np.einsum("ij,ij->i", fn, attendu[tri[:, 0]]) * aire)) < 0:
+            tri = tri[:, [0, 2, 1]]
+            fn = -fn
         nrm = np.zeros_like(pos)
         for c in range(3):
             np.add.at(nrm, tri[:, c], fn)
@@ -3643,7 +4400,8 @@ def parois_rocheuses(P, ref, sol):
         fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-9)
         nrm = 0.72 * np.repeat(fn, 3, axis=0) + 0.28 * nrm[tri].reshape(-1, 3)
         nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
-        pos, uv, coul = pos[tri].reshape(-1, 3), uv[tri].reshape(-1, 2), coul[tri].reshape(-1, 4)
+        uv_f = uv_par_face(pos[tri], ROCHE["uv_m"], pos.min(0))                         # cycle 4 : projection par face
+        pos, uv, coul = pos[tri].reshape(-1, 3), uv_f, coul[tri].reshape(-1, 4)
         tri = np.arange(len(pos)).reshape(-1, 3)
         P.maillage(f"SM_{NOM}Rock_{int(pk0):04d}{'L' if cote == 'gauche' else 'R'}", "parois", f"{UE}/Bridges/Meshes", pos, nrm, uv, tri, "MI_GC_Roche",
                    ["complet"], pk=(float(S[0]), float(S[-1])), couleurs=coul,

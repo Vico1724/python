@@ -78,6 +78,52 @@ class MNT:
         return aplanissements.aplanir(x, y, z)
 
 
+PARAPET_PLAT_M = 0.9         # m derrière le recul du parapet : épaisseur du mur (0,4 à 0,5 m) et marge
+# cycle 5 : points plats ajoutés le long des parapets. Valeur négative : distance au bord de chaussée ; positive : distance
+# derrière le recul du mur (son pied côté route). 0,15 m du bord, puis 0,55 m derrière le pied (arrière d'un mur de 0,45 m).
+PARAPET_POINTS_M = (-0.15, 0.55)
+# Cycle 6 (essai de la v5, aperçu hors jeu des PK 265 et 290 : pointes sombres du terrain au pied du mur de pierre) : un
+# point plat par sommet de bord (1 m) laissait le maillage relier le bord à un point du talus derrière le mur, entre deux
+# points plats. Désormais tous les PARAPET_PAS_M le long du bord, et sur plusieurs rangs (décalages relatifs au bord ;
+# "mur+x" : x m derrière le pied du mur).
+PARAPET_PAS_M = 0.25
+PARAPET_RANGS = (("bord", 0.15), ("milieu", 0.5), ("mur", 0.05), ("mur", 0.55), ("mur", 0.85))
+
+
+def accotements_de_parapets(ch, deck):
+    """Recul du parapet (m) pour chaque sommet de bord de la chaussée (ordre : gauche puis droite, hors tabliers), NaN
+    s'il n'y a pas de parapet de ce côté (data/reference/ouvrages_parapets.json, "parapets_hors_tablier")."""
+    f = ROOT / "data" / "reference" / "ouvrages_parapets.json"
+    if not f.exists():
+        return None
+    o = json.loads(f.read_text(encoding="utf-8"))
+    pk = ch["pk"][~deck]
+    dec = {"gauche": np.full(len(pk), np.nan), "droite": np.full(len(pk), np.nan)}
+    for e in o.get("parapets_hors_tablier", []):
+        for c in ("gauche", "droite"):
+            m = e.get(c)
+            if not isinstance(m, dict) or m.get("type", "aucun") == "aucun" or m.get("rendu") == "roche":
+                continue
+            centre = float(e.get("pk_centre_m", 0.0))
+            a = float(m.get("pk_debut_m", e.get("pk_debut_m", centre - 10.0)))
+            b = float(m.get("pk_fin_m", e.get("pk_fin_m", centre + 10.0)))
+            d0 = float(m.get("decalage_m", 0.0))
+            d1 = float(m.get("decalage_fin_m", d0))
+            sel = (pk >= a) & (pk <= b)
+            dec[c][sel] = d0 + (d1 - d0) * np.clip((pk[sel] - a) / max(b - a, 1e-6), 0.0, 1.0)
+    # Cycle 6 (essai de la v5 : « vers le départ, il y a encore des bugs entre le bord de route et les parapets ») : les
+    # murs des « ouvrages » qui débordent de leur tablier (mur de béton du départ, PK -69 à +33 ; murs d'entrée de pont)
+    # n'étaient pas lus ici : le terrain n'était pas aplani à leur pied. Leurs bornes sont écrites par côté.
+    for e in o.get("ouvrages", []):
+        for c in ("gauche", "droite"):
+            m = e.get(c)
+            if not isinstance(m, dict) or m.get("type", "aucun") == "aucun" or "pk_debut_m" not in m or "pk_fin_m" not in m:
+                continue
+            sel = (pk >= float(m["pk_debut_m"])) & (pk <= float(m["pk_fin_m"])) & ~np.isfinite(dec[c])
+            dec[c][sel] = float(m.get("decalage_m", 0.0))
+    return np.concatenate([dec["gauche"], dec["droite"]])
+
+
 def tablier(ch, mnt):
     """Lignes de la chaussée qui sont un tablier : zone d'ouvrage BD TOPO (± 8 m, PK
     projetés sur le nouvel axe) où la route passe à plus de DECK_GAP au-dessus du MNT."""
@@ -269,6 +315,53 @@ def terrain(ch, ref, deck, mnt, bands, tex_px, quality, ortho):
     d, k = cKDTree(E[:, :2]).query(np.column_stack([gx, gy]))
     w = np.clip(1 - d / BLEND, 0, 1)
     gz = gz + w * dz[k]
+    # Cycle 4 de La Sainte Baume (essai de la v3, 22/11/2026 : « parapets séparés de la route par un fossé ») : le sol
+    # entre le bord de chaussée et le pied d'un parapet suivait la pente naturelle, souvent descendante côté vallée ;
+    # Street View (PK 2 259, 7 809) montre un accotement plat au niveau de la route jusqu'au mur. Le terrain est donc
+    # posé à 3 cm sous le bord de chaussée jusqu'à PARAPET_PLAT_M derrière le pied du mur.
+    plat = accotements_de_parapets(ch, deck)
+    if plat is not None:
+        dec_k = plat[k]
+        sous_mur = np.isfinite(dec_k) & (d <= dec_k + PARAPET_PLAT_M)
+        gz = np.where(sous_mur, E[k, 2] - 0.03, gz)
+        print(f"  accotements des parapets aplanis : {int(sous_mur.sum())} points du terrain")
+        # Cycle 5 (annotations du directeur sur l'essai de la v4, PK 0,1 à 0,2 : « bug de terrain entre route et
+        # parapet », dents claires au pied du mur). Le terrain n'a aucun point à moins de 0,5 m du bord (trou de la
+        # chaussée élargi) et sa grille est au mètre : là où le premier point tombait au-delà de la zone aplanie, sur un
+        # talus qui monte, le triangle partait du bord de chaussée et ressortait devant le pied du mur. Des points plats
+        # sont donc posés le long de chaque parapet, entre le bord et l'arrière du mur, tous les sommets de bord.
+        Ab = np.vstack([ch["A"][~deck], ch["A"][~deck]])
+        dehors = (E[:, :2] - Ab[:, :2])
+        dehors /= np.maximum(np.linalg.norm(dehors, axis=1, keepdims=True), 1e-9)
+        avec = np.flatnonzero(np.isfinite(plat))
+        ajout = []
+        # sommets de bord interpolés tous les PARAPET_PAS_M entre deux sommets voisins du même côté, tous deux au pied d'un mur
+        n_g = int((~deck).sum())
+        i0 = avec[:-1][(np.diff(avec) == 1) & ((avec[:-1] < n_g - 1) | (avec[:-1] >= n_g))]
+        i0 = i0[np.isfinite(plat[i0 + 1])]
+        lg = np.linalg.norm(E[i0 + 1, :2] - E[i0, :2], axis=1)
+        i0, lg = i0[lg < 3.0], lg[lg < 3.0]                 # pas à travers un tablier (sommets voisins mais éloignés)
+        nb = np.clip(np.ceil(lg / PARAPET_PAS_M).astype(int), 1, 40)
+        rep = np.repeat(np.arange(len(i0)), nb)
+        tt = (np.arange(len(rep)) - np.repeat(np.cumsum(nb) - nb, nb)) / np.repeat(nb, nb)
+        ia, ib = i0[rep], i0[rep] + 1
+        Ei = E[ia] * (1 - tt[:, None]) + E[ib] * tt[:, None]
+        Di = dehors[ia] * (1 - tt[:, None]) + dehors[ib] * tt[:, None]
+        Di /= np.maximum(np.linalg.norm(Di, axis=1, keepdims=True), 1e-9)
+        Pi = plat[ia] * (1 - tt) + plat[ib] * tt
+        for genre, o_rel in PARAPET_RANGS:
+            o = o_rel if genre == "bord" else (0.5 * Pi if genre == "milieu" else Pi + o_rel)
+            if genre == "milieu":
+                o = np.where(Pi >= 0.4, o, np.nan)
+            o = np.asarray(o, float) * np.ones(len(Ei))
+            k_ = np.isfinite(o)
+            ajout.append(np.column_stack([Ei[k_, :2] + Di[k_] * o[k_, None], Ei[k_, 2] - 0.03]))
+        if ajout:
+            ajout = np.vstack(ajout)
+            loin_des_autres = cKDTree(np.column_stack([gx, gy])).query(ajout[:, :2])[0] > 0.12
+            ajout = ajout[loin_des_autres & ~shapely.contains_xy(hole, ajout[:, 0], ajout[:, 1])]
+            gx, gy, gz = np.r_[gx, ajout[:, 0]], np.r_[gy, ajout[:, 1]], np.r_[gz, ajout[:, 2]]
+            print(f"  accotements des parapets : {len(ajout)} points plats ajoutés entre le bord et l'arrière des murs")
     P = np.vstack([E, np.column_stack([gx, gy, gz])])
 
     tri = Delaunay(P[:, :2]).simplices

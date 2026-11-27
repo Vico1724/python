@@ -166,21 +166,21 @@
   },
   "MI_GC_Pierre": {
    "parent": "/Game/Props/MonteCarloProps/MonBolStoneWallsA/MI_MonBolStoneWallsA",
-   "pourquoi": "parapets vus trop sombres : la variante A de Bollène a une pierre claire (T_StoneWallVmghfd3o) teintée beige, au lieu de la pierre brute sombre de la variante A2 ; éclaircie le 13/11/2026 (1,55 -> 2,0) : parapets plus sombres en jeu que sur la reconnaissance (PK 4000, 5600) ; relevé du sixième essai (13/11/2026 au soir) : murets et parapets « à remplissage brun moussu ou noir » au lieu de moellons gris clair ou beiges. Lu dans le jeu le 14/11/2026 : ce matériau mêle une pierre grise (clarté 0,25) à une mousse brun sombre (T_Moss2, clarté 0,07) selon la couleur de sommet ; nos murs portaient le gris médian des murs de Bollène (135), soit moitié mousse ; le parent ajoute une teinte brune, des plages de variation à 0,5 et un voile sombre à 0,45 (ColorMult VPW). Réglages du 14/11/2026 : couleur de sommet presque blanche dans 16_paquet_unreal.py (pierre seule), teinte moins brune, variation et voile éclaircis ; test de la onzième version (14/11/2026, relevé data/reference/releve_essai_14_11_v11) : parois, blocs et murs « gris bleuté » à l'ombre au lieu du calcaire beige ; teinte réchauffée et un peu plus saturée pour ne plus prendre le bleu du ciel",
+   "pourquoi": "parapets vus trop sombres : la variante A de Bollène a une pierre claire (T_StoneWallVmghfd3o) teintée beige, au lieu de la pierre brute sombre de la variante A2 ; éclaircie le 13/11/2026 (1,55 -> 2,0) : parapets plus sombres en jeu que sur la reconnaissance (PK 4000, 5600) ; relevé du sixième essai (13/11/2026 au soir) : murets et parapets « à remplissage brun moussu ou noir » au lieu de moellons gris clair ou beiges. Lu dans le jeu le 14/11/2026 : ce matériau mêle une pierre grise (clarté 0,25) à une mousse brun sombre (T_Moss2, clarté 0,07) selon la couleur de sommet ; nos murs portaient le gris médian des murs de Bollène (135), soit moitié mousse ; le parent ajoute une teinte brune, des plages de variation à 0,5 et un voile sombre à 0,45 (ColorMult VPW). Réglages du 14/11/2026 : couleur de sommet presque blanche dans 16_paquet_unreal.py (pierre seule), teinte moins brune, variation et voile éclaircis ; test de la onzième version (14/11/2026, relevé data/reference/releve_essai_14_11_v11) : parois, blocs et murs « gris bleuté » à l'ombre au lieu du calcaire beige ; teinte réchauffée et un peu plus saturée pour ne plus prendre le bleu du ciel ; cycle 4 de La Sainte Baume (22/11/2026) : parapets de pierre gris sombre à l'essai de la v3 (PK 1 800 à 8 700), Street View (PK 2 259, 7 809) : pierre calcaire crème clair : clarté 2,0 -> 2,5, saturation 0,7 -> 0,5, teinte (1 ; 0,93 ; 0,8) -> (1 ; 0,96 ; 0,88)",
    "scalaires": {
     "Mat1_UVTiling": 2.9
    },
    "vecteurs": {
     "Mat1_AlbedoControls": [
-     2.0,
-     0.7,
+     2.5,
+     0.5,
      1.0,
      0.0
     ],
     "Mat1_TintMult": [
      1.0,
-     0.93,
-     0.8,
+     0.96,
+     0.88,
      0.0
     ],
     "Mat1_ColorVariationTintMult": [
@@ -199,30 +199,30 @@
   },
   "MI_GC_Roche": {
    "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
-   "pourquoi": "parois rocheuses : roche répétable de Bollène, éclaircie et désaturée vers le calcaire gris-blanc ; échelle réglée sur celle des parois du jeu (dépliage du jeu à 3,9 m par unité et Mat1_UVTiling de 0,7 à 0,95, soit un motif de 4 à 5,6 m ; le nôtre est à 2,5 m par unité : 0,45 et 0,5 donnent 5,6 et 5 m). Sans ce réglage, valeur par défaut du maître, inconnue ; vu en jeu le 13/11/2026 (quatrième version, PK 2400) : roche gris ardoise, bien plus sombre que le calcaire clair de la reconnaissance : clarté passée de 1,9 à 3,0, teinte réchauffée (les parois du jeu vont de 1,7 à 4,2) ; réglage final du 13/11/2026 : 2,4 et non 3,0, car au soleil (PK 4000 de la vidéo du quatrième essai) la roche est déjà beige clair ; c'est à l'ombre, sous le ciel bleu du matin, qu'elle vire à l'ardoise ; vu en jeu le 13/11/2026 au soir (sixième version, PK 680, 880, 3960) : au soleil la roche sort beige-ocre en grandes dalles lisses, à l'ombre gris ardoise, avec des dessus brun sombre, là où la reconnaissance montre un calcaire blanc-gris finement lité et fracturé. Réglages du 14/11/2026 : clarté 3,0 et saturation 0,15 (la texture du jeu est brun clair, clarté linéaire 0,19 : 3,0 la porte vers 0,6, l'albédo d'un calcaire blanc), teinte presque neutre, variation de couleur éclaircie (0,56 par défaut chez le parent : des plages sombres), motif resserré de 5 m à 3 m environ (bancs plus fins), et couche de terre brune posée sur les faces tournées vers le haut ramenée de 1,1 à 0,25 (Mat3_AdditionalBlendFromTop_Amount) ; voile sombre du parent (ColorMult VPW, 0,43) ramené à 0,85 ; test de la septième version (14/11/2026) : teinte enfin proche du calcaire, mais « blanc pur, comme de la neige » au soleil (PK 3480) et « gris bleuté » à l'ombre (PK 1640, 2120, 3880, 4440) : clarté 3,0 -> 2,5, saturation 0,15 -> 0,30 et teinte réchauffée, pour un gris-ocre qui ne prenne pas le bleu du ciel ; test de la onzième version (14/11/2026, relevé data/reference/releve_essai_14_11_v11) : parois, blocs et murs « gris bleuté » à l'ombre au lieu du calcaire beige ; teinte réchauffée et un peu plus saturée pour ne plus prendre le bleu du ciel",
+   "pourquoi": "parois rocheuses : roche répétable de Bollène, éclaircie et désaturée vers le calcaire gris-blanc ; échelle réglée sur celle des parois du jeu (dépliage du jeu à 3,9 m par unité et Mat1_UVTiling de 0,7 à 0,95, soit un motif de 4 à 5,6 m ; le nôtre est à 2,5 m par unité : 0,45 et 0,5 donnent 5,6 et 5 m). Sans ce réglage, valeur par défaut du maître, inconnue ; vu en jeu le 13/11/2026 (quatrième version, PK 2400) : roche gris ardoise, bien plus sombre que le calcaire clair de la reconnaissance : clarté passée de 1,9 à 3,0, teinte réchauffée (les parois du jeu vont de 1,7 à 4,2) ; réglage final du 13/11/2026 : 2,4 et non 3,0, car au soleil (PK 4000 de la vidéo du quatrième essai) la roche est déjà beige clair ; c'est à l'ombre, sous le ciel bleu du matin, qu'elle vire à l'ardoise ; vu en jeu le 13/11/2026 au soir (sixième version, PK 680, 880, 3960) : au soleil la roche sort beige-ocre en grandes dalles lisses, à l'ombre gris ardoise, avec des dessus brun sombre, là où la reconnaissance montre un calcaire blanc-gris finement lité et fracturé. Réglages du 14/11/2026 : clarté 3,0 et saturation 0,15 (la texture du jeu est brun clair, clarté linéaire 0,19 : 3,0 la porte vers 0,6, l'albédo d'un calcaire blanc), teinte presque neutre, variation de couleur éclaircie (0,56 par défaut chez le parent : des plages sombres), motif resserré de 5 m à 3 m environ (bancs plus fins), et couche de terre brune posée sur les faces tournées vers le haut ramenée de 1,1 à 0,25 (Mat3_AdditionalBlendFromTop_Amount) ; voile sombre du parent (ColorMult VPW, 0,43) ramené à 0,85 ; test de la septième version (14/11/2026) : teinte enfin proche du calcaire, mais « blanc pur, comme de la neige » au soleil (PK 3480) et « gris bleuté » à l'ombre (PK 1640, 2120, 3880, 4440) : clarté 3,0 -> 2,5, saturation 0,15 -> 0,30 et teinte réchauffée, pour un gris-ocre qui ne prenne pas le bleu du ciel ; test de la onzième version (14/11/2026, relevé data/reference/releve_essai_14_11_v11) : parois, blocs et murs « gris bleuté » à l'ombre au lieu du calcaire beige ; teinte réchauffée et un peu plus saturée pour ne plus prendre le bleu du ciel ; cycle 4 de La Sainte Baume (22/11/2026) : essai de la v3, roche beige-ocre au soleil (PK 800, 8 700) ; les photos du massif (Bertagne, Roque Forcade, Jouc de l'Aigle, Collines Blanches) montrent un calcaire gris clair à peine chaud : clarté 2,4 -> 2,55, saturation 0,45 -> 0,32, teinte (1 ; 0,94 ; 0,82) -> (1 ; 0,975 ; 0,93)",
    "vecteurs": {
     "Mat1_AlbedoControls": [
-     2.4,
-     0.45,
+     2.55,
+     0.34,
      1.0,
      0.0
     ],
     "Mat2_AlbedoControls": [
-     2.4,
-     0.45,
+     2.55,
+     0.34,
      1.0,
      0.0
     ],
     "Mat1_TintMult": [
      1.0,
-     0.94,
-     0.82,
+     0.955,
+     0.875,
      1.0
     ],
     "Mat2_TintMult": [
      1.0,
-     0.94,
-     0.82,
+     0.955,
+     0.875,
      1.0
     ],
     "Mat1_ColorVariationTintMult": [
@@ -248,7 +248,9 @@
     "Mat1_UVTiling": 0.8,
     "Mat2_UVTiling": 0.9,
     "Mat3_AdditionalBlendFromTop_Amount": 0.25
-   }
+   },
+   "pourquoi_cycle5": "Essai de la v4 (23/11/2026) : roche du bord de route beige-ocre au soleil (PK 1,3), là où Street View montre un calcaire gris clair à peine chaud. Saturation 0,32 -> 0,22, teinte (1 ; 0,975 ; 0,93) -> (0,99 ; 0,975 ; 0,95) ; pas plus neutre : à 0,15 et teinte neutre, la roche virait au gris bleuté à l'ombre (essais du 14/11/2026).",
+   "pourquoi_cycle6": "Essai de la v5 (23/11/2026, PK 5,6-5,8) : roche du bord de route gris bleuté, là où Street View (PK 5 700 gauche, 5 800 gauche) montre un calcaire crème à reflets ocre. Saturation 0,22 -> 0,34, teinte (0,99 ; 0,975 ; 0,95) -> (1 ; 0,955 ; 0,875)."
   },
   "MI_GC_Beton": {
    "pourquoi": "parapets et tabliers de béton vus gris sombre en jeu (teinte de Bollène à 0,66) ; le béton réel est beige clair ; relevé du sixième essai (13/11/2026 au soir) : parapets de béton « gris strié », trop sombres, au lieu d'un béton blanc cassé. Lu dans le jeu le 14/11/2026 : le parent (MI_MonBolConcreteWallsA) pose un voile sombre à 0,30 (ColorMult VPW), en traînées. Réglages du 14/11/2026 : voile ramené à 0,8, clarté 1,45 -> 1,7",

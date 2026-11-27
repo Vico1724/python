@@ -70,14 +70,18 @@ VERSIONS = {   # (bandes (distance max à l'axe, pas)), (px texture près / moye
     # cycle 3 de La Sainte Baume (captures du 20/11/2026 : falaises lointaines en traînées, relief grossier) : 4 m jusqu'à
     # 400 m, 8 m jusqu'à 2 km, 16 m jusqu'à 4,5 km (Grand Caunet : 5, 10, puis 20 m jusqu'à 4 km) ; pas multiples les uns
     # des autres (grilles imbriquées)
-    "complet": ([(400, 4), (2000, 8), (4500, 16), (10000, 48), (20000, 96), (R_MAX, 192)], (1024, 1024, 512)),
+    # cycle 6 (essai de la v5 : « sur les reliefs éloignés, la qualité doit être vraiment beaucoup augmentée » ; contours
+    # de falaise en dents de 8 à 16 m) : 4 m jusqu'à 2 km, 8 m jusqu'à 4,5 km
+    "complet": ([(2000, 4), (4500, 8), (10000, 48), (20000, 96), (R_MAX, 192)], (1024, 1024, 512)),
     "apercu": ([(400, 16), (1200, 40), (4000, 80), (10000, 200), (20000, 400), (R_MAX, 800)], (256, 128, 64)),
 }
 # Vu en jeu le 13/11/2026 (quatrième version) : « les reliefs moyennement lointains font tas de sable avec une photo
 # de dessus ». La surface passait à hauteur de cime dès 140 à 220 m de l'axe : une nappe lisse d'où ne sortaient que
 # quelques cimes. Elle reste désormais au niveau du SOL jusqu'à 450 m, où des arbres et des buissons entiers sont
 # plantés à la densité du relevé laser (16_paquet_unreal.py, ARBRES_LOIN), et ne monte à hauteur de cime qu'ensuite.
-CANOPEE = (450.0, 650.0)   # m : introduction de la hauteur de végétation
+# Cycle 4 de La Sainte Baume (22/11/2026) : les arbres 3D vont jusqu'à 4,3 km, frange jusqu'à 4,5 km (ARBRES_LOIN de
+# 16_paquet_unreal.py) ; la surface reste au sol jusque-là, sinon ils seraient posés sur la nappe de cimes.
+CANOPEE = (4300.0, 4500.0)   # m : introduction de la hauteur de végétation (450 à 650 m jusqu'au cycle 3)
 # Falaises : le pas de 5, 10 puis 20 m écrase les barres rocheuses en talus. Jusqu'à 4 km de l'axe, là où la pente du
 # RGE ALTI à 5 m dépasse RAIDE_DEG, des points sont ajoutés au demi-pas (2,5 m à moins de 400 m).
 RAIDE_DEG = 30.0
@@ -95,7 +99,7 @@ LIDAR_2M = (4250.0, 4450.0)  # cycle 3 (1950-2150 au Grand Caunet) ; m : passage
 # celle à 10 m), jamais sous RAIDE_PAS_MIN_M (le relevé n'a pas plus fin).
 RAIDE_FORT_DEG = 50.0
 RAIDE_BASE_M = 4.0
-RAIDE_PAS_MIN_M = 2.5
+RAIDE_PAS_MIN_M = 2.0      # cycle 6 : 2 m, le pas du MNT LiDAR HD lointain (2,5 m avant)
 TRES_PRES_M = 600.0        # m de l'axe : en deçà, image des dalles à 50 cm par point
 
 

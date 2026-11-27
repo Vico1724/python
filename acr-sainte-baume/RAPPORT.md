@@ -237,3 +237,327 @@ Noté dans `DECISIONS.md` (37) :
 | 3 | Roche apparue à tort sur une pente boisée, au loin ou près | PK + capture |
 | 4 | Pentes boisées : plus de beige sable | appréciation |
 | 5 | Fluidité | oui / non |
+
+# Cycle 4 : essai de la v3 du 22/11/2026 (roche creuse, parapets, versants)
+
+**Version installée : `sainte_baume_v4`** (23/11/2026, 2 h 48 ; construction v7, 181 min). Les cycles 4 et 5 de `STRATEGIE_RENDU.md` ont été fusionnés, à votre demande. Les versions v1 à v3 restent rangées dans `Z:\acrxs\unreal\dist\`.
+
+Contrôles hors jeu :
+- route physique sans FAIL ;
+- décor bien posé sur la route (décalage 0,0 cm) ;
+- aucune alerte de construction : l'éditeur a posé 1 757 534 instances et 1 025 acteurs, autant que le manifeste ;
+- relecture conforme hors niveau (voir « Limites » plus bas).
+
+## Causes trouvées
+
+Vos captures n'étaient pas exhaustives : j'ai donc cherché des causes générales et corrigé partout, pas seulement aux PK photographiés.
+
+1. **Roche creuse, trous blancs.** Une partie des faces de roche était tournée à l'envers : le jeu ne dessine pas l'envers d'une face, il montre ce qu'il y a derrière.
+   - En cause, le retournement face par face des parois et des talus.
+   - Mesure depuis l'œil du pilote : 13,9 % des pixels de roche vus de dos au PK 2,7 et 8,8 % au PK 8,7.
+2. **Artefacts, traînées sur les parois.** La texture était projetée par sommet, ce qui l'étirait de 3 à 6 fois sur les côtés des blocs.
+3. **Parapets séparés de la route par un fossé.**
+   - 23 parapets étaient posés de 0,4 à 1,5 m en retrait du bord, d'après mon relevé : c'est trop.
+   - Le terrain entre le bord et le parapet suivait le LiDAR, qui y voit une rigole.
+4. **Collines nues ou à lisière géométrique.**
+   - Les arbres 3D s'arrêtaient à 900 m, sans raison de données (prudence sur la fluidité, héritée du Grand Caunet).
+   - Au-delà, l'image lointaine passait du boisé au nu sur un seuil net, et peignait la garrigue en vert gazon.
+5. **Végétation d'automne absente.** Vos photos de la Sainte-Baume montrent des feuillus roux et jaunes dans les chênaies, et la v3 était entièrement verte.
+
+## Ce qui change dans la v4
+
+- **Roche** :
+  - chaque paroi est orientée d'un bloc vers la route, et les talus ne sont plus retournés face par face ;
+  - la texture est posée selon 8 directions verticales et une direction de dessus ;
+  - la matière est plus claire et plus crème (calcaire de la Sainte-Baume) ;
+  - les falaises lointaines ont des cannelures et des coulures verticales.
+- **Parapets** :
+  - reculs ramenés à 0,3 m au plus (relevés d'origine gardés dans `ouvrages_parapets.json`) ;
+  - terrain posé à 3 cm sous le bord de chaussée jusqu'à 0,9 m derrière le parapet.
+- **Arbres 3D jusqu'à 4,3 km** de la route, avec une frange jusqu'à 4,5 km, visibles jusqu'à environ 5 km :
+  - 434 000 arbres sur les versants, dont 222 000 pins et 92 000 feuillus d'automne ;
+  - 638 000 buissons de garrigue jusqu'à 1 km.
+  - La présence suit la hauteur de végétation du LiDAR de façon progressive, sans seuil net.
+- **Automne** : part de feuillus caducs prise pour chaque peuplement de la BD Forêt (85 % dans les chênaies pubescentes, 4 % dans les pinèdes). Elle s'applique aux arbres 3D comme aux images lointaines.
+- **Images lointaines** :
+  - lisières bruitées ;
+  - calcaire nu en gris clair, et non plus en garrigue verte ;
+  - voile bleu-gris au-delà de 3,5 km.
+- **Sol du couloir** : la garrigue passe à l'herbe sèche, au cailloutis et à la litière ; l'herbe verte rase ne reste qu'à l'accotement.
+
+Contrôles hors jeu de la roche, avec le même test sur l'ancien et le nouveau code (`scripts/outils/controle_visibilite_roche.py`, `controle_roche.py`) :
+
+| | v3 | v4 |
+|---|---|---|
+| Pixels de roche vus de dos, PK 2,7 | 13,9 % | 0 % |
+| Pixels de roche vus de dos, PK 8,7 | 8,8 % | 0,01 % |
+| Pixels de roche vus de dos, autres PK testés | | 0 à 0,02 % |
+| Étirement médian de la texture des parois | 3 à 6 sur les côtés | 1,02 |
+| Étirement médian de la texture des talus | 3 à 6 sur les côtés | 1,25 |
+| Faces étirées de plus de 2 fois | | 0 |
+
+## Y a-t-il une trajectoire idéale pour l'adhérence ?
+
+Oui, depuis la première version :
+- la route physique porte une trajectoire de courbure minimale, calculée jusqu'à 1,2 m du bord (`09_export_stage_ir.py`) ;
+- l'adhérence est pleine sur la trajectoire (1,0) et baisse à 0,92 en dehors ;
+- la trace de gomme va de 0,5 en ligne droite à 1,0 dans les épingles ;
+- des gravillons sont poussés hors de la trajectoire.
+
+Pour la sentir, choisissez **« Adhérence de départ : Optimale »** dans le menu.
+
+## Limites
+
+- **Le niveau cuit n'a pas pu être relu.** L'outil de relecture (`acr-ref`) ne sait plus écrire en JSON un niveau de 1,76 million d'instances : il manque de mémoire, avec une chaîne .NET limitée à 1 Go. Le reste de la relecture est conforme : matières, réglages du jeu, masques de sol, couleurs de sommet.
+  - Les nombres d'objets viennent du rapport de l'éditeur, qui a posé le niveau juste avant la cuisson.
+  - Les distances de disparition des arbres n'ont donc pas été relues après la cuisson.
+  - Si des arbres lointains ne s'effacent pas, ou disparaissent trop tôt, dites-le moi.
+- **Rendu** : je n'ai vu les matières du jeu qu'en jeu, jamais hors jeu. La teinte de la roche et l'automne restent à juger chez vous.
+- **Fluidité** : il y a 1,76 million d'objets de décor contre 1,04 million en v3. Vous avez dit que la fluidité n'était pas un problème, mais un chiffre m'aiderait.
+
+## À regarder à l'essai de la v4
+
+| # | À regarder | Réponse attendue |
+|---|---|---|
+| 1 | Roche du bord de route et des talus : plus de trous blancs, de roche « creuse » ni de traînées | oui / non + PK + capture |
+| 2 | Teinte de la roche : calcaire clair, plus proche de vos photos | appréciation |
+| 3 | Parapets collés à la chaussée, sans fossé | oui / non + PK |
+| 4 | Versants lointains : boisés jusqu'au loin, lisières naturelles, plus de collines nues à tort | appréciation + capture |
+| 5 | Feuillus d'automne : taches rousses et jaunes crédibles, ni trop ni trop peu | appréciation |
+| 6 | Voile au loin : profondeur sans brouillard excessif | appréciation |
+| 7 | Arbres lointains qui apparaissent ou disparaissent brusquement | PK + capture |
+| 8 | Trajectoire idéale sensible avec « Adhérence de départ : Optimale » | oui / non |
+| 9 | Fluidité (images par seconde si possible) | chiffre ou appréciation |
+
+Une vidéo embarquée de l'essai, même courte, m'aiderait autant que des captures : elle montre tout le parcours.
+
+# Cycle 5 : essai de la v4 du 23/11/2026 (versants tachetés, roche en feuilles, garrigue, parapets)
+
+**Version installée : `sainte_baume_v5`** (23/11/2026, 23 h 37 ; construction v8, 171 min). Les versions v1 à v4 restent rangées dans `Z:\acrxs\unreal\dist\`.
+
+Contrôles hors jeu :
+- route physique sans FAIL ;
+- décor posé sur la route au même endroit (décalage 0,0 cm) ;
+- 0 alerte de construction : 3 421 484 instances et 958 acteurs posés, autant que le manifeste ;
+- relecture conforme hors niveau.
+
+## Street View dans les 4 directions ?
+
+Avant ce cycle, non : il n'y avait qu'une vue vers l'avant tous les 100 m. Depuis ce cycle, oui : avant, arrière, gauche et droite tous les 100 m, soit 761 vues et 68 planches. Ce sont des références de comparaison seulement, jamais des textures. Il n'y a pas de vue là où Google n'est pas passé.
+
+## Causes trouvées (vidéo, captures et annotations en bleu)
+
+1. **Couleurs tachetées sur les versants**, trois causes :
+   - l'automne de la v4 peignait des points orange sur la moitié du massif ;
+   - la végétation lointaine sortait gris-bleu en jeu (couleur médiane 95, 97, 77), contre un vert-jaune franc sur Street View (103, 112, 69) ;
+   - les arbres 3D lointains, presque noirs, faisaient des pois réguliers.
+2. **Roche grossière, impression de vide** :
+   - derrière chaque arête de banc, le dessus redescendait jusqu'au terrain ; chaque arête était une lame mince devant un creux noir ;
+   - les décrochements et les joints creusaient des fentes d'ombre.
+3. **Arêtes rocheuses géométriques** : la roche était choisie face par face. Une face raide isolée devenait un triangle gris posé sur la pente, aussi bien sur les talus que sur les falaises lointaines.
+4. **Garrigue en buissons ponctuels sur une photo** :
+   - les buissons ne commençaient qu'à 135 m de la route, avec un pas de 3,2 m ;
+   - près de la route, il n'y avait donc que l'image du sol.
+5. **Bug de terrain entre route et parapet** : entre le trou de la route (0,5 m au-delà du bord) et la grille du terrain, de longs triangles en dents de scie remontaient devant le pied des murs.
+6. **Roche trop beige** : Street View montre un calcaire presque blanc (PK 1,3, à gauche).
+
+## Ce qui change dans la v5
+
+- **Plus d'automne** : ni points orange, ni érables jaunes.
+- **Versants** :
+  - image lointaine plus verte et plus jaune, sans gris-bleu ;
+  - voile au loin plus léger (à partir de 4,5 km, 45 % au plus, moins bleu) ;
+  - au-delà de 1,25 km, les arbres 3D ne restent que dans les vrais bois, et la garrigue y est rendue par l'image.
+  - 45 % de pins au lieu de 65 %.
+- **Tapis de garrigue** :
+  - 2,42 millions de buissons dès 12 m de la route, tous les 1,7 m jusqu'à 500 m puis tous les 2,6 m jusqu'à 1 km ;
+  - au moins 0,9 à 1,5 m de haut, là où le LiDAR voit de la végétation basse ;
+  - pas sur la roche nue, le bâti ni les murs.
+  - En v4, il y en avait 638 000, à partir de 135 m.
+- **Roche** :
+  - seules les plaques d'un seul tenant sont habillées : 30 m² au moins sur les talus, 400 m² au moins pour les falaises lointaines ;
+  - 23 306 faces isolées des talus sont rendues au terrain ;
+  - les faces de falaise passent de 379 779 à 209 498 ;
+  - le dessus des bancs reste plein jusqu'au talus, sans creux derrière les arêtes ;
+  - décrochements et joints réduits ;
+  - matière moins saturée et plus blanche.
+- **Parapets** : environ 8 600 points plats ajoutés au terrain le long des murs, entre le bord de la chaussée et l'arrière du mur.
+
+Contrôle de la roche vue depuis l'œil du pilote, aux PK 1,3 ; 1,25 ; 0,4 ; 2,7 et 8,7 : de 0 à 0,04 % des pixels de roche sont vus de dos.
+
+## Limites
+
+- Je n'ai pas vu le rendu en jeu : la teinte des versants et l'épaisseur du tapis de garrigue restent à juger chez vous.
+- Le nombre d'objets de décor double (3,42 millions contre 1,76 million). Si la fluidité baisse trop, je peux espacer le tapis entre 500 m et 1 km.
+- Pistes pas encore traitées : fond de vallée un peu flou, sol du couloir qui fait encore « pelouse » par endroits, trous sombres sur certains rochers lointains.
+- Le niveau cuit est toujours trop gros pour être relu en JSON. Les nombres viennent du rapport de l'éditeur.
+
+## À regarder à l'essai de la v5
+
+| # | À regarder | Réponse attendue |
+|---|---|---|
+| 1 | Jonction route-parapet : plus de terrain qui remonte en dents de scie devant le mur | oui / non + PK |
+| 2 | Couleur des versants : plus de taches orange ni de pois sombres, vert crédible | appréciation + capture |
+| 3 | Garrigue : tapis végétal continu et épais, plus de buissons isolés sur une photo | appréciation + capture |
+| 4 | Roche : plus de lames creuses ni de triangles gris, arêtes naturelles, calcaire clair | oui / non + PK + capture |
+| 5 | Collines : plus de cassure nette de la végétation | appréciation |
+| 6 | Fluidité (images par seconde si possible) | chiffre ou appréciation |
+
+Comme pour la v4, une vidéo de l'essai avec vos annotations sur les captures est ce qui m'aide le plus.
+
+# Cycle 6 : essai de la v5 du 23/11/2026 (végétation des reliefs, raccords, parois en escalier, parapets du départ)
+
+**Version installée : `sainte_baume_v6`** (24/11/2026, 4 h 42 ; construction v9, 215 min). Les versions v1 à v5 restent rangées dans `Z:\acrxs\unreal\dist\`.
+
+Contrôles hors jeu :
+- route physique sans FAIL ;
+- décor posé sur la route au même endroit (décalage 0,0 cm) ;
+- 0 alerte de construction : 10 387 438 instances et 969 acteurs posés, autant que le manifeste ;
+- relecture conforme hors niveau ;
+- paquet de 6,6 Go (4,6 Go pour la v5).
+
+## Causes trouvées (captures de `test2`, vidéos, Street View)
+
+1. **Garrigue en pois noirs, même au loin** : les buissons du tapis de la v5 étaient des panneaux plats (Willow, `Billboard_2K_Mat`) que le jeu rend presque noirs. Ils disparaissaient à 1,25 km.
+2. **Reliefs dégarnis** :
+   - au-delà de 650 m, il n'y avait qu'un arbre tous les 10,5 à 14 m ;
+   - les pentes de plus de 40° n'avaient aucune végétation, même boisées.
+3. **Raccords de couleur sur les pentes** : l'image lointaine basculait d'un coup entre la photo du sol clair et le vert de pinède. D'où des plaques à bord net et un aspect « photo collée ».
+4. **Coulures blanches** : la teinte calcaire des falaises était posée aussi sur des pentes raides boisées.
+5. **Relief lointain grossier** : grille de 8 à 16 m, contours de falaise en dents de scie.
+6. **Parois en escalier** :
+   - chaque banc était un front vertical surmonté d'un replat ;
+   - Street View (PK 5,7, à gauche) montre un talus de calcaire crème en lits fins, penché de 60 à 75°.
+7. **Parapets du départ** :
+   - pointes de terrain au pied du mur de pierre (PK 262-322), où il n'y avait de point plat que tous les 1 m ;
+   - le mur de béton du départ et les murs d'entrée de pont n'étaient pas aplanis ;
+   - le parapet du PK 32,6 commençait 0,3 m en retrait du mur du départ.
+
+## Ce qui change dans la v6
+
+- **Tapis végétal en 3D jusqu'à 4,5 km** : 9,19 millions de touffes (2,42 millions en v5, jusqu'à 1 km).
+  - Ce sont de vrais arbustes (Boxthorn) aplatis en touffes, éclairés comme les arbres et jointifs.
+  - Pas de 1,6 m près de la route, jusqu'à 4,8 m vers 4,5 km. Visibles jusqu'à 6 km.
+  - Répartition : 6,09 millions de garrigue, 2,67 millions de sous-étage des bois, 0,44 million de touffes basses clairsemées sur les zones que le LiDAR voit nues.
+  - Rien sur la roche nue ni sur les pentes rocheuses : 0,65 million de places écartées.
+  - Les buissons relevés du couloir sont eux aussi des Boxthorn aplatis.
+- **Bois fermés** : 515 000 arbres de versant (pas de 6,5 à 9,5 m), gardés sur les pentes raides boisées et visibles jusqu'à 6 km.
+- **Sol sous la végétation unifié** :
+  - partout où le LiDAR voit de la végétation, le sol des images lointaines prend une seule teinte de sous-bois olive. Il est bruité, sans seuil net, et il n'y a plus de photo du sol dessous ;
+  - dans le couloir, 86 % de la carte du sol vire au même sous-bois au-delà de 12 à 22 m de la route ;
+  - plus de teinte calcaire sur les pentes raides boisées.
+- **Relief lointain** : 13,4 millions de triangles (4,85 millions en v5).
+  - Le pas est de 4 m jusqu'à 2 km, puis de 8 m jusqu'à 4,5 km.
+  - Sur les versants raides, le pas descend jusqu'à 2 m.
+  - Le raccord avec le terrain du couloir est exact au millimètre.
+- **Parois du bord de route** :
+  - 131 parois sur 10,4 km, pour 12,6 millions de triangles ;
+  - lits fins de 12 à 30 cm, front penché en arrière de 58 à 80°, petits décrochements ;
+  - calcaire crème au lieu du gris bleuté.
+- **Parapets** :
+  - environ 90 000 points plats tous les 25 cm, sur 5 rangs entre le bord de route et l'arrière du mur ;
+  - les murs du départ et des ponts sont compris ;
+  - le parapet du PK 32,6 part du bord de route, sans décrochement avec le mur du départ ;
+  - sur l'aperçu hors jeu, les pointes du PK 265 ont disparu.
+
+## Limites
+
+- Je n'ai pas vu le rendu en jeu. La densité du tapis et la teinte du sous-bois restent à juger chez toi.
+- **Charge** : trois fois plus d'objets qu'en v5 (10,4 millions contre 3,4), et un relief lointain presque trois fois plus fin.
+  - Si la fluidité baisse, voici ce que je peux réduire, dans l'ordre : le pas du tapis au-delà de 2 km, sa portée d'affichage, puis le pas du relief au-delà de 2 km.
+- **Aperçu hors jeu** : une petite tache sombre demeure au PK 290, ainsi que de légères bosses au pied du mur du départ (PK 25).
+- Le niveau cuit est toujours trop gros pour être relu en JSON. Les nombres viennent du rapport de l'éditeur.
+
+## À regarder à l'essai de la v6
+
+| # | À regarder | Réponse attendue |
+|---|---|---|
+| 1 | Reliefs éloignés : couverts de végétation, sans pois noirs ni « photo collée » | appréciation + capture |
+| 2 | Garrigue : tapis continu, de près comme à plusieurs km | appréciation + capture |
+| 3 | Raccords de couleur sur les pentes : plus de plaques à bord net | oui / non + capture |
+| 4 | Parois du bord de route : lits fins penchés, plus d'escalier | appréciation + PK |
+| 5 | Départ : bord de route et pied des parapets propres (PK 0 à 350) | oui / non + PK |
+| 6 | Finesse du relief lointain (contours des crêtes et falaises) | appréciation |
+| 7 | Fluidité, et temps de chargement de la spéciale | chiffre ou appréciation |
+
+# Cycle 7 : essai de la v6 du 25/11/2026 (fluidité, plantes qui disparaissent de près)
+
+**Version installée : `sainte_baume_v7`** (25/11/2026, 4 h 10 ; seul le décor a été reconstruit, en 195 min). La route (gomme du Grand Caunet), la table du menu et l'essai sur Munster ne changent pas. L'essai Munster reprend le même décor, il profite donc aussi des corrections.
+
+Consigne : plus de fluidité, sans rien perdre en végétation. **Aucune plante n'est retirée ni déplacée** : 10 387 438 instances, exactement comme en v6.
+
+## Causes trouvées
+
+1. **Plantes qui disparaissent quand on s'en approche.**
+   - Dans le jeu, les feuillages des pins d'Alep, des érables, des oliviers et des Boxthorn (le tapis et les buissons) ont un fondu près de la caméra : ils s'effacent entre 6 m et 2 m de l'objectif.
+   - Les pins noirs, les cyprès et les herbes ne l'ont pas : d'où « certaines » végétations.
+   - Nos plantes au ras de la route s'effaçaient donc au passage.
+   - S'y ajoutait un défaut des boîtes de tri de nos maillages provisoires : elles étaient trop petites de 0,5 à 2 m, car les arbres du jeu ne sont pas centrés sur leur pied. Cela pouvait faire disparaître des arbres au bord de l'écran ou derrière une crête.
+2. **Fluidité.**
+   - En qualité Ultra, le jeu double la distance à laquelle les plantes restent en pleine géométrie. Avec une touffe tous les 1,6 m, environ 9 000 touffes de 3 200 triangles restaient détaillées autour de la voiture, jusqu'à 90 m.
+   - Les plantes formaient quelques blocs géants : un seul pour tous les arbres des versants, et un tous les 2 km pour le tapis. Le jeu ne pouvait donc rien écarter de ce qui est hors du champ ou caché derrière le relief.
+   - Les parois (12,6 millions de triangles) et les falaises lointaines (1,8 million) étaient toujours affichées en pleine définition, même à plusieurs kilomètres.
+
+## Ce qui change dans la v7
+
+- **Feuillage proche** : variantes des feuillages du jeu qui ne s'effacent que si la caméra est dans la plante (de 80 à 30 cm). Elles sont posées sur toutes nos plantes concernées : 22 feuillages, 145 groupes.
+- **Boîtes de tri** : les vraies dimensions des 56 maillages de végétation du jeu.
+- **Découpage** : 2 420 blocs de 500 m à 4 km, avec au moins 1 500 plantes par bloc en moyenne. Avant, il y en avait environ 150, dont certains couvraient toute la spéciale.
+- **Tapis** : la version simplifiée du jeu, celle qu'on voit déjà au loin, prend le relais vers 45 m au lieu de 90 m. Les buissons du bord de route et les arbres gardent les distances du jeu.
+- **Parois et falaises** : quatre niveaux de détail (100 %, 50 %, 25 % et 10 % des triangles). Une paroi de 100 m reste entière jusqu'à environ 240 m.
+
+## Limites
+
+- Je n'ai pas pu mesurer le gain en images par seconde : seul ton essai le dira.
+- Le tapis passe à sa version simplifiée deux fois plus près. Entre 45 et 90 m, les touffes peuvent paraître un peu plus plates.
+- Le paquet du décor grossit (8,3 Go contre 6,6), à cause des niveaux de détail des parois. Le chargement peut être un peu plus long.
+- Si la fluidité reste insuffisante, d'autres pistes existent, toujours sans retirer de plantes :
+  - des niveaux de détail pour le relief lointain (13,4 millions de triangles), avec un soin particulier aux raccords entre dalles ;
+  - des ombres d'arbres limitées aux abords de la route.
+- **Retour à la v6**, si besoin : jeu fermé, remettre dans `~mods` les trois fichiers `zz_gc_saintebaume_P.*` de `Z:\acrxs\unreal\dist\sainte_baume_v6_gomme_gc`.
+
+## À regarder à l'essai de la v7
+
+| # | À regarder | Réponse attendue |
+|---|---|---|
+| 1 | Fluidité par rapport à la v6, au même endroit (images par seconde si possible) | chiffre ou appréciation |
+| 2 | Plantes au bord de la route : restent-elles visibles quand on passe à côté ? | oui / non + PK |
+| 3 | Tapis de garrigue entre 40 et 100 m : toujours aussi dense et naturel ? | appréciation + capture |
+| 4 | Arbres ou touffes qui « sautent » (apparaissent ou changent d'un coup) | PK + capture |
+| 5 | Parois et falaises vues de loin : pas de trous ni de formes cassées | oui / non + capture |
+| 6 | Temps de chargement de la spéciale | appréciation |
+
+# Cycle 8 : végétation qui change en s'approchant (captures du 25/11/2026, 20 h 17)
+
+**Version installée : `sainte_baume_v8`** (26/11/2026, 0 h 45). Seul le décor change : la route, la table du menu et l'essai Munster sont les mêmes.
+
+## Ce que montrent les captures
+
+En roulant vers le mur du virage du départ :
+- à 21 km/h, le versant paraît couvert d'un tapis vert continu de buissons ronds ;
+- à 12 puis 5 km/h, on voit des touffes basses et séparées, sur du sol nu.
+
+## Cause
+
+Au cycle 6, j'avais **aplati** les touffes du tapis et les buissons du bord de route : par exemple, un arbuste de 3,9 × 3,5 m était ramené à 2,2 × 1 m.
+- De près, le jeu les dessine bien aplaties.
+- De loin, il les remplace par son « imposteur », une image du buisson. Cette image suppose une mise à l'échelle uniforme : elle redessinait des buissons ronds et hauts.
+
+La v7 a avancé ce relais de 90 à 45 m pour la fluidité, ce qui l'a rendu bien visible.
+
+## Correction
+
+- **Échelle uniforme** pour toutes les touffes et tous les buissons.
+- **Garrigue** : l'arbuste du jeu naturellement large et bas (Boxthorn03, 8,2 × 4,2 m), réduit sans déformation. Une touffe proche fait 2,2 m de large et 1,1 m de haut.
+- **Touffes hautes** : les arbustes ronds.
+- **Même nombre de plantes**, aux mêmes places. L'imposteur a maintenant la même forme que la touffe : le relais ne doit plus se voir.
+- **Imposteur un peu plus tôt** pour garder la fluidité (le Boxthorn03 est plus détaillé de près) : vers 35 à 50 m pour le tapis, un peu plus loin pour les buissons du bord de route.
+
+## À regarder à l'essai de la v8
+
+| # | À regarder | Réponse attendue |
+|---|---|---|
+| 1 | Même trajet que les captures de 20 h 17 : le versant garde-t-il le même aspect en s'approchant ? | oui / non + captures |
+| 2 | Densité de la garrigue de près (sol nu visible entre les touffes ?) | appréciation + capture |
+| 3 | Fluidité par rapport à la v7 | appréciation |
+| 4 | Plantes du bord de route : visibles au passage, sans changer de forme | oui / non + PK |

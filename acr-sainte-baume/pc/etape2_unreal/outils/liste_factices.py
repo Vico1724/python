@@ -193,7 +193,13 @@ def main():
                       "role": "modele_m_simple", "static_switch": v["static_switch"],
                       "parametres_texture": sorted(v["textures"]), "essai": "E1b, E3",
                       "pourquoi": "parent de nos variantes : ses static switch de texture sont déjà actifs dans le jeu"})
-    liste += [{"objet": c, "type": "StaticMesh", "essai": "E2, E4"} for c in maillages]
+    # cycle 7 (25/11/2026, releves/vegetation_du_jeu.json, outils/relever_vegetation_jeu.py) : vraies bornes (les arbres
+    # de SpeedTree ne sont pas centrés sur leur pied) et emplacements de matériau du jeu, pour que nos composants
+    # d'instances gardent le feuillage « sans fondu près de la caméra » posé sur l'emplacement du feuillage
+    veg_jeu = (releve("vegetation_du_jeu.json") or {}).get("maillages", {})
+    liste += [{"objet": c, "type": "StaticMesh", "essai": "E2, E4",
+               **({"bornes_cm": veg_jeu[c]["bornes_cm"], "emplacements_de_materiau": veg_jeu[c]["emplacements"]}
+                  if c in veg_jeu else {})} for c in maillages]
     deja = {x["objet"] for x in liste}
     liste += [{"objet": c, "type": "StaticMesh", "essai": "maillages du jeu posés tels quels", **({"bornes_cm": b} if b else {})}
               for c, b in MAILLAGES_POSES.items() if c not in deja]
@@ -254,6 +260,23 @@ def main():
                    "static_switch": {}, "essai": "variante « feux éteints » du jeu posée telle quelle sur nos véhicules "
                                                  "(scripts/16_paquet_unreal.py, materiaux_de_remplacement)"}
                   for o in eteints if o not in deja]
+    # feuillages SpeedTree à fondu près de la caméra (cycle 7) : le maître M_SpeedTree (factice portant les deux nombres
+    # du fondu) et les variantes du jeu de l'emplacement du feuillage du niveau de détail 0 des maillages utilisés.
+    # Nos variantes « _Proche » en héritent et ne règlent que le fondu (construire_niveau.py, FONDU_PROCHE_CM).
+    fondus = sorted({veg_jeu[c]["materiaux"][i] for c in maillages if c in veg_jeu for i in veg_jeu[c]["fondu_camera"]
+                     if veg_jeu[c]["materiaux"][i] and not veg_jeu[c]["materiaux"][i].endswith("Transition")})
+    if fondus:
+        deja = {x["objet"] for x in liste}
+        maitre_st = "/Game/Materials/General/Masters/M_SpeedTree"
+        if maitre_st not in deja:
+            liste.append({"objet": maitre_st, "type": "Material", "parametres_texture": [],
+                          "parametres_scalaires": ["Camera Fade End", "Camera Fade Start"], "parametres_vecteur": [],
+                          "static_switch": {"CameraFadeEnable": False},
+                          "essai": "maître des arbres et arbustes SpeedTree du jeu (fondu près de la caméra, cycle 7)"})
+        liste += [{"objet": o, "type": "MaterialInstanceConstant", "parent": maitre_st, "role": "feuillage_du_jeu",
+                   "static_switch": {"CameraFadeEnable": True},
+                   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"}
+                  for o in fondus if o not in deja]
     for o in BLUEPRINTS:
         a = (acteurs or {}).get(o)
         x = {"objet": o, "type": "Blueprint", "parent": a["classe_native"] if a else None, "essai": "E2"}
