@@ -11,7 +11,7 @@
 | Fichier de correspondance (`Z:\acrxs\mappings\acr_<build>.usmap`) | Il décrit les structures du jeu pour une version donnée. | Il le refait avec `acr-mappings` (le jeu démarre, puis se ferme), puis le contrôle. |
 | Caches d'extraction (`Z:\acrxs\construction\legacy-*`) | `Test-VanillaStamp` d'ACR Extra Stages les croit valables quelle que soit la version. Laissés en place, ils feraient construire les routes avec les paquets de Hafren de l'ancienne version. | Il les met de côté. |
 | Décors cuits (`zz_gc_*`) | Ils ne contiennent que nos paquets. Ils renvoient seulement à environ 200 éléments du jeu (factices, matières, plaques). | Il les reprend tels quels, après avoir vérifié que ces éléments existent toujours. |
-| Mod BioBio (registre `pakchunk99-SandoRegistry_2_P`) | Il remplace 6 tables du menu. Il fournit aussi les **lignes modèles** de notre lieu « Sainte Baume Rallye » (`rallye_grand_caunet.json`, docs/19 du Grand Caunet). | Le kit le met de côté. Il faut ensuite décider quoi en faire (§ 4.2). |
+| Mod BioBio (registre `pakchunk99-SandoRegistry_2_P`) | Il remplace 6 tables du menu. Notre table part de la sienne, pour garder BioBio au menu. | Le kit le met de côté. Sans registre à jour, la table part des lignes modèles du jeu (§ 4.2). |
 | Mesures d'adhérence et de retour de force (docs/24) | La maniabilité change « sur toutes les surfaces ». | Rien : elles sont à refaire au pilote (§ 5). |
 
 Depuis le 27/11/2026, `4_construire.ps1`, `5_installer.ps1`, `6_table_asphalte.ps1` et `greffe_munster.ps1` **refusent de tourner** si le jeu installé n'est pas dans la version visée par la chaîne (`$script:BuildJeu` de `pc\scripts\commun.ps1`). Une construction lancée par mégarde après une mise à jour s'arrête donc avec un message qui renvoie ici. `$env:ACR_IGNORER_VERSION = '1'` passe outre.
@@ -23,7 +23,7 @@ Les scripts sont dans `C:\Users\Clement\Desktop\Projet_grand_caunet\projets\pyth
 1. **Avant la mise à jour**, jeu fermé : `avant_mise_a_jour.ps1` (§ 3).
 2. **Mise à jour par Steam**, puis un premier lancement du jeu sans mods : la Suède doit apparaître au menu. Quitter le jeu.
 3. **Diagnostic** : `apres_mise_a_jour.ps1`, qui écrit `Z:\acrxs\versions_jeu\<nouvelle>\RAPPORT.md` (§ 4).
-4. **Décisions** : les points ⛔ du rapport, et BioBio (§ 4.2).
+4. **Décisions** : les points ⛔ du rapport, et si BioBio revient au menu (§ 4.2).
 5. **Bascule de la chaîne** : `basculer_version.ps1` pour voir les changements, puis `-Appliquer`, puis commit.
 6. **Reconstruction** : `reconstruire_speciales.ps1`, puis `-Installer`.
 7. **Essai en jeu**, puis nouvelles mesures au pilote (§ 5).
@@ -82,13 +82,13 @@ Le rapport, `RAPPORT.md`, donne un verdict par sujet : ✅ rien à faire, 🔧 �
 | Éléments du jeu cités par nos décors retirés | Ces objets manqueraient dans le décor : les remplacer dans les projets, puis recuire (`chaine_decor.ps1`). |
 | Munster sans ses 512 cellules, ou cellules de `hote_munster.toml` absentes | Relever à nouveau l'hôte (`acr-grand-caunet/docs/21` § 21.11) avant de refaire la greffe. |
 
-### 4.2 BioBio : la décision à prendre
+### 4.2 BioBio
 
-Notre lieu « Sainte Baume Rallye » est une copie du lieu « Chili » de BioBio, et la spéciale du Grand Caunet une copie de la sienne. `6_table_asphalte.ps1` part donc de son registre. Trois cas se présentent.
+Notre table commune remplace en entier celle du registre BioBio. Pour garder BioBio au menu, `6_table_asphalte.ps1` part donc de son registre quand il est installé et fait pour la version du jeu. Sinon, depuis le 27/11/2026, elle part de la table du jeu : le lieu « Sainte Baume Rallye » est alors copié du lieu Alsace, et nos spéciales de la spéciale de Munster (retouche 0012, docs/19 § 19.5 du Grand Caunet). Nos spéciales gardent donc leur menu dans tous les cas. Seul BioBio en dépend :
 
-1. **L'auteur de BioBio publie une version pour la nouvelle version du jeu** : l'installer dans `Paks` comme d'habitude, puis reconstruire. BioBio et nos spéciales reviennent au menu.
-2. **Pas de nouvelle version de BioBio** : la table commune ne peut pas se faire telle quelle, et `reconstruire_speciales.ps1` le dit avant de construire. Il faut alors rendre la table indépendante de BioBio, en prenant pour modèles le lieu Alsace et une spéciale du jeu. Il faut pour cela retoucher `Rally.cs`, et ce n'est pas un simple réglage. La spéciale modèle du jeu a plusieurs variantes, et il faut retirer celles en trop. Un même nom y sert deux fois (« Alsace » pour le lieu et pour la météo), et il faut le remplacer à la bonne place. Ce travail peut se faire et s'essayer dès maintenant sur la 0.6, sans attendre.
-3. **Remettre l'ancien registre BioBio** : c'est refusé. `mods_du_jeu.ps1` refuse de le remettre sur une autre version, et `reconstruire_speciales.ps1` refuse une table qui cache des lignes du jeu (la Suède).
+1. **L'auteur de BioBio publie une version pour la nouvelle version du jeu** : l'installer dans `Paks` comme d'habitude, puis reconstruire. BioBio revient au menu, à côté de nos spéciales.
+2. **Pas de nouvelle version de BioBio** : reconstruire sans lui. Nos spéciales sont au menu, avec la carte et l'image de Munster ; BioBio n'y est pas.
+3. **L'ancien registre BioBio remis par erreur** : `6_table_asphalte.ps1` voit qu'il lui manque des lignes du jeu et le laisse de côté. `mods_du_jeu.ps1` refuse aussi de le remettre sur une autre version.
 
 ### 4.3 Bascule et reconstruction
 
@@ -164,6 +164,7 @@ Le 27/11/2026, sur la 0.6 :
   - greffe Munster : elle reçoit le micro-relief de 3,3 mm, que la version installée (25/11) n'a pas. Physique et officiels changent en conséquence.
 
   Cet essai a trouvé un défaut, corrigé depuis : la greffe était refaite sous le nom « La Sainte Baume ». Le script reprend maintenant le nom et la longueur de la spécification installée, et signale tout changement de ce qui est inscrit au menu.
+- **Table sans BioBio** (`6_table_asphalte.ps1 -ModelesDuJeu`, retouche 0012) : 15 s. La relecture indépendante trouve toutes les lignes du jeu, intactes, plus notre lieu et nos 4 spéciales. Avec le registre BioBio, le nouvel `acr-ref` redonne exactement la table et la route du Grand Caunet d'avant. **Pas encore vue en jeu.**
 
 Ce qui n'a pas pu être essayé sans la vraie mise à jour :
 

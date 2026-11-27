@@ -35,13 +35,20 @@
   la spéciale Hafren South restent celles de la table de départ : Hafren South aller et inverse retrouvent leur pays de
   Galles. Le niveau de la copie (track.level_package) s'ajoute à DT_Levels, que le conteneur livre alors toujours.
 
+  Sans BioBio (27/11/2026, docs/19 § 19.5) : si aucun registre n'est installé, si le registre installé n'a pas toutes
+  les lignes du jeu (fait pour une autre version du jeu, la 0.6 sur la 0.7 par exemple), ou avec -ModelesDuJeu, la table
+  part de celle du jeu et les lignes modèles sont celles du jeu : lieu Alsace et spéciale de Munster (rubrique
+  modeles_du_jeu de rallye_grand_caunet.json, qui remplace les clés template_* ; retouche 0012 de rally-tables). Le lieu
+  de BioBio disparaît alors du menu ; nos spéciales y prennent la carte et l'image de Munster.
+
 .EXAMPLE
   pwsh -ExecutionPolicy Bypass -File pc\scripts\6_table_asphalte.ps1 -LongueurKm 6.738
 #>
 param([string]$Jeu, [string]$Travail, [double]$LongueurKm = 6.738, [string]$Ligne = 'WelesS4HafrenSouthFullForward',
       [string]$Meteo = 'Alsace', [switch]$SansRallye,   # Alsace depuis le build 23 (météo d'été ; MonteCarlo = hiver : docs/18)
       [string]$Rallye = (Join-Path $PSScriptRoot 'rallye_grand_caunet.json'),   # configuration météo de la ligne (Wales d'origine : 4 °C, essai de la 17) ; '' pour la garder
-      [string]$Ajouts, [switch]$SansAjouts)   # dossier des spécifications des spéciales ajoutées (par défaut <Travail>\construction\speciales_ajoutees)
+      [string]$Ajouts, [switch]$SansAjouts,   # dossier des spécifications des spéciales ajoutées (par défaut <Travail>\construction\speciales_ajoutees)
+      [switch]$ModelesDuJeu)   # lignes modèles du jeu (modeles_du_jeu de la configuration) même si un registre BioBio à jour est installé
 . "$PSScriptRoot\commun.ps1"
 $ErrorActionPreference = 'Stop'
 if (-not $Jeu) { $Jeu = $script:JeuParDefaut }
@@ -79,6 +86,11 @@ function Read-Ligne([string]$racineJeu, [string]$sortie) {
 }
 
 Etape "Table de départ"
+# la vue d'origine (refaite par 4_construire.ps1) doit montrer les archives du jeu installé, pas celles d'une ancienne version
+foreach ($u in Get-ChildItem $vanilla -File -Filter '*.utoc') {
+    $j = Join-Path $paks $u.Name
+    if (-not (Test-Path $j) -or (Get-Item $j).Length -ne $u.Length) { Echec "vue d'origine $vanilla périmée ($($u.Name) diffère du jeu) : lancer 4_construire.ps1, qui la refait" }
+}
 # conteneurs présents dans le dossier Paks du jeu et absents de la vue d'origine : des mods installés hors de ~mods
 $origine = @(Get-ChildItem $vanilla -File | ForEach-Object Name)
 $autres = @(Get-ChildItem $paks -File -Filter '*.utoc' | Where-Object { $_.Name -notin $origine })
@@ -90,13 +102,36 @@ foreach ($u in $autres) {
     $rows = Read-Ligne (Join-Path $work 'vue_registre') (Join-Path $work 'vue_registre\table.json')
     if ($rows -and $rows.$Ligne) { $source = $u.BaseName; break }
 }
+$cfgBrute = if (-not $SansRallye) { Get-Content $Rallye -Raw -Encoding utf8 | ConvertFrom-Json } else { $null }
+if ($source) {
+    # un registre fait pour une autre version du jeu cacherait des lignes du jeu (la Suède de la 0.7, par exemple)
+    New-Vue (Join-Path $work 'vue_jeu_seul') @(Get-ChildItem $vanilla -File) | Out-Null
+    $rowsJeu = Read-Ligne (Join-Path $work 'vue_jeu_seul') (Join-Path $work 'vue_jeu_seul\table.json')
+    $absentes = @($rowsJeu.PSObject.Properties.Name | Where-Object { -not $rows.$_ })
+    if ($absentes) { Attention "le mod $source n'a pas $($absentes.Count) ligne(s) du jeu ($(($absentes | Select-Object -First 6) -join ', ')) : fait pour une autre version, il est laissé de côté (son lieu disparaît du menu)"; $source = $null }
+    elseif ($ModelesDuJeu) { Ok "le mod $source est laissé de côté (-ModelesDuJeu) : son lieu disparaît du menu"; $source = $null }
+}
 if ($source) {
     Ok "table livrée par le mod $source : on part d'elle ($(@($rows.PSObject.Properties).Count) lignes)"
 } else {
     $vue = New-Vue (Join-Path $work 'vue_registre') @(Get-ChildItem $vanilla -File)
     $rows = Read-Ligne (Join-Path $work 'vue_registre') (Join-Path $work 'vue_registre\table.json')
-    Ok "aucun mod installé ne livre la table : on part de celle du jeu ($(@($rows.PSObject.Properties).Count) lignes)"
+    Ok "on part de la table du jeu ($(@($rows.PSObject.Properties).Count) lignes)"
+    # lignes modèles du lieu et de la spéciale : celles du jeu (retouche 0012 de rally-tables), à la place de celles de BioBio
+    if ($cfgBrute -and $cfgBrute.location.template -like 'Sando*') {
+        if (-not $cfgBrute.modeles_du_jeu) { Echec "les lignes modèles de $Rallye sont celles de BioBio, absent : ajouter modeles_du_jeu à la configuration (ou -SansRallye)" }
+        $m = $cfgBrute.modeles_du_jeu
+        $cfgBrute.template_tracks = $m.template_tracks
+        foreach ($p in $m.location.PSObject.Properties) { $cfgBrute.location | Add-Member -Force -NotePropertyName $p.Name -NotePropertyValue $p.Value }
+        foreach ($p in $m.track.PSObject.Properties) { $cfgBrute.track | Add-Member -Force -NotePropertyName $p.Name -NotePropertyValue $p.Value }
+        $cfgBrute.PSObject.Properties.Remove('modeles_du_jeu')
+        $Rallye = Join-Path $work 'rallye_modeles_du_jeu.json'
+        $cfgBrute | ConvertTo-Json -Depth 10 | Set-Content $Rallye -Encoding utf8NoBOM
+        Ok "lignes modèles du jeu : lieu $($m.location.template), spéciale $($m.track.template) ($Rallye)"
+    }
 }
+# conteneurs de départ : le jeu, et le registre s'il sert ; les vues de relecture partent des mêmes
+$depart = @(Get-ChildItem $vanilla -File) + @(if ($source) { Get-ChildItem $paks -File -Filter "$source.*" })
 $noms = @($rows.PSObject.Properties.Name)
 $rang = [array]::IndexOf($noms, $Ligne)
 if ($rang -lt 0) { Echec "ligne $Ligne absente de la table de départ" }
@@ -182,10 +217,10 @@ Lancer $retoc @('to-zen', '--version', 'UE5_6', $mod, (Join-Path $dist "$nom.uto
 Etape "Relecture : le jeu, ses mods installés hors de ~mods, et notre conteneur"
 # référence : la même vue sans notre conteneur (les textes et les renvois d'une table ne se lisent pareil que dans des
 # vues complètes ; comparer à la vue réduite de l'étape 1 donnait toutes les lignes pour changées)
-New-Vue (Join-Path $work 'vue_table') @(Get-ChildItem $paks -File) | Out-Null
+New-Vue (Join-Path $work 'vue_table') $depart | Out-Null
 $rows = Read-Ligne (Join-Path $work 'vue_table') (Join-Path $work 'vue_table\table_avant.json')
 $noms = @($rows.PSObject.Properties.Name)
-$tout = @(Get-ChildItem $paks -File) + @(Get-ChildItem $dist -File -Filter "$nom.*")
+$tout = $depart + @(Get-ChildItem $dist -File -Filter "$nom.*")
 New-Vue (Join-Path $work 'vue_table') $tout | Out-Null
 $apres = Read-Ligne (Join-Path $work 'vue_table') (Join-Path $work 'vue_table\table.json')
 $l = $apres.$Ligne
@@ -220,7 +255,7 @@ if (-not $SansRallye) {
     $ecarts = @()
     foreach ($t in @('DT_Tracks', 'DT_TracksLocations', 'DT_TracksLocationsLogos', 'DT_TracksLocationsBackgrounds') + @(if ($ajoutes -or $copie) { 'DT_Levels' }) + @(if ($cfg.sticker) { 'DT_StickersTrackLogos' })) {
         $dossier = if ($t -eq 'DT_Levels') { 'Common' } else { 'TrackSelection' }
-        New-Vue $vt @(Get-ChildItem $paks -File) | Out-Null
+        New-Vue $vt $depart | Out-Null
         $av = Read-Table $t $vt (Join-Path $vt "$t.avant.json")
         New-Vue $vt $tout | Out-Null
         $ap = Read-Table $t $vt (Join-Path $vt "$t.json")

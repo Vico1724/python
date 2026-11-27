@@ -98,16 +98,17 @@ foreach ($k in $decors.Keys) {
     Write-Host "  décor repris : $k ($($decors[$k][0].DirectoryName))"
 }
 Etape "Lignes modèles de la table commune"
-# rally-tables copie le lieu et la spéciale du Grand Caunet de lignes modèles. Celles de rallye_grand_caunet.json sont
-# celles du registre BioBio (docs/19 du Grand Caunet) : sans ce registre dans Paks, la table commune ne peut pas se faire.
+# rally-tables copie le lieu et la spéciale du Grand Caunet de lignes modèles : celles du registre BioBio s'il est installé
+# et fait pour cette version du jeu (docs/19 du Grand Caunet), sinon celles du jeu (lieu Alsace, spéciale de Munster :
+# modeles_du_jeu de rallye_grand_caunet.json, retouche 0012 de acr-ref ; 6_table_asphalte.ps1 choisit lui-même).
 $rallye = Get-Content (Join-Path $script:GrandCaunet 'pc\scripts\rallye_grand_caunet.json') -Raw -Encoding utf8 | ConvertFrom-Json
 $registre = @(Get-ChildItem (Get-Paks) -File -Filter 'pakchunk99-SandoRegistry*.utoc')
-if ($rallye.location.template -like 'Sando*' -and -not $registre) {
-    $msg = "le lieu modèle $($rallye.location.template) vient du registre BioBio, absent de Paks : remettre un registre BioBio fait pour la version $build (LISEZMOI § 4)"
-    if ($Plan) { Attention $msg } else { Echec $msg }
-} elseif ($registre) {
-    $ageRegistre = $registre[0].LastWriteTime
-    Ok "registre BioBio présent : $($registre[0].Name) du $($ageRegistre.ToString('dd/MM/yyyy')) (contrôlé après la construction : la table ne doit cacher aucune ligne du jeu)"
+$avec0012 = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes((Join-Path $script:Travail 'bin\acr-ref\acr-ref.dll'))).Contains('SwapHandle')   # nom de méthode de la retouche 0012
+if (-not $registre) {
+    if (-not $rallye.modeles_du_jeu -or -not $avec0012) { Echec "registre BioBio absent, et pas de lignes modèles du jeu (modeles_du_jeu de rallye_grand_caunet.json, ou acr-ref sans la retouche 0012)" }
+    Ok "registre BioBio absent : la table part des lignes modèles du jeu (lieu $($rallye.modeles_du_jeu.location.template), spéciale $($rallye.modeles_du_jeu.track.template)) ; BioBio n'aura pas de lieu au menu"
+} else {
+    Ok "registre BioBio présent : $($registre[0].Name) du $($registre[0].LastWriteTime.ToString('dd/MM/yyyy')). S'il lui manque des lignes du jeu (autre version), 6_table_asphalte.ps1 le laisse de côté et prend les lignes modèles du jeu"
 }
 if ($Plan) { Ok "plan seulement (-Plan) : rien n'a été lancé"; Stop-Journal; exit 0 }
 

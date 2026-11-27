@@ -57,8 +57,37 @@ Résultat du 17/11 : conforme.
 - **Mode Essai libre seulement**, comme BioBio. Les autres modes (rallye, championnat) demandent des week-ends de rallye (`DT_RallyWeekendCalendarPreset`) propres au lieu. Les week-ends « Rally Wales » du jeu citent toujours notre variante. Ils n'ont pas été modifiés.
 - **Carte et images de la spéciale** : la carte, l'image de la spéciale et l'image du salon sont encore celles d'Hafren Sud (`HafrenSouthTrack`, `HafrenSouthBackground`), comme avant. Faire les nôtres demande d'autres textures (même méthode que le logo).
 - **Plaque de rallye sur la voiture** (`DT_StickersTrackLogos`) : pas de ligne pour notre lieu. Le jeu prend sans doute sa ligne « Default », comme pour BioBio. Une plaque Grand Caunet est possible avec la même méthode.
-- **Le registre de BioBio** : nos tables partent des siennes. S'il est mis à jour ou retiré, il faut refaire le build. Sans lui, `6_table_asphalte.ps1 -SansRallye` revient à l'ancien classement, faute de lignes modèles.
+- **Le registre de BioBio** : nos tables partent des siennes. S'il est mis à jour ou retiré, il faut refaire le build. Depuis le 27/11/2026, sans lui, la table part des lignes modèles du jeu (§ 19.5).
 - **À voir à l'essai** :
   - le menu Essai libre doit montrer un lieu « Sainte Baume Rallye » avec drapeau français, logo et fond, et la spéciale « Le Grand Caunet » dedans ;
   - le pays de Galles ne doit plus proposer que Hafren Sud inverse ;
   - le drapeau du chronomètre doit être français.
+
+## 19.5 Sans BioBio : les lignes modèles du jeu (27/11/2026)
+
+La 0.7 du jeu (19/11/2026) ajoute la Suède aux tables du menu. Un registre BioBio fait pour la 0.6 cacherait ces nouveautés, et notre table, partie de lui, aussi. Pour ne plus dépendre de lui, `6_table_asphalte.ps1` sait partir de la table du jeu et des lignes modèles du jeu lui-même : le lieu **Alsace** et la spéciale **Munster**. Elles sont décrites dans la rubrique `modeles_du_jeu` de `pc\scripts\rallye_grand_caunet.json`, qui remplace les clés `template_*`.
+
+**Quand** : le script les prend dans trois cas :
+
+- aucun registre n'est installé ;
+- le registre installé n'a pas toutes les lignes de `DT_TracksVariants` du jeu (il est fait pour une autre version) ;
+- `-ModelesDuJeu` est donné.
+
+Sinon, rien ne change : avec le registre BioBio de la 0.6, la table construite avec la nouvelle version d'`acr-ref` est identique, empreinte par empreinte, à celle d'avant.
+
+**Retouche 0012** (`pc\patches\0012-rallye-modeles-du-jeu.patch`, `rally-tables`). Les lignes du jeu ont deux particularités que celles de BioBio n'avaient pas :
+
+- la spéciale Munster nomme « Alsace » à la fois son lieu et sa distribution de météo. Le lieu et la météo sont donc remplacés par table (`TracksLocations`, `WeatherTypesDistributions`) : l'outil ne cherche plus un nom seul, mais la poignée de ligne qui porte le nom de la table avant le nom de la ligne ;
+- elle a six variantes. Les cinq qui ne nous servent pas sont retirées (`template_other_variants`), et la sixième devient la nôtre.
+
+La retouche a été appliquée dans `Z:\acrxs\acr-extrastages`. `acr-ref` a été reconstruit à part, sur une copie propre (version étudiée + 0001 à 0010 + 0012), pour ne pas y mêler la retouche 0011 de l'hôte Munster. L'ancien binaire est gardé dans `Z:\acrxs\bin\acr-ref.avant_0012`.
+
+**Résultat sur la 0.6** (`6_table_asphalte.ps1 -ModelesDuJeu`, relu indépendamment) :
+
+- les 9 spéciales, 46 variantes, 5 lieux, logos, fonds et plaques du jeu sont présents et inchangés ;
+- s'y ajoutent le lieu « Sainte Baume Rallye », copié de l'Alsace : France, asphalte, notre logo et notre fond. Il contient nos 4 spéciales : Le Grand Caunet, La Sainte Baume, La Sainte Baume (Munster) et Mazaugues - Rougiers. Chacune a son niveau, une seule variante, et la météo d'Alsace à 30 °C ;
+- le lieu de BioBio n'y est plus.
+
+**Différence au menu** : nos spéciales prennent la carte et l'image de Munster (`MunsterTrack`, `MunsterTrackBackground`) au lieu de celles de la ligne modèle de BioBio.
+
+**Pas encore vu en jeu.**
