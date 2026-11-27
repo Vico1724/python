@@ -6,7 +6,8 @@
   Z:\acrxs\unreal\dist (décor) ; l'installation reste une étape à part (jeu fermé).
 
   Ordre, et pourquoi :
-    1. scripts\tout_lancer.py --seulement 8 11 12 10 9 13, puis 11 14 150 16 (la seconde passe reprend 11 après 12) ;
+    1. scripts\tout_lancer.py --seulement 71 8 11 12 10 9 13, puis 11 14 150 16 (la seconde passe reprend 11 après 12 ;
+       71 = 07c, forme fine du profil en travers, lue par 4_construire.ps1) ;
     2. pc\scripts\4_construire.ps1 -Asphalte -Personnages (route physique, commissaires et public ; refusée si le jeu tourne : la chaîne continue sans elle
        et le signale) puis outils\relever_placement.py : le décor se pose dans le repère de la route physique, il faut
        donc ce relevé AVANT la pose. Si le placement a bougé, il est simplement repris par la pose qui suit ;
@@ -28,7 +29,7 @@ Set-Location $racine
 $t0 = Get-Date
 function Court([string]$l, [int]$n = 240) { $l.Substring(0, [Math]::Min($n, $l.Length)) }
 "=== première passe" | Set-Content $Journal -Encoding utf8
-python scripts\tout_lancer.py --seulement 8 11 12 10 9 13 --sans-rendus *>> $Journal
+python scripts\tout_lancer.py --seulement 71 8 11 12 10 9 13 --sans-rendus *>> $Journal
 if ($LASTEXITCODE -ne 0) { "DONNÉES EN ÉCHEC (première passe) : voir $Journal"; "FIN"; exit 1 }
 "=== seconde passe" | Add-Content $Journal -Encoding utf8
 python scripts\tout_lancer.py --seulement 11 14 150 16 *>> $Journal

@@ -324,7 +324,67 @@ Dans les virages, les deux routes gardent un bombement. Sous 100 m de rayon, la 
   - courbe du pneu identique partout (§ 24.14) ;
   - en relief, ce que la route seule envoie au volant (braquage calme) est déjà celui de Munster (0,0057 contre 0,0052, § 24.16).
 - **Conclusion : le profil à trois points n'explique pas l'écart.** Le bombement est fidèle à Munster et au relevé laser (dévers vérifié au § 23.13).
-- **Variante possible, sans grand effet attendu.** `rugosite_chaussee.py` redécoupe déjà l'enrobé en 6 × 6, soit 13 points en travers. On pourrait y arrondir l'arête sur ±0,5 m et y affaisser les bords de 10 à 15 mm sur 0,3 m. L'affaissement des bords est la partie la plus visible au volant, quand une roue mord le bord. Non lancée.
+- **Variante possible, sans grand effet attendu.** `rugosite_chaussee.py` redécoupe déjà l'enrobé en 6 × 6, soit 13 points en travers. On pourrait y arrondir l'arête sur ±0,5 m et y affaisser les bords de 10 à 15 mm sur 0,3 m. L'affaissement des bords est la partie la plus visible au volant, quand une roue mord le bord. Non lancée : remplacée par le profil mesuré du § 24.18.
+
+## 24.18 Profil en travers fin, mesuré dans le relevé laser (27/11/2026)
+
+Demande du directeur : « une précision transversale similaire à Munster, et qui n'est pas forcément sur les mêmes pans ».
+
+**Ce que dit le relevé laser.** Le MNT LiDAR HD à 0,5 m est relu de bord à bord, tous les mètres, en 41 points ; on retire de chaque profil le meilleur toit à deux pans (scripts d'étude : `Z:\acrxs\construction\telemetrie\profil_travers\mnt_travers.py`, `snr_travers.py`).
+- L'écart typique au toit est de 5 mm (médiane de |écart|). Les fortes valeurs sont rares : 6 % des points sont à plus de 30 mm (voitures, bordures, végétation, bandes de vol).
+- Ces points écartés, et après un lissage de 4 à 8 m le long de la route, il reste une forme de 6 à 7 mm d'écart type. Le bruit de mesure n'y pèse que 0,6 à 1,1 mm : deux estimations faites sur les mètres pairs et impairs concordent à 0,89-0,95.
+- Ordre de grandeur de Munster (4,8 mm). La forme médiane a un sommet arrondi : le milieu est 3,4 mm sous l'arête du toit.
+- Le relevé ne distingue pas une vraie déformation d'une erreur systématique du LiDAR (décalage entre bandes de vol). Le lissage et la borne de 20 mm en limitent l'effet.
+
+**Dans la chaîne.**
+- Nouvelle étape de données `scripts/07c_profil_travers_fin.py` (n° 71 de `tout_lancer.py`, et première passe de `7_tout_refaire.ps1`). Elle écrit `data/processed/profil_travers_fin.csv`, c'est-à-dire, pour chaque ligne de `chaussee_precise.csv`, l'écart aux deux pans en 21 points.
+  - MNT d'origine (`.original.tif` s'il existe) ; ajustement robuste ; points à plus de 30 mm écartés ; lissage gaussien de 4 m.
+  - Pans plans retirés une seconde fois. Forme nulle sur 0,3 m à chaque bord, nulle sur les tabliers (raccord de 5 m), bornée à 20 mm (tanh).
+- `pc/scripts/rugosite_chaussee.py --profil` remplace, sur la copie de travail, le ruban de l'étape 8 (3 points en travers, 1 rang par mètre) par un ruban de 21 points en travers et 6 rangs par mètre.
+  - Le micro-relief s'applique ensuite tel quel aux sommets de ce ruban, sans redécoupage ; l'enrobé des carrefours reste redécoupé en 6 × 6.
+  - Bords, tracé et dévers inchangés ; le décor aussi.
+  - Les demi-largeurs et dénivelés de chaque ligne sont contrôlés contre le fichier de profil : si 07/07b ont été relancés sans 07c, la construction s'arrête.
+- `4_construire.ps1` le passe par défaut si le fichier existe ; `-SansProfilFin` garde les trois points.
+- Sans `--profil`, le script redonne la route précédente à l'octet près. La copie de travail de la chaîne est identique à l'octet à la route d'essai.
+
+| Forme mesurée (07c) | La Sainte Baume | Grand Caunet |
+|---|---|---|
+| Écart aux deux pans : écart type ; p50 / p90 / p99 de \|écart\| | 5,2 mm ; 3,2 / 8,9 / 14,2 mm | 4,5 mm ; 2,7 / 7,5 / 13,0 mm |
+| Lignes sans forme (tabliers et raccords, mesure manquante) | 375 sur 17 489 | 233 sur 7 549 |
+| Triangles d'enrobé, avant → après (relief compris) | 2 530 692 → 4 209 540 | 1 890 936 (contre 1 166 328) |
+
+**Constructions et installation** (jeu fermé, 27/11 vers 18 h 20). Les deux constructions sont conformes (0 FAIL, copie ALL PASS).
+- La Sainte Baume : `Z:\acrxs\unreal\dist\sainte_baume_v9_fin`, soit la route neuve avec le décor v9 et la table en liens durs ; conteneur de 504 Mo contre 480.
+- Grand Caunet : `dist\sol_jeu_profil_fin`, construit depuis `essai_gomme_ligne\ir` comme la version précédente.
+- Seuls `zz_acrxs_saintebaume_P.*` et `zz_acrxs_grandcaunet_P.*` changent dans `~mods`.
+- Retour en arrière : les trois fichiers de `dist\sainte_baume_v8_relief` et de `dist\sol_jeu_rugosite_33`.
+
+**Profil relevé sur la route construite** (outil du § 24.17), médianes :
+
+| | Munster | SB relief | SB fin + relief | GC relief | GC fin + relief |
+|---|---|---|---|---|---|
+| Écart au meilleur toit | 4,8 mm | 1,4 mm | **4,1 mm** | 1,4 mm | **3,1 mm** |
+| Profils mieux décrits par une parabole que par un toit | 54 % | 13 % | **59 %** | 17 % | **64 %** |
+| Pli au milieu | 1,40 % | 1,46 % | 0,44 % | 0,88 % | 0,17 % |
+| Pente en travers sur 0,6 m, écart type | 2,5 % | 1,3 % (lisse) | 1,5 % | — | — |
+
+**Mesure au pilote automatique** (`auto_sbf_1`, `auto_gcf_1` : même voiture, mêmes réglages et même parcours que `auto_sbr_1` et `auto_gc_rug33_1`), entre 50 et 100 km/h :
+
+| | SB relief | SB fin + relief | GC relief | GC fin + relief | Munster |
+|---|---|---|---|---|---|
+| Variation rapide de la charge avant, p50 | 9,8 % | **9,2 %** | 9,6 % | **9,0 %** | 9,1 % |
+| `gVibrations`, p50 | 0,348 | **0,330** | 0,339 | **0,332** | 0,335 |
+| Pneu avant : \|Fy\|/charge à 1-2° | 0,544 | 0,528 | 0,540 | 0,525 | 0,536 |
+| Force au volant, part rapide, tout le passage | 0,042 | **0,028** | 0,024 | 0,023 | 0,018 |
+| Idem, braquage calme du pilote | 0,0057 | 0,0060 | 0,0060 | 0,0079 | 0,0052 |
+| Braquage du pilote, part rapide (p50) | 0,0146 | **0,0091** | 0,0047 | 0,0063 | 0,0040 |
+
+**Lecture.**
+- La chaussée a maintenant 21 points en travers, comme Munster en a environ 14 sur sa largeur plus faible. Les points ne sont plus sur deux pans : sommet arrondi dans 59 à 64 % des profils, et un écart au toit de 3 à 4 mm, contre 4,8 mm à Munster.
+- La texture reste celle de Munster ; charge et vibrations s'en rapprochent même un peu. La courbe du pneu ne change pas (écarts de l'ordre de la dispersion entre passages).
+- À La Sainte Baume, le pilote braque bien plus calmement qu'avec le relief seul (0,0091 contre 0,0146, près de la route lisse à 0,0083). La part rapide au volant sur tout le passage retombe donc de 0,042 à 0,028. Le doublement noté au § 24.16 venait en partie du relief posé sur deux pans, redécoupés à 0,53 m en travers.
+- Au Grand Caunet, le volant en braquage calme est un peu plus vif qu'avant (0,0079 contre 0,0060 et 0,0052 à Munster). L'échantillon est petit (331 points, 3 % du passage) et le parcours a eu 4 réapparitions au lieu de 3. À confirmer au volant.
+- À juger au volant : la route doit paraître plus « vivante » en travers, sans être plus glissante ni plus agitée.
 
 ## 24.7 Pistes notées avant l'essai
 

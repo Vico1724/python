@@ -371,3 +371,19 @@ Chaque choix : date, choix, raison, comment revenir dessus.
    - **Reste à faire** : l'import construit encore un champ de distance par maillage (1 000 dans le journal), aussitôt retiré par le réglage. Il ne pèse que sur la durée d'une construction complète, pas sur le jeu ; une option d'import Interchange l'éviterait.
    - **Installée** comme `sainte_baume_v9` (27/11/2026, 2 h 45 ; `dist\sainte_baume_v9`, liens durs). Seul le décor change. La route physique en place (`v8_relief`, DECISIONS 72), la table du menu et l'essai Munster sont inchangés.
    - **Retour en arrière** : les trois fichiers `zz_gc_saintebaume_P.*` de `dist\sainte_baume_v8`, jeu fermé.
+75. **Profil en travers fin de la chaussée physique, mesuré dans le relevé laser** (27/11/2026, « Je veux une précision transversale similaire à Munster et qui n'est pas forcément sur les mêmes pans » du directeur ; acr-grand-caunet `docs/24_comparaison_thierache.md` § 24.17 et 24.18).
+   - **Pourquoi** : l'enrobé physique n'avait que trois points en travers (bord, axe, bord), soit deux pans plans avec une arête sur l'axe. Munster a environ 14 points sur 4,4 m et un profil qui s'écarte des pans : sommet arrondi, creux, bords qui s'affaissent.
+   - **Mesure** : le MNT LiDAR HD 0,5 m porte une forme en travers de 5 à 7 mm d'écart type au-delà du toit, pour un bruit de mesure sous 1 mm après lissage de 4 à 8 m (comparable aux 4,8 mm de Munster).
+   - **Chaîne** :
+     - nouvelle étape `scripts/07c_profil_travers_fin.py` (n° 71 de `tout_lancer.py`, première passe de `7_tout_refaire.ps1`), qui écrit `data/processed/profil_travers_fin.csv` ;
+     - `pc/scripts/rugosite_chaussee.py --profil`, que `4_construire.ps1` passe par défaut, remplace sur la copie de travail le ruban à 3 points par un ruban de 21 points en travers et 6 rangs par mètre, puis pose le micro-relief sur ses sommets ;
+     - bords, tracé et dévers inchangés ; décor inchangé ;
+     - `-SansProfilFin` garde les trois points ;
+     - à relancer après 07 ou 07b, sinon la construction s'arrête (contrôle des demi-largeurs et dénivelés, ligne par ligne).
+   - **Résultat** : forme de 5,2 mm d'écart type (max 18,5 mm) ; 4 209 540 triangles d'enrobé ; construction conforme (0 FAIL, ALL PASS). Profil relevé sur la route construite : 4,1 mm d'écart au toit (Munster 4,8), sommet arrondi dans 59 % des profils (Munster 54 %).
+   - **Pilote automatique** (`auto_sbf_1`, même parcours que `auto_sbr_1`) :
+     - texture de Munster gardée (charge avant 9,2 % contre 9,1 % ; vibrations 0,330 contre 0,335) ;
+     - courbe du pneu inchangée ;
+     - le pilote braque plus calmement qu'avec le relief seul (part rapide 0,0091 contre 0,0146) : la part rapide au volant sur le passage retombe de 0,042 à 0,028.
+   - **Installée** comme `sainte_baume_v9_fin` (27/11/2026, vers 18 h 20 ; `dist\sainte_baume_v9_fin` : route neuve, décor v9 et table en liens durs). Seul `zz_acrxs_saintebaume_P.*` change. Le Grand Caunet a reçu la même chose (`dist\sol_jeu_profil_fin`).
+   - **Retour en arrière** : les trois fichiers `zz_acrxs_saintebaume_P.*` de `dist\sainte_baume_v8_relief`, jeu fermé.
