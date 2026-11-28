@@ -1,11 +1,11 @@
 {
  "conteneur": {
-  "fichiers": 2343,
+  "fichiers": 2340,
   "hors_de_notre_dossier": 0
  },
  "niveau": {
   "non_relu": "exported 0, failed 1 -> Z:\\acrxs\\unreal\\relecture\\niveau",
-  "attendus": 969,
+  "attendus": 966,
   "attendues": 10755265,
   "composants_a_disparition_reglee": 0,
   "herbes_mal_reglees": []

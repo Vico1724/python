@@ -1,9 +1,9 @@
 {
   "journaux": [
-    "journal\\decor_v16.sortie.log"
+    "journal\\decor_v18.sortie.log"
   ],
-  "raison": "optimisation : jupes et niveaux de détail du relief lointain (313 dalles) ; décor seul",
   "statut": "installé",
-  "date": "2026-11-28T08:11:42",
-  "version": "sainte_baume_v12"
+  "date": "2026-11-28T11:29:22",
+  "version": "sainte_baume_v14",
+  "raison": "cycle 9d : talus rocheux plafonnés aux hauteurs corrigées ; décor seul"
 }

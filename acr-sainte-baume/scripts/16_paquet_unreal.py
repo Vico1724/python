@@ -894,6 +894,27 @@ def roche_des_talus(P, ref, pos, tri, ch):
     nu[ok] = M[l[ok], c[ok]]
     loin = cKDTree(ch["A"][:, :2]).query(np.column_stack([x93, y93]))[0] > T["route_m"]
     choix = raide & (nu >= T["masque"]) & loin
+    # cycle 9 (28/11/2026) : là où une paroi a une hauteur corrigée d'après Street View (garrigue dense au-dessus d'une bande
+    # de roche de 1 à 5 m), pas de talus rocheux plus haut que 1,2 fois cette hauteur au-dessus de la route, du même côté
+    # (aperçu du PK 9 690 : plaques de roche jusqu'à plus de 10 m au-dessus de la paroi corrigée)
+    f_par = ROOT / "data" / "reference" / "parois_rocheuses.json"
+    if f_par.exists() and "pk" in ch and ch["A"].shape[1] >= 3:
+        corr = [(float(e["pk_debut_m"]), float(e["pk_fin_m"]), e["cote"], 1.2 * max(e["hauteur_corrigee_m"]))
+                for e in json.loads(f_par.read_text(encoding="utf-8"))["parois"] if e.get("hauteur_corrigee_m")]
+        if corr:
+            _, ia = cKDTree(ch["A"][:, :2]).query(np.column_stack([x93, y93]))
+            ib = np.minimum(ia + 1, len(ch["A"]) - 1)
+            tg = ch["A"][ib, :2] - ch["A"][np.maximum(ib - 1, 0), :2]
+            vx, vy = x93 - ch["A"][ia, 0], y93 - ch["A"][ia, 1]
+            gauche = (tg[:, 0] * vy - tg[:, 1] * vx) > 0
+            h_route = cen[:, 1] - (ch["A"][ia, 2] - ref["z0"])
+            pk_f = ch["pk"][ia]
+            trop_haut = np.zeros(len(tri), bool)
+            for a, b, cote, hmax in corr:
+                trop_haut |= (pk_f >= a) & (pk_f <= b) & (gauche == (cote == "gauche")) & (h_route > hmax)
+            print(f"  roche des talus : {int((choix & trop_haut).sum())} faces au-dessus des hauteurs corrigées (Street View) "
+                  f"laissées au terrain")
+            choix &= ~trop_haut
     n_avant_plaques = int(choix.sum())
     choix = grandes_plaques(tri, pos, choix, T["plaque_min_m2"])                 # cycle 5 : pas de face isolée
     print(f"  roche des talus : {n_avant_plaques - int(choix.sum())} faces isolées laissées au terrain "
@@ -2405,7 +2426,32 @@ def tapis_vegetal(ref):
         with rasterio.open(f_nu) as src_nu:
             nu_r = (src_nu.read(1), src_nu.transform)
     vg = FALAISE_ROCHE["vegetation"]
+    # cycle 9 (28/11/2026) : au-dessus des parois dont la hauteur est corrigée d'après Street View, la garrigue dense est
+    # vérifiée sur les vues de côté ; le masque de roche nue et la règle des pentes raides (qui la prenaient pour de la
+    # roche) n'y retirent plus le tapis
+    ch_g = m08.chaussee()
+    t_ch = cKDTree(ch_g["A"][:, :2])
+    f_par = ROOT / "data" / "reference" / "parois_rocheuses.json"
+    corr_g = [(float(e["pk_debut_m"]), float(e["pk_fin_m"]), e["cote"], 1.2 * max(e["hauteur_corrigee_m"]))
+              for e in json.loads(f_par.read_text(encoding="utf-8"))["parois"] if e.get("hauteur_corrigee_m")] if f_par.exists() else []
+
+    def garrigue_verifiee(X, Y, alt, d):
+        ex = np.zeros(len(X), bool)
+        pres = np.flatnonzero((d < 80.0) & np.isfinite(alt))
+        if not corr_g or not len(pres):
+            return ex
+        _, ia = t_ch.query(np.column_stack([X[pres], Y[pres]]))
+        ib = np.minimum(ia + 1, len(ch_g["A"]) - 1)
+        tg = ch_g["A"][ib, :2] - ch_g["A"][np.maximum(ib - 1, 0), :2]
+        gauche = (tg[:, 0] * (Y[pres] - ch_g["A"][ia, 1]) - tg[:, 1] * (X[pres] - ch_g["A"][ia, 0])) > 0
+        h = alt[pres] - ch_g["A"][ia, 2]
+        pk_p = ch_g["pk"][ia]
+        for a_, b_, cote_, hmax_ in corr_g:
+            ex[pres] |= (pk_p >= a_) & (pk_p <= b_) & (gauche == (cote_ == "gauche")) & (h > hmax_)
+        return ex
+
     morceaux = []
+    stats_verifiee = [0]
     de = TAPIS["de_m"]
     stats = {"raides": 0, "roche_nue": 0, "garrigue": 0, "sous_bois": 0, "nu": 0}
     for a, pas in TAPIS["bandes"]:
@@ -2434,6 +2480,9 @@ def tapis_vegetal(ref):
                 cy = np.clip(np.cos(np.radians(deg)), 0.05, 1.0)
                 seuil = vg["mnh_m"] + 2.0 * np.sqrt(1.0 - cy * cy) / cy
                 raide = (deg > TAPIS["pente_max_deg"]) & (m2 < seuil)
+                verifiee = garrigue_verifiee(X, Y, alt, d)
+                stats_verifiee[0] += int((ok & verifiee).sum())
+                raide &= ~verifiee
                 stats["raides"] += int((ok & raide).sum())
                 ok &= ~raide
                 if nu_r is not None:                     # ni sur la roche nue du couloir (parois et talus rocheux)
@@ -2443,11 +2492,12 @@ def tapis_vegetal(ref):
                     dd = (cc >= 0) & (ll >= 0) & (cc < m_nu.shape[1]) & (ll < m_nu.shape[0])
                     nu_ = np.zeros(len(X), bool)
                     nu_[dd] = m_nu[ll[dd], cc[dd]] >= ROCHE_MASQUE["seuil"]
+                    nu_ &= ~verifiee
                     stats["roche_nue"] += int((ok & nu_).sum())
                     ok &= ~nu_
-                gar = ok & (mnh >= TAPIS["mnh_m"]) & (mnh < TAPIS["sous_bois"]["mnh_m"])
+                gar = ok & ((mnh >= TAPIS["mnh_m"]) | verifiee) & (mnh < TAPIS["sous_bois"]["mnh_m"])
                 sb = ok & (mnh >= TAPIS["sous_bois"]["mnh_m"]) & (rng.random(len(X)) < TAPIS["sous_bois"]["part"])
-                nu = ok & (mnh < TAPIS["mnh_m"]) & (deg < TAPIS["nu"]["pente_max_deg"]) & (rng.random(len(X)) < TAPIS["nu"]["part"])
+                nu = ok & ~verifiee & (mnh < TAPIS["mnh_m"]) & (deg < TAPIS["nu"]["pente_max_deg"]) & (rng.random(len(X)) < TAPIS["nu"]["part"])
                 haut = np.zeros(len(X), np.float32)
                 larg = np.zeros(len(X), np.float32)
                 haut[gar] = np.maximum(np.clip(mnh[gar] * rng.uniform(0.8, 1.15, int(gar.sum())), *TAPIS["hauteur_m"]),
@@ -2479,7 +2529,8 @@ def tapis_vegetal(ref):
         choix = np.where(D < TAPIS["loin_m"], np.where(t < 0.55, 0, 1), np.where(t < 0.6, 2, 0))
     print(f"  tapis végétal : {len(X)} touffes de {TAPIS['de_m']:.0f} à {TAPIS['a_m']:.0f} m de l'axe "
           f"({stats['garrigue']} de garrigue, {stats['sous_bois']} sous les bois, {stats['nu']} clairsemées sur le nu du relevé) ; "
-          f"écartées : {stats['raides']} sur des pentes de roche, {stats['roche_nue']} sur la roche nue du couloir")
+          f"écartées : {stats['raides']} sur des pentes de roche, {stats['roche_nue']} sur la roche nue du couloir ; "
+          f"{stats_verifiee[0]} places de garrigue vérifiée sur Street View au-dessus des parois corrigées")
     return {"x": X, "y": Y, "z": Z, "d": D, "largeur": L, "hauteur": H, "maillage": noms[choix]}
 
 

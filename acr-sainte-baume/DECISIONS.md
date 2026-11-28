@@ -428,3 +428,12 @@ Chaque choix : date, choix, raison, comment revenir dessus.
    - Le décrochement en marche de chaque bloc est adouci : « lite » de 0,12 à 0,07 m, « blocs » de 0,18 à 0,10 m.
    - Plus de relief continu (`ROCHE_RELIEF_CONTINU`) : grandes bosses x1,35, grain x1,5, dessus des blocs x0,7.
    - Ce réglage sera construit avec le décor suivant.
+81. **Cycle 9c, installé comme `sainte_baume_v13`** (28/11/2026, 10 h 35 ; décor v17, 138 min). Les 131 parois sont reconstruites avec le relief adouci (DECISIONS 80).
+82. **Talus rocheux plafonnés, installé comme `sainte_baume_v14`** (cycle 9d ; 28/11/2026, 11 h 35 ; décor v18, 53 min ; 3 maillages de talus devenus vides supprimés par la purge).
+   - Dans l'aperçu hors jeu du PK 9 690, des plaques de « roche des talus » (faces du terrain habillées de roche, `roche_des_talus`) montaient à plus de 10 m au-dessus de la paroi corrigée, là où Street View montre une garrigue dense.
+   - Désormais, à l'emprise d'une paroi qui a une hauteur corrigée et du même côté de la route, aucune face plus haute que 1,2 fois cette hauteur au-dessus de la route ne passe en roche : elle reste au terrain, avec son tapis de garrigue.
+83. **Garrigue au-dessus des parois corrigées** (cycle 9e, décor v19 en construction).
+   - Les faces rendues au terrain au cycle 9d restaient nues : le tapis évite le masque de roche nue et les pentes de plus de 40°.
+   - `tapis_vegetal` (`garrigue_verifiee`) lève ces deux exclusions au-dessus de 1,2 fois la hauteur corrigée, à l'emprise de la paroi et du même côté. Street View y montre une garrigue dense.
+   - Ces places reçoivent la garrigue, même là où le relevé y voit moins de 0,25 m de végétation.
+   - Contrôle au PK 9 800 : le point à 15 m à droite (talus de la paroi) est 6,9 m au-dessus de la route ; celui de gauche, en contrebas.
