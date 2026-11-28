@@ -1,0 +1,70 @@
+diff --git a/tools/acr-ref/Officials.cs b/tools/acr-ref/Officials.cs
+index 68fd842..c1f3745 100644
+--- a/tools/acr-ref/Officials.cs
++++ b/tools/acr-ref/Officials.cs
+@@ -44,6 +44,8 @@ internal static partial class StageBuild
+     static bool KeepsWelshLateral(string cls) => cls.Contains("StopMarshal", StringComparison.Ordinal);
+     const double HostHalfWidthM = 1.9;      // Hafren South: median half-width between its border splines (1.88 m left, 1.90 m right)
+     const double MaxAboveGroundCm = 25;
++    const double MinSpacingCm = 90;            // [Grand Caunet 0015] two officials at least this far apart
++    const double StopMarshalStandRightCm = 300; // [Grand Caunet 0015] where the stop marshal stands before walking to its actor
+ 
+     /// Half-width (cm) of our road at distance s (cm) along the new centreline: the gate there (newLine points = gates).
+     static double OurHalfWidthCm(Ir ir, Polyline line, double s)
+@@ -75,6 +77,7 @@ internal static partial class StageBuild
+             if (objs.Count != pkg.ExportCount || Enumerable.Range(0, objs.Count).Any(i => objs[i].Name != pkg.ExportName(i)))
+                 throw new InvalidDataException($"officials: CUE4Parse export order differs from the legacy package of cell {id}");
+             var moved = new JsonArray();
++            var placed = new List<V3>();   // [Grand Caunet 0015] officials already placed in this cell
+             foreach (var act in objs)
+             {
+                 if (act.Outer?.Name.ToString() != "PersistentLevel") continue;
+@@ -102,6 +105,17 @@ internal static partial class StageBuild
+                 if (KeepsWelshLateral(cls)) nlat = lat;
+                 else if (Math.Abs(nlat) < half + OffRoadMarginCm) nlat = (nlat < 0 ? -1 : 1) * (half + OffRoadMarginCm);
+                 var nl = newLine.At(s, nlat, up, out double nHead);
++                // [Grand Caunet 0015] no two officials on the same spot: the off-road clamp above sends every Welsh marshal
++                // standing on the host road to the same distance (0.7, finish: three at 4.42 m, 0.1 to 0.8 m apart along the
++                // road, two of them merged). Step outwards, away from the road, until MinSpacingCm from those already placed.
++                string spaced = "";
++                if (!KeepsWelshLateral(cls) && !cls.Contains("AmbientSound", StringComparison.Ordinal))
++                    for (int k = 0; k < 6 && placed.Any(p => Math.Sqrt((p.X - nl.X) * (p.X - nl.X) + (p.Y - nl.Y) * (p.Y - nl.Y)) < MinSpacingCm); k++)
++                    {
++                        nlat += (nlat < 0 ? -1 : 1) * MinSpacingCm;
++                        nl = newLine.At(s, nlat, up, out nHead);
++                        spaced = $" (spaced out to {F(nlat / 100, "0.##")} m)";
++                    }
+                 // height: same height above the ground as in Wales (host BakedData -> our collision.glb), never below our
+                 // ground and at most MaxAboveGroundCm above it (a ditch or a bank under the host actor would make it float)
+                 double z = nl.Z;
+@@ -113,8 +127,21 @@ internal static partial class StageBuild
+                     double above = KeepsWelshLateral(cls) ? 0 :Math.Clamp(hl.Z - a0 * 100, 0, MaxAboveGroundCm);
+                     z = a1 * 100 + above;
+                     h = $"ground {F(a1, "0.##")} m + {F(above / 100, "0.##")} m";
++                    // [Grand Caunet 0015] the stop marshal plays its sequence about 3 m to the right of its actor (on the axis
++                    // at the start): there our cambered road is higher than under the actor, and its feet sank (0.7, start).
++                    // Its feet go on the higher of the two grounds.
++                    if (KeepsWelshLateral(cls))
++                    {
++                        var ns = newLine.At(s, nlat + StopMarshalStandRightCm, up, out _);
++                        if (ours.HeightAt(ns.X / 100, ns.Y / 100) is { } a2 && a2 > a1)
++                        {
++                            z = a2 * 100;
++                            h = $"ground {F(a1, "0.##")} m, raised to {F(a2, "0.##")} m (where it stands, 3 m right)";
++                        }
++                    }
+                 }
+                 WriteDoubles(data, locAt, nl.X, nl.Y, z);
++                if (!cls.Contains("AmbientSound", StringComparison.Ordinal)) placed.Add(nl);
+                 string rot = "yaw not stored, kept";
+                 if (root.TryGetValue(out FRotator hr, "RelativeRotation"))
+                 {
+@@ -124,7 +151,7 @@ internal static partial class StageBuild
+                 }
+                 pkg.SetExportData(rc, data);
+                 moved.Add($"{cls} {act.Name}: {anc.role} {F((sh - anc.hostS) / 100, "+0.#;-0.#")} m along, lateral {F(lat / 100, "0.##")} -> {F(nlat / 100, "0.##")} m" +
+-                          $"{(Math.Abs(s - s0) > 1 ? " (clamped)" : "")} -> UE ({F(nl.X, "0")}, {F(nl.Y, "0")}, {F(z, "0")}), {h}, {rot}");
++                          $"{(Math.Abs(s - s0) > 1 ? " (clamped)" : "")}{spaced} -> UE ({F(nl.X, "0")}, {F(nl.Y, "0")}, {F(z, "0")}), {h}, {rot}");
+             }
+             var dest = Path.Combine(outRoot, CellRel(id) + Path.GetExtension(path));
+             Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
