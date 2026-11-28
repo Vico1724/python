@@ -89,7 +89,7 @@
     "penetration_max_dans_la_chaussee_m": 0.235,
     "intrusions_plus_de_30_cm": 0,
     "sommets_source_hors_paves_max_m": 0.001,
-    "retires_sur_la_chaussee": 0,
+    "retires_sur_la_chaussee": 1,
     "objects_collision_triangles": 86232
   },
   "annexes": {

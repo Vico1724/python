@@ -29,10 +29,12 @@ Utilisation, dans l'éditeur (Outils > Exécuter un script Python, ou console «
 Options : --manifeste (défaut : ../echantillon/manifeste.json), --etendue E3|E4|complet, --mire (importe d'abord
   la mire d'axes et s'arrête si les axes diffèrent), --parent secours|jeu, --placement rapport_stage_build.json
   (pose dans le repère physique d'ACR Extra Stages), --sans-instances, --sans-eclairage, --max-instances N,
-  --seulement-assets (n'ouvre ni ne modifie aucun niveau).
+  --seulement-assets (n'ouvre ni ne modifie aucun niveau), --incremental (garde les maillages et textures dont la
+  source et les réglages n'ont pas changé, Saved/GrandCaunet/empreintes_imports.json ; repris de La Sainte Baume).
 """
 import argparse
 import csv
+import hashlib
 import json
 import math
 import os
@@ -54,6 +56,49 @@ TOL_BORNES_CM = 2.0
 M_SIMPLE = "/Game/Materials/General/Masters/M_Simple"
 PARAM_RELIEF = "Simple_Normal_Texture"
 RELIEF_PLAT = "T_GC_Relief_Plat"
+
+
+# --- construction incrémentale (--incremental, défaut de chaine_decor.ps1) ---
+# Reprise de La Sainte Baume le 28/11/2026 (DECISIONS 73 et 74 de acr-sainte-baume). Là-bas, la chaîne vidait les
+# dossiers du décor et réimportait tout, même quand seules les tables de végétation avaient changé (3 h 39 contre
+# 13 min en incrémental). Désormais un maillage ou une texture du projet est gardé tel quel si son fichier source a le
+# même contenu (SHA-1) et ses réglages d'import la même signature que lors de son import
+# (Saved/GrandCaunet/empreintes_imports.json). Sinon il est supprimé et réimporté. Les éléments des dossiers gérés
+# absents du manifeste sont supprimés (rien de périmé n'est cuit).
+DOSSIERS_GERES = ("Road", "Bridges", "Props", "FarRing", "Terrain", "Junctions")   # sous la racine du manifeste
+# signature des réglages appliqués à l'import d'un maillage (v_regler_maillage) : la changer réimporte tout
+REGLAGES_MAILLAGE = "sans-collision;sans-nanite;sans-champ-de-distance"
+
+
+def empreinte_fichier(f):
+    h = hashlib.sha1()
+    with open(f, "rb") as fh:
+        for bloc in iter(lambda: fh.read(1 << 22), b""):
+            h.update(bloc)
+    return f"{os.path.getsize(f)}:{h.hexdigest()}"
+
+
+def v_fichier_asset(chemin):
+    """Fichier .uasset d'un élément /Game/... du projet (None si le chemin du contenu est inconnu)."""
+    try:
+        contenu = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir())
+    except Exception:
+        return None
+    return os.path.join(contenu, *chemin[len("/Game/"):].split("/")) + ".uasset"
+
+
+def v_chemin_objet(o):
+    try:
+        return o.get_path_name() if o is not None else None
+    except Exception:
+        return None
+
+
+def v_chemin_materiau_0(sm):
+    try:
+        return v_chemin_objet(sm.get_material(0))
+    except Exception:
+        return None
 
 
 # =====================================================================================================
@@ -130,6 +175,14 @@ def v_regler_maillage(sm):
     ns = sm.get_editor_property("nanite_settings")
     ns.set_editor_property("enabled", False)
     sm.set_editor_property("nanite_settings", ns)
+    # Pas de champ de distance (repris de La Sainte Baume le 28/11/2026, axe 1 de son optimisation, DECISIONS 74) : le
+    # jeu les désactive (r.DistanceFields=0 dans son DefaultEngine.ini, [SystemSettings]) ; le projet Unreal commun
+    # les fabrique pour tout maillage (r.GenerateMeshDistanceFields=True). À La Sainte Baume ils pesaient environ 2 Go
+    # dans le paquet du décor, sans rien à l'écran. Réglage par maillage : le projet commun n'est pas touché.
+    bs = sub.get_lod_build_settings(sm, 0)
+    if bs.get_editor_property("distance_field_resolution_scale") != 0.0:
+        bs.set_editor_property("distance_field_resolution_scale", 0.0)
+        sub.set_lod_build_settings(sm, 0, bs)
 
 
 def v_bornes_maillage(sm):
@@ -321,6 +374,8 @@ def arguments():
     ap.add_argument("--max-instances", type=int, default=10 ** 9)
     ap.add_argument("--quitter", action="store_true", help="ferme l'éditeur à la fin (lancement par -ExecutePythonScript)")
     ap.add_argument("--niveau", help="chemin /Game/... du niveau à construire, à la place de celui du manifeste")
+    ap.add_argument("--incremental", action="store_true",
+                    help="garde les maillages et textures dont la source n'a pas changé (empreintes_imports.json)")
     return ap.parse_args(sys.argv[1:])
 
 
@@ -372,6 +427,73 @@ class Construction:
         self.rapport["alertes"].append(msg)
         v_journal(msg, "alerte")
 
+    # --- construction incrémentale (reprise de La Sainte Baume le 28/11/2026, DECISIONS 73) ---
+    def f_empreintes(self):
+        return os.path.join(v_dossier_saved(), "empreintes_imports.json")
+
+    def empreintes(self):
+        if not hasattr(self, "_empreintes"):
+            self._empreintes, self._a_ecrire = {}, 0
+            f = self.f_empreintes()
+            if os.path.exists(f):
+                with open(f, encoding="utf-8") as h:
+                    self._empreintes = json.load(h)
+        return self._empreintes
+
+    def ecrire_empreintes(self):
+        if hasattr(self, "_empreintes"):
+            d = v_dossier_saved()
+            os.makedirs(d, exist_ok=True)
+            with open(self.f_empreintes() + ".tmp", "w", encoding="utf-8") as h:
+                json.dump(self._empreintes, h, ensure_ascii=False, indent=0, sort_keys=True)
+            os.replace(self.f_empreintes() + ".tmp", self.f_empreintes())
+            self._a_ecrire = 0
+
+    def noter(self, chemin, empreinte, reglages):
+        self.empreintes()[chemin] = [empreinte, reglages]
+        self._a_ecrire += 1
+        if self._a_ecrire >= 25:                 # un arrêt brutal de l'éditeur ne perd que les derniers
+            self.ecrire_empreintes()
+
+    def deja_importe(self, e, reglages):
+        """(vrai si l'élément du projet vient d'un fichier source de même contenu, importé avec les mêmes réglages,
+        empreinte du fichier source). Première construction incrémentale (pas d'empreinte notée) : l'élément est
+        gardé s'il a été enregistré après la dernière écriture de sa source."""
+        f = self.fichier(e)
+        h = empreinte_fichier(f)
+        if not self.a.incremental or not v_existe(e["chemin_ue"]):
+            return False, h
+        avant = self.empreintes().get(e["chemin_ue"])
+        if avant is not None:
+            return list(avant) == [h, reglages], h
+        disque = v_fichier_asset(e["chemin_ue"])
+        try:
+            return bool(disque) and os.path.getmtime(disque) > os.path.getmtime(f), h
+        except OSError:
+            return False, h
+
+    def purger(self):
+        """Construction complète incrémentale : supprime des dossiers gérés ce que le manifeste ne contient plus."""
+        if not self.a.incremental or self.a.etendue != "complet":
+            return
+        racine = self.man["chemins"]["racine"]
+        voulus = {e["chemin_ue"] for e in self.man["elements"] if e.get("chemin_ue")}
+        n = 0
+        for d in DOSSIERS_GERES:
+            try:
+                presents = v_lister(f"{racine}/{d}")
+            except Exception:                       # dossier absent
+                presents = []
+            for p in presents:
+                chemin = str(p).split(".")[0]
+                if chemin not in voulus:
+                    v_supprimer(chemin)
+                    self.empreintes().pop(chemin, None)
+                    n += 1
+        self.rapport["elements_purges"] = n
+        if n:
+            v_journal(f"{n} éléments absents du manifeste supprimés des dossiers du décor")
+
     def fichier(self, e):
         return os.path.normpath(os.path.join(self.base, *e["fichier"].split("/")))
 
@@ -422,6 +544,17 @@ class Construction:
     # --- textures ---
     def importer_texture(self, e):
         chemin = e["chemin_ue"]
+        reglages = json.dumps(e["import"], sort_keys=True)
+        garde, empreinte = self.deja_importe(e, reglages)
+        if garde:                                  # incrémental : même image, mêmes réglages
+            tex = v_charger(chemin)
+            if tex is not None:
+                self.noter(chemin, empreinte, reglages)
+                self.rapport["textures"] += 1
+                self.rapport["textures_gardees"] = self.rapport.get("textures_gardees", 0) + 1
+                return tex
+        if self.a.incremental and v_existe(chemin):
+            v_supprimer(chemin)                    # image ou réglages changés : réimport complet
         if not v_existe(chemin):
             v_dossier(e["destination"])
             v_importer_fichier(self.fichier(e), e["destination"], e["nom"])
@@ -431,12 +564,26 @@ class Construction:
             return None
         v_regler_texture(tex, e["import"])
         v_enregistrer(chemin)
+        self.noter(chemin, empreinte, reglages)
         self.rapport["textures"] += 1
         return tex
 
     # --- maillages ---
     def importer_maillage(self, e, controler=True):
         chemin = e["chemin_ue"]
+        reglages = REGLAGES_MAILLAGE               # pas de niveaux de détail fabriqués ici (LODS_AUTO de La Sainte Baume)
+        garde, empreinte = self.deja_importe(e, reglages)
+        if garde:                                  # incrémental : même fichier, mêmes réglages, ni import ni reconstruction
+            sm = v_charger(chemin)
+            if sm is not None:
+                if controler:
+                    self.controle_bornes(e, sm)
+                self.noter(chemin, empreinte, reglages)
+                self.rapport["maillages"] += 1
+                self.rapport["maillages_gardes"] = self.rapport.get("maillages_gardes", 0) + 1
+                return sm
+        if self.a.incremental and v_existe(chemin):
+            v_supprimer(chemin)                    # source ou réglages changés : réimport complet
         if not v_existe(chemin):
             tampon = f"{self.man['chemins'].get('editeur_seulement', self.man['chemins']['racine'])}/_Import/{e['nom']}"
             v_dossier(tampon)
@@ -461,6 +608,7 @@ class Construction:
         if controler:
             self.controle_bornes(e, sm)
         v_enregistrer(chemin)
+        self.noter(chemin, empreinte, reglages)
         self.rapport["maillages"] += 1
         return sm
 
@@ -726,16 +874,22 @@ class Construction:
         if a.mire and not self.mire():
             return self.fin()
         tex_el, mi_el, mesh_el = self.selection()
-        v_journal(f"{a.etendue} : {len(tex_el)} textures, {len(mi_el)} variantes, {len(mesh_el)} maillages")
+        v_journal(f"{a.etendue} : {len(tex_el)} textures, {len(mi_el)} variantes, {len(mesh_el)} maillages"
+                  + (" (incrémental)" if a.incremental else ""))
+        self.purger()
         textures = {e["nom"]: self.importer_texture(e) for e in tex_el}
         variantes = {e["nom"]: self.variante(e, textures) for e in mi_el}
         maillages = {}
         for e in mesh_el:
             sm = self.importer_maillage(e)
             if e.get("materiau") in variantes:
-                v_affecter_materiau(sm, variantes[e["materiau"]])
-                v_enregistrer(e["chemin_ue"])
+                mi = variantes[e["materiau"]]
+                # même variante déjà posée (maillage gardé) : ne pas la reposer, ce qui reconstruirait le maillage
+                if v_chemin_materiau_0(sm) is None or v_chemin_materiau_0(sm) != v_chemin_objet(mi):
+                    v_affecter_materiau(sm, mi)
+                    v_enregistrer(e["chemin_ue"])
             maillages[e["nom"]] = sm
+        self.ecrire_empreintes()
         if not a.seulement_assets:
             # --niveau : voie hybride, le niveau prend le chemin d'une cellule de Hafren South (PROTOCOLE.md § 0 quater)
             niveau = a.niveau or self.man["essais"][a.etendue]["niveau"]
@@ -758,6 +912,7 @@ class Construction:
         return self.fin()
 
     def fin(self):
+        self.ecrire_empreintes()
         self.rapport["fin"] = time.strftime("%Y-%m-%d %H:%M:%S")
         d = v_dossier_saved()
         os.makedirs(d, exist_ok=True)
@@ -780,9 +935,17 @@ def main():
         #   UnrealEditor.exe acr.uproject -ExecutePythonScript="...\construire_niveau.py --etendue E3 --mire --quitter"
         raise RuntimeError("sous-systèmes de l'éditeur absents : lancer ce script dans l'éditeur complet "
                            "(UnrealEditor.exe ... -ExecutePythonScript=\"...\"), pas avec -run=pythonscript")
+    c = None
     try:
-        return Construction(a).executer()
+        c = Construction(a)
+        return c.executer()
     except Exception:
+        # empreintes des éléments déjà importés gardées malgré l'erreur (construction incrémentale, 28/11/2026)
+        if c is not None:
+            try:
+                c.ecrire_empreintes()
+            except Exception:
+                pass
         # avec --quitter personne ne lit la console : l'erreur va dans un fichier à côté du rapport
         import traceback
         d = v_dossier_saved()

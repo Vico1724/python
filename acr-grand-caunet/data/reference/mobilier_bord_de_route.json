@@ -2728,6 +2728,16 @@
    "source": "ajout plausible : extincteur du poste d'arrivée",
    "nature": "rallye",
    "ajout": "décor de course v13"
+  },
+  {
+   "type": "tente_pliante",
+   "pk_m": 7317.5,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "enfoncement_m": 0.14,
+   "source": "demande du directeur du 28/11/2026 : tonnelle au point de stop, au-dessus de la table des officiels (BC_MarshalStartEndSequencePC du jeu, PK 7316,9, 1,45 m au-delà du bord droit ; stop à PK 7316,4 d'après le relevé de l'étape 1). Le talus de droite monte de 0,7 m sur 3 m : la tonnelle mord de 0,7 m sur l'accotement goudronné (pieds de devant sur la chaussée) ; enfoncée de 0,14 m pour que le pied le plus bas touche le sol, ceux de derrière entrent de 0,35 à 0,46 m dans le talus",
+   "nature": "rallye",
+   "ajout": "décor v26 (28/11/2026)"
   }
  ],
  "non_poses": [

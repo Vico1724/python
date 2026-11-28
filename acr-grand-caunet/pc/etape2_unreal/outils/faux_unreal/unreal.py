@@ -261,6 +261,16 @@ class MaterialEditingLibrary:
     def set_material_instance_scalar_parameter_value(mi, nom, valeur):
         mi.props.setdefault("scalaires", {})[nom] = float(valeur)
 
+    # repris de La Sainte Baume le 28/11/2026 : une seconde construction (incrémentale) retrouve nos variantes
+    @staticmethod
+    def set_material_instance_vector_parameter_value(mi, nom, valeur):
+        mi.props.setdefault("vecteurs", {})[nom] = valeur
+
+    @staticmethod
+    def clear_all_material_instance_parameters(mi):
+        for k in ("textures", "scalaires", "vecteurs"):
+            mi.props.pop(k, None)
+
     @staticmethod
     def create_material_expression(m, cls, x, y):
         return cls()
@@ -381,6 +391,13 @@ class _LES:
 class _SMES:
     def remove_collisions(self, sm):
         sm.props["collisions_retirees"] = True
+
+    # réglages de construction du niveau de détail 0 (champ de distance retiré, repris de La Sainte Baume le 28/11/2026)
+    def get_lod_build_settings(self, sm, i):
+        return sm.props.setdefault("reglages_construction", _Objet())
+
+    def set_lod_build_settings(self, sm, i, r):
+        sm.props["reglages_construction"] = r
 
 
 class StaticMeshEditorSubsystem:

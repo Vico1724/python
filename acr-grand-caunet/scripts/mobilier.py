@@ -171,7 +171,9 @@ def objets(route=None):
             dernier = pk
         lignes.append({"nom": l["nom"], "cables": bool(l.get("cables")), "poteaux": poteaux})
     for o in cfg.get("objets", []):
-        ajoute(o["type"], o["pk_m"], o["cote"], o["decalage_m"], o.get("source", ""), lacet_en_plus=float(o.get("lacet_en_plus_deg", 0)))
+        a = ajoute(o["type"], o["pk_m"], o["cote"], o["decalage_m"], o.get("source", ""), lacet_en_plus=float(o.get("lacet_en_plus_deg", 0)))
+        if "enfoncement_m" in o:                                 # objet large sur un sol en pente : réglé à la main
+            a["enfoncement_m"] = float(o["enfoncement_m"])
     # Rochers : un tronçon de bord de route donne une rangée de blocs du jeu, de taille et d'orientation variées.
     # Hauteur visée tirée entre les deux bornes relevées ; le bloc ne mord jamais sur la chaussée ; au-dessus de
     # 35 cm il a une collision (cylindre de roche, plus étroit que le bloc pour ne pas arrêter une roue qui le frôle).
