@@ -1,9 +1,9 @@
 {
   "journaux": [
-    "journal\\decor_v19.sortie.log"
+    "journal\\decor_v20.sortie.log"
   ],
+  "raison": "cycle 9f : balises J6 au lieu des blocs figurant les bornes blanches ; décor seul",
   "statut": "installé",
-  "version": "sainte_baume_v15",
-  "raison": "cycle 9e : garrigue au-dessus des parois corrigées ; décor seul",
-  "date": "2026-11-28T13:34:25"
+  "version": "sainte_baume_v16",
+  "date": "2026-11-28T14:30:24"
 }

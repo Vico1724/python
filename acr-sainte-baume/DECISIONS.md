@@ -444,3 +444,10 @@ Chaque choix : date, choix, raison, comment revenir dessus.
    - `scripts/outils/balises_cycle9.py` ajoute le type `balise_j6`, sans collision (balise souple), et convertit 13 rangées de blocs en 17 balises. Les blocs convertis sont gardés sous `rochers_convertis_en_balises_cycle9`.
    - Les « bornes béton blanc/gris » restent des blocs : la borne de béton du jeu ne fait que 0,5 m.
    - La route physique installée garde, aux mêmes endroits, les cylindres de collision des anciens blocs, jusqu'à sa prochaine reconstruction.
+85. **Feuillage éclairci à tous les niveaux de détail** (cycle 9g ; décor v21, 16 min, 152 variantes, 0 alerte ; installé comme `sainte_baume_v17`, 28/11/2026, 14 h 55).
+   - Mesure sur les 85 planches de l'essai du 28/11 : la teinte du vert (74° en jeu, 81° sur la course) et sa saturation (0,29 et 0,29) sont justes.
+   - La clarté, ramenée à la ligne blanche, est en revanche de 0,19 en jeu contre 0,30 sur la course.
+   - `Leaves_ColorBrightness` (1,0 dans `M_SpeedTree` et `M_Impostor`) est porté à 1,15, prudemment, car l'heure choisie en jeu joue aussi.
+   - Il est réglé sur les feuilles, leurs transitions et les imposteurs : le même éclaircissement de près et de loin, sans changement d'aspect en s'approchant.
+   - Le relevé `vegetation_du_jeu.json` gagne les emplacements « feuillage » et les chaînes de parents de 665 matériaux. 197 feuillages du jeu deviennent factices, et `M_Impostor` s'y ajoute.
+   - Variantes `MI_GC_<…>_Proche` : clarté pour toutes, fondu près de la caméra en plus pour les feuilles proches.

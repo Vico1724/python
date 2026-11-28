@@ -26,7 +26,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/BroomCreeper/MI_BroomCreeper"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/BroomCreeper/SM_BroomCreeper02": {
    "bornes_cm": {
@@ -47,7 +48,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/BroomCreeper/MI_BroomCreeper"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/BroomCreeper/SM_BroomCreeper03": {
    "bornes_cm": {
@@ -68,7 +70,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/BroomCreeper/MI_BroomCreeper"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/BroomCreeper/SM_BroomCreeper04": {
    "bornes_cm": {
@@ -89,7 +92,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/BroomCreeper/MI_BroomCreeper"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/BroomCreeper/SM_BroomCreeper05": {
    "bornes_cm": {
@@ -110,7 +114,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/BroomCreeper/MI_BroomCreeper"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/Citrus/SM_Citrus_01": {
    "bornes_cm": {
@@ -131,7 +136,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/Citrus/MI_Citrus"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/DeadLeaves/SM_Dead_Leaves_01": {
    "bornes_cm": {
@@ -152,7 +158,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/DeadLeaves/MI_DeadLeaves_01"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/DeadLeaves/SM_Dead_Leaves_02": {
    "bornes_cm": {
@@ -173,7 +180,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/DeadLeaves/MI_DeadLeaves_01"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/DryGrass03/SM_Drygrass03": {
    "bornes_cm": {
@@ -194,7 +202,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/DryGrass03/MI_Drygrass03"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/DryGrass04/SM_Drygrass04": {
    "bornes_cm": {
@@ -215,7 +224,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/DryGrass04/MI_Drygrass04"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/DryGrass04/SM_Drygrass04a": {
    "bornes_cm": {
@@ -236,7 +246,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/DryGrass04/MI_Drygrass04"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/DryGrass05/SM_Drygrass05": {
    "bornes_cm": {
@@ -257,7 +268,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/DryGrass05/MI_Drygrass05"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/DryGrass06/SM_Drygrass06": {
    "bornes_cm": {
@@ -278,7 +290,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/DryGrass06/MI_Drygrass06"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/DryGrass07/SM_Drygrass07": {
    "bornes_cm": {
@@ -299,7 +312,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/DryGrass07/MI_Drygrass07"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/DryGrass07/SM_Drygrass08": {
    "bornes_cm": {
@@ -320,7 +334,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/DryGrass07/MI_Drygrass07"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/DryGrass09/SM_Drygrass09": {
    "bornes_cm": {
@@ -341,7 +356,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/DryGrass09/MI_Drygrass09"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/FlowerPlant01/SM_Flowerplant01": {
    "bornes_cm": {
@@ -362,7 +378,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/FlowerPlant01/MI_Flowerplant01"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/GreenGrass03/SM_Greengrass03": {
    "bornes_cm": {
@@ -383,7 +400,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/GreenGrass03/MI_Greengrass03_var1"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/GreenGrassLong02/SM_GreengrassLong02": {
    "bornes_cm": {
@@ -406,7 +424,8 @@
     "/Game/Foliage/GroundCover/GreenGrassLong02/MI_GreengrassLong02_var1",
     "/Game/Foliage/GroundCover/GreenGrassLong02/MI_GreengrassLong02_var1_LOD"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/GreenGrassLongExtended01/SM_Greengrass_Extended_long_01": {
    "bornes_cm": {
@@ -429,7 +448,8 @@
     "/Game/Foliage/GroundCover/GreenGrassLongExtended01/MI_Greengrass_Extended_long_01_Mat",
     "/Game/Foliage/GroundCover/GreenGrassLongExtended01/Greengrass_Extended_long_01_Mat_LOD"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/IvyCreeper/SM_Ivy_01": {
    "bornes_cm": {
@@ -450,7 +470,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/IvyCreeper/MI_Ivy07"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/IvyCreeper/SM_Ivy_03": {
    "bornes_cm": {
@@ -471,7 +492,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/IvyCreeper/MI_Ivy07"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/IvyCreeper/SM_Ivy_04": {
    "bornes_cm": {
@@ -492,7 +514,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/IvyCreeper/MI_Ivy07"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/IvyCreeper/SM_Ivy_05": {
    "bornes_cm": {
@@ -513,7 +536,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/IvyCreeper/MI_Ivy07"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/Ribwort/SM_Ribwort_01": {
    "bornes_cm": {
@@ -534,7 +558,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/Ribwort/MI_Ribwort"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/Sorrel/SM_Sorrel_01": {
    "bornes_cm": {
@@ -555,7 +580,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/Sorrel/MI_Sorrel"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass01": {
    "bornes_cm": {
@@ -576,7 +602,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WildGrass/MI_WildGrass01"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass01Wide": {
    "bornes_cm": {
@@ -597,7 +624,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WildGrass/MI_WildGrass01"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass02": {
    "bornes_cm": {
@@ -618,7 +646,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WildGrass/MI_WildGrass02"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass03": {
    "bornes_cm": {
@@ -639,7 +668,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WildGrass/MI_WildGrass03"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass05": {
    "bornes_cm": {
@@ -660,7 +690,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WildGrass/MI_MonteCarloWildGrass04"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WildGrass/SM_WildGrassElatia01Wide": {
    "bornes_cm": {
@@ -681,7 +712,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WildGrass/MI_WildGrassElatia01"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WildGrass/SM_WildGrassMonteCarlo01Wide": {
    "bornes_cm": {
@@ -702,7 +734,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WildGrass/MI_WildGrassMonteCarlo01"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WildGrass/SM_WildGrassServicePark": {
    "bornes_cm": {
@@ -723,7 +756,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WildGrass/MI_WildGrassServicePark01"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/Willow/SM_Willow_01": {
    "bornes_cm": {
@@ -744,7 +778,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/Willow/MI_Willow"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/Willow/SM_Willow_03a": {
    "bornes_cm": {
@@ -765,7 +800,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/Willow/MI_Willow3"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/Willow/SM_Willow_03b": {
    "bornes_cm": {
@@ -786,7 +822,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/Willow/MI_Willow3"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/Willow/SM_Willow_04a": {
    "bornes_cm": {
@@ -807,7 +844,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/Willow/MI_Willow4"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WillowFlower/SM_WillowFlower_01": {
    "bornes_cm": {
@@ -828,7 +866,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WillowFlower/MI_willowflower"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WillowFlower/SM_WillowFlower_02": {
    "bornes_cm": {
@@ -849,7 +888,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WillowFlower/MI_willowflower"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WillowFlower/SM_WillowFlower_03": {
    "bornes_cm": {
@@ -870,7 +910,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WillowFlower/MI_willowflower"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/GroundCover/WillowFlower/SM_WillowFlower_04": {
    "bornes_cm": {
@@ -891,7 +932,8 @@
    "materiaux": [
     "/Game/Foliage/GroundCover/WillowFlower/MI_willowflower"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine01": {
    "bornes_cm": {
@@ -927,6 +969,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine02": {
@@ -963,6 +1011,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine03": {
@@ -999,6 +1053,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine04": {
@@ -1035,6 +1095,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine05": {
@@ -1071,6 +1137,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine06": {
@@ -1107,6 +1179,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine07": {
@@ -1140,7 +1218,13 @@
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07Impostor",
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine08": {
    "bornes_cm": {
@@ -1173,7 +1257,13 @@
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08Impostor",
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine09": {
    "bornes_cm": {
@@ -1209,6 +1299,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine10": {
@@ -1245,6 +1341,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine11": {
@@ -1281,6 +1383,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine12": {
@@ -1310,7 +1418,13 @@
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12Impostor",
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    1,
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine13": {
    "bornes_cm": {
@@ -1342,6 +1456,12 @@
    "fondu_camera": [
     0,
     1
+   ],
+   "feuillage": [
+    0,
+    1,
+    2,
+    3
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine14": {
@@ -1378,6 +1498,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/AleppoPine/SM_AleppoPine15": {
@@ -1414,6 +1540,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BackdropTrees/SM_BGBlackmaple_01": {
@@ -1435,7 +1567,8 @@
    "materiaux": [
     "/Game/Foliage/Trees/BackdropTrees/MM_Backdrop_Inst"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": []
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree01": {
    "bornes_cm": {
@@ -1468,7 +1601,13 @@
     "/Game/Foliage/Trees/Baretree/MI_Baretree01Impostor",
     "/Game/Foliage/Trees/Baretree/MI_Baretree01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree02": {
    "bornes_cm": {
@@ -1501,7 +1640,13 @@
     "/Game/Foliage/Trees/Baretree/MI_Baretree02Impostor",
     "/Game/Foliage/Trees/Baretree/MI_Baretree02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree03": {
    "bornes_cm": {
@@ -1534,7 +1679,13 @@
     "/Game/Foliage/Trees/Baretree/MI_Baretree03Impostor",
     "/Game/Foliage/Trees/Baretree/MI_Baretree03Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree04": {
    "bornes_cm": {
@@ -1567,7 +1718,13 @@
     "/Game/Foliage/Trees/Baretree/MI_Baretree04Impostor",
     "/Game/Foliage/Trees/Baretree/MI_Baretree04Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree05": {
    "bornes_cm": {
@@ -1603,6 +1760,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree06": {
@@ -1636,7 +1799,13 @@
     "/Game/Foliage/Trees/Baretree/MI_Baretree06Impostor",
     "/Game/Foliage/Trees/Baretree/MI_Baretree06Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree07": {
    "bornes_cm": {
@@ -1669,7 +1838,13 @@
     "/Game/Foliage/Trees/Baretree/MI_Baretree07Impostor",
     "/Game/Foliage/Trees/Baretree/MI_Baretree07Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree08": {
    "bornes_cm": {
@@ -1702,7 +1877,13 @@
     "/Game/Foliage/Trees/Baretree/MI_Baretree08Impostor",
     "/Game/Foliage/Trees/Baretree/MI_Baretree08Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree09": {
    "bornes_cm": {
@@ -1738,6 +1919,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree10": {
@@ -1774,6 +1961,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree11": {
@@ -1807,7 +2000,13 @@
     "/Game/Foliage/Trees/Baretree/MI_Baretree11Impostor",
     "/Game/Foliage/Trees/Baretree/MI_Baretree11Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Baretree/SM_Baretree13": {
    "bornes_cm": {
@@ -1840,7 +2039,13 @@
     "/Game/Foliage/Trees/Baretree/MI_Baretree13Impostor",
     "/Game/Foliage/Trees/Baretree/MI_Baretree13Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BaretreeB/SM_BaretreeB01": {
    "bornes_cm": {
@@ -1873,7 +2078,13 @@
     "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01Impostor",
     "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BaretreeB/SM_BaretreeB02": {
    "bornes_cm": {
@@ -1906,7 +2117,13 @@
     "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02Impostor",
     "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BaretreeB/SM_BaretreeB03": {
    "bornes_cm": {
@@ -1939,7 +2156,13 @@
     "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03Impostor",
     "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BaretreeCreeper/SM_BaretreeCreeper01": {
    "bornes_cm": {
@@ -1976,7 +2199,13 @@
     "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01Impostor",
     "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    2,
+    5,
+    6,
+    7
+   ]
   },
   "/Game/Foliage/Trees/BaretreeCreeper/SM_BaretreeCreeper02": {
    "bornes_cm": {
@@ -2013,7 +2242,13 @@
     "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Impostor",
     "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    2,
+    5,
+    6,
+    7
+   ]
   },
   "/Game/Foliage/Trees/BaretreeCut/SM_BaretreeCut01": {
    "bornes_cm": {
@@ -2042,7 +2277,11 @@
     "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut01Impostor",
     "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/BaretreeCut/SM_BaretreeCut02": {
    "bornes_cm": {
@@ -2075,7 +2314,11 @@
     "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02Impostor",
     "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BaretreeCut/SM_BaretreeCut03": {
    "bornes_cm": {
@@ -2108,7 +2351,11 @@
     "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03Impostor",
     "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BaretreeWhite/SM_BaretreeWhite01": {
    "bornes_cm": {
@@ -2141,7 +2388,13 @@
     "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01Impostor",
     "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BaretreeWhite/SM_BaretreeWhite02": {
    "bornes_cm": {
@@ -2174,7 +2427,13 @@
     "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02Impostor",
     "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BaretreeWhiteSweden/SM_BaretreeWhiteSweden01": {
    "bornes_cm": {
@@ -2210,6 +2469,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BaretreeWhiteSweden/SM_BaretreeWhiteSweden02": {
@@ -2246,6 +2511,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BaretreeWhiteSweden/SM_BaretreeWhiteSweden06": {
@@ -2282,6 +2553,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BaretreeWhiteSweden/SM_BaretreeWhiteSweden14": {
@@ -2315,7 +2592,13 @@
     "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14Impostor",
     "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BeechBare/SM_BeechBare01": {
    "bornes_cm": {
@@ -2351,6 +2634,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BeechBare/SM_BeechBare02": {
@@ -2387,6 +2676,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BeechBare/SM_BeechBare03": {
@@ -2423,6 +2718,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BeechBareSweden/SM_BeechBareSweden01": {
@@ -2459,6 +2760,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BirchBareSweden/SM_BirchBareSweden01": {
@@ -2495,6 +2802,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BirchBareSweden/SM_BirchBareSweden02": {
@@ -2531,6 +2844,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BirchBareSweden/SM_BirchBareSweden03": {
@@ -2567,6 +2886,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BirchBareSweden/SM_BirchBareSweden04": {
@@ -2603,6 +2928,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Blackmaple/SM_Blackmaple01": {
@@ -2639,6 +2970,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Blackmaple/SM_Blackmaple02": {
@@ -2675,6 +3012,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Blackmaple/SM_Blackmaple03": {
@@ -2711,6 +3054,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Blackmaple/SM_Blackmaple04": {
@@ -2733,6 +3082,9 @@
     "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple04LeafMat"
    ],
    "fondu_camera": [
+    0
+   ],
+   "feuillage": [
     0
    ]
   },
@@ -2770,6 +3122,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo01": {
@@ -2803,7 +3161,13 @@
     "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01Impostor",
     "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo02": {
    "bornes_cm": {
@@ -2836,7 +3200,13 @@
     "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02Impostor",
     "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo03": {
    "bornes_cm": {
@@ -2869,7 +3239,13 @@
     "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03Impostor",
     "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Blackpine/SM_Blackpine01": {
    "bornes_cm": {
@@ -2905,6 +3281,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Blackpine/SM_Blackpine02": {
@@ -2941,6 +3323,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Blackpine/SM_Blackpine03": {
@@ -2977,6 +3365,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Blackpine/SM_Blackpine04": {
@@ -3013,6 +3407,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Blackpine/SM_Blackpine05": {
@@ -3049,6 +3449,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Blackpine/SM_Blackpine06": {
@@ -3085,6 +3491,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Blackpine/SM_Blackpine07": {
@@ -3118,7 +3530,13 @@
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine07Impostor",
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine07Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Blackpine/SM_Blackpine08": {
    "bornes_cm": {
@@ -3151,7 +3569,13 @@
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine08Impostor",
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine08Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Blackpine/SM_Blackpine09": {
    "bornes_cm": {
@@ -3184,7 +3608,13 @@
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine09Impostor",
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine09Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Blackpine/SM_Blackpine10": {
    "bornes_cm": {
@@ -3217,7 +3647,13 @@
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine10Impostor",
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine10Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo01": {
    "bornes_cm": {
@@ -3250,7 +3686,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo02": {
    "bornes_cm": {
@@ -3283,7 +3725,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo03": {
    "bornes_cm": {
@@ -3316,7 +3764,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo04": {
    "bornes_cm": {
@@ -3349,7 +3803,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo05": {
    "bornes_cm": {
@@ -3382,7 +3842,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo06": {
    "bornes_cm": {
@@ -3415,7 +3881,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo07": {
    "bornes_cm": {
@@ -3448,7 +3920,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo08": {
    "bornes_cm": {
@@ -3481,7 +3959,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo09": {
    "bornes_cm": {
@@ -3514,7 +3998,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo11": {
    "bornes_cm": {
@@ -3547,7 +4037,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineMonteCarlo/SM_BlackpineMonteCarlo12": {
    "bornes_cm": {
@@ -3580,7 +4076,13 @@
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12Impostor",
     "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden01": {
    "bornes_cm": {
@@ -3616,6 +4118,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden02": {
@@ -3652,6 +4160,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden03": {
@@ -3688,6 +4202,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden04": {
@@ -3724,6 +4244,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden05": {
@@ -3760,6 +4286,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden06": {
@@ -3796,6 +4328,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden07": {
@@ -3832,6 +4370,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden08": {
@@ -3865,7 +4409,13 @@
     "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08Impostor",
     "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/BlackpineSweden/SM_BlackpineSweden09": {
    "bornes_cm": {
@@ -3898,7 +4448,13 @@
     "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09Impostor",
     "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Boxthorn/SM_Boxthorn01": {
    "bornes_cm": {
@@ -3934,6 +4490,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Boxthorn/SM_Boxthorn02": {
@@ -3970,6 +4532,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Boxthorn/SM_Boxthorn03": {
@@ -4006,6 +4574,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Boxthorn/SM_Boxthorn04": {
@@ -4035,7 +4609,13 @@
     "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04Impostor",
     "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    1,
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/Boxthorn/SM_Boxthorn05": {
    "bornes_cm": {
@@ -4071,6 +4651,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Cypress/SM_Cypress01": {
@@ -4104,7 +4690,13 @@
     "/Game/Foliage/Trees/Cypress/MI_Cypress01Impostor",
     "/Game/Foliage/Trees/Cypress/MI_Cypress01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Cypress/SM_Cypress02": {
    "bornes_cm": {
@@ -4137,7 +4729,13 @@
     "/Game/Foliage/Trees/Cypress/MI_Cypress02Impostor",
     "/Game/Foliage/Trees/Cypress/MI_Cypress02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Cypress/SM_Cypress03": {
    "bornes_cm": {
@@ -4170,7 +4768,13 @@
     "/Game/Foliage/Trees/Cypress/MI_Cypress03Impostor",
     "/Game/Foliage/Trees/Cypress/MI_Cypress03Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Cypress/SM_Cypress04": {
    "bornes_cm": {
@@ -4203,7 +4807,13 @@
     "/Game/Foliage/Trees/Cypress/MI_Cypress04Impostor",
     "/Game/Foliage/Trees/Cypress/MI_Cypress04Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/CypressHedge/SM_CypressHedge01": {
    "bornes_cm": {
@@ -4230,7 +4840,11 @@
     "/Game/Foliage/Trees/CypressHedge/MI_CypressHedge01ImpostorTransition",
     "/Game/Foliage/Trees/CypressHedge/MI_CypressHedge01Impostor"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/CypressWildMonteCarlo/SM_CypressWildMonteCarlo04": {
    "bornes_cm": {
@@ -4263,7 +4877,13 @@
     "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04Impostor",
     "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/CypressWildMonteCarlo/SM_CypressWildMonteCarlo05": {
    "bornes_cm": {
@@ -4299,6 +4919,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Fig/SM_Fig01": {
@@ -4332,7 +4958,13 @@
     "/Game/Foliage/Trees/Fig/MI_Fig01Impostor",
     "/Game/Foliage/Trees/Fig/MI_Fig01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Fig/SM_Fig02": {
    "bornes_cm": {
@@ -4365,7 +4997,13 @@
     "/Game/Foliage/Trees/Fig/MI_Fig02Impostor",
     "/Game/Foliage/Trees/Fig/MI_Fig02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Hedge/SM_Hedge01": {
    "bornes_cm": {
@@ -4396,7 +5034,13 @@
     "/Game/Foliage/Trees/Hedge/MI_Hedge01ImpostorTransition",
     "/Game/Foliage/Trees/Hedge/MI_Hedge01Impostor"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Hedge/SM_Hedge02": {
    "bornes_cm": {
@@ -4425,7 +5069,13 @@
     "/Game/Foliage/Trees/Hedge/MI_Hedge02Impostor",
     "/Game/Foliage/Trees/Hedge/MI_Hedge02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    1,
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/Hedge/SM_Hedge06": {
    "bornes_cm": {
@@ -4452,7 +5102,11 @@
     "/Game/Foliage/Trees/Hedge/MI_Hedge06ImpostorTransition",
     "/Game/Foliage/Trees/Hedge/MI_Hedge06Impostor"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/Hedge/SM_Hedge07": {
    "bornes_cm": {
@@ -4481,7 +5135,13 @@
     "/Game/Foliage/Trees/Hedge/MI_Hedge07Impostor",
     "/Game/Foliage/Trees/Hedge/MI_Hedge07Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    1,
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/Hedge/SM_Hedge08": {
    "bornes_cm": {
@@ -4508,7 +5168,13 @@
     "/Game/Foliage/Trees/Hedge/MI_Hedge08ImpostorTransition",
     "/Game/Foliage/Trees/Hedge/MI_Hedge08Impostor"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    1,
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/Larch/SM_Larch01": {
    "bornes_cm": {
@@ -4544,6 +5210,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Larch/SM_Larch02": {
@@ -4580,6 +5252,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Larch/SM_Larch03": {
@@ -4616,6 +5294,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Larch/SM_Larch04": {
@@ -4652,6 +5336,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Larch/SM_Larch05": {
@@ -4688,6 +5378,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Larch/SM_Larch06": {
@@ -4724,6 +5420,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/LarchBare/SM_LarchBare01": {
@@ -4757,7 +5459,13 @@
     "/Game/Foliage/Trees/LarchBare/MI_LarchBare01Impostor",
     "/Game/Foliage/Trees/LarchBare/MI_LarchBare01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/LarchBare/SM_LarchBare02": {
    "bornes_cm": {
@@ -4790,7 +5498,13 @@
     "/Game/Foliage/Trees/LarchBare/MI_LarchBare02Impostor",
     "/Game/Foliage/Trees/LarchBare/MI_LarchBare02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/LarchWales/SM_LarchWales01": {
    "bornes_cm": {
@@ -4826,6 +5540,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Olivetree/SM_Olivetree01": {
@@ -4862,6 +5582,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Olivetree/SM_Olivetree02": {
@@ -4898,6 +5624,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Olivetree/SM_Olivetree03": {
@@ -4934,6 +5666,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch01": {
@@ -4970,6 +5708,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch02": {
@@ -5006,6 +5750,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch03": {
@@ -5042,6 +5792,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch04": {
@@ -5078,6 +5834,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch06": {
@@ -5114,6 +5876,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch07": {
@@ -5150,6 +5918,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch08": {
@@ -5186,6 +5960,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch11": {
@@ -5222,6 +6002,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch12": {
@@ -5258,6 +6044,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch13": {
@@ -5294,6 +6086,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Silverbirch/SM_Silverbirch14": {
@@ -5330,6 +6128,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SilverbirchWales/SM_SilverbirchWales07": {
@@ -5363,7 +6167,13 @@
     "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07Impostor",
     "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SilverbirchWales/SM_SilverbirchWales08": {
    "bornes_cm": {
@@ -5396,7 +6206,13 @@
     "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08Impostor",
     "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Smoketree/SM_Smoketree01": {
    "bornes_cm": {
@@ -5429,7 +6245,13 @@
     "/Game/Foliage/Trees/Smoketree/MI_Smoketree01Impostor",
     "/Game/Foliage/Trees/Smoketree/MI_Smoketree01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Smoketree/SM_Smoketree02": {
    "bornes_cm": {
@@ -5462,7 +6284,13 @@
     "/Game/Foliage/Trees/Smoketree/MI_Smoketree02Impostor",
     "/Game/Foliage/Trees/Smoketree/MI_Smoketree02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Smoketree/SM_Smoketree04": {
    "bornes_cm": {
@@ -5495,7 +6323,13 @@
     "/Game/Foliage/Trees/Smoketree/MI_Smoketree04Impostor",
     "/Game/Foliage/Trees/Smoketree/MI_Smoketree04Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Smoketree/SM_Smoketree06": {
    "bornes_cm": {
@@ -5528,7 +6362,13 @@
     "/Game/Foliage/Trees/Smoketree/MI_Smoketree06Impostor",
     "/Game/Foliage/Trees/Smoketree/MI_Smoketree06Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Spruce/SM_Spruce01": {
    "bornes_cm": {
@@ -5561,7 +6401,13 @@
     "/Game/Foliage/Trees/Spruce/MI_Spruce01Impostor",
     "/Game/Foliage/Trees/Spruce/MI_Spruce01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Spruce/SM_Spruce02": {
    "bornes_cm": {
@@ -5594,7 +6440,13 @@
     "/Game/Foliage/Trees/Spruce/MI_Spruce02Impostor",
     "/Game/Foliage/Trees/Spruce/MI_Spruce02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Spruce/SM_Spruce04": {
    "bornes_cm": {
@@ -5630,6 +6482,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Spruce/SM_Spruce05": {
@@ -5663,7 +6521,13 @@
     "/Game/Foliage/Trees/Spruce/MI_Spruce05Impostor",
     "/Game/Foliage/Trees/Spruce/MI_Spruce05Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Spruce/SM_Spruce06": {
    "bornes_cm": {
@@ -5696,7 +6560,13 @@
     "/Game/Foliage/Trees/Spruce/MI_Spruce06Impostor",
     "/Game/Foliage/Trees/Spruce/MI_Spruce06Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/Spruce/SM_Spruce07": {
    "bornes_cm": {
@@ -5732,6 +6602,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/Spruce/SM_Spruce08": {
@@ -5765,7 +6641,13 @@
     "/Game/Foliage/Trees/Spruce/MI_Spruce08Impostor",
     "/Game/Foliage/Trees/Spruce/MI_Spruce08Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceHarvested/SM_SpruceHarvested01": {
    "bornes_cm": {
@@ -5794,7 +6676,11 @@
     "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested01Impostor",
     "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested01Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/SpruceHarvested/SM_SpruceHarvested02": {
    "bornes_cm": {
@@ -5823,7 +6709,11 @@
     "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested02Impostor",
     "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/SpruceHarvested/SM_SpruceHarvested03": {
    "bornes_cm": {
@@ -5852,7 +6742,11 @@
     "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested03Impostor",
     "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested03Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/SpruceHarvested/SM_SpruceHarvested04": {
    "bornes_cm": {
@@ -5881,7 +6775,11 @@
     "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested04Impostor",
     "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested04Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo01": {
    "bornes_cm": {
@@ -5917,6 +6815,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo02": {
@@ -5950,7 +6854,13 @@
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02Impostor",
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo03": {
    "bornes_cm": {
@@ -5979,7 +6889,11 @@
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo03Impostor",
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo03Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    2,
+    3
+   ]
   },
   "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo04": {
    "bornes_cm": {
@@ -6012,7 +6926,13 @@
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04Impostor",
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo05": {
    "bornes_cm": {
@@ -6045,7 +6965,13 @@
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05Impostor",
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo06": {
    "bornes_cm": {
@@ -6078,7 +7004,13 @@
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06Impostor",
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo07": {
    "bornes_cm": {
@@ -6111,7 +7043,13 @@
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07Impostor",
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceMonteCarlo/SM_SpruceMonteCarlo08": {
    "bornes_cm": {
@@ -6144,7 +7082,13 @@
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08Impostor",
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden01": {
    "bornes_cm": {
@@ -6180,6 +7124,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden02": {
@@ -6216,6 +7166,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden04": {
@@ -6249,7 +7205,13 @@
     "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04Impostor",
     "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden06": {
    "bornes_cm": {
@@ -6285,6 +7247,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden07": {
@@ -6318,7 +7286,13 @@
     "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07Impostor",
     "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden08": {
    "bornes_cm": {
@@ -6354,6 +7328,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden09": {
@@ -6390,6 +7370,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden10": {
@@ -6422,6 +7408,12 @@
    "fondu_camera": [
     0,
     1
+   ],
+   "feuillage": [
+    0,
+    1,
+    2,
+    3
    ]
   },
   "/Game/Foliage/Trees/SpruceSweden/SM_SpruceSweden11": {
@@ -6454,6 +7446,12 @@
    "fondu_camera": [
     0,
     1
+   ],
+   "feuillage": [
+    0,
+    1,
+    2,
+    3
    ]
   },
   "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales01": {
@@ -6490,6 +7488,12 @@
    "fondu_camera": [
     1,
     3
+   ],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales02": {
@@ -6526,6 +7530,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales03": {
@@ -6559,7 +7569,13 @@
     "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03Impostor",
     "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales04": {
    "bornes_cm": {
@@ -6592,7 +7608,13 @@
     "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04Impostor",
     "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales05": {
    "bornes_cm": {
@@ -6628,6 +7650,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales06": {
@@ -6664,6 +7692,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales07": {
@@ -6697,7 +7731,13 @@
     "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07Impostor",
     "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07Billboard"
    ],
-   "fondu_camera": []
+   "fondu_camera": [],
+   "feuillage": [
+    1,
+    3,
+    4,
+    5
+   ]
   },
   "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales08": {
    "bornes_cm": {
@@ -6733,6 +7773,12 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   },
   "/Game/Foliage/Trees/SpruceWales/SM_SpruceWales09": {
@@ -6769,10 +7815,29 @@
    "fondu_camera": [
     0,
     2
+   ],
+   "feuillage": [
+    0,
+    2,
+    4,
+    5
    ]
   }
  },
  "materiaux_a_fondu": {
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -6783,6 +7848,19 @@
    "parents": [
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -6799,6 +7877,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -6809,6 +7900,19 @@
    "parents": [
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -6825,6 +7929,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -6835,6 +7952,19 @@
    "parents": [
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -6851,6 +7981,71 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -6861,6 +8056,19 @@
    "parents": [
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -6877,6 +8085,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -6887,6 +8108,45 @@
    "parents": [
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -6903,6 +8163,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -6913,6 +8186,19 @@
    "parents": [
     "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -6929,6 +8215,123 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree03Leaf2Mat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree03Leaf2MatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree03Leaf2Mat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Baretree/MI_Baretree05LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -6939,6 +8342,97 @@
    "parents": [
     "/Game/Foliage/Trees/Baretree/MI_Baretree05LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree09Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree09ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree09Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -6955,6 +8449,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree10Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree10ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree10Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Baretree/MI_Baretree10LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -6965,6 +8472,292 @@
    "parents": [
     "/Game/Foliage/Trees/Baretree/MI_Baretree10LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree11Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree11ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree11Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree11LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree11LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree11LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree13Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree13ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree13Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree13LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Baretree/MI_Baretree13LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Baretree/MI_Baretree13LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeB/MI_BaretreeB03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Leaf2Mat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Leaf2MatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeCreeper/MI_BaretreeCreeper02Leaf2Mat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeCut/MI_BaretreeCut03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhite/MI_BaretreeWhite02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -6981,6 +8774,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -6991,6 +8797,19 @@
    "parents": [
     "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden02LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7007,6 +8826,45 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BaretreeWhiteSweden/MI_BaretreeWhiteSweden14LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/BeechBare/MI_BeechBare01LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7017,6 +8875,19 @@
    "parents": [
     "/Game/Foliage/Trees/BeechBare/MI_BeechBare01LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7033,6 +8904,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBare/MI_BeechBare03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BeechBare/MI_BeechBare03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/BeechBare/MI_BeechBare03LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7043,6 +8927,19 @@
    "parents": [
     "/Game/Foliage/Trees/BeechBare/MI_BeechBare03LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BeechBareSweden/MI_BeechBareSweden01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7059,6 +8956,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7069,6 +8979,19 @@
    "parents": [
     "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden01LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7085,6 +9008,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7095,6 +9031,19 @@
    "parents": [
     "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden03LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BirchBareSweden/MI_BirchBareSweden04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7111,6 +9060,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7124,6 +9086,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7134,6 +9109,19 @@
    "parents": [
     "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7156,6 +9144,19 @@
    ],
    "fondu_propre": true
   },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7166,6 +9167,97 @@
    "parents": [
     "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7182,6 +9274,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Blackpine/MI_Blackpine02LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7192,6 +9297,19 @@
    "parents": [
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine02LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7208,6 +9326,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Blackpine/MI_Blackpine04LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7218,6 +9349,19 @@
    "parents": [
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine04LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7234,6 +9378,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Blackpine/MI_Blackpine06LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7244,6 +9401,409 @@
    "parents": [
     "/Game/Foliage/Trees/Blackpine/MI_Blackpine06LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine09Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine09ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine09Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine09LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine09LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine09LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine10Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine10ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine10Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine10LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Blackpine/MI_Blackpine10LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Blackpine/MI_Blackpine10LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7260,6 +9820,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7270,6 +9843,19 @@
    "parents": [
     "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden02LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7286,6 +9872,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7296,6 +9895,19 @@
    "parents": [
     "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden04LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7312,6 +9924,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7322,6 +9947,19 @@
    "parents": [
     "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden06LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7338,6 +9976,71 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/BlackpineSweden/MI_BlackpineSweden09LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7348,6 +10051,19 @@
    "parents": [
     "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7364,6 +10080,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7374,6 +10103,45 @@
    "parents": [
     "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": false
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7390,6 +10158,162 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress04Leaf2Mat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Cypress/MI_Cypress04Leaf2MatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Cypress/MI_Cypress04Leaf2Mat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/CypressHedge/MI_CypressHedge01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/CypressHedge/MI_CypressHedge01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/CypressHedge/MI_CypressHedge01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7400,6 +10324,188 @@
    "parents": [
     "/Game/Foliage/Trees/CypressWildMonteCarlo/MI_CypressWildMonteCarlo05LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Fig/MI_Fig01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Fig/MI_Fig01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Fig/MI_Fig01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Fig/MI_Fig01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Fig/MI_Fig01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Fig/MI_Fig01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Fig/MI_Fig02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Fig/MI_Fig02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Fig/MI_Fig02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Fig/MI_Fig02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Fig/MI_Fig02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Fig/MI_Fig02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Hedge/MI_Hedge08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Hedge/MI_Hedge08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7416,6 +10522,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Larch/MI_Larch02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Larch/MI_Larch02LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7426,6 +10545,19 @@
    "parents": [
     "/Game/Foliage/Trees/Larch/MI_Larch02LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7442,6 +10574,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Larch/MI_Larch04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Larch/MI_Larch04LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7452,6 +10597,19 @@
    "parents": [
     "/Game/Foliage/Trees/Larch/MI_Larch04LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7468,6 +10626,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Larch/MI_Larch06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Larch/MI_Larch06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Larch/MI_Larch06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Larch/MI_Larch06LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7478,6 +10649,71 @@
    "parents": [
     "/Game/Foliage/Trees/Larch/MI_Larch06LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchBare/MI_LarchBare01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchBare/MI_LarchBare01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchBare/MI_LarchBare01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchBare/MI_LarchBare01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchBare/MI_LarchBare02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchBare/MI_LarchBare02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchBare/MI_LarchBare02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchBare/MI_LarchBare02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/LarchBare/MI_LarchBare02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchWales/MI_LarchWales01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/LarchWales/MI_LarchWales01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/LarchWales/MI_LarchWales01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7494,6 +10730,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Olivetree/MI_Olivetree01OliveleafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7504,6 +10753,19 @@
    "parents": [
     "/Game/Foliage/Trees/Olivetree/MI_Olivetree01OliveleafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7520,6 +10782,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Olivetree/MI_Olivetree03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Olivetree/MI_Olivetree03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Olivetree/MI_Olivetree03OliveleafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7530,6 +10805,19 @@
    "parents": [
     "/Game/Foliage/Trees/Olivetree/MI_Olivetree03OliveleafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7546,6 +10834,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7556,6 +10857,19 @@
    "parents": [
     "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch02LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7572,6 +10886,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7582,6 +10909,19 @@
    "parents": [
     "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch04LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7598,6 +10938,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7608,6 +10961,19 @@
    "parents": [
     "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch07LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7624,6 +10990,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7634,6 +11013,19 @@
    "parents": [
     "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch11LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch12Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7650,6 +11042,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7660,6 +11065,19 @@
    "parents": [
     "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch13LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Silverbirch/MI_Silverbirch14Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7676,6 +11094,227 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SilverbirchWales/MI_SilverbirchWales08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Smoketree/MI_Smoketree06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Smoketree/MI_Smoketree06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce01LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce01LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce01LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/Spruce/MI_Spruce04LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7686,6 +11325,71 @@
    "parents": [
     "/Game/Foliage/Trees/Spruce/MI_Spruce04LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7702,6 +11406,97 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/Spruce/MI_Spruce08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/Spruce/MI_Spruce08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceHarvested/MI_SpruceHarvested04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7712,6 +11507,188 @@
    "parents": [
     "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo01LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo02LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo05LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo06LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceMonteCarlo/MI_SpruceMonteCarlo08LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7728,6 +11705,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7738,6 +11728,45 @@
    "parents": [
     "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden02LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7754,6 +11783,45 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7764,6 +11832,19 @@
    "parents": [
     "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden08LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden09Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7780,6 +11861,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7790,6 +11884,19 @@
    "parents": [
     "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden10LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceSweden/MI_SpruceSweden11Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7806,6 +11913,19 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7816,6 +11936,19 @@
    "parents": [
     "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales01LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales02Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7832,6 +11965,71 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales03LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales04LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7842,6 +12040,19 @@
    "parents": [
     "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales05LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales06Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },
@@ -7858,6 +12069,45 @@
    ],
    "fondu_propre": null
   },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07LeafMat": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07LeafMatTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales07LeafMat",
+    "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
   "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08LeafMat": {
    "parents": [
     "/Game/Materials/General/Masters/M_SpeedTree"
@@ -7868,6 +12118,19 @@
    "parents": [
     "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales08LeafMat",
     "/Game/Materials/General/Masters/M_SpeedTree"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09Impostor": {
+   "parents": [
+    "/Game/Materials/General/Masters/M_Impostor"
+   ],
+   "fondu_propre": null
+  },
+  "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09ImpostorTransition": {
+   "parents": [
+    "/Game/Foliage/Trees/SpruceWales/MI_SpruceWales09Impostor",
+    "/Game/Materials/General/Masters/M_Impostor"
    ],
    "fondu_propre": null
   },

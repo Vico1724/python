@@ -68,6 +68,10 @@ def main():
                 return bool(m["fondu"])
             return fondu(m["parent"], n + 1)
 
+        def est_feuillage(chemin):
+            nom = chemin.rsplit("/", 1)[1].lower()
+            return ("leaf" in nom or "impostor" in nom) and chemin in mats
+
         maillages = {}
         for f in glob.glob(os.path.join(dm, "**", "*.json"), recursive=True):
             bornes, emplacements, materiaux = None, [], []
@@ -84,9 +88,12 @@ def main():
                 continue
             maillages[chemin_jeu(f, dm)] = {
                 "bornes_cm": bornes, "emplacements": emplacements, "materiaux": materiaux,
-                "fondu_camera": [i for i, m in enumerate(materiaux) if m and fondu(m)]}
+                "fondu_camera": [i for i, m in enumerate(materiaux) if m and fondu(m)],
+                # cycle 9 : emplacements du feuillage à tous les niveaux de détail (feuilles, transitions, imposteurs),
+                # pour en régler la clarté de la même façon de près et de loin
+                "feuillage": [i for i, m in enumerate(materiaux) if m and est_feuillage(m)]}
     # chaîne des parents des matériaux à fondu (pour créer leurs factices, parent avant enfant)
-    utiles = {m for x in maillages.values() for i in x["fondu_camera"] for m in [x["materiaux"][i]]}
+    utiles = {x["materiaux"][i] for x in maillages.values() for i in set(x["fondu_camera"]) | set(x["feuillage"])}
     chaines = {}
     for m in sorted(utiles):
         c, x = [], m

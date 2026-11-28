@@ -603,3 +603,15 @@ Gardé tel quel : l'herbe verte des accotements, car la vidéo de course la mont
 | 4 | Couleur de la roche : beige-ocre dans la première moitié, gris-blanc dans la dernière | appréciation |
 | 5 | Relief lointain : aucune fente, aucun trou, pas de saut visible au changement de détail | oui / non + capture |
 | 6 | Fluidité | appréciation |
+
+## Suite du cycle 9 (28/11/2026, après midi)
+
+| Version | Changement |
+|---|---|
+| v13 | Parois adoucies : moins d'aspect « pavés empilés » (PK 14 200, 16 800) |
+| v14 | Talus rocheux plafonnés au-dessus des parois corrigées (garrigue dense sur Street View) |
+| v15 | Garrigue posée sur ces pentes rendues au terrain |
+| v16 | 17 balises de bord de route du jeu (délinéateurs blancs de 1,18 m) au lieu des blocs calcaires qui figuraient les bornes blanches (PK 11 800 à 13 600) |
+| v17 | Feuillage éclairci de 15 %, de près comme de loin. Mesure : le vert était environ 35 % trop sombre par rapport à la vidéo de course (teinte et saturation justes). |
+
+À regarder en plus : balises blanches vers le PK 13 000 ; clarté du feuillage (trop clair ou juste, selon l'heure de jeu choisie).

@@ -4708,18 +4708,42 @@
    "essai": "variante « feux éteints » du jeu posée telle quelle sur nos véhicules (scripts/16_paquet_unreal.py, materiaux_de_remplacement)"
   },
   {
-   "objet": "/Game/Materials/General/Masters/M_SpeedTree",
+   "objet": "/Game/Materials/General/Masters/M_Impostor",
    "type": "Material",
    "parametres_texture": [],
    "parametres_scalaires": [
     "Camera Fade End",
-    "Camera Fade Start"
+    "Camera Fade Start",
+    "Leaves_ColorBrightness"
    ],
    "parametres_vecteur": [],
    "static_switch": {
     "CameraFadeEnable": false
    },
-   "essai": "maître des arbres et arbustes SpeedTree du jeu (fondu près de la caméra, cycle 7)"
+   "essai": "maître des feuillages du jeu (fondu près de la caméra, clarté des feuilles ; cycles 7 et 9)"
+  },
+  {
+   "objet": "/Game/Materials/General/Masters/M_SpeedTree",
+   "type": "Material",
+   "parametres_texture": [],
+   "parametres_scalaires": [
+    "Camera Fade End",
+    "Camera Fade Start",
+    "Leaves_ColorBrightness"
+   ],
+   "parametres_vecteur": [],
+   "static_switch": {
+    "CameraFadeEnable": false
+   },
+   "essai": "maître des feuillages du jeu (fondu près de la caméra, clarté des feuilles ; cycles 7 et 9)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01LeafMat",
@@ -4729,7 +4753,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02LeafMat",
@@ -4739,7 +4771,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03LeafMat",
@@ -4749,7 +4789,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04LeafMat",
@@ -4759,7 +4807,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05LeafMat",
@@ -4769,7 +4825,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06LeafMat",
@@ -4779,7 +4843,47 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09LeafMat",
@@ -4789,7 +4893,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10LeafMat",
@@ -4799,7 +4911,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11LeafMat",
@@ -4809,7 +4929,31 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13LeafMat",
@@ -4819,7 +4963,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14LeafMat",
@@ -4829,7 +4981,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15LeafMat",
@@ -4839,7 +4999,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01LeafMat",
@@ -4849,7 +5017,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02LeafMat",
@@ -4859,7 +5035,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03LeafMat",
@@ -4869,7 +5053,7 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple04LeafMat",
@@ -4879,7 +5063,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06LeafMat",
@@ -4889,7 +5081,239 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01LeafMat",
@@ -4899,7 +5323,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02LeafMat",
@@ -4909,7 +5341,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03LeafMat",
@@ -4919,7 +5359,31 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05LeafMat",
@@ -4929,7 +5393,79 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress01Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress01LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress02Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress02LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress03Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress03LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress04Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress04Leaf2Mat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree01Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree01OliveleafMat",
@@ -4939,7 +5475,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree02Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree02OliveleafMat",
@@ -4949,7 +5493,15 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree03Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree03OliveleafMat",
@@ -4959,7 +5511,855 @@
    "static_switch": {
     "CameraFadeEnable": true
    },
-   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree01Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree01LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree02Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree02LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree04Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree04LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree06Impostor",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree06LeafMat",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Materials/General/Masters/M_SpeedTree",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine01LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine02LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine03LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine04LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine05LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine06LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine07LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine08LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine09LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine10LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine11LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine12LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine13LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine14LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/AleppoPine/MI_AleppoPine15LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple01LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple02LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple03LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Blackmaple/MI_Blackmaple06LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo01LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo02LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackmapleMonteCarlo/MI_BlackmapleMonteCarlo03LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo01LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo02LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo03LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo04LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo05LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo06LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo07LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo08LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo09LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo11LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/BlackpineMonteCarlo/MI_BlackpineMonteCarlo12LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn01LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn02LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn03LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn04LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Boxthorn/MI_Boxthorn05LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress01ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Cypress/MI_Cypress01Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress01LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Cypress/MI_Cypress01LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress02ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Cypress/MI_Cypress02Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress02LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Cypress/MI_Cypress02LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress03ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Cypress/MI_Cypress03Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress03LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Cypress/MI_Cypress03LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress04ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Cypress/MI_Cypress04Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Cypress/MI_Cypress04Leaf2MatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Cypress/MI_Cypress04Leaf2Mat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree01ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Olivetree/MI_Olivetree01Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree01OliveleafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Olivetree/MI_Olivetree01OliveleafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree02ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Olivetree/MI_Olivetree02Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree02OliveleafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Olivetree/MI_Olivetree02OliveleafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree03ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Olivetree/MI_Olivetree03Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Olivetree/MI_Olivetree03OliveleafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Olivetree/MI_Olivetree03OliveleafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree01ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Smoketree/MI_Smoketree01Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree01LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Smoketree/MI_Smoketree01LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree02ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Smoketree/MI_Smoketree02Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree02LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Smoketree/MI_Smoketree02LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree04ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Smoketree/MI_Smoketree04Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree04LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Smoketree/MI_Smoketree04LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree06ImpostorTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Smoketree/MI_Smoketree06Impostor",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
+  },
+  {
+   "objet": "/Game/Foliage/Trees/Smoketree/MI_Smoketree06LeafMatTransition",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Foliage/Trees/Smoketree/MI_Smoketree06LeafMat",
+   "role": "feuillage_du_jeu",
+   "static_switch": {},
+   "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"
   },
   {
    "objet": "/Game/Data/Environments/Common/BC_TrackAvatar",

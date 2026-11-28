@@ -61,6 +61,11 @@ RELIEF_PLAT = "T_GC_Relief_Plat"
 # CameraFadeEnable actif sur les pins d'Alep, érables, oliviers et Boxthorn). Nos plantes au ras de la route
 # s'effaçaient au passage. Nos variantes « _Proche » du feuillage ne s'effacent que caméra dans la plante.
 FONDU_PROCHE_CM = {"Camera Fade Start": 30.0, "Camera Fade End": 80.0}
+# Cycle 9 (essai du 28/11/2026, 85 planches) : feuillage nettement plus sombre qu'en réalité (clarté médiane du vert,
+# ramenée à la ligne blanche : 0,19 en jeu contre 0,30 sur la vidéo de course ; teinte et saturation proches).
+# Leaves_ColorBrightness (1,0 dans M_SpeedTree et M_Impostor) porté à 1,15, prudemment (l'heure du jeu joue aussi),
+# sur les feuilles, leurs transitions ET les imposteurs : le même éclaircissement de près et de loin.
+FEUILLAGE_CLARTE = {"Leaves_ColorBrightness": 1.15}
 DOSSIER_FEUILLAGES = "/Game/Environments/SainteBaume/Foliage/Materials"
 # Cases des composants d'instances : un composant par (groupe, maillage, case de 500 m). Avant : un composant pour
 # toute la spéciale (versants, arbres) ou pour 2 km (tapis). L'élimination hors du champ et derrière le relief
@@ -917,9 +922,10 @@ class Construction:
         for cle, transfos in sorted(groupes.items()):
             self.poser_groupe(cle, transfos, reglages.get(cle, {}))
 
-    def variante_proche(self, mi_jeu):
-        """Variante « _Proche » d'un feuillage du jeu (cycle 7) : hérite de tout, ne règle que le fondu près de la caméra.
-        Créée une fois par construction ; None si le factice du feuillage manque."""
+    def variante_proche(self, mi_jeu, fondu=True):
+        """Variante « _Proche » d'un feuillage du jeu (cycles 7 et 9) : hérite de tout ; règle la clarté des feuilles
+        (FEUILLAGE_CLARTE) et, pour les feuilles proches, le fondu près de la caméra. Créée une fois par construction ;
+        None si le factice du feuillage manque."""
         if not hasattr(self, "_proches"):
             self._proches = {}
         if mi_jeu in self._proches:
@@ -929,7 +935,7 @@ class Construction:
             v_dossier(DOSSIER_FEUILLAGES)
             nom = "MI_GC_" + mi_jeu.rsplit("/", 1)[1].replace("MI_", "", 1) + "_Proche"
             mi = v_creer_variante(nom, DOSSIER_FEUILLAGES, v_charger(mi_jeu))
-            for p, valeur in FONDU_PROCHE_CM.items():
+            for p, valeur in ({**FONDU_PROCHE_CM, **FEUILLAGE_CLARTE} if fondu else FEUILLAGE_CLARTE).items():
                 v_parametre_scalaire(mi, p, valeur)
             v_enregistrer(f"{DOSSIER_FEUILLAGES}/{nom}")
             self.rapport["feuillages_sans_fondu"] = self.rapport.get("feuillages_sans_fondu", 0) + 1
@@ -948,10 +954,11 @@ class Construction:
             self._veg_jeu = charger_vegetation_du_jeu()
         veg = self._veg_jeu.get(chemin) or {}
         remplace = []                                   # (emplacement, variante « _Proche » du feuillage)
-        for i in veg.get("fondu_camera", []):
+        fondus = {i for i in veg.get("fondu_camera", []) if veg["materiaux"][i] and not veg["materiaux"][i].endswith("Transition")}
+        for i in sorted(fondus | set(veg.get("feuillage", []))):
             mi_jeu = veg["materiaux"][i]
-            if mi_jeu and not mi_jeu.endswith("Transition"):
-                mi = self.variante_proche(mi_jeu)
+            if mi_jeu:
+                mi = self.variante_proche(mi_jeu, fondu=i in fondus)
                 if mi is not None:
                     remplace.append((i, mi))
         echelle_lod = next((v for p, v in ECHELLE_LOD.items() if label.startswith(p)), None)

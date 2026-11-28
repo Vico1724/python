@@ -260,23 +260,33 @@ def main():
                    "static_switch": {}, "essai": "variante « feux éteints » du jeu posée telle quelle sur nos véhicules "
                                                  "(scripts/16_paquet_unreal.py, materiaux_de_remplacement)"}
                   for o in eteints if o not in deja]
-    # feuillages SpeedTree à fondu près de la caméra (cycle 7) : le maître M_SpeedTree (factice portant les deux nombres
-    # du fondu) et les variantes du jeu de l'emplacement du feuillage du niveau de détail 0 des maillages utilisés.
-    # Nos variantes « _Proche » en héritent et ne règlent que le fondu (construire_niveau.py, FONDU_PROCHE_CM).
-    fondus = sorted({veg_jeu[c]["materiaux"][i] for c in maillages if c in veg_jeu for i in veg_jeu[c]["fondu_camera"]
-                     if veg_jeu[c]["materiaux"][i] and not veg_jeu[c]["materiaux"][i].endswith("Transition")})
-    if fondus:
+    # Feuillages du jeu (cycles 7 et 9) : nos variantes de feuillage (construire_niveau.py, variante_feuillage) héritent
+    # des matériaux du jeu des emplacements du feuillage de chaque maillage utilisé (feuilles, transitions, imposteurs) et
+    # n'y règlent que le fondu près de la caméra et la clarté des feuilles. Factices : les deux maîtres (M_SpeedTree,
+    # M_Impostor), portant ces nombres, puis les variantes du jeu, parent avant enfant (une transition est fille de sa
+    # feuille ou de son imposteur).
+    chaines = (releve("vegetation_du_jeu.json") or {}).get("materiaux_a_fondu", {})
+    feuillages = sorted({veg_jeu[c]["materiaux"][i] for c in maillages if c in veg_jeu
+                         for i in set(veg_jeu[c]["fondu_camera"]) | set(veg_jeu[c].get("feuillage", []))
+                         if veg_jeu[c]["materiaux"][i] in chaines})
+    if feuillages:
         deja = {x["objet"] for x in liste}
-        maitre_st = "/Game/Materials/General/Masters/M_SpeedTree"
-        if maitre_st not in deja:
-            liste.append({"objet": maitre_st, "type": "Material", "parametres_texture": [],
-                          "parametres_scalaires": ["Camera Fade End", "Camera Fade Start"], "parametres_vecteur": [],
-                          "static_switch": {"CameraFadeEnable": False},
-                          "essai": "maître des arbres et arbustes SpeedTree du jeu (fondu près de la caméra, cycle 7)"})
-        liste += [{"objet": o, "type": "MaterialInstanceConstant", "parent": maitre_st, "role": "feuillage_du_jeu",
-                   "static_switch": {"CameraFadeEnable": True},
-                   "essai": "feuillage du jeu dont nos variantes « _Proche » héritent (fondu près de la caméra réduit)"}
-                  for o in fondus if o not in deja]
+        params = ["Camera Fade End", "Camera Fade Start", "Leaves_ColorBrightness"]
+        for maitre in sorted({chaines[o]["parents"][-1] for o in feuillages}):
+            if maitre not in deja:
+                liste.append({"objet": maitre, "type": "Material", "parametres_texture": [], "parametres_scalaires": params,
+                              "parametres_vecteur": [], "static_switch": {"CameraFadeEnable": False},
+                              "essai": "maître des feuillages du jeu (fondu près de la caméra, clarté des feuilles ; cycles 7 et 9)"})
+                deja.add(maitre)
+        # parent avant enfant : d'abord les variantes filles directes d'un maître, puis les transitions
+        for o in sorted(feuillages, key=lambda o: (len(chaines[o]["parents"]), o)):
+            if o in deja:
+                continue
+            liste.append({"objet": o, "type": "MaterialInstanceConstant", "parent": chaines[o]["parents"][0],
+                          "role": "feuillage_du_jeu",
+                          "static_switch": {"CameraFadeEnable": True} if chaines[o].get("fondu_propre") else {},
+                          "essai": "feuillage du jeu dont nos variantes héritent (fondu près de la caméra, clarté des feuilles)"})
+            deja.add(o)
     for o in BLUEPRINTS:
         a = (acteurs or {}).get(o)
         x = {"objet": o, "type": "Blueprint", "parent": a["classe_native"] if a else None, "essai": "E2"}
