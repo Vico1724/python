@@ -1,5 +1,5 @@
 diff --git a/tools/acr-ref/Officials.cs b/tools/acr-ref/Officials.cs
-index 68fd842..c1f3745 100644
+index 68fd842..d5673bc 100644
 --- a/tools/acr-ref/Officials.cs
 +++ b/tools/acr-ref/Officials.cs
 @@ -44,6 +44,8 @@ internal static partial class StageBuild
@@ -19,7 +19,7 @@ index 68fd842..c1f3745 100644
              foreach (var act in objs)
              {
                  if (act.Outer?.Name.ToString() != "PersistentLevel") continue;
-@@ -102,6 +105,17 @@ internal static partial class StageBuild
+@@ -102,29 +105,72 @@ internal static partial class StageBuild
                  if (KeepsWelshLateral(cls)) nlat = lat;
                  else if (Math.Abs(nlat) < half + OffRoadMarginCm) nlat = (nlat < 0 ? -1 : 1) * (half + OffRoadMarginCm);
                  var nl = newLine.At(s, nlat, up, out double nHead);
@@ -37,34 +37,60 @@ index 68fd842..c1f3745 100644
                  // height: same height above the ground as in Wales (host BakedData -> our collision.glb), never below our
                  // ground and at most MaxAboveGroundCm above it (a ditch or a bank under the host actor would make it float)
                  double z = nl.Z;
-@@ -113,8 +127,21 @@ internal static partial class StageBuild
+                 var g0 = BakedEdit.GroundHeight(hostCols, new Vector2((float)(hl.X / 100), (float)(hl.Y / 100)));
+                 var g1 = ours.HeightAt(nl.X / 100, nl.Y / 100);
++                (V3 pt, double dz)? stand = null;   // [Grand Caunet 0015] stop marshal: where it stands, and how much higher
+                 string h = "line";
+                 if (g0 is { } a0 && g1 is { } a1)
+                 {
                      double above = KeepsWelshLateral(cls) ? 0 :Math.Clamp(hl.Z - a0 * 100, 0, MaxAboveGroundCm);
                      z = a1 * 100 + above;
                      h = $"ground {F(a1, "0.##")} m + {F(above / 100, "0.##")} m";
 +                    // [Grand Caunet 0015] the stop marshal plays its sequence about 3 m to the right of its actor (on the axis
-+                    // at the start): there our cambered road is higher than under the actor, and its feet sank (0.7, start).
-+                    // Its feet go on the higher of the two grounds.
-+                    if (KeepsWelshLateral(cls))
++                    // at the start), then walks back to it, its feet at the actor's height all along. On our cambered road
++                    // (start: 6.7 %, 17 cm over the 3 m) it sank on the axis, or floated by the verge when raised (test of
++                    // 28/11/2026). Its feet stay on the ground under the actor, and the actor is tilted (pitch/roll, below)
++                    // so that its local plane follows the road between the two spots.
++                    // Start one only: the stop-zone one was seen standing right on our road (28/11/2026), and its spot is not
++                    // 3 m to its right (that would tip it forward by 4.6 deg).
++                    if (cls.Contains("StopMarshalStartSequence", StringComparison.Ordinal))
 +                    {
 +                        var ns = newLine.At(s, nlat + StopMarshalStandRightCm, up, out _);
-+                        if (ours.HeightAt(ns.X / 100, ns.Y / 100) is { } a2 && a2 > a1)
-+                        {
-+                            z = a2 * 100;
-+                            h = $"ground {F(a1, "0.##")} m, raised to {F(a2, "0.##")} m (where it stands, 3 m right)";
-+                        }
++                        if (ours.HeightAt(ns.X / 100, ns.Y / 100) is { } a2) stand = (ns, (a2 - a1) * 100);
 +                    }
                  }
                  WriteDoubles(data, locAt, nl.X, nl.Y, z);
 +                if (!cls.Contains("AmbientSound", StringComparison.Ordinal)) placed.Add(nl);
                  string rot = "yaw not stored, kept";
++                string tilt = "";
                  if (root.TryGetValue(out FRotator hr, "RelativeRotation"))
                  {
-@@ -124,7 +151,7 @@ internal static partial class StageBuild
+                     double yaw = NormDeg(hr.Yaw + (nHead - hHead) * 180 / Math.PI);
+-                    WriteDoubles(data, FindDoubles(data, [hr.Pitch, hr.Yaw, hr.Roll]) + 8, yaw);
++                    int rotAt = FindDoubles(data, [hr.Pitch, hr.Yaw, hr.Roll]);
++                    WriteDoubles(data, rotAt + 8, yaw);
+                     rot = $"yaw {F(hr.Yaw, "0.#")} -> {F(yaw, "0.#")}";
++                    if (stand is var (sp, dz))
++                    {
++                        // offset actor -> stand spot in the actor's frame (UE: X forward, Y right, Z up; yaw turns X to Y)
++                        double dx = sp.X - nl.X, dy = sp.Y - nl.Y, len = Math.Sqrt(dx * dx + dy * dy), yr = yaw * Math.PI / 180;
++                        if (len > 50)
++                        {
++                            double ox = (dx * Math.Cos(yr) + dy * Math.Sin(yr)) / len, oy = (-dx * Math.Sin(yr) + dy * Math.Cos(yr)) / len;
++                            double t = dz / len;   // slope to follow along the offset
++                            // local X rises by sin(pitch), local Y by -sin(roll)*cos(pitch) (FRotationMatrix)
++                            double pitch = Math.Asin(Math.Clamp(t * ox, -0.2, 0.2)) * 180 / Math.PI;
++                            double roll = -Math.Asin(Math.Clamp(t * oy, -0.2, 0.2)) * 180 / Math.PI;
++                            WriteDoubles(data, rotAt, hr.Pitch + pitch);
++                            WriteDoubles(data, rotAt + 16, hr.Roll + roll);
++                            tilt = $", tilted pitch {F(pitch, "0.##")} roll {F(roll, "0.##")} deg to follow the road ({F(dz, "0")} cm over {F(len / 100, "0.#")} m)";
++                        }
++                    }
                  }
                  pkg.SetExportData(rc, data);
                  moved.Add($"{cls} {act.Name}: {anc.role} {F((sh - anc.hostS) / 100, "+0.#;-0.#")} m along, lateral {F(lat / 100, "0.##")} -> {F(nlat / 100, "0.##")} m" +
 -                          $"{(Math.Abs(s - s0) > 1 ? " (clamped)" : "")} -> UE ({F(nl.X, "0")}, {F(nl.Y, "0")}, {F(z, "0")}), {h}, {rot}");
-+                          $"{(Math.Abs(s - s0) > 1 ? " (clamped)" : "")}{spaced} -> UE ({F(nl.X, "0")}, {F(nl.Y, "0")}, {F(z, "0")}), {h}, {rot}");
++                          $"{(Math.Abs(s - s0) > 1 ? " (clamped)" : "")}{spaced} -> UE ({F(nl.X, "0")}, {F(nl.Y, "0")}, {F(z, "0")}), {h}, {rot}{tilt}");
              }
              var dest = Path.Combine(outRoot, CellRel(id) + Path.GetExtension(path));
              Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
