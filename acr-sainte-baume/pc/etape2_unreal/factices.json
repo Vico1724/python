@@ -2574,6 +2574,23 @@
    }
   },
   {
+   "objet": "/Game/Props/AlsaceProps/BollardPlasticA/SM_BollardPlasticA",
+   "type": "StaticMesh",
+   "essai": "mobilier de bord de route",
+   "bornes_cm": {
+    "min": [
+     -8,
+     -8,
+     0
+    ],
+    "max": [
+     8,
+     8,
+     118
+    ]
+   }
+  },
+  {
    "objet": "/Game/Environments/RallyShared/Materials/M_TerrainMaster_light",
    "type": "Material",
    "essai": "E3",

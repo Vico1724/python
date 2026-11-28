@@ -437,3 +437,10 @@ Chaque choix : date, choix, raison, comment revenir dessus.
    - `tapis_vegetal` (`garrigue_verifiee`) lève ces deux exclusions au-dessus de 1,2 fois la hauteur corrigée, à l'emprise de la paroi et du même côté. Street View y montre une garrigue dense.
    - Ces places reçoivent la garrigue, même là où le relevé y voit moins de 0,25 m de végétation.
    - Contrôle au PK 9 800 : le point à 15 m à droite (talus de la paroi) est 6,9 m au-dessus de la route ; celui de gauche, en contrebas.
+84. **Balises de bord de route J6** (cycle 9f ; décor v20, 58 min, 17 balises posées, 0 alerte ; installé comme `sainte_baume_v16`, 28/11/2026, 14 h 35).
+   - Le relevé de la course avait vu des « bornes blanches d'environ 1 m ». Faute de maillage de borne connu, elles étaient rendues par des blocs calcaires.
+   - Essai du 28/11, PK 13 000 : de gros rochers blancs au bord de la route, là où Street View (PK 13 009 et 13 605) montre des balises blanches de 1 m, des délinéateurs français.
+   - Le jeu en a une : `/Game/Props/AlsaceProps/BollardPlasticA/SM_BollardPlasticA` (16 x 16 cm, 1,18 m posée au sol, relevé acr-ref).
+   - `scripts/outils/balises_cycle9.py` ajoute le type `balise_j6`, sans collision (balise souple), et convertit 13 rangées de blocs en 17 balises. Les blocs convertis sont gardés sous `rochers_convertis_en_balises_cycle9`.
+   - Les « bornes béton blanc/gris » restent des blocs : la borne de béton du jeu ne fait que 0,5 m.
+   - La route physique installée garde, aux mêmes endroits, les cylindres de collision des anciens blocs, jusqu'à sa prochaine reconstruction.

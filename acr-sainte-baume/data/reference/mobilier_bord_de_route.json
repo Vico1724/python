@@ -833,6 +833,24 @@
           92
         ]
       }
+    },
+    "balise_j6": {
+      "maillage_jeu": "/Game/Props/AlsaceProps/BollardPlasticA/SM_BollardPlasticA",
+      "description": "balise de bord de route blanche (délinéateur J6), 1,18 m, 16 x 16 cm ; pas de collision (balise souple)",
+      "lacet_relatif_deg": 90,
+      "enfoncement_m": 0.0,
+      "bornes_cm": {
+        "min": [
+          -8,
+          -8,
+          0
+        ],
+        "max": [
+          8,
+          8,
+          118
+        ]
+      }
     }
   },
   "lignes_electriques": [
@@ -1230,6 +1248,176 @@
       "confiance": "moyenne",
       "nature": "permanent",
       "calage": "posé d'après Street View géolocalisé (zone_depart.json), PK du projet sans correction de calage"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 11821.7,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11856-11858 : borne blanche d'environ 1 m à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 11857.5,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11893-11897 : borne blanche d'environ 1 m ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 12942.2,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13044-13064 : bornes blanches alignées ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bornes alignées dont le nombre n'est pas compté : espacement de modélisation de 8 m",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 12949.6,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13044-13064 : bornes blanches alignées ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bornes alignées dont le nombre n'est pas compté : espacement de modélisation de 8 m",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 12957.0,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13044-13064 : bornes blanches alignées ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bornes alignées dont le nombre n'est pas compté : espacement de modélisation de 8 m",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 12964.3,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13044-13064 : bornes blanches alignées ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bornes alignées dont le nombre n'est pas compté : espacement de modélisation de 8 m",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 12971.7,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13044-13064 : bornes blanches alignées ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bornes alignées dont le nombre n'est pas compté : espacement de modélisation de 8 m",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 13580.5,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13570-13574 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 13603.5,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13588-13592 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 13616.2,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13598-13602 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 13634.0,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13612-13616 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 13641.7,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13618-13622 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 13649.3,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13624-13628 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 16976.0,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16978-16984 : borne blanche à bandes rouge et orange réfléchissantes ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bandes réfléchissantes rouge et orange",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 12972.4,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13075 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 12985.0,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13088 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "balise_j6",
+      "pk_m": 12990.9,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13094 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
     }
   ],
   "non_poses": [
@@ -1317,167 +1505,6 @@
   "retires_apres_le_releve_de_reconnaissances": [],
   "rochers": [
     {
-      "pk_debut_m": 11815.7,
-      "pk_fin_m": 11827.6,
-      "cote": "droite",
-      "decalage_m": 1.5,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11856-11858 : borne blanche d'environ 1 m à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 11856,
-      "pk_planche_fin_m": 11858,
-      "calage": "PK de planche 11856 à 11858 converti en PK du tracé (écart de calage +40 à +40 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
-      "nombre": 1,
-      "pas_m": 11.9
-    },
-    {
-      "pk_debut_m": 11850.6,
-      "pk_fin_m": 11864.4,
-      "cote": "droite",
-      "decalage_m": 1.5,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11893-11897 : borne blanche d'environ 1 m ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 11893,
-      "pk_planche_fin_m": 11897,
-      "calage": "PK de planche 11893 à 11897 converti en PK du tracé (écart de calage +42 à +43 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
-      "nombre": 1,
-      "pas_m": 13.8
-    },
-    {
-      "pk_debut_m": 12942.2,
-      "pk_fin_m": 12971.7,
-      "cote": "droite",
-      "decalage_m": 1.5,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13044-13064 : bornes blanches alignées ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bornes alignées dont le nombre n'est pas compté : espacement de modélisation de 8 m",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 13044,
-      "pk_planche_fin_m": 13064,
-      "calage": "PK de planche 13044 à 13064 converti en PK du tracé (écart de calage +102 à +102 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
-      "pas_m": 8.0
-    },
-    {
-      "pk_debut_m": 13577.9,
-      "pk_fin_m": 13583.0,
-      "cote": "gauche",
-      "decalage_m": 1.0,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13570-13574 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 13570,
-      "pk_planche_fin_m": 13574,
-      "calage": "PK de planche 13570 à 13574 converti en PK du tracé (écart de calage -8 à -9 m, table du 19/11/2026)",
-      "nombre": 1,
-      "pas_m": 5.1
-    },
-    {
-      "pk_debut_m": 13600.9,
-      "pk_fin_m": 13606.0,
-      "cote": "gauche",
-      "decalage_m": 1.0,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13588-13592 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 13588,
-      "pk_planche_fin_m": 13592,
-      "calage": "PK de planche 13588 à 13592 converti en PK du tracé (écart de calage -13 à -14 m, table du 19/11/2026)",
-      "nombre": 1,
-      "pas_m": 5.1
-    },
-    {
-      "pk_debut_m": 13613.6,
-      "pk_fin_m": 13618.7,
-      "cote": "gauche",
-      "decalage_m": 1.0,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13598-13602 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 13598,
-      "pk_planche_fin_m": 13602,
-      "calage": "PK de planche 13598 à 13602 converti en PK du tracé (écart de calage -16 à -17 m, table du 19/11/2026)",
-      "nombre": 1,
-      "pas_m": 5.1
-    },
-    {
-      "pk_debut_m": 13631.5,
-      "pk_fin_m": 13636.6,
-      "cote": "gauche",
-      "decalage_m": 1.0,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13612-13616 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 13612,
-      "pk_planche_fin_m": 13616,
-      "calage": "PK de planche 13612 à 13616 converti en PK du tracé (écart de calage -19 à -21 m, table du 19/11/2026)",
-      "nombre": 1,
-      "pas_m": 5.1
-    },
-    {
-      "pk_debut_m": 13639.1,
-      "pk_fin_m": 13644.2,
-      "cote": "gauche",
-      "decalage_m": 1.0,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13618-13622 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 13618,
-      "pk_planche_fin_m": 13622,
-      "calage": "PK de planche 13618 à 13622 converti en PK du tracé (écart de calage -21 à -22 m, table du 19/11/2026)",
-      "nombre": 1,
-      "pas_m": 5.1
-    },
-    {
-      "pk_debut_m": 13646.8,
-      "pk_fin_m": 13651.9,
-      "cote": "gauche",
-      "decalage_m": 1.0,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13624-13628 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 13624,
-      "pk_planche_fin_m": 13628,
-      "calage": "PK de planche 13624 à 13628 converti en PK du tracé (écart de calage -23 à -24 m, table du 19/11/2026)",
-      "nombre": 1,
-      "pas_m": 5.1
-    },
-    {
       "pk_debut_m": 14528.0,
       "pk_fin_m": 14658.0,
       "cote": "droite",
@@ -1494,75 +1521,6 @@
       "calage": "PK de planche 14540 à 14662 converti en PK du tracé (écart de calage +12 à +14 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
       "nombre": 4,
       "pas_m": 32.5
-    },
-    {
-      "pk_debut_m": 16973.0,
-      "pk_fin_m": 16979.0,
-      "cote": "gauche",
-      "decalage_m": 2.0,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16978-16984 : borne blanche à bandes rouge et orange réfléchissantes ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bandes réfléchissantes rouge et orange",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 16978,
-      "pk_planche_fin_m": 16984,
-      "calage": "PK de planche 16978 à 16984 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026)",
-      "nombre": 1,
-      "pas_m": 6.0
-    },
-    {
-      "pk_debut_m": 12972.4,
-      "pk_fin_m": 12972.4,
-      "cote": "gauche",
-      "decalage_m": 1.5,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "nombre": 1,
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13075 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 13075,
-      "pk_planche_fin_m": 13075,
-      "calage": "PK de planche 13075 converti en PK du tracé (écart de calage +103 m, table du 19/11/2026)"
-    },
-    {
-      "pk_debut_m": 12985.0,
-      "pk_fin_m": 12985.0,
-      "cote": "gauche",
-      "decalage_m": 1.5,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "nombre": 1,
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13088 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 13088,
-      "pk_planche_fin_m": 13088,
-      "calage": "PK de planche 13088 converti en PK du tracé (écart de calage +103 m, table du 19/11/2026)"
-    },
-    {
-      "pk_debut_m": 12990.9,
-      "pk_fin_m": 12990.9,
-      "cote": "gauche",
-      "decalage_m": 1.5,
-      "hauteur_m": [
-        0.8,
-        1.1
-      ],
-      "nombre": 1,
-      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13094 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
-      "confiance": "moyenne",
-      "nature": "permanent",
-      "pk_planche_debut_m": 13094,
-      "pk_planche_fin_m": 13094,
-      "calage": "PK de planche 13094 converti en PK du tracé (écart de calage +103 m, table du 19/11/2026)"
     },
     {
       "pk_debut_m": 2736.0,
@@ -2343,5 +2301,237 @@
         "feux_eteints": "/Game/Props/NonDrivableVehicles/VanA/MI_VanAMiscAllLightsOff"
       }
     }
-  }
+  },
+  "rochers_convertis_en_balises_cycle9": [
+    {
+      "pk_debut_m": 11815.7,
+      "pk_fin_m": 11827.6,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11856-11858 : borne blanche d'environ 1 m à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 11856,
+      "pk_planche_fin_m": 11858,
+      "calage": "PK de planche 11856 à 11858 converti en PK du tracé (écart de calage +40 à +40 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "nombre": 1,
+      "pas_m": 11.9
+    },
+    {
+      "pk_debut_m": 11850.6,
+      "pk_fin_m": 11864.4,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 11893-11897 : borne blanche d'environ 1 m ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 11893,
+      "pk_planche_fin_m": 11897,
+      "calage": "PK de planche 11893 à 11897 converti en PK du tracé (écart de calage +42 à +43 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "nombre": 1,
+      "pas_m": 13.8
+    },
+    {
+      "pk_debut_m": 12942.2,
+      "pk_fin_m": 12971.7,
+      "cote": "droite",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13044-13064 : bornes blanches alignées ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bornes alignées dont le nombre n'est pas compté : espacement de modélisation de 8 m",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13044,
+      "pk_planche_fin_m": 13064,
+      "calage": "PK de planche 13044 à 13064 converti en PK du tracé (écart de calage +102 à +102 m, table du 19/11/2026) ; +10 m sur le PK de fin (objet côté droit, sortie du champ tôt)",
+      "pas_m": 8.0
+    },
+    {
+      "pk_debut_m": 13577.9,
+      "pk_fin_m": 13583.0,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13570-13574 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13570,
+      "pk_planche_fin_m": 13574,
+      "calage": "PK de planche 13570 à 13574 converti en PK du tracé (écart de calage -8 à -9 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 13600.9,
+      "pk_fin_m": 13606.0,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13588-13592 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13588,
+      "pk_planche_fin_m": 13592,
+      "calage": "PK de planche 13588 à 13592 converti en PK du tracé (écart de calage -13 à -14 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 13613.6,
+      "pk_fin_m": 13618.7,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13598-13602 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13598,
+      "pk_planche_fin_m": 13602,
+      "calage": "PK de planche 13598 à 13602 converti en PK du tracé (écart de calage -16 à -17 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 13631.5,
+      "pk_fin_m": 13636.6,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13612-13616 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13612,
+      "pk_planche_fin_m": 13616,
+      "calage": "PK de planche 13612 à 13616 converti en PK du tracé (écart de calage -19 à -21 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 13639.1,
+      "pk_fin_m": 13644.2,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13618-13622 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13618,
+      "pk_planche_fin_m": 13622,
+      "calage": "PK de planche 13618 à 13622 converti en PK du tracé (écart de calage -21 à -22 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 13646.8,
+      "pk_fin_m": 13651.9,
+      "cote": "gauche",
+      "decalage_m": 1.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13624-13628 : borne blanche d'environ 1 m, ligne de bornes à l'extérieur du virage ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu)",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13624,
+      "pk_planche_fin_m": 13628,
+      "calage": "PK de planche 13624 à 13628 converti en PK du tracé (écart de calage -23 à -24 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 5.1
+    },
+    {
+      "pk_debut_m": 16973.0,
+      "pk_fin_m": 16979.0,
+      "cote": "gauche",
+      "decalage_m": 2.0,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 16978-16984 : borne blanche à bandes rouge et orange réfléchissantes ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet (pas de maillage de borne dans le jeu); bandes réfléchissantes rouge et orange",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 16978,
+      "pk_planche_fin_m": 16984,
+      "calage": "PK de planche 16978 à 16984 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026)",
+      "nombre": 1,
+      "pas_m": 6.0
+    },
+    {
+      "pk_debut_m": 12972.4,
+      "pk_fin_m": 12972.4,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "nombre": 1,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13075 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13075,
+      "pk_planche_fin_m": 13075,
+      "calage": "PK de planche 13075 converti en PK du tracé (écart de calage +103 m, table du 19/11/2026)"
+    },
+    {
+      "pk_debut_m": 12985.0,
+      "pk_fin_m": 12985.0,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "nombre": 1,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13088 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13088,
+      "pk_planche_fin_m": 13088,
+      "calage": "PK de planche 13088 converti en PK du tracé (écart de calage +103 m, table du 19/11/2026)"
+    },
+    {
+      "pk_debut_m": 12990.9,
+      "pk_fin_m": 12990.9,
+      "cote": "gauche",
+      "decalage_m": 1.5,
+      "hauteur_m": [
+        0.8,
+        1.1
+      ],
+      "nombre": 1,
+      "source": "vidéo de course 14/11/2026, partie_3, planche PK 13068-13096 : trois bornes / balises blanches d'environ 1 m (13075, 13088, 13094) ; borne du PK 13094 citée dans le relevé ; borne blanche d'environ 1 m rendue par un bloc calcaire blanc du projet",
+      "confiance": "moyenne",
+      "nature": "permanent",
+      "pk_planche_debut_m": 13094,
+      "pk_planche_fin_m": 13094,
+      "calage": "PK de planche 13094 converti en PK du tracé (écart de calage +103 m, table du 19/11/2026)"
+    }
+  ]
 }
