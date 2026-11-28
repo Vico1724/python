@@ -54,7 +54,7 @@
  "totaux": {
   "dalles": 39,
   "sous_dalles": 241,
-  "surface_terrain_m2": 3605575,
+  "surface_terrain_m2": 3605574,
   "part_reconstruite": 0.859,
   "part_sous_couvert": 0.783,
   "part_ombre_reconstruite": 0.066
@@ -133,7 +133,7 @@
      "part_reconstruite": 0.783
     }
    ],
-   "duree_s": 29.6
+   "duree_s": 86.2
   },
   {
    "nom": "dalle_914500_6252000",
@@ -438,7 +438,7 @@
      "part_reconstruite": 0.863
     }
    ],
-   "duree_s": 126.4
+   "duree_s": 381.0
   },
   {
    "nom": "dalle_914500_6252500",
@@ -559,7 +559,7 @@
      "part_reconstruite": 0.906
     }
    ],
-   "duree_s": 48.8
+   "duree_s": 151.2
   },
   {
    "nom": "dalle_915000_6251000",
@@ -587,7 +587,7 @@
    "part_reconstruite": 0.987,
    "triangles_hors_bande": 400,
    "sous_dalles": [],
-   "duree_s": 9.5
+   "duree_s": 27.5
   },
   {
    "nom": "dalle_915000_6251500",
@@ -731,7 +731,7 @@
      "part_reconstruite": 0.912
     }
    ],
-   "duree_s": 54.9
+   "duree_s": 169.7
   },
   {
    "nom": "dalle_915000_6252000",
@@ -944,7 +944,7 @@
      "part_reconstruite": 0.88
     }
    ],
-   "duree_s": 88.1
+   "duree_s": 254.9
   },
   {
    "nom": "dalle_915000_6252500",
@@ -1134,7 +1134,7 @@
      "part_reconstruite": 0.952
     }
    ],
-   "duree_s": 75.8
+   "duree_s": 212.6
   },
   {
    "nom": "dalle_915000_6253000",
@@ -1162,7 +1162,7 @@
    "part_reconstruite": 0.976,
    "triangles_hors_bande": 6023,
    "sous_dalles": [],
-   "duree_s": 7.9
+   "duree_s": 21.1
   },
   {
    "nom": "dalle_915500_6247000",
@@ -1306,7 +1306,7 @@
      "part_reconstruite": 0.749
     }
    ],
-   "duree_s": 56.5
+   "duree_s": 165.9
   },
   {
    "nom": "dalle_915500_6247500",
@@ -1611,7 +1611,7 @@
      "part_reconstruite": 0.678
     }
    ],
-   "duree_s": 122.7
+   "duree_s": 364.0
   },
   {
    "nom": "dalle_915500_6248000",
@@ -1686,7 +1686,7 @@
      "part_reconstruite": 0.813
     }
    ],
-   "duree_s": 28.0
+   "duree_s": 79.8
   },
   {
    "nom": "dalle_915500_6249500",
@@ -1784,7 +1784,7 @@
      "part_reconstruite": 0.829
     }
    ],
-   "duree_s": 38.5
+   "duree_s": 109.0
   },
   {
    "nom": "dalle_915500_6250000",
@@ -1997,7 +1997,7 @@
      "part_reconstruite": 0.956
     }
    ],
-   "duree_s": 86.8
+   "duree_s": 250.5
   },
   {
    "nom": "dalle_915500_6250500",
@@ -2049,7 +2049,7 @@
      "part_reconstruite": 0.683
     }
    ],
-   "duree_s": 16.9
+   "duree_s": 49.2
   },
   {
    "nom": "dalle_915500_6251000",
@@ -2331,7 +2331,7 @@
      "part_reconstruite": 0.894
     }
    ],
-   "duree_s": 114.9
+   "duree_s": 344.4
   },
   {
    "nom": "dalle_915500_6251500",
@@ -2590,7 +2590,7 @@
      "part_reconstruite": 0.966
     }
    ],
-   "duree_s": 103.8
+   "duree_s": 307.3
   },
   {
    "nom": "dalle_915500_6252000",
@@ -2665,7 +2665,7 @@
      "part_reconstruite": 0.922
     }
    ],
-   "duree_s": 26.2
+   "duree_s": 77.9
   },
   {
    "nom": "dalle_916000_6247500",
@@ -2693,7 +2693,7 @@
    "part_reconstruite": 0.985,
    "triangles_hors_bande": 13043,
    "sous_dalles": [],
-   "duree_s": 8.1
+   "duree_s": 21.1
   },
   {
    "nom": "dalle_916000_6248000",
@@ -2998,7 +2998,7 @@
      "part_reconstruite": 0.908
     }
    ],
-   "duree_s": 124.5
+   "duree_s": 310.5
   },
   {
    "nom": "dalle_916000_6248500",
@@ -3234,7 +3234,7 @@
      "part_reconstruite": 0.975
     }
    ],
-   "duree_s": 96.1
+   "duree_s": 256.0
   },
   {
    "nom": "dalle_916000_6249000",
@@ -3539,7 +3539,7 @@
      "part_reconstruite": 0.937
     }
    ],
-   "duree_s": 125.3
+   "duree_s": 290.4
   },
   {
    "nom": "dalle_916000_6249500",
@@ -3561,7 +3561,7 @@
    "relief": "textures_sol/dalle_916000_6249500_relief.png",
    "relief_px": 1064,
    "relief_m_par_px": 0.5,
-   "surface_terrain_m2": 176203,
+   "surface_terrain_m2": 176202,
    "part_sous_couvert": 0.733,
    "part_ombre_reconstruite": 0.072,
    "part_reconstruite": 0.813,
@@ -3725,7 +3725,7 @@
      "relief": "textures_sol/sous_916300_6249600_relief.jpg",
      "relief_px": 1024,
      "relief_m_par_px": 0.1023,
-     "triangles": 8531,
+     "triangles": 8519,
      "part_reconstruite": 0.68
     },
     {
@@ -3794,7 +3794,7 @@
      "relief": "textures_sol/sous_916400_6249600_relief.jpg",
      "relief_px": 1024,
      "relief_m_par_px": 0.1023,
-     "triangles": 12165,
+     "triangles": 12054,
      "part_reconstruite": 0.876
     },
     {
@@ -3817,7 +3817,7 @@
      "relief": "textures_sol/sous_916400_6249700_relief.jpg",
      "relief_px": 1024,
      "relief_m_par_px": 0.1023,
-     "triangles": 5801,
+     "triangles": 5837,
      "part_reconstruite": 0.915
     },
     {
@@ -3867,7 +3867,7 @@
      "part_reconstruite": 0.912
     }
    ],
-   "duree_s": 136.4
+   "duree_s": 312.8
   },
   {
    "nom": "dalle_916000_6250000",
@@ -4195,7 +4195,7 @@
      "part_reconstruite": 0.976
     }
    ],
-   "duree_s": 134.0
+   "duree_s": 294.1
   },
   {
    "nom": "dalle_916000_6250500",
@@ -4431,7 +4431,7 @@
      "part_reconstruite": 0.998
     }
    ],
-   "duree_s": 95.0
+   "duree_s": 209.0
   },
   {
    "nom": "dalle_916000_6251000",
@@ -4644,7 +4644,7 @@
      "part_reconstruite": 0.852
     }
    ],
-   "duree_s": 86.5
+   "duree_s": 192.2
   },
   {
    "nom": "dalle_916500_6248000",
@@ -4696,7 +4696,7 @@
      "part_reconstruite": 0.952
     }
    ],
-   "duree_s": 18.0
+   "duree_s": 42.5
   },
   {
    "nom": "dalle_916500_6248500",
@@ -4909,7 +4909,7 @@
      "part_reconstruite": 0.764
     }
    ],
-   "duree_s": 86.7
+   "duree_s": 187.8
   },
   {
    "nom": "dalle_916500_6249000",
@@ -4937,7 +4937,7 @@
    "part_reconstruite": 0.962,
    "triangles_hors_bande": 9326,
    "sous_dalles": [],
-   "duree_s": 8.1
+   "duree_s": 17.8
   },
   {
    "nom": "dalle_916500_6249500",
@@ -5357,7 +5357,7 @@
      "part_reconstruite": 0.9
     }
    ],
-   "duree_s": 174.5
+   "duree_s": 336.1
   },
   {
    "nom": "dalle_916500_6250000",
@@ -5409,7 +5409,7 @@
      "part_reconstruite": 0.855
     }
    ],
-   "duree_s": 18.3
+   "duree_s": 40.0
   },
   {
    "nom": "dalle_916500_6250500",
@@ -5668,7 +5668,7 @@
      "part_reconstruite": 0.961
     }
    ],
-   "duree_s": 104.2
+   "duree_s": 220.2
   },
   {
    "nom": "dalle_916500_6251000",
@@ -5881,7 +5881,7 @@
      "part_reconstruite": 0.928
     }
    ],
-   "duree_s": 86.6
+   "duree_s": 183.6
   },
   {
    "nom": "dalle_916500_6251500",
@@ -5956,7 +5956,7 @@
      "part_reconstruite": 0.902
     }
    ],
-   "duree_s": 27.7
+   "duree_s": 58.1
   },
   {
    "nom": "dalle_917000_6249500",
@@ -6008,7 +6008,7 @@
      "part_reconstruite": 0.922
     }
    ],
-   "duree_s": 18.0
+   "duree_s": 43.7
   },
   {
    "nom": "dalle_917000_6250500",
@@ -6060,7 +6060,7 @@
      "part_reconstruite": 0.946
     }
    ],
-   "duree_s": 18.2
+   "duree_s": 36.3
   },
   {
    "nom": "dalle_917000_6251000",
@@ -6411,7 +6411,7 @@
      "part_reconstruite": 0.83
     }
    ],
-   "duree_s": 122.1
+   "duree_s": 161.3
   },
   {
    "nom": "dalle_917000_6251500",
@@ -6624,7 +6624,7 @@
      "part_reconstruite": 0.949
     }
    ],
-   "duree_s": 79.3
+   "duree_s": 109.3
   },
   {
    "nom": "dalle_917500_6251000",
@@ -6676,7 +6676,7 @@
      "part_reconstruite": 0.95
     }
    ],
-   "duree_s": 18.2
+   "duree_s": 30.3
   },
   {
    "nom": "dalle_917500_6251500",
@@ -6728,15 +6728,15 @@
      "part_reconstruite": 0.939
     }
    ],
-   "duree_s": 18.1
+   "duree_s": 23.6
   }
  ],
  "controle": {
   "terrain_sol_glb": {
    "taille_mo": 47.15,
    "maillages": 280,
-   "triangles": 2054460,
-   "triangles_terrain_08": 2054460,
+   "triangles": 2054373,
+   "triangles_terrain_08": 2054373,
    "nan": false,
    "normales_unitaires_ecart_max": 0.0,
    "normales_vers_le_haut_pct": 100.0,
@@ -6757,6 +6757,6 @@
    "relief_z_min": 0.2
   },
   "coutures_entre_dalles_ecart_moyen_rvb": 3.85,
-  "apercu_glb_mo": 11.66
+  "apercu_glb_mo": 11.65
  }
 }

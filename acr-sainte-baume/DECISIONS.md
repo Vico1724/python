@@ -451,3 +451,22 @@ Chaque choix : date, choix, raison, comment revenir dessus.
    - Il est réglé sur les feuilles, leurs transitions et les imposteurs : le même éclaircissement de près et de loin, sans changement d'aspect en s'approchant.
    - Le relevé `vegetation_du_jeu.json` gagne les emplacements « feuillage » et les chaînes de parents de 665 matériaux. 197 feuillages du jeu deviennent factices, et `M_Impostor` s'y ajoute.
    - Variantes `MI_GC_<…>_Proche` : clarté pour toutes, fondu près de la caméra en plus pour les feuilles proches.
+86. **Arrêt de fin reculé de 25 m et tonnelle d'arrivée** (cycle 9h ; demande du directeur après l'essai de la v17, 28/11/2026 au soir).
+   - Constat : le commissaire de l'arrêt de fin se tenait dans la zone de roche en bout de tracé ; il fallait le percuter pour s'arrêter dans la zone rouge.
+   - Cause (rapport de `stage-build`) : le point stop était au bout des données (PK 17 327). `Officials.cs` ramène alors le déclencheur de la zone d'arrêt de 15 m (« clamped from 17496.7 ») et cale le commissaire contre la fin de notre ligne, au lieu de le laisser 3,2 m après le déclencheur comme à Hafren.
+   - Correction : `STOP_RECUL_M = 25` dans `scripts/09_export_stage_ir.py` ; point stop au PK 17 302. Le rapport montre désormais la zone d'arrêt à s = 17 471,7 m et le commissaire 3,2 m après, au milieu de la route, sans aucun « clamped ».
+   - Route physique reconstruite (jeu 0.7) et installée le 28/11 à 19 h 40 (liens physiques depuis `Z:\acrxs\unreal\dist\sainte_baume_v18`).
+   - Tonnelles (`mobilier_bord_de_route.json`) :
+     - celle du stop passe du PK 17 270 à 5 m (terrain 1,2 m plus bas : elle s'enfonçait) au PK 17 282 à 2,6 m, sur le replat ;
+     - une tonnelle et une table pliante sont ajoutées à l'arrivée, PK 16 960 à gauche à 4 m (terrain plat, +0,4 à +0,8 m).
+87. **Pierre des parapets réchauffée** (cycle 9h ; planches `figures/compare_essai10`, essai de la v17).
+   - Mesure : au PK 15 600, le muret à l'ombre a un rapport rouge/bleu de 0,65, contre 1,03 pour l'enrobé voisin ; sur Street View, 1,24 contre 1,18. Au PK 16 800, au soleil : 0,86. À l'essai précédent, il était à 0,72.
+   - Cause : la teinte a été refroidie à chaque cycle, de (1 ; 0,93 ; 0,8) à (1 ; 0,96 ; 0,88) puis (1 ; 0,975 ; 0,93), et le mur bleuissait d'autant sous le ciel. Le matériau du jeu (`MI_MonBolStoneWallsA`, relu le 28/11) est teinté (1 ; 0,875 ; 0,75), à saturation 1.
+   - Réglage : teinte (1 ; 0,9 ; 0,77), saturation 0,35 -> 0,45, clarté 3,3 inchangée. Pavage 2,9 -> 3,8 : en jeu, des blocs de 0,5 m ; sur Street View, des moellons de 0,15 à 0,25 m.
+   - Gardé pour un essai : la roche des talus est 2 à 3 fois plus sombre que l'enrobé, contre 0,75 fois sur Street View (PK 4 400, 7 800, 8 200, 10 400). Ces faces étaient à contre-jour ou à l'ombre à l'heure choisie ; la clarté de la roche n'est pas touchée avant un essai à une autre heure.
+88. **Parapet du PK 5 800 déplacé** (cycle 9h ; `scripts/outils/controle_parapets_sv.py`, planches dans `figures/controle_parapets_sv`).
+   - Essai de la v17 : un haut mur de pierre longe la droite dès le PK 5 800. Street View 2025-10 : la vue de droite du PK 5 816 montre un accotement de gravier ouvert sur le vallon, sans mur. La vue avant du même point montre un parapet bas de béton gris, à biseau, qui commence 25 à 35 m plus loin à l'extérieur du virage à gauche. La vue de droite du PK 5 916 ne montre plus de mur.
+   - Le relevé de la course l'avait vu de loin (images 5 796 à 5 862) et l'avait posé aux PK de la caméra.
+   - Parapet ramené au PK 5 845-5 900, en béton de 0,6 m ; l'ancien relevé est gardé sous `avant_cycle9h`.
+   - Les 7 autres parapets « vus de loin » et les 34 restants ont été passés sur Street View. Avec une vue de côté tous les 100 m, et des projections ambiguës dans les épingles (la vue peut se rattacher à l'autre branche du lacet), aucun autre écart n'est sûr ; ils restent en l'état.
+   - Chaîne de données refaite (08 à 16), puis route physique (les parapets sont des obstacles de collision) et décor.

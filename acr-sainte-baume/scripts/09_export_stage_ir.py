@@ -99,6 +99,7 @@ SOURCES_OBSTACLES = ("ouvrages_collision.glb", "annexes_collision.glb", "balisag
 CATALOGUE = gzip.open(ROOT / "data" / "reference" / "catalogue_jeu_26756580.txt.gz", "rt", encoding="utf-8").read()
 CATALOGUE = "\n".join(f'"{m}"' for m in re.findall(r"PhysicalMaterials/(PM_\w+)\.uasset", CATALOGUE))
 SPLITS = ("INTER4", "INTER8")                      # points officiels retenus comme temps intermédiaires
+STOP_RECUL_M = 25.0                                # point stop avancé (essai du 28/11/2026 : commissaire dans la zone d'arrêt)
 
 # notes du copilote (vocabulaire de config/pacenote-map.toml : direction left/right, sévérité "6".."1",
 # square, hairpin ; 6 = le plus rapide). Rayons = médianes de la spéciale hôte ACR (Pacenotes.cs, HostRadius)
@@ -1150,6 +1151,11 @@ def construire(ch, ref, prims, deck, obst, rap_sol):
         r = off[nom]
         spl[nom] = point_sur_axe(ch, float(r["x_l93"]), float(r["y_l93"]), float(r["pk_mesure_m"]))
     i_stop = spl.pop("STOP")[0]
+    # Essai du 28/11/2026 : « le commissaire de fin est trop avancé dans la zone rouge, on doit le percuter pour
+    # s'arrêter ». Le point stop officiel (PK 17 315,7) tombe à 11 m de la fin de nos données de route : l'outil de
+    # report des officiels (Officials.cs) ramène le déclencheur d'arrêt de 15 m et cale le commissaire (3,2 m après le
+    # déclencheur chez Hafren) au bout de la ligne, dans la zone. Le stop est avancé de STOP_RECUL_M.
+    i_stop = int(np.searchsorted(pk, pk[i_stop] - STOP_RECUL_M))
 
     # portes tous les PAS_PORTES m ; la première et la dernière à 5 m des bouts du ruban (comme la porte 0 de DR2,
     # vers 5 m) pour que chacune ait du sol physique tout autour

@@ -969,17 +969,17 @@
       "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
     },
     {
-      "pk_debut_m": 5795.0,
-      "pk_fin_m": 5880.0,
+      "pk_debut_m": 5845.0,
+      "pk_fin_m": 5900.0,
       "route": "D2",
       "gauche": {
         "type": "aucun",
         "statut": "rien relevé de ce côté"
       },
       "droite": {
-        "type": "pierre",
+        "type": "beton",
         "hauteur_m": 0.6,
-        "epaisseur_m": 0.4,
+        "epaisseur_m": 0.3,
         "statut": "vu sur la vidéo de course 14/11/2026",
         "confiance": "moyenne",
         "source": "vidéo de course 14/11/2026, partie_1, planche PK 5795-5870",
@@ -989,12 +989,32 @@
         "decalage_m": 0.3,
         "releve_avant_cycle4": {
           "decalage_m": 0.5
-        }
+        },
+        "cycle9h": "Street View 2025-10 (contrôle du 28/11/2026, figures/controle_parapets_sv) : la vue de droite prise au PK 5 816 montre un accotement de gravier ouvert sur le vallon, sans mur ; la vue avant du même point montre un parapet bas de béton gris lisse, à extrémité en biseau, qui commence 25 à 35 m plus loin à l'extérieur du virage à gauche ; aucun mur sur la vue de droite du PK 5 916. Le relevé de la course l'avait vu de loin (images 5 796 à 5 862) et posé aux PK de la caméra. Essai de la v17 : haut mur de pierre dès le PK 5 800. Parapet ramené au PK 5 845-5 900, béton."
       },
       "source": "vidéo de course 14/11/2026, partie_1, planche PK 5795-5870",
       "pk_planche_debut_m": 5795,
       "pk_planche_fin_m": 5870,
-      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)"
+      "calage": "PK du tracé = PK planche - écart interpolé (table de la consigne) ; PK de fin +10 m (côté droit)",
+      "avant_cycle9h": {
+        "pk_debut_m": 5795.0,
+        "pk_fin_m": 5880.0,
+        "droite": {
+          "type": "pierre",
+          "hauteur_m": 0.6,
+          "epaisseur_m": 0.4,
+          "statut": "vu sur la vidéo de course 14/11/2026",
+          "confiance": "moyenne",
+          "source": "vidéo de course 14/11/2026, partie_1, planche PK 5795-5870",
+          "pk_planche_debut_m": 5795,
+          "pk_planche_fin_m": 5870,
+          "note": "parapet de pierre ou de béton clair à chaperon, 0,6 m, continu à l'extérieur du virage en descente, vu de loin (images 5796 à 5862) ; épaisseur supposée",
+          "decalage_m": 0.3,
+          "releve_avant_cycle4": {
+            "decalage_m": 0.5
+          }
+        }
+      }
     },
     {
       "pk_debut_m": 6182.0,

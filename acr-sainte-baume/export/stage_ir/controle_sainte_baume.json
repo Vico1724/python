@@ -41,13 +41,13 @@
     }
   },
   "sol_le_long_de_l_axe_tous_les_m": {
-    "echantillons": 19091,
+    "echantillons": 19086,
     "sans_sol": 0,
     "max_abs_dy_a_la_corde_m": 0.084
   },
   "sol_aux_bords_95pct": {
     "points": 4862,
-    "sans_sol": 2,
+    "sans_sol": 0,
     "max_abs_dy_m": 0.003,
     "p99_abs_dy_m": 0.0
   },
@@ -60,36 +60,36 @@
     "sans_sol": 0
   },
   "collision": {
-    "triangles": 2124587,
+    "triangles": 2124500,
     "par_code": {
       "TSD+": 70297,
-      "DBK+": 219116,
-      "GRS+": 1835174
+      "DBK+": 219031,
+      "GRS+": 1835172
     },
     "ccw_vu_du_dessus": 1.0,
-    "triangles_annonces_dans_stage_json": 2124587
+    "triangles_annonces_dans_stage_json": 2124500
   },
   "obstacles": {
-    "instances": 10215,
+    "instances": 10170,
     "gabarits": 11,
     "formes": {
-      "box": 7716,
-      "cylinder": 2499
+      "box": 7687,
+      "cylinder": 2483
     },
     "parois": {
-      "PM_WallRock": 3736,
-      "PM_WallConcrete": 3776,
+      "PM_WallRock": 3635,
+      "PM_WallConcrete": 3831,
       "PM_WallMetalGuardrail": 377,
       "PM_WallWoodTreeTrunks": 2313,
       "PM_WallWoodPole": 12,
-      "PM_WallCloth": 1
+      "PM_WallCloth": 2
     },
     "parois_absentes_du_catalogue": [],
     "penetration_max_dans_la_chaussee_m": 0.219,
     "intrusions_plus_de_30_cm": 0,
     "sommets_source_hors_paves_max_m": 0.001,
     "retires_sur_la_chaussee": 0,
-    "objects_collision_triangles": 162564
+    "objects_collision_triangles": 161768
   },
   "annexes": {
     "points_testes": 85,
@@ -125,7 +125,7 @@
   },
   "fichiers_mo": {
     "collision.glb": 39.21,
-    "objects_collision.glb": 3.17,
-    "stage.json": 5.34
+    "objects_collision.glb": 3.16,
+    "stage.json": 5.32
   }
 }

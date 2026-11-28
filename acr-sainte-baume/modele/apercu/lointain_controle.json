@@ -56,7 +56,7 @@
   "bord": {
    "boucles_de_bord": 20,
    "sommets_bord_exterieur": 8360,
-   "aretes_de_bord_total": 43268
+   "aretes_de_bord_total": 43265
   },
   "aretes_de_bord_absentes_de_la_triangulation": 5,
   "reprises_triangulation": 6,
@@ -122,9 +122,9 @@
   "triangles": 129792,
   "dalles": 305,
   "bord": {
-   "boucles_de_bord": 16,
+   "boucles_de_bord": 17,
    "sommets_bord_exterieur": 2094,
-   "aretes_de_bord_total": 36944
+   "aretes_de_bord_total": 36948
   },
   "aretes_de_bord_absentes_de_la_triangulation": 0,
   "reprises_triangulation": 0,
@@ -159,5 +159,5 @@
    "sommets_dans_le_couloir": 0
   }
  },
- "duree_s": 2390
+ "duree_s": 3069
 }

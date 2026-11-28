@@ -615,3 +615,15 @@ Gardé tel quel : l'herbe verte des accotements, car la vidéo de course la mont
 | v17 | Feuillage éclairci de 15 %, de près comme de loin. Mesure : le vert était environ 35 % trop sombre par rapport à la vidéo de course (teinte et saturation justes). |
 
 À regarder en plus : balises blanches vers le PK 13 000 ; clarté du feuillage (trop clair ou juste, selon l'heure de jeu choisie).
+
+## Cycle 9h (28/11/2026 au soir, après l'essai de la v17) — installé comme `sainte_baume_v18`
+
+| Changement | Détail |
+|---|---|
+| Arrêt de fin | Point stop avancé de 25 m (PK 17 302) : la zone rouge et le commissaire ne sont plus recalés contre la fin du tracé ; le commissaire se tient 3,2 m après le début de la zone, comme à Hafren |
+| Tonnelles | Une tonnelle et une table à l'arrivée (PK 16 960, à gauche) ; celle du stop déplacée sur le replat (PK 17 282), elle s'enfonçait dans la pente |
+| Pierre des parapets | Teinte réchauffée vers celle du matériau d'origine du jeu, moellons plus petits : les murets étaient bleutés (PK 15 600, 16 800) |
+| Parapet du PK 5 800 | Le haut mur de pierre de droite devient un muret de béton bas au PK 5 845-5 900, là où Street View le montre |
+
+À regarder à l'essai de la v18 : s'arrêter dans la zone rouge sans toucher le commissaire ; tonnelle de l'arrivée ; couleur des murets (beige clair, plus de bleu) ; PK 5 800, accotement ouvert à droite puis muret bas dans le virage.
+

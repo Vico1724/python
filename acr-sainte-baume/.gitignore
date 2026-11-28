@@ -44,3 +44,4 @@ data/reference/photos_directeur_*/
 journal/*.pid
 # Sauvegardes de modèles avant un cycle : volumineuses (lointain_v8.glb : 155 Mo, au-delà de la limite de GitHub) et régénérables
 journal/**/*.glb
+figures/controle_parapets_sv/

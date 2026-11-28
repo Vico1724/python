@@ -1060,14 +1060,15 @@
     },
     {
       "type": "tente_pliante",
-      "pk_m": 17270.0,
+      "pk_m": 17282.0,
       "cote": "gauche",
-      "decalage_m": 5.0,
+      "decalage_m": 2.6,
       "source": "vidéo de course 14/11/2026, partie_3, planche PK 17244-17275 : tente / barnum noir (poste de point stop) ; barnum noir du point stop rendu par la tente pliante blanche du jeu",
       "confiance": "moyenne",
       "nature": "rallye",
       "pk_planche_m": 17275,
-      "calage": "PK de planche 17244 à 17275 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026)"
+      "calage": "PK de planche 17244 à 17275 converti en PK du tracé (écart de calage +5 à +5 m, table du 19/11/2026)",
+      "note_cycle9": "déplacée le 28/11/2026 : à 5 m à gauche du PK 17 270, le terrain est 1,2 à 1,4 m sous la route (tente enfoncée dans la pente) ; au PK 17 282 à 2,6 m il est au niveau, près du point stop avancé de 25 m (09_export_stage_ir.py, STOP_RECUL_M)"
     },
     {
       "type": "panneau_danger",
@@ -1418,6 +1419,26 @@
       "confiance": "moyenne",
       "nature": "permanent",
       "note": "cycle 9 : borne blanche du relevé de course, rendue en balise J6 du jeu au lieu d'un bloc calcaire"
+    },
+    {
+      "type": "tente_pliante",
+      "pk_m": 16960.0,
+      "cote": "gauche",
+      "decalage_m": 4.0,
+      "source": "demande du directeur du 28/11/2026 : « à l'arrivée tu pourrais mettre une tonnelle » ; emplacement presque plat (terrain +0,4 à +0,8 m de 2,5 à 5,5 m du bord) juste après la ligne d'arrivée lancée (PK 16 933)",
+      "confiance": "supposé",
+      "nature": "rallye",
+      "lacet_en_plus_deg": 0
+    },
+    {
+      "type": "table_pliante",
+      "pk_m": 16960.0,
+      "cote": "gauche",
+      "decalage_m": 4.0,
+      "source": "demande du directeur du 28/11/2026 : « à l'arrivée tu pourrais mettre une tonnelle » ; emplacement presque plat (terrain +0,4 à +0,8 m de 2,5 à 5,5 m du bord) juste après la ligne d'arrivée lancée (PK 16 933) ; table des chronométreurs sous la tonnelle",
+      "confiance": "supposé",
+      "nature": "rallye",
+      "lacet_en_plus_deg": 0
     }
   ],
   "non_poses": [

@@ -1,9 +1,9 @@
 {
+  "version": "sainte_baume_v17",
   "journaux": [
-    "journal\\decor_v20.sortie.log"
+    "journal\\decor_v21.sortie.log"
   ],
-  "raison": "cycle 9f : balises J6 au lieu des blocs figurant les bornes blanches ; décor seul",
-  "statut": "installé",
-  "version": "sainte_baume_v16",
-  "date": "2026-11-28T14:30:24"
+  "date": "2026-11-28T14:49:48",
+  "raison": "cycle 9g : feuillage éclairci de 15 % à tous les niveaux de détail ; décor seul",
+  "statut": "installé"
 }
