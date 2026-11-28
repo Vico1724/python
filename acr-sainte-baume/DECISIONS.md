@@ -395,3 +395,36 @@ Chaque choix : date, choix, raison, comment revenir dessus.
    - Relevé des plantes refait sur la 0.7 (`relever_vegetation_jeu.py`, usmap 26756580) : 215 maillages (27 nouveaux). Pour les 188 de la 0.6, les bornes, les emplacements, les matériaux et les feuillages à fondu sont identiques. Les variantes « _Proche », les factices et les échelles du cycle 8 restent valables.
    - `M_SpeedTree` : fondu près de la caméra toujours de 200 à 600 cm.
    - Configuration de rendu (DefaultEngine.ini et DefaultScalability.ini relus par acr-ref) : seuls changent les upscalers (FSR3 renommé FSR, XeSS, NIS) et un préréglage « Handheld » ajouté à chaque groupe. Les champs de distance restent désactivés (`r.DistanceFields=0`). `foliage.*`, `TreeModelQuality`, `r.DMOcclusion` et les ombres sont inchangés : les conclusions des cycles 7 et 8 et des axes 1 et 2 tiennent.
+76. **Cycle 9 : analyse de l'essai du 28/11/2026** (vidéo `Z:\Projet_sainte_baume\Assetto Corsa Rally 2026.11.28 - 02.32.45.10.mp4` ; consigne du directeur : travailler seul, sans rien demander, jusqu'à nouvel ordre, et ignorer ses sorties de route).
+   - Vidéo calée sur la barre de progression (`19b_calage_barre.py --a 0 --b 16933`, `calage_essai9.json`).
+   - 85 planches triples tous les 200 m (essai, course, Street View avant et côté ; `figures/compare_essai9`, hors dépôt).
+   - **Chaussée** : rapport de clarté enrobé / ligne blanche de 0,41 en jeu, contre 0,58 sur la course et 0,84 sur Street View (médianes sur 54 à 63 planches).
+   - **Parapets de pierre** : gris bleuté sombre, alors que les moellons calcaires réels sont clairs, presque blancs, à chaperon clair (Street View aux PK 1 808, 5 816, 15 208 et 16 414 ; notes du relevé de la course).
+   - **Roche** : beige-ocre jusqu'au PK 10 500 (Street View aux PK 600, 1 000, 2 600, 7 100 à 10 400), gris-blanc à partir du PK 13 900 et sur les falaises du massif. Le jeu mettait un seul gris.
+   - **Parois trop hautes** : 16 parois relevées sur la course à 5-20 m ne montrent sur Street View (vues de côté tous les 100 m) que 1 à 5 m de roche sous une garrigue dense. La course comptait le talus entier.
+   - **Sol nu** : grands aplats beiges au PK 3 400, là où le relevé voit moins de 0,25 m de végétation.
+   - **Herbe verte des accotements** : gardée, car la vidéo de course la montre aussi.
+77. **Cycle 9a, installé comme `sainte_baume_v10`** (28/11/2026, 4 h 25 ; paquet et décor v14, 69 min dont 17 min d'éditeur ; 881 maillages gardés sur 977).
+   - Enrobé : `Base_Tint` multiplié par 1,5 (3,35 -> 5,0).
+   - Pierre des parapets : clarté 2,5 -> 3,3, saturation 0,5 -> 0,35, voile sombre 0,8 -> 0,95.
+   - Roche : teinte (1 ; 0,935 ; 0,83), saturation 0,44, clarté 2,45 (beige-ocre).
+   - Sol « nu » du tapis : 55 % des places au lieu de 30 %, touffes de 0,95 à 1,25 pas. On passe à 10 755 265 instances (+367 827).
+   - Falaises lointaines sans niveaux de détail automatiques : elles sont découpées dans les dalles du relief, et leur bord réduit risquait des fentes de loin.
+   - Valeurs d'avant : `journal/avant_cycle4/matieres_du_jeu_avant_cycle9.json`.
+78. **Cycle 9b, installé comme `sainte_baume_v11`** (28/11/2026, 6 h 05 ; paquet et décor v15, 100 min ; parois : 10,97 M triangles au lieu de 12,6 M ; 403 variantes ; 0 alerte).
+   - Hauteurs des 16 parois corrigées d'après Street View (`scripts/outils/corriger_parois_cycle9.py`, champ `hauteur_corrigee_m`). Une hauteur corrigée plafonne aussi la montée du masque de roche nue à 1,2 fois son maximum.
+   - Roche gris-blanc (`MI_GC_Roche_gris`, la teinte des cycles 5 et 6) à partir du PK 12 000 (`ROCHE_GRISE_PK`) et sur les falaises du massif ; `MI_GC_Roche` garde le beige-ocre.
+79. **Optimisation : jupes et niveaux de détail du relief lointain, installée comme `sainte_baume_v12`** (28/11/2026, 8 h 15 ; décor v16, 127 min).
+   - Les 313 dalles du relief lointain (13,4 M triangles) restaient entières à toute distance.
+   - `16_paquet_unreal.py` (`jupe_de_dalle`, `JUPES_LOINTAIN`) leur ajoute une jupe sous chaque arête de bord :
+     - une bande verticale vers l'extérieur, de 3 fois la longueur moyenne des arêtes (8,8 à 60 m), avec les normales et les uv du bord ;
+     - vue de dessus, elle reste sous le relief ;
+     - entre deux dalles à des niveaux de détail différents, elle bouche la fente.
+   - Essai sur une grille : les 24 triangles de jupe sont tournés vers l'extérieur.
+   - `construire_niveau.py` (`LODS_RELIEF`, `lods_voulus`) donne aux seules dalles à jupe (clé `jupe_m` du manifeste) quatre niveaux : 100, 50, 25 et 12 % des triangles, aux tailles à l'écran 1 ; 0,30 ; 0,12 et 0,04. Une dalle de 1 km reste entière jusqu'à environ 3 km.
+   - Contrôles : 313 maillages avec niveaux de détail, 0 alerte, relecture conforme ; paquet de 6,74 Go.
+   - Les fentes éventuelles ne se voient qu'en jeu. Retour à la v11 possible.
+80. **Parois « en gros pavés »** (essai du 28/11/2026, PK 14 200 et 16 800 ; Street View : calcaire fracturé irrégulier).
+   - Le décrochement en marche de chaque bloc est adouci : « lite » de 0,12 à 0,07 m, « blocs » de 0,18 à 0,10 m.
+   - Plus de relief continu (`ROCHE_RELIEF_CONTINU`) : grandes bosses x1,35, grain x1,5, dessus des blocs x0,7.
+   - Ce réglage sera construit avec le décor suivant.

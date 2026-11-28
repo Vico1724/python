@@ -4458,6 +4458,18 @@
    "pourquoi": "parois rocheuses : roche répétable de Bollène, éclaircie et désaturée vers le calcaire gris-blanc ; échelle réglée sur celle des parois du jeu (dépliage du jeu à 3,9 m par unité et Mat1_UVTiling de 0,7 à 0,95, soit un motif de 4 à 5,6 m ; le nôtre est à 2,5 m par unité : 0,45 et 0,5 donnent 5,6 et 5 m). Sans ce réglage, valeur par défaut du maître, inconnue ; vu en jeu le 13/11/2026 (quatrième version, PK 2400) : roche gris ardoise, bien plus sombre que le calcaire clair de la reconnaissance : clarté passée de 1,9 à 3,0, teinte réchauffée (les parois du jeu vont de 1,7 à 4,2) ; réglage final du 13/11/2026 : 2,4 et non 3,0, car au soleil (PK 4000 de la vidéo du quatrième essai) la roche est déjà beige clair ; c'est à l'ombre, sous le ciel bleu du matin, qu'elle vire à l'ardoise ; vu en jeu le 13/11/2026 au soir (sixième version, PK 680, 880, 3960) : au soleil la roche sort beige-ocre en grandes dalles lisses, à l'ombre gris ardoise, avec des dessus brun sombre, là où la reconnaissance montre un calcaire blanc-gris finement lité et fracturé. Réglages du 14/11/2026 : clarté 3,0 et saturation 0,15 (la texture du jeu est brun clair, clarté linéaire 0,19 : 3,0 la porte vers 0,6, l'albédo d'un calcaire blanc), teinte presque neutre, variation de couleur éclaircie (0,56 par défaut chez le parent : des plages sombres), motif resserré de 5 m à 3 m environ (bancs plus fins), et couche de terre brune posée sur les faces tournées vers le haut ramenée de 1,1 à 0,25 (Mat3_AdditionalBlendFromTop_Amount) ; voile sombre du parent (ColorMult VPW, 0,43) ramené à 0,85 ; test de la septième version (14/11/2026) : teinte enfin proche du calcaire, mais « blanc pur, comme de la neige » au soleil (PK 3480) et « gris bleuté » à l'ombre (PK 1640, 2120, 3880, 4440) : clarté 3,0 -> 2,5, saturation 0,15 -> 0,30 et teinte réchauffée, pour un gris-ocre qui ne prenne pas le bleu du ciel ; test de la onzième version (14/11/2026, relevé data/reference/releve_essai_14_11_v11) : parois, blocs et murs « gris bleuté » à l'ombre au lieu du calcaire beige ; teinte réchauffée et un peu plus saturée pour ne plus prendre le bleu du ciel ; cycle 4 de La Sainte Baume (22/11/2026) : essai de la v3, roche beige-ocre au soleil (PK 800, 8 700) ; les photos du massif (Bertagne, Roque Forcade, Jouc de l'Aigle, Collines Blanches) montrent un calcaire gris clair à peine chaud : clarté 2,4 -> 2,55, saturation 0,45 -> 0,32, teinte (1 ; 0,94 ; 0,82) -> (1 ; 0,975 ; 0,93)"
   },
   {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Environments/AlsaceShared/TileableMaterial/M_TwoTileableMaterialsBlend2",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_Roche_gris"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "cycle 9 (28/11/2026) : roche gris-blanc, la teinte des cycles 5 et 6 (MI_GC_Roche avant le cycle 9). Street View la montre à partir du PK 13 900 (calcaire gris pâle, PK 14 200 à 16 800) et sur les falaises du massif ; MI_GC_Roche, réchauffée, garde les talus beige-ocre jusqu'au PK 12 000 (scripts/16_paquet_unreal.py, ROCHE_GRISE_PK)"
+  },
+  {
    "objet": "/Game/Environments/AlsaceShared/TerrainTextures/T_AlsaceGreenGrass1_C",
    "type": "Texture2D",
    "essai": "texture du jeu désignée par une de nos variantes (jamais livrée)"

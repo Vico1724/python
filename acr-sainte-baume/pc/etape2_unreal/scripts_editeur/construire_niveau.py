@@ -77,8 +77,23 @@ CASE_SEUIL_INSTANCES = 3000          # en dessous : un seul composant
 ECHELLE_LOD = {"GC_Tapis": 0.4, "GC_Arbustes": 0.6}
 # Niveaux de détail fabriqués par le moteur pour nos maillages les plus lourds (parois : 12,6 M triangles, falaises
 # lointaines : 1,8 M), qui n'en avaient qu'un : (part des triangles, taille à l'écran).
-LODS_AUTO = {"prefixes": ("SM_SainteBaumeRock_", "SM_SainteBaumeCliff", "SM_SainteBaumeTalusRoche"),
+# Cycle 9 : plus les falaises lointaines. Elles sont découpées dans les dalles du relief (16_paquet_unreal.py, lointain) :
+# leur bord réduit ne suivait plus celui de la dalle, d'où des fentes possibles de loin ; 1,8 M triangles seulement.
+LODS_AUTO = {"prefixes": ("SM_SainteBaumeRock_", "SM_SainteBaumeTalusRoche"),
              "paliers": ((1.0, 1.0), (0.5, 0.30), (0.25, 0.12), (0.1, 0.04))}
+# Dalles du relief lointain (28/11/2026) : niveaux de détail seulement si le paquet leur a donné une jupe sous les bords
+# (clé "jupe_m" du manifeste, 16_paquet_unreal.py, jupe_de_dalle) ; sans jupe, deux dalles voisines à des niveaux différents
+# laisseraient une fente. Une dalle de 1 km reste entière jusqu'à environ 3 km de la caméra.
+LODS_RELIEF = {"prefixes": ("SM_SainteBaumeFarRing",), "paliers": ((1.0, 1.0), (0.5, 0.30), (0.25, 0.12), (0.12, 0.04))}
+
+
+def lods_voulus(e):
+    """Paliers de niveaux de détail à fabriquer pour un élément du manifeste (vide : aucun)."""
+    if e["nom"].startswith(LODS_AUTO["prefixes"]):
+        return LODS_AUTO["paliers"]
+    if e["nom"].startswith(LODS_RELIEF["prefixes"]) and e.get("jupe_m"):
+        return LODS_RELIEF["paliers"]
+    return ()
 
 
 # --- construction incrémentale (26/11/2026, --incremental, défaut de chaine_decor.ps1) ---
@@ -530,8 +545,7 @@ class Construction:
             return False, h
 
     def reglages_maillage(self, e):
-        lods = LODS_AUTO["paliers"] if e["nom"].startswith(LODS_AUTO["prefixes"]) else ()
-        return f"{REGLAGES_MAILLAGE};lods={json.dumps(lods)}"
+        return f"{REGLAGES_MAILLAGE};lods={json.dumps(lods_voulus(e))}"
 
     def purger(self):
         """Construction complète incrémentale : supprime des dossiers gérés ce que le manifeste ne contient plus."""
@@ -663,9 +677,9 @@ class Construction:
             unreal.EditorAssetLibrary.delete_directory(tampon)
         sm = v_charger(chemin)
         v_regler_maillage(sm)
-        if e["nom"].startswith(LODS_AUTO["prefixes"]):
+        if lods_voulus(e):
             try:
-                n = v_lods_auto(sm, LODS_AUTO["paliers"])
+                n = v_lods_auto(sm, lods_voulus(e))
                 self.rapport["maillages_avec_lods"] = self.rapport.get("maillages_avec_lods", 0) + (1 if n and n > 1 else 0)
             except Exception as ex:                       # pas bloquant : le maillage reste à un seul niveau
                 if not self.rapport.get("lods_en_echec"):
@@ -677,8 +691,7 @@ class Construction:
         if controler:
             self.controle_bornes(e, sm)
         v_enregistrer(chemin)
-        lods_voulus = e["nom"].startswith(LODS_AUTO["prefixes"])
-        if not lods_voulus or v_nombre_lods(sm) > 1:     # niveaux de détail manqués : refaits à la prochaine construction
+        if not lods_voulus(e) or v_nombre_lods(sm) > 1:     # niveaux de détail manqués : refaits à la prochaine construction
             self.noter(chemin, empreinte, reglages)
         self.rapport["maillages"] += 1
         return sm

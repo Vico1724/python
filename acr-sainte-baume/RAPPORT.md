@@ -561,3 +561,45 @@ La v7 a avancé ce relais de 90 à 45 m pour la fluidité, ce qui l'a rendu bien
 | 2 | Densité de la garrigue de près (sol nu visible entre les touffes ?) | appréciation + capture |
 | 3 | Fluidité par rapport à la v7 | appréciation |
 | 4 | Plantes du bord de route : visibles au passage, sans changer de forme | oui / non + PK |
+
+# Cycle 9 : essai du 28/11/2026 (travail autonome, sans questions, jusqu'à nouvel ordre)
+
+**Versions installées** : `sainte_baume_v10` (28/11, 4 h 25, cycle 9a), puis `sainte_baume_v11` (28/11, 6 h 05, cycle 9b). Seul le décor change ; la route et le menu de la 0.7 restent en place.
+
+## Méthode
+
+- Vidéo d'essai calée sur la barre de progression.
+- 85 planches tous les 200 m, avec au même PK l'essai, la vidéo de course et Street View (avant et côté).
+- Mesures sur les images, revue de 34 vues de côté Street View pour les parois.
+- Tes sorties de route ne sont pas prises en compte.
+
+## Ce qui a été trouvé et corrigé
+
+| Constat | Mesure ou preuve | Correction |
+|---|---|---|
+| Chaussée trop sombre | Rapport enrobé / ligne blanche : 0,41 en jeu, 0,58 en course, 0,84 sur Street View | Enrobé éclairci de 50 % (9a) |
+| Parapets de pierre gris bleuté | Street View aux PK 1 808, 5 816, 15 208, 16 414 : moellons calcaires presque blancs | Pierre plus claire et plus blanche (9a) |
+| Roche d'un seul gris | Beige-ocre jusqu'au PK 10 500, gris-blanc après le PK 13 900 et sur le massif | Deux roches selon le PK : beige-ocre avant le PK 12 000, gris-blanc après et sur les falaises lointaines (9a, 9b) |
+| Parois trop hautes (PK 7 100 à 10 450 surtout) | Street View : 1 à 5 m de roche sous une garrigue dense, là où le relevé de la course donnait 5 à 20 m | 16 parois ramenées à leur hauteur Street View ; la roche ne monte plus au-dessus (9b) |
+| Aplats de sol nu (PK 3 400) | Garrigue basse continue en réalité | +368 000 touffes sur le sol que le relevé voit nu (9a) |
+| Risque de fentes au bord des falaises lointaines | Niveaux de détail ajoutés au cycle 7 sur des falaises découpées dans le relief | Falaises sans niveaux de détail automatiques (9a) |
+
+Gardé tel quel : l'herbe verte des accotements, car la vidéo de course la montre aussi.
+
+## Optimisation (en construction)
+
+- **Textures** : la plupart se chargent déjà à la demande (mips classiques, et texture virtuelle pour les masques du terrain). Seul le détail de ce qui est vu est chargé.
+- **Relief lointain** : 13,4 millions de triangles, toujours entiers jusqu'ici.
+  - Des « jupes » sont ajoutées sous les bords des dalles : de courtes bandes verticales, invisibles de dessus, qui bouchent les fentes entre deux dalles à des niveaux de détail différents.
+  - Les dalles reçoivent alors quatre niveaux de détail (100 %, 50 %, 25 % et 12 % des triangles). Une dalle d'un kilomètre reste entière jusqu'à environ 3 km.
+
+## À regarder à l'essai
+
+| # | À regarder | Réponse attendue |
+|---|---|---|
+| 1 | Chaussée : gris clair, plus de « goudron noir » | appréciation |
+| 2 | Parapets de pierre : moellons clairs (PK 1 800, 5 800, 8 800, 15 200, 16 400) | appréciation + capture |
+| 3 | Talus des PK 7 100 à 10 450 : bande de roche basse sous la végétation, au lieu de falaises | appréciation + capture |
+| 4 | Couleur de la roche : beige-ocre dans la première moitié, gris-blanc dans la dernière | appréciation |
+| 5 | Relief lointain : aucune fente, aucun trou, pas de saut visible au changement de détail | oui / non + capture |
+| 6 | Fluidité | appréciation |

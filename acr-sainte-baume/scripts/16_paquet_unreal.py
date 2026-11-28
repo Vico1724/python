@@ -1798,6 +1798,50 @@ def rompre_falaise(tri3, nf, coupes=None):
     return sortie.reshape(-1, 3), out_n
 
 
+# Jupes sous les bords des dalles du relief lointain (28/11/2026) : construire_niveau.py ne fabrique des niveaux de détail que
+# pour les dalles qui en ont une (clé "jupe_m" du manifeste)
+JUPES_LOINTAIN = True
+
+
+def jupe_de_dalle(g, nrm, uv, tri, facteur=3.0, mini=3.0, maxi=60.0):
+    """Jupe sous les bords d'une dalle du relief lointain (optimisation du 28/11/2026) : chaque arête de bord (arête d'un
+    seul triangle) descend d'une bande verticale de `facteur` fois la longueur moyenne des arêtes (entre `mini` et `maxi`
+    m), tournée vers l'extérieur de la dalle. Les niveaux de détail réduits par le moteur déplacent un peu les bords :
+    entre deux dalles à des niveaux différents, la jupe bouche la fente. Vue de dessus, elle est sous le relief.
+    Renvoie (positions, normales, uv, triangles) complétés ; normales et uv de la jupe : ceux du bord."""
+    a, b, c = tri[:, 0], tri[:, 1], tri[:, 2]
+    aretes = np.vstack([np.column_stack([a, b, c]), np.column_stack([b, c, a]), np.column_stack([c, a, b])])
+    cle = np.sort(aretes[:, :2], axis=1)
+    _, inv, nb = np.unique(cle, axis=0, return_inverse=True, return_counts=True)
+    bord = aretes[nb[inv.ravel()] == 1]
+    if not len(bord):
+        return g, nrm, uv, tri, 0.0
+    longueur = float(np.mean(np.linalg.norm(g[aretes[:, 0]] - g[aretes[:, 1]], axis=1)))
+    prof = float(np.clip(facteur * longueur, mini, maxi))
+    # convention d'orientation de la dalle : signe de la composante verticale du produit vectoriel de ses triangles
+    p3 = g[tri]
+    sens = np.sign(np.median(np.cross(p3[:, 1] - p3[:, 0], p3[:, 2] - p3[:, 0])[:, 1])) or 1.0
+    i0, i1, i2 = bord[:, 0], bord[:, 1], bord[:, 2]
+    n = len(g)
+    bas = np.unique(np.concatenate([i0, i1]))
+    nouv = np.full(n, -1, np.int64)
+    nouv[bas] = n + np.arange(len(bas))
+    g2 = np.vstack([g, g[bas] - np.array([0.0, prof, 0.0])])
+    nrm2 = np.vstack([nrm, nrm[bas]])
+    uv2 = np.vstack([uv, uv[bas]]) if uv is not None else None
+    # deux triangles par arête ; on retourne ceux dont la face ne regarde pas vers l'extérieur (côté opposé au 3e sommet)
+    t1 = np.column_stack([i0, nouv[i1], i1])
+    t2 = np.column_stack([i0, nouv[i0], nouv[i1]])
+    dehors = 0.5 * (g[i0] + g[i1]) - g[i2]
+    dehors[:, 1] = 0.0
+    for t in (t1, t2):
+        q = g2[t]
+        f = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]) * sens
+        retourne = np.einsum("ij,ij->i", f, dehors) < 0
+        t[retourne] = t[retourne][:, [0, 2, 1]]
+    return g2, nrm2, uv2, np.vstack([tri, t1, t2]), prof
+
+
 def lointain(P, ref, args, pkf):
     """Anneau lointain : un maillage par dalle de 13 (1 km près, 5 km loin), ses images JPEG telles quelles.
 
@@ -1943,16 +1987,19 @@ def lointain(P, ref, args, pkf):
                 coul = np.column_stack([(255 * usure).astype(np.uint8), np.zeros(len(pr), np.uint8), np.full(len(pr), 255, np.uint8),
                                         np.full(len(pr), 255, np.uint8)])
                 P.maillage(f"SM_{NOM}Cliff{L}_{suf}", "falaises", f"{UE}/FarRing/Meshes", pr, nrm_r, uvr,
-                           np.arange(len(pr)).reshape(-1, 3), "MI_GC_Roche", essais, couleurs=coul,
+                           np.arange(len(pr)).reshape(-1, 3), "MI_GC_Roche_gris", essais, couleurs=coul,
                            extra={"triangles_raides": int(raide.sum()), "pente_min_deg": FALAISE_ROCHE["pente_deg"],
                                   "rompue": bool(args.falaises_rompues), "triangles_rendus": int(len(pr) // 3)})
                 tri_dalle = tri_dalle[~raide]
                 n_falaises[0] += 1
                 n_falaises[1] += int(raide.sum())
                 n_falaises[2] += int(len(pr) // 3)
-        P.maillage(nom_sm, "lointain", f"{UE}/FarRing/Meshes", m["pos"], nrm, m["uv"], tri_dalle, nom_mi, essais,
+        pos_d, uv_d, jupe = m["pos"], m["uv"], 0.0
+        if JUPES_LOINTAIN and not P.echantillon:      # jupes sous les bords : niveaux de détail sans fente (construire_niveau)
+            pos_d, nrm, uv_d, tri_dalle, jupe = jupe_de_dalle(pos_d, nrm, uv_d, tri_dalle)
+        P.maillage(nom_sm, "lointain", f"{UE}/FarRing/Meshes", pos_d, nrm, uv_d, tri_dalle, nom_mi, essais,
                    extra={"distance_min_e4_m": round(dmin), "source": f"{src.relative_to(ROOT).as_posix()}#{m['nom']}",
-                          **({"normales_adoucies": aplat} if aplat > 0 else {})})
+                          **({"normales_adoucies": aplat} if aplat > 0 else {}), **({"jupe_m": round(jupe, 1)} if jupe else {})})
         n += 1
     if n_falaises[0]:
         print(f"  falaises des versants : {n_falaises[1]} faces raides habillées de roche, en {n_falaises[0]} maillages, "
@@ -2307,7 +2354,9 @@ TAPIS = {"de_m": 12.0, "a_m": 4500.0,
          "bandes": [(150.0, 1.6), (500.0, 1.8), (1000.0, 2.2), (2000.0, 2.9), (3000.0, 3.8), (4500.0, 4.8)],
          "couvre": (1.25, 1.55), "mnh_m": 0.25, "hauteur_m": (0.6, 2.6), "plancher_m": (0.7, 1.15),
          "sous_bois": {"mnh_m": 3.5, "part": 0.55, "hauteur_m": (1.0, 2.2)},
-         "nu": {"part": 0.30, "hauteur_m": (0.45, 0.85), "couvre": (0.7, 1.0), "pente_max_deg": 38.0},
+         # cycle 9 (essai du 28/11/2026, PK 3 400) : grands aplats de sol beige entre de rares touffes, là où le relevé
+         # voit moins de 0,25 m de végétation ; la réalité y montre une garrigue basse continue. Avant : 30 %, 0,7 à 1 pas.
+         "nu": {"part": 0.55, "hauteur_m": (0.5, 0.9), "couvre": (0.95, 1.25), "pente_max_deg": 38.0},
          "pente_max_deg": 40.0,
          # (largeur, hauteur) en m des arbustes du jeu (releves/maillages_vegetation.json) ; près : 01 et 02, loin : 03 (large)
          "maillages": {"SM_Boxthorn01": (3.857, 3.481), "SM_Boxthorn02": (5.309, 5.411), "SM_Boxthorn03": (8.227, 4.228)},
@@ -4030,6 +4079,12 @@ ROCHE = {"pas_m": 0.125, "biseau_m": 7.0, "allonge_m": 6.0, "portee_m": 30.0, "p
 ROCHE["pas_m"] = 0.15
 ROCHE["genres"]["lite"].update({"banc_m": (0.12, 0.30), "decroche_m": 0.12, "bloc_m": (0.35, 1.1), "front_deg": (58.0, 80.0)})
 ROCHE["genres"]["blocs"].update({"banc_m": (0.35, 0.70), "decroche_m": 0.18, "bloc_m": (0.8, 1.8), "front_deg": (62.0, 82.0)})
+# Cycle 9 (essai du 28/11/2026, PK 14 200 et 16 800) : parois « en gros pavés rectangulaires » ; Street View montre un
+# calcaire fracturé irrégulier. Le décrochement en marche de chaque bloc est adouci (lite 0,12 -> 0,07 m, blocs 0,18 ->
+# 0,10 m) et compensé par plus de relief continu (ROCHE_RELIEF_CONTINU : grandes bosses et grain multipliés).
+ROCHE["genres"]["lite"]["decroche_m"] = 0.07
+ROCHE["genres"]["blocs"]["decroche_m"] = 0.10
+ROCHE_RELIEF_CONTINU = {"bosses": 1.35, "grain": 1.5, "de_niveau": 0.7}
 
 
 def _alea(i, j, k):
@@ -4067,6 +4122,18 @@ def materiau_roche(P):
         P.texture("T_GC_ORM_R230M000", "commun", f"{UE}/Shared/Textures", image_unie((255, 230, 0)), ["complet"])
     P.materiau("MI_GC_Roche", f"{UE}/Shared/Materials", {"couleur": "T_GC_Roche", "orm": "T_GC_ORM_R230M000"}, ["complet"],
                note="parois rocheuses : parent du jeu MI_BolleneRockfacesParent (factices.json), réglages dans matieres_du_jeu.json")
+    # cycle 9 (28/11/2026) : Street View montre deux roches ; jusqu'au PK 12 000, calcaire et marne beige-ocre (MI_GC_Roche),
+    # au-delà et sur les falaises du massif, calcaire gris-blanc (MI_GC_Roche_gris, la teinte des cycles 5 et 6)
+    P.materiau("MI_GC_Roche_gris", f"{UE}/Shared/Materials", {"couleur": "T_GC_Roche", "orm": "T_GC_ORM_R230M000"}, ["complet"],
+               note="roche gris-blanc : parent du jeu MI_BolleneRockfacesParent, réglages dans matieres_du_jeu.json")
+
+
+def roche_du_pk(pk):
+    """Matière de la roche d'une paroi du bord de route d'après son PK (ROCHE_GRISE_PK)."""
+    return "MI_GC_Roche_gris" if any(a <= pk < b for a, b in ROCHE_GRISE_PK) else "MI_GC_Roche"
+
+
+ROCHE_GRISE_PK = [(12000.0, 1e9)]
 
 
 def parois_rocheuses(P, ref, sol):
@@ -4180,7 +4247,12 @@ def parois_rocheuses(P, ref, sol):
             H_masque[i] = max(0.0, float(T[i, min(j1, T.shape[1] - 1)]))
         H_masque = ndi_m.uniform_filter1d(ndi_m.maximum_filter1d(H_masque, 9), 25)
         H_rel = H.copy()
-        H = np.maximum(H, np.minimum(H_masque, ROCHE_MASQUE["hauteur_max_m"]) * (0.1 + 0.9 * fin))
+        # cycle 9 (28/11/2026) : une hauteur corrigée d'après Street View fait foi. Le masque de roche nue ne monte alors
+        # pas plus haut que 1,2 fois son maximum : au-dessus, la garrigue sèche passait pour de la roche nue (PK 9 700 :
+        # 1,5 m de roche sous des buissons denses, rendus en falaise de 6 à 8 m)
+        h_plafond = (1.2 * max(e["hauteur_corrigee_m"]) if e.get("hauteur_corrigee_m")
+                     else ROCHE_MASQUE["hauteur_max_m"])
+        H = np.maximum(H, np.minimum(H_masque, h_plafond) * (0.1 + 0.9 * fin))
         h_monte.append(float(np.median(H - H_rel)))
 
         def masque_a(o):
@@ -4292,10 +4364,10 @@ def parois_rocheuses(P, ref, sol):
             dx += g["decroche_m"] * 0.8 * (_alea(bloc, float(n), k + 27) - 0.5) * 2.0 * (u % 1.0 - 0.5)   # et se présente de biais
             oblique = (S + 1.6 * bords[n] + 0.8 * n) / 6.1 + float(_alea(k, 9.0, 4.0))
             dx -= 0.12 * np.clip((np.abs(oblique % 1.0 - 0.5) * 2.0 - 0.9) / 0.1, 0.0, 1.0)   # grandes cassures obliques (0,22 avant le cycle 5)
-            de_niveau = 0.07 * (_alea(bloc, n + 0.5, k + 19) - 0.5) * 2.0                     # dessus des blocs à des hauteurs inégales
+            de_niveau = 0.07 * ROCHE_RELIEF_CONTINU["de_niveau"] * (_alea(bloc, n + 0.5, k + 19) - 0.5) * 2.0   # dessus des blocs inégaux
             dx += 0.10 * (float(_alea(n, 2.0, k + 16)) - 0.5) * 2.0                          # un banc entier en saillie ou en retrait
-            dx += 0.25 * _fbm(S / 2.6, 0.6 * n + 3.1 * k, k)                                 # grandes bosses
-            dx += 0.07 * _fbm(S / 0.45, 1.3 * n + 0.7 * k, k + 41, 2)                        # grain : arêtes et éclats
+            dx += 0.25 * ROCHE_RELIEF_CONTINU["bosses"] * _fbm(S / 2.6, 0.6 * n + 3.1 * k, k)   # grandes bosses
+            dx += 0.07 * ROCHE_RELIEF_CONTINU["grain"] * _fbm(S / 0.45, 1.3 * n + 0.7 * k, k + 41, 2)   # grain : arêtes et éclats
             dx -= 0.08 * np.clip((np.abs(u % 1.0 - 0.5) * 2.0 - 0.86) / 0.14, 0.0, 1.0)      # joints verticaux en creux (0,14 avant le cycle 5 : fentes noires)
             dx *= ampl
             rentre = bas > z_top
@@ -4403,7 +4475,8 @@ def parois_rocheuses(P, ref, sol):
         uv_f = uv_par_face(pos[tri], ROCHE["uv_m"], pos.min(0))                         # cycle 4 : projection par face
         pos, uv, coul = pos[tri].reshape(-1, 3), uv_f, coul[tri].reshape(-1, 4)
         tri = np.arange(len(pos)).reshape(-1, 3)
-        P.maillage(f"SM_{NOM}Rock_{int(pk0):04d}{'L' if cote == 'gauche' else 'R'}", "parois", f"{UE}/Bridges/Meshes", pos, nrm, uv, tri, "MI_GC_Roche",
+        P.maillage(f"SM_{NOM}Rock_{int(pk0):04d}{'L' if cote == 'gauche' else 'R'}", "parois", f"{UE}/Bridges/Meshes", pos, nrm, uv, tri,
+                   roche_du_pk(0.5 * (pk0 + pk1)),
                    ["complet"], pk=(float(S[0]), float(S[-1])), couleurs=coul,
                    extra={"genre": e["genre"], "hauteur_m": [h0, h1], "decalage_m": float(e["decalage_m"]), "cote": cote,
                           "recalage_pk_m": rec})

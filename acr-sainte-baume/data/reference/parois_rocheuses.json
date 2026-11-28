@@ -137,7 +137,12 @@
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_1, planche PK 504-700 ; PK de fin +10 m (côté droit)",
    "detail": "paroi calcaire brun-rose, 2 à 5 m, raide, proche du bord dans les virages à droite (très haute vers PK 648-700)",
-   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)",
+   "hauteur_corrigee_m": [
+    1.0,
+    2.5
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 600-700 droite : talus bas de 1 à 2 m, roche ocre en lits ; relevé de la course : [2.0, 5.0]"
   },
   {
    "pk_debut_m": 720.0,
@@ -805,7 +810,12 @@
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_1, planche PK 5256-5345 ; PK de fin +10 m (côté droit)",
    "detail": "paroi rocheuse stratifiée brun-rouge, 3 à 5 m, raide, au ras ou à 1 m, dans le versant ; mur de soutènement en pierres sèches de 1 à 2 m vers PK 5270-5290",
-   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)",
+   "hauteur_corrigee_m": [
+    1.0,
+    2.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 5 300 droite : talus de terre et de roche, 1 à 2 m, sous la garrigue ; relevé de la course : [2.0, 5.0]"
   },
   {
    "pk_debut_m": 5355.0,
@@ -909,7 +919,12 @@
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_1, planche PK 5796-5870",
    "detail": "paroi rocheuse rouge-orange, 3 à 6 m, raide, au ras de la chaussée (contrefort rocheux, grosse masse à gauche devant)",
-   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)",
+   "hauteur_corrigee_m": [
+    1.5,
+    2.5
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 5 800 gauche : 1,5 m de roche claire sous des buissons denses ; relevé de la course : [3.0, 6.0]"
   },
   {
    "pk_debut_m": 5870.0,
@@ -1095,7 +1110,12 @@
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_2, planche PK 7086-7165 ; PK de fin +10 m (côté droit)",
    "detail": "paroi de calcaire taillé brun-ocre, 4 à 8 m, presque verticale",
-   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)",
+   "hauteur_corrigee_m": [
+    2.5,
+    4.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 7 100 droite : 3 à 4 m de lits ocre, végétation au-dessus ; relevé de la course : [4.0, 8.0]"
   },
   {
    "pk_debut_m": 7190.0,
@@ -1115,7 +1135,12 @@
    ],
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_2, planche PK 7190-7340 ; PK de fin +10 m (côté droit)",
-   "detail": "paroi de calcaire lité ocre-orangé, 3 à 8 m, haute dans le virage à droite (PK 7270-7340)"
+   "detail": "paroi de calcaire lité ocre-orangé, 3 à 8 m, haute dans le virage à droite (PK 7270-7340)",
+   "hauteur_corrigee_m": [
+    1.5,
+    3.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 7 200-7 300 droite : 2 à 3 m de lits beige-ocre ; relevé de la course : [3.0, 8.0]"
   },
   {
    "pk_debut_m": 7350.0,
@@ -1177,7 +1202,12 @@
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_2, planche PK 7740-7970 ; PK de fin +10 m (côté droit)",
    "detail": "paroi calcaire beige, 2 à 5 m, continue",
-   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)",
+   "hauteur_corrigee_m": [
+    1.0,
+    2.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 7 800-7 900 droite : talus bas de lits blancs, 1,5 à 2 m ; relevé de la course : [2.0, 5.0]"
   },
   {
    "pk_debut_m": 7979.0,
@@ -1234,7 +1264,12 @@
    ],
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_2, planche PK 8532-8760 ; PK de fin +10 m (côté droit)",
-   "detail": "paroi de calcaire lité gris et rouille, 4 à 15 m, verticale par endroits"
+   "detail": "paroi de calcaire lité gris et rouille, 4 à 15 m, verticale par endroits",
+   "hauteur_corrigee_m": [
+    2.0,
+    4.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 8 600-8 700 droite : 2 à 4 m ; relevé de la course : [4.0, 15.0]"
   },
   {
    "pk_debut_m": 8760.4,
@@ -1255,7 +1290,12 @@
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_2, planche PK 8760-9030 ; PK de fin +10 m (côté droit)",
    "detail": "paroi de calcaire fracturé gris-ocre, 5 à 20 m, qui domine la route",
-   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)",
+   "hauteur_corrigee_m": [
+    2.5,
+    5.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 8 800-9 000 droite : 2 à 5 m, lits beige-brun ; relevé de la course : [5.0, 20.0]"
   },
   {
    "pk_debut_m": 9252.3,
@@ -1275,7 +1315,12 @@
    ],
    "confiance": "moyenne",
    "source": "vidéo de course 14/11/2026, partie_2, planche PK 9270-9330 ; PK de fin +10 m (côté droit)",
-   "detail": "paroi de calcaire fracturé brun, 5 à 10 m, au ras de la route"
+   "detail": "paroi de calcaire fracturé brun, 5 à 10 m, au ras de la route",
+   "hauteur_corrigee_m": [
+    3.0,
+    5.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 9 300 droite : 4 à 5 m sous un filet de protection ; relevé de la course : [5.0, 10.0]"
   },
   {
    "pk_debut_m": 9553.3,
@@ -1295,7 +1340,12 @@
    ],
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_2, planche PK 9576-9700 ; PK de fin +10 m (côté droit)",
-   "detail": "paroi de calcaire ocre en blocs, 4 à 10 m, très proche"
+   "detail": "paroi de calcaire ocre en blocs, 4 à 10 m, très proche",
+   "hauteur_corrigee_m": [
+    1.5,
+    2.5
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 9 600 droite : environ 2 m de roche sous des buissons denses ; relevé de la course : [4.0, 10.0]"
   },
   {
    "pk_debut_m": 9685.1,
@@ -1316,7 +1366,12 @@
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_2, planche PK 9700-9990 ; PK de fin +10 m (côté droit)",
    "detail": "paroi de calcaire gris stratifié de 5 à 15 m, très proche de la chaussée",
-   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)",
+   "hauteur_corrigee_m": [
+    1.5,
+    4.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 9 700-9 900 droite : 1,5 à 4 m ; relevé de la course : [5.0, 15.0]"
   },
   {
    "pk_debut_m": 9970.4,
@@ -1337,7 +1392,12 @@
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_2, planche PK 9990-10270 ; PK de fin +10 m (côté droit)",
    "detail": "parois de calcaire gris et ocre, 5 à 15 m, dans une succession d'épingles",
-   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)"
+   "ajustement": "début ramené à la fin de la paroi précédente du même côté (recouvrement des relevés)",
+   "hauteur_corrigee_m": [
+    2.0,
+    5.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 10 000-10 100 droite : 4 à 5 m, puis talus végétalisé ; relevé de la course : [5.0, 15.0]"
   },
   {
    "pk_debut_m": 10255.6,
@@ -1377,7 +1437,12 @@
    ],
    "confiance": "moyenne",
    "source": "vidéo de course 14/11/2026, partie_2, planche PK 10392-10470 ; PK de fin +10 m (côté droit)",
-   "detail": "paroi de calcaire lité gris, 3 à 6 m, dans l'épingle"
+   "detail": "paroi de calcaire lité gris, 3 à 6 m, dans l'épingle",
+   "hauteur_corrigee_m": [
+    2.0,
+    3.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 10 400 droite : 2 à 3 m ; relevé de la course : [3.0, 6.0]"
   },
   {
    "pk_debut_m": 10444.8,
@@ -1597,7 +1662,12 @@
    ],
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_3, planche PK 13842-13930",
-   "detail": "paroi rocheuse calcaire gris-blanc, raide"
+   "detail": "paroi rocheuse calcaire gris-blanc, raide",
+   "hauteur_corrigee_m": [
+    1.5,
+    2.5
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 13 900 gauche : bande de 1 à 2 m sous la garrigue ; relevé de la course : [3.0, 6.0]"
   },
   {
    "pk_debut_m": 13962.8,
@@ -1737,7 +1807,12 @@
    ],
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_3, planche PK 15138-15190",
-   "detail": "paroi rocheuse calcaire grise à brune, raide, très proche"
+   "detail": "paroi rocheuse calcaire grise à brune, raide, très proche",
+   "hauteur_corrigee_m": [
+    1.5,
+    3.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 15 100 gauche : talus végétalisé à blocs, 1,5 à 3 m ; relevé de la course : [3.0, 6.0]"
   },
   {
    "pk_debut_m": 15224.7,
@@ -1957,7 +2032,12 @@
    ],
    "confiance": "bonne",
    "source": "vidéo de course 14/11/2026, partie_3, planche PK 16736-16830",
-   "detail": "paroi rocheuse calcaire grise, raide, 3-5 m"
+   "detail": "paroi rocheuse calcaire grise, raide, 3-5 m",
+   "hauteur_corrigee_m": [
+    1.5,
+    3.0
+   ],
+   "note_cycle9": "Street View 2025-10 (relu le 28/11/2026) : PK 16 800 gauche : 1,5 à 2 m de roche sous un filet, garrigue au-dessus ; relevé de la course : [3.0, 5.0]"
   },
   {
    "pk_debut_m": 16852.0,

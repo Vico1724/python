@@ -1,6 +1,6 @@
 # Reprise — La Sainte Baume (spéciale unique, 16,802 km)
 
-Statut : TERMINÉ
+Statut : EN COURS
 
 Projet : `C:\Users\Clement\Desktop\Projet_grand_caunet\projets\python\acr-sainte-baume` (id `sainte_baume`, Unreal `SainteBaume`).
 Spec : `Z:\Projet_sainte_baume\specs\speciale_sainte_baume.json`. Roadbook relu : `Z:\Projet_sainte_baume\es8_roadbook.json`.
