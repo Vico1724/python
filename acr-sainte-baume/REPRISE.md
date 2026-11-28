@@ -1,11 +1,11 @@
 # Reprise — La Sainte Baume (spéciale unique, 16,802 km)
 
-Statut : EN COURS
+Statut : TERMINÉ
 
 Projet : `C:\Users\Clement\Desktop\Projet_grand_caunet\projets\python\acr-sainte-baume` (id `sainte_baume`, Unreal `SainteBaume`).
 Spec : `Z:\Projet_sainte_baume\specs\speciale_sainte_baume.json`. Roadbook relu : `Z:\Projet_sainte_baume\es8_roadbook.json`.
 
-Étape en cours : optimisation en jeu, axes 1 et 2 faits (DECISIONS 74). Décor installé : `sainte_baume_v9` (27/11/2026, 2 h 45), sans champs de distance (paquet de 6,94 Go au lieu de 8,31) et avec la chaussée sans ombre, sur la route physique `v8_relief`. Il reste à mesurer la fluidité en jeu. Axes suivants proposés au directeur : 3 (niveaux de détail du relief lointain), 4 (ombres des arbres lointains), 5 (regroupement des petits objets), 6 (tapis lointain plus clairsemé, couverture égale) et 7 (taille des blocs de plantes).
+Étape en cours : cycle 9, travail autonome demandé le 28/11/2026 jusqu'à nouvel ordre (essai du 28/11 analysé sur 85 planches, DECISIONS 76 à 83). Versions successives : v10 (couleurs), v11 (hauteurs des parois, roche grise), v12 (jupes et niveaux de détail du relief), v13 (parois adoucies), v14 (talus rocheux plafonnés), v15 (garrigue au-dessus des parois corrigées, installée à la fermeture du jeu). On attend l'essai de la v15 ; ce qu'il faut regarder est dans le tableau du cycle 9 de RAPPORT.md. Pendant un essai, les constructions tournent en priorité Idle.
 Route physique installée : `sainte_baume_v8_relief` (26/11/2026, 19 h 54 ; réinstallée le 27/11 au soir). C'est la v8 avec un micro-relief de 3,3 mm sur l'enrobé, calé sur la texture de Munster (DECISIONS 72). `4_construire.ps1` l'applique par défaut (`-Relief 0` pour une route lisse). À juger au volant. Le profil en travers fin (DECISIONS 75) a été essayé puis retiré à la demande du directeur.
 Commande suivante : quand les retours arrivent, ouvrir le cycle 9. Pour un décor seul : `pc/etape2_unreal/scripts_pc/chaine_decor.ps1` (avec `-SansPaquet` si l'étape 16 n'a pas changé), puis remplacer `zz_gc_saintebaume_P.*` dans `~mods`, jeu fermé (DECISIONS 69). Les cycles 4 à 8 ne sont ni commités ni poussés. Depuis le 26/11, la pose du décor est incrémentale par défaut (DECISIONS 73) : seuls les maillages et textures dont la source a changé sont réimportés ; `-Complet` pour tout refaire. Mesuré le 26/11 : 13 min pour la chaîne du décor sans paquet (3 h 39 auparavant), avec un paquet identique à la v8 hors niveau et images du menu.
 
