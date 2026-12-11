@@ -223,6 +223,12 @@ if ($CellulesOfficiels) {
     $a += @('--officials', ($CellulesOfficiels -join ','))
     Ok "officiels de départ et d'arrivée : cellules $($CellulesOfficiels -join ', ')"
 }
+# caméras de replay posées à des places dégagées de la végétation (scripts\26_cameras_replay.py, retouche 0016 ; 11/12/2026)
+$camerasReplay = Join-Path $script:Projet 'data\processed\cameras_replay.json'
+if (Test-Path $camerasReplay) {
+    $a += @('--replay-camera-places', $camerasReplay)
+    Ok "caméras de replay : places dégagées lues dans $camerasReplay"
+}
 if ($HumiditeNiveau -ne '') {
     if (-not $avec0006) { Echec "-HumiditeNiveau : retouche 0006-ligne-ideale absente de $src : relancer 2_recuperer_acrxs.ps1" }
     $a += @('--level-wetness', $HumiditeNiveau)

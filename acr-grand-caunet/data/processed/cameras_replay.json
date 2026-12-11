@@ -1,0 +1,967 @@
+{
+ "note": "Places des caméras de replay (scripts/26_cameras_replay.py, 11/12/2026) : choisies pour voir leur portion de route sans végétation ni terrain dans la ligne de vue. position = repère de l'IR (m ; X = x_L93 - x0, Y = altitude NGF, Z = -(y_L93 - y0)) ; pk_m, cote, decalage_m (au-delà du bord de chaussée), hauteur_m (au-dessus du sol) ; visibles / cibles = points de l'axe (tous les 5 m, à 1 m au-dessus de la chaussée) de la portion vus / à moins de 120 m de la caméra.",
+ "cameras": {
+  "TvCamera": {
+   "position": [
+    71.675,
+    398.781,
+    81.544
+   ],
+   "pk_m": -114.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 22,
+   "cibles": 22,
+   "portion_pk_m": [
+    -164.0,
+    -57.1
+   ],
+   "points_portion": 22,
+   "avant": {
+    "pk_m": -126.2,
+    "lateral_m": 4.94,
+    "hauteur_m": 2,
+    "visibles": 0,
+    "cibles": 22
+   },
+   "deplacement_m": 15.1
+  },
+  "TvCamera1": {
+   "position": [
+    3.125,
+    401.028,
+    -4.771
+   ],
+   "pk_m": 2.9,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 36,
+   "cibles": 36,
+   "portion_pk_m": [
+    -57.1,
+    123.8
+   ],
+   "points_portion": 37,
+   "avant": {
+    "pk_m": 41.7,
+    "lateral_m": -5.39,
+    "hauteur_m": 2,
+    "visibles": 0,
+    "cibles": 37
+   },
+   "deplacement_m": 40.3
+  },
+  "TvCamera2": {
+   "position": [
+    -165.051,
+    390.641,
+    -134.494
+   ],
+   "pk_m": 213.8,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 35,
+   "cibles": 35,
+   "portion_pk_m": [
+    123.8,
+    294.4
+   ],
+   "points_portion": 35,
+   "avant": {
+    "pk_m": 241.8,
+    "lateral_m": -9.08,
+    "hauteur_m": 2.2,
+    "visibles": 5,
+    "cibles": 35
+   },
+   "deplacement_m": 29.0
+  },
+  "TvCamera3": {
+   "position": [
+    -231.034,
+    387.273,
+    -237.624
+   ],
+   "pk_m": 334.4,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 32,
+   "cibles": 32,
+   "portion_pk_m": [
+    294.4,
+    455.1
+   ],
+   "points_portion": 33,
+   "avant": {
+    "pk_m": 361.1,
+    "lateral_m": 15.49,
+    "hauteur_m": 3.94,
+    "visibles": 1,
+    "cibles": 33
+   },
+   "deplacement_m": 31.1
+  },
+  "TvCamera4": {
+   "position": [
+    -390.049,
+    382.601,
+    -291.398
+   ],
+   "pk_m": 505.1,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 26,
+   "cibles": 26,
+   "portion_pk_m": [
+    455.1,
+    580.3
+   ],
+   "points_portion": 26,
+   "avant": {
+    "pk_m": 462.0,
+    "lateral_m": 7.59,
+    "hauteur_m": 2,
+    "visibles": 9,
+    "cibles": 26
+   },
+   "deplacement_m": 44.8
+  },
+  "TvCamera5": {
+   "position": [
+    -575.47,
+    376.65,
+    -195.478
+   ],
+   "pk_m": 720.3,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 34,
+   "cibles": 41,
+   "portion_pk_m": [
+    580.3,
+    802.9
+   ],
+   "points_portion": 45,
+   "avant": {
+    "pk_m": 710.2,
+    "lateral_m": -10.27,
+    "hauteur_m": 4.23,
+    "visibles": 0,
+    "cibles": 44
+   },
+   "deplacement_m": 13.6
+  },
+  "TvCamera6": {
+   "position": [
+    -676.551,
+    369.888,
+    -329.113
+   ],
+   "pk_m": 912.9,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 4.0,
+   "visibles": 38,
+   "cibles": 47,
+   "portion_pk_m": [
+    802.9,
+    1042.4
+   ],
+   "points_portion": 48,
+   "avant": {
+    "pk_m": 915.5,
+    "lateral_m": 20.57,
+    "hauteur_m": 2.52,
+    "visibles": 11,
+    "cibles": 46
+   },
+   "deplacement_m": 16.4
+  },
+  "TvCamera7": {
+   "position": [
+    -840.361,
+    359.924,
+    -556.304
+   ],
+   "pk_m": 1202.4,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 35,
+   "cibles": 39,
+   "portion_pk_m": [
+    1042.4,
+    1274.7
+   ],
+   "points_portion": 47,
+   "avant": {
+    "pk_m": 1186.1,
+    "lateral_m": 14.94,
+    "hauteur_m": 3.68,
+    "visibles": 1,
+    "cibles": 42
+   },
+   "deplacement_m": 25.0
+  },
+  "TvCamera8": {
+   "position": [
+    -860.885,
+    360.521,
+    -717.911
+   ],
+   "pk_m": 1364.7,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": 8.5,
+   "visibles": 40,
+   "cibles": 42,
+   "portion_pk_m": [
+    1274.7,
+    1484.9
+   ],
+   "points_portion": 43,
+   "avant": {
+    "pk_m": 1379.0,
+    "lateral_m": 9.72,
+    "hauteur_m": 3.21,
+    "visibles": 8,
+    "cibles": 43
+   },
+   "deplacement_m": 20.5
+  },
+  "TvCamera9": {
+   "position": [
+    -740.315,
+    349.701,
+    -891.975
+   ],
+   "pk_m": 1574.9,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 28,
+   "cibles": 28,
+   "portion_pk_m": [
+    1484.9,
+    1621.9
+   ],
+   "points_portion": 28,
+   "avant": {
+    "pk_m": 1532.2,
+    "lateral_m": -9,
+    "hauteur_m": 2.63,
+    "visibles": 4,
+    "cibles": 28
+   },
+   "deplacement_m": 43.8
+  },
+  "TvCamera10": {
+   "position": [
+    -686.82,
+    353.757,
+    -1068.715
+   ],
+   "pk_m": 1791.9,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 8.5,
+   "visibles": 42,
+   "cibles": 48,
+   "portion_pk_m": [
+    1621.9,
+    1932.9
+   ],
+   "points_portion": 63,
+   "avant": {
+    "pk_m": 1772.2,
+    "lateral_m": -8.86,
+    "hauteur_m": 3.54,
+    "visibles": 2,
+    "cibles": 51
+   },
+   "deplacement_m": 23.7
+  },
+  "TvCamera11": {
+   "position": [
+    -580.438,
+    350.51,
+    -1295.259
+   ],
+   "pk_m": 2062.9,
+   "cote": "droite",
+   "decalage_m": 4.5,
+   "hauteur_m": 8.5,
+   "visibles": 40,
+   "cibles": 48,
+   "portion_pk_m": [
+    1932.9,
+    2206.6
+   ],
+   "points_portion": 55,
+   "avant": {
+    "pk_m": 2085.8,
+    "lateral_m": -8.99,
+    "hauteur_m": 2.64,
+    "visibles": 1,
+    "cibles": 50
+   },
+   "deplacement_m": 28.5
+  },
+  "TvCamera12": {
+   "position": [
+    -483.651,
+    330.926,
+    -1443.493
+   ],
+   "pk_m": 2326.6,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 29,
+   "cibles": 43,
+   "portion_pk_m": [
+    2206.6,
+    2421.4
+   ],
+   "points_portion": 43,
+   "avant": {
+    "pk_m": 2328.3,
+    "lateral_m": 5.89,
+    "hauteur_m": 2,
+    "visibles": 0,
+    "cibles": 43
+   },
+   "deplacement_m": 2.4
+  },
+  "TvCamera13": {
+   "position": [
+    -464.469,
+    323.042,
+    -1557.251
+   ],
+   "pk_m": 2441.4,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 27,
+   "cibles": 27,
+   "portion_pk_m": [
+    2421.4,
+    2555.7
+   ],
+   "points_portion": 27,
+   "avant": {
+    "pk_m": 2429.5,
+    "lateral_m": 8.99,
+    "hauteur_m": 2,
+    "visibles": 0,
+    "cibles": 26
+   },
+   "deplacement_m": 11.5
+  },
+  "TvCamera14": {
+   "position": [
+    -426.436,
+    309.616,
+    -1735.954
+   ],
+   "pk_m": 2625.7,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 32,
+   "cibles": 32,
+   "portion_pk_m": [
+    2555.7,
+    2713.5
+   ],
+   "points_portion": 32,
+   "avant": {
+    "pk_m": 2672.4,
+    "lateral_m": -7.14,
+    "hauteur_m": 2,
+    "visibles": 16,
+    "cibles": 32
+   },
+   "deplacement_m": 47.4
+  },
+  "TvCamera15": {
+   "position": [
+    -331.716,
+    298.525,
+    -1854.598
+   ],
+   "pk_m": 2783.5,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 4.0,
+   "visibles": 36,
+   "cibles": 36,
+   "portion_pk_m": [
+    2713.5,
+    2892.0
+   ],
+   "points_portion": 36,
+   "avant": {
+    "pk_m": 2776.7,
+    "lateral_m": 10.63,
+    "hauteur_m": 2,
+    "visibles": 0,
+    "cibles": 36
+   },
+   "deplacement_m": 6.8
+  },
+  "TvCamera16": {
+   "position": [
+    -145.071,
+    283.932,
+    -1908.911
+   ],
+   "pk_m": 2982.0,
+   "cote": "droite",
+   "decalage_m": 6.0,
+   "hauteur_m": 4.0,
+   "visibles": 42,
+   "cibles": 42,
+   "portion_pk_m": [
+    2892.0,
+    3131.8
+   ],
+   "points_portion": 48,
+   "avant": {
+    "pk_m": 3009.3,
+    "lateral_m": 10.18,
+    "hauteur_m": 2.07,
+    "visibles": 28,
+    "cibles": 48
+   },
+   "deplacement_m": 29.7
+  },
+  "TvCamera17": {
+   "position": [
+    -101.882,
+    266.981,
+    -2126.842
+   ],
+   "pk_m": 3201.8,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 36,
+   "cibles": 36,
+   "portion_pk_m": [
+    3131.8,
+    3309.2
+   ],
+   "points_portion": 36,
+   "avant": {
+    "pk_m": 3215.2,
+    "lateral_m": 8.57,
+    "hauteur_m": 2,
+    "visibles": 8,
+    "cibles": 36
+   },
+   "deplacement_m": 13.6
+  },
+  "TvCamera18": {
+   "position": [
+    -130.946,
+    263.777,
+    -2257.451
+   ],
+   "pk_m": 3339.2,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 28,
+   "cibles": 28,
+   "portion_pk_m": [
+    3309.2,
+    3444.5
+   ],
+   "points_portion": 28,
+   "avant": {
+    "pk_m": 3378.2,
+    "lateral_m": -12.77,
+    "hauteur_m": 2.17,
+    "visibles": 0,
+    "cibles": 28
+   },
+   "deplacement_m": 39.7
+  },
+  "TvCamera19": {
+   "position": [
+    -194.194,
+    254.844,
+    -2417.809
+   ],
+   "pk_m": 3514.5,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 24,
+   "cibles": 24,
+   "portion_pk_m": [
+    3444.5,
+    3563.5
+   ],
+   "points_portion": 24,
+   "avant": {
+    "pk_m": 3486.8,
+    "lateral_m": 14.37,
+    "hauteur_m": 2.85,
+    "visibles": 1,
+    "cibles": 24
+   },
+   "deplacement_m": 30.5
+  },
+  "TvCamera20": {
+   "position": [
+    -274.982,
+    257.547,
+    -2541.006
+   ],
+   "pk_m": 3663.5,
+   "cote": "droite",
+   "decalage_m": 4.5,
+   "hauteur_m": 8.5,
+   "visibles": 33,
+   "cibles": 33,
+   "portion_pk_m": [
+    3563.5,
+    3726.8
+   ],
+   "points_portion": 33,
+   "avant": {
+    "pk_m": 3612.3,
+    "lateral_m": -7.1,
+    "hauteur_m": 2.73,
+    "visibles": 9,
+    "cibles": 33
+   },
+   "deplacement_m": 49.7
+  },
+  "TvCamera21": {
+   "position": [
+    -379.057,
+    264.082,
+    -2626.918
+   ],
+   "pk_m": 3806.8,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 8.5,
+   "visibles": 32,
+   "cibles": 36,
+   "portion_pk_m": [
+    3726.8,
+    3905.3
+   ],
+   "points_portion": 36,
+   "avant": {
+    "pk_m": 3816.2,
+    "lateral_m": -8.71,
+    "hauteur_m": 2,
+    "visibles": 4,
+    "cibles": 36
+   },
+   "deplacement_m": 16.1
+  },
+  "TvCamera22": {
+   "position": [
+    -507.504,
+    265.23,
+    -2543.004
+   ],
+   "pk_m": 3979.4,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 32,
+   "cibles": 37,
+   "portion_pk_m": [
+    3905.3,
+    4089.3
+   ],
+   "points_portion": 37,
+   "avant": {
+    "pk_m": 3979.4,
+    "lateral_m": 17.48,
+    "hauteur_m": 2.97,
+    "visibles": 0,
+    "cibles": 37
+   },
+   "deplacement_m": 12.2
+  },
+  "TvCamera23": {
+   "position": [
+    -597.21,
+    279.046,
+    -2535.475
+   ],
+   "pk_m": 4199.3,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 7.0,
+   "visibles": 32,
+   "cibles": 49,
+   "portion_pk_m": [
+    4089.3,
+    4383.5
+   ],
+   "points_portion": 59,
+   "avant": {
+    "pk_m": 4238.7,
+    "lateral_m": 7.8,
+    "hauteur_m": 2,
+    "visibles": 0,
+    "cibles": 50
+   },
+   "deplacement_m": 41.5
+  },
+  "TvCamera24": {
+   "position": [
+    -809.16,
+    288.938,
+    -2387.672
+   ],
+   "pk_m": 4478.5,
+   "cote": "gauche",
+   "decalage_m": 3.0,
+   "hauteur_m": 4.0,
+   "visibles": 22,
+   "cibles": 27,
+   "portion_pk_m": [
+    4383.5,
+    4516.8
+   ],
+   "points_portion": 27,
+   "avant": {
+    "pk_m": 4478.5,
+    "lateral_m": -5.22,
+    "hauteur_m": 2,
+    "visibles": 20,
+    "cibles": 27
+   },
+   "deplacement_m": 1.0
+  },
+  "TvCamera25": {
+   "position": [
+    -853.821,
+    289.548,
+    -2410.557
+   ],
+   "pk_m": 4526.8,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 20,
+   "cibles": 20,
+   "portion_pk_m": [
+    4516.8,
+    4616.6
+   ],
+   "points_portion": 20,
+   "avant": {
+    "pk_m": 4500.1,
+    "lateral_m": 6.5,
+    "hauteur_m": 2,
+    "visibles": 0,
+    "cibles": 20
+   },
+   "deplacement_m": 26.1
+  },
+  "TvCamera26": {
+   "position": [
+    -1166.901,
+    302.352,
+    -2416.829
+   ],
+   "pk_m": 4846.6,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 43,
+   "cibles": 43,
+   "portion_pk_m": [
+    4616.6,
+    4944.8
+   ],
+   "points_portion": 66,
+   "avant": {
+    "pk_m": 4764.6,
+    "lateral_m": 9.15,
+    "hauteur_m": 2.51,
+    "visibles": 21,
+    "cibles": 50
+   },
+   "deplacement_m": 83.4
+  },
+  "TvCamera27": {
+   "position": [
+    -1361.571,
+    311.115,
+    -2394.175
+   ],
+   "pk_m": 5054.8,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 46,
+   "cibles": 46,
+   "portion_pk_m": [
+    4944.8,
+    5219.3
+   ],
+   "points_portion": 55,
+   "avant": {
+    "pk_m": 5040.1,
+    "lateral_m": 6.25,
+    "hauteur_m": 2.01,
+    "visibles": 33,
+    "cibles": 43
+   },
+   "deplacement_m": 15.4
+  },
+  "TvCamera28": {
+   "position": [
+    -1708.812,
+    315.919,
+    -2280.553
+   ],
+   "pk_m": 5419.3,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": 8.5,
+   "visibles": 49,
+   "cibles": 49,
+   "portion_pk_m": [
+    5219.3,
+    5643.6
+   ],
+   "points_portion": 85,
+   "avant": {
+    "pk_m": 5429.3,
+    "lateral_m": -6.85,
+    "hauteur_m": 2.47,
+    "visibles": 0,
+    "cibles": 48
+   },
+   "deplacement_m": 10.4
+  },
+  "TvCamera29": {
+   "position": [
+    -1929.219,
+    317.95,
+    -2433.534
+   ],
+   "pk_m": 5753.6,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 8.5,
+   "visibles": 35,
+   "cibles": 45,
+   "portion_pk_m": [
+    5643.6,
+    5865.7
+   ],
+   "points_portion": 45,
+   "avant": {
+    "pk_m": 5734.5,
+    "lateral_m": 8.45,
+    "hauteur_m": 3.29,
+    "visibles": 3,
+    "cibles": 43
+   },
+   "deplacement_m": 19.4
+  },
+  "TvCamera30": {
+   "position": [
+    -2055.95,
+    319.691,
+    -2549.407
+   ],
+   "pk_m": 5925.7,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 28,
+   "cibles": 28,
+   "portion_pk_m": [
+    5865.7,
+    6005.5
+   ],
+   "points_portion": 28,
+   "avant": {
+    "pk_m": 5972.8,
+    "lateral_m": 5.14,
+    "hauteur_m": 2,
+    "visibles": 22,
+    "cibles": 28
+   },
+   "deplacement_m": 48.9
+  },
+  "TvCamera31": {
+   "position": [
+    -2179.701,
+    329.096,
+    -2529.742
+   ],
+   "pk_m": 6065.5,
+   "cote": "gauche",
+   "decalage_m": 3.0,
+   "hauteur_m": 4.0,
+   "visibles": 27,
+   "cibles": 27,
+   "portion_pk_m": [
+    6005.5,
+    6139.5
+   ],
+   "points_portion": 27,
+   "avant": {
+    "pk_m": 5984.2,
+    "lateral_m": 5.31,
+    "hauteur_m": 2,
+    "visibles": 0,
+    "cibles": 21
+   },
+   "deplacement_m": 77.5
+  },
+  "TvCamera32": {
+   "position": [
+    -2345.504,
+    341.956,
+    -2551.122
+   ],
+   "pk_m": 6249.5,
+   "cote": "droite",
+   "decalage_m": 3.0,
+   "hauteur_m": 8.5,
+   "visibles": 42,
+   "cibles": 47,
+   "portion_pk_m": [
+    6139.5,
+    6376.6
+   ],
+   "points_portion": 48,
+   "avant": {
+    "pk_m": 6309.6,
+    "lateral_m": -5.49,
+    "hauteur_m": 2,
+    "visibles": 20,
+    "cibles": 40
+   },
+   "deplacement_m": 61.4
+  },
+  "TvCamera33": {
+   "position": [
+    -2484.784,
+    348.193,
+    -2381.364
+   ],
+   "pk_m": 6476.6,
+   "cote": "gauche",
+   "decalage_m": 3.0,
+   "hauteur_m": 8.5,
+   "visibles": 44,
+   "cibles": 44,
+   "portion_pk_m": [
+    6376.6,
+    6728.3
+   ],
+   "points_portion": 71,
+   "avant": {
+    "pk_m": 6532.2,
+    "lateral_m": 7.08,
+    "hauteur_m": 2.78,
+    "visibles": 19,
+    "cibles": 55
+   },
+   "deplacement_m": 57.3
+  },
+  "TvCamera34": {
+   "position": [
+    -2787.923,
+    353.357,
+    -2355.334
+   ],
+   "pk_m": 6798.3,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 7.0,
+   "visibles": 30,
+   "cibles": 30,
+   "portion_pk_m": [
+    6728.3,
+    6876.8
+   ],
+   "points_portion": 30,
+   "avant": {
+    "pk_m": 6807.5,
+    "lateral_m": -7.31,
+    "hauteur_m": 2,
+    "visibles": 10,
+    "cibles": 30
+   },
+   "deplacement_m": 15.8
+  },
+  "TvCamera35": {
+   "position": [
+    -2907.378,
+    351.966,
+    -2312.379
+   ],
+   "pk_m": 6926.8,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 31,
+   "cibles": 31,
+   "portion_pk_m": [
+    6876.8,
+    7027.4
+   ],
+   "points_portion": 31,
+   "avant": {
+    "pk_m": 6944.7,
+    "lateral_m": 9.3,
+    "hauteur_m": 2,
+    "visibles": 9,
+    "cibles": 31
+   },
+   "deplacement_m": 19.9
+  },
+  "TvCamera36": {
+   "position": [
+    -2982.019,
+    358.123,
+    -2103.783
+   ],
+   "pk_m": 7147.4,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": 2.5,
+   "visibles": 47,
+   "cibles": 47,
+   "portion_pk_m": [
+    7027.4,
+    7377.0
+   ],
+   "points_portion": 70,
+   "avant": {
+    "pk_m": 7040.7,
+    "lateral_m": 5.63,
+    "hauteur_m": 2,
+    "visibles": 7,
+    "cibles": 28
+   },
+   "deplacement_m": 106.7
+  }
+ }
+}

@@ -1,9 +1,9 @@
 diff --git a/tools/acr-ref/ReplayCameras.cs b/tools/acr-ref/ReplayCameras.cs
 new file mode 100644
-index 0000000..257d8ed
+index 0000000..3c69047
 --- /dev/null
 +++ b/tools/acr-ref/ReplayCameras.cs
-@@ -0,0 +1,146 @@
+@@ -0,0 +1,176 @@
 +using System.Numerics;
 +using System.Text.Json.Nodes;
 +using CUE4Parse.UE4.Assets.Exports;
@@ -29,9 +29,19 @@ index 0000000..257d8ed
 +    const double CamMinBeyondEdgeCm = 200, CamMinAboveGroundCm = 200, CamMaxAboveGroundCm = 1500;
 +
 +    static JsonObject RelocateReplayCameras(LegacyPackage cell, List<UObject> objs, Ir ir, Placement pl, string legacy,
-+                                            Polyline hostLine, Polyline newLine, Func<double, double> mapS, Func<double, double> polyToSpline)
++                                            Polyline hostLine, Polyline newLine, Func<double, double> mapS, Func<double, double> polyToSpline,
++                                            double startLineS, string? placesFile)
 +    {
 +        var res = new JsonObject();
++        // [Grand Caunet 0016] positions chosen in the clear by the project (scripts/26_cameras_replay.py, seen 11/12/2026:
++        // many cameras blocked by the vegetation): {"cameras": {"TvCamera5": {"position": [x, y, z]}}}, stage IR frame
++        // (metres, X east, Y up, Z south). A camera not listed keeps the mapped place below.
++        var places = new Dictionary<string, double[]>();
++        if (placesFile is not null)
++        {
++            var pj = JsonNode.Parse(File.ReadAllText(placesFile))!["cameras"]!.AsObject();
++            foreach (var (k, v) in pj) places[k] = v!["position"]!.AsArray().Select(x => (double)x!).ToArray();
++        }
 +        int actor = Enumerable.Range(0, cell.ExportCount).SingleOrDefault(e => cell.ExportClass(e) == "BC_ReplayCamerasActor_C", -1);
 +        if (actor < 0) { res["skipped"] = "no BC_ReplayCamerasActor_C in the cell"; return res; }
 +        int rootIdx = Enumerable.Range(0, cell.ExportCount).Single(e => cell.ExportOuter(e) == actor + 1 && cell.ExportName(e) == "DefaultSceneRoot");
@@ -48,6 +58,8 @@ index 0000000..257d8ed
 +        // new world position and yaw of every camera
 +        var placed = new Dictionary<int, (V3 pos, double? yaw, double s)>();
 +        var lines = new JsonArray();
++        var items = new JsonArray();
++        int fromFile = 0;
 +        foreach (int c in cams)
 +        {
 +            var o = objs[c];
@@ -63,8 +75,23 @@ index 0000000..257d8ed
 +            if (BakedEdit.GroundHeight(hostCols, new Vector2((float)(hw.X / 100), (float)(hw.Y / 100))) is { } g0)
 +                above = Math.Clamp(hw.Z - g0 * 100, CamMinAboveGroundCm, CamMaxAboveGroundCm);
 +            double z = (ours.HeightAt(nl.X / 100, nl.Y / 100) is { } g1 ? g1 * 100 : nl.Z) + above;
-+            double? yaw = o.TryGetValue(out FRotator hr, "RelativeRotation") ? NormDeg(hr.Yaw + (nHead - hHead) * 180 / Math.PI) : null;
-+            placed[c] = (new V3(nl.X, nl.Y, z), yaw, s);
++            var pos = new V3(nl.X, nl.Y, z);
++            double turn = 0;
++            if (places.TryGetValue(cell.ExportName(c), out var ip))
++            {
++                pos = pl.ToUe(ip);
++                var (sp, lp, _, hp) = newLine.Project(pos);
++                if (Math.Sign(lp) != Math.Sign(nlat)) turn = 180;     // other side of the road: face it
++                s = sp; nlat = lp; nHead = hp;
++                above = ours.HeightAt(pos.X / 100, pos.Y / 100) is { } gp ? pos.Z - gp * 100 : above;
++                fromFile++;
++            }
++            double? yaw = o.TryGetValue(out FRotator hr, "RelativeRotation") ? NormDeg(hr.Yaw + (nHead - hHead) * 180 / Math.PI + turn) : null;
++            placed[c] = (pos, yaw, s);
++            double trig = o.TryGetValue(out float sd0, "StartSplineDist") ? Math.Clamp(mapS(sd0), 0, newLine.Length) : 0;
++            items.Add(new JsonObject { ["name"] = cell.ExportName(c), ["s_m"] = Math.Round(s / 100, 2), ["lateral_m"] = Math.Round(nlat / 100, 2),
++                                       ["above_m"] = Math.Round(above / 100, 2), ["trigger_s_m"] = Math.Round(trig / 100, 2),
++                                       ["from_file"] = places.ContainsKey(cell.ExportName(c)) });
 +            lines.Add($"{cell.ExportName(c)}: host s {F(sh / 100, "0")} m, lateral {F(lat / 100, "0.#")} m -> s {F(s / 100, "0")} m, " +
 +                      $"lateral {F(nlat / 100, "0.#")} m, {F(above / 100, "0.#")} m above the ground");
 +        }
@@ -121,6 +148,9 @@ index 0000000..257d8ed
 +            cell.SetExportData(c, data);
 +        }
 +        res["cameras"] = cams.Count;
++        res["start_line_s_m"] = Math.Round(startLineS / 100, 2);
++        res["from_places_file"] = $"{fromFile} of {cams.Count}" + (placesFile is null ? " (no --replay-camera-places)" : $" ({placesFile})");
++        res["items"] = items;
 +        res["root"] = $"UE ({F(rootLoc.X, "0")}, {F(rootLoc.Y, "0")}, {F(rootLoc.Z, "0")}) -> ({F(newRoot.X, "0")}, {F(newRoot.Y, "0")}, {F(newRoot.Z, "0")})";
 +        res["spline_distances"] = $"{distWritten} mapped, {distSkipped} not found once in their export (left)";
 +        res["moved"] = lines;
@@ -151,10 +181,10 @@ index 0000000..257d8ed
 +    }
 +}
 diff --git a/tools/acr-ref/StageBuild.cs b/tools/acr-ref/StageBuild.cs
-index e4325a0..81cc992 100644
+index e4325a0..a365e6f 100644
 --- a/tools/acr-ref/StageBuild.cs
 +++ b/tools/acr-ref/StageBuild.cs
-@@ -788,6 +788,13 @@ internal static partial class StageBuild
+@@ -788,6 +788,14 @@ internal static partial class StageBuild
              r["respawn"] = Respawn.Relay(cell, objs, contour, road, sinkAll: respawnMode == "sink");
              actors.Add($"respawn walls ({respawnMode}): {r["respawn"]!.ToJsonString()}");
          }
@@ -163,7 +193,8 @@ index e4325a0..81cc992 100644
 +        {
 +            double hostLen = hostFinish - hostStart, newLen = SGate(finish.gate) - SGate(start.gate);
 +            r["replay_cameras"] = RelocateReplayCameras(cell, objs, ir, pl, legacy, hostLine, newLine,
-+                sh => SGate(start.gate) + (sh - hostStart) * newLen / hostLen, PolyToSpline);
++                sh => SGate(start.gate) + (sh - hostStart) * newLen / hostLen, PolyToSpline,
++                SGate(start.gate), o.Named.GetValueOrDefault("replay-camera-places"));
 +        }
          if (o.Named.GetValueOrDefault("visuals") is { } visualsCfg)
          {
