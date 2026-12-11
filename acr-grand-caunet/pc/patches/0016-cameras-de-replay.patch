@@ -1,0 +1,168 @@
+diff --git a/tools/acr-ref/ReplayCameras.cs b/tools/acr-ref/ReplayCameras.cs
+new file mode 100644
+index 0000000..60037d7
+--- /dev/null
++++ b/tools/acr-ref/ReplayCameras.cs
+@@ -0,0 +1,144 @@
++using System.Numerics;
++using System.Text.Json.Nodes;
++using CUE4Parse.UE4.Assets.Exports;
++using CUE4Parse.UE4.Objects.Core.Math;
++using Newtonsoft.Json;
++using Newtonsoft.Json.Linq;
++using static AcrRef.Splines;
++
++namespace AcrRef;
++
++/// [Grand Caunet 0016] Replay (TV) cameras of the gameplay cell. BC_ReplayCamerasActor_C holds 37 TvCameraComponents
++/// placed for Hafren's route: a position (relative to the actor's root), a yaw, and distances along the route spline
++/// (StartSplineDist: when the camera takes over; ZoomSettings: zoom ramps). BuildCell replaces the spline with ours
++/// but left the cameras in Wales: in replays the outside shots came from under our ground (seen 11/12/2026).
++/// Each camera is carried like the officials: projected on the host centreline, its distance mapped linearly from the
++/// host's start-finish section to ours (so the 37 cameras spread over our whole stage), same side of the road and same
++/// distance beyond the edge (at least MinBeyondEdgeCm), same height above the ground as in Wales (host BakedData ->
++/// our collision.glb, between MinAboveGroundCm and MaxAboveGroundCm), its yaw turned with the road. Its spline
++/// distances (f32) are mapped the same way onto our spline. The camera on the root (no stored location) moves the root;
++/// the others are rewritten relative to the moved root. Export sizes do not change.
++internal static partial class StageBuild
++{
++    const double CamMinBeyondEdgeCm = 200, CamMinAboveGroundCm = 200, CamMaxAboveGroundCm = 1500;
++
++    static JsonObject RelocateReplayCameras(LegacyPackage cell, List<UObject> objs, Ir ir, Placement pl, string legacy,
++                                            Polyline hostLine, Polyline newLine, Func<double, double> mapS, Func<double, double> polyToSpline)
++    {
++        var res = new JsonObject();
++        int actor = Enumerable.Range(0, cell.ExportCount).SingleOrDefault(e => cell.ExportClass(e) == "BC_ReplayCamerasActor_C", -1);
++        if (actor < 0) { res["skipped"] = "no BC_ReplayCamerasActor_C in the cell"; return res; }
++        int rootIdx = Enumerable.Range(0, cell.ExportCount).Single(e => cell.ExportOuter(e) == actor + 1 && cell.ExportName(e) == "DefaultSceneRoot");
++        var rootObj = objs[rootIdx];
++        var rootLoc = Loc(rootObj);
++        if (rootObj.TryGetValue(out FRotator rr, "RelativeRotation") && (Math.Abs(rr.Yaw) > 1e-3 || Math.Abs(rr.Pitch) > 1e-3 || Math.Abs(rr.Roll) > 1e-3))
++            throw new InvalidDataException("replay cameras: rotated root not handled");
++        var cams = Enumerable.Range(0, cell.ExportCount).Where(e => cell.ExportOuter(e) == actor + 1 && cell.ExportClass(e) == "TvCameraComponent").ToList();
++
++        var ours = new SurfaceGrid(Path.Combine(ir.Dir, "collision.glb"), pl);
++        var hostCols = BakedEdit.ParseColliders(File.ReadAllBytes(Path.ChangeExtension(HostPaths.Resolve(legacy, HostPaths.Baked), ".uexp"))).Item1;
++        const double hostHalf = HostHalfWidthM * 100;
++
++        // new world position and yaw of every camera
++        var placed = new Dictionary<int, (V3 pos, double? yaw, double s)>();
++        var lines = new JsonArray();
++        foreach (int c in cams)
++        {
++            var o = objs[c];
++            var hw = o.TryGetValue(out FVector rl, "RelativeLocation") ? rootLoc + new V3(rl.X, rl.Y, rl.Z) : rootLoc;
++            var (sh, lat, up, hHead) = hostLine.Project(hw);
++            double s = Math.Clamp(mapS(sh), 0, newLine.Length);
++            double half = OurHalfWidthCm(ir, newLine, s);
++            double side = lat < 0 ? -1 : 1;
++            double nlat = Math.Abs(lat) > hostHalf ? side * (Math.Abs(lat) - hostHalf + half) : side * (half + CamMinBeyondEdgeCm);
++            if (Math.Abs(nlat) < half + CamMinBeyondEdgeCm) nlat = side * (half + CamMinBeyondEdgeCm);
++            var nl = newLine.At(s, nlat, 0, out double nHead);
++            double above = Math.Clamp(up, CamMinAboveGroundCm, CamMaxAboveGroundCm);
++            if (BakedEdit.GroundHeight(hostCols, new Vector2((float)(hw.X / 100), (float)(hw.Y / 100))) is { } g0)
++                above = Math.Clamp(hw.Z - g0 * 100, CamMinAboveGroundCm, CamMaxAboveGroundCm);
++            double z = (ours.HeightAt(nl.X / 100, nl.Y / 100) is { } g1 ? g1 * 100 : nl.Z) + above;
++            double? yaw = o.TryGetValue(out FRotator hr, "RelativeRotation") ? NormDeg(hr.Yaw + (nHead - hHead) * 180 / Math.PI) : null;
++            placed[c] = (new V3(nl.X, nl.Y, z), yaw, s);
++            lines.Add($"{cell.ExportName(c)}: host s {F(sh / 100, "0")} m, lateral {F(lat / 100, "0.#")} m -> s {F(s / 100, "0")} m, " +
++                      $"lateral {F(nlat / 100, "0.#")} m, {F(above / 100, "0.#")} m above the ground");
++        }
++
++        // the root goes where the camera without a stored location goes
++        int onRoot = cams.FirstOrDefault(c => !objs[c].TryGetValue(out FVector _, "RelativeLocation"), -1);
++        var newRoot = onRoot >= 0 ? placed[onRoot].pos : rootLoc;
++        {
++            var data = cell.GetExportData(rootIdx);
++            WriteDoubles(data, FindDoubles(data, Floats(rootObj, "RelativeLocation")), newRoot.X, newRoot.Y, newRoot.Z);
++            cell.SetExportData(rootIdx, data);
++        }
++        int distWritten = 0, distSkipped = 0;
++        foreach (int c in cams)
++        {
++            var o = objs[c];
++            var data = cell.GetExportData(c);
++            var (pos, yaw, _) = placed[c];
++            if (o.TryGetValue(out FVector _, "RelativeLocation"))
++                WriteDoubles(data, FindDoubles(data, Floats(o, "RelativeLocation")), pos.X - newRoot.X, pos.Y - newRoot.Y, pos.Z - newRoot.Z);
++            var j = JObject.Parse(JsonConvert.SerializeObject(o));
++            var props = j["Properties"] as JObject;
++            // yaw: the camera's rotation and its tracking start/end rotations are in the same (world) frame (TvCamera13's
++            // StartingRotation is its RelativeRotation): all turn with the road, at every occurrence of their doubles
++            if (yaw is { } y && o.TryGetValue(out FRotator hr, "RelativeRotation"))
++            {
++                double dYaw = y - hr.Yaw;
++                var rots = new List<double[]> { new[] { (double)hr.Pitch, hr.Yaw, hr.Roll } };
++                foreach (var k in new[] { "StartingRotation", "EndingRotation" })
++                    if (props?["TrackingSettings"]?[k] is JObject tr)
++                        rots.Add([(double)tr["Pitch"]!, (double)tr["Yaw"]!, (double)tr["Roll"]!]);
++                foreach (var rot in rots.DistinctBy(v => (v[0], v[1], v[2])))
++                    foreach (int at in FindAllDoubles(data, rot))
++                        WriteDoubles(data, at + 8, NormDeg(rot[1] + dYaw));
++            }
++            // spline distances: StartSplineDist and the zoom ramps (f32), host spline distance ~ host polyline distance
++            var dists = new List<float>();
++            if (props?["StartSplineDist"] is { } sd) dists.Add((float)sd);
++            foreach (var z in props?["ZoomSettings"] as JArray ?? [])
++                foreach (var k in new[] { "StartSplineDist", "EndSplineDist" })
++                    if (z[k] is { } v) dists.Add((float)v);
++            // a value shared by two ramps (end of one = start of the next) is written at each of its places, provided
++            // the bytes occur exactly as many times as the distances that carry it (no other property shares them)
++            foreach (var g in dists.GroupBy(d => d))
++            {
++                var at = FindAllFloats(data, g.Key);
++                if (at.Count != g.Count()) { distSkipped += g.Count(); continue; }
++                float nd = (float)polyToSpline(Math.Clamp(mapS(g.Key), 0, newLine.Length));
++                foreach (int a in at) BitConverter.TryWriteBytes(data.AsSpan(a, 4), nd);
++                distWritten += g.Count();
++            }
++            cell.SetExportData(c, data);
++        }
++        res["cameras"] = cams.Count;
++        res["root"] = $"UE ({F(rootLoc.X, "0")}, {F(rootLoc.Y, "0")}, {F(rootLoc.Z, "0")}) -> ({F(newRoot.X, "0")}, {F(newRoot.Y, "0")}, {F(newRoot.Z, "0")})";
++        res["spline_distances"] = $"{distWritten} mapped, {distSkipped} not found once in their export (left)";
++        res["moved"] = lines;
++        Console.WriteLine($"  replay cameras: {cams.Count} moved onto our stage; spline distances {distWritten} mapped, {distSkipped} left");
++        return res;
++    }
++
++    /// Offsets of every occurrence of the doubles in d (as FindDoubles, without requiring a single one).
++    static List<int> FindAllDoubles(byte[] d, double[] vals)
++    {
++        var res = new List<int>();
++        for (int i = 0; i + vals.Length * 8 <= d.Length; i++)
++        {
++            bool ok = true;
++            for (int k = 0; k < vals.Length && ok; k++) ok = (float)BitConverter.ToDouble(d, i + k * 8) == (float)vals[k];
++            if (ok) res.Add(i);
++        }
++        return res;
++    }
++
++    /// Offsets of every occurrence of the f32 value in d.
++    static List<int> FindAllFloats(byte[] d, float v)
++    {
++        var res = new List<int>();
++        for (int i = 0; i + 4 <= d.Length; i++)
++            if (BitConverter.ToSingle(d, i) == v) res.Add(i);
++        return res;
++    }
++}
+diff --git a/tools/acr-ref/StageBuild.cs b/tools/acr-ref/StageBuild.cs
+index e4325a0..81cc992 100644
+--- a/tools/acr-ref/StageBuild.cs
++++ b/tools/acr-ref/StageBuild.cs
+@@ -788,6 +788,13 @@ internal static partial class StageBuild
+             r["respawn"] = Respawn.Relay(cell, objs, contour, road, sinkAll: respawnMode == "sink");
+             actors.Add($"respawn walls ({respawnMode}): {r["respawn"]!.ToJsonString()}");
+         }
++        // [Grand Caunet 0016] replay (TV) cameras carried onto our stage (ReplayCameras.cs); --replay-cameras 0 leaves them
++        if (o.Named.GetValueOrDefault("replay-cameras") != "0")
++        {
++            double hostLen = hostFinish - hostStart, newLen = SGate(finish.gate) - SGate(start.gate);
++            r["replay_cameras"] = RelocateReplayCameras(cell, objs, ir, pl, legacy, hostLine, newLine,
++                sh => SGate(start.gate) + (sh - hostStart) * newLen / hostLen, PolyToSpline);
++        }
+         if (o.Named.GetValueOrDefault("visuals") is { } visualsCfg)
+         {
+             var vopt = Visuals.Options.From(o.Named);
