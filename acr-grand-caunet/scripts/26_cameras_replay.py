@@ -75,8 +75,41 @@ PAS_CIBLES = 5.0            # m entre deux cibles
 HAUTEUR_CIBLE = 1.0         # m au-dessus de la chaussée
 PORTEE = 120.0              # m : cibles comptées autour de la caméra
 PAS_PK = 10.0
-DECALAGES = np.arange(1.5, 8.0, 1.5)        # au-delà du bord de chaussée
-HAUTEURS = np.arange(2.5, 9.0, 1.5)         # au-dessus du sol
+# 11/12/2026, essai du directeur (« parfois trop zoomées ou trop hautes ») : à 1,5 m du bord la voiture passait à
+# 3 m de l'objectif, et jusqu'à 8,5 m de haut la caméra plongeait sur le toit. Recul de 3 m au moins, hauteur
+# plafonnée par rapport à la chaussée (un talus qui monte porte la caméra, sans la rehausser encore de 8 m).
+DECALAGES = np.arange(3.0, 10.0, 1.5)       # au-delà du bord de chaussée
+HAUTEURS = np.array([1.8, 2.5, 3.5, 4.5])   # au-dessus du sol
+HAUTEUR_ROUTE_MAX = 5.5                     # m au-dessus du bord de chaussée le plus proche
+# zoom : focale proportionnelle à la distance caméra-voiture, pour que la voiture (4,2 m) occupe environ le quart
+# de la largeur de l'image (capteur de 23,76 mm : 115 mm donnent 11,8° dans la cellule de Hafren)
+CAPTEUR_MM, LONGUEUR_VOITURE, PART_IMAGE = 23.76, 4.2, 0.25
+FOCALE_MIN, FOCALE_MAX = 18.0, 120.0
+
+
+def focale(d):
+    return np.clip(PART_IMAGE * CAPTEUR_MM * np.asarray(d) / LONGUEUR_VOITURE, FOCALE_MIN, FOCALE_MAX)
+
+
+def rampes_de_zoom(p, deb, fin, n, route, s0):
+    """n rampes [s début, s fin, focale début, focale fin] (s = abscisse acr-ref en m = PK + s0) qui suivent la
+    distance de la caméra p (L93) à la voiture : on resserre en approche, on élargit au plus près, on resserre en
+    s'éloignant. Les bornes : début de portion, point le plus proche, fin de portion (puis milieux des plus longs)."""
+    pk = np.arange(deb, fin + 1e-6, 1.0)
+    A = np.column_stack([np.interp(pk, route.pk, route.A[:, k]) for k in range(3)])
+    d = np.linalg.norm(A - p, axis=1)
+    bornes = [deb, fin]
+    pm = float(pk[int(np.argmin(d))])
+    if n >= 2 and deb + 5 < pm < fin - 5:
+        bornes.insert(1, pm)
+    while len(bornes) < n + 1:
+        k = int(np.argmax(np.diff(bornes)))
+        bornes.insert(k + 1, (bornes[k] + bornes[k + 1]) / 2)
+    while len(bornes) > n + 1:
+        bornes.pop(1 if len(bornes) > 2 else 0)
+    f = focale(np.interp(bornes, pk, d))
+    return [[round(bornes[k] + s0, 2), round(bornes[k + 1] + s0, 2), round(float(f[k]), 1), round(float(f[k + 1]), 1)]
+            for k in range(n)]
 DEGAGEMENT = 0.5            # m entre la caméra et une plante
 DEGAGEMENT_ROUTE = 1.0      # m entre la caméra et le bord d'une chaussée
 MAILLE = 0.5                # m : grille de la végétation
@@ -293,6 +326,7 @@ def main():
                 for dec in DECALAGES:
                     x, y, z_bord, _ = route.point(pk, cote, dec)
                     cand.append((pk, cote, dec, x, y, z_bord))
+        zb = np.array([c[5] for c in cand])
         cx, cy = np.array([c[3] for c in cand]), np.array([c[4] for c in cand])
         zs = terrain.z(cx, cy)
         zs = np.where(np.isfinite(zs), zs, [c[5] for c in cand])
@@ -301,8 +335,11 @@ def main():
         for j in np.flatnonzero(garde):
             pk, cote, dec, x, y, _ = cand[j]
             zz = zs[j] + HAUTEURS
+            zz = zz[zz - zb[j] <= HAUTEUR_ROUTE_MAX]
+            if not len(zz):
+                continue
             ok = libre(np.full(len(zz), x), np.full(len(zz), y), zz)
-            for h, z, o in zip(HAUTEURS, zz, ok):
+            for h, z, o in zip(zz - zs[j], zz, ok):
                 if not o:
                     continue
                 v, c = note(np.array([x, y, z]))
@@ -322,7 +359,8 @@ def main():
         avant_v, avant_c, apres_v, apres_c = avant_v + v_av, avant_c + c_av, apres_v + m["v"], apres_c + m["c"]
         pos = M09.vers_ir(m["p"][None, :], ref)[0]
         resultats[nom] = {
-            "position": [round(float(u), 3) for u in pos], "pk_m": round(m["pk"], 1), "cote": m["cote"],
+            "position": [round(float(u), 3) for u in pos],
+            "zoom": rampes_de_zoom(m["p"], deb, fin, int(cam.get("ramps", 2)), route, s0), "pk_m": round(m["pk"], 1), "cote": m["cote"],
             "decalage_m": round(m["dec"], 1), "hauteur_m": round(m["h"], 1), "visibles": m["v"], "cibles": m["c"],
             "portion_pk_m": [round(deb, 1), round(fin, 1)], "points_portion": int(len(pk_c)),
             "avant": {"pk_m": round(pk_act, 1), "lateral_m": cam["lateral_m"], "hauteur_m": cam["above_m"],
@@ -339,7 +377,9 @@ def main():
                  "portion de route sans végétation ni terrain dans la ligne de vue. position = repère de l'IR "
                  "(m ; X = x_L93 - x0, Y = altitude NGF, Z = -(y_L93 - y0)) ; pk_m, cote, decalage_m (au-delà du "
                  "bord de chaussée), hauteur_m (au-dessus du sol) ; visibles / cibles = points de l'axe (tous les 5 m, "
-                 "à 1 m au-dessus de la chaussée) de la portion vus / à moins de 120 m de la caméra."),
+                 "à 1 m au-dessus de la chaussée) de la portion vus / à moins de 120 m de la caméra. zoom = rampes "
+                 "[s début, s fin (m, abscisse acr-ref = PK + ligne de départ), focale début, focale fin (mm)], "
+                 "focale proportionnelle à la distance caméra-voiture (voiture au quart de l'image, 18 à 120 mm)."),
         "cameras": resultats}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"écrit : {SORTIE.relative_to(RACINE)} ({time.time() - t0:.0f} s)")
 

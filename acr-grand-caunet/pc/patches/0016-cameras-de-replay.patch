@@ -1,9 +1,9 @@
 diff --git a/tools/acr-ref/ReplayCameras.cs b/tools/acr-ref/ReplayCameras.cs
 new file mode 100644
-index 0000000..3c69047
+index 0000000..4b4a784
 --- /dev/null
 +++ b/tools/acr-ref/ReplayCameras.cs
-@@ -0,0 +1,176 @@
+@@ -0,0 +1,217 @@
 +using System.Numerics;
 +using System.Text.Json.Nodes;
 +using CUE4Parse.UE4.Assets.Exports;
@@ -36,11 +36,19 @@ index 0000000..3c69047
 +        // [Grand Caunet 0016] positions chosen in the clear by the project (scripts/26_cameras_replay.py, seen 11/12/2026:
 +        // many cameras blocked by the vegetation): {"cameras": {"TvCamera5": {"position": [x, y, z]}}}, stage IR frame
 +        // (metres, X east, Y up, Z south). A camera not listed keeps the mapped place below.
++        // optional "zoom": [[s0, s1, f0, f1], ...] (s in metres along our centreline as in this report, focal lengths in
++        // mm), one per zoom ramp of the camera ("ramps" in this report): replaces the ramps carried over from Hafren,
++        // whose long lenses (up to 220 mm) were set for cameras far from the road (seen 11/12/2026: "trop zoomées")
 +        var places = new Dictionary<string, double[]>();
++        var zooms = new Dictionary<string, double[][]>();
 +        if (placesFile is not null)
 +        {
 +            var pj = JsonNode.Parse(File.ReadAllText(placesFile))!["cameras"]!.AsObject();
-+            foreach (var (k, v) in pj) places[k] = v!["position"]!.AsArray().Select(x => (double)x!).ToArray();
++            foreach (var (k, v) in pj)
++            {
++                places[k] = v!["position"]!.AsArray().Select(x => (double)x!).ToArray();
++                if (v["zoom"] is JsonArray za) zooms[k] = za.Select(r => r!.AsArray().Select(x => (double)x!).ToArray()).ToArray();
++            }
 +        }
 +        int actor = Enumerable.Range(0, cell.ExportCount).SingleOrDefault(e => cell.ExportClass(e) == "BC_ReplayCamerasActor_C", -1);
 +        if (actor < 0) { res["skipped"] = "no BC_ReplayCamerasActor_C in the cell"; return res; }
@@ -91,7 +99,8 @@ index 0000000..3c69047
 +            double trig = o.TryGetValue(out float sd0, "StartSplineDist") ? Math.Clamp(mapS(sd0), 0, newLine.Length) : 0;
 +            items.Add(new JsonObject { ["name"] = cell.ExportName(c), ["s_m"] = Math.Round(s / 100, 2), ["lateral_m"] = Math.Round(nlat / 100, 2),
 +                                       ["above_m"] = Math.Round(above / 100, 2), ["trigger_s_m"] = Math.Round(trig / 100, 2),
-+                                       ["from_file"] = places.ContainsKey(cell.ExportName(c)) });
++                                       ["from_file"] = places.ContainsKey(cell.ExportName(c)),
++                                       ["ramps"] = (JObject.Parse(JsonConvert.SerializeObject(o))["Properties"]?["ZoomSettings"] as JArray)?.Count ?? 0 });
 +            lines.Add($"{cell.ExportName(c)}: host s {F(sh / 100, "0")} m, lateral {F(lat / 100, "0.#")} m -> s {F(s / 100, "0")} m, " +
 +                      $"lateral {F(nlat / 100, "0.#")} m, {F(above / 100, "0.#")} m above the ground");
 +        }
@@ -104,7 +113,7 @@ index 0000000..3c69047
 +            WriteDoubles(data, FindDoubles(data, Floats(rootObj, "RelativeLocation")), newRoot.X, newRoot.Y, newRoot.Z);
 +            cell.SetExportData(rootIdx, data);
 +        }
-+        int distWritten = 0, distSkipped = 0;
++        int distWritten = 0, distSkipped = 0, zoomWritten = 0, zoomSkipped = 0;
 +        foreach (int c in cams)
 +        {
 +            var o = objs[c];
@@ -130,9 +139,27 @@ index 0000000..3c69047
 +            // spline distances: StartSplineDist and the zoom ramps (f32), host spline distance ~ host polyline distance
 +            var dists = new List<float>();
 +            if (props?["StartSplineDist"] is { } sd) dists.Add((float)sd);
-+            foreach (var z in props?["ZoomSettings"] as JArray ?? [])
-+                foreach (var k in new[] { "StartSplineDist", "EndSplineDist" })
-+                    if (z[k] is { } v) dists.Add((float)v);
++            var ramps = props?["ZoomSettings"] as JArray ?? [];
++            if (zooms.TryGetValue(cell.ExportName(c), out var zr) && zr.Length == ramps.Count)
++            {
++                // each ramp is five contiguous f32 (start, end, start focal, end focal, exponent)
++                for (int k = 0; k < ramps.Count; k++)
++                {
++                    var z = ramps[k];
++                    float[] old = [(float)(z["StartSplineDist"] ?? 0), (float)(z["EndSplineDist"] ?? 0), (float)(z["StartFocalLength"] ?? 0),
++                                   (float)(z["EndFocalLength"] ?? 0), (float)(z["InterpExp"] ?? 0)];
++                    var at = FindAllFloatRuns(data, old);
++                    if (at.Count != 1) { zoomSkipped++; continue; }
++                    float Sp(double sm) => (float)(polyToSpline(Math.Clamp(sm * 100, 0, newLine.Length)) * 100);
++                    float[] nw = [Sp(zr[k][0]), Sp(zr[k][1]), (float)zr[k][2], (float)zr[k][3]];
++                    for (int q = 0; q < 4; q++) BitConverter.TryWriteBytes(data.AsSpan(at[0] + 4 * q, 4), nw[q]);
++                    zoomWritten++;
++                }
++            }
++            else
++                foreach (var z in ramps)
++                    foreach (var k in new[] { "StartSplineDist", "EndSplineDist" })
++                        if (z[k] is { } v) dists.Add((float)v);
 +            // a value shared by two ramps (end of one = start of the next) is written at each of its places, provided
 +            // the bytes occur exactly as many times as the distances that carry it (no other property shares them)
 +            foreach (var g in dists.GroupBy(d => d))
@@ -153,8 +180,9 @@ index 0000000..3c69047
 +        res["items"] = items;
 +        res["root"] = $"UE ({F(rootLoc.X, "0")}, {F(rootLoc.Y, "0")}, {F(rootLoc.Z, "0")}) -> ({F(newRoot.X, "0")}, {F(newRoot.Y, "0")}, {F(newRoot.Z, "0")})";
 +        res["spline_distances"] = $"{distWritten} mapped, {distSkipped} not found once in their export (left)";
++        res["zoom_ramps"] = $"{zoomWritten} written from the places file, {zoomSkipped} not found once (left)";
 +        res["moved"] = lines;
-+        Console.WriteLine($"  replay cameras: {cams.Count} moved onto our stage; spline distances {distWritten} mapped, {distSkipped} left");
++        Console.WriteLine($"  replay cameras: {cams.Count} moved onto our stage; spline distances {distWritten} mapped, {distSkipped} left; zoom ramps {zoomWritten} written, {zoomSkipped} left");
 +        return res;
 +    }
 +
@@ -166,6 +194,19 @@ index 0000000..3c69047
 +        {
 +            bool ok = true;
 +            for (int k = 0; k < vals.Length && ok; k++) ok = (float)BitConverter.ToDouble(d, i + k * 8) == (float)vals[k];
++            if (ok) res.Add(i);
++        }
++        return res;
++    }
++
++    /// Offsets of every occurrence of the run of f32 values in d.
++    static List<int> FindAllFloatRuns(byte[] d, float[] vals)
++    {
++        var res = new List<int>();
++        for (int i = 0; i + 4 * vals.Length <= d.Length; i++)
++        {
++            bool ok = true;
++            for (int k = 0; k < vals.Length && ok; k++) ok = BitConverter.ToSingle(d, i + 4 * k) == vals[k];
 +            if (ok) res.Add(i);
 +        }
 +        return res;
