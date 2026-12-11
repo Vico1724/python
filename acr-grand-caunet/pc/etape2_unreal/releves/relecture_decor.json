@@ -1,19 +1,19 @@
 {
  "conteneur": {
-  "fichiers": 1751,
+  "fichiers": 1792,
   "hors_de_notre_dossier": 0
  },
  "niveau": {
-  "maillages_poses": 585,
-  "attendus": 585,
-  "instances": 601116,
-  "attendues": 601116,
-  "composants_d_instances": 118,
+  "maillages_poses": 624,
+  "attendus": 624,
+  "instances": 827309,
+  "attendues": 827309,
+  "composants_d_instances": 182,
   "instances_hors_vegetation": {
-   "SM_GrandCaunetStoneA": 17383,
-   "SM_GrandCaunetStoneB": 15176,
-   "SM_GrandCaunetStoneC": 13834,
-   "SM_GrandCaunetStoneD": 5625,
+   "SM_GrandCaunetStoneA": 19146,
+   "SM_GrandCaunetStoneB": 17466,
+   "SM_GrandCaunetStoneC": 15079,
+   "SM_GrandCaunetStoneD": 4113,
    "SM_MetalGuardrailASimpleBegin": 6,
    "SM_MetalGuardrailASimpleCenter": 225,
    "SM_MetalGuardrailASimpleEnd": 6,
@@ -45,11 +45,11 @@
    "SM_TrafficSignFraRightTurnA1": 1,
    "SM_TrafficSignFraSlipperyRoadA": 1
   },
-  "composants_a_disparition_reglee": 44,
+  "composants_a_disparition_reglee": 108,
   "herbes_mal_reglees": [],
   "decalques": {
-   "poses": 681,
-   "attendus": 681,
+   "poses": 688,
+   "attendus": 688,
    "par_materiau": {
     "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalDirtDebree": 45,
     "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalGravel": 84,
@@ -58,7 +58,7 @@
     "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDecal_LightRubber": 277,
     "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltTiresMarksDecal": 173,
     "/Game/Environments/RallyShared/DecalMaterialInstances/MI_PineNeedles": 11,
-    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalPebbles": 73
+    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalPebbles": 80
    },
    "sans_taille_propre": 0,
    "vegetation_qui_recoit_les_decalques": []
@@ -106,7 +106,7 @@
  },
  "sol": {
   "mode": "jeu",
-  "variantes": 46,
+  "variantes": 47,
   "variantes_non_conformes": [],
   "masques": 82,
   "format_des_masques_du_jeu": {
@@ -129,21 +129,22 @@
    ]
   },
   "masques_de_format_different": [],
-  "ecart_moyen_au_fichier_source_sur_255": 2.41,
-  "maillages": 99,
+  "ecart_moyen_au_fichier_source_sur_255": 3.16,
+  "maillages": 137,
   "maillages_a_mauvaise_couleur_de_sommet": []
  },
  "variantes_heritees_du_jeu": {
-  "controlees": 7,
+  "controlees": 8,
   "non_conformes": []
  },
  "erreurs": [],
  "reglages_du_jeu": {
-  "variantes": 52,
-  "controlees": 14,
+  "variantes": 54,
+  "controlees": 16,
   "manques": [],
   "parents": [
    "MI_BolleneAsphalt1",
+   "MI_BolleneAsphalt1SideFirstChildInner",
    "MI_BolleneRockfacesParent",
    "MI_MonBolConcreteWallsA",
    "MI_MonBolStoneWallsA",

@@ -250,6 +250,59 @@
     "Mat3_AdditionalBlendFromTop_Amount": 0.25
    }
   },
+  "MI_GC_Roche_craie": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "parois de craie (11/12/2026) : tranchées en calcaire blanc crayeux, délité, beige clair au soleil, relevées sur Street View aux PK 2 280-2 470 et 2 660-3 025 à gauche, 3 036-3 186 à droite (data/reference/releve_bords_sv.json, planches figures/bords_sv/). Même roche du jeu que MI_GC_Roche (même parent, même dépliage), plus claire (2,4 -> 2,8), un peu moins saturée et teinte plus crème ; variation de couleur adoucie (dépôts sombres moins marqués) et moins de terre sur les dessus (la craie s'effrite, rien n'y tient). Non vérifié en jeu : si elle sort « blanc neige » au soleil (septième version, 14/11/2026, clarté 3,0), revenir vers 2,6.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     2.8,
+     0.38,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.8,
+     0.38,
+     1.0,
+     0.0
+    ],
+    "Mat1_TintMult": [
+     1.0,
+     0.955,
+     0.86,
+     1.0
+    ],
+    "Mat2_TintMult": [
+     1.0,
+     0.955,
+     0.86,
+     1.0
+    ],
+    "Mat1_ColorVariationTintMult": [
+     0.92,
+     0.92,
+     0.92,
+     1.0
+    ],
+    "Mat2_ColorVariationTintMult": [
+     0.92,
+     0.92,
+     0.92,
+     0.0
+    ],
+    "ColorMult VPW": [
+     0.85,
+     0.85,
+     0.85,
+     1.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.8,
+    "Mat2_UVTiling": 0.9,
+    "Mat3_AdditionalBlendFromTop_Amount": 0.15
+   }
+  },
   "MI_GC_Beton": {
    "pourquoi": "parapets et tabliers de béton vus gris sombre en jeu (teinte de Bollène à 0,66) ; le béton réel est beige clair ; relevé du sixième essai (13/11/2026 au soir) : parapets de béton « gris strié », trop sombres, au lieu d'un béton blanc cassé. Lu dans le jeu le 14/11/2026 : le parent (MI_MonBolConcreteWallsA) pose un voile sombre à 0,30 (ColorMult VPW), en traînées. Réglages du 14/11/2026 : voile ramené à 0,8, clarté 1,45 -> 1,7",
    "vecteurs": {
@@ -551,6 +604,10 @@
      1.0
     ]
    }
+  },
+  "MI_GC_BordEnrobe": {
+   "herite_de": "/Game/Environments/MonteCarloS1Bollene/AsphaltMaterial/MI_BolleneAsphalt1SideFirstChildInner",
+   "pourquoi": "11/12/2026, bord de l'enrobé en relief façon Munster (scripts/16_paquet_unreal.py, BORD_RELIEF ; docs/14 § 23) : liseré et tranche des deux bords. Parent : la bande de bord intérieure de Bollène (IsTrim, masque T_AlsaceAsphalt1FlatGravel1_TRIM qui ronge l'asphalte en dents irrégulières et le fond dans la terre T_Soil_Dirt, TrimMaskUV (1 ; 0,3 ; 0,05)), fille de MI_BolleneAsphalt1 comme notre enrobé : même asphalte plaqué d'après le monde. 16 y pose en plus la teinte et le contraste de MI_GC_Enrobe (Base_Tint, ColorContrastMacro), pour que le liseré ait exactement la couleur de la chaussée ; des réglages « scalaires » ou « vecteurs » ajoutés ici s'y ajouteraient. Clé « herite_de » : le factice du parent est déclaré par pc/etape2_unreal/outils/liste_factices.py (PARENTS_DU_JEU). Retour arrière : 16_paquet_unreal.py --bord-relief 0."
   }
  },
  "parametres_des_maitres": {

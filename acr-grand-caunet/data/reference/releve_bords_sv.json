@@ -1,0 +1,7592 @@
+{
+ "note": "Relevé des bords de route sur Google Street View (11/12/2026), tous les 50 m, des deux côtés, sens de la course : planches figures/bords_sv/ (vues à 90° à gauche, devant, à droite ; scripts/outils/planches_bords_sv.py). Chaque point décrit la bande de 50 m centrée sur le PK (de pk_m - 25 à pk_m + 25, la vue avant aidant pour la suite) et les 5 premiers mètres au-delà du bord de l'enrobé. Lu à l'œil sur des vues réduites (420 px par vue) : hauteurs à ±0,5 m, parts à ±0,2. Pourquoi : à l'essai du 11/12/2026 les talus rocheux étaient rendus en terre grise uniforme semée de blocs, le sol trop uniforme et la chaussée au ras du sol, alors que Street View montre des bancs de calcaire fracturé continus avec la garrigue dessus et dans les fissures, un sol mêlé (litière, herbe sèche, terre, cailloux) et un accotement.",
+ "pk_couverts": [
+  0,
+  7350
+ ],
+ "date_prise_street_view": [
+  "2025-10"
+ ],
+ "legende": {
+  "nature": [
+   "paroi_rocheuse",
+   "talus_rocheux",
+   "talus_terre_vegetalise",
+   "accotement_plat",
+   "contrebas",
+   "mur_ou_parapet",
+   "glissiere",
+   "ouvert"
+  ],
+  "hauteur_roche_m": "hauteur de roche visible au-dessus de la chaussée (0 si aucune)",
+  "continuite": "part des 50 m où la roche est visible (0 à 1)",
+  "vegetation_sur_roche": "couverture de garrigue et d'herbe sur et au-dessus de la roche (0 à 1)",
+  "sol": "parts du sol dans les 5 m au-delà du bord (somme 1)",
+  "bord": "bord de l'enrobé : net, effrite, herbe_qui_mord, gravier ; marche_cm si une marche se voit",
+  "source": "street_view, ou releve_reco (data/reference/releve_reco/) là où Street View manque ou est masqué"
+ },
+ "points": [
+  {
+   "pk_m": 0,
+   "panorama_pk_m": 2.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00000.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "terre": 0.3,
+     "litiere": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe verte et terre beige nue, ombre des chênes",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.8,
+    "note": "aire de départ : clairière plane avec barrière de bois, chemin de terre",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.6,
+     "terre": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier et terre gris-beige clair",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 4.0,
+    "confiance": 0.8,
+    "note": "aire de stationnement gravillonnée sous les pins (fourgon)",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 50,
+   "panorama_pk_m": 45.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00050.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre brun-gris couverte de feuilles et d'aiguilles, cailloux blancs",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.8,
+    "note": "sous-bois de chênes verts clair, sol nu au pied",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.3,
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.2,
+     "litiere": 0.2
+    },
+    "teinte": "bande de gravier gris puis herbe",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "chênes et fourrés à 3 m",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 100,
+   "panorama_pk_m": 97.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00100.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.3,
+     "cailloux": 0.3,
+     "litiere": 0.3,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre caillouteuse beige claire et litière",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.7,
+    "note": "sous-bois de chênes, sol plat caillouteux",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.2,
+     "litiere": 0.3,
+     "terre": 0.1
+    },
+    "teinte": "bande d'herbe étroite puis litière",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.8,
+    "confiance": 0.7,
+    "note": "fourré de chênes et de buissons au ras",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 150,
+   "panorama_pk_m": 152.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00150.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.8,
+    "continuite": 0.2,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.2,
+     "terre": 0.2,
+     "cailloux": 0.2
+    },
+    "teinte": "herbe verte rase et terre caillouteuse claire",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 4.0,
+    "confiance": 0.8,
+    "note": "clairière plate (fourgon garé), quelques blocs et un affleurement bas au fond",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.2,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "bande d'herbe sèche dorée puis garrigue",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "garrigue basse et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 200,
+   "panorama_pk_m": 196.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00200.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe sèche jaunie, terre brun clair, cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "petit talus de terre de 0,5 m couvert de garrigue (chênes kermès), pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "litiere": 0.3,
+     "herbe_verte": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche et aiguilles de pin",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "sous-bois clair de pins et chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 250,
+   "panorama_pk_m": 249.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00250.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe verte et sèche mêlée, litière sous les chênes",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "chênes au ras, fourré dense",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.4,
+     "terre": 0.1,
+     "litiere": 0.1
+    },
+    "teinte": "large bande d'herbe verte et jaunie",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.8,
+    "note": "pinède claire avec garrigue au-delà de 3 m d'herbe",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 300,
+   "panorama_pk_m": 299.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00300.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.6,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "cailloux": 0.3,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "roche": 0.2
+    },
+    "teinte": "terre ocre-beige et cailloux blancs au pied des bancs",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "banc de calcaire gris clair en lits horizontaux de 0,8 à 1,5 m au ras de la chaussée, chênes et garrigue dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "litiere": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche puis litière de pins",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "pinède et chênes, sous-bois clair",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 350,
+   "panorama_pk_m": 348.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00350.jpg",
+   "gauche": {
+    "nature": "paroi_rocheuse",
+    "hauteur_roche_m": 2.2,
+    "continuite": 1.0,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.4,
+    "sol": {
+     "roche": 0.5,
+     "cailloux": 0.3,
+     "terre": 0.1,
+     "herbe_seche": 0.1
+    },
+    "teinte": "roche grise claire au pied, éclats blancs",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "paroi de calcaire gris clair fracturé en bancs verticaux et horizontaux, 2 à 2,5 m, continue, garrigue et chênes au sommet",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "bande d'herbe verte puis fourré",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "fourré dense de chênes et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 400,
+   "panorama_pk_m": 395.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00400.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.7,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "cailloux": 0.4,
+     "roche": 0.2,
+     "terre": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "cailloux blancs et terre grise au pied",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus rocheux de bancs calcaires gris fracturés, 1 à 1,5 m, pins et garrigue dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.3,
+     "litiere": 0.3,
+     "terre": 0.1
+    },
+    "teinte": "herbe et litière sous fourré",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "fourré dense de chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 450,
+   "panorama_pk_m": 449.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00450.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "cailloux": 0.3,
+     "litiere": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre beige et cailloux, aiguilles de pin",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 5.0,
+    "confiance": 0.8,
+    "note": "aire de terre battue sous les pins (voiture garée)",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe sèche puis garrigue dense",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "garrigue haute (chênes kermès, filaires)",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 500,
+   "panorama_pk_m": 501.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00500.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.5,
+    "continuite": 0.6,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.5,
+    "sol": {
+     "herbe_seche": 0.3,
+     "cailloux": 0.3,
+     "terre": 0.2,
+     "roche": 0.2
+    },
+    "teinte": "herbe sèche, cailloux blancs et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.8,
+    "note": "affleurement de calcaire gris clair en bancs 1,2 à 1,8 m en retrait de 1,5 m, herbe sèche devant, pins dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "gravier": 0.2,
+     "herbe_verte": 0.2,
+     "terre": 0.2
+    },
+    "teinte": "bande de gravier et herbe sèche",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "garrigue et pins, débouché à droite vers PK 520",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 550,
+   "panorama_pk_m": 553.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00550.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.2,
+    "roche": "blocs éboulés épars",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "terre": 0.3,
+     "cailloux": 0.3,
+     "litiere": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "terre rousse et cailloux blancs, feuilles",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre de 0,5 à 1 m, cailloux épars, chênes et garrigue dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe verte et sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "bois de chênes verts",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 600,
+   "panorama_pk_m": 595.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00600.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.2,
+    "roche": "blocs éboulés épars",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "litiere": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "litière et terre sous chênes, cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.5,
+    "note": "vue gauche éblouie ; talus de terre bas sous chênes, cailloux blancs vus sur la vue avant",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe sèche puis garrigue",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.7,
+    "note": "garrigue et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 650,
+   "panorama_pk_m": 647.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00650.jpg",
+   "gauche": {
+    "nature": "paroi_rocheuse",
+    "hauteur_roche_m": 1.8,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.5,
+    "sol": {
+     "roche": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "roche grise et ocre, herbe sèche au pied",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "paroi de calcaire en bancs horizontaux réguliers, 1,5 à 2 m, taches ocre, herbe et chênes au sommet",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "litiere": 0.3,
+     "terre": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "herbe sèche rousse et aiguilles",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pinède dense et garrigue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 700,
+   "panorama_pk_m": 695.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00700.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.5,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "cailloux": 0.4,
+     "gravier": 0.2,
+     "herbe_seche": 0.2,
+     "terre": 0.2
+    },
+    "teinte": "bande de cailloux et gravier blanc",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "talus de garrigue avec bancs calcaires gris affleurants 0,5 à 1,5 m, très végétalisé ; virage à droite",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.2,
+    "roche": "blocs éboulés épars",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.2,
+     "cailloux": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche dorée et cailloux",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "terrain qui descend au-delà de 2 m, chênes isolés",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 750,
+   "panorama_pk_m": 750.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00750.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 2.0,
+    "continuite": 0.8,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "cailloux": 0.4,
+     "roche": 0.2,
+     "terre": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "cailloux blancs et roche grise claire",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "talus rocheux de calcaire gris clair très fracturé, 1,5 à 2,5 m, garrigue dans les fissures, pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "bande d'herbe verte puis garrigue",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "garrigue claire et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 800,
+   "panorama_pk_m": 802.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00800.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 0.8,
+    "continuite": 0.4,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "cailloux": 0.4,
+     "terre": 0.2,
+     "herbe_seche": 0.2,
+     "litiere": 0.2
+    },
+    "teinte": "cailloux blancs et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de garrigue avec bancs calcaires bas 0,5 à 1 m ; épingle droite devant",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.4,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue dense et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 850,
+   "panorama_pk_m": 850.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00850.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.6,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "roche": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "roche grise et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "bancs calcaires gris 0,8 à 1,2 m au ras, garrigue et pins dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "litière et terre sous chênes",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "chênes et pins, sous-bois clair",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 900,
+   "panorama_pk_m": 902.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00900.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 0.8,
+    "continuite": 0.5,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "herbe_seche": 0.4,
+     "cailloux": 0.2,
+     "roche": 0.2,
+     "terre": 0.2
+    },
+    "teinte": "herbe sèche dorée, roche grise",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "banc calcaire bas 0,5 à 1 m sous herbe sèche et garrigue",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.2
+    },
+    "teinte": "herbe et terre caillouteuse",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "talus de garrigue montant doucement, pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 950,
+   "panorama_pk_m": 952.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_00950.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.2,
+    "roche": "blocs éboulés épars",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "terre": 0.3,
+     "litiere": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.2
+    },
+    "teinte": "terre brune, litière et cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "talus de terre bas sous chênes et pins, quelques pierres",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe verte au bord",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue dense et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1000,
+   "panorama_pk_m": 1003.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01000.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.3,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "cailloux": 0.4,
+     "roche": 0.3,
+     "terre": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "cailloux blancs et roche grise claire",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "talus rocheux continu de calcaire gris clair fracturé 1 à 1,5 m, garrigue et pins dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "bande d'herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "chênes et garrigue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1050,
+   "panorama_pk_m": 1046.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01050.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.8,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.2
+    },
+    "teinte": "roche gris clair au pied, herbe sèche et verte au-dessus",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "banc de calcaire gris clair fracturé 1 à 1,5 m au ras de la chaussée, talus de garrigue et pins au-dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "bande d'herbe verte puis fourré",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "fourré dense de chênes, pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1100,
+   "panorama_pk_m": 1104.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01100.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.5,
+    "continuite": 0.7,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.3,
+     "cailloux": 0.3,
+     "terre": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "roche gris clair et terre ocre-rouge",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "bancs calcaires gris clair fracturés 1 à 2 m, terre rouge entre les bancs, garrigue dense dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.6,
+    "note": "fourré et pins, vue droite voilée",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1150,
+   "panorama_pk_m": 1154.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01150.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.6,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "cailloux": 0.5,
+     "terre": 0.2,
+     "roche": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "cailloux et éclats blancs, terre grise",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus d'éboulis calcaire et bancs bas 0,5 à 1,5 m, garrigue dense dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "herbe_seche": 0.3,
+     "terre": 0.1,
+     "litiere": 0.1
+    },
+    "teinte": "bande d'herbe verte de 2 m",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.8,
+    "note": "bois de chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1200,
+   "panorama_pk_m": 1204.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01200.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "roche": 0.4,
+     "cailloux": 0.3,
+     "terre": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "roche gris clair en plaquettes",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "banc continu de calcaire gris clair fracturé en plaquettes 1 à 1,5 m, garrigue dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe puis fourré",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "fourré dense de chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1250,
+   "panorama_pk_m": 1253.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01250.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.1,
+    "roche": "blocs éboulés épars",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "litiere": 0.3,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.2
+    },
+    "teinte": "terre rousse, feuilles, cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "talus de terre bas (0,5 m) sous chênes verts, sous-bois clair",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "litière et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.6,
+    "note": "bois de chênes, vue éblouie",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1300,
+   "panorama_pk_m": 1295.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01300.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.4,
+    "continuite": 0.2,
+    "roche": "blocs éboulés épars",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "herbe_seche": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "herbe sèche dorée et terre beige",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre de 0,5 à 1 m couvert d'herbe sèche et de garrigue, quelques pierres au pied",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "herbe_seche": 0.3,
+     "terre": 0.1,
+     "litiere": 0.1
+    },
+    "teinte": "bande d'herbe verte de 2 m",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.7,
+    "note": "garrigue et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1350,
+   "panorama_pk_m": 1349.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01350.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.5,
+    "continuite": 0.3,
+    "roche": "blocs éboulés épars",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.2
+    },
+    "teinte": "herbe verte et sèche, terre ocre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus de terre et de garrigue 0,5 à 1 m, blocs calcaires blancs épars au pied",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.2,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "large bande d'herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.5,
+    "confiance": 0.7,
+    "note": "garrigue basse et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1400,
+   "panorama_pk_m": 1401.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01400.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "terre": 0.5,
+     "cailloux": 0.2,
+     "herbe_seche": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre beige claire nue",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "talus de terre beige nue de 0,5 à 1 m (déblai récent ?), pinède au-dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe puis fourré",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "bois de chênes dense",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1450,
+   "panorama_pk_m": 1454.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01450.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "herbe_seche": 0.5,
+     "terre": 0.2,
+     "litiere": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "herbe sèche dorée et aiguilles",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus de terre bas (0,5 m) sous pinède claire, herbe sèche",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "litiere": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "bois de chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1500,
+   "panorama_pk_m": 1497.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01500.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "herbe_seche": 0.3,
+     "gravier": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre beige claire et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.7,
+    "note": "élargissement de terre avec barrière de bois (aire ou piste), pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "terre": 0.3,
+     "herbe_verte": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe sèche et terre",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "chênes et fourré, ponceau proche (tablier 1475-1486)",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1550,
+   "panorama_pk_m": 1548.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01550.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 0.6,
+    "continuite": 0.4,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.3,
+     "cailloux": 0.2,
+     "terre": 0.2
+    },
+    "teinte": "herbe et cailloux blancs",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de garrigue avec bancs calcaires bas 0,3 à 0,8 m",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.6,
+     "terre": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier gris au pied du parapet",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "parapet de pierres maçonnées avec chasse-roues blancs, vide au-delà",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1600,
+   "panorama_pk_m": 1602.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01600.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.9,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.5,
+    "sol": {
+     "roche": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "roche grise et terre rouge-ocre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "talus rocheux continu de blocs calcaires gris disjoints dans une terre rouge, 1 à 1,5 m, herbe et fourré dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "cailloux": 0.2,
+     "terre": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "terrain qui descend vers le vallon, garrigue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1650,
+   "panorama_pk_m": 1652.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01650.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.3,
+     "herbe_verte": 0.3,
+     "litiere": 0.2,
+     "terre": 0.2
+    },
+    "teinte": "gravier et herbe sous fourré",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.6,
+    "note": "fourré dense de chênes, vue gauche masquée en partie",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "herbe_seche": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "gravier au pied du parapet",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "parapet de pierres du pont (tablier 1644-1673), extrémité en béton",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1700,
+   "panorama_pk_m": 1702.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01700.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.7,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.5,
+    "sol": {
+     "roche": 0.6,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1,
+     "terre": 0.1
+    },
+    "teinte": "dalle calcaire blanche lisse",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "dalle et bancs de calcaire blanc-gris clair poli, très clair, 0,5 à 1,5 m, pins plantés dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.1,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue en contrebas, vue sur le vallon",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1750,
+   "panorama_pk_m": 1753.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01750.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 0.8,
+    "continuite": 0.6,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "roche": 0.4,
+     "cailloux": 0.3,
+     "terre": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "roche blanche et cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus de calcaire blanc fracturé en dalles 0,5 à 1 m, pins et garrigue",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "muret parapet béton/pierre au ras du bord, contrebas au-delà",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1800,
+   "panorama_pk_m": 1805.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01800.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.2,
+    "roche": "blocs éboulés épars",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "terre": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "terre rousse et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre de 1 m sous garrigue haute, pierres au pied",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.3
+    },
+    "teinte": "gravier et herbe sèche",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "glissière métallique, contrebas boisé",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1850,
+   "panorama_pk_m": 1846.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01850.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "roche": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "roche grise et terre rouge-ocre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "bancs de calcaire gris fracturés en lits fins sous une terre rouge, 1 à 1,5 m continus, garrigue et pins dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "litiere": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe sèche et litière",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pente qui descend vers le vallon, pins et chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1900,
+   "panorama_pk_m": 1899.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01900.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "roche grise et terre rousse",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "banc continu de calcaire gris en lits fins, 0,8 à 1,2 m, herbe et pins au-dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.3,
+     "herbe_seche": 0.3,
+     "terre": 0.3,
+     "cailloux": 0.1
+    },
+    "teinte": "terre et litière sous chênes",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "bois de chênes en pente descendante",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 1950,
+   "panorama_pk_m": 1950.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_01950.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.7,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "roche": 0.5,
+     "cailloux": 0.2,
+     "herbe_seche": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "calcaire blanc crayeux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus de calcaire blanc très clair, broyé et fissuré, 1 à 1,5 m, garrigue au-dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.6,
+     "terre": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier et terre claire",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 4.0,
+    "confiance": 0.8,
+    "note": "aire gravillonnée au bord du contrebas, garrigue et vue sur le vallon",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2000,
+   "panorama_pk_m": 2000.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02000.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.5,
+    "continuite": 0.6,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.4,
+     "herbe_seche": 0.2,
+     "herbe_verte": 0.2,
+     "cailloux": 0.2
+    },
+    "teinte": "calcaire blanc et végétation",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "bancs de calcaire blanc 1 à 2 m sous une garrigue dense ; aire gravillonnée à gauche juste après",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "herbe_seche": 0.4,
+     "terre": 0.2
+    },
+    "teinte": "gravier et herbe sèche",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "glissière métallique, contrebas vers le vallon",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2050,
+   "panorama_pk_m": 2052.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02050.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.5,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "roche": 0.5,
+     "terre": 0.3,
+     "cailloux": 0.1,
+     "herbe_seche": 0.1
+    },
+    "teinte": "calcaire gris clair et terre rouge",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "bancs de calcaire gris clair fracturés 1 à 2 m surmontés de terre rouge et garrigue dense",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "glissière métallique, contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2100,
+   "panorama_pk_m": 2097.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02100.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "calcaire gris clair et terre ocre-rouge",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "banc continu de calcaire gris clair 1 à 1,5 m, terre rouge et garrigue dense dessus, pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "glissière métallique, contrebas boisé",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2150,
+   "panorama_pk_m": 2149.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02150.jpg",
+   "gauche": {
+    "nature": "paroi_rocheuse",
+    "hauteur_roche_m": 4.0,
+    "continuite": 1.0,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.3,
+    "sol": {
+     "roche": 0.7,
+     "cailloux": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "calcaire gris très clair",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "haute paroi de calcaire gris très clair à grandes fissures verticales, plus de 3 m, chênes accrochés",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "parapet de pierres maçonnées à chasse-roues blancs, contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2200,
+   "panorama_pk_m": 2199.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02200.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "litiere": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "litière et terre brune",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "talus de terre sous bois de chênes dense, racines",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "gravier": 0.3,
+     "herbe_seche": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre beige et gravier",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.7,
+    "note": "élargissement de terre sous chênes (borne jaune), épingle",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2250,
+   "panorama_pk_m": 2251.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02250.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "terre": 0.4,
+     "litiere": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "terre brune et litière",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre sous pins et garrigue",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "bande d'herbe sèche et verte",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.7,
+    "note": "intérieur d'épingle, pins clairsemés",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2300,
+   "panorama_pk_m": 2302.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02300.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.5,
+    "continuite": 0.6,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "terre": 0.4,
+     "roche": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "marne et calcaire beige-gris",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus de calcaire marneux beige-gris délité 1 à 2 m, herbe sèche et garrigue dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.3
+    },
+    "teinte": "gravier et herbe sèche",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "glissière métallique, contrebas boisé",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2350,
+   "panorama_pk_m": 2353.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02350.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 3.0,
+    "continuite": 1.0,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.4,
+    "sol": {
+     "roche": 0.6,
+     "cailloux": 0.2,
+     "terre": 0.1,
+     "herbe_seche": 0.1
+    },
+    "teinte": "calcaire gris-blanc",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "grand talus rocheux de calcaire gris-blanc fracturé, 2,5 à 4 m, peu végétalisé, pins au sommet",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "glissière métallique, contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2400,
+   "panorama_pk_m": 2404.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02400.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 2.5,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.5,
+    "sol": {
+     "roche": 0.5,
+     "terre": 0.2,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "calcaire beige-gris clair",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "talus rocheux de calcaire clair délité, 2 à 3 m, garrigue en touffes et pins au-dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "aiguilles de pin et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pinède en pente descendante",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2450,
+   "panorama_pk_m": 2447.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02450.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 2.5,
+    "continuite": 0.8,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.5,
+    "sol": {
+     "roche": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "calcaire beige très clair",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus de calcaire crayeux beige clair 2 à 3 m, garrigue et pins dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "litière et terre rousse",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pinède claire en contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2500,
+   "panorama_pk_m": 2502.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02500.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.4,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "terre": 0.4,
+     "cailloux": 0.2,
+     "herbe_seche": 0.2,
+     "litiere": 0.2
+    },
+    "teinte": "terre beige claire et cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.7,
+    "note": "talus raide de terre et rocaille beige 1,5 à 2 m, garrigue dense dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "aiguilles et terre rousse",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pinède et chênes en contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2550,
+   "panorama_pk_m": 2553.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02550.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.8,
+    "continuite": 0.3,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "terre": 0.4,
+     "cailloux": 0.2,
+     "herbe_seche": 0.2,
+     "litiere": 0.2
+    },
+    "teinte": "terre beige",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.7,
+    "note": "talus de terre beige et rocaille 1 à 1,5 m, garrigue et chênes dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "litière et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "chênes en contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2600,
+   "panorama_pk_m": 2605.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02600.jpg",
+   "gauche": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "litiere": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre et feuilles",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "parapet de pierres bas (ouvrage), talus de garrigue derrière",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.3,
+     "litiere": 0.3
+    },
+    "teinte": "gravier et feuilles",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "parapet de pierres maçonnées (pont/ponceau), pinède",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2650,
+   "panorama_pk_m": 2649.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02650.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.6,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "terre": 0.4,
+     "cailloux": 0.2,
+     "roche": 0.2,
+     "litiere": 0.2
+    },
+    "teinte": "terre grise et calcaire blanc",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.7,
+    "note": "talus de rocaille et calcaire blanc délité 1 à 1,5 m, dalle blanche au-dessus, pins et garrigue",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.5,
+     "terre": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "aiguilles de pin et terre rousse",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pinède claire à sous-bois de garrigue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2700,
+   "panorama_pk_m": 2703.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02700.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.8,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "roche": 0.4,
+     "cailloux": 0.3,
+     "terre": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "calcaire gris-blanc et cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus de calcaire gris-blanc fracturé 1 à 1,5 m, herbe sèche et garrigue dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "aiguilles et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pinède et garrigue, bloc isolé au bord plus loin",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2750,
+   "panorama_pk_m": 2745.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02750.jpg",
+   "gauche": {
+    "nature": "paroi_rocheuse",
+    "hauteur_roche_m": 3.0,
+    "continuite": 1.0,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.3,
+    "sol": {
+     "roche": 0.6,
+     "cailloux": 0.2,
+     "terre": 0.2
+    },
+    "teinte": "calcaire blanc crayeux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "haute tranchée de calcaire blanc crayeux 2,5 à 4 m, presque nue, pins au sommet",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.3,
+     "cailloux": 0.3,
+     "herbe_seche": 0.2,
+     "litiere": 0.2
+    },
+    "teinte": "gravier et cailloux blancs",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "bande de gravier, pinède et garrigue derrière une clôture basse",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2800,
+   "panorama_pk_m": 2805.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02800.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 2.5,
+    "continuite": 1.0,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.3,
+    "sol": {
+     "roche": 0.5,
+     "cailloux": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "calcaire blanc-gris",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "talus raide de calcaire blanc-gris délité 2 à 3 m, quelques touffes, pins au sommet",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "litiere": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe sèche et aiguilles",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue dense et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2850,
+   "panorama_pk_m": 2846.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02850.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.5,
+    "continuite": 0.6,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "roche": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "calcaire blanc et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus de calcaire blanc 1 à 2 m sous un fourré dense de chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.3,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "litiere": 0.2
+    },
+    "teinte": "gravier et herbe",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2900,
+   "panorama_pk_m": 2897.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02900.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.2,
+    "continuite": 0.8,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "roche": 0.4,
+     "cailloux": 0.3,
+     "herbe_seche": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "calcaire gris-blanc",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus de calcaire fracturé gris-blanc 1 à 1,5 m, herbe sèche et garrigue claire, pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "litiere": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe sèche et aiguilles",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.8,
+    "confiance": 0.7,
+    "note": "garrigue et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 2950,
+   "panorama_pk_m": 2948.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_02950.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 2.0,
+    "continuite": 1.0,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.5,
+    "sol": {
+     "roche": 0.5,
+     "cailloux": 0.2,
+     "terre": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "calcaire beige-blanc",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "talus rocheux continu de calcaire beige-blanc délité 1,5 à 2,5 m, herbe et pins au sommet",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.3,
+     "terre": 0.3,
+     "litiere": 0.3,
+     "herbe_seche": 0.1
+    },
+    "teinte": "gravier et terre",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pinède et garrigue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3000,
+   "panorama_pk_m": 3002.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03000.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.6,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "roche": 0.4,
+     "cailloux": 0.3,
+     "terre": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "calcaire blanc",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de calcaire blanc délité 0,8 à 1,2 m sous pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.6,
+     "terre": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier blanc",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 5.0,
+    "confiance": 0.8,
+    "note": "grand élargissement gravillonné (aire), carrefour vers PK 3000",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3050,
+   "panorama_pk_m": 3046.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03050.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.4,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "terre": 0.5,
+     "cailloux": 0.2,
+     "litiere": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre grise-brune",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre et rocaille gris-brun 1 m sous chênes et pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.5,
+    "continuite": 0.7,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "roche": 0.4,
+     "herbe_verte": 0.3,
+     "cailloux": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "calcaire blanc-gris et herbe verte",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.8,
+    "confiance": 0.8,
+    "note": "talus de calcaire marneux blanc-gris 1 à 2 m, herbe verte au pied, garrigue dessus",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3100,
+   "panorama_pk_m": 3097.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03100.jpg",
+   "gauche": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "feuilles et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "bois en pente descendante, pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 2.0,
+    "continuite": 0.8,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "roche": 0.4,
+     "cailloux": 0.3,
+     "terre": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "calcaire blanc-gris",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus de calcaire blanc-gris délité 1,5 à 2,5 m, garrigue et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3150,
+   "panorama_pk_m": 3150.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03150.jpg",
+   "gauche": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe sèche et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "contrebas de garrigue, piste visible en dessous",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.5,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.4,
+    "sol": {
+     "roche": 0.5,
+     "cailloux": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "calcaire blanc-gris",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus de calcaire blanc-gris délité 1 à 2 m, peu végétalisé, pins au sommet",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3200,
+   "panorama_pk_m": 3203.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03200.jpg",
+   "gauche": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "litière sous chênes",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.6,
+    "note": "bois de chênes en contrebas, muret de pont devant (ouvrage vers PK 3210)",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "gravier": 0.3,
+     "herbe_seche": 0.3
+    },
+    "teinte": "terre et gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "tête de pont et muret béton, puis talus de garrigue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3250,
+   "panorama_pk_m": 3253.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03250.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "cailloux": 0.3,
+     "litiere": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre et blocs blancs",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.7,
+    "note": "aire de pique-nique sous chênes (table, gros blocs calcaires)",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.3,
+     "litiere": 0.3
+    },
+    "teinte": "gravier et feuilles",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "glissière métallique, parking boisé derrière",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3300,
+   "panorama_pk_m": 3304.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03300.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.5,
+    "continuite": 0.3,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "terre": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "terre beige et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre beige 1 à 1,5 m, garrigue et chênes dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.3,
+     "litiere": 0.3
+    },
+    "teinte": "gravier et aiguilles",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "glissière métallique, parking sous pinède derrière",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3350,
+   "panorama_pk_m": 3355.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03350.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.2,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "terre": 0.4,
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre 1 à 1,5 m couvert de garrigue et chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.3,
+     "terre": 0.3,
+     "litiere": 0.4
+    },
+    "teinte": "aiguilles et gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "glissière métallique, pinède et parking derrière",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3400,
+   "panorama_pk_m": 3395.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03400.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.3,
+     "terre": 0.3,
+     "litiere": 0.1
+    },
+    "teinte": "herbe et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre 1 m sous chênes, herbe",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "litiere": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "gravier": 0.1
+    },
+    "teinte": "aiguilles et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.7,
+    "note": "pinède ouverte, parking et route annexe",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3450,
+   "panorama_pk_m": 3445.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03450.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "terre": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "terre beige et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre bas sous bois de chênes, sentier",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "gravier": 0.1
+    },
+    "teinte": "terre beige et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.7,
+    "note": "accès de terre et sous-bois clair de pins et chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3500,
+   "panorama_pk_m": 3498.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03500.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.5,
+    "continuite": 0.7,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "terre": 0.4,
+     "roche": 0.3,
+     "cailloux": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre rousse et blocs gris",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus raide de terre rousse avec blocs calcaires gris 1,5 à 2 m, garrigue et pins dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.3,
+     "litiere": 0.3,
+     "terre": 0.1
+    },
+    "teinte": "herbe et feuilles",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "bois de chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3550,
+   "panorama_pk_m": 3551.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03550.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.3,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "terre": 0.5,
+     "cailloux": 0.2,
+     "litiere": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre beige-gris",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.7,
+    "note": "talus de terre beige et rocaille marneuse 1 à 1,5 m, chênes dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "litiere": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "bois de chênes et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3600,
+   "panorama_pk_m": 3601.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03600.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.8,
+    "continuite": 0.3,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "terre": 0.4,
+     "cailloux": 0.3,
+     "litiere": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre beige et cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.7,
+    "note": "talus de terre et rocaille 1 m, fourré dense de chênes dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.3,
+     "litiere": 0.4,
+     "herbe_seche": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "litière et herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.8,
+    "confiance": 0.7,
+    "note": "chênes au ras",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3650,
+   "panorama_pk_m": 3645.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03650.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "litiere": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "terre et litière",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "carrefour (panneaux directionnels), talus de terre et chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.8,
+    "note": "carrefour, route annexe avec muret et parapet",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3700,
+   "panorama_pk_m": 3701.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03700.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "terre": 0.5,
+     "litiere": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "terre brune et feuilles",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre brune 0,5 à 1 m sous chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.2,
+     "litiere": 0.3,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche et feuilles",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pente douce boisée, route annexe en contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3750,
+   "panorama_pk_m": 3753.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03750.jpg",
+   "gauche": {
+    "nature": "paroi_rocheuse",
+    "hauteur_roche_m": 2.0,
+    "continuite": 1.0,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.4,
+    "sol": {
+     "roche": 0.6,
+     "gravier": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "calcaire gris clair au ras de l'enrobé",
+    "bord": "net",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.2,
+    "confiance": 0.9,
+    "note": "paroi continue de calcaire gris clair fracturé en bancs réguliers, 1,8 à 2,2 m, verticale, garrigue et pins au sommet",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe verte",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "glissière puis talus de garrigue, panneaux",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3800,
+   "panorama_pk_m": 3800.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03800.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "herbe_seche": 0.2,
+     "cailloux": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe verte et cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "bande de cailloux puis prairie herbeuse sous chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "gravier": 0.3,
+     "herbe_seche": 0.3
+    },
+    "teinte": "terre beige et gravier",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.7,
+    "note": "élargissement de terre en bord de contrebas, puis glissière",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3850,
+   "panorama_pk_m": 3850.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03850.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.4,
+     "gravier": 0.2,
+     "herbe_seche": 0.2,
+     "herbe_verte": 0.2
+    },
+    "teinte": "calcaire gris et herbe",
+    "bord": "net",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.2,
+    "confiance": 0.9,
+    "note": "banc continu de calcaire gris 0,8 à 1,2 m, garrigue (chênes kermès) et herbe en nappe dessus, pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "glissière, contrebas vers le vallon",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3900,
+   "panorama_pk_m": 3899.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03900.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.4,
+     "cailloux": 0.2,
+     "herbe_seche": 0.2,
+     "herbe_verte": 0.2
+    },
+    "teinte": "calcaire gris clair",
+    "bord": "net",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.2,
+    "confiance": 0.9,
+    "note": "banc continu de calcaire gris clair 0,8 à 1,2 m, garrigue dense dessus, pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "glissière, contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 3950,
+   "panorama_pk_m": 3950.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_03950.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.3,
+    "continuite": 1.0,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.5,
+     "cailloux": 0.2,
+     "herbe_seche": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "calcaire gris clair en bancs",
+    "bord": "net",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.2,
+    "confiance": 0.9,
+    "note": "banc continu de calcaire gris clair fracturé 1 à 1,5 m, nappe de garrigue verte dessus, pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "glissière, contrebas boisé",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4000,
+   "panorama_pk_m": 4002.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04000.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.4,
+     "cailloux": 0.3,
+     "herbe_seche": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "calcaire gris clair",
+    "bord": "net",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "banc continu de calcaire gris en dalles disjointes 0,8 à 1,2 m, garrigue dense dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "parapet de pierres maçonnées, contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4050,
+   "panorama_pk_m": 4055.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04050.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.9,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.4,
+     "cailloux": 0.3,
+     "gravier": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "calcaire gris en blocs",
+    "bord": "net",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.9,
+    "note": "banc de blocs calcaires gris disjoints 0,8 à 1,2 m, garrigue dense dessus ; épingle",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "parapet de pierres maçonnées dans l'épingle, contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4100,
+   "panorama_pk_m": 4096.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04100.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.5,
+    "continuite": 1.0,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.6,
+    "sol": {
+     "roche": 0.5,
+     "gravier": 0.3,
+     "cailloux": 0.1,
+     "terre": 0.1
+    },
+    "teinte": "calcaire gris clair et gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.9,
+    "note": "banc continu de calcaire gris clair fracturé 1,2 à 1,8 m en retrait d'une bande de gravier, pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "glissière, garrigue en contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4150,
+   "panorama_pk_m": 4147.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04150.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.9,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "roche": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "calcaire gris et terre rouge",
+    "bord": "net",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "bancs calcaires gris fracturés dans une terre rouge-brique, 0,8 à 1,2 m, garrigue verte dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "glissière, contrebas boisé",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4200,
+   "panorama_pk_m": 4196.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04200.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "cailloux gris et herbe verte",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "bande de cailloux gris puis prairie sous chênes et pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "glissiere",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "glissière, contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4250,
+   "panorama_pk_m": 4248.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04250.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "plaquettes calcaires grises et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus bas de plaquettes calcaires grises (0,3 à 0,5 m) sous une nappe de garrigue verte et pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "contrebas",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "garrigue dense en contrebas",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4300,
+   "panorama_pk_m": 4300.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04300.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.9,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "roche": 0.5,
+     "cailloux": 0.2,
+     "herbe_verte": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "calcaire gris en plaquettes",
+    "bord": "net",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "talus continu de calcaire gris en plaquettes et dalles empilées 0,8 à 1,2 m, nappe de garrigue verte et pins dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "cailloux": 0.2,
+     "terre": 0.2,
+     "herbe_verte": 0.2
+    },
+    "teinte": "herbe sèche et cailloux",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue et chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4350,
+   "panorama_pk_m": 4351.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04350.jpg",
+   "gauche": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.3
+    },
+    "teinte": "gravier et terre",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "parapet de pierres maçonnées à chasse-roues blancs (pont), accès de terre derrière",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.3
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "parapet de pierres maçonnées (pont), vallon boisé",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4400,
+   "panorama_pk_m": 4402.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04400.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "plaquettes calcaires et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus bas (0,3 à 0,5 m) de plaquettes calcaires sous herbe et garrigue, pinède",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue claire et chênes, poteau",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4450,
+   "panorama_pk_m": 4453.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04450.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.4,
+    "continuite": 0.2,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "herbe_seche": 0.3,
+     "terre": 0.3,
+     "cailloux": 0.3,
+     "herbe_verte": 0.1
+    },
+    "teinte": "herbe sèche, terre et plaquettes",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre de 0,5 m avec plaquettes calcaires, pinède",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.3
+    },
+    "teinte": "gravier et terre rouge",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "parapet maçonné blanc et rouge (pont), sous-bois",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4500,
+   "panorama_pk_m": 4495.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04500.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "plaquettes grises et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus bas de plaquettes calcaires sous herbe sèche, pinède",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.2,
+     "litiere": 0.2,
+     "terre": 0.2
+    },
+    "teinte": "herbe verte et feuilles",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "sous-bois clair de chênes et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4550,
+   "panorama_pk_m": 4548.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04550.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "terre": 0.3,
+     "herbe_verte": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "plaquettes calcaires et terre rousse",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus bas (0,3 m) de plaquettes calcaires sur terre rouge, pinède à sous-bois d'herbe",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "chênes et pins, sous-bois herbeux",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4600,
+   "panorama_pk_m": 4600.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04600.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.2,
+     "terre": 0.3,
+     "litiere": 0.1
+    },
+    "teinte": "herbe et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "sous-bois clair d'herbe sous chênes et pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "herbe_seche": 0.2,
+     "litiere": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe verte",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.7,
+    "note": "sous-bois herbeux sous pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4650,
+   "panorama_pk_m": 4653.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04650.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "terre": 0.4,
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre brune et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.6,
+    "note": "talus de terre bas sous chênes, vue éblouie",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.1,
+     "litiere": 0.1
+    },
+    "teinte": "herbe haute sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "herbes hautes puis pinède",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4700,
+   "panorama_pk_m": 4702.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04700.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "herbe_verte": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe verte et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus bas de terre et garrigue sous pins et chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe et terre rousse",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue claire et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4750,
+   "panorama_pk_m": 4752.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04750.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.3
+    },
+    "teinte": "herbe et terre rouge",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus bas de terre rouge sous herbe, pinède",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "gravier": 0.3,
+     "herbe_seche": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre beige et gravier",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.7,
+    "note": "élargissement de terre (voiture garée) sous chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4800,
+   "panorama_pk_m": 4805.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04800.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "alignement de pierres blanches et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "bordure de pierres calcaires posées (0,3 m), sous-bois d'herbe sous pins et chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "sous-bois clair de pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4850,
+   "panorama_pk_m": 4849.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04850.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.5,
+    "continuite": 0.2,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "terre": 0.4,
+     "cailloux": 0.2,
+     "herbe_seche": 0.2,
+     "litiere": 0.2
+    },
+    "teinte": "terre rouge et pierres",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre rouge 0,5 à 1 m avec quelques blocs, herbe et pins dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre rouge et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.8,
+    "confiance": 0.8,
+    "note": "bande de terre rouge puis sous-bois herbeux de pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4900,
+   "panorama_pk_m": 4895.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04900.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "terre": 0.4,
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre rouge et herbe verte",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.8,
+    "confiance": 0.8,
+    "note": "bande de terre rouge, talus bas de garrigue et chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.3,
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre rouge et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.8,
+    "confiance": 0.8,
+    "note": "bande de terre rouge puis garrigue sous pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 4950,
+   "panorama_pk_m": 4948.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_04950.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.5,
+    "continuite": 0.2,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "terre": 0.4,
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "terre rouge et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre rouge de 1 m sous garrigue et pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pinède à sous-bois de garrigue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5000,
+   "panorama_pk_m": 4998.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05000.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "terre": 0.4,
+     "litiere": 0.3,
+     "herbe_verte": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre et litière",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre de 1 m sous chênes et lierre",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "litiere": 0.3,
+     "herbe_seche": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe et litière",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "bois de chênes et pins (haie au ras à partir de 5075)",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5050,
+   "panorama_pk_m": 5051.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05050.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "terre rousse et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.7,
+    "note": "débouché de piste de terre (balise jaune), garrigue et pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.6,
+     "terre": 0.3,
+     "litiere": 0.1
+    },
+    "teinte": "gravier blanc",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 8.0,
+    "confiance": 0.9,
+    "note": "grande aire gravillonnée (barrière, fourgon) : point stop ou parking",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5100,
+   "panorama_pk_m": 5103.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05100.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.3,
+     "herbe_seche": 0.3,
+     "cailloux": 0.2,
+     "herbe_verte": 0.2
+    },
+    "teinte": "terre beige, cailloux et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "bande de terre caillouteuse puis garrigue et pins, piste",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.2,
+     "herbe_verte": 0.4
+    },
+    "teinte": "gravier puis haie",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "haie dense de 3 à 4 m au ras (couloir)",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5150,
+   "panorama_pk_m": 5145.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05150.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "litiere": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe au pied de la haie",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "haie dense de 3 à 5 m au ras de la chaussée",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "gravier": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe et gravier au pied de la haie",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "haie dense de 3 à 5 m au ras",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5200,
+   "panorama_pk_m": 5198.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05200.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "litiere": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe au pied de la haie",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "haie dense au ras",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "gravier": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe et gravier",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "haie dense de 3 à 5 m au ras",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5250,
+   "panorama_pk_m": 5248.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05250.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "litiere": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sous haie",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.7,
+    "note": "haie dense au ras, lierre",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_verte": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.7,
+    "note": "entrée de propriété gravillonnée, chênes et haie",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5300,
+   "panorama_pk_m": 5298.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05300.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "litiere": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sous haie",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "haie dense de 4 à 5 m au ras",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "herbe_verte": 0.4,
+     "terre": 0.2
+    },
+    "teinte": "gravier et herbe",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "haie dense au ras",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5350,
+   "panorama_pk_m": 5349.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05350.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "litiere": 0.3,
+     "terre": 0.3
+    },
+    "teinte": "herbe et feuilles",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.7,
+    "note": "haie dense, muret de pierres bas devant à gauche",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "litiere": 0.3,
+     "herbe_verte": 0.3
+    },
+    "teinte": "terre rousse et feuilles",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "haie et gros chêne au ras",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5400,
+   "panorama_pk_m": 5404.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05400.jpg",
+   "gauche": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "terre": 0.3,
+     "gravier": 0.3
+    },
+    "teinte": "herbe et gravier",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.6,
+    "note": "muret de pierres sèches et propriété, vue éblouie",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_verte": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.7,
+    "note": "entrée de propriété (portail, panneaux), haie",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5450,
+   "panorama_pk_m": 5447.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05450.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "litiere": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe au pied de la haie",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "haie dense et clôture de bois au ras",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "litiere": 0.2
+    },
+    "teinte": "gravier et terre",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.7,
+    "note": "entrée de propriété (portail blanc), haie",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5500,
+   "panorama_pk_m": 5500.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05500.jpg",
+   "gauche": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.4,
+     "litiere": 0.2
+    },
+    "teinte": "gravier et terre",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "muret de pierres calcaires surmonté d'une barrière de bois (propriété)",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.4,
+     "litiere": 0.2
+    },
+    "teinte": "gravier et terre",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "muret de pierres et grille de propriété, haie",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5550,
+   "panorama_pk_m": 5550.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05550.jpg",
+   "gauche": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.3
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "parapet béton du pont, vallon de garrigue",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.3
+    },
+    "teinte": "gravier et herbe sèche",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "parapet béton du pont",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5600,
+   "panorama_pk_m": 5602.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05600.jpg",
+   "gauche": {
+    "nature": "paroi_rocheuse",
+    "hauteur_roche_m": 3.5,
+    "continuite": 1.0,
+    "roche": "calcaire gris clair fracturé en bancs",
+    "vegetation_sur_roche": 0.3,
+    "sol": {
+     "roche": 0.7,
+     "cailloux": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "calcaire gris très clair",
+    "bord": "net",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.2,
+    "confiance": 0.9,
+    "note": "paroi de calcaire gris très clair à fissures, 3 à 4 m, garrigue et pins au sommet",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "terre rousse",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "pinède et chênes, poteaux",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5650,
+   "panorama_pk_m": 5654.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05650.jpg",
+   "gauche": {
+    "nature": "talus_rocheux",
+    "hauteur_roche_m": 1.0,
+    "continuite": 0.5,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.7,
+    "sol": {
+     "cailloux": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.2,
+     "roche": 0.1
+    },
+    "teinte": "cailloux blancs et terre rousse",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus de rocaille et bancs calcaires blancs 0,5 à 1,5 m sous garrigue et pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "herbe_seche": 0.3,
+     "litiere": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "terre rousse",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5700,
+   "panorama_pk_m": 5705.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05700.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "talus de terre bas et pré de garrigue sous chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.3,
+     "gravier": 0.3,
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre rouge, gravier et herbe",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "bande de terre et gravier puis prairie, pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5750,
+   "panorama_pk_m": 5745.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05750.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.2,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 1.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "herbe_seche": 0.3,
+     "cailloux": 0.1,
+     "terre": 0.1
+    },
+    "teinte": "herbe verte et sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus de 0,5 à 1 m couvert d'herbe et de garrigue basse, quelques pierres au pied ; plateau ouvert",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.3,
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3
+    },
+    "teinte": "gravier puis herbe haute",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.8,
+    "note": "prairie ouverte, chênes isolés, poteau",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5800,
+   "panorama_pk_m": 5798.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05800.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 1.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.4,
+     "terre": 0.2
+    },
+    "teinte": "herbe haute verte et sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus bas de 0,5 m sous herbe haute ; plateau ouvert, chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.4,
+     "gravier": 0.2
+    },
+    "teinte": "herbe et gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "prairie et chênes isolés",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5850,
+   "panorama_pk_m": 5851.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05850.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "cailloux blancs et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus bas (0,3 à 0,5 m) de cailloux calcaires blancs sous herbe et garrigue ; plateau, chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.3,
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3
+    },
+    "teinte": "gravier et herbe sèche",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.8,
+    "note": "plateau ouvert, prairie et chênes isolés",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5900,
+   "panorama_pk_m": 5904.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05900.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.2,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 1.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "cailloux": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche et cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus bas sous herbe, chênes isolés ; plateau",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.3,
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3
+    },
+    "teinte": "gravier et herbe sèche",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.8,
+    "note": "prairie ouverte",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 5950,
+   "panorama_pk_m": 5946.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_05950.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "bande de cailloux blancs puis herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "bande de cailloux calcaires blancs puis prairie de garrigue",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.2
+    },
+    "teinte": "gravier et herbe sèche",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.8,
+    "note": "prairie, poteaux",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6000,
+   "panorama_pk_m": 5997.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06000.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 1.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus bas sous herbe et garrigue basse, pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.6,
+    "note": "prairie, vue droite floue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6050,
+   "panorama_pk_m": 6048.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06050.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.4,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "herbe_seche": 0.4,
+     "terre": 0.3,
+     "cailloux": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "herbe sèche et terre rouge",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus de 0,5 m de terre rouge et pierres sous herbe sèche",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.6,
+     "herbe_verte": 0.3,
+     "terre": 0.1
+    },
+    "teinte": "herbe haute sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "prairie d'herbe haute sèche",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6100,
+   "panorama_pk_m": 6102.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06100.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.3,
+     "herbe_seche": 0.3
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.8,
+    "note": "débouché de chemin et fin de parapet béton (ponceau)",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "mur_ou_parapet",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.4,
+     "terre": 0.2
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.9,
+    "note": "parapet béton du ponceau, prairie",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6150,
+   "panorama_pk_m": 6155.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06150.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.5,
+    "continuite": 0.6,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "cailloux et plaquettes calcaires sous herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus bas (0,4 à 0,8 m) de plaquettes et cailloux calcaires sous herbe et garrigue",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "cailloux": 0.5,
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.2
+    },
+    "teinte": "tas de cailloux blancs puis herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.8,
+    "note": "bande de cailloux calcaires blancs au pied d'un pin, prairie",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6200,
+   "panorama_pk_m": 6196.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06200.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.4,
+    "continuite": 0.5,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "plaquettes calcaires et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus bas de plaquettes calcaires sous herbe, chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.2
+    },
+    "teinte": "cailloux blancs puis herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "bande de cailloux blancs, prairie et chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6250,
+   "panorama_pk_m": 6250.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06250.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 1.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "cailloux": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus bas (0,5 m) sous herbe et garrigue, chêne isolé",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.6,
+     "cailloux": 0.2,
+     "herbe_verte": 0.2
+    },
+    "teinte": "herbe haute sèche et cailloux",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "prairie d'herbe haute",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6300,
+   "panorama_pk_m": 6302.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06300.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.4,
+    "continuite": 0.4,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "terre": 0.3,
+     "cailloux": 0.3,
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.1
+    },
+    "teinte": "terre rouge et pierres sous herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus de 0,5 à 0,8 m de terre rouge et pierres, garrigue dessus",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.4,
+     "terre": 0.1
+    },
+    "teinte": "herbe haute",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "prairie et garrigue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6350,
+   "panorama_pk_m": 6351.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06350.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.4,
+    "continuite": 0.4,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "pierres et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus bas de pierres calcaires sous herbe sèche, prairie",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "cailloux": 0.2
+    },
+    "teinte": "herbe haute sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "prairie, poteau",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6400,
+   "panorama_pk_m": 6400.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06400.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.4,
+     "terre": 0.2
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "garrigue haute (chênes) au bord",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "pin et prairie",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6450,
+   "panorama_pk_m": 6449.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06450.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "herbe_seche": 0.4,
+     "cailloux": 0.3,
+     "herbe_verte": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche et cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus bas de cailloux et terre sous herbe",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "prairie et chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6500,
+   "panorama_pk_m": 6499.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06500.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "gravier et herbe",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.8,
+    "note": "débouché de chemin gravillonné, fin de parapet béton",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "cailloux": 0.2,
+     "herbe_seche": 0.3
+    },
+    "teinte": "gravier et cailloux blancs",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.8,
+    "note": "élargissement gravillonné, parapet béton du ponceau",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6550,
+   "panorama_pk_m": 6549.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06550.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.3,
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.3,
+     "terre": 0.1
+    },
+    "teinte": "cailloux et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus bas de cailloux sous garrigue et chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.6,
+     "herbe_verte": 0.3,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "prairie",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6600,
+   "panorama_pk_m": 6601.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06600.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.4,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.2,
+     "herbe_seche": 0.1
+    },
+    "teinte": "plaquettes calcaires et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus bas de plaquettes calcaires grises sous herbe",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "prairie et chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6650,
+   "panorama_pk_m": 6654.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06650.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe et terre",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.6,
+    "note": "garrigue haute et chênes au bord, vue éblouie",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "prairie, garrigue et pins",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6700,
+   "panorama_pk_m": 6696.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06700.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 1.0,
+    "sol": {
+     "herbe_verte": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "herbe et garrigue",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus bas de garrigue sous pins et chênes",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "garrigue et chênes, arrivée vers PK 6722",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6750,
+   "panorama_pk_m": 6748.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06750.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.4,
+    "continuite": 0.5,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_seche": 0.3,
+     "herbe_verte": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "plaquettes calcaires et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus bas (0,4 à 0,6 m) de plaquettes calcaires sous herbe sèche, après l'arrivée",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "cailloux": 0.2,
+     "herbe_verte": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe sèche et cailloux",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.8,
+    "note": "prairie et garrigue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6800,
+   "panorama_pk_m": 6799.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06800.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "terre": 0.3,
+     "herbe_seche": 0.2
+    },
+    "teinte": "gravier et terre",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.8,
+    "note": "élargissement gravillonné sous chênes (panneau)",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "gravier": 0.2
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.8,
+    "note": "prairie, garrigue, dépôt de gravier blanc au fond",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6850,
+   "panorama_pk_m": 6852.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06850.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "herbe_seche": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue dense au bord",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "chênes et garrigue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6900,
+   "panorama_pk_m": 6903.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06900.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.4,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "cailloux": 0.4,
+     "herbe_seche": 0.3,
+     "terre": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "cailloux et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.8,
+    "note": "talus bas de cailloux calcaires sous herbe et garrigue, pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.6,
+     "herbe_verte": 0.2,
+     "terre": 0.2
+    },
+    "teinte": "herbe haute sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "prairie ouverte",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 6950,
+   "panorama_pk_m": 6953.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_06950.jpg",
+   "gauche": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.3,
+    "continuite": 0.3,
+    "roche": "calcaire gris en blocs et dalles disjoints",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "terre": 0.3,
+     "cailloux": 0.3,
+     "herbe_verte": 0.3,
+     "herbe_seche": 0.1
+    },
+    "teinte": "terre et cailloux sous herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.3,
+    "confiance": 0.7,
+    "note": "talus bas de terre et cailloux sous garrigue",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.5,
+     "herbe_verte": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "herbe sèche",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.8,
+    "note": "garrigue et chênes, poteau",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 7000,
+   "panorama_pk_m": 7002.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_07000.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "litiere": 0.2,
+     "herbe_seche": 0.2,
+     "herbe_verte": 0.2
+    },
+    "teinte": "terre rousse et herbe",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "bande de terre puis garrigue, gros pin balisé",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.4,
+     "terre": 0.2
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.6,
+    "note": "garrigue, vue droite floue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 7050,
+   "panorama_pk_m": 7051.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_07050.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "terre": 0.4,
+     "cailloux": 0.2,
+     "litiere": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "terre rousse et cailloux",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "bande de terre et pierres sous pins et garrigue",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.4,
+     "terre": 0.2
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.6,
+    "note": "garrigue haute, vue floue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 7100,
+   "panorama_pk_m": 7105.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_07100.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.6,
+     "terre": 0.2,
+     "herbe_seche": 0.2
+    },
+    "teinte": "enrobé et gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 5.0,
+    "confiance": 0.8,
+    "note": "parking bordé de gros blocs calcaires alignés",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.5,
+     "herbe_seche": 0.3,
+     "terre": 0.2
+    },
+    "teinte": "gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.8,
+    "note": "bande de gravier (voiture garée), chênes, piste",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 7150,
+   "panorama_pk_m": 7148.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_07150.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.6,
+     "herbe_seche": 0.2,
+     "terre": 0.2
+    },
+    "teinte": "enrobé et gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 5.0,
+    "confiance": 0.8,
+    "note": "parking bordé de blocs calcaires",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.7,
+     "herbe_seche": 0.2,
+     "terre": 0.1
+    },
+    "teinte": "herbe verte",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 2.0,
+    "confiance": 0.8,
+    "note": "large accotement d'herbe verte puis chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 7200,
+   "panorama_pk_m": 7201.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_07200.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.4,
+     "terre": 0.2
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue et pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_verte": 0.5,
+     "herbe_seche": 0.3,
+     "cailloux": 0.1,
+     "terre": 0.1
+    },
+    "teinte": "herbe et pierres",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.5,
+    "confiance": 0.7,
+    "note": "herbe, quelques blocs et déchets, chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 7250,
+   "panorama_pk_m": 7254.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_07250.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.4,
+     "terre": 0.2
+    },
+    "teinte": "herbe",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "garrigue et pins",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.2,
+    "continuite": 0.1,
+    "roche": "",
+    "vegetation_sur_roche": 0.9,
+    "sol": {
+     "herbe_verte": 0.5,
+     "herbe_seche": 0.3,
+     "terre": 0.1,
+     "cailloux": 0.1
+    },
+    "teinte": "herbe verte",
+    "bord": "herbe_qui_mord",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.6,
+    "note": "talus de terre bas sous herbe et chênes, vue floue",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 7300,
+   "panorama_pk_m": 7295.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_07300.jpg",
+   "gauche": {
+    "nature": "ouvert",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "gravier": 0.4,
+     "terre": 0.4,
+     "herbe_seche": 0.2
+    },
+    "teinte": "terre et gravier",
+    "bord": "gravier",
+    "marche_cm": null,
+    "accotement_largeur_m": 3.0,
+    "confiance": 0.8,
+    "note": "carrefour (panneaux), chemin de terre",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.5,
+    "continuite": 0.3,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "terre": 0.4,
+     "cailloux": 0.3,
+     "herbe_seche": 0.2,
+     "litiere": 0.1
+    },
+    "teinte": "terre beige et cailloux blancs",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.8,
+    "note": "talus de terre beige et cailloux 1 m sous chênes",
+    "source": "street_view"
+   }
+  },
+  {
+   "pk_m": 7350,
+   "panorama_pk_m": 7347.0,
+   "date_prise": "2025-10",
+   "planche": "figures/bords_sv/pk_07350.jpg",
+   "gauche": {
+    "nature": "accotement_plat",
+    "hauteur_roche_m": 0.0,
+    "continuite": 0.0,
+    "roche": "",
+    "vegetation_sur_roche": 0.0,
+    "sol": {
+     "herbe_seche": 0.4,
+     "herbe_verte": 0.3,
+     "terre": 0.3
+    },
+    "teinte": "herbe et terre",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 1.0,
+    "confiance": 0.7,
+    "note": "chênes et pins, clôture",
+    "source": "street_view"
+   },
+   "droite": {
+    "nature": "talus_terre_vegetalise",
+    "hauteur_roche_m": 0.5,
+    "continuite": 0.3,
+    "roche": "calcaire gris clair en petits bancs, ruiniforme",
+    "vegetation_sur_roche": 0.8,
+    "sol": {
+     "terre": 0.4,
+     "herbe_seche": 0.3,
+     "cailloux": 0.2,
+     "herbe_verte": 0.1
+    },
+    "teinte": "terre beige et herbe sèche",
+    "bord": "effrite",
+    "marche_cm": null,
+    "accotement_largeur_m": 0.5,
+    "confiance": 0.7,
+    "note": "talus de terre 1 m sous garrigue et chênes",
+    "source": "street_view"
+   }
+  }
+ ],
+ "ecarts": {
+  "note": "Comparaison bande par bande (50 m centrés sur chaque PK relevé, ±25 m d'incertitude sur les limites) avec data/reference/parois_rocheuses.json : « lite » = maillage de roche, « eboulis » = rocaille du jeu (sol peint en pierraille et pierres semées, regles_arbres.rocailles), soit le rendu « terre grise et blocs » vu à l'essai du 11/12/2026. Un tronçon d'une seule bande peut venir d'un simple décalage de PK (±25 m) ; « confiance » est la plus faible des lectures Street View du tronçon : sous 0,7, revoir la planche avant de corriger.",
+  "regles": {
+   "roche_a_ajouter": "réel : paroi ou talus rocheux de continuité ≥ 0,5 ; jeu : moins de 10 m de roche (lite) et pas de rocaille",
+   "roche_a_ajouter_sur_rocaille": "réel : paroi ou talus rocheux de continuité ≥ 0,5 ; jeu : seulement de la rocaille (eboulis) : à rendre en bancs de roche continus avec garrigue dessus",
+   "roche_a_rehausser": "réel plus haut que la roche du jeu de plus de 0,7 m",
+   "roche_a_retirer": "jeu : roche (lite) ; réel : pas de roche continue (continuité < 0,3)",
+   "rocaille_sur_talus_vegetalise": "jeu : rocaille ; réel : talus de terre ou accotement couvert de végétation (sol à moins de 60 % de roche et cailloux)"
+  },
+  "bilan_longueur_m": {
+   "rocaille_sur_talus_vegetalise": 1000,
+   "roche_a_ajouter": 350,
+   "roche_a_ajouter_sur_rocaille": 1000,
+   "roche_a_rehausser": 50,
+   "roche_a_retirer": 150
+  },
+  "troncons": [
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 225,
+    "pk_fin_m": 275,
+    "pk_releve": [
+     250
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.0,
+     0.0
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 13,
+     "eboulis_h_max_m": 1.2
+    },
+    "longueur_m": 50,
+    "releve": "PK 250 : chênes au ras, fourré dense"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 275,
+    "pk_fin_m": 325,
+    "pk_releve": [
+     300
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     1.2,
+     1.2
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 17,
+     "eboulis_h_max_m": 1.2
+    },
+    "longueur_m": 50,
+    "releve": "PK 300 : banc de calcaire gris clair en lits horizontaux de 0,8 à 1,5 m au ras de la chaussée, chênes et garrigue dessus"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 375,
+    "pk_fin_m": 425,
+    "pk_releve": [
+     400
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     1.2,
+     1.2
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 21,
+     "eboulis_h_max_m": 1.0
+    },
+    "longueur_m": 50,
+    "releve": "PK 400 : talus rocheux de bancs calcaires gris fracturés, 1 à 1,5 m, pins et garrigue dessus"
+   },
+   {
+    "genre": "roche_a_ajouter",
+    "cote": "gauche",
+    "pk_debut_m": 475,
+    "pk_fin_m": 525,
+    "pk_releve": [
+     500
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     1.5,
+     1.5
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 9,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 500 : affleurement de calcaire gris clair en bancs 1,2 à 1,8 m en retrait de 1,5 m, herbe sèche devant, pins dessus"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 525,
+    "pk_fin_m": 575,
+    "pk_releve": [
+     550
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.3,
+     0.3
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 50,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 550 : talus de terre de 0,5 à 1 m, cailloux épars, chênes et garrigue dessus"
+   },
+   {
+    "genre": "roche_a_retirer",
+    "cote": "gauche",
+    "pk_debut_m": 575,
+    "pk_fin_m": 625,
+    "pk_releve": [
+     600
+    ],
+    "confiance": 0.5,
+    "hauteur_reelle_m": [
+     0.3,
+     0.3
+    ],
+    "jeu": {
+     "lite_m": 29,
+     "lite_h_max_m": 2.0,
+     "eboulis_m": 8,
+     "eboulis_h_max_m": 1.2
+    },
+    "longueur_m": 50,
+    "releve": "PK 600 : vue gauche éblouie ; talus de terre bas sous chênes, cailloux blancs vus sur la vue avant"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 625,
+    "pk_fin_m": 675,
+    "pk_releve": [
+     650
+    ],
+    "confiance": 0.9,
+    "hauteur_reelle_m": [
+     1.8,
+     1.8
+    ],
+    "jeu": {
+     "lite_m": 7,
+     "lite_h_max_m": 2.5,
+     "eboulis_m": 10,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 650 : paroi de calcaire en bancs horizontaux réguliers, 1,5 à 2 m, taches ocre, herbe et chênes au sommet"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 725,
+    "pk_fin_m": 775,
+    "pk_releve": [
+     750
+    ],
+    "confiance": 0.9,
+    "hauteur_reelle_m": [
+     2.0,
+     2.0
+    ],
+    "jeu": {
+     "lite_m": 6,
+     "lite_h_max_m": 2.5,
+     "eboulis_m": 44,
+     "eboulis_h_max_m": 1.8
+    },
+    "longueur_m": 50,
+    "releve": "PK 750 : talus rocheux de calcaire gris clair très fracturé, 1,5 à 2,5 m, garrigue dans les fissures, pins"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 775,
+    "pk_fin_m": 825,
+    "pk_releve": [
+     800
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.8,
+     0.8
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 50,
+     "eboulis_h_max_m": 2.0
+    },
+    "longueur_m": 50,
+    "releve": "PK 800 : talus de garrigue avec bancs calcaires bas 0,5 à 1 m ; épingle droite devant"
+   },
+   {
+    "genre": "roche_a_ajouter",
+    "cote": "gauche",
+    "pk_debut_m": 875,
+    "pk_fin_m": 925,
+    "pk_releve": [
+     900
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     0.8,
+     0.8
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 0,
+     "eboulis_h_max_m": 0.0
+    },
+    "longueur_m": 50,
+    "releve": "PK 900 : banc calcaire bas 0,5 à 1 m sous herbe sèche et garrigue"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 925,
+    "pk_fin_m": 975,
+    "pk_releve": [
+     950
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.3,
+     0.3
+    ],
+    "jeu": {
+     "lite_m": 3,
+     "lite_h_max_m": 2.0,
+     "eboulis_m": 28,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 950 : talus de terre bas sous chênes et pins, quelques pierres"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 1025,
+    "pk_fin_m": 1075,
+    "pk_releve": [
+     1050
+    ],
+    "confiance": 0.9,
+    "hauteur_reelle_m": [
+     1.2,
+     1.2
+    ],
+    "jeu": {
+     "lite_m": 9,
+     "lite_h_max_m": 2.0,
+     "eboulis_m": 41,
+     "eboulis_h_max_m": 1.0
+    },
+    "longueur_m": 50,
+    "releve": "PK 1050 : banc de calcaire gris clair fracturé 1 à 1,5 m au ras de la chaussée, talus de garrigue et pins au-dessus"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 1225,
+    "pk_fin_m": 1425,
+    "pk_releve": [
+     1250,
+     1300,
+     1350,
+     1400
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.3,
+     0.5
+    ],
+    "jeu": {
+     "lite_m": 20,
+     "lite_h_max_m": 1.5,
+     "eboulis_m": 118,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 200,
+    "releve": "PK 1250 : talus de terre bas (0,5 m) sous chênes verts, sous-bois clair; PK 1300 : talus de terre de 0,5 à 1 m couvert d'herbe sèche et de garrigue, quelques pierres au pied; PK 1350 : talus de terre et de garrigue 0,5 à 1 m, blocs calcaires blancs épars au pied ; …"
+   },
+   {
+    "genre": "roche_a_retirer",
+    "cote": "gauche",
+    "pk_debut_m": 1625,
+    "pk_fin_m": 1675,
+    "pk_releve": [
+     1650
+    ],
+    "confiance": 0.6,
+    "hauteur_reelle_m": [
+     0.0,
+     0.0
+    ],
+    "jeu": {
+     "lite_m": 24,
+     "lite_h_max_m": 2.0,
+     "eboulis_m": 0,
+     "eboulis_h_max_m": 0.0
+    },
+    "longueur_m": 50,
+    "releve": "PK 1650 : fourré dense de chênes, vue gauche masquée en partie"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 1725,
+    "pk_fin_m": 1775,
+    "pk_releve": [
+     1750
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     0.8,
+     0.8
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 29,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 1750 : talus de calcaire blanc fracturé en dalles 0,5 à 1 m, pins et garrigue"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 1775,
+    "pk_fin_m": 1825,
+    "pk_releve": [
+     1800
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.3,
+     0.3
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 31,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 1800 : talus de terre de 1 m sous garrigue haute, pierres au pied"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 1825,
+    "pk_fin_m": 2075,
+    "pk_releve": [
+     1850,
+     1900,
+     1950,
+     2000,
+     2050
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     1.0,
+     1.5
+    ],
+    "jeu": {
+     "lite_m": 12,
+     "lite_h_max_m": 1.6,
+     "eboulis_m": 168,
+     "eboulis_h_max_m": 2.0
+    },
+    "longueur_m": 250,
+    "releve": "PK 1850 : bancs de calcaire gris fracturés en lits fins sous une terre rouge, 1 à 1,5 m continus, garrigue et pins dessus; PK 1900 : banc continu de calcaire gris en lits fins, 0,8 à 1,2 m, herbe et pins au-dessus; PK 1950 : talus de calcaire blanc très clair, broyé et fissuré, 1 à 1,5 m, garrigue au-dessus ; …"
+   },
+   {
+    "genre": "roche_a_rehausser",
+    "cote": "gauche",
+    "pk_debut_m": 2125,
+    "pk_fin_m": 2175,
+    "pk_releve": [
+     2150
+    ],
+    "confiance": 0.9,
+    "hauteur_reelle_m": [
+     4.0,
+     4.0
+    ],
+    "jeu": {
+     "lite_m": 45,
+     "lite_h_max_m": 3.0,
+     "eboulis_m": 5,
+     "eboulis_h_max_m": 2.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 2150 : haute paroi de calcaire gris très clair à grandes fissures verticales, plus de 3 m, chênes accrochés"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 2175,
+    "pk_fin_m": 2225,
+    "pk_releve": [
+     2200
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.2,
+     0.2
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 21,
+     "eboulis_h_max_m": 2.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 2200 : talus de terre sous bois de chênes dense, racines"
+   },
+   {
+    "genre": "roche_a_ajouter",
+    "cote": "gauche",
+    "pk_debut_m": 2275,
+    "pk_fin_m": 2325,
+    "pk_releve": [
+     2300
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     1.5,
+     1.5
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 0,
+     "eboulis_h_max_m": 0.0
+    },
+    "longueur_m": 50,
+    "releve": "PK 2300 : talus de calcaire marneux beige-gris délité 1 à 2 m, herbe sèche et garrigue dessus"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 2325,
+    "pk_fin_m": 2425,
+    "pk_releve": [
+     2350,
+     2400
+    ],
+    "confiance": 0.9,
+    "hauteur_reelle_m": [
+     2.5,
+     3.0
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 73,
+     "eboulis_h_max_m": 5.0
+    },
+    "longueur_m": 100,
+    "releve": "PK 2350 : grand talus rocheux de calcaire gris-blanc fracturé, 2,5 à 4 m, peu végétalisé, pins au sommet; PK 2400 : talus rocheux de calcaire clair délité, 2 à 3 m, garrigue en touffes et pins au-dessus"
+   },
+   {
+    "genre": "roche_a_ajouter",
+    "cote": "gauche",
+    "pk_debut_m": 2625,
+    "pk_fin_m": 2725,
+    "pk_releve": [
+     2650,
+     2700
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     1.2,
+     1.2
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 0,
+     "eboulis_h_max_m": 0.0
+    },
+    "longueur_m": 100,
+    "releve": "PK 2650 : talus de rocaille et calcaire blanc délité 1 à 1,5 m, dalle blanche au-dessus, pins et garrigue; PK 2700 : talus de calcaire gris-blanc fracturé 1 à 1,5 m, herbe sèche et garrigue dessus"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 2725,
+    "pk_fin_m": 2875,
+    "pk_releve": [
+     2750,
+     2800,
+     2850
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     1.5,
+     3.0
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 125,
+     "eboulis_h_max_m": 4.0
+    },
+    "longueur_m": 150,
+    "releve": "PK 2750 : haute tranchée de calcaire blanc crayeux 2,5 à 4 m, presque nue, pins au sommet; PK 2800 : talus raide de calcaire blanc-gris délité 2 à 3 m, quelques touffes, pins au sommet; PK 2850 : talus de calcaire blanc 1 à 2 m sous un fourré dense de chênes"
+   },
+   {
+    "genre": "roche_a_ajouter",
+    "cote": "gauche",
+    "pk_debut_m": 2975,
+    "pk_fin_m": 3025,
+    "pk_releve": [
+     3000
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     1.0,
+     1.0
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 0,
+     "eboulis_h_max_m": 0.0
+    },
+    "longueur_m": 50,
+    "releve": "PK 3000 : talus de calcaire blanc délité 0,8 à 1,2 m sous pins"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "droite",
+    "pk_debut_m": 3025,
+    "pk_fin_m": 3075,
+    "pk_releve": [
+     3050
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     1.5,
+     1.5
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 33,
+     "eboulis_h_max_m": 3.0
+    },
+    "longueur_m": 50,
+    "releve": "PK 3050 : talus de calcaire marneux blanc-gris 1 à 2 m, herbe verte au pied, garrigue dessus"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 4025,
+    "pk_fin_m": 4075,
+    "pk_releve": [
+     4050
+    ],
+    "confiance": 0.9,
+    "hauteur_reelle_m": [
+     1.0,
+     1.0
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 38,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 4050 : banc de blocs calcaires gris disjoints 0,8 à 1,2 m, garrigue dense dessus ; épingle"
+   },
+   {
+    "genre": "roche_a_ajouter",
+    "cote": "gauche",
+    "pk_debut_m": 4125,
+    "pk_fin_m": 4175,
+    "pk_releve": [
+     4150
+    ],
+    "confiance": 0.9,
+    "hauteur_reelle_m": [
+     1.0,
+     1.0
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 0,
+     "eboulis_h_max_m": 0.0
+    },
+    "longueur_m": 50,
+    "releve": "PK 4150 : bancs calcaires gris fracturés dans une terre rouge-brique, 0,8 à 1,2 m, garrigue verte dessus"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 4175,
+    "pk_fin_m": 4275,
+    "pk_releve": [
+     4200,
+     4250
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.0,
+     0.3
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 74,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 100,
+    "releve": "PK 4200 : bande de cailloux gris puis prairie sous chênes et pins; PK 4250 : talus bas de plaquettes calcaires grises (0,3 à 0,5 m) sous une nappe de garrigue verte et pins"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 4275,
+    "pk_fin_m": 4325,
+    "pk_releve": [
+     4300
+    ],
+    "confiance": 0.9,
+    "hauteur_reelle_m": [
+     1.0,
+     1.0
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 50,
+     "eboulis_h_max_m": 2.0
+    },
+    "longueur_m": 50,
+    "releve": "PK 4300 : talus continu de calcaire gris en plaquettes et dalles empilées 0,8 à 1,2 m, nappe de garrigue verte et pins dessus"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 4375,
+    "pk_fin_m": 4425,
+    "pk_releve": [
+     4400
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.3,
+     0.3
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 31,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 4400 : talus bas (0,3 à 0,5 m) de plaquettes calcaires sous herbe et garrigue, pinède"
+   },
+   {
+    "genre": "roche_a_retirer",
+    "cote": "gauche",
+    "pk_debut_m": 4425,
+    "pk_fin_m": 4475,
+    "pk_releve": [
+     4450
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.4,
+     0.4
+    ],
+    "jeu": {
+     "lite_m": 21,
+     "lite_h_max_m": 2.5,
+     "eboulis_m": 15,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 50,
+    "releve": "PK 4450 : talus de terre de 0,5 m avec plaquettes calcaires, pinède"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 4475,
+    "pk_fin_m": 4525,
+    "pk_releve": [
+     4500
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.3,
+     0.3
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 38,
+     "eboulis_h_max_m": 1.2
+    },
+    "longueur_m": 50,
+    "releve": "PK 4500 : talus bas de plaquettes calcaires sous herbe sèche, pinède"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 4575,
+    "pk_fin_m": 4625,
+    "pk_releve": [
+     4600
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.0,
+     0.0
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 44,
+     "eboulis_h_max_m": 1.2
+    },
+    "longueur_m": 50,
+    "releve": "PK 4600 : sous-bois clair d'herbe sous chênes et pins"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 4775,
+    "pk_fin_m": 4875,
+    "pk_releve": [
+     4800,
+     4850
+    ],
+    "confiance": 0.7,
+    "hauteur_reelle_m": [
+     0.3,
+     0.5
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 86,
+     "eboulis_h_max_m": 1.5
+    },
+    "longueur_m": 100,
+    "releve": "PK 4800 : bordure de pierres calcaires posées (0,3 m), sous-bois d'herbe sous pins et chênes; PK 4850 : talus de terre rouge 0,5 à 1 m avec quelques blocs, herbe et pins dessus"
+   },
+   {
+    "genre": "roche_a_ajouter_sur_rocaille",
+    "cote": "gauche",
+    "pk_debut_m": 5625,
+    "pk_fin_m": 5675,
+    "pk_releve": [
+     5650
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     1.0,
+     1.0
+    ],
+    "jeu": {
+     "lite_m": 3,
+     "lite_h_max_m": 2.5,
+     "eboulis_m": 26,
+     "eboulis_h_max_m": 0.8
+    },
+    "longueur_m": 50,
+    "releve": "PK 5650 : talus de rocaille et bancs calcaires blancs 0,5 à 1,5 m sous garrigue et pins"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 6125,
+    "pk_fin_m": 6225,
+    "pk_releve": [
+     6150,
+     6200
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     0.4,
+     0.5
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 62,
+     "eboulis_h_max_m": 1.0
+    },
+    "longueur_m": 100,
+    "releve": "PK 6150 : talus bas (0,4 à 0,8 m) de plaquettes et cailloux calcaires sous herbe et garrigue; PK 6200 : talus bas de plaquettes calcaires sous herbe, chênes"
+   },
+   {
+    "genre": "rocaille_sur_talus_vegetalise",
+    "cote": "gauche",
+    "pk_debut_m": 6425,
+    "pk_fin_m": 6475,
+    "pk_releve": [
+     6450
+    ],
+    "confiance": 0.8,
+    "hauteur_reelle_m": [
+     0.3,
+     0.3
+    ],
+    "jeu": {
+     "lite_m": 0,
+     "lite_h_max_m": 0.0,
+     "eboulis_m": 25,
+     "eboulis_h_max_m": 0.8
+    },
+    "longueur_m": 50,
+    "releve": "PK 6450 : talus bas de cailloux et terre sous herbe"
+   }
+  ]
+ }
+}

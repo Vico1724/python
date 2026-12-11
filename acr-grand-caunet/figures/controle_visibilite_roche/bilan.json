@@ -1,21 +1,36 @@
 {
- "2120.0": {
-  "pixels_roche": 17422,
+ "350.0": {
+  "pixels_roche": 12993,
   "pixels_envers": 0,
   "part_envers": 0.0
  },
- "3110.0": {
-  "pixels_roche": 17053,
+ "700.0": {
+  "pixels_roche": 20387,
   "pixels_envers": 0,
   "part_envers": 0.0
  },
- "4075.0": {
-  "pixels_roche": 3569,
+ "1900.0": {
+  "pixels_roche": 4042,
+  "pixels_envers": 2,
+  "part_envers": 0.0005
+ },
+ "2150.0": {
+  "pixels_roche": 21791,
   "pixels_envers": 0,
   "part_envers": 0.0
  },
- "5575.0": {
-  "pixels_roche": 12014,
+ "2400.0": {
+  "pixels_roche": 20573,
+  "pixels_envers": 0,
+  "part_envers": 0.0
+ },
+ "2800.0": {
+  "pixels_roche": 19239,
+  "pixels_envers": 0,
+  "part_envers": 0.0
+ },
+ "5600.0": {
+  "pixels_roche": 25705,
   "pixels_envers": 0,
   "part_envers": 0.0
  }

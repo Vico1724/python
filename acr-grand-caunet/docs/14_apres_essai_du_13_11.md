@@ -652,3 +652,283 @@ Rien ne touche la physique : ni 08, ni 09, ni 11, ni `export/stage_ir`. La ligne
   - `DETAILS["epingles"]["actif"]` à True ;
   - retirer l'appel de `cailloutis_du_bord` dans `main` ;
   - pour 15b, les blocs sont commentés « 11/12/2026 ».
+
+## 23. Bord de l'enrobé en relief, méthode de Munster (11/12/2026)
+
+**Constat du directeur** (essai du 11/12/2026). La chaussée est au ras des accotements, « une photo collée sur le sol ». Il demande :
+- un bord d'asphalte net, avec une petite marche entre la chaussée et l'accotement ;
+- l'épaisseur de l'enrobé visible sur la tranche ;
+- un bord qui s'effrite par endroits ;
+- une transition crédible vers l'herbe ou la terre.
+
+Consigne : « comparer avec Munster et Street View, et prendre la méthode de Munster ». **Décor seul** : la route physique, son adhérence et sa collision ne changent pas (08, 09, 11, `export/stage_ir`, `pc/scripts` non touchés).
+
+**Relevé dans le jeu** (`acr-ref`, build 26756580, lecture seule, sorties dans le dossier de travail). Ont été vidés, sommet par sommet, `SM_AlsaceS2MunsterTrack0402_Road_0`, `SM_AlsaceS2MunsterTrack0604_Road_0` et `SM_BolleneTrack0115_Road_0` (positions, 5 jeux d'UV, couleurs, sections), ainsi que les variantes de bord :
+
+| | Munster 0402 | Munster 0604 | Bollène 0115 |
+|---|---|---|---|
+| Section `Asphalt` (matière de chaussée) | ± 1,95 m | ± 1,67 m | ± 2,18 m (bombée, - 4 cm aux bords) |
+| Bande intérieure (`...Asphalt1SideFirstChildInner`) | 1,95 → 2,29 m, au niveau de la chaussée, dévers prolongé (- 0,7 cm) | 1,67 → 2,06 m | 2,18 → 2,50 m (- 1 cm) |
+| Tranche (fin de la bande intérieure) | chute de 3,3 cm sur 5 cm | 1 à 4 cm | 2,5 à 3,5 cm sur 3 à 6 cm |
+| Bande extérieure (`...SideFirstChildOuter`, masques de terrain de la cellule) | jusqu'à ~4 m, rejoint le terrain, jupe de 13 à 25 cm | idem | jusqu'à ~4 m (`MI_BolleneAsphaltRoadside10xx`) |
+| UV0 des bandes de bord | U = distance au bord de l'asphalte / 2,0 m (0 au bord, 0,17 en haut de la tranche, 0,19 à 0,20 à son pied, 1 au bout) ; V = PK / 3,9 m | idem | idem |
+| Couleur de sommet | A de 0 à 255 (255 au bout) | 0 | ≈ 0 |
+
+Il y a donc une vraie marche de 1 à 4 cm, portée par la géométrie de la route, à 30 à 40 cm du bord de la matière de chaussée.
+
+`MI_BolleneAsphalt1SideFirstChildInner` (parent `MI_BolleneAsphalt1`, celui de notre enrobé) règle notamment :
+- `IsTrim` et `UseTrimMasks` vrais ;
+- le masque `T_AlsaceAsphalt1FlatGravel1_TRIM`. Son canal R est l'asphalte : plein jusqu'à U' ≈ 0,19, puis des dents irrégulières (écart type de 21 px sur 512). Son canal G est une transition douce de 0,15 à 0,45. B et A portent le relief du bord rongé ;
+- la terre `T_Soil_Dirt_B/_N/_L` ;
+- `TrimMaskUV` (1 ; 0,3 ; 0,05), à Munster (0,65 ; 0,2 ; 0,1), et `TrimExtTiling` 3.
+
+Le bord effrité de Munster vient donc de ce masque, posé sur une bande à UV « distance au bord ».
+
+**Méthode retenue** (`scripts/16_paquet_unreal.py`, bloc `BORD_RELIEF`, juste avant la roche des talus) :
+- **Liseré d'enrobé** (`lisere_d_enrobe`) : 38 maillages `SM_GrandCaunetRoadEdge_kk` (un par tronçon de 200 m, famille `route`). Ils sont collés exactement au bord de l'enrobé visible (mêmes points que `chaussee_precise.csv`). La bande prolonge le dévers sur 7 à 16 cm (`plateau_m`, ondes de 9 et 31 m), 3 mm plus bas, puis descend en tranche verticale. Une jupe s'enfonce de 6 cm sous le terrain abaissé (`jupe_m`). Les UV0 sont celles de Bollène, U = `u0` + distance / 2,0 m avec `u0` = 0,09 : les dents du masque tombent ainsi à 5 à 15 cm du bord physique, et non 28 cm plus loin comme à Munster. V = PK / 3,9 m, couleur de sommet nulle.
+- **Matière** `MI_GC_BordEnrobe` : parent `MI_BolleneAsphalt1SideFirstChildInner`, avec la teinte et le contraste de `MI_GC_Enrobe` (`Base_Tint` 3,35 ; 3,2 ; 2,95, `ColorContrastMacro` 0,4) pour que l'asphalte du liseré soit celui de la chaussée.
+- **Marche et terrain visible abaissé** (`BordRelief.abaissement`, appliqué par `terrain_jeu` et par `Sol`, donc aussi à tout ce qui est posé sur le sol) :
+  - la marche fait de 4,5 à 7 cm (`marche_m`, ondes de 18 et 55 m) ;
+  - on ne creuse que ce qui dépasse le plan « dévers prolongé moins la marche » ;
+  - l'abaissement est plein jusqu'à 0,45 m, puis ramené à 0 à 2,0 m (`fondu_m`) ;
+  - il ne dépasse jamais 8 cm (`abaissement_max_m`), ni la marche + 1,5 cm.
+- **Rang de sommets à 24 cm du bord** (`BordRelief.affiner`, `coupe_m`). Le terrain de 08 n'a aucun sommet entre le bord et 0,5 à 1,5 m. Chaque arête qui part du bord est donc coupée à 24 cm, sans changer la surface. Sans ce rang, la marche fondait sur les talus qui montent : la médiane est passée de 4,3 à 4,2 cm, mais la part entre 4 et 7 cm de 35 à 49 %.
+- **Genre de bord** d'après le relevé Street View (`data/reference/releve_bords_sv.json`, tous les 50 m), et à défaut d'après l'herbe verte de 15b :
+
+  | Genre | Marche | Plateau | Brèche (marche × 0,45, plateau × 0,35, sur 1,5 à 4 m) |
+  |---|---|---|---|
+  | `net` | × 1 | × 1 | une tous les 150 m |
+  | `effrite` | × 0,9 | × 0,8 | tous les 30 m |
+  | `gravier` | × 0,85 | × 0,7 | tous les 60 m |
+  | `herbe_qui_mord` | × 0,7 | × 0,6 | tous les 80 m |
+
+- **Pas de marche** :
+  - au pied d'un mur ou d'un parapet à 0,6 m du bord au plus (`ouvrages_parapets.json`), avec des rampes de 1,5 m ;
+  - sur les surfaces revêtues annexes, dans la zone de départ et au parc, avec un fondu de 1,5 m ;
+  - sur un pont ou au-dessus d'un vide (terrain à plus de 0,5 m sous le liseré).
+
+  Devant un mur plus éloigné, l'abaissement s'arrête 15 cm avant son pied. Les glissières descendent avec le sol.
+- **Transition** :
+  - le liseré de pierraille des masques de terrain passe de (0,02 ; 0,40) à (0,10 ; 0,60) m (`SOL_LISERE_M`). Au pied de la tranche, il y a donc une bande de gravier et de terre, puis l'herbe ;
+  - le cailloutis commence à 0,22 m au lieu de 0,12 m (`CAILLOUTIS["debut_m"]`, exclusion de 0,20 m autour de l'enrobé) ;
+  - les décalques de gravier à cheval sur le bord (§ 22) se projettent aussi sur le liseré ;
+  - là où l'herbe mord, environ 6 000 touffes `SM_GreengrassLong02` (échelle 0,45 à 0,8) sont posées 6 à 20 cm au-delà du pied de la tranche, couchées de 14 à 30° vers la chaussée (`herbes_penchees`, `instances/herbes_penchees/`).
+- **Non repris** : la bande extérieure de Munster. Notre terrain porte déjà la pierraille puis l'herbe dans ses masques ; une bande posée dessus scintillerait.
+
+**Pourquoi pas l'ancienne bande** (`--bord-enrobe`, désactivée le 13/11) : elle mordait sur l'enrobé, de 3 à 42 cm, avec une largeur qui changeait tous les 25 cm, ce qui donnait un bord en zigzag. Ici le bord physique reste une ligne exacte. Seules la marche et la largeur du liseré varient, lentement ; les dents viennent du masque du jeu.
+
+**Contrôle** (`scripts/outils/controle_bord_enrobe.py [paquet]`, sur un paquet complet du 11/12/2026 et ses maillages de terrain `SM_GrandCaunetSol_*`, coupes tous les 25 m, des deux côtés, sortie `figures/bord_relief/`) :
+- 604 coupes, dont 567 avec liseré ;
+- marche (bord de l'enrobé moins terrain visible, 5 cm après le pied de la tranche) : médiane 4,2 cm, 10e centile - 0,3 cm, 90e centile 6,2 cm ; 49 % entre 4 et 7 cm ;
+- les 63 marches négatives sont toutes sur des talus qui montent dès le bord : le terrain d'origine y est déjà plus de 2 cm au-dessus de la chaussée, et 8 cm d'abaissement ne suffisent pas. Le liseré entre alors dans le talus, comme une route contre un fossé ;
+- terrain au-dessus du liseré : 8 coupes, toutes sur ces talus (jusqu'à 10 cm, liseré caché, pas de scintillement) ;
+- jour sous la tranche : 36 pieds de jupe sur 113 748 (à-pics au pied de la tranche) ;
+- abaissement : au plus 8,0 cm (99e centile 7,6 cm). Il reste au plus 0,96 cm à 2,5 m du bord, par interpolation du maillage à 1 m.
+
+**À juger en jeu** :
+- **Les dents du masque.** La formule exacte de `TrimMaskUV` n'est pas relue : le bord rongé peut tomber trop près ou trop loin. On règle `BORD_RELIEF["uv"]["u0"]`.
+- **Le débord.** L'asphalte visible déborde de 7 à 16 cm sur l'accotement physique : une roue qui y passe touche le terrain physique, au même niveau que la chaussée.
+- **Les roues flottent** au-dessus du sol visible, de 8 cm au plus près du bord, et de moins en moins jusqu'à 2 m.
+- **Les touffes penchées**, qui débordent de quelques centimètres sur l'asphalte.
+- **Le liseré dans les talus montants.**
+
+**Nouveau factice** : `MI_BolleneAsphalt1SideFirstChildInner` (parent `MI_BolleneAsphalt1`, dans `liste_factices.py`, `factices.json` régénéré). La boucle des « parents sans relevé » ne déclare plus en `Material` un parent qui est lui-même une variante du jeu de la liste.
+
+**Retour arrière** :
+- `16_paquet_unreal.py --bord-relief 0` : ni liseré, ni abaissement, ni touffes. Il faut alors remettre `SOL_LISERE_M` à (0,02 ; 0,40) et `CAILLOUTIS["debut_m"]` à 0,12, indiqués en commentaire ;
+- l'entrée `MI_GC_BordEnrobe` de `matieres_du_jeu.json` et celle du factice peuvent rester sans effet.
+
+## 24. Sols des abords : teintes, matières, transitions et tapis de garrigue (11/12/2026)
+
+**Demande.** Captures du 11/12/2026 (k3, k5, k6) : talus et bas-côtés en terre grise uniforme semée de blocs. Street View (k7 à k9) y montre de la garrigue, de l'herbe sèche, de la litière de feuilles et d'aiguilles, de la terre, des cailloux, de la mousse, la roche affleurant par bancs. Consigne du directeur : « Ajoute de la variation de teinte, de la matière et des transitions (terre, cailloux, herbe sèche, mousse), d'après la réalité. »
+
+Rien ne touche la physique : ni 08, ni 09, ni 11, ni `export/stage_ir`, ni `pc/scripts`. Toutes les plantes ajoutées sont sans collision.
+
+**Où sont les captures.** La barre de progression (`19b_calage_barre.py` : PK = 31,5 + 6 696,4 × part remplie) place k3 au PK 743, k5 au PK 1 917 et k6 au PK 2 378. C'est cohérent avec le tracé : la ligne droite de 200 m après le PK 2 346, et les droites 3 et 4 des PK 1 887 à 1 975.
+
+**Diagnostic** (mesuré sur 15 m de part et d'autre, PK 0 à la fin, et sur les trois lieux) :
+- **Les talus gris uniformes sont les talus « éboulis »** de `parois_rocheuses.json`, relevés sur la reconnaissance. Ils couvrent 1,2 km de bord gauche entre les PK 516 et 2 467.
+  - `15b` y remplaçait 80 % du sol par un mélange fixe : 45 % de terre, 20 % de cailloux, le reste en fond pierreux. Le mélange était le même partout, quoi que disent le LiDAR et l'infrarouge. Au PK 2 378, il y a pourtant 11 m de couvert de pins au-dessus du talus.
+  - `pierraille_des_talus` y semait 1,8 pierre par m², de 14 à 90 cm : les blocs.
+  - Les herbes y étaient rares : leur poids sur la terre (0,25) et les cailloux (0,10) était faible, et elles étaient raréfiées dès 28°.
+  - Résultat : 70 à 82 % de matière minérale entre 0,5 et 8 m (k3 et k6 à gauche) ; 43 à 69 % de sol nu sans touffe.
+- **Le relevé Street View** (`releve_bords_sv.json`, « ecarts ») classe 1 000 m de ces talus en « talus de terre bas sous herbe et garrigue » et 1 000 m en bancs de roche continus. Les tronçons rocheux reviennent à l'autre chantier (parois). Les k5 et k6 sont sur des tronçons rocheux.
+- **Pas de garrigue entre 9 et 135 m.** Le Grand Caunet n'avait pas le tapis de La Sainte Baume :
+  - entre le sous-bois du bord (jusqu'à 9 m) et la garrigue Willow (de 135 à 380 m), il n'y avait que les arbustes relevés par le script 10 et le fourré des taillis de plus de 2 m ;
+  - le LiDAR voit pourtant 0,3 à 2 m de végétation sur une bonne part des abords.
+- **Matières en fondus uniformes.** Partout, `15b` donnait des parts douces (30 % de ceci, 30 % de cela), que le terrain du jeu rend comme une seule matière moyenne.
+  - Les couches 7 à 9 du maître (`EnableMaterial7` à 9) sont éteintes dans le parent de Bollène. Il n'y a donc ni mousse, ni 7e matière sans nouvelle permutation : la mousse prend l'herbe rase verte (couche 3).
+  - `PerlinNoise` est éteint ; les `TextureVariation` sont allumés. La variation à grande échelle passe donc par la carte de couleur (`OverlayOverBaseColor`).
+- **Carte de couleur** : depuis le § 22, elle est un aplat adouci jusqu'à 6 m du bord (écart de clarté de 3 à 5 sur 255 aux trois lieux).
+
+**Ce qui change.**
+
+*`15b_sols_du_jeu.py`* :
+- **`TALUS_ROCAILLE`** : sur les talus « éboulis », 60 % du sol (au lieu de 80) prend un mélange qui suit les données, par plaques :
+  - cailloux (roche) là où le masque de roche nue la voit et par bancs (bruit de 2 et 25 m) ;
+  - terre par plaques de 3 m ;
+  - herbe sèche selon la garrigue relevée ;
+  - litière selon le couvert des arbres ;
+  - mousse au nord.
+- **Talus végétalisés selon Street View** : plus de rocaille du tout sur ces talus (`regles_arbres.talus_vegetalises`, nouvelle fonction, lue aussi par 16).
+- **`SV_BORDS`, `calage_street_view`** : sur les 5 premiers mètres (fondu jusqu'à 8 m), les parts calculées sont tirées vers les parts relevées par Street View, par 50 m et par côté. Le poids est de 0,6 × la confiance du relevé. Correspondances : herbe verte et mousse → herbe rase, litière → aiguilles, roche → cailloux, gravier → fond. 296 bandes lues, PK 0 à 7 350.
+- **`MOUSSE`** : herbe rase verte sur les versants tournés au nord (6 à 20°), plus sous le couvert, jamais sur la roche nue ni en pente raide. Part moyenne de 0,13 au plus.
+- **`TACHES`, `taches`** : chaque matière est renforcée ou affaiblie par un bruit qui lui est propre, à 1,5, 4 et 10 m (gamma 1,7). Les parts sont ensuite ramenées à leur moyenne d'origine sur une dizaine de mètres (`moyenne_px`).
+  - Résultat : des plaques de litière, d'herbe, de terre et de cailloux qui se relaient, au lieu d'un mélange uniforme. Mêmes parts en moyenne (vérifié : moins d'un point d'écart sur un carré de 200 m).
+  - Les taches sont pleines jusqu'à 40 m de la chaussée et effacées à 80 m. Elles sont absentes du liseré et à demi-force sur la bande d'herbe.
+- **`CARTE_TEINTES`** : jusqu'à 14 m du bord (effacé à 30 m), la carte de couleur prend 38 % de la couleur des matières, à la clarté locale de la carte. Palette tirée de Street View : litière rousse, herbe paille, terre ocre, calcaire crème, mousse olive. S'y ajoute un bruit de clarté (±10 %, 8 et 30 m) et de chaleur (±5 %, 20 m).
+
+*`16_paquet_unreal.py`* (régions herbes et tapis seulement) :
+- **`TAPIS_BORD`, `tapis_du_bord`** : portage du tapis de La Sainte Baume (`TAPIS`, `tapis_vegetal`), ramené aux abords.
+  - Arbustes `SM_Boxthorn01`, `02` et `03` du jeu, déjà livrés : vert sombre, pour le chêne kermès et le chêne vert. Échelle uniforme : Boxthorn03, large et bas, si hauteur / largeur < 0,72.
+  - Pas de 1,7 m jusqu'à 25 m du bord, de 2,8 m jusqu'à 130 m ; touffes de 1,15 à 1,5 pas, qui se touchent.
+  - Places gardées d'après le LiDAR à 50 cm (la plus haute végétation dans 1,5 m) : 92 % sur la garrigue relevée (0,2 à 3 m), 32 % sous les arbres, 45 % sur le sol vert à l'infrarouge, 16 % sur le nu.
+  - Rien sur la roche nue ni au-delà de 52° de pente.
+  - Facteur Street View sur 12 m (effacé à 18 m) : talus de terre végétalisé × 1,5, mur × 0,4, talus rocheux et paroi : 0,25 + couverture de végétation relevée sur la roche. Talus « éboulis » végétalisés : × 1,6 au moins.
+  - Centre d'une touffe à 2,2 m du bord au moins, et son bord à 0,8 m. Les feuillages Boxthorn s'effacent entre 6 et 2 m de la caméra : plus près, ils clignoteraient au passage. La bande de 0,5 à 2 m reste à l'herbe.
+  - Hors des aires, des annexes revêtues, des constructions de la zone de départ et du bâti (`hors_du_bati`).
+  - Sans collision ni ombre. Effacés entre 260 et 340 m (près) ou entre 420 et 520 m (loin).
+  - Un groupe par maillage, par kilomètre de PK et par bande (`GC_TapisK<n>Pres_` / `Loin_`), pour que le moteur écarte les composants hors du champ.
+- **`hors_talus_vegetalises`** : une ligne dans `pierraille_des_talus`. Sur les talus végétalisés selon Street View, une pierre de rocaille sur huit seulement reste (« quelques pierres au pied »).
+- **`HERBES`** :
+  - bande de 18 m (14 avant) ;
+  - portée de 6 m (4,5 avant) ;
+  - 66 candidats par mètre (44 avant) ;
+  - pentes raréfiées de 32 à 52°, une sur deux gardée au-delà (28 à 48° et une sur trois avant) ;
+  - poids 0,45 sur la terre et 0,40 sur le fond (0,25 et 0,30 avant) ;
+  - bonus de 0,35 sur les talus végétalisés selon Street View.
+
+**Résultat** (15b en 270 s ; 16 en 11 min environ, sans erreur ; `paquet_unreal/manifeste.json` du 11/12/2026) :
+
+| 15 m de part et d'autre, toute la spéciale | Avant | Après |
+|---|---|---|
+| Couvert par des touffes ou des arbustes (part du sol) | 42 % | 61 % |
+| Sol nu (plus de 50 % de matière minérale, sans touffe) | 6,6 % | 9,4 % |
+| Matière minérale (fond, terre, cailloux) | 27 % | 30 % |
+| Herbe sèche / litière / herbe rase | 25 / 30 / 18 % | 26 / 26 / 18 % |
+
+| Lieu, côté gauche, 0,5-3 m / 3-8 m | Sol nu avant | Sol nu après | Couvert avant | Couvert après |
+|---|---|---|---|---|
+| k3, PK 743 | 21 % / 4 % | 3 % / 8 % | 76 % / 49 % | 93 % / 77 % |
+| k5, PK 1 917 (talus rocheux selon Street View) | 44 % / 20 % | 33 % / 25 % | 53 % / 41 % | 64 % / 57 % |
+| k6, PK 2 378 (talus rocheux selon Street View) | 43 % / 69 % | 20 % / 21 % | 57 % / 31 % | 76 % / 54 % |
+
+Le sol nu augmente un peu sur l'ensemble, pour deux raisons :
+- le relevé Street View donne plus de terre et de cailloux près du bord que l'ancien calcul (terre de 5 à 7 %, cailloux de 3 à 5 % sur 15 m), en particulier sur les tronçons rocheux ;
+- les taches font des plaques minérales franches au lieu d'un fondu, et l'indicateur compte un point comme nu au-delà de 50 % de minéral.
+
+Sur les talus gris des captures, en revanche, le sol nu baisse nettement.
+
+| Groupes d'instances | Avant | Après |
+|---|---|---|
+| Herbes (touffes et pierres) | 155 626 | 246 558 |
+| Tapis des abords, à moins de 25 m / au-delà (nouveau) | 0 | 50 264 / 91 955 |
+| Rocaille | 10 590 | 516 (dont 2 009 retirées ici ; les autres par le chantier des parois) |
+| Instances au total | 601 132 | 839 971 |
+
+Figures : `figures/sols_abords/dessus_k3_avant_apres.jpg`, `dessus_k5_…`, `dessus_k6_…` (vue de dessus de 110 m : matières, carte de couleur et instances), `vue_oblique_avant_apres.jpg` (vue schématique depuis la voiture, aux trois lieux). Ce ne sont pas des rendus du jeu.
+
+**Ce qu'il faut savoir.**
+- **Aucun nouveau factice** : Boxthorn01 à 03 sont déjà livrés (arbres, arbustes).
+- **Coût de rendu** :
+  - 142 000 Boxthorn de plus, sans ombre. Dans les 90 m autour de la voiture, environ 1 500 touffes gardent la pleine géométrie (environ 3 200 triangles chacune, distances des niveaux de détail doublées en Ultra).
+  - Le Grand Caunet n'a ni les feuillages « _Proche » ni le réglage `InstanceLODDistanceScale` de La Sainte Baume (DECISIONS 68 et 70). Si la fluidité baisse, régler `TAPIS_BORD["bandes"]` (pas de 1,7 à 2,2 m près de la route), ou porter ces deux réglages.
+- **Garrigue Willow** (73 000 au-delà de 135 m, et 97 000 arbustes du script 10) : non touchée. À La Sainte Baume, ces panneaux sortaient presque noirs de loin (DECISIONS 58). À regarder en jeu.
+- **À voir en jeu** :
+  - la mousse (herbe rase verte) au nord : ne doit pas faire gazon ;
+  - la teinte de la carte près du bord : la palette est multipliée par les matières du jeu (`OverlayOverBaseColor`) ;
+  - le clignotement éventuel des touffes à 2,2-3 m du bord (`CameraFadeEnable`).
+- **Retour arrière** :
+  - 16 : retirer l'appel de `tapis_du_bord` dans `main` et la ligne `hors_talus_vegetalises` de `pierraille_des_talus` ; remettre `HERBES` (valeurs d'avant en commentaire) et le poids `w` (0,25 et 0,30) ;
+  - 15b : pour l'ancien mélange des talus, `TALUS_ROCAILLE["remplace"]` à 0,8 avec 45 % de terre et 20 % de cailloux fixes (bloc commenté « 11/12/2026 ») ; `TACHES["gamma"]` à 0 ; `CARTE_TEINTES["part"]` à 0 ; `SV_BORDS["poids"]` à 0 pour couper le calage Street View.
+
+## 25. Parois rocheuses refaites en faces continues, d'après Street View (11/12/2026)
+
+**Constat** (essai du 11/12/2026, captures k1 à k9 ; relevé `data/reference/releve_bords_sv.json`) : le directeur écrit « beaucoup de parois ne ressemblent pas à de la vraie roche. On voit des morceaux de roche ou des petits cailloux çà et là. Ailleurs, ce sont des blocs rocheux entiers, avec de la végétation dessus, mais qui restent des blocs ». Les vraies parois sont des tranchées et des talus de calcaire fracturé continus, au ras de l'enrobé, avec la garrigue dessus et dans les fissures. Le relevé chiffre l'écart :
+- 1 000 m de vraie roche rendus en rocaille ;
+- 350 m de vraie roche sans rien dans le jeu ;
+- PK 2 150 gauche : 4 m de roche dans la réalité.
+
+**Causes** dans la nappe du § 21 :
+1. La présence était découpée par plaques (`lacunes`) et nulle là où le terrain monte de moins de 24°. On voyait donc de l'herbe entre les bancs.
+2. La roche était drapée sur le talus du MNT et avancée de 35 cm. Son pied partait là où le talus commence, d'où un gradin de bancs au-dessus d'une bande d'herbe.
+3. Le dessus des bancs était drapé jusqu'au talus, ce qui donnait de gros blocs plats posés sur la pente.
+
+**Liste des parois** : `scripts/outils/parois_street_view.py` réécrit `data/reference/parois_rocheuses.json` (sauvegarde : `parois_rocheuses.avant_street_view_20261211.json`). Il travaille à partir de la sauvegarde, il peut donc être relancé.
+- **Ajouts et fusions** : 20 faces continues, une par tronçon de roche vu sur les planches `figures/bords_sv/` (même format, plus `source` "street_view_2026_12_11", `profil_hauteur_m` le long du PK, `teinte` gris ou craie, `continue`, `releve_street_view`). 19 parois maillées et 40 éboulis qu'elles recouvraient y sont fondus. Bilan : 86 → 44 entrées ; parois maillées 25 / 772 m → 24 / 2 550 m (26 maillages après découpe) ; éboulis 1 843 → 622 m.
+- **Corrections** : PK 4 425 abaissée à 0,4-0,7 m (bas talus de plaquettes). L'éboulis 2 750 sur le pont 2 761-2 778 est retiré.
+- **Non retirées** : 575-625 (contre-jour, roche bien présente) et 1 625-1 675 (pont et chênes ; 1 605-1 634 confirmée au PK 1 600).
+
+**Modélisation** (`16_paquet_unreal.py`, `ROCHE_CONTINUE`, mode actif pour toutes les parois maillées) :
+- **Front de taille.** Il part du pied du talus (avancé de 0,2 à 0,55 m, jamais à moins de 0,42 m du bord de chaussée ; toute la nappe reste à ≥ 0,30 m) et monte jusqu'à la hauteur relevée. Son angle rejoint le talus avec au plus 0,45 m de dessus plat. La roche est le plus haut du front et du terrain + 7 cm : une seule face, du fossé jusqu'au haut du talus. Elle n'est jamais plus haute que ce que le talus atteint dans les 9 m.
+- **Pas de lacune.** Seuls les bouts (biseau de 7 m) et la crête s'effacent.
+- **Crête irrégulière.** Elle descend par blocs de longueur inégale (jusqu'à 42 % de la hauteur). Le dessus du dernier banc va jusqu'au talus puis s'y enfouit : plus d'arête de dalle droite.
+- **Bancs.** Épaisseurs tirées en puissance (surtout fins, un banc sur sept 2,3 fois plus épais), avec un pendage borné à ±25 cm. L'ancien pendage linéaire décalait les bancs de ±2 m sur une face de 200 m, et la roche passait sous terre.
+- **Accrochage à la face.** Chaque banc a son arête sur la face et son pied avancé du recul de son front, plus raide que la face. Les blocs ne font que saillir (vers la route), ils ne reculent plus dans le talus. Avant, les rangs s'empilaient en dérivant jusqu'à 0,7 m dans le talus.
+- **Découpe des faces.** Une face est coupée autour des ponts, des murs et des aires du même côté. Les morceaux portent le suffixe `b`.
+- **Pied enterré.** Les triangles entièrement à plus de 10 cm sous le terrain (bancs enterrés du pied) sont retirés. Le pied descend à 0,45 m sous le bord (`enfoui_m`), sous l'abaissement du bord du § 23.
+- **Craie** (PK 2 278-2 472 et 2 658-3 027 gauche, 3 036-3 186 droite) : bancs plus épais, front de 52 à 72°, nouvelle matière `MI_GC_Roche_craie`. Même parent que `MI_GC_Roche`, plus claire (2,8), plus crème, moins de terre sur les dessus ; déclarée dans `matieres_du_jeu.json`.
+- Pas de 12,5 cm, orientation unique de la nappe et dépliage par face inchangés.
+
+**Rocaille** : `pierraille_des_talus` ne sème plus de pierres dans les emprises des faces (+0,2 m). Au pied des faces, elle n'en garde que 20 % (blocs tombés, `ROCAILLE["pied_garde"]`).
+
+**Végétation de la roche** (`VEG_ROCHE`, `vegetation_des_parois`, groupes `GC_VegRoche_*`, sans collision) :
+- **Densité** : selon `vegetation_sur_roche` du relevé (point le plus proche, même côté, ±25 m).
+- **Crête** : buissons Willow de 0,45 à 1,25 m et herbes sèches, juste derrière la crête. Du Boxthorn seulement à plus de 3,5 m du bord (son fondu à la caméra).
+- **Replats d'au moins 10 cm** : touffes d'herbes sèches (DryGrass05/06, WildGrass03, GreenGrassLong02 ; ni Ribwort ni WildGrass01).
+
+**Emprises** : `data/processed/emprises_parois.geojson` (Lambert 93, du pied à 0,6 m derrière la crête), et `hors_des_parois(xy, marge_m)` dans 16. Le tapis végétal et les herbes des talus doivent s'en servir pour ne rien poser dans les faces.
+
+**Résultat** (étape 16 sans erreur ; `controle_roche.py` ; `controle_visibilite_roche.py` et `21_apercu_conducteur.py` aux PK 350, 700, 1 900, 2 150, 2 400, 2 800 et 5 600, mis à côté des planches Street View) :
+
+| | Avant | Après |
+|---|---|---|
+| Parois du bord de route | 25 maillages, 759 m, 519 246 triangles | 26 maillages (24 faces), 2 510 m, 1 176 964 triangles |
+| Étirement de texture | médiane 1,05, p95 1,33 | médiane 1,03, p95 1,29, 0 % au-delà de 2 |
+| Normales contre le sens / pixels vus par l'envers | 0 / 0 % | 0 / 0 à 0,05 % |
+| Sommets visibles enterrés de plus de 10 cm dans la face | — | 0 à 3,6 % par face |
+| Premier rang hors sol (pied) | — | 4 cm au-dessus du terrain en médiane, 15 cm au p95 |
+| Rocaille | — | 1 612 pierres retirées des faces, 559 du pied (20 % gardées), 516 restent sur 44 talus |
+| Végétation de la roche | aucune | 1 068 Willow, 171 Boxthorn, 5 377 touffes |
+| Emprises des faces | — | 26 polygones, 7 293 m² |
+
+Relevé contre bâti, par face (bandes du relevé de ±25 m : « roche sur » est approché) :
+
+| Face (PK, côté) | Teinte | Relevé : roche sur | Relevé : hauteur moy. / max | Bâti : vu sur | Bâti : hauteur méd. / max | Pied (m du bord) | Angle |
+|---|---|---|---|---|---|---|---|
+| 3036-3186 droite | craie | 120 m | 1.7 / 2.0 m | 156 m | 1.6 / 3.4 m | 2.3 | 38° |
+| 278-416 gauche | gris | 115 m | 1.5 / 2.2 m | 144 m | 1.2 / 2.1 m | 0.4 | 40° |
+| 478-533 gauche | gris | 40 m | 0.9 / 1.5 m | 65 m | 1.1 / 1.8 m | 3.5 | 31° |
+| 588-772 gauche | gris | 120 m | 1.3 / 2.0 m | 193 m | 1.2 / 2.5 m | 0.4 | 41° |
+| 812-926 gauche | gris | 85 m | 0.7 / 1.0 m | 123 m | 0.8 / 1.2 m | 0.4 | 46° |
+| 966-1197 gauche | gris | 205 m | 1.1 / 1.5 m | 236 m | 1.1 / 1.8 m | 0.4 | 49° |
+| 1318-1338 gauche | gris | 25 m | 0.5 / 0.5 m | 30 m | 1.0 / 1.3 m | 0.4 | 45° |
+| 1575-1646 gauche | gris | 65 m | 0.9 / 1.2 m | 75 m | 0.9 / 1.6 m | 0.4 | 47° |
+| 1663-1772 gauche | gris | 65 m | 0.9 / 1.0 m | 107 m | 0.8 / 1.3 m | 0.4 | 38° |
+| 1810-1869 gauche | gris | 55 m | 0.8 / 1.2 m | 64 m | 0.9 / 1.3 m | 0.4 | 52° |
+| 1885-1916 gauche | gris | 45 m | 1.0 / 1.0 m | 30 m | 0.8 / 1.2 m | 0.4 | 45° |
+| 1934-1982 gauche | gris | 65 m | 1.4 / 1.5 m | 48 m | 0.8 / 1.3 m | 0.7 | 24° |
+| 1996-2193 gauche | gris | 175 m | 1.7 / 4.0 m | 197 m | 1.5 / 4.1 m | 0.4 | 52° |
+| 2278-2472 gauche | craie | 165 m | 2.4 / 3.0 m | 204 m | 2.1 / 3.6 m | 0.4 | 43° |
+| 2658-2706 gauche | craie | 70 m | 1.2 / 1.2 m | 46 m | 0.8 / 1.2 m | 3.0 | 24° |
+| 2710-2758 gauche | craie | 90 m | 2.1 / 3.0 m | 49 m | 1.4 / 2.9 m | 1.2 | 47° |
+| 2779-2998 gauche | craie | 200 m | 1.6 / 2.5 m | 218 m | 1.4 / 3.6 m | 2.0 | 43° |
+| 3010-3027 gauche | craie | 50 m | 1.0 / 1.0 m | 21 m | 0.8 / 2.1 m | 1.2 | 43° |
+| 3477-3524 gauche | gris | 35 m | 1.5 / 1.5 m | 51 m | 1.2 / 2.0 m | 1.0 | 51° |
+| 3725-3753 gauche | gris | 55 m | 1.1 / 2.0 m | 38 m | 1.1 / 1.6 m | 0.4 | 61° |
+| 3822-4064 gauche | gris | 230 m | 1.1 / 1.3 m | 247 m | 1.0 / 1.8 m | 0.4 | 54° |
+| 4082-4102 gauche | gris | 50 m | 1.5 / 1.5 m | 26 m | 1.3 / 1.9 m | 1.4 | 24° |
+| 4112-4180 gauche | gris | 95 m | 1.2 / 1.5 m | 77 m | 0.8 / 1.2 m | 0.4 | 42° |
+| 4272-4334 gauche | gris | 60 m | 0.7 / 1.0 m | 71 m | 0.8 / 1.2 m | 0.4 | 44° |
+| 4425-4446 gauche | gris | 10 m | 0.4 / 0.4 m | 30 m | 0.6 / 1.4 m | 0.4 | 62° |
+| 5584-5672 gauche | gris | 75 m | 2.2 / 3.5 m | 92 m | 1.8 / 3.6 m | 0.5 | 51° |
+
+**À juger en jeu** :
+- la teinte de la craie ;
+- la densité des buissons sur la crête ;
+- les faces dont le pied reste loin du bord parce que le terrain du jeu y a un fossé ou un replat (PK 478-533 à 3,5 m, 2 658-2 706 à 3 m, 2 779-2 998 à 2 m, 3 036-3 186 droite à 2,3 m) ;
+- les faces encore inclinées à 40-50° là où le talus du MNT est doux.
+
+**À relancer** : `15b_sols_du_jeu.py` (les polygones d'éboulis ont rétréci), puis 16 et `chaine_decor.ps1` (le factice `MI_GC_Roche_craie` est ajouté par `liste_factices.py`).
+
+**Retour arrière** : `ROCHE_CONTINUE["actif"] = False` et `VEG_ROCHE["actif"] = False` dans 16 ; la sauvegarde de la liste des parois remise en place.

@@ -54,6 +54,13 @@ PARENTS_DU_JEU = [
                  "actifs. Parent des variantes MI_Sol_* du paquet (scripts/16_paquet_unreal.py --sol jeu), qui le "
                  "désignent elles-mêmes (\"parent_du_jeu\") et n'y règlent que leurs deux masques, la carte de couleur "
                  "et son cadrage"},
+    # après MI_BolleneAsphalt1, son parent dans le jeu (creer_factices.py crée les variantes dans l'ordre de la liste)
+    {"objet": "/Game/Environments/MonteCarloS1Bollene/AsphaltMaterial/MI_BolleneAsphalt1SideFirstChildInner",
+     "parent": "/Game/Environments/MonteCarloS1Bollene/AsphaltMaterial/MI_BolleneAsphalt1", "pour": [],
+     "pourquoi": "bande de bord intérieure de Bollène (IsTrim : asphalte rongé en dents irrégulières par le masque "
+                 "T_AlsaceAsphalt1FlatGravel1_TRIM, puis terre) : parent de MI_GC_BordEnrobe, liseré et tranche du bord "
+                 "de l'enrobé en relief (scripts/16_paquet_unreal.py, BORD_RELIEF, 11/12/2026), qui le désigne lui-même "
+                 "(\"parent_du_jeu\") et n'y règle que la teinte et le contraste de MI_GC_Enrobe"},
 ]
 # Maillages du jeu posés tels quels par le paquet (scripts/16_paquet_unreal.py, glissières). "bornes_cm" : bornes
 # réelles lues dans le jeu, données au cube factice pour que les instances ne soient pas éliminées trop tôt.
@@ -225,7 +232,8 @@ def main():
     parents = [dict(p, pour=[n for n in p["pour"] if n not in repris]) for p in PARENTS_DU_JEU] + en_plus
     # parents sans relevé : matériau factice portant les paramètres que nos variantes y règlent (ou vide)
     connus = {x["objet"] for x in liste if not x.get("a_completer")}
-    for parent in sorted({p["parent"] for p in parents} - connus):
+    # (un parent qui est lui-même une variante du jeu de cette liste, comme MI_BolleneAsphalt1, a déjà son factice)
+    for parent in sorted({p["parent"] for p in parents} - connus - {p["objet"] for p in parents}):
         liste = [x for x in liste if x["objet"] != parent]
         pm = params_maitres.get(parent, {})
         liste.append({"objet": parent, "type": "Material", "parametres_texture": sorted(pm.get("textures", [])),

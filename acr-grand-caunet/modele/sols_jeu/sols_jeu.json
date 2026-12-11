@@ -21,20 +21,20 @@
  ],
  "matiere_de_fond": "paillis (matière 1 du jeu) = 1 - somme des couches",
  "parts_moyennes": {
-  "paillis": 0.239,
-  "aiguilles_de_pin": 0.361,
-  "herbe_haute": 0.083,
-  "herbe_seche": 0.26,
-  "terre": 0.03,
-  "cailloux": 0.027
+  "paillis": 0.22,
+  "aiguilles_de_pin": 0.358,
+  "herbe_haute": 0.101,
+  "herbe_seche": 0.261,
+  "terre": 0.031,
+  "cailloux": 0.029
  },
  "couleur_1m": {
   "fichier": "couleur_1m.npy",
   "pas_m": 1.0,
   "moyenne_rvb_dans_les_photos": [
-   107.2,
-   103.1,
-   82.9
+   107.3,
+   103.0,
+   82.8
   ],
   "hors_photo": "couleur des environs adoucie sur 40 m, puis moyenne générale",
   "part_tiree_des_dalles_de_sol_de_l_etape_14": 0.413,
@@ -81,5 +81,84 @@
    "cailloux": 0.229
   }
  },
- "duree_s": 93
+ "abords_11_12_2026": {
+  "talus_eboulis_melange_moyen": {
+   "aiguilles_de_pin": 0.257,
+   "herbe_haute": 0.02,
+   "herbe_seche": 0.222,
+   "terre": 0.101,
+   "cailloux": 0.133
+  },
+  "mousse_part_moyenne": 0.0188,
+  "part_en_taches": 0.0577,
+  "releve_street_view": {
+   "lu": true,
+   "bandes_cote": 296,
+   "points_50cm": 481998,
+   "pk_couverts": [
+    0,
+    7350
+   ],
+   "parts_inconnues": []
+  },
+  "carte_teintes_part": 0.0245,
+  "ecart_de_clarte_carte_0_12m": 17.1,
+  "reglages": {
+   "talus": {
+    "remplace": 0.6,
+    "cailloux": [
+     0.14,
+     0.34
+    ],
+    "terre": [
+     0.08,
+     0.2
+    ],
+    "herbe_seche": [
+     0.18,
+     0.22
+    ],
+    "litiere": [
+     0.08,
+     0.34
+    ],
+    "mousse": 0.07
+   },
+   "taches": {
+    "gamma": 1.7,
+    "mailles_px": [
+     3,
+     8,
+     20
+    ],
+    "poids": [
+     0.4,
+     0.38,
+     0.22
+    ],
+    "portee_m": 40.0,
+    "moyenne_px": 16
+   },
+   "mousse": {
+    "part": 0.13,
+    "pente_deg": [
+     6.0,
+     20.0
+    ],
+    "couvert": 0.6
+   },
+   "carte": {
+    "part": 0.38,
+    "portee_m": [
+     14.0,
+     30.0
+    ],
+    "bruit": [
+     0.1,
+     0.05
+    ]
+   }
+  }
+ },
+ "duree_s": 251
 }

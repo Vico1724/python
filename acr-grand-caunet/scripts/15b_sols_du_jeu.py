@@ -68,6 +68,38 @@ ACCOTEMENT_NU = {"herbe_seche": 0.40, "cailloux": 0.22, "terre": 0.18}
 # et l'ombre portée des arbres ; fondu jusqu'à CARTE_BORD_M[1]. Ce sont alors les matières du jeu qui dessinent le bord.
 CARTE_BORD_M = (2.5, 6.0)
 CARTE_ANNEAU_M = (2.5, 9.0)
+# Sols variés des abords (11/12/2026, essai du jour, captures k3, k5 et k6 : talus et bas-côtés en terre grise uniforme
+# semée de blocs ; Street View, captures k7 à k9 : garrigue, herbe sèche, litière de feuilles et d'aiguilles, terre,
+# cailloux, mousse, la roche affleurant par bancs). Diagnostic (docs/14_apres_essai_du_13_11.md § 23) : les talus
+# « éboulis » relevés sur la reconnaissance (parois_rocheuses.json, 1,2 km de bord à gauche entre les PK 516 et 2 467)
+# recevaient un mélange fixe à 80 % (45 % de terre, 20 % de cailloux, le reste en fond pierreux), le même partout, quoi
+# que disent le LiDAR et l'infrarouge (PK 2 378 : 11 m de couvert de pins au-dessus du talus) ; et partout, les matières
+# étaient des fondus doux (30 % de ceci, 30 % de cela) que le jeu rend comme une seule matière moyenne.
+# Talus « éboulis » : la roche (cailloux) là où le masque de roche nue la voit et par bancs, de la terre par plaques, de
+# l'herbe sèche et de la litière d'après la végétation relevée, un peu de mousse au nord. (part remplacée, puis parts)
+TALUS_ROCAILLE = {"remplace": 0.60, "cailloux": (0.14, 0.34), "terre": (0.08, 0.20), "herbe_seche": (0.18, 0.22),
+                  "litiere": (0.08, 0.34), "mousse": 0.07}
+# Taches : chaque matière est renforcée ou affaiblie par un bruit qui lui est propre (exp(gamma x bruit centré)), à trois
+# échelles (en points de 50 cm : 1,5 m, 4 m, 10 m), puis les parts sont renormalisées : mêmes parts en moyenne, mais des
+# plaques de litière, d'herbe, de terre et de cailloux qui se relaient au lieu d'un mélange uniforme. Hors de la chaussée
+# et du liseré ; pleines jusqu'à portee_m de la chaussée, effacées jusqu'à 2 x portee_m.
+TACHES = {"gamma": 1.7, "mailles_px": (3, 8, 20), "poids": (0.40, 0.38, 0.22), "portee_m": 40.0, "moyenne_px": 16}
+# Mousse (herbe rase verte du jeu, matière 3, faute de mousse parmi les six) : versants tournés au nord, plus sous le
+# couvert ; jamais sur la roche nue ni en pente raide.
+MOUSSE = {"part": 0.13, "pente_deg": (6.0, 20.0), "couvert": 0.6}
+# Relevé Street View des bords (data/reference/releve_bords_sv.json, s'il existe) : sur les 5 premiers mètres (fondu
+# jusqu'à 8 m), les parts calculées sont tirées vers les parts relevées, avec le poids x la confiance du relevé.
+SV_BORDS = {"fichier": "data/reference/releve_bords_sv.json", "bande_m": (5.0, 8.0), "poids": 0.6,
+            "correspondance": {"herbe_verte": "herbe_haute", "mousse": "herbe_haute", "herbe_seche": "herbe_seche",
+                               "garrigue": "herbe_seche", "litiere": "aiguilles_de_pin", "aiguilles": "aiguilles_de_pin",
+                               "feuilles": "aiguilles_de_pin", "terre": "terre", "cailloux": "cailloux", "roche": "cailloux",
+                               "dalle": "cailloux", "gravier": "paillis"}}
+# Carte de couleur près de la route : une part de la couleur des matières (palette tirée des vues Street View : litière
+# rousse, herbe paille, terre ocre, calcaire crème, mousse olive), à la clarté locale de la carte, plus un bruit de
+# clarté et de chaleur à 8 et 30 m : la teinte varie au lieu d'un aplat. Pleine jusqu'à portee_m[0], effacée à [1].
+CARTE_TEINTES = {"part": 0.38, "portee_m": (14.0, 30.0), "bruit": (0.10, 0.05),
+                 "palette": {"paillis": (168, 156, 134), "aiguilles_de_pin": (124, 94, 64), "herbe_haute": (96, 104, 62),
+                             "herbe_seche": (176, 158, 108), "terre": (150, 116, 84), "cailloux": (198, 190, 172)}}
 GRAINE = 20261112
 # Aires de gravier de la zone de départ (parking du Grand Caunet, PK -72 à -22 à gauche ; aire du départ, PK -3 à +12 à
 # droite). Test de la douzième version (14/11/2026, directeur) : « le parking à gauche me semble vraiment bac à sable ».
@@ -152,6 +184,97 @@ def bruit(forme, maille_px, rng):
     return np.clip((grand - lo) / (hi - lo), 0.0, 1.0)
 
 
+def bruit_rapide(forme, maille_px, rng):
+    """Comme bruit(), interpolation linéaire (plus rapide sur toute la grille ; sert aux taches, sommées à trois échelles)."""
+    h, w = forme
+    petit = rng.random((h // maille_px + 3, w // maille_px + 3)).astype(np.float32)
+    grand = ndi.zoom(petit, maille_px, order=1)[:h, :w]
+    lo, hi = np.percentile(grand[::7, ::7], [2, 98])
+    return np.clip((grand - lo) / (hi - lo), 0.0, 1.0)
+
+
+def taches(p, poids_zone, rng):
+    """Taches de matières (TACHES) : p (dict des couches, le fond étant 1 - somme) modifié sur place là où poids_zone > 0."""
+    forme = poids_zone.shape
+    noms = COUCHES + ["paillis"]
+    fond = np.clip(1.0 - sum(p[k] for k in COUCHES), 0.0, 1.0)
+    w = {}
+    total = np.zeros(forme, np.float32)
+    for k in noms:
+        n = sum(a * bruit_rapide(forme, m, rng) for m, a in zip(TACHES["mailles_px"], TACHES["poids"]))
+        n = (n - 0.5) / 0.25                                          # centré, à peu près réduit
+        w[k] = (fond if k == "paillis" else p[k]) * np.exp(TACHES["gamma"] * np.clip(n, -2.5, 2.5)).astype(np.float32)
+        total += w[k]
+        del n
+    total = np.maximum(total, 1e-6)
+    # Renormaliser tire les petites parts vers le haut et les grandes vers le bas (la terre et les cailloux, minoritaires,
+    # gagnaient 10 points au PK 1 917) : chaque matière est ramenée à sa part d'origine en moyenne sur une dizaine de
+    # mètres (flou de TACHES["moyenne_px"]) ; les taches plus petites restent.
+    s = TACHES["moyenne_px"]
+    total2 = np.zeros(forme, np.float32)
+    for k in noms:
+        orig = fond if k == "paillis" else p[k]
+        w[k] = w[k] / total
+        w[k] *= ndi.gaussian_filter(orig, s) / np.maximum(ndi.gaussian_filter(w[k], s), 1e-4)
+        total2 += w[k]
+    total2 = np.maximum(total2, 1e-6)
+    for k in COUCHES:
+        p[k] = p[k] * (1.0 - poids_zone) + np.clip(w[k] / total2, 0.0, 1.0) * poids_zone
+    return float((poids_zone > 0.5).mean())
+
+
+def calage_street_view(p, dist, sur_route, lisere, x_axe, y_axe, pk_axe, tr, forme):
+    """Parts du sol tirées vers le relevé Street View des bords (SV_BORDS), s'il existe. Rend un petit bilan."""
+    f = RACINE / SV_BORDS["fichier"]
+    if not f.exists():
+        return {"lu": False, "raison": "relevé absent"}
+    try:
+        rel = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as ex:
+        return {"lu": False, "raison": f"illisible : {ex}"}
+    from scipy.spatial import cKDTree
+    b0, b1 = SV_BORDS["bande_m"]
+    ys, xs = np.nonzero((dist < b1) & ~sur_route)
+    if not len(ys):
+        return {"lu": False, "raison": "aucun point près de la chaussée"}
+    X, Y = tr * (xs + 0.5, ys + 0.5)
+    ia = cKDTree(np.column_stack([x_axe, y_axe])).query(np.column_stack([X, Y]))[1]
+    i2 = np.minimum(ia + 1, len(x_axe) - 1)
+    i1 = np.maximum(i2 - 1, 0)
+    gauche = ((x_axe[i2] - x_axe[i1]) * (Y - y_axe[ia]) - (y_axe[i2] - y_axe[i1]) * (X - x_axe[ia])) > 0
+    pk = pk_axe[ia]
+    poids = (1.0 - marche(dist[ys, xs], b0, b1)) * (1.0 - lisere[ys, xs])
+    corr = SV_BORDS["correspondance"]
+    n_pts, n_px, inconnues = 0, 0, set()
+    for pt in rel.get("points", []):
+        p0 = float(pt["pk_m"])
+        for cote in ("gauche", "droite"):
+            c = pt.get(cote) or {}
+            sol = c.get("sol") or {}
+            if not sol:
+                continue
+            cible = {k: 0.0 for k in COUCHES + ["paillis"]}
+            for k, v in sol.items():
+                if k in corr:
+                    cible[corr[k]] += float(v)
+                else:
+                    inconnues.add(k)
+            s = sum(cible.values())
+            if s <= 0:
+                continue
+            m = (pk >= p0) & (pk < p0 + 50.0) & (gauche == (cote == "gauche"))
+            if not m.any():
+                continue
+            w = poids[m] * SV_BORDS["poids"] * float(c.get("confiance", 0.7))
+            for k in COUCHES:
+                v = p[k][ys[m], xs[m]]
+                p[k][ys[m], xs[m]] = v * (1.0 - w) + (cible[k] / s) * w
+            n_pts += 1
+            n_px += int(m.sum())
+    return {"lu": True, "bandes_cote": n_pts, "points_50cm": n_px, "pk_couverts": rel.get("pk_couverts"),
+            "parts_inconnues": sorted(inconnues)}
+
+
 def lire(nom, forme, bandes=None):
     with rasterio.open(RAW / nom) as d:
         a = d.read(bandes, out_shape=((len(bandes) if bandes else d.count),) + forme, resampling=Resampling.average)
@@ -171,6 +294,10 @@ def main():
     # reconnaissances, surtout à gauche) sont des pentes raides ; elles reçoivent la matière « cailloux »
     gy, gx = np.gradient(np.where(np.isfinite(mnt), mnt, 0.0), tr.a)
     raide = ndi.gaussian_filter(marche(np.degrees(np.arctan(np.hypot(gx, gy))), PENTE_ROCHE[0], PENTE_ROCHE[1]), 1.0)
+    # 11/12/2026 : versants tournés au nord, pour la mousse (MOUSSE). Les lignes vont vers le sud : un versant qui monte
+    # vers le sud (gy > 0) regarde le nord.
+    nord = ndi.gaussian_filter(np.clip(gy / np.maximum(np.hypot(gx, gy), 1e-3), 0.0, 1.0)
+                               * marche(np.degrees(np.arctan(np.hypot(gx, gy))), *MOUSSE["pente_deg"]), 2.0).astype(np.float32)
     del mnt, gx, gy
     mnh[~np.isfinite(mnh)] = 0.0
     irc, _ = lire("ortho_irc_20cm.tif", forme, [1, 2])                      # proche infrarouge, rouge
@@ -223,7 +350,8 @@ def main():
     cz1, lz1 = (int(np.ceil(v)) for v in inv * (ZD_FENETRE_L93[2], ZD_FENETRE_L93[1]))
     fen_zd = (max(lz0, 0), min(lz1, forme[0]), max(cz0, 0), min(cz1, forme[1]))
     arbres_zd = arbres[fen_zd[0]:fen_zd[1], fen_zd[2]:fen_zd[3]].copy()
-    del arbres, garrigue, ouvert, vigoureux, b2, melange           # vert et clair : encore pour l'accotement
+    couvert_haut, couvert_bas = arbres, garrigue                    # 11/12/2026 : pour les talus « éboulis » et la mousse
+    del ouvert, vigoureux, melange                                  # vert, clair et b2 : encore pour l'accotement et les talus
 
     # Pentes raides : roche pour moitié seulement, terre et herbe sèche pour le reste. Relevé du quatrième essai
     # (13/11/2026) : des talus de terre étaient rendus en surfaces grises lisses « d'aspect rocheux », à la texture
@@ -247,6 +375,7 @@ def main():
     p["aiguilles_de_pin"] += raide * 0.28 * (1.0 - nu)
     print(f"  pentes raides : part de roche nue moyenne {float((raide * nu).sum() / max(float(raide.sum()), 1e-6)):.2f} "
           f"(masque de roche nue {'lu' if f_nu.exists() else 'absent : tout compté nu'})")
+    roche_nue = nu if f_nu.exists() else np.zeros(raide.shape, np.float32)     # 11/12/2026 : talus « éboulis », mousse
     del nu
     part_raide = float(raide.mean())
 
@@ -283,7 +412,7 @@ def main():
     herbe[sur_route] = 0.0
     accot = np.maximum(lisere, herbe)
     dist_1m = dist[::2, ::2].copy()                                         # pour la carte de couleur, plus bas
-    del dist, b1, raide
+    del b1                                  # dist et raide : encore pour les talus, la mousse et Street View (11/12/2026)
     for k in COUCHES:
         p[k] *= (1.0 - accot)                   # sous la chaussée et dans le liseré : le fond pierreux seul
     # 11/12/2026 : verte là où la photo voit de la végétation ; sur un accotement nu, herbe sèche, cailloux et terre
@@ -292,7 +421,7 @@ def main():
     p["herbe_seche"] += herbe * ACCOTEMENT_NU["herbe_seche"] * (1.0 - vert_a)
     p["cailloux"] += herbe * ACCOTEMENT_NU["cailloux"] * (1.0 - vert_a) * (0.4 + 0.6 * clair)
     p["terre"] += herbe * ACCOTEMENT_NU["terre"] * (1.0 - vert_a)
-    del vert, clair, vert_a
+    del vert, vert_a
 
     # aires de terre et débouchés de pistes (data/reference/aires_et_pistes.json) : terre claire, ou le fond pierreux seul
     import regles_arbres
@@ -326,13 +455,57 @@ def main():
         m_roc = ndi.gaussian_filter(rasterize([(g_, 1) for g_, _ in roc], out_shape=forme, transform=tr, fill=0, all_touched=True,
                                               dtype="uint8").astype(np.float32), 1.0)
         m_roc[sur_route] = 0.0
-        for k in COUCHES:
-            p[k] *= (1.0 - 0.8 * m_roc)
+        # 11/12/2026 : pas de rocaille là où Street View voit un talus de terre bas sous l'herbe et la garrigue
+        # (regles_arbres.talus_vegetalises : 1 000 m de bord à gauche) ; le sol y suit les règles générales et le relevé
+        veg_sv = regles_arbres.talus_vegetalises(RACINE)
+        if veg_sv:
+            m_veg = ndi.gaussian_filter(rasterize([(g_, 1) for g_, _ in veg_sv], out_shape=forme, transform=tr, fill=0,
+                                                  all_touched=True, dtype="uint8").astype(np.float32), 2.0)
+            m_roc *= 1.0 - np.clip(m_veg * 1.5, 0.0, 1.0)
+            del m_veg
         # sixième essai : « sol gris » sous de gros blocs, là où la reconnaissance montre de la terre ocre et du cailloutis
-        # (onzième essai : « éboulis gris uniforme » là où le réel montre de la terre ocre ou brune : davantage de terre)
-        p["cailloux"] += 0.20 * m_roc
-        p["terre"] += 0.45 * m_roc
-        del m_roc
+        # (onzième essai : « éboulis gris uniforme » là où le réel montre de la terre ocre ou brune : davantage de terre).
+        # Jusqu'au 11/12/2026 : 80 % remplacés par 45 % de terre et 20 % de cailloux, partout pareil (captures k3 et k6 :
+        # talus de terre grise uniforme). Désormais (TALUS_ROCAILLE) : un mélange qui suit les données, par plaques.
+        t_ = TALUS_ROCAILLE
+        rng_r = np.random.default_rng(GRAINE + 11)
+        veg = np.clip(np.maximum(couvert_bas, 0.8 * couvert_haut), 0.0, 1.0)
+        bancs = marche(0.6 * bruit_rapide(forme, 4, rng_r) + 0.4 * b2, 0.45, 0.70)          # bancs de roche, 2 m et 25 m
+        plaques = bruit_rapide(forme, 6, rng_r)                                                # plaques de terre, 3 m
+        mix = {"cailloux": (t_["cailloux"][0] + (t_["cailloux"][1] - t_["cailloux"][0]) * np.maximum(roche_nue, bancs))
+                           * (1.0 - 0.45 * veg) * (0.75 + 0.25 * clair),
+               "terre": (t_["terre"][0] + (t_["terre"][1] - t_["terre"][0]) * plaques) * (1.0 - 0.6 * veg) * (1.0 - 0.6 * roche_nue),
+               "herbe_seche": t_["herbe_seche"][0] + t_["herbe_seche"][1] * couvert_bas * (1.0 - roche_nue),
+               "aiguilles_de_pin": t_["litiere"][0] + (t_["litiere"][1] - t_["litiere"][0]) * couvert_haut,
+               "herbe_haute": t_["mousse"] * nord * (1.0 - roche_nue)}
+        for k in COUCHES:
+            p[k] = p[k] * (1.0 - t_["remplace"] * m_roc) + mix[k] * t_["remplace"] * m_roc
+        part_roc = {k: round(float((mix[k] * m_roc).sum() / max(float(m_roc.sum()), 1e-6)), 3) for k in COUCHES}
+        print(f"  talus « éboulis » : {len(roc)} emprises ; mélange moyen {json.dumps(part_roc, ensure_ascii=False)}")
+        del m_roc, mix, bancs, plaques, veg
+    else:
+        part_roc = {}
+
+    # 11/12/2026 : relevé Street View des bords (SV_BORDS), s'il existe
+    bilan_sv = calage_street_view(p, dist, sur_route, lisere,
+                                  np.array([float(x["x_axe"]) for x in r]), np.array([float(x["y_axe"]) for x in r]),
+                                  np.array([float(x["pk_m"]) for x in r]), tr, forme)
+    print(f"  relevé Street View des bords : {json.dumps(bilan_sv, ensure_ascii=False)}")
+    # 11/12/2026 : mousse (herbe rase verte) au nord et sous le couvert, hors roche nue et pentes raides (MOUSSE)
+    mousse = (MOUSSE["part"] * nord * (1.0 - MOUSSE["couvert"] + MOUSSE["couvert"] * couvert_haut) * (1.0 - roche_nue)
+              * (1.0 - raide) * (1.0 - accot) * valide).astype(np.float32)
+    p["herbe_haute"] += mousse
+    part_mousse = round(float(mousse[valide].mean()), 4)
+    del mousse, nord, couvert_bas, roche_nue
+    # 11/12/2026 : taches de matières (TACHES) près de la route, au lieu de fondus uniformes
+    trop = np.maximum(sum(p.values()), 1.0)
+    for k in COUCHES:
+        p[k] = p[k] / trop
+    del trop
+    zone_t = ((1.0 - marche(dist, TACHES["portee_m"], 2.0 * TACHES["portee_m"])) * (1.0 - lisere) * (1.0 - 0.5 * herbe)
+              * ~sur_route).astype(np.float32)
+    part_taches = taches(p, zone_t, np.random.default_rng(GRAINE + 13))
+    del zone_t, dist, raide, clair, b2, couvert_haut, arbres, garrigue
 
     # hors des photos : le mélange de sous-bois, faute de mieux (peu de terrain s'y trouve)
     for k in COUCHES:
@@ -391,7 +564,35 @@ def main():
         abords = ndi.gaussian_filter(rvb1[k] * anneau, 4.0) / np.maximum(voisin, 1e-4)
         rvb1[k] = rvb1[k] * (1.0 - part_bord) + abords * part_bord
     part_carte_bord = round(float((part_bord > 0.5).mean()), 4)
-    del d1, anneau, voisin, part_bord
+    del anneau, voisin, part_bord
+    # 11/12/2026 : teintes des matières près de la route (CARTE_TEINTES), à la clarté locale de la carte, et bruit de
+    # clarté et de chaleur : plus d'aplat uniforme sur les talus et les bas-côtés
+    ct = CARTE_TEINTES
+    h1, w1 = forme1
+    pal = np.zeros((3, h1, w1), np.float32)
+    fond1 = np.ones((h1, w1), np.float32)
+    for k in COUCHES:
+        pk1 = p[k][::2, ::2][:h1, :w1]
+        fond1 -= pk1
+        pal += np.array(ct["palette"][k], np.float32)[:, None, None] * pk1[None]
+    pal += np.array(ct["palette"]["paillis"], np.float32)[:, None, None] * np.clip(fond1, 0.0, 1.0)[None]
+    del fond1
+    lum = lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]                 # noqa: E731
+    l_carte = ndi.gaussian_filter(lum(rvb1), 12.0)
+    l_pal = ndi.gaussian_filter(lum(pal), 12.0)
+    pal *= (l_carte / np.maximum(l_pal, 1.0))[None]
+    rng_c = np.random.default_rng(GRAINE + 17)
+    b_cl = 0.6 * bruit_rapide(forme1, 8, rng_c) + 0.4 * bruit_rapide(forme1, 30, rng_c) - 0.5     # clarté, 8 et 30 m
+    b_ch = bruit_rapide(forme1, 20, rng_c) - 0.5                                                   # chaleur, 20 m
+    a_t = (ct["part"] * (1.0 - marche(d1, *ct["portee_m"])) * (~noir)).astype(np.float32)
+    gain_t = 1.0 + 2.0 * ct["bruit"][0] * b_cl
+    chaud = np.stack([1.0 + 2.0 * ct["bruit"][1] * b_ch, np.ones_like(b_ch), 1.0 - 2.0 * ct["bruit"][1] * b_ch])
+    for k in range(3):
+        rvb1[k] = rvb1[k] * (1.0 - a_t) + pal[k] * a_t
+        rvb1[k] *= 1.0 + (gain_t * chaud[k] - 1.0) * (a_t / ct["part"])
+    part_carte_teintes = round(float((a_t > 0.5 * ct["part"]).mean()), 4)
+    ecart_teinte_bord = round(float(np.std(lum(rvb1)[(d1 > 0.5) & (d1 < 12.0) & ~noir])), 1)
+    del pal, l_carte, l_pal, b_cl, b_ch, a_t, gain_t, chaud, d1
     np.save(OUT / "couleur_1m.npy", np.clip(rvb1, 0, 255).astype(np.uint8).transpose(1, 2, 0))
     np.save(OUT / "couleur_1m_sol14.npy", sol14)
     moyenne_valide = [round(float(v), 1) for v in rvb1[:, ~noir].mean(1)]
@@ -417,7 +618,13 @@ def main():
                         "clarte_calcaire": list(CLARTE_CALCAIRE)},
              "pente_roche_deg": list(PENTE_ROCHE), "part_de_pentes_raides": round(part_raide, 3),
              "accotement_m": ACCOTEMENT_M, "graine": GRAINE,
-             "aires_de_gravier_de_la_zone_de_depart": bilan_zd, "duree_s": round(time.time() - t0)}
+             "aires_de_gravier_de_la_zone_de_depart": bilan_zd,
+             "abords_11_12_2026": {"talus_eboulis_melange_moyen": part_roc, "mousse_part_moyenne": part_mousse,
+                                   "part_en_taches": round(part_taches, 4), "releve_street_view": bilan_sv,
+                                   "carte_teintes_part": part_carte_teintes, "ecart_de_clarte_carte_0_12m": ecart_teinte_bord,
+                                   "reglages": {"talus": TALUS_ROCAILLE, "taches": TACHES, "mousse": MOUSSE,
+                                                "carte": {k: v for k, v in CARTE_TEINTES.items() if k != "palette"}}},
+             "duree_s": round(time.time() - t0)}
     (OUT / "sols_jeu.json").write_text(json.dumps(bilan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(bilan["parts_moyennes"], ensure_ascii=False), f"; {bilan['duree_s']} s")
 
