@@ -1,9 +1,9 @@
 diff --git a/tools/acr-ref/ReplayCameras.cs b/tools/acr-ref/ReplayCameras.cs
 new file mode 100644
-index 0000000..60037d7
+index 0000000..257d8ed
 --- /dev/null
 +++ b/tools/acr-ref/ReplayCameras.cs
-@@ -0,0 +1,144 @@
+@@ -0,0 +1,146 @@
 +using System.Numerics;
 +using System.Text.Json.Nodes;
 +using CUE4Parse.UE4.Assets.Exports;
@@ -112,7 +112,9 @@ index 0000000..60037d7
 +            {
 +                var at = FindAllFloats(data, g.Key);
 +                if (at.Count != g.Count()) { distSkipped += g.Count(); continue; }
-+                float nd = (float)polyToSpline(Math.Clamp(mapS(g.Key), 0, newLine.Length));
++                // PolyToSpline gives metres (gateS = InVal / 100); the camera distances are centimetres. Without the
++                // factor every camera took over in the first 55 m and the last one stayed on (seen 11/12/2026)
++                float nd = (float)(polyToSpline(Math.Clamp(mapS(g.Key), 0, newLine.Length)) * 100);
 +                foreach (int a in at) BitConverter.TryWriteBytes(data.AsSpan(a, 4), nd);
 +                distWritten += g.Count();
 +            }
