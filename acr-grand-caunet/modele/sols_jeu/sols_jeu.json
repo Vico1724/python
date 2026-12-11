@@ -21,23 +21,34 @@
  ],
  "matiere_de_fond": "paillis (matière 1 du jeu) = 1 - somme des couches",
  "parts_moyennes": {
-  "paillis": 0.25,
-  "aiguilles_de_pin": 0.355,
+  "paillis": 0.239,
+  "aiguilles_de_pin": 0.361,
   "herbe_haute": 0.083,
-  "herbe_seche": 0.208,
-  "terre": 0.067,
-  "cailloux": 0.038
+  "herbe_seche": 0.26,
+  "terre": 0.03,
+  "cailloux": 0.027
  },
  "couleur_1m": {
   "fichier": "couleur_1m.npy",
   "pas_m": 1.0,
   "moyenne_rvb_dans_les_photos": [
-   107.3,
+   107.2,
    103.1,
    82.9
   ],
   "hors_photo": "couleur des environs adoucie sur 40 m, puis moyenne générale",
-  "part_tiree_des_dalles_de_sol_de_l_etape_14": 0.413
+  "part_tiree_des_dalles_de_sol_de_l_etape_14": 0.413,
+  "bord_de_chaussee": {
+   "remplace_jusqu_a_m": [
+    2.5,
+    6.0
+   ],
+   "anneau_m": [
+    2.5,
+    9.0
+   ],
+   "part_remplacee": 0.0072
+  }
  },
  "part_couverte_par_les_photos": 0.348,
  "seuils": {
@@ -65,10 +76,10 @@
   "parts_moyennes": {
    "aiguilles_de_pin": 0.122,
    "herbe_haute": 0.01,
-   "herbe_seche": 0.098,
+   "herbe_seche": 0.099,
    "terre": 0.192,
    "cailloux": 0.229
   }
  },
- "duree_s": 95
+ "duree_s": 93
 }

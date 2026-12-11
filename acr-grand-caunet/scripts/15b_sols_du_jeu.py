@@ -54,6 +54,20 @@ PENTE_ROCHE = (30.0, 48.0)       # degrés : en dessous, pas de roche ; au-dessu
 NDVI_NU, NDVI_VERT = 0.03, 0.15
 NDVI_VIGOUREUX = (0.30, 0.42)
 CLARTE_CALCAIRE = (90.0, 130.0)
+# Portage de Mazaugues - Rougiers (11/12/2026, bas-côtés « en photo à plat ») : sol ouvert « nu » sur la photo d'été
+# (voir main) : parts d'herbe sèche, de dalle calcaire (là où la photo est claire) et de terre (là où elle est sombre) ;
+# le fond pierreux uni ne garde que le reste (10 à 25 %). Aires « pierre » (aires_et_pistes.json) : dalle et herbe sèche,
+# le reste en fond pierreux.
+SOL_OUVERT_NU = {"herbe_seche": 0.55, "dalle_si_clair": 0.35, "terre_si_sombre": 0.25}
+AIRE_PIERRE = {"dalle": 0.45, "herbe_seche": 0.10}
+# Bande d'accotement (11/12/2026) : verte là où la photo infrarouge voit de la végétation, comme jusqu'ici ; là où elle
+# n'en voit pas (accotement nu), herbe sèche, cailloux et terre au lieu d'un vert imposé.
+ACCOTEMENT_NU = {"herbe_seche": 0.40, "cailloux": 0.22, "terre": 0.18}
+# Carte de couleur (T_Sol_Carte de 16_paquet_unreal.py, photo à 1 m) : jusqu'à CARTE_BORD_M[0] du bord de la chaussée, la
+# couleur des abords (anneau de CARTE_ANNEAU_M), adoucie, au lieu de la photo, qui y montre l'enrobé gris, les voitures
+# et l'ombre portée des arbres ; fondu jusqu'à CARTE_BORD_M[1]. Ce sont alors les matières du jeu qui dessinent le bord.
+CARTE_BORD_M = (2.5, 6.0)
+CARTE_ANNEAU_M = (2.5, 9.0)
 GRAINE = 20261112
 # Aires de gravier de la zone de départ (parking du Grand Caunet, PK -72 à -22 à gauche ; aire du départ, PK -3 à +12 à
 # droite). Test de la douzième version (14/11/2026, directeur) : « le parking à gauche me semble vraiment bac à sable ».
@@ -195,23 +209,45 @@ def main():
     p["aiguilles_de_pin"] = arbres * (0.52 + 0.30 * melange) + garrigue * 0.18
     p["herbe_haute"] = ouvert * vert * (0.25 + 0.60 * vigoureux) + arbres * 0.10 * (1.0 - melange)
     p["herbe_seche"] = ouvert * vert * (0.75 - 0.60 * vigoureux) * (0.65 + 0.35 * b1) + garrigue * (0.30 + 0.15 * b2) + arbres * 0.14 * b1
-    p["terre"] = ouvert * (1.0 - vert) * (1.0 - clair)
-    p["cailloux"] = 0.35 * ouvert * (1.0 - vert) * clair + garrigue * 0.10 * (1.0 - b1)
+    # Sol ouvert sans vert sur la photo (portage de Mazaugues - Rougiers, 11/12/2026). Rendu jusqu'ici en terre et surtout
+    # en fond pierreux uni : au Grand Caunet, des bas-côtés « en photo de cailloux à plat » (capture du 11/12/2026). La
+    # photo de l'IGN est d'été : l'herbe sèche et la garrigue rase du calcaire y ont un NDVI de sol nu.
+    nu = ouvert * (1.0 - vert)
+    p["herbe_seche"] += nu * SOL_OUVERT_NU["herbe_seche"] * (0.80 + 0.20 * b1)
+    p["terre"] = nu * (1.0 - clair) * SOL_OUVERT_NU["terre_si_sombre"]
+    p["cailloux"] = nu * clair * SOL_OUVERT_NU["dalle_si_clair"] * (0.7 + 0.3 * b2) + garrigue * 0.10 * (1.0 - b1)
+    del nu
     # couvert des arbres dans la fenêtre de la zone de départ (mélange des aires de gravier, plus bas)
     inv = ~tr
     cz0, lz0 = (int(np.floor(v)) for v in inv * (ZD_FENETRE_L93[0], ZD_FENETRE_L93[3]))
     cz1, lz1 = (int(np.ceil(v)) for v in inv * (ZD_FENETRE_L93[2], ZD_FENETRE_L93[1]))
     fen_zd = (max(lz0, 0), min(lz1, forme[0]), max(cz0, 0), min(cz1, forme[1]))
     arbres_zd = arbres[fen_zd[0]:fen_zd[1], fen_zd[2]:fen_zd[3]].copy()
-    del arbres, garrigue, ouvert, vert, vigoureux, clair, b2, melange
+    del arbres, garrigue, ouvert, vigoureux, b2, melange           # vert et clair : encore pour l'accotement
 
     # Pentes raides : roche pour moitié seulement, terre et herbe sèche pour le reste. Relevé du quatrième essai
     # (13/11/2026) : des talus de terre étaient rendus en surfaces grises lisses « d'aspect rocheux », à la texture
     # étirée (la matière du sol est plaquée d'en haut : sur une pente, la roche s'étire).
     for k in COUCHES:
         p[k] *= (1.0 - 0.70 * raide)
-    p["cailloux"] += 0.45 * raide
-    p["terre"] += 0.25 * raide
+    # Portage de La Sainte Baume et de Mazaugues - Rougiers (11/12/2026) : la pierraille des pentes raides n'est plus
+    # donnée que là où le masque de roche nue la voit (scripts/outils/roche_nue.py, même grille que le MNT à 50 cm) ;
+    # ailleurs, litière, herbe sèche et un peu de terre. Là où le masque voit la roche nue, rien ne change.
+    f_nu = RACINE / "data" / "processed" / "roche_nue_50cm.tif"
+    if f_nu.exists():
+        with rasterio.open(f_nu) as d:
+            nu = d.read(1).astype(np.float32)
+        nu = nu if nu.shape == raide.shape else np.full(raide.shape, 1.0, np.float32)
+    else:
+        nu = np.full(raide.shape, 1.0, np.float32)
+    p["cailloux"] += raide * (0.45 * nu + 0.06 * (1.0 - nu))
+    p["terre"] += raide * (0.25 * nu + 0.05 * (1.0 - nu))
+    p["herbe_seche"] += raide * 0.25 * (1.0 - nu)
+    p["herbe_haute"] += raide * 0.06 * (1.0 - nu)
+    p["aiguilles_de_pin"] += raide * 0.28 * (1.0 - nu)
+    print(f"  pentes raides : part de roche nue moyenne {float((raide * nu).sum() / max(float(raide.sum()), 1e-6)):.2f} "
+          f"(masque de roche nue {'lu' if f_nu.exists() else 'absent : tout compté nu'})")
+    del nu
     part_raide = float(raide.mean())
 
     # chaussée et accotement
@@ -246,10 +282,17 @@ def main():
              * (0.85 + 0.15 * b1) * (1.0 - raide)).astype(np.float32)
     herbe[sur_route] = 0.0
     accot = np.maximum(lisere, herbe)
+    dist_1m = dist[::2, ::2].copy()                                         # pour la carte de couleur, plus bas
     del dist, b1, raide
     for k in COUCHES:
         p[k] *= (1.0 - accot)                   # sous la chaussée et dans le liseré : le fond pierreux seul
-    p["herbe_haute"] += herbe * 0.95
+    # 11/12/2026 : verte là où la photo voit de la végétation ; sur un accotement nu, herbe sèche, cailloux et terre
+    vert_a = np.clip(ndi.gaussian_filter(vert, 1.5) * 1.3, 0.0, 1.0)
+    p["herbe_haute"] += herbe * 0.95 * (0.25 + 0.75 * vert_a)
+    p["herbe_seche"] += herbe * ACCOTEMENT_NU["herbe_seche"] * (1.0 - vert_a)
+    p["cailloux"] += herbe * ACCOTEMENT_NU["cailloux"] * (1.0 - vert_a) * (0.4 + 0.6 * clair)
+    p["terre"] += herbe * ACCOTEMENT_NU["terre"] * (1.0 - vert_a)
+    del vert, clair, vert_a
 
     # aires de terre et débouchés de pistes (data/reference/aires_et_pistes.json) : terre claire, ou le fond pierreux seul
     import regles_arbres
@@ -265,6 +308,12 @@ def main():
             p[k] *= (1.0 - aire)
         if matiere != "pierre":
             p["terre"] += (0.65 if matiere == "sentier" else 0.8) * aire
+        else:
+            # portage de Mazaugues - Rougiers (11/12/2026) : aires de gravier hors de la zone de départ (qui a son propre
+            # mélange, ZD_FENETRE_L93) : roche calcaire et un peu d'herbe sèche, le fond pierreux garde le gravier fin
+            aire[fen_zd[0]:fen_zd[1], fen_zd[2]:fen_zd[3]] = 0.0
+            p["cailloux"] += AIRE_PIERRE["dalle"] * aire
+            p["herbe_seche"] += AIRE_PIERRE["herbe_seche"] * aire
         del aire
     # aires de gravier de la zone de départ : plus de fond uni « bac à sable » (voir ZD_FENETRE_L93)
     bilan_zd = melange_aires_depart(p, emprises, forme, tr, sur_route, arbres_zd, fen_zd) if fen_zd[1] > fen_zd[0] and fen_zd[3] > fen_zd[2] else {}
@@ -330,6 +379,19 @@ def main():
                 continue
             rvb1[:, lig:lig + nr, col:col + nc] = im[r0:r0 + nr, c0:c0 + nc].transpose(2, 0, 1)
             sol14[lig:lig + nr, col:col + nc] = True
+    # près de la chaussée : couleur des abords adoucie au lieu de la photo (CARTE_BORD_M)
+    d1 = np.full(forme1, 1e3, np.float32)
+    h_, w_ = min(forme1[0], dist_1m.shape[0]), min(forme1[1], dist_1m.shape[1])
+    d1[:h_, :w_] = dist_1m[:h_, :w_]
+    del dist_1m
+    anneau = ((d1 >= CARTE_ANNEAU_M[0]) & (d1 <= CARTE_ANNEAU_M[1]) & ~noir).astype(np.float32)
+    voisin = ndi.gaussian_filter(anneau, 4.0)
+    part_bord = (1.0 - marche(d1, *CARTE_BORD_M)) * np.clip(voisin / 0.03, 0.0, 1.0) * (~noir)
+    for k in range(3):
+        abords = ndi.gaussian_filter(rvb1[k] * anneau, 4.0) / np.maximum(voisin, 1e-4)
+        rvb1[k] = rvb1[k] * (1.0 - part_bord) + abords * part_bord
+    part_carte_bord = round(float((part_bord > 0.5).mean()), 4)
+    del d1, anneau, voisin, part_bord
     np.save(OUT / "couleur_1m.npy", np.clip(rvb1, 0, 255).astype(np.uint8).transpose(1, 2, 0))
     np.save(OUT / "couleur_1m_sol14.npy", sol14)
     moyenne_valide = [round(float(v), 1) for v in rvb1[:, ~noir].mean(1)]
@@ -347,7 +409,9 @@ def main():
              "parts_moyennes": {k: round(v, 3) for k, v in parts.items()},
              "couleur_1m": {"fichier": "couleur_1m.npy", "pas_m": tr.a * 2, "moyenne_rvb_dans_les_photos": moyenne_valide,
                             "hors_photo": "couleur des environs adoucie sur 40 m, puis moyenne générale",
-                            "part_tiree_des_dalles_de_sol_de_l_etape_14": round(float(sol14.mean()), 3)},
+                            "part_tiree_des_dalles_de_sol_de_l_etape_14": round(float(sol14.mean()), 3),
+                            "bord_de_chaussee": {"remplace_jusqu_a_m": list(CARTE_BORD_M), "anneau_m": list(CARTE_ANNEAU_M),
+                                                 "part_remplacee": part_carte_bord}},
              "part_couverte_par_les_photos": round(float(valide.mean()), 3),
              "seuils": {"ndvi_sol_nu": NDVI_NU, "ndvi_vert": NDVI_VERT, "ndvi_vigoureux": list(NDVI_VIGOUREUX),
                         "clarte_calcaire": list(CLARTE_CALCAIRE)},

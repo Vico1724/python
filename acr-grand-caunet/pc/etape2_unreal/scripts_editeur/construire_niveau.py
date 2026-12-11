@@ -56,6 +56,20 @@ TOL_BORNES_CM = 2.0
 M_SIMPLE = "/Game/Materials/General/Masters/M_Simple"
 PARAM_RELIEF = "Simple_Normal_Texture"
 RELIEF_PLAT = "T_GC_Relief_Plat"
+# Niveaux de détail fabriqués par le moteur pour les parois du bord de route et la roche des talus (cycle 7 de La Sainte
+# Baume, ses DECISIONS 67-68 ; repris de Mazaugues - Rougiers le 11/12/2026) : un seul niveau jusque-là, toute la roche
+# gardait sa pleine géométrie à toute distance. (part des triangles, taille à l'écran) : une paroi de 100 m reste entière
+# jusqu'à environ 240 m. Les falaises lointaines n'en reçoivent pas (découpées dans les dalles du relief : leur bord réduit
+# ne suivrait plus celui de la dalle, d'où des fentes de loin ; cycle 9 de La Sainte Baume).
+LODS_AUTO = {"prefixes": ("SM_GrandCaunetRock_", "SM_GrandCaunetTalusRoche"),
+             "paliers": ((1.0, 1.0), (0.5, 0.30), (0.25, 0.12), (0.1, 0.04))}
+
+
+def lods_voulus(e):
+    """Paliers de niveaux de détail à fabriquer pour un élément du manifeste (vide : aucun)."""
+    if e["nom"].startswith(LODS_AUTO["prefixes"]):
+        return LODS_AUTO["paliers"]
+    return ()
 
 
 # --- construction incrémentale (--incremental, défaut de chaine_decor.ps1) ---
@@ -183,6 +197,26 @@ def v_regler_maillage(sm):
     if bs.get_editor_property("distance_field_resolution_scale") != 0.0:
         bs.set_editor_property("distance_field_resolution_scale", 0.0)
         sub.set_lod_build_settings(sm, 0, bs)
+
+
+def v_lods_auto(sm, paliers):
+    """Niveaux de détail réduits par le moteur (réduction quadrique), tailles à l'écran imposées. Renvoie le nombre de
+    niveaux. Vérifié dans l'éditeur UE 5.6 par La Sainte Baume (StaticMeshEditorSubsystem.set_lods, cycle 7)."""
+    sub = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    for opt_cls, set_cls in (("StaticMeshReductionOptions", "StaticMeshReductionSettings"),
+                             ("EditorScriptingMeshReductionOptions", "EditorScriptingMeshReductionSettings")):
+        if hasattr(unreal, opt_cls) and hasattr(unreal, set_cls):
+            reglages = [getattr(unreal, set_cls)(percent_triangles=float(p), screen_size=float(s)) for p, s in paliers]
+            opts = getattr(unreal, opt_cls)(auto_compute_lod_screen_size=False, reduction_settings=reglages)
+            return sub.set_lods(sm, opts)
+    raise RuntimeError("options de réduction introuvables dans cette version")
+
+
+def v_nombre_lods(sm):
+    try:
+        return unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).get_lod_count(sm)
+    except Exception:
+        return 0
 
 
 def v_bornes_maillage(sm):
@@ -571,7 +605,8 @@ class Construction:
     # --- maillages ---
     def importer_maillage(self, e, controler=True):
         chemin = e["chemin_ue"]
-        reglages = REGLAGES_MAILLAGE               # pas de niveaux de détail fabriqués ici (LODS_AUTO de La Sainte Baume)
+        # signature inchangée pour les maillages sans niveaux de détail (pas de réimport) ; paliers notés pour la roche
+        reglages = REGLAGES_MAILLAGE + (f";lods={json.dumps(lods_voulus(e))}" if lods_voulus(e) else "")
         garde, empreinte = self.deja_importe(e, reglages)
         if garde:                                  # incrémental : même fichier, mêmes réglages, ni import ni reconstruction
             sm = v_charger(chemin)
@@ -602,13 +637,22 @@ class Construction:
             unreal.EditorAssetLibrary.delete_directory(tampon)
         sm = v_charger(chemin)
         v_regler_maillage(sm)
+        if lods_voulus(e):                                 # parois et roche des talus : niveaux de détail du moteur
+            try:
+                n = v_lods_auto(sm, lods_voulus(e))
+                self.rapport["maillages_avec_lods"] = self.rapport.get("maillages_avec_lods", 0) + (1 if n and n > 1 else 0)
+            except Exception as ex:                       # pas bloquant : le maillage reste à un seul niveau
+                if not self.rapport.get("lods_en_echec"):
+                    self.alerte(f"{e['nom']} : niveaux de détail non fabriqués ({ex})")
+                self.rapport["lods_en_echec"] = self.rapport.get("lods_en_echec", 0) + 1
         sec = v_nom_section(sm)
         if sec != e["section_materiau"]:
             self.alerte(f"{e['nom']} : section « {sec} » au lieu de « {e['section_materiau']} » (sans conséquence)")
         if controler:
             self.controle_bornes(e, sm)
         v_enregistrer(chemin)
-        self.noter(chemin, empreinte, reglages)
+        if not lods_voulus(e) or v_nombre_lods(sm) > 1:     # niveaux de détail manqués : refaits à la prochaine construction
+            self.noter(chemin, empreinte, reglages)
         self.rapport["maillages"] += 1
         return sm
 

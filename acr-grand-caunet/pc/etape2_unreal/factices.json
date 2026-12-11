@@ -3502,6 +3502,14 @@
    "essai": "variante de décalque du jeu désignée telle quelle par nos DecalActor (scripts/16_paquet_unreal.py, DETAILS)"
   },
   {
+   "objet": "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalPebbles",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Environments/RallyShared/Materials/M_MasterDecals_WorldSpace",
+   "role": "decalque_du_jeu",
+   "static_switch": {},
+   "essai": "variante de décalque du jeu désignée telle quelle par nos DecalActor (scripts/16_paquet_unreal.py, DETAILS)"
+  },
+  {
    "objet": "/Game/Props/NonDrivableVehicles/MasterMaterial/M_NonDriveableVehicleGlass",
    "type": "Material",
    "parametres_texture": [],

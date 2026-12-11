@@ -482,3 +482,173 @@ La version précédente, le build 24 sur sa copie vu en jeu le 18/11, est gardé
 - le commissaire du STOP du départ : dans l'axe, puis s'écarte à gauche ;
 - le parapet du PK 6 091 ;
 - les plaques sur la voiture.
+
+## 20. Chaussée visible façon Munster : grain, reprises, fissures (11/12/2026)
+
+**Constat du directeur** (captures du 11/12/2026). Notre enrobé fait « photo à plat » : sombre, uni, sans matière. Munster, la spéciale goudronnée du jeu, montre un asphalte gris clair un peu beige, granuleux, avec des pièces, des fissures et des traces de pneus. **Demande : rendu seul**, sans toucher la route physique, son adhérence ni sa collision.
+
+**Relevé dans le jeu** (`acr-ref export-many`, build 26756580, `AlsaceS2Munster/AsphaltMaterial` et `MonteCarloS1Bollene/AsphaltMaterial`). Tous héritent du maître `M_AsphaltMaster_Adv`.
+
+| Paramètre | `MI_BolleneAsphalt1` (ancien parent) | `MI_MunsterAsphalt1` | `MI_MunsterAsphalt1patches` (nouveau parent) |
+|---|---|---|---|
+| Texture de base | `T_MonteCarlo_AsphaltRoad_01` (sRGB moyen 86, 84, 78) | `T_AlsaceAsphalt1` (137, 121, 105 : 2 à 2,7 fois plus clair en linéaire) | hérité de Munster |
+| `Base_Tint` | (2,4 ; 2,4 ; 2,4 ; 1) | (0,5 ; 0,5 ; 0,5 ; 0), `Base_Tint_Exterior` idem | hérité |
+| `ColorContrastMacro` | 0,7 | 0,6 | hérité |
+| Masque des grandes fissures | `T_AsphaltMacroMask_Cracked_05` | `T_AsphaltMacroMask_Cracked_03` | hérité |
+| `Base_NormalStrength` | 2,0 | 2,0 | hérité |
+| Grain (`BaseTiling`, `Grooves_LargeGrainColorMultiply`) | 2 ; 0,9 | 3 ; 0,7 | hérité |
+| Reflets (`Base_Specular`, `Base_SpecMaskPower`) | défaut ; 1 | 0,3 ; 8 | hérité |
+| `MacroFeaturesRoadMasking` | non | oui | hérité |
+| `Patches_Enabled` (pièces dessinées) | non | non | **oui**, `Patches_Quantity` 0,3, `Patches_Roughness` 1,3, `Patches_NormalStrengthSurface` 0,5 |
+| `BaseVariation_Enabled` (fissures fines) | non | non | non (seule `MI_BolleneAsphalt1Track1412` l'active) |
+
+Notre `MI_GC_Enrobe` n'y réglait que `Base_Tint` (3,35 ; 3,2 ; 2,95 ; 1) et `ColorContrastMacro` 0,4. Son relief était donc déjà à 2,0, hérité de Bollène, et non à 1,0.
+
+**Choix.** Le parent de `MI_GC_Enrobe` devient `MI_MunsterAsphalt1patches`, **sans aucun réglage à nous** (`data/reference/matieres_du_jeu.json`, clés `parent` et `maitre` ; anciennes valeurs gardées sous `avant_11_12_2026`). `liste_factices.py` déclare le factice de ce parent, et `factices.json` est régénéré.
+
+Pourquoi ne garder ni notre teinte ni notre contraste :
+- notre teinte était étalonnée sur la texture sombre de Bollène ; sur celle de Munster, 2 à 2,7 fois plus claire, elle aurait presque blanchi la route ;
+- Munster est justement la référence du directeur, et on la reprend telle qu'elle est en jeu.
+
+La variante Track1412 de Bollène, qui a des fissures fines mais pas de pièces, est écartée.
+
+**À reconstruire.** Seulement le décor Unreal : étape 16 (le manifeste ne porte plus de `reglages_du_jeu` pour l'enrobé), puis `chaine_decor.ps1`, qui relance `liste_factices.py` et `creer_factices.py`. Les maillages ne changent pas et `--incremental` les garde. La route physique, les tables et le mod de l'étape 1 ne changent pas : nos maillages visibles n'ont pas de collision, et l'adhérence vient de la route physique (`PM_SurfaceTarmacSmooth`). `relire_decor.py` contrôle que la variante cuite désigne bien le nouveau parent, sans réglage ni permutation propre.
+
+**Risques, à juger en jeu :**
+- **Clarté sous le soleil de Provence.** Si la route sort trop claire ou trop sombre, on la règle par un `Base_Tint` à nous, à étalonner sur la texture de Munster (pas sur les anciennes valeurs).
+- **Dépliage.** Les routes de Munster ont 5 jeux d'UV ; la nôtre n'en a qu'un, à 4 m par unité, centré sur l'axe. Si les pièces sont tracées d'après UV1, le moteur reprend UV0 : elles seront environ deux fois plus petites qu'à Munster. La texture de base, elle, est plaquée d'après le monde (`UseWSPlanarUV`) et ne change pas.
+- **Couleur de sommet.** Elle reste (0, 0, 0, 0). À Munster, le vert varie de 0 à 255 le long de la route, sans doute pour les traces de trajectoire. Nos traces restent celles des décalques. C'est une piste pour plus tard.
+- **Retour arrière.** Il suffit de supprimer `parent` et `maitre` et de remettre les valeurs de `avant_11_12_2026`.
+
+**Correction du soir (11/12/2026).** Le directeur : « la couleur de l'enrobé n'est pas un souci. Je ne veux pas que notre enrobé ressemble à celui de Munster ; c'était à titre comparatif pour l'aspect physique (volume, épaisseur) ». Le parent `MI_MunsterAsphalt1patches` reste, pour ses pièces en relief, son grain grossier et sa crasse. Mais `MI_GC_Enrobe` reprend les textures de base de Bollène (`T_MonteCarlo_AsphaltRoad_01_C/_N/_L`), sa répétition (`BaseTiling` 2) ainsi que notre `Base_Tint` (3,35 ; 3,2 ; 2,95) et notre `ColorContrastMacro` (0,4). La couleur de l'enrobé redevient celle d'avant. Les reprises gardent la teinte de pièce du jeu (`Patches_ColorTextureMultiplier`).
+
+**Abandon (11/12/2026, plus tard dans la soirée).** Le directeur : « si il n'y en a pas sur les vidéos de reconnaissance, je n'en veux pas ». La vidéo de reconnaissance montre bien des reprises, 30 relevées dans `aspect_chaussee.json`. Mais les pièces de `MI_MunsterAsphalt1patches` se placent selon le motif du matériau, pas à ces endroits-là. `MI_GC_Enrobe` revient donc exactement à son état d'avant le 11/12 : parent `MI_BolleneAsphalt1`, `Base_Tint` (3,35 ; 3,2 ; 2,95) et `ColorContrastMacro` 0,4. Les 30 reprises relevées pourraient être posées à leur place réelle en décalques, comme les traces de pneus ; ce n'est pas fait.
+
+## 21. Parois rocheuses reprises de La Sainte Baume, par Mazaugues - Rougiers (11/12/2026)
+
+**Objet.** Les parois du Grand Caunet avaient encore les défauts corrigés à La Sainte Baume aux cycles 2 à 9 (`acr-sainte-baume/DECISIONS.md`, 33, 34, 45, 46, 52, 62, 68, 78, 80, 82, 83) :
+- triangles retournés un à un, d'où une roche « creuse » ;
+- texture dépliée le long de la route : traînées sur les côtés des blocs ;
+- joints de 14 cm et cassures de 22 cm : fentes noires ;
+- replat qui replonge : roche « en feuilles » ;
+- aucun masque de roche nue et aucun niveau de détail.
+
+Mazaugues - Rougiers les a reprises le 28/11/2026 (`acr-mazaugues-rougiers/journal/portage_parois_20261128.md`). Le Grand Caunet reprend sa version. **Rendu seul** : les parois du décor n'ont pas de collision. La route physique, `08`, `09` et `11` ne sont pas touchés, pas plus que les murs « rendu roche » de `ouvrages_parapets.json`.
+
+**`scripts/16_paquet_unreal.py`**
+- **Parois du bord de route** (`ROCHE_MASQUE`, `ROCHE`, `ROCHE_RELIEF_CONTINU`, `parois_rocheuses`) :
+  - au-dessus de la hauteur relevée, la roche monte tant que le masque de roche nue la voit, jusqu'à 30 m ;
+  - portée en travers de 30 m (10 avant) ;
+  - lits plus fins (« lite » de 12 à 30 cm), front penché de 58 à 80°, blocs plus courts ;
+  - décrochements adoucis (0,07 m pour « lite », 0,38 avant) ;
+  - joints de 8 cm et cassures de 12 cm ;
+  - relief continu plus fort ;
+  - replat gardé à hauteur d'arête ;
+  - un seul sens pour toute la grille ;
+  - texture projetée face par face (`uv_par_face`) ;
+  - pas de 15 cm le long de la route, comme à La Sainte Baume (12,5 cm avant ; Mazaugues l'a gardé) ;
+  - sans le masque, la roche s'arrête à la hauteur relevée (`masque_en` renvoie 0, comme à Mazaugues) ;
+  - bilan par paroi imprimé.
+- **Hauteur corrigée** (`hauteur_corrigee`) : seul le champ `hauteur_corrigee_m` compte. Une seule paroi le porte, celle de l'épingle du km 4,08 (PK 4 080-4 107 gauche). Au-dessus de 1,2 fois cette hauteur, ni le masque ni la roche des talus ne montent.
+- **Roche des talus** (`TALUS_ROCHE`, `grandes_plaques`, `roche_des_talus`, appelée dans `terrain_jeu` après l'abaissement sous la chaussée) :
+  - faces du terrain de plus de 40°, nues selon le masque, à plus de 6 m de l'axe ;
+  - plaques d'un seul tenant d'au moins 30 m² ;
+  - maillages `SM_GrandCaunetTalusRoche_*`, matière `MI_GC_Roche`.
+
+**`pc/etape2_unreal/scripts_editeur/construire_niveau.py`** :
+- `LODS_AUTO`, `lods_voulus`, `v_lods_auto` et `v_nombre_lods` ;
+- niveaux de détail du moteur (100, 50, 25 et 10 %, aux tailles 1 ; 0,30 ; 0,12 ; 0,04) pour `SM_GrandCaunetRock_*` et `SM_GrandCaunetTalusRoche*` ;
+- les paliers entrent dans l'empreinte de ces seuls maillages : les autres ne sont pas réimportés ;
+- un échec lève une alerte sans bloquer la construction.
+
+**Outils** (`scripts/outils/`, copiés de Mazaugues) :
+- `roche_nue.py` écrit `data/processed/roche_nue_50cm.tif`. Le couloir n'a que 0,7 % de pentes de plus de 42°, dont 4 % de roche nue ;
+- `talus_raides.py` écrit `data/processed/talus_raides.json` : 19 tronçons, 546 m, dont 278 m sans paroi ;
+- `controle_roche.py` et `controle_visibilite_roche.py` ;
+- `parois_auto.py`, avec un seuil de 0,5 et une option `--seuil`.
+
+**Données inchangées.** `parois_rocheuses.json` garde ses 86 parois, relues sur la reconnaissance. `parois_auto.py --essai` ne propose qu'une paroi au seuil de 0,5 : PK 2 800-2 816 gauche, roche nue 0,84. La relecture y a deux éboulis, donc elle n'est pas ajoutée. Au seuil de 0,25, il y en aurait quatre (52 m).
+
+**Résultat** (étape 16, 7 min 50, sans erreur ; `controle_roche.py`, `controle_visibilite_roche.py` aux PK 2 120, 3 110, 4 075 et 5 575) :
+
+| | Avant | Après |
+|---|---|---|
+| Parois du bord de route | 25 maillages, 491 691 triangles | 25 maillages, 759 m, 519 246 triangles |
+| Roche des talus | aucune | 3 maillages, 3 816 triangles (106 faces du terrain ; 563 faces isolées laissées au terrain) |
+| Étirement de texture des parois | médiane 1,40, p95 8,92, 32 % au-delà de 2 | médiane 1,05, p95 1,33, 0 % |
+| Normales contre le sens des sommets | 0 | 0 |
+| Pixels de roche vus par l'envers | non mesuré | 0 % aux quatre PK |
+| Niveaux de détail | 1 | 4, à la prochaine construction du décor |
+| Instances | 581 995 | 581 995 |
+
+**Ce qu'il faut savoir.**
+- Le masque ne fait presque rien monter ici : la médiane des montées est de 0,0 m, et au plus +0,1 m sur une paroi. Le Grand Caunet est peu rocheux, et ses hauteurs relevées tiennent. L'essentiel du gain est dans la forme : lits fins, front penché, plus de roche creuse, de traînées ni de fentes.
+- **Non repris** :
+  - la roche grise par PK de La Sainte Baume (`ROCHE_GRISE_PK`, `roche_du_pk`) ;
+  - la teinte de `MI_GC_Roche` (celle du Grand Caunet est gardée) ;
+  - la garrigue au-dessus des parois corrigées (`garrigue_verifiee`) : le Grand Caunet n'a pas de tapis de garrigue (`tapis_vegetal`) ;
+  - les falaises lointaines de Mazaugues (plaques, faces boisées laissées à la photo) ;
+  - le masque dans le sol des pentes raides (`15b`).
+- **À reconstruire** : le décor seul (`chaine_decor.ps1`). Les 25 parois sont réimportées et les 3 maillages de talus sont nouveaux. Aucune matière ni aucun factice nouveaux : tout reste en `MI_GC_Roche`.
+- **Retour arrière** : le bloc des parois et la roche des talus sont commentés « Portage de La Sainte Baume » dans `16_paquet_unreal.py`. Le pas de 12,5 cm se remet avec `ROCHE["pas_m"]`.
+
+## 22. Traces de pneus sur toute la trajectoire, bas-côtés en matière et en volume (11/12/2026)
+
+**Demande.** Deux reproches, captures du 11/12/2026 :
+- trop peu de traces de pneus : 53 décalques dans 17 virages serrés, sur une trajectoire inventée. À Munster, les traces suivent toute la courbe ;
+- des bas-côtés « en photo à plat » : un fond pierreux uni, ou une herbe verte jusqu'au ras de l'enrobé, sans gravier ni cailloux.
+
+Rien ne touche la physique : ni 08, ni 09, ni 11, ni `export/stage_ir`. La ligne idéale de `stage.json` est seulement lue.
+
+**Traces (`16_paquet_unreal.py`, `DETAILS["trajectoire"]`, `ligne_ideale_au_pk`, `traces_de_trajectoire`).**
+- Les 55 virages de `virages_es.csv` d'au moins 20 degrés dans la spéciale sont tous habillés, de l'entrée du freinage (6 à 22 m avant) à la sortie (4 à 16 m après).
+- La gomme (`MI_AsphaltDecal_LightRubber`) est posée en chaîne de boîtes courtes (3,5 à 6,5 m, flèche de 22 cm au plus). Chaque boîte est orientée sur la corde de la ligne idéale entre ses deux bouts : la chaîne suit donc la courbe. La part gardée va de 12 % (grande courbe) à 55 % (épingle).
+- Les traces noires (`MI_AsphaltTiresMarksDecal`) sont posées au freinage, à la corde et à la sortie, plus nombreuses dans les virages serrés.
+- Toutes les boîtes restent sur l'enrobé, à 15 cm des bords au moins.
+- L'ancienne section des épingles est coupée (`DETAILS["epingles"]["actif"]`).
+
+**Bords de l'enrobé (`DETAILS["bords"]`, `gravier_des_bords`).** Des gravillons (`MI_AsphaltDirtDecalGravel`), du cailloutis (`MI_AsphaltDirtDecalPebbles`, nouveau) et de la terre (`MI_AsphaltDirtDecalDirtDebree`) sont posés à cheval sur le bord.
+- Ils sont plus serrés là où le sol de l'accotement est nu, et à l'intérieur des virages.
+- Il n'y en a pas sur un accotement de plus de 22 degrés, ni là où il sort de la boîte de projection.
+
+**Cailloutis en volume (`CAILLOUTIS`, `cailloutis_du_bord`).** Des pierres du projet (`SM_GrandCaunetStoneA` à `D`, déjà importées) sont semées de 0,12 à 3 m du bord.
+- Elles mesurent 4 à 24 cm, surtout petites, et sont à demi enfoncées et basculées.
+- On en compte 0,25 à 2,6 par m² selon le sol nu, plus à l'intérieur des virages.
+- Elles n'ont ni collision ni ombre, et s'effacent entre 40 et 60 m.
+
+**Sols (`15b_sols_du_jeu.py`, portage de Mazaugues - Rougiers et de La Sainte Baume par blocs ; ZD_* du Grand Caunet gardés).**
+- Sol ouvert nu sur la photo (`SOL_OUVERT_NU`) : herbe sèche, dalle calcaire et terre au lieu du fond pierreux uni.
+- Aires de pierre hors de la zone de départ (`AIRE_PIERRE`).
+- Pentes raides : la pierraille n'est gardée que là où `roche_nue_50cm.tif` voit la roche (7 % des pentes raides) ; ailleurs, litière, herbe sèche et un peu de terre.
+- Bande d'accotement (`ACCOTEMENT_NU`) : verte là où l'infrarouge voit de la végétation, comme avant ; sur un accotement nu, herbe sèche, cailloux et terre.
+- Carte de couleur (`CARTE_BORD_M`) : jusqu'à 2,5 m du bord (fondu jusqu'à 6 m), la couleur des abords adoucie remplace la photo. La photo y montrait l'enrobé, les voitures et les ombres des arbres.
+
+**Résultat** (15b en 93 s ; étape 16 en 7 min 49, sans erreur) :
+
+| | Avant | Après |
+|---|---|---|
+| Gomme | 14 | 277 |
+| Traces noires | 39 | 173 |
+| Virages habillés | 17 | 55 |
+| Gravillons + cailloutis + terre (débris) | 12 + 0 + 8 | 84 + 73 + 45 |
+| Décalques au total | 102 | 681 |
+| Pierres du cailloutis des accotements | 0 | 23 592 |
+| Instances au total | 581 995 | 601 132 |
+| Sol (parts moyennes) : fond pierreux, herbe sèche, terre | 0,308 ; 0,170 ; 0,055 | 0,302 ; 0,208 ; 0,026 |
+
+**Ce qu'il faut savoir.**
+- **Nouveau factice** : `AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalPebbles`, ajouté à `pc/etape2_unreal/outils/liste_factices.py`. `chaine_decor.ps1` le crée. Son parent dans le jeu n'a pas été relu (supposé `M_MasterDecals_WorldSpace`, comme les gravillons) ; ses gabarits et couleurs sont ceux des gravillons.
+- **Non repris** :
+  - `MI_AsphaltDecalProceduralSkids_01` (comportement « procédural » inconnu) ;
+  - les galets de Munster (`SM_Stones_and_Pebbles_Pack_*`) : ils y portent la matière `MI_AlsaceGravelScatter` en remplacement, et nos groupes d'instances ne savent pas remplacer une matière ;
+  - les bandes de bord de Munster ou de Bollène (`...SideFirstChild...`).
+- **Coût de rendu** : 681 DecalActor, contre 102 (environ 100 par km, plus que Bollène). Il faut regarder la fluidité dans les virages.
+- **À voir en jeu** :
+  - si la gomme sur toute la courbe n'est pas trop marquée dans les grandes courbes ;
+  - si le gravier à cheval sur le bord n'est pas trop visible sur l'enrobé ;
+  - la carte de couleur près du bord. L'usage exact de `Texture` par `M_TerrainMaster_light` n'est pas relu : `EnableBlendSatMapBG` est faux, et `DistanceShading` commence à 100 m.
+- **Retour arrière** :
+  - `DETAILS["trajectoire"]` / `"bords"` : supprimer les appels 3 bis et 3 ter dans `details_de_chaussee` ;
+  - `DETAILS["epingles"]["actif"]` à True ;
+  - retirer l'appel de `cailloutis_du_bord` dans `main` ;
+  - pour 15b, les blocs sont commentés « 11/12/2026 ».

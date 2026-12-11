@@ -778,6 +778,277 @@ def bande_de_bord(ch, ref):
     return pos.astype(np.float32), nrm.astype(np.float32), tri
 
 
+# --- Roche des talus (La Sainte Baume, cycles 3, 4, 5 et 9d, DECISIONS 41, 46, 52, 82 ; repris de Mazaugues - Rougiers
+# le 11/12/2026) -------------------------------------------------------------------------------------------------------
+# Les grands talus du couloir (au-delà des parois du bord de route) sont le terrain lui-même : facettes de 1 à 4 m,
+# habillées par la matière de sol du jeu projetée d'en haut, donc étirée en traînées sur une pente. Les faces du terrain
+# plus raides que "pente_deg" là où le masque de roche nue (scripts/outils/roche_nue.py) la voit, à plus de "route_m" de
+# l'axe, quittent le terrain et deviennent une roche fine : chaque triangle redécoupé en "decoupe"² triangles, altitude
+# relue sur le MNT LiDAR à 50 cm, bancs horizontaux et blocs en relief (vers l'aval de la pente), texture projetée face
+# par face (uv_par_face). Les sommets du bord de la sélection ne bougent pas : ni fente ni marche avec le terrain voisin.
+# Valeurs générales de La Sainte Baume gardées, comme à Mazaugues - Rougiers (son journal/portage_parois_20261128.md).
+# Au Grand Caunet, le masque (scripts/outils/roche_nue.py, 11/12/2026) voit 0,7 % du couloir à plus de 42°, dont 4 % nus.
+TALUS_ROCHE = {"pente_deg": 40.0, "masque": 0.35, "route_m": 6.0, "decoupe": 6, "uv_m": 3.0,   # cycle 4 : 6 au lieu de 4
+               "plaque_min_m2": 30.0,   # cycle 5 : plaques d'un seul tenant d'au moins 30 m² (grandes_plaques)
+               "banc_m": (0.5, 1.4), "saillie_m": 0.32, "bloc_m": 1.6, "grain_m": 0.06, "cellule_m": 350.0,
+               "plafond_corrige": 1.2}  # cycle 9d : pas de roche au-dessus de 1,2 fois une hauteur corrigée (même côté)
+
+
+def hauteur_corrigee(e):
+    """Hauteur d'une paroi corrigée d'après Street View ou l'essai en jeu, qui fait foi au-dessus du relevé (ou None).
+
+    Au Grand Caunet comme à La Sainte Baume (cycle 9), c'est le champ "hauteur_corrigee_m" de parois_rocheuses.json : une
+    seule paroi le porte, celle de l'épingle du km 4,08 (PK 4 080-4 107 gauche, 1,2 à 2,5 m, test de la douzième version).
+    Mazaugues - Rougiers lit aussi sa trace "essai_20261128", qui n'existe pas ici."""
+    if e.get("hauteur_corrigee_m"):
+        return [float(v) for v in e["hauteur_corrigee_m"]]
+    return None
+
+
+def grandes_plaques(tri, pos, sel, aire_min_m2, voisins_min=2):
+    """Masque `sel` (booléen par face de `tri`) débarrassé des faces isolées (cycle 5 de La Sainte Baume).
+
+    Essai de sa v4 (23/11/2026) : « bugs graphiques », triangles gris clair semés sur les versants verts. La roche était
+    choisie face par face (pente, masque de roche nue) : une face raide isolée au milieu de la garrigue devenait une
+    plaque de roche triangulaire de 2 à 15 m, de couleur et de matière tranchées sur le sol. Une vraie barre rocheuse est
+    une plaque d'un seul tenant. On retire d'abord, plusieurs fois, les faces qui ont moins de `voisins_min` voisines
+    retenues (par une arête), puis les plaques d'un seul tenant de moins de `aire_min_m2`."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    sel = np.asarray(sel, bool).copy()
+    idx = np.flatnonzero(sel)
+    if len(idx) == 0:
+        return sel
+    t = tri[idx]
+    ar = np.vstack([np.sort(t[:, [0, 1]], 1), np.sort(t[:, [1, 2]], 1), np.sort(t[:, [2, 0]], 1)])
+    face = np.tile(np.arange(len(idx)), 3)
+    cle = ar[:, 0].astype(np.int64) * (int(tri.max()) + 1) + ar[:, 1]
+    ordre = np.argsort(cle, kind="stable")
+    cle_s, face_s = cle[ordre], face[ordre]
+    meme = cle_s[1:] == cle_s[:-1]
+    a, b = face_s[:-1][meme], face_s[1:][meme]                 # paires de faces qui partagent une arête
+    vivant = np.ones(len(idx), bool)
+    for _ in range(3):
+        nv = np.zeros(len(idx), int)
+        ok = vivant[a] & vivant[b]
+        np.add.at(nv, a[ok], 1)
+        np.add.at(nv, b[ok], 1)
+        vivant &= nv >= voisins_min
+    ok = vivant[a] & vivant[b]
+    g = coo_matrix((np.ones(int(ok.sum())), (a[ok], b[ok])), shape=(len(idx), len(idx)))
+    _, lab = connected_components(g, directed=False)
+    p3 = pos[t]
+    aire = 0.5 * np.linalg.norm(np.cross(p3[:, 1] - p3[:, 0], p3[:, 2] - p3[:, 0]), axis=1)
+    aire_lab = np.bincount(lab, weights=aire * vivant)
+    vivant &= aire_lab[lab] >= aire_min_m2
+    sel[idx[~vivant]] = False
+    return sel
+
+
+def uv_par_face(pos3, uv_m, origine):
+    """Coordonnées de texture d'une roche, face par face (cycle 4 de La Sainte Baume).
+
+    Essai de sa v3 (22/11/2026) : traînées et stries sur les parois. Les parois du bord de route dépliaient la texture le
+    long de la route : les côtés des blocs, qui regardent le pilote, recevaient 12 cm de texture étirés sur 40 à 80 cm.
+    Depuis : projection par face, sur le plan vertical le plus proche parmi huit directions (tous les 22,5 degrés,
+    étirement en largeur au plus 2 %), u horizontal et v selon l'altitude ; une face peu pentue (normale à plus de 0,75
+    vers le haut) est projetée vue de dessus. Les faces voisines de même direction partagent le même repère, donc la
+    texture est continue sur la face d'un banc ; les raccords ne tombent qu'aux changements de direction, comme sur une
+    vraie roche fracturée. `pos3` : (faces, 3, 3) ; renvoie (faces * 3, 2)."""
+    p = pos3 - np.asarray(origine, float)[None, None, :]
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    ang = np.round(np.arctan2(n[:, 2], n[:, 0]) / (np.pi / 8.0)) * (np.pi / 8.0)
+    tx, tz = -np.sin(ang), np.cos(ang)                         # tangente horizontale de la direction retenue
+    u = (p[:, :, 0] * tx[:, None] + p[:, :, 2] * tz[:, None])
+    v = -p[:, :, 1]
+    dessus = np.abs(n[:, 1]) > 0.75
+    u = np.where(dessus[:, None], p[:, :, 0], u)
+    v = np.where(dessus[:, None], p[:, :, 2], v)
+    return (np.stack([u, v], axis=2) / uv_m).reshape(-1, 2)
+
+
+def roche_des_talus(P, ref, pos, tri, ch):
+    """Masque des triangles du terrain à garder ; les autres sont rendus en roche fine (TALUS_ROCHE)."""
+    import rasterio
+    garde = np.ones(len(tri), bool)
+    f_m, f_t = ROOT / "data" / "processed" / "roche_nue_50cm.tif", ROOT / "data" / "raw" / "mnt_lidarhd_50cm.tif"
+    if not (f_m.exists() and f_t.exists()):
+        print("  roche des talus : masque de roche nue absent (scripts/outils/roche_nue.py), rien de fait")
+        return garde
+    T = TALUS_ROCHE
+    p3 = pos[tri]
+    fn = np.cross(p3[:, 1] - p3[:, 0], p3[:, 2] - p3[:, 0])
+    fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12)
+    raide = np.abs(fn[:, 1]) < math.cos(math.radians(T["pente_deg"]))
+    cen = p3.mean(1)
+    x93, y93 = cen[:, 0] + ref["x0"], ref["y0"] - cen[:, 2]
+    with rasterio.open(f_m) as d:
+        M, tm = d.read(1), d.transform
+    c = ((x93 - tm.c) / tm.a).astype(int); l = ((y93 - tm.f) / tm.e).astype(int)
+    ok = (c >= 0) & (l >= 0) & (c < M.shape[1]) & (l < M.shape[0])
+    nu = np.zeros(len(tri), np.float32)
+    nu[ok] = M[l[ok], c[ok]]
+    loin = cKDTree(ch["A"][:, :2]).query(np.column_stack([x93, y93]))[0] > T["route_m"]
+    choix = raide & (nu >= T["masque"]) & loin
+    print(f"  roche des talus : {int(raide.sum())} faces de plus de {T['pente_deg']:.0f}°, dont {int(choix.sum())} nues "
+          f"(masque >= {T['masque']}) à plus de {T['route_m']:.0f} m de l'axe")
+    # cycle 9d de La Sainte Baume : là où une paroi a une hauteur corrigée (garrigue ou terre au-dessus d'une bande de roche
+    # de 0,5 à 2 m), pas de talus rocheux plus haut que 1,2 fois cette hauteur au-dessus de la route, du même côté
+    f_par = ROOT / "data" / "reference" / "parois_rocheuses.json"
+    if f_par.exists() and "pk" in ch and ch["A"].shape[1] >= 3:
+        corr = [(float(e["pk_debut_m"]), float(e["pk_fin_m"]), e["cote"], T["plafond_corrige"] * max(hauteur_corrigee(e)))
+                for e in json.loads(f_par.read_text(encoding="utf-8"))["parois"] if hauteur_corrigee(e)]
+        if corr:
+            _, ia = cKDTree(ch["A"][:, :2]).query(np.column_stack([x93, y93]))
+            ib = np.minimum(ia + 1, len(ch["A"]) - 1)
+            tg = ch["A"][ib, :2] - ch["A"][np.maximum(ib - 1, 0), :2]
+            vx, vy = x93 - ch["A"][ia, 0], y93 - ch["A"][ia, 1]
+            gauche = (tg[:, 0] * vy - tg[:, 1] * vx) > 0
+            h_route = cen[:, 1] - (ch["A"][ia, 2] - ref["z0"])
+            pk_f = ch["pk"][ia]
+            trop_haut = np.zeros(len(tri), bool)
+            for a, b, cote, hmax in corr:
+                trop_haut |= (pk_f >= a) & (pk_f <= b) & (gauche == (cote == "gauche")) & (h_route > hmax)
+            print(f"  roche des talus : {int((choix & trop_haut).sum())} faces au-dessus des hauteurs corrigées "
+                  f"({len(corr)} parois) laissées au terrain")
+            choix &= ~trop_haut
+    n_avant_plaques = int(choix.sum())
+    choix = grandes_plaques(tri, pos, choix, T["plaque_min_m2"])                 # cycle 5 : pas de face isolée
+    print(f"  roche des talus : {n_avant_plaques - int(choix.sum())} faces isolées laissées au terrain "
+          f"(plaques de moins de {T['plaque_min_m2']:.0f} m²), {int(choix.sum())} gardées")
+    sel = np.flatnonzero(choix)
+    if len(sel) < 4:
+        return garde
+    garde[sel] = False
+    with rasterio.open(f_t) as d:
+        Z, tz, ndz = d.read(1).astype(np.float32), d.transform, d.nodata
+
+    def z_mnt(x, y, defaut):
+        cc, ll = (x - tz.c) / tz.a - 0.5, (y - tz.f) / tz.e - 0.5
+        c0, l0 = np.floor(cc).astype(int), np.floor(ll).astype(int)
+        okk = (c0 >= 0) & (l0 >= 0) & (c0 + 1 < Z.shape[1]) & (l0 + 1 < Z.shape[0])
+        c0, l0 = np.clip(c0, 0, Z.shape[1] - 2), np.clip(l0, 0, Z.shape[0] - 2)
+        fc, fl = cc - c0, ll - l0
+        v = Z[l0, c0] * (1 - fc) * (1 - fl) + Z[l0, c0 + 1] * fc * (1 - fl) + Z[l0 + 1, c0] * (1 - fc) * fl + Z[l0 + 1, c0 + 1] * fc * fl
+        bad = ~okk | ~np.isfinite(v) | ((v < -1000) if ndz is None else (Z[l0, c0] == ndz))
+        return np.where(bad, defaut, v)
+
+    ts = tri[sel].copy()
+    # Cycle 4 (« trous blancs ») : chaque triangle d'origine est orienté une fois (normale vers le haut, comme le
+    # terrain) et ses petits triangles héritent de ce sens : une facette en surplomb garde sa face visible vers l'extérieur.
+    n0 = np.cross(pos[ts[:, 1]] - pos[ts[:, 0]], pos[ts[:, 2]] - pos[ts[:, 0]])
+    a_retourner = n0[:, 1] < 0
+    ts[a_retourner] = ts[a_retourner][:, [0, 2, 1]]
+    # arêtes du bord de la sélection (une seule face sélectionnée) : leurs points restent sur l'arête d'origine
+    aretes = np.sort(np.vstack([ts[:, [0, 1]], ts[:, [1, 2]], ts[:, [2, 0]]]), axis=1)
+    u_, cnt = np.unique(aretes, axis=0, return_counts=True)
+    bord = {(int(a), int(b)) for (a, b), k in zip(u_, cnt) if k == 1}
+    sommets_bord = {s for e in bord for s in e}
+    n = T["decoupe"]
+    # points barycentriques (i, j) d'un triangle redécoupé, et ses petits triangles
+    bary, idx = [], {}
+    for i in range(n + 1):
+        for j in range(n + 1 - i):
+            idx[(i, j)] = len(bary)
+            bary.append((i / n, j / n))
+    bary = np.array(bary)
+    petits = []
+    for i in range(n):
+        for j in range(n - i):
+            petits.append((idx[(i, j)], idx[(i + 1, j)], idx[(i, j + 1)]))
+            if i + j < n - 1:
+                petits.append((idx[(i + 1, j)], idx[(i + 1, j + 1)], idx[(i, j + 1)]))
+    petits = np.array(petits)
+    # sommets : clé = (sommets d'origine, poids entiers) pour fusionner les points communs à deux faces
+    cles, P_, fixe = {}, [], []
+    tri_out = []
+    for (a, b, cidx) in ts:
+        ids = []
+        for (wb, wc) in bary:
+            wa = 1.0 - wb - wc
+            k = tuple(sorted(((int(a), round(wa * n)), (int(b), round(wb * n)), (int(cidx), round(wc * n))), key=lambda q: q[0]))
+            k = tuple(q for q in k if q[1] > 0)
+            if k not in cles:
+                cles[k] = len(P_)
+                P_.append(wa * pos[a] + wb * pos[b] + wc * pos[cidx])
+                sommets = [q[0] for q in k]
+                if len(sommets) == 1:
+                    fixe.append(sommets[0] in sommets_bord)               # sommet d'origine : fixe s'il est au bord
+                elif len(sommets) == 2:
+                    fixe.append((min(sommets), max(sommets)) in bord)      # point d'une arête de bord : fixe
+                else:
+                    fixe.append(False)
+            ids.append(cles[k])
+        ids = np.array(ids)
+        tri_out.append(ids[petits])
+    V = np.array(P_, np.float64)
+    F = np.vstack(tri_out)
+    fixe = np.array(fixe, bool)
+    vx, vy = V[:, 0] + ref["x0"], ref["y0"] - V[:, 2]
+    libre = ~fixe
+    # altitude relue sur le MNT à 50 cm (points intérieurs)
+    V[libre, 1] = z_mnt(vx[libre], vy[libre], V[libre, 1] + ref["z0"]) - ref["z0"]
+    # direction de saillie : vers l'aval, horizontale (gradient du MNT)
+    e_ = 0.6
+    gx = (z_mnt(vx + e_, vy, 0.0) - z_mnt(vx - e_, vy, 0.0)) / (2 * e_)
+    gy = (z_mnt(vx, vy + e_, 0.0) - z_mnt(vx, vy - e_, 0.0)) / (2 * e_)
+    gn = np.maximum(np.hypot(gx, gy), 1e-6)
+    aval_x, aval_y = -gx / gn, -gy / gn                                   # Lambert-93
+    alt = V[:, 1] + ref["z0"]
+    k_ = 7
+    # bancs : épaisseur variable, joints en creux, nez de banc en saillie, blocs qui avancent ou reculent
+    phase = alt / (T["banc_m"][0] + (T["banc_m"][1] - T["banc_m"][0]) * (0.5 + 0.5 * _fbm(vx / 23.0, vy / 23.0, k_ + 1, 2)))
+    phase += 0.35 * _fbm(vx / 6.0, vy / 6.0, k_ + 2, 3)
+    dans_banc = phase % 1.0
+    profil = np.clip(1.0 - np.abs(dans_banc - 0.35) / 0.65, 0.0, 1.0) ** 0.6     # saillant au tiers bas du banc
+    joint = np.clip(1.0 - np.minimum(dans_banc, 1.0 - dans_banc) / 0.08, 0.0, 1.0)  # creux du joint
+    banc_n = np.floor(phase)
+    bloc = _alea(np.floor((vx * aval_y - vy * aval_x) / T["bloc_m"] + 0.5 * banc_n), banc_n, k_ + 3) - 0.5
+    d = T["saillie_m"] * (0.55 * profil - 0.45 * joint + 0.6 * bloc) + T["grain_m"] * _fbm(vx / 0.35, alt / 0.35, k_ + 4, 2)
+    d = np.where(libre, d, 0.0)                     # les points du bord de la sélection ne bougent pas
+    # fondu vers le bord : la saillie s'éteint sur ~1 m autour des points fixes
+    if fixe.any():
+        dist_bord = cKDTree(V[fixe][:, [0, 2]]).query(V[:, [0, 2]])[0]
+        d *= np.clip(dist_bord / 1.0, 0.0, 1.0)
+    V[:, 0] += d * aval_x
+    V[:, 2] -= d * aval_y
+    # cycle 4 : la normale suit le sens des triangles (hérité du triangle d'origine), sans retournement face par face
+    fnn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    bon = np.linalg.norm(fnn, axis=1) > 1e-7
+    F, fnn = F[bon], fnn[bon]
+    vn = np.zeros_like(V)
+    for q in range(3):
+        np.add.at(vn, F[:, q], fnn)
+    vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-9)
+    P._controle_talus = {"faces": int(len(F)), "surplomb": int((fnn[:, 1] < 0).sum())}
+    usure = np.clip(0.28 + 0.45 * _fbm(vx / 3.0, alt / 1.5, k_ + 23, 3), 0.0, 0.62)
+    coul = np.column_stack([(255 * usure).astype(np.uint8), np.zeros(len(V), np.uint8), np.full(len(V), 255, np.uint8),
+                            np.full(len(V), 255, np.uint8)])
+    materiau_roche(P)
+    # un maillage par cellule de 350 m (centre des triangles)
+    cf = V[F].mean(1)
+    cle_c = np.floor(np.column_stack([cf[:, 0], cf[:, 2]]) / T["cellule_m"]).astype(int)
+    n_m, n_t = 0, 0
+    for kc in np.unique(cle_c, axis=0):
+        s_ = np.all(cle_c == kc, axis=1)
+        Fi = F[s_]
+        fnf = np.cross(V[Fi[:, 1]] - V[Fi[:, 0]], V[Fi[:, 2]] - V[Fi[:, 0]])
+        fnf /= np.maximum(np.linalg.norm(fnf, axis=1, keepdims=True), 1e-9)
+        # facettes franches : normale de face adoucie vers celle du sommet (roche fracturée)
+        pos_r = V[Fi].reshape(-1, 3)
+        uv_loc = uv_par_face(V[Fi], T["uv_m"], V[Fi].reshape(-1, 3).min(0))     # origine locale à la maille
+        nrm_r = 0.6 * np.repeat(fnf, 3, axis=0) + 0.4 * vn[Fi].reshape(-1, 3)
+        nrm_r /= np.maximum(np.linalg.norm(nrm_r, axis=1, keepdims=True), 1e-9)
+        P.maillage(f"SM_{NOM}TalusRoche_{int(kc[0])}_{int(kc[1])}".replace("-", "m"), "parois", f"{UE}/Bridges/Meshes",
+                   pos_r, nrm_r, uv_loc, np.arange(len(pos_r)).reshape(-1, 3), "MI_GC_Roche", ["complet"],
+                   couleurs=coul[Fi].reshape(-1, 4), extra={"genre": "talus_roche", "triangles_terrain": int(s_.sum())})
+        n_m += 1
+        n_t += len(Fi)
+    print(f"  roche des talus : {len(sel)} faces raides et nues du terrain refaites en {n_t} triangles de roche, {n_m} maillages")
+    return garde
+
+
 def terrain_jeu(P, ref, args, ch, ruban):
     """Terrain habillé par le matériau de terrain du jeu (variante de Bollène) au lieu de la photo aérienne.
 
@@ -807,6 +1078,10 @@ def terrain_jeu(P, ref, args, ch, ruban):
         haut = pos[sous, 1] > z_route - 0.08
         pos[sous[haut], 1] = z_route[haut] - 0.15
         n_abaisses = int(haut.sum())
+    # portage de La Sainte Baume par Mazaugues - Rougiers (11/12/2026) : faces raides et nues du couloir sorties du
+    # terrain, refaites en roche fine (roche_des_talus)
+    garde_t = roche_des_talus(P, ref, pos, tri, ch)
+    tri = tri[garde_t]
     n_bord = 0
     if args.bord_enrobe:
         bp, bn, bt = bande_de_bord(ch, ref)
@@ -2205,6 +2480,101 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     return bilan
 
 
+# Cailloutis des accotements (11/12/2026, bas-côtés « en photo à plat », comparés au gravier et aux galets semés au bord
+# des routes de Munster) : petites pierres calcaires du projet (scripts/pierres_calcaires.py, déjà posées sur les talus de
+# rocaille et dans les herbes) sur la bande de debut_m à bande_m au-delà du bord de l'enrobé, plus serrées près du bord
+# (décroissance exponentielle, portee_m), là où le sol est nu (15b_sols_du_jeu.py : fond pierreux, cailloux, terre) et à
+# l'intérieur des virages. Échelle = longueur de la pierre (m), surtout de petits cailloux (finesse). Sans collision ni
+# ombre, effacées à 40-60 m ; à demi enfoncées et basculées au hasard. Pas sur les pentes de plus de pente_max_deg.
+CAILLOUTIS = {"debut_m": 0.12, "bande_m": 3.0, "portee_m": 1.1, "par_m2": (0.25, 2.6), "bonus_interieur": 0.5,
+              "rayons_m": (25.0, 90.0), "pente_max_deg": 38.0, "disparition_cm": [4000, 6000], "finesse": 2.2,
+              "enfoncement": 0.30, "pierres": {"StoneA": (0.35, (0.04, 0.20)), "StoneB": (0.25, (0.05, 0.24)),
+                                               "StoneC": (0.25, (0.04, 0.18)), "StoneD": (0.15, (0.04, 0.16))}}
+
+
+def cailloutis_du_bord(P, ref, ch, pkf, sol, ruban):
+    """Cailloutis des accotements (CAILLOUTIS) : pierres du projet en groupes d'instances. Positions tirées au sort à
+    graine fixe : c'est un habillage, pas un relevé."""
+    import pierres_calcaires
+    C = CAILLOUTIS
+    rng = np.random.default_rng(SEED + 97)
+    nu = sol_nu_du_bord()
+    A, G, D, pk = ch["A"], ch["G"], ch["D"], ch["pk"]
+    t2 = np.gradient(A[:, :2], axis=0)
+    t2 /= np.linalg.norm(t2, axis=1, keepdims=True)
+    cap = np.unwrap(np.arctan2(t2[:, 1], t2[:, 0]))
+    k_ = np.gradient(cap) / np.maximum(np.gradient(pk), 1e-6)
+    from scipy.ndimage import uniform_filter1d
+    k_ = uniform_filter1d(k_, size=15)
+    force = np.clip((C["rayons_m"][1] - 1.0 / np.maximum(np.abs(k_), 1e-6)) / (C["rayons_m"][1] - C["rayons_m"][0]), 0.0, 1.0)
+    longueur = float(pk[-1] - pk[0])
+    pts, garde_p = [], []
+    for cote, B in (("gauche", G), ("droite", D)):
+        interieur = (k_ > 0) if cote == "gauche" else (k_ < 0)
+        n = int(C["par_m2"][1] * C["bande_m"] * longueur)
+        i = rng.integers(0, len(B) - 1, n)
+        f = rng.random(n)
+        b = B[i, :2] + (B[i + 1, :2] - B[i, :2]) * f[:, None]
+        nrm = b - (A[i, :2] + (A[i + 1, :2] - A[i, :2]) * f[:, None])
+        nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
+        d = C["debut_m"] + rng.exponential(C["portee_m"], n)
+        ok = d < C["bande_m"]
+        xy = b[ok] + nrm[ok] * d[ok, None]
+        # densité voulue (par m²) / densité tirée : décroissance exponentielle depuis le bord
+        part_nu = nu(xy) if nu is not None else np.full(len(xy), 0.5)
+        voulu = C["par_m2"][0] + (C["par_m2"][1] - C["par_m2"][0]) * part_nu
+        voulu = voulu * (1.0 + C["bonus_interieur"] * (force[i[ok]] * interieur[i[ok]]))
+        pts.append(xy)
+        garde_p.append(rng.random(len(xy)) < np.clip(voulu / (C["par_m2"][1] * (1.0 + C["bonus_interieur"])), 0.0, 1.0))
+    xy = np.vstack(pts)[np.concatenate(garde_p)]
+    interdit = [ruban.buffer(0.08)]
+    if (OUT / "annexes_revetues.geojson").exists():
+        interdit += annexes_l93()
+    interdit += regles_arbres.constructions_zone_depart(ROOT) + regles_arbres.parc_assistance(ROOT)
+    zone = shapely.union_all(interdit)
+    shapely.prepare(zone)
+    xy = xy[~shapely.intersects_xy(zone, xy[:, 0], xy[:, 1])]
+    g = m08.to_gltf(np.column_stack([xy, np.zeros(len(xy))]), ref).astype(float)
+    e_ = 0.3
+    zs = sol(g[:, 0], g[:, 2])
+    zx, zz = sol(g[:, 0] + e_, g[:, 2]), sol(g[:, 0], g[:, 2] + e_)
+    pente = np.degrees(np.arctan(np.hypot((zx - zs) / e_, (zz - zs) / e_)))
+    ok = np.isfinite(zs) & np.isfinite(pente) & (pente <= C["pente_max_deg"])
+    g, zs = g[ok], zs[ok]
+    g[:, 1] = zs
+    pierres_du_projet(P)
+    noms = list(C["pierres"])
+    choix = rng.choice(len(noms), len(g), p=np.array([C["pierres"][n_][0] for n_ in noms]) / sum(C["pierres"][n_][0] for n_ in noms))
+    ue, pkg, lacet = Axes.ue(g), pkf(g), rng.uniform(-180.0, 180.0, len(g))
+    cat = catalogue_du_jeu()
+    bilan = {}
+    for i, pierre in enumerate(noms):
+        sel = np.flatnonzero(choix == i)
+        if not len(sel):
+            continue
+        chemin = pierres_calcaires.chemin_ue(pierre)
+        e0, e1 = C["pierres"][pierre][1]
+        ech = e0 + (e1 - e0) * rng.uniform(0.0, 1.0, len(sel)) ** C["finesse"]
+        creux_cm = 100.0 * C["enfoncement"] * pierres_calcaires.FORMES[pierre]["dim"][2]      # par mètre de longueur
+        nom = chemin.rsplit("/", 1)[1]
+        fichier = Path("instances") / "cailloutis" / f"{nom}.csv"
+        (P.sortie / fichier).parent.mkdir(parents=True, exist_ok=True)
+        with open(P.sortie / fichier, "w", newline="", encoding="utf-8") as fh:
+            wr = csv.writer(fh, lineterminator="\n")
+            wr.writerow(["id", "x_cm", "y_cm", "z_cm", "lacet_deg", "hauteur_voulue_m", "pk_m", "echelle", "tangage_deg", "roulis_deg"])
+            for j, s_ in zip(sel, ech):
+                wr.writerow([j, f"{ue[j, 0]:.1f}", f"{ue[j, 1]:.1f}", f"{ue[j, 2] - creux_cm * s_:.1f}", f"{lacet[j]:.1f}", "1.00",
+                             f"{pkg[j]:.0f}", f"{s_:.3f}", f"{rng.uniform(-25.0, 25.0):.1f}", f"{rng.uniform(-15.0, 15.0):.1f}"])
+        el = P.ajoute({"type": "InstanceGroup", "nom": f"GC_Cailloutis_{nom}", "maillage_jeu": chemin, "present_au_catalogue": chemin in cat,
+                       "fichier": fichier.as_posix(), "nombre": int(len(sel)), "composant": "HierarchicalInstancedStaticMeshComponent",
+                       "collision": "NoCollision", "hauteur_native_cm": None, "echelle": "colonne « echelle » de la table, maillage posé tel quel",
+                       "distances_de_disparition_cm": C["disparition_cm"], "ombre_dynamique": False, "retirees_sur_chaussee": 0,
+                       "essais": ["complet"]})
+        bilan[el["nom"]] = el["nombre"]
+    print(f"  cailloutis des accotements : {sum(bilan.values())} pierres sur {C['bande_m']:.1f} m de part et d'autre")
+    return bilan
+
+
 # --- détails de la chaussée : terre, débris, aiguilles, gravillons, gomme, traces de pneus, feuilles mortes -----------
 # Demande du directeur (15/11/2026, « amélioration globale des détails ») : des feuilles ou autres sur l'asphalte, sans
 # toucher à la physique, avec les éléments du jeu. Relevé le 15/11/2026 dans les niveaux du jeu sur asphalte (Bollène :
@@ -2267,6 +2637,9 @@ DETAILS = {
                                (-19.0, 1.0, 1.0, 1.0), (-6.16, 1.0, 1.0, 1.0), (-2.74, 1.0, 1.0, 1.0)]},
         "pneus": {"materiau": f"{DECALQUES}/MI_AsphaltTiresMarksDecal", "gabarits": [(1458, 512, 26)],
                   "couleurs": [(5.14, 1.0, 1.0, 1.0)]},
+        # cailloutis du bord (11/12/2026, « bords ») : variante sœur de MI_AsphaltDirtDecalGravel dans le jeu (même dossier
+        # AlsaceShared), jamais relevée en place : gabarits et couleurs des gravillons
+        "cailloutis": {"materiau": f"{DECALQUES}/MI_AsphaltDirtDecalPebbles", "comme": "gravillons"},
     },
     # litière du bord : terre et débris, ou aiguilles sous les pins. Paquets de 2 à 4 boîtes qui se chevauchent le long
     # du bord, tirés au sort d'après le couvert des arbres du semis et la courbure (bonus dans les virages serrés, et
@@ -2298,7 +2671,36 @@ DETAILS = {
                  "echelle": (0.6, 0.8), "fleche_max_m": 0.5, "longueur_m": (4.0, 8.5), "pneus_echelle": (0.55, 0.7),
                  # traces de pneus : aussi dans les virages serrés qui ne sont pas des épingles (sortie seulement) ;
                  # dans les épingles, une paire à la sortie et une au freinage
-                 "pneus_rayon_max_m": 40.0, "pneus_angle_min_deg": 60.0, "pneus_sortie": (1, 2)},
+                 "pneus_rayon_max_m": 40.0, "pneus_angle_min_deg": 60.0, "pneus_sortie": (1, 2),
+                 # 11/12/2026 : remplacées par « trajectoire » (toutes les courbes, ligne idéale exportée)
+                 "actif": False},
+    # Trajectoire (11/12/2026, demande du directeur : « des traces de pneus qui suivent la trajectoire sur toute la courbe,
+    # comme à Munster »). Jusque-là, 53 traces dans 17 virages serrés seulement, sur une trajectoire synthétique. Désormais,
+    # dans chaque virage de virages_es.csv d'au moins angle_min_deg, de l'entrée du freinage à la sortie : une chaîne de
+    # gommes courtes (MI_AsphaltDecal_LightRubber), chacune orientée sur la corde de la ligne idéale entre ses deux bouts
+    # (la chaîne suit donc la courbe), et des traces noires (MI_AsphaltTiresMarksDecal) au freinage, à la corde et à la
+    # sortie, plus nombreuses dans les virages serrés. La ligne idéale est celle de la physique, LUE sans être modifiée
+    # (export/stage_ir/<spéciale>/stage.json, ideal_line : centre de la voiture, à 1,2 m des bords au moins). Force f du
+    # virage : 1 à rayons_m[0] et en dessous, 0 à rayons_m[1] (mêlée à l'angle). Les boîtes restent sur l'enrobé (centre
+    # ramené à marge_bord_m + une demi-largeur des bords). Aucune physique : DecalActor sans collision.
+    "trajectoire": {"angle_min_deg": 20.0, "rayons_m": (15.0, 110.0), "angles_deg": (20.0, 120.0), "part_angle": 0.35,
+                    "freinage_m": (6.0, 22.0), "sortie_m": (4.0, 16.0),
+                    # gommes : longueur bornée par la flèche (écart de la boîte droite à la courbe), pas entre deux centres
+                    # (en longueurs de boîte : < 1 chevauchement), part gardée selon f, biais et écart latéral au hasard
+                    "echelle": (0.4, 0.65), "longueur_m": (3.5, 6.5), "largeur_m": (1.3, 2.4), "fleche_max_m": 0.22,
+                    "pas": (1.0, 1.4), "garder": (0.12, 0.55), "biais_deg": 3.0, "ecart_m": 0.25, "marge_bord_m": 0.15,
+                    # traces noires : (freinage, corde, sortie) = a + b x f, arrondi au hasard
+                    "pneus_echelle": (0.42, 0.62), "pneus_longueur_m": (4.0, 8.0), "pneus_fleche_max_m": 0.45,
+                    "pneus": {"freinage": (0.0, 1.2), "corde": (0.3, 1.0), "sortie": (0.5, 1.6)}},
+    # Bords (11/12/2026, bas-côtés « en photo à plat ») : gravillons, cailloutis et terre du jeu à cheval sur le bord de
+    # l'enrobé, comme le gravier semé au bord des routes de Munster. Boîte couchée le long du bord, centre à decalage_m
+    # au-delà du bord (elle mord de quelques décimètres sur l'enrobé), longueur bornée par la flèche. Tirage par pas_m le
+    # long de chaque bord : part gardée fond + nu x (sol nu de 15b_sols_du_jeu.py : fond pierreux, cailloux, terre), plus
+    # à l'intérieur des virages ; pas sur un talus de plus de pente_max_deg (le décalque s'y étirerait).
+    "bords": {"pas_m": 8.0, "fond": 0.06, "nu": 0.70, "bonus_interieur": 0.35, "rayons_m": (25.0, 90.0),
+              "roles": {"gravillons": 0.45, "cailloutis": 0.40, "debris": 0.15}, "echelle": (0.45, 0.7),
+              "longueur_m": (3.5, 8.0), "largeur_m": (1.4, 2.2), "fleche_max_m": 0.3, "decalage_m": (0.35, 0.8),
+              "biais_deg": 5.0, "pente_max_deg": 22.0, "ecart_min_m": 6.0, "profondeur_m": 0.8},
     "lissage_courbure_m": 15.0,
     "figure": {"pk": (2100.0, 2400.0), "fichier": FIG / "apercu_lointain" / "details_chaussee.jpg"},
 }
@@ -2390,6 +2792,168 @@ class _Bande:
         n *= np.where(n[:, 2] < 0, -1.0, 1.0)[:, None]
         n /= np.linalg.norm(n, axis=1, keepdims=True)
         return P, n, T / np.linalg.norm(T, axis=1, keepdims=True)
+
+
+def ligne_ideale_au_pk(ch):
+    """Ligne idéale de la physique (export/stage_ir/<spéciale>/stage.json, ideal_line), LUE sans être modifiée, ramenée
+    à la chaussée de chaussee_precise.csv : PK croissants et distance à l'axe (m, positive à droite, côté bord D)."""
+    f = sorted((ROOT / "export" / "stage_ir").glob("*/stage.json"))
+    if not f:
+        raise SystemExit("trajectoire : export/stage_ir/*/stage.json absent (étape 09)")
+    st = json.loads(f[0].read_text(encoding="utf-8"))
+    o = st["coordinates"]["origin"]
+    p = np.array(st["ideal_line"]["points"], float)                 # X = x - x0, Y = altitude, Z = -(y - y0)
+    xy = np.column_stack([o["lambert93_x_m"] + p[:, 0], o["lambert93_y_m"] - p[:, 2]])
+    A, pk = ch["A"][:, :2], ch["pk"]
+    t = np.gradient(A, axis=0)
+    t /= np.linalg.norm(t, axis=1, keepdims=True)
+    _, i = cKDTree(A).query(xy)
+    v = xy - A[i]
+    s = pk[i] + (v * t[i]).sum(1)
+    oa = -(t[i, 0] * v[:, 1] - t[i, 1] * v[:, 0])                  # à gauche du sens des PK : négatif
+    o_ = np.argsort(s, kind="stable")
+    s, oa = s[o_], oa[o_]
+    garde = np.r_[True, np.diff(s) > 0.2]
+    return s[garde], oa[garde]
+
+
+def traces_de_trajectoire(ch, bande, poser, gabarit, couleur, rayon_au_pk):
+    """Section « trajectoire » de details_de_chaussee (DETAILS["trajectoire"]) : gommes en chaîne et traces noires le long
+    de la ligne idéale dans chaque courbe de virages_es.csv. Renvoie le nombre de courbes habillées."""
+    Tr = DETAILS["trajectoire"]
+    rng = np.random.default_rng(DETAILS["graine"] + 1)
+    s_l, oa_l = ligne_ideale_au_pk(ch)
+    s_min, s_max = float(ch["pk"][0]) + 2.0, float(ch["pk"][-1]) - 2.0
+
+    def sur_l_enrobe(s, oa, W):
+        """Centre ramené pour que la boîte (largeur W) reste sur l'enrobé ; None si la chaussée est trop étroite."""
+        hg, hd = float(bande.demi(s, "gauche")[0]), float(bande.demi(s, "droite")[0])
+        m = Tr["marge_bord_m"] + W / 2.0
+        if hg + hd < 2.0 * m:
+            return None
+        return float(np.clip(oa, -(hg - m), hd - m))
+
+    def corde(s, L, oa):
+        """Direction (L93, horizontale) de la ligne idéale entre les deux bouts de la boîte."""
+        a = bande.point(s - L / 2.0, float(np.interp(s - L / 2.0, s_l, oa_l)))[0][0]
+        b = bande.point(s + L / 2.0, float(np.interp(s + L / 2.0, s_l, oa_l)))[0][0]
+        d = (b - a)[:2]
+        return d if np.linalg.norm(d) > 1e-3 else None
+
+    def poser_sur_la_ligne(role, s, L, W, prof, ordre, sens=1.0, biais=0.0, ecart=0.0):
+        if not (s_min + L / 2.0 < s < s_max - L / 2.0):
+            return False
+        oa = sur_l_enrobe(s, float(np.interp(s, s_l, oa_l)) + ecart, W)
+        d = corde(s, L, oa if oa is not None else 0.0)
+        if oa is None or d is None:
+            return False
+        return poser(role, s, oa, L, W, prof, couleur(role), biais, sens=sens, ordre=ordre, direction=d)
+
+    def borne(x, ab):
+        return float(np.clip((x - ab[0]) / (ab[1] - ab[0]), 0.0, 1.0))
+
+    with open(OUT / "virages_es.csv", encoding="utf-8") as fh:
+        virages = [v for v in csv.DictReader(fh) if float(v["angle_deg"]) >= Tr["angle_min_deg"]
+                   and v.get("dans_es", "True") == "True"]
+    n = 0
+    for v in virages:
+        a, c, b = float(v["pk_debut_m"]), float(v["pk_corde_m"]), float(v["pk_fin_m"])
+        R, ang = float(v["rayon_mini_m"]), float(v["angle_deg"])
+        gauche = v["sens"] == "gauche"
+        f = (1.0 - Tr["part_angle"]) * (1.0 - borne(R, Tr["rayons_m"])) + Tr["part_angle"] * borne(ang, Tr["angles_deg"])
+        s0 = a - (Tr["freinage_m"][0] + f * (Tr["freinage_m"][1] - Tr["freinage_m"][0]))
+        s1 = b + (Tr["sortie_m"][0] + f * (Tr["sortie_m"][1] - Tr["sortie_m"][0]))
+        if s1 < s_min or s0 > s_max:
+            continue
+        n += 1
+        # gommes en chaîne, de l'entrée du freinage à la sortie
+        garder = Tr["garder"][0] + f * (Tr["garder"][1] - Tr["garder"][0])
+        s = s0 + rng.uniform(0.0, 2.0)
+        while s < s1:
+            L, W, prof = gabarit("gomme", Tr["echelle"], Tr["longueur_m"], Tr["fleche_max_m"], s)
+            W = float(np.clip(W, *Tr["largeur_m"]))
+            if rng.random() < garder:
+                poser_sur_la_ligne("gomme", s + L / 2.0, L, W, prof, int(rng.integers(1, 3)),
+                                   biais=rng.uniform(-Tr["biais_deg"], Tr["biais_deg"]), ecart=rng.uniform(-Tr["ecart_m"], Tr["ecart_m"]))
+            s += L * rng.uniform(*Tr["pas"])
+        # traces noires : freinage (avant l'entrée), corde, sortie ; l'arc de la trace a le ventre vers l'extérieur
+        zones = {"freinage": (s0, a + 0.15 * (c - a)), "corde": (a + 0.6 * (c - a), c + 0.4 * (b - c)), "sortie": (c + 0.3 * (b - c), s1)}
+        for z, (za, zb) in zones.items():
+            k0, k1 = Tr["pneus"][z]
+            nb = k0 + k1 * f
+            nb = int(nb) + int(rng.random() < nb - int(nb))
+            for _ in range(nb):
+                s = rng.uniform(za, max(zb, za + 1.0))
+                L, W, prof = gabarit("pneus", Tr["pneus_echelle"], Tr["pneus_longueur_m"], Tr["pneus_fleche_max_m"], s)
+                sens = (rng.choice([-1.0, 1.0]) if z == "freinage" else (1.0 if gauche else -1.0))
+                poser_sur_la_ligne("pneus", s, L, min(W, 3.2), prof, 3, sens=sens, biais=rng.uniform(-3.0, 3.0),
+                                   ecart=rng.uniform(-0.3, 0.3))
+    return n
+
+
+def sol_nu_du_bord():
+    """Fonction xy (L93, n x 2) -> part de sol nu (fond pierreux, cailloux, terre) d'après la répartition des sols de
+    15b_sols_du_jeu.py (modele/sols_jeu) ; None si elle manque."""
+    from scipy import ndimage as ndi
+    src = MOD / "sols_jeu"
+    if not (src / "sols_jeu.json").exists():
+        return None
+    meta = json.loads((src / "sols_jeu.json").read_text(encoding="utf-8"))
+    prop = np.load(src / "proportions_l93.npz")
+    e, pas = meta["emprise_l93"], meta["pas_m"]
+    cartes = {k: prop[k] for k in meta["couches"]}
+
+    def nu(xy):
+        coord = [(e[3] - xy[:, 1]) / pas - 0.5, (xy[:, 0] - e[0]) / pas - 0.5]
+        c = {k: ndi.map_coordinates(v, coord, order=1, mode="nearest").astype(np.float32) / 255.0 for k, v in cartes.items()}
+        paillis = np.clip(1.0 - sum(c.values()), 0.0, 1.0)
+        return np.clip(paillis + c["cailloux"] + 0.7 * c["terre"], 0.0, 1.0)
+    return nu
+
+
+def gravier_des_bords(ref, ch, sol, bande, poser, gabarit, couleur, rayon_au_pk, dedans):
+    """Section « bords » de details_de_chaussee (DETAILS["bords"]) : boîtes de gravillons, de cailloutis et de terre du
+    jeu couchées le long du bord, à cheval sur l'enrobé et l'accotement. Renvoie le nombre de boîtes posées."""
+    Bo = DETAILS["bords"]
+    rng = np.random.default_rng(DETAILS["graine"] + 2)
+    nu = sol_nu_du_bord()
+    roles = list(Bo["roles"])
+    poids = np.array([Bo["roles"][r] for r in roles])
+    s_min, s_max = float(ch["pk"][0]) + 3.0, float(ch["pk"][-1]) - 3.0
+    n = 0
+    for cote in ("gauche", "droite"):
+        signe = 1.0 if cote == "droite" else -1.0
+        s = np.arange(s_min, s_max, Bo["pas_m"]) + rng.uniform(0.0, Bo["pas_m"], int(np.ceil((s_max - s_min) / Bo["pas_m"])))
+        s = s[s < s_max]
+        h = bande.demi(s, cote)
+        # sol nu sur l'accotement, à 1 m du bord
+        pb = bande.point(s, signe * (h + 1.0))[0]
+        part_nu = nu(pb[:, :2]) if nu is not None else np.full(len(s), 0.5)
+        r = np.array([rayon_au_pk(x) for x in s])
+        force = np.clip((Bo["rayons_m"][1] - r) / (Bo["rayons_m"][1] - Bo["rayons_m"][0]), 0.0, 1.0)
+        p = Bo["fond"] + Bo["nu"] * part_nu + Bo["bonus_interieur"] * force * dedans(s, cote)
+        # pente de l'accotement, mesurée sur le terrain du décor entre 0,5 et 2 m du bord
+        p0 = m08.to_gltf(bande.point(s, signe * (h + 0.5))[0], ref).astype(float)
+        p1 = m08.to_gltf(bande.point(s, signe * (h + 2.0))[0], ref).astype(float)
+        z0, z1 = sol(p0[:, 0], p0[:, 2]), sol(p1[:, 0], p1[:, 2])
+        pente = np.degrees(np.arctan(np.abs(z1 - z0) / 1.5))
+        # et l'accotement doit rester dans la boîte de projection, prolongée du plan de la chaussée (± profondeur / 2)
+        ecart = np.fmax(np.abs(z0 - p0[:, 1]), np.abs(z1 - p1[:, 1]))
+        ok = (np.isfinite(pente) & (pente <= Bo["pente_max_deg"]) & (ecart < Bo["profondeur_m"] / 2.0 - 0.05)
+              & (rng.random(len(s)) < p))
+        dernier = -1e9
+        for j in np.flatnonzero(ok):
+            if s[j] - dernier < Bo["ecart_min_m"]:
+                continue
+            role = roles[rng.choice(len(roles), p=poids / poids.sum())]
+            L, W, prof = gabarit(role, Bo["echelle"], Bo["longueur_m"], Bo["fleche_max_m"], s[j])
+            W = float(np.clip(W, *Bo["largeur_m"]))
+            o = float(bande.demi(s[j], cote)[0]) + rng.uniform(*Bo["decalage_m"])
+            if poser(role, float(s[j]), signe * o, L, W, Bo["profondeur_m"], couleur(role),
+                     rng.uniform(-Bo["biais_deg"], Bo["biais_deg"]), ordre=0):
+                n += 1
+                dernier = s[j]
+    return n
 
 
 def details_de_chaussee(P, ref, ch, sol, chaussee, marquage, ruban):
@@ -2598,7 +3162,7 @@ def details_de_chaussee(P, ref, ch, sol, chaussee, marquage, ruban):
     n_epingles = 0
     with open(OUT / "virages_es.csv", encoding="utf-8") as f:
         virages = [v for v in csv.DictReader(f) if float(v["rayon_mini_m"]) <= max(Ep["rayon_max_m"], Ep["pneus_rayon_max_m"])
-                   and float(v["angle_deg"]) >= min(Ep["angle_min_deg"], Ep["pneus_angle_min_deg"])]
+                   and float(v["angle_deg"]) >= min(Ep["angle_min_deg"], Ep["pneus_angle_min_deg"]) and Ep.get("actif", True)]
     for v in virages:
         epingle = float(v["rayon_mini_m"]) <= Ep["rayon_max_m"] and float(v["angle_deg"]) >= Ep["angle_min_deg"]
         if not epingle and not (float(v["rayon_mini_m"]) <= Ep["pneus_rayon_max_m"] and float(v["angle_deg"]) >= Ep["pneus_angle_min_deg"]):
@@ -2632,6 +3196,10 @@ def details_de_chaussee(P, ref, ch, sol, chaussee, marquage, ruban):
             L, W, prof = gabarit("pneus", Ep["pneus_echelle"], (5.0, 11.0), Ep["fleche_max_m"] * 2, s)
             # la trace du jeu est un arc : son ventre doit être tourné vers l'extérieur du virage
             poser("pneus", s, trajectoire(s), L, W, prof, couleur("pneus"), rng.uniform(-4.0, 4.0), sens=1.0 if gauche else -1.0, ordre=3)
+    # 3 bis. trajectoire : gomme et traces de pneus le long de la ligne idéale, dans toutes les courbes (DETAILS["trajectoire"])
+    n_courbes = traces_de_trajectoire(ch, bande, poser, gabarit, couleur, lambda s: float(au_pk(rayon, s)))
+    # 3 ter. bords : gravillons, cailloutis et terre à cheval sur le bord de l'enrobé (DETAILS["bords"])
+    n_bords = gravier_des_bords(ref, ch, sol, bande, poser, gabarit, couleur, lambda s: float(au_pk(rayon, s)), dedans)
     # 4. feuilles mortes du jeu sur l'enrobé
     F = FEUILLES
     noms = list(F["maillages"])
@@ -2736,7 +3304,8 @@ def details_de_chaussee(P, ref, ch, sol, chaussee, marquage, ruban):
                                  "DecalSize = moitiés, échelle 1", "essais": ["complet"]})
         bilan_d[el["nom"]] = el["nombre"]
     print(f"  détails de la chaussée : {sum(bilan_d.values())} décalques ({', '.join(f'{r} {len(v)}' for r, v in decalques.items())}), "
-          f"{n_epingles} épingles, {len(debouches)} débouchés de chemins ; {sum(bilan_f.values())} feuilles mortes")
+          f"{n_epingles} épingles, {n_courbes} courbes à trajectoire, {n_bords} boîtes de bord, {len(debouches)} débouchés "
+          f"de chemins ; {sum(bilan_f.values())} feuilles mortes")
     figure_details(ch, decalques, p, choix, ech, s, couvert)
     return bilan_f, bilan_d
 
@@ -2763,8 +3332,16 @@ def figure_details(ch, decalques, feuilles_l93, choix, ech, pk_feuilles, couvert
                 col = {"pin": "#2f5d3a", "chene_vert": "#6f8f3f", "chene_pubescent": "#c08a2a"}.get(g, "#8aa")
                 ax.add_patch(Circle((x - o[0], y - o[1]), float(r["diametre_houppier_m"]) / 2, fc=col, alpha=0.13, ec="none", zorder=0))
     couleurs = {"debris": "#7a5a3a", "aiguilles": "#8c7a2a", "gravillons": "#c8b48a", "terre": "#a0522d", "ornieres": "#5a3d22",
-                "gomme": "#333333", "pneus": "#000000"}
+                "gomme": "#333333", "pneus": "#000000", "cailloutis": "#9a8f80"}
     vus = {}
+    try:                                                 # ligne idéale de la physique, lue (trajectoire des gommes)
+        s_l, oa_l = ligne_ideale_au_pk(ch)
+        k_ = (s_l >= a - 15) & (s_l <= b + 15)
+        if k_.any():
+            q_ = _Bande(ch).point(s_l[k_], oa_l[k_])[0][:, :2] - o
+            ax.plot(q_[:, 0], q_[:, 1], color="#d62728", lw=0.9, ls="--", zorder=4, label="ligne idéale")
+    except SystemExit:
+        pass
     for role, lst in decalques.items():
         for x in lst:
             if not (a - 15 <= x["s"] <= b + 15):
@@ -3045,12 +3622,37 @@ def objets_en_long(P, ref, sol, liste):
 # Test de la treizième version (14/11/2026) : « encore assez géométriques, augmente le nombre de polygones » et « parois en
 # suspension ». Cinq rangs par banc au lieu de deux (pied, mi-front, arête, replat en deux points), pas de 12,5 cm (10 cm
 # dépassait 500 000 triangles), roche portée par le terrain (avancée réduite : 0,35 m au lieu de 0,8 pour « lite »).
-ROCHE = {"pas_m": 0.125, "biseau_m": 7.0, "allonge_m": 6.0, "portee_m": 10.0, "pas_profil_m": 0.1, "enfoui_m": 0.45,
+# --- Portage de La Sainte Baume, par Mazaugues - Rougiers (11/12/2026 ; DECISIONS 34, 45-46, 52, 62, 68, 78, 80 et 82 de
+# La Sainte Baume ; journal/portage_parois_20261128.md de Mazaugues) ------------------------------------------------
+# Les parois du Grand Caunet avaient encore les défauts corrigés à La Sainte Baume aux cycles 2 à 9 (« plan gris lisse »
+# au-dessus de la hauteur relevée, roche « creuse », traînées, fentes noires, roche « en feuilles », « gros pavés ») :
+#   - cycle 2 : au-dessus de la hauteur relevée, la roche monte tant que le masque de roche nue la voit (scripts/outils/
+#     roche_nue.py : pente LiDAR, NDVI de l'ortho IRC, pas d'arbre), jusqu'à "hauteur_max_m" ; portée en travers 30 m ;
+#     au-dessus de "banc_haut"[0] m, les bancs s'épaississent jusqu'à "banc_haut"[1] fois. Une hauteur corrigée (Street
+#     View ou essai : hauteur_corrigee) plafonne cette montée à "plafond_corrige" fois son maximum (cycle 9b) ;
+#   - cycle 5 : décrochements, joints verticaux (14 -> 8 cm) et cassures obliques (22 -> 12 cm) réduits ; replat des
+#     bancs gardé à hauteur d'arête, pied du banc suivant sans replonger (plus de roche « en feuilles », creuse) ;
+#   - cycle 6 : lits plus fins, front penché en arrière de 58 à 80° (recul = épaisseur / tan(angle)), blocs plus courts ;
+#   - cycle 9 : décrochement en marche adouci (lite 0,07 m, blocs 0,10 m) et plus de relief continu (ROCHE_RELIEF_CONTINU) ;
+#   - cycle 4 : un seul sens pour toute la grille d'une paroi (plus de côtés de blocs invisibles) et texture projetée face
+#     par face (uv_par_face : plus de traînées).
+# Pas de 15 cm le long de la route, comme à La Sainte Baume (cycle 6) : les lits plus fins et la portée de 30 m multiplient
+# déjà les triangles (12,5 cm avant le portage ; Mazaugues l'a gardé). Gardé propre au Grand Caunet : la matière
+# (MI_GC_Roche, teinte de matieres_du_jeu.json), sans la roche grise par PK de La Sainte Baume (ROCHE_GRISE_PK, roche_du_pk).
+# Les éboulis (61 des 86 parois) ne sont toujours pas maillés.
+ROCHE_MASQUE = {"fichier": "data/processed/roche_nue_50cm.tif", "seuil": 0.3, "trou_m": 1.5, "depart_max_m": 3.0,
+                "hauteur_max_m": 30.0, "banc_haut": (4.0, 2.2), "lissage": (9, 5), "plafond_corrige": 1.2}
+ROCHE = {"pas_m": 0.125, "biseau_m": 7.0, "allonge_m": 6.0, "portee_m": 30.0, "pas_profil_m": 0.1, "enfoui_m": 0.45,
          "epaisseur_m": 0.16, "pente_deg": (9.0, 24.0), "plat_m": (2.0, 0.35), "uv_m": 2.5, "marge_chaussee_m": 0.3,
          "couleur_secours": (188, 182, 168),
-         "genres": {"lite": {"avance_m": 0.35, "banc_m": (0.18, 0.42), "front": 0.5, "decroche_m": 0.38, "bloc_m": (0.5, 1.5), "lacunes": 0.30},
-                    "blocs": {"avance_m": 0.5, "banc_m": (0.6, 1.1), "front": 0.25, "decroche_m": 0.45, "bloc_m": (1.2, 2.4), "lacunes": 0.2},
+         "genres": {"lite": {"avance_m": 0.35, "banc_m": (0.18, 0.42), "front": 0.5, "decroche_m": 0.24, "bloc_m": (0.5, 1.5), "lacunes": 0.30},
+                    "blocs": {"avance_m": 0.5, "banc_m": (0.6, 1.1), "front": 0.25, "decroche_m": 0.30, "bloc_m": (1.2, 2.4), "lacunes": 0.2},
                     "eboulis": {"avance_m": 0.45, "banc_m": (0.3, 0.45), "front": 1.0, "decroche_m": 0.22, "bloc_m": (0.6, 1.3), "lacunes": 0.08}}}
+ROCHE["genres"]["lite"].update({"banc_m": (0.12, 0.30), "decroche_m": 0.12, "bloc_m": (0.35, 1.1), "front_deg": (58.0, 80.0)})
+ROCHE["genres"]["blocs"].update({"banc_m": (0.35, 0.70), "decroche_m": 0.18, "bloc_m": (0.8, 1.8), "front_deg": (62.0, 82.0)})
+ROCHE["genres"]["lite"]["decroche_m"] = 0.07      # cycle 9 de La Sainte Baume (« gros pavés rectangulaires »)
+ROCHE["genres"]["blocs"]["decroche_m"] = 0.10
+ROCHE_RELIEF_CONTINU = {"bosses": 1.35, "grain": 1.5, "de_niveau": 0.7}
 
 
 def _alea(i, j, k):
@@ -3124,10 +3726,32 @@ def parois_rocheuses(P, ref, sol):
     n_o = int(round(ROCHE["portee_m"] / do)) + 1
     t0, t1 = (math.tan(math.radians(a)) for a in ROCHE["pente_deg"])
     n_faits, longueur, n_tri = 0, 0.0, 0
+    # masque de roche nue (portage du cycle 2 de La Sainte Baume) : lu une fois, échantillonné en Lambert 93
+    masque = None
+    f_m = ROOT / ROCHE_MASQUE["fichier"]
+    if f_m.exists():
+        import rasterio
+        with rasterio.open(f_m) as src:
+            masque = (src.read(1).astype(np.float32), src.transform)
+    else:
+        print(f"  parois rocheuses : {ROCHE_MASQUE['fichier']} absent (scripts/outils/roche_nue.py) : la roche s'arrête à la hauteur relevée")
+
+    def masque_en(x, y):
+        if masque is None:
+            return np.zeros_like(x)
+        m, tr = masque
+        c, l = (x - tr.c) / tr.a - 0.5, (y - tr.f) / tr.e - 0.5
+        c0, l0 = np.clip(np.floor(c).astype(int), 0, m.shape[1] - 2), np.clip(np.floor(l).astype(int), 0, m.shape[0] - 2)
+        fc, fl = np.clip(c - c0, 0, 1), np.clip(l - l0, 0, 1)
+        return (m[l0, c0] * (1 - fc) * (1 - fl) + m[l0, c0 + 1] * fc * (1 - fl) + m[l0 + 1, c0] * (1 - fc) * fl
+                + m[l0 + 1, c0 + 1] * fc * fl)
+    h_monte, bilan_parois = [], []
     for k, e in enumerate(cfg["parois"]):
         if e["genre"] == "eboulis":            # rocaille : pas de maillage, sol peint et pierres semées (pierraille_des_talus)
             continue
         g = ROCHE["genres"][e["genre"]]
+        if e.get("front_deg"):                 # angle du front propre à une paroi (clé facultative "front_deg")
+            g = dict(g, front_deg=tuple(float(x) for x in e["front_deg"]))
         rec = float(e.get("recalage_pk_m", 0.0))
         pk0, pk1, cote = float(e["pk_debut_m"]) + rec, float(e["pk_fin_m"]) + rec + float(e.get("allonge_m", 0.0)), e["cote"]
         if e.get("pk_corrige_m"):                                 # emprise relue sur la reconnaissance : elle l'emporte
@@ -3161,6 +3785,44 @@ def parois_rocheuses(P, ref, sol):
         for i in np.flatnonzero(~np.isfinite(T).all(1)):                            # trous du terrain : prolongés, ou supposés bas
             ok = np.isfinite(T[i])
             T[i] = np.interp(OO, OO[ok], T[i][ok]) if ok.sum() >= 2 else -1.0
+        # masque de roche nue le long du même profil (Lambert 93), lissé ; hauteur où la roche nue cesse de monter
+        EL = np.array([route.point(s, cote, 0.0)[:2] for s in S])
+        EL1 = np.array([route.point(s, cote, 1.0)[:2] for s in S])
+        nL = EL1 - EL
+        nL /= np.maximum(np.linalg.norm(nL, axis=1, keepdims=True), 1e-9)
+        from scipy import ndimage as ndi_m
+        ML = masque_en(EL[:, 0:1] + nL[:, 0:1] * OO[None, :], EL[:, 1:2] + nL[:, 1:2] * OO[None, :])
+        ML = ndi_m.uniform_filter(ML, size=ROCHE_MASQUE["lissage"], mode="nearest")
+        nu = ML > ROCHE_MASQUE["seuil"]
+        trou = int(round(ROCHE_MASQUE["trou_m"] / do))
+        nu_ferme = ndi_m.binary_closing(nu, structure=np.ones((1, 2 * trou + 1), bool)) | nu
+        dep = int(round(ROCHE_MASQUE["depart_max_m"] / do))
+        H_masque = np.zeros(ns)
+        for i in range(ns):
+            if not nu_ferme[i, :dep + 1].any():
+                continue
+            j0 = int(np.argmax(nu_ferme[i]))
+            fin_j = np.flatnonzero(~nu_ferme[i, j0:])
+            j1 = j0 + (int(fin_j[0]) if len(fin_j) else nu_ferme.shape[1] - j0) - 1
+            H_masque[i] = max(0.0, float(T[i, min(j1, T.shape[1] - 1)]))
+        H_masque = ndi_m.uniform_filter1d(ndi_m.maximum_filter1d(H_masque, 9), 25)
+        H_rel = H.copy()
+        # cycle 9b de La Sainte Baume : une hauteur corrigée (Street View, essai en jeu) fait foi. Le masque de roche nue
+        # ne monte alors pas plus haut que 1,2 fois son maximum : au-dessus, l'herbe sèche ou la garrigue passerait pour
+        # de la roche nue (Mazaugues, PK 3 065-3 112 gauche : le masque y voyait 2,5 à 3,2 m, la réalité 0,6 à 1,5 m).
+        h_corr = hauteur_corrigee(e)
+        h_plafond = ROCHE_MASQUE["plafond_corrige"] * max(h_corr) if h_corr else ROCHE_MASQUE["hauteur_max_m"]
+        H = np.maximum(H, np.minimum(H_masque, h_plafond) * (0.1 + 0.9 * fin))
+        h_monte.append(float(np.median(H - H_rel)))
+        bilan_parois.append((f"{e['pk_debut_m']}-{e['pk_fin_m']} {cote}", float(np.median(H_rel)), float(np.median(H)),
+                             float(H.max()), bool(h_corr)))
+
+        def masque_a(o):
+            """Part de roche nue au décalage `o` (par station)."""
+            x = np.clip((np.asarray(o, float) - o0) / do, 0, ML.shape[1] - 1.001)
+            i = np.floor(x).astype(int)
+            r = x - i
+            return ML[np.arange(ns), i] * (1 - r) + ML[np.arange(ns), i + 1] * r
         cols = np.arange(n_o)[None, :]
 
         def terrain(dec):
@@ -3203,7 +3865,8 @@ def parois_rocheuses(P, ref, sol):
         bords = [-ROCHE["enfoui_m"]]
         while bords[-1] < float(H.max()) + 0.2:
             n = len(bords)
-            bords.append(bords[-1] + g["banc_m"][0] + (g["banc_m"][1] - g["banc_m"][0]) * float(_alea(n, 0.0, k + 13)))
+            haut_f = 1.0 + (ROCHE_MASQUE["banc_haut"][1] - 1.0) * min(max((bords[-1] - ROCHE_MASQUE["banc_haut"][0]) / 4.0, 0.0), 1.0)
+            bords.append(bords[-1] + haut_f * (g["banc_m"][0] + (g["banc_m"][1] - g["banc_m"][0]) * float(_alea(n, 0.0, k + 13))))
         pendage = (float(_alea(k, 5.0, 3.0)) - 0.5) * 0.04
         penche = pendage * (S - S.mean())
         x_top = ou(z_top)
@@ -3238,6 +3901,9 @@ def parois_rocheuses(P, ref, sol):
             # présence : nulle sur le plat, et par plaques ailleurs (la roche affleure entre la terre et les touffes)
             plaque = np.clip((_fbm(S / 4.5, niveau / 1.6 + 2.3 * k, k + 31, 3) + g["lacunes"]) / 0.2, 0.0, 1.0)
             w = en(np.minimum(x, n_o - 1.0), W) * plaque * plaque * (3 - 2 * plaque) * plein * bout
+            # cycle 2 de La Sainte Baume : au-dessus de la hauteur relevée, la roche n'est là que si le masque la voit nue
+            mq = np.clip((masque_a(o) - 0.15) / 0.35, 0.0, 1.0)
+            w = w * np.where(niveau > H_rel, mq * mq * (3 - 2 * mq), 1.0)
             t = sol_en(o)
             attente.append((o, np.where(rentre, t - 0.15, z_roche), t - sous, np.where(rentre, 0.0, w), rentre, monte))
             return o
@@ -3246,6 +3912,7 @@ def parois_rocheuses(P, ref, sol):
         rang(np.full(ns, o0), 0.0, bords[0], np.zeros(ns, bool), 0.0, sous=0.40)   # jupe : 40 cm sous le terrain, sous chaque colonne
         ampl = np.clip(avance / g["avance_m"], 0.15, 1.0)
         o_rentre = o0 + (x_top + 0.3 / do) * do
+        z_replat = [None]
         for n in range(len(bords) - 1):
             ep = bords[n + 1] - bords[n]
             # joints de banc qui ondulent : grande ondulation, ondulation moyenne, et un fin tremblé de l'arête
@@ -3258,12 +3925,12 @@ def parois_rocheuses(P, ref, sol):
             dx = g["decroche_m"] * (_alea(bloc, float(n), k + 5) - 0.5) * 2.0                 # chaque bloc avance ou recule d'un coup
             dx += g["decroche_m"] * 0.8 * (_alea(bloc, float(n), k + 27) - 0.5) * 2.0 * (u % 1.0 - 0.5)   # et se présente de biais
             oblique = (S + 1.6 * bords[n] + 0.8 * n) / 6.1 + float(_alea(k, 9.0, 4.0))
-            dx -= 0.22 * np.clip((np.abs(oblique % 1.0 - 0.5) * 2.0 - 0.9) / 0.1, 0.0, 1.0)   # grandes cassures obliques
-            de_niveau = 0.07 * (_alea(bloc, n + 0.5, k + 19) - 0.5) * 2.0                     # dessus des blocs à des hauteurs inégales
+            dx -= 0.12 * np.clip((np.abs(oblique % 1.0 - 0.5) * 2.0 - 0.9) / 0.1, 0.0, 1.0)   # grandes cassures obliques (0,22 avant le portage)
+            de_niveau = 0.07 * ROCHE_RELIEF_CONTINU["de_niveau"] * (_alea(bloc, n + 0.5, k + 19) - 0.5) * 2.0   # dessus des blocs inégaux
             dx += 0.10 * (float(_alea(n, 2.0, k + 16)) - 0.5) * 2.0                          # un banc entier en saillie ou en retrait
-            dx += 0.25 * _fbm(S / 2.6, 0.6 * n + 3.1 * k, k)                                 # grandes bosses
-            dx += 0.07 * _fbm(S / 0.45, 1.3 * n + 0.7 * k, k + 41, 2)                        # grain : arêtes et éclats
-            dx -= 0.14 * np.clip((np.abs(u % 1.0 - 0.5) * 2.0 - 0.86) / 0.14, 0.0, 1.0)      # joints verticaux en creux
+            dx += 0.25 * ROCHE_RELIEF_CONTINU["bosses"] * _fbm(S / 2.6, 0.6 * n + 3.1 * k, k)   # grandes bosses
+            dx += 0.07 * ROCHE_RELIEF_CONTINU["grain"] * _fbm(S / 0.45, 1.3 * n + 0.7 * k, k + 41, 2)   # grain : arêtes et éclats
+            dx -= 0.08 * np.clip((np.abs(u % 1.0 - 0.5) * 2.0 - 0.86) / 0.14, 0.0, 1.0)      # joints verticaux en creux (0,14 avant : fentes noires)
             dx *= ampl
             rentre = bas > z_top
             niv = 0.5 * (bas + hautb)
@@ -3273,6 +3940,8 @@ def parois_rocheuses(P, ref, sol):
             o_f = np.where(rentre, np.maximum(o_rentre, o_f), o_f)
             o_f = np.maximum(np.maximum(o_f, o_prec[0] + 0.005), ROCHE["marge_chaussee_m"])
             z_pied = np.minimum(bas, sol_en(o_f)) - 0.03
+            if z_replat[0] is not None:      # cycle 5 : le pied du banc suivant ne replonge pas sous le replat (pas de creux)
+                z_pied = np.where(rentre, z_pied, np.maximum(z_pied, z_replat[0] - 0.06))
             rang(o_f, z_pied, niv, rentre)
             # arête : hauteur du banc, au plus la hauteur relevée ; un front ne dépasse pas 1,3 fois son banc au-dessus de son pied (sinon lame mince)
             z_ar = np.minimum(hautb + de_niveau, z_top + 0.04)
@@ -3281,6 +3950,12 @@ def parois_rocheuses(P, ref, sol):
             fr = 0.5 + 0.22 * _fbm(S / 0.7, 1.9 * n + 0.4 * k, k + 51, 2)
             pen1 = 0.0125 + 0.0325 * _fbm(S / 0.5, 2.3 * n + k, k + 53, 2)
             pen2 = 0.0125 + 0.0325 * _fbm(S / 0.4, 2.9 * n + k, k + 57, 2)
+            if "front_deg" in g:                 # cycle 6 : front penché, recul = épaisseur / tan(angle)
+                fd0, fd1 = g["front_deg"]
+                ang = np.radians(fd0 + (fd1 - fd0) * _bruit(S / 1.7, 1.3 * n + 0.2 * k, k + 71))
+                recul = ep / np.tan(ang)
+                pen1 = recul * fr + 0.6 * pen1 - 0.0075
+                pen2 = recul * (1.0 - fr) + 0.6 * pen2 - 0.0075
             z_mi = z_pied + (z_ar - z_pied) * fr + 0.02 * _fbm(S / 0.3, 3.1 * n + k, k + 59, 2)
             z_mi = np.clip(z_mi, z_pied, z_ar)
             o_m = rang(o_f + pen1, z_mi, niv + 0.07, rentre, monte=True)
@@ -3292,7 +3967,12 @@ def parois_rocheuses(P, ref, sol):
                 qq = np.clip(q + 0.16 * _fbm(S / 0.6, 1.7 * n + 0.3 * kk, k + kk, 2), 0.1, 0.92)
                 o_q = o_a + (o_fin - o_a) * qq
                 z_q = np.minimum(sol_en(o_q) - 0.02 + 0.03 * _bruit(S / 0.35, 2.1 * n + kk, k + kk + 1), z_ar)
+                # Cycle 5 (roche « en feuilles », « impression de vide ») : entre l'arête et le point où le talus la rejoint,
+                # le terrain est plus bas que l'arête ; le replat drapé sur lui redescendait, et chaque arête devenait une
+                # lame mince devant un creux noir. Le dessus du banc reste un replat, à quelques centimètres sous l'arête.
+                z_q = np.maximum(z_q, z_ar - 0.03 - 0.05 * qq * _bruit(S / 0.5, 1.3 * n + kk, k + kk + 2))
                 rang(o_q, z_q, niv + 0.2, rentre)
+            z_replat[0] = z_q
         # Présence adoucie d'un rang et d'une station à l'autre. Vu en jeu le 13/11/2026 (quatrième version, PK 2000) : une
         # pointe de roche isolée, dressée comme une tente. C'était un sommet visible seul au milieu de voisins enfouis ;
         # la présence d'un sommet ne peut plus dépasser nettement celle de son voisinage.
@@ -3328,11 +4008,16 @@ def parois_rocheuses(P, ref, sol):
             garde[tri.ravel()] = True
             P.controle_parois.append({"pk": (pk0, pk1), "cote": cote, "S": S.copy(), "G": G.copy(), "garde": garde.reshape(ns, nr),
                                       "enfoui": enfoui.reshape(ns, nr), "o": np.einsum("srk,sk->sr", G - B[:, None, :], dehors)})
+        # Cycle 4 de La Sainte Baume (roche « creuse », comme vide) : chaque triangle était retourné à part vers la route
+        # et le haut. Les côtés des blocs, qui regardent le long de la route, tombaient au hasard d'un côté ou de l'autre :
+        # la moitié devenaient invisibles. La nappe est une grille (stations x rangs) : son sens est le même partout ; on
+        # le choisit une fois pour toute la paroi.
         attendu = np.repeat(-dehors + haut[None, :], nr, axis=0)
         fn = np.cross(pos[tri[:, 1]] - pos[tri[:, 0]], pos[tri[:, 2]] - pos[tri[:, 0]])
-        envers = np.einsum("ij,ij->i", fn, attendu[tri[:, 0]]) < 0
-        tri[envers] = tri[envers][:, [0, 2, 1]]
-        fn[envers] *= -1.0
+        aire = np.linalg.norm(fn, axis=1)
+        if float(np.sum(np.einsum("ij,ij->i", fn, attendu[tri[:, 0]]) * aire)) < 0:
+            tri = tri[:, [0, 2, 1]]
+            fn = -fn
         nrm = np.zeros_like(pos)
         for c in range(3):
             np.add.at(nrm, tri[:, c], fn)
@@ -3348,7 +4033,8 @@ def parois_rocheuses(P, ref, sol):
         fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-9)
         nrm = 0.72 * np.repeat(fn, 3, axis=0) + 0.28 * nrm[tri].reshape(-1, 3)
         nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
-        pos, uv, coul = pos[tri].reshape(-1, 3), uv[tri].reshape(-1, 2), coul[tri].reshape(-1, 4)
+        uv_f = uv_par_face(pos[tri], ROCHE["uv_m"], pos.min(0))                         # cycle 4 : projection par face
+        pos, uv, coul = pos[tri].reshape(-1, 3), uv_f, coul[tri].reshape(-1, 4)
         tri = np.arange(len(pos)).reshape(-1, 3)
         P.maillage(f"SM_{NOM}Rock_{int(pk0):04d}{'L' if cote == 'gauche' else 'R'}", "parois", f"{UE}/Bridges/Meshes", pos, nrm, uv, tri, "MI_GC_Roche",
                    ["complet"], pk=(float(S[0]), float(S[-1])), couleurs=coul,
@@ -3357,7 +4043,12 @@ def parois_rocheuses(P, ref, sol):
         n_faits += 1
         longueur += pk1 - pk0
         n_tri += len(tri)
-    print(f"  parois rocheuses : {n_faits} parois, {longueur:.0f} m, {n_tri} triangles")
+    print(f"  parois rocheuses : {n_faits} parois, {longueur:.0f} m, {n_tri} triangles"
+          + (f" ; roche montée au-dessus du relevé (masque de roche nue) : médiane {np.median(h_monte):.1f} m, "
+             f"maximum des médianes {max(h_monte):.1f} m" if h_monte else ""))
+    for nom_p, h_r, h_m, h_x, corr_ in bilan_parois:
+        print(f"    paroi {nom_p:20s} hauteur relevée médiane {h_r:4.1f} m -> {h_m:4.1f} m (max {h_x:4.1f} m)"
+              + (" [hauteur corrigée : plafond 1,2 x]" if corr_ else ""))
     return n_faits
 
 
@@ -3670,6 +4361,7 @@ def main():
         bilan_inst.update(pierraille_des_talus(P, ref, Sol(), pkf, ruban))
     if args.herbes == "jeu" and not args.echantillon and args.pk_min is None and (MOD / "sols_jeu" / "sols_jeu.json").exists():
         bilan_inst.update(herbes_du_bord(P, ref, ch, pkf, Sol(), ruban, args))
+        bilan_inst.update(cailloutis_du_bord(P, ref, ch, pkf, Sol(), ruban))
     bilan_dec = {}
     if args.details == "jeu" and not args.echantillon and args.pk_min is None:
         bilan_f, bilan_dec = details_de_chaussee(P, ref, ch, Sol(), chaussee, marquage, ruban)

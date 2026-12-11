@@ -151,7 +151,7 @@
  },
  "materiaux": {
   "MI_GC_Enrobe": {
-   "pourquoi": "asphalte vu trop sombre et bleuté, grandes fissures noires trop marquées ; la route réelle est gris clair un peu beige",
+   "pourquoi": "asphalte vu trop sombre et bleuté, grandes fissures noires trop marquées ; la route réelle est gris clair un peu beige ; 11/12/2026 : essai d'un parent Munster à pièces (MI_MunsterAsphalt1patches) abandonné le soir même, le directeur ne voulant pas de reprises absentes de la vidéo de reconnaissance (« si il n'y en a pas sur les vidéos de reconnaissance je n'en veux pas ») : les pièces de ce matériau sont réparties par son motif, pas aux 30 reprises relevées (aspect_chaussee.json). Voir docs/14_apres_essai_du_13_11.md § 20.",
    "vecteurs": {
     "Base_Tint": [
      3.35,

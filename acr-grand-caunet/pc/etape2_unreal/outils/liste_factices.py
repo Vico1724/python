@@ -104,6 +104,9 @@ DECALQUES_DU_JEU = [  # (variante du jeu, parent dans le jeu)
     (f"{_DEC}/MI_DirtDecal_MontecarloDirtTracks01", f"{_DEC}/MI_DirtDecal_DirtTracks"),
     (f"{_DEC}/MI_AsphaltDecal_LightRubber", MAITRES_DECALQUES[0]),
     (f"{_DEC}/MI_AsphaltTiresMarksDecal", MAITRES_DECALQUES[1]),
+    # cailloutis du bord (11/12/2026, DETAILS["bords"]) : parent dans le jeu non relu, supposé celui de sa sœur
+    # MI_AsphaltDirtDecalGravel ; sans effet en jeu, qui charge la vraie variante et son vrai parent
+    (f"{_DEC}/MI_AsphaltDirtDecalPebbles", MAITRES_DECALQUES[0]),
 ]
 AUTRES_MATERIAUX = ["/Game/Environments/RallyShared/Materials/M_TerrainMaster_light",
                     "/Game/Environments/RallyShared/Materials/M_RoadSurface_Layered",
