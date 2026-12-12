@@ -60,24 +60,24 @@
     "sans_sol": 0
   },
   "collision": {
-    "triangles": 759734,
+    "triangles": 879774,
     "par_code": {
       "TSD+": 32398,
-      "DBK+": 92518,
-      "GRS+": 634818
+      "DBK+": 194372,
+      "GRS+": 653004
     },
     "ccw_vu_du_dessus": 1.0,
-    "triangles_annonces_dans_stage_json": 759734
+    "triangles_annonces_dans_stage_json": 879774
   },
   "obstacles": {
-    "instances": 5382,
-    "gabarits": 20,
+    "instances": 6348,
+    "gabarits": 21,
     "formes": {
-      "box": 4029,
+      "box": 4995,
       "cylinder": 1353
     },
     "parois": {
-      "PM_WallRock": 888,
+      "PM_WallRock": 1854,
       "PM_WallConcrete": 2336,
       "PM_WallMetalGuardrail": 943,
       "PM_WallWoodTreeTrunks": 1175,
@@ -90,7 +90,7 @@
     "intrusions_plus_de_30_cm": 0,
     "sommets_source_hors_paves_max_m": 0.001,
     "retires_sur_la_chaussee": 1,
-    "objects_collision_triangles": 86232
+    "objects_collision_triangles": 97824
   },
   "annexes": {
     "points_testes": 304,
@@ -131,8 +131,8 @@
     "avance_lecture_m": 80.0
   },
   "fichiers_mo": {
-    "collision.glb": 14.1,
-    "objects_collision.glb": 1.69,
-    "stage.json": 2.66
+    "collision.glb": 16.28,
+    "objects_collision.glb": 1.92,
+    "stage.json": 3.05
   }
 }

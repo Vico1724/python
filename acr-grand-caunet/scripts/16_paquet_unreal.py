@@ -1092,9 +1092,26 @@ class BordRelief:
 # bord et 0,5 à 1,5 m) : un coin de talus cachait le pied de la roche. Le terrain VISIBLE est donc dégagé devant et sous
 # les parois habillées de roche du jeu : à plat (dévers prolongé) du bord jusqu'à `recul_m` derrière le pied relevé,
 # puis sous un plafond qui monte presque à la pente de la roche. Le terrain physique (08, 09) n'en sait rien.
-PIED_ROCHE = {"actif": True, "pas_m": 0.25, "recul_m": 0.35, "rang_m": 0.45, "pente_en_moins_deg": 10.0, "fondu_bout_m": 3.0,
-              "portee_m": 7.0, "devers": (-0.06, 0.02), "o_min_m": 0.38,
-              "profondeur_max_m": 2.0}
+PIED_ROCHE = {"actif": True, "pas_m": 0.25, "recul_m": 0.35, "rang_m": 0.45, "pente_en_moins_deg": 10.0, "fondu_bout_m": 4.0,
+              "portee_m": 10.0, "devers": (-0.06, 0.02), "o_min_m": 0.38,
+              "profondeur_max_m": 2.0,
+              # 12/12/2026 nuit (captures en jeu de 1 h 50) : le plafond à la pente de la roche creusait derrière elle des
+              # pans de terrain presque verticaux, texture étirée, visibles au-dessus des crêtes et entre les pièces ; et les
+              # crêtes plus hautes que le talus laissaient voir la pièce comme une feuille décollée. Désormais : sous la
+              # roche, le terrain suit la droite du pied à la crête (caché derrière la face) ; derrière la crête, un replat
+              # juste sous elle (remblai visuel) qui redescend vers le talus, ou, si le talus est plus haut, une pente de
+              # `pente_dessus_deg` au plus qui part de la crête (talus de garrigue au-dessus de la roche).
+              "sous_crete_m": 0.12, "replat_m": 0.6, "pente_replat": 0.6, "pente_dessus_deg": 52.0, "creux_max_m": 2.5,
+              # essai en jeu de la v30 (12/12/2026, PK 400) : là où la roche est creuse à mi-hauteur, le terrain sous la
+              # droite pied-crête ressortait devant la face (pan raide, texture étirée). Le terrain sous la roche et le
+              # replat derrière elle ne montent plus qu'à `part_hauteur` de la crête (un creux plus profond derrière la
+              # crête se voyait par-dessus les roches basses, essai hors jeu) ; replat `derriere_crete_m` derrière la crête.
+              "part_hauteur": 0.55, "part_replat": 0.85, "derriere_crete_m": 0.25, "monte_m": 0.6,
+              # essai en jeu de la v31 (PK 300) : le replat passait encore au-dessus du bord avant de pièces basses (terre
+              # et traînées étirées sur le dessus de la roche). Le terrain reste sous la silhouette de la roche vue de la
+              # route : à chaque décalage, sous le point de roche le plus haut posé devant lui (± 0,75 m), moins
+              # `sous_silhouette_m`, jusqu'à `silhouette_derriere_m` derrière la crête.
+              "silhouette_pas_m": 0.25, "silhouette_max_m": 8.0, "sous_silhouette_m": 0.12, "silhouette_derriere_m": 1.0}
 _PIED_ROCHE = {}
 
 
@@ -1142,7 +1159,9 @@ def caler_pied_des_roches(ref):
     parois_rocheuses(_PaquetMuet(), ref, Sol())
     EMPRISES_ROCHE.clear()
     pr.caler(_RJ["fronts"])
-    print("roche du jeu : terrain visible calé sur la roche posée", flush=True)
+    pr.sauver(OUT / "pied_de_roche.npz")
+    print("roche du jeu : terrain visible calé sur la roche posée (data/processed/pied_de_roche.npz, repris par 09 pour "
+          "la physique)", flush=True)
 
 
 class PiedDeRoche:
@@ -1158,7 +1177,7 @@ class PiedDeRoche:
             parois = [e for e in parois if int(e["pk_debut_m"]) in seul]
         self.n_parois = len(parois)
         pk = ch["pk"]
-        E, N, T, P, D1, K, F, PKs = [], [], [], [], [], [], [], []
+        E, N, T, P, D1, K, F, PKs, HC0 = [], [], [], [], [], [], [], [], []
         self.tranches, self.cale, n_ = {}, False, 0
         for e in parois:
             a, b = float(e["pk_debut_m"]), float(e["pk_fin_m"])
@@ -1179,12 +1198,18 @@ class PiedDeRoche:
             K.append(np.full(len(s), math.tan(math.radians(max(incl - Q["pente_en_moins_deg"], 35.0)))))
             F.append(_monte(np.minimum(s - a, b - s) / Q["fondu_bout_m"]))
             PKs.append(s)
+            hh = e.get("hauteur_corrigee_m") or e.get("hauteur_m") or [1.5, 1.5]
+            HC0.append(np.full(len(s), float(np.mean(hh))))
             self.tranches[(round(a, 1), e["cote"])] = slice(n_, n_ + len(s))
             n_ += len(s)
         if parois:
             self.E, self.N, self.T = np.vstack(E), np.vstack(N), np.vstack(T)
             self.P, self.D1, self.K, self.F, self.PK = (np.concatenate(x) for x in (P, D1, K, F, PKs))
             self.D0, self.F0 = self.D1.copy(), self.F.copy()                 # tracé théorique (pied relevé), avant calage
+            # avant calage : crête supposée à la hauteur relevée, au-dessus du pied à l'inclinaison relevée
+            self.HC = np.concatenate(HC0)
+            self.C = self.D1 + self.HC / np.maximum(self.K, 0.5)
+            self.G = np.full((len(self.D1), int(round(Q["silhouette_max_m"] / Q["silhouette_pas_m"])) + 1), np.inf, np.float32)
             self.arbre = cKDTree(self.E[:, :2])
 
     def caler(self, fronts):
@@ -1203,9 +1228,10 @@ class PiedDeRoche:
             if not lot:
                 self.F[sl] = 0.0
                 continue
-            pk, fr = (np.concatenate([np.asarray(v[j], float) for v in lot]) for j in (0, 1))
+            pk, fr, co, ch_ = (np.concatenate([np.asarray(v[j], float) for v in lot]) for j in range(4))
+            sil = np.vstack([np.asarray(v[4], float) for v in lot])
             o_ = np.argsort(pk, kind="stable")
-            pk, fr = pk[o_], fr[o_]
+            pk, fr, co, ch_, sil = pk[o_], fr[o_], co[o_], ch_[o_], sil[o_]
             ok = np.isfinite(fr)
             if not ok.any():
                 self.F[sl] = 0.0
@@ -1221,7 +1247,45 @@ class PiedDeRoche:
             self.D1[sl] = np.clip(lisse(f2), 0.15, self.D0[sl] - Q["recul_m"] + Q["profondeur_max_m"]) + Q["recul_m"]
             pres = np.interp(s_, pk, ok.astype(float), left=0.0, right=0.0)
             self.F[sl] = self.F0[sl] * _monte(np.clip(2.0 * lisse(pres) - 0.5, 0.0, 1.0))
+            # crête : la plus reculée et la plus basse à ±0,75 m (le replat reste sous la roche partout)
+            okc = np.isfinite(co) & np.isfinite(ch_)
+            if okc.any():
+                c2 = np.interp(s_, pk[okc], co[okc])
+                h2 = np.interp(s_, pk[okc], ch_[okc])
+                c2 = np.array([c2[max(0, j - n // 2):j + n // 2 + 1].max() for j in range(len(c2))])
+                h2 = np.array([h2[max(0, j - n // 2):j + n // 2 + 1].min() for j in range(len(h2))])
+                self.C[sl] = np.maximum(lisse(c2), self.D1[sl] + 0.2)
+                self.HC[sl] = np.maximum(lisse(h2), 0.0)
+            # silhouette : tranches de roche à ± 0,75 m du point, la plus basse à chaque décalage
+            js = np.searchsorted(pk, s_)
+            G_ = np.full((len(s_), sil.shape[1]), np.inf)
+            for a_ in range(len(s_)):
+                pres_ = (pk >= s_[a_] - 0.75) & (pk <= s_[a_] + 0.75)
+                if pres_.any():
+                    G_[a_] = np.min(sil[pres_], axis=0)
+                else:
+                    j_ = int(np.clip(js[a_], 0, len(pk) - 1))
+                    if abs(pk[j_] - s_[a_]) < 1.5:
+                        G_[a_] = sil[j_]
+            self.G[sl] = np.where(np.isfinite(G_), G_, np.inf)
         self.cale = True
+
+    CHAMPS = ("E", "N", "T", "P", "D1", "K", "F", "PK", "C", "HC", "G")
+
+    def sauver(self, f):
+        """État calé (pour 09_export_stage_ir.py : même terrain dans la physique)."""
+        np.savez_compressed(f, **{k: getattr(self, k) for k in self.CHAMPS})
+
+    @classmethod
+    def charger(cls, f, ref):
+        o = cls.__new__(cls)
+        o.ref, o.cale = ref, True
+        d = np.load(f)
+        for k in cls.CHAMPS:
+            setattr(o, k, d[k])
+        o.n_parois = 1
+        o.arbre = cKDTree(o.E[:, :2])
+        return o
 
     def _zone(self, pos):
         """Pour des sommets glTF : (dans la zone d'une paroi, échantillon du bord, décalage au bord)."""
@@ -1287,26 +1351,62 @@ class PiedDeRoche:
         return pos, tri, nrm, u
 
     def appliquer(self, pos, tri, nrm=None):
-        """Terrain glTF (pos, tri[, nrm]) : deux rangs de sommets (derrière le pied, puis rang_m plus loin), et le
-        terrain ramené sous le plan du bord puis sous le plafond. Rend (pos, tri, nrm, bilan)."""
+        """Terrain glTF (pos, tri[, nrm]) au pied et au-dessus des parois de roche du jeu (PIED_ROCHE) : rangs de sommets
+        derrière le pied et autour de la crête, puis, par point : à plat jusqu'à D1 (pied + recul), sous la droite pied-
+        crête jusqu'à la crête C, et derrière elle replat juste sous la crête (remblai) ou pente bornée (déblai).
+        Rend (pos, tri, nrm, bilan)."""
         Q = PIED_ROCHE
         pos = np.array(pos, np.float64)
         n0 = len(pos)
-        ok, k, d = self._zone(pos)
-        u = np.where(ok, d - self.D1[k], np.nan)
-        for niveau in (0.0, Q["rang_m"], -Q["recul_m"] - 0.02):
-            pos, tri, nrm, u = self._couper(pos, tri, nrm, u, niveau)
+        dc = Q["derriere_crete_m"]
+        for cle_u, niveaux in (("D1", (0.0, -Q["recul_m"] - 0.02)), ("C", (dc, dc + Q["replat_m"], dc + Q["replat_m"] + 1.0, 3.0))):
+            for niveau in niveaux:
+                ok, k, d = self._zone(pos)
+                u = np.where(ok, d - (self.D1 if cle_u == "D1" else self.C)[k], np.nan)
+                pos, tri, nrm, _ = self._couper(pos, tri, nrm, u, niveau)
         ok, k, d = self._zone(pos)
         j = np.flatnonzero(ok)
         k, d = k[j], d[j]
-        plan = self.E[k, 2] + self.P[k] * d - 0.02 * np.clip(d / 0.2, 0.0, 1.0)       # le bord de l'enrobé ne bouge pas
-        plafond = plan + np.maximum(d - self.D1[k], 0.0) * self.K[k]
         z = pos[j, 1] + self.ref["z0"]
-        l_ = self.F[k] * np.maximum(z - plafond, 0.0)
-        pos[j, 1] -= l_
-        return pos, tri, nrm, {"sommets_ajoutes": len(pos) - n0, "sommets_abaisses": int((l_ > 0.005).sum()),
-                               "abaissement_max_m": round(float(l_.max()), 2) if len(l_) else 0.0}
-
+        plan = self.E[k, 2] + self.P[k] * d - 0.02 * np.clip(d / 0.2, 0.0, 1.0)       # le bord de l'enrobé ne bouge pas
+        D1, HC = self.D1[k], self.HC[k]
+        C = self.C[k] + Q["derriere_crete_m"]
+        # avant calage (choix des pièces, passe de caler_pied_des_roches) : terrain de la v30, monté jusqu'à la crête,
+        # pour que le choix des pièces ne dépende pas des réglages part_* (sinon des trous, essai hors jeu au PK 300)
+        ph, pr_, mt = (Q["part_hauteur"], Q["part_replat"], Q["monte_m"]) if getattr(self, "cale", False) else (1.0, 1.0, 1e-3)
+        haut = np.maximum(ph * HC - Q["sous_crete_m"], 0.0)
+        z_c = self.E[k, 2] + self.P[k] * C + np.maximum(pr_ * HC - Q["sous_crete_m"], haut)   # sous la crête
+        rampe = plan + np.clip((d - D1) / np.maximum(C - D1, 0.2), 0.0, 1.0) * haut
+        cible = z.copy()
+        devant = d <= C
+        cible[devant] = np.minimum(z[devant], rampe[devant])                            # face dégagée, terrain caché derrière
+        der = ~devant
+        e_ = d[der] - C[der]
+        # du haut du terrain sous la roche (part_hauteur) au replat (part_replat) en `monte_m` : pas de marche verticale
+        z_r = self.E[k[der], 2] + self.P[k[der]] * C[der] + haut[der]
+        z_e = z_r + (z_c[der] - z_r) * np.clip(e_ / mt, 0.0, 1.0)
+        remblai = z_e - Q["pente_replat"] * np.maximum(e_ - Q["replat_m"], 0.0)
+        plafond = z_e + math.tan(math.radians(Q["pente_dessus_deg"])) * np.maximum(e_ - mt, 0.0)
+        # au-delà de la crête : ni trou sous le replat, ni pan raide au-dessus ; le creux s'efface vers le bout de la zone
+        w_ = 1.0 - _monte(np.clip((e_ - (Q["portee_m"] - C[der] - 4.0)) / 3.0, 0.0, 1.0))
+        haut_ = np.maximum(z[der], remblai)                                            # remblai sous la crête
+        borne = np.maximum(plafond, z[der] - Q["creux_max_m"])                          # déblai au-dessus d'elle
+        c_der = w_ * np.minimum(haut_, borne) + (1.0 - w_) * haut_
+        cible[der] = c_der
+        if getattr(self, "cale", False):
+            # sous la silhouette de la roche vue de la route (jamais sous le plan du bord)
+            ib = np.clip((d / Q["silhouette_pas_m"]).astype(int), 0, self.G.shape[1] - 1)
+            g_ = self.G[k, ib]
+            m_ = np.isfinite(g_) & (d >= D1) & (d <= C + Q["silhouette_derriere_m"])
+            cap = np.maximum(self.E[k, 2] + g_ - Q["sous_silhouette_m"], plan)
+            cible[m_] = np.minimum(cible[m_], cap[m_])
+        F = self.F[k]
+        dz = F * (cible - z)
+        pos[j, 1] += dz
+        return pos, tri, nrm, {"sommets_ajoutes": len(pos) - n0, "sommets_abaisses": int((dz < -0.005).sum()),
+                               "sommets_rehausses": int((dz > 0.005).sum()),
+                               "abaissement_max_m": round(float(-dz.min()), 2) if len(dz) else 0.0,
+                               "rehaussement_max_m": round(float(dz.max()), 2) if len(dz) else 0.0}
 
 def lisere_d_enrobe(P, ref, ch, pkf, args):
     """Liseré d'enrobé et tranche des deux bords (BORD_RELIEF), en maillages par tronçon de 200 m, matière
@@ -4865,6 +4965,9 @@ def parois_rocheuses(P, ref, sol):
                 _RJ["poses"][cle_] = roches_du_jeu.poser(par_, rj_pieces, np.random.default_rng(SEED + 311 + k), rj_usage)
             poses_ = _RJ["poses"][cle_]
             front_ = np.full(par_.nb, np.nan)
+            crete_h_, crete_o_ = np.full(par_.nb, np.nan), np.full(par_.nb, np.nan)
+            nsil_ = int(round(PIED_ROCHE["silhouette_max_m"] / PIED_ROCHE["silhouette_pas_m"])) + 1
+            sil_ = np.full((par_.nb, nsil_), -np.inf)
             teinte_ = e.get("teinte", "gris")
             v_sv_ = _vegetation_sur_roche(S, cote)
             rng_c = np.random.default_rng(SEED + 331 + k)
@@ -4874,10 +4977,20 @@ def parois_rocheuses(P, ref, sol):
                 lec = roches_du_jeu.lecture(par_, po, degager=calage_)
                 if calage_:                                                 # premier point de roche au-dessus du sol, par tranche
                     i_w, o_w, h_w, _ = par_.lire(lec["W"])
+                    b_w = np.minimum(i_w // par_.par_m, par_.nb - 1)
                     m_w = (h_w > 0.03) & (h_w < 0.9)
                     f_w = np.full(par_.nb, np.inf)
-                    np.minimum.at(f_w, np.minimum(i_w[m_w] // par_.par_m, par_.nb - 1), o_w[m_w])
+                    np.minimum.at(f_w, b_w[m_w], o_w[m_w])
                     front_ = np.fmin(front_, np.where(np.isfinite(f_w), f_w, np.nan))
+                    # crête : point le plus haut de la pièce dans chaque tranche (hauteur au-dessus du bord, décalage)
+                    m_c = (o_w > -0.5) & (o_w < 8.0)
+                    hm = np.full(par_.nb, -np.inf)
+                    np.maximum.at(hm, b_w[m_c], h_w[m_c])
+                    for bb in np.flatnonzero(np.isfinite(hm) & (hm > np.nan_to_num(crete_h_, nan=-1.0))):
+                        sel = m_c & (b_w == bb) & (h_w >= hm[bb] - 0.15)
+                        crete_h_[bb], crete_o_[bb] = hm[bb], float(o_w[sel].max())
+                    ob_ = np.clip((o_w / PIED_ROCHE["silhouette_pas_m"]).astype(int), 0, nsil_ - 1)
+                    np.maximum.at(sil_, (b_w[m_c], ob_[m_c]), h_w[m_c])
                 pc_ = po["piece"]
                 cl_ = roches_du_jeu.classe(po["s"])
                 im_ = (po["i0"] + po["i1"]) // 2
@@ -4920,7 +5033,10 @@ def parois_rocheuses(P, ref, sol):
                 if lec["o_min"] is not None:
                     o_mins.append(lec["o_min"])
             if calage_:
-                _RJ["fronts"][cle_] = (S[np.minimum(np.arange(par_.nb) * par_.par_m + par_.par_m // 2, ns - 1)], front_)
+                sil_ = np.maximum.accumulate(sil_, axis=1)                    # point le plus haut devant chaque décalage
+                sil_[~np.isfinite(sil_)] = np.inf
+                _RJ["fronts"][cle_] = (S[np.minimum(np.arange(par_.nb) * par_.par_m + par_.par_m // 2, ns - 1)], front_,
+                                       crete_o_, crete_h_, sil_)
             if q_c:
                 vegetation.append(("crete", np.array(q_c), np.array(s_c), np.array(o_c), np.array(d_c)))
             rj_bilan.append({"paroi": f"{e['pk_debut_m']:.0f}-{e['pk_fin_m']:.0f} {cote}", "type": par_.type, "pieces": len(poses_),

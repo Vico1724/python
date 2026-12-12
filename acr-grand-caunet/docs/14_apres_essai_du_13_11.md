@@ -960,3 +960,48 @@ Relevé contre bâti, par face (bandes du relevé de ±25 m : « roche sur » es
 - les falaises lointaines des versants gardent la roche fabriquée.
 
 **Retour arrière** : `ROCHE_DU_JEU["actif"] = False` dans 16 et `data/reference/parois_rocheuses.avant_videos_20261212.json` remis en place.
+
+## 27. Roche trop sombre, terrain décollé, physique en retard sur le décor (12/12/2026, nuit)
+
+Essai de la v29 par le directeur (captures de 1 h 49 à 1 h 55) : roche presque noire, traînées brunes étirées au sommet
+des parois, plaques de roche décollées du talus avec un pan de terrain derrière, pièces raides qui ne suivent pas la
+courbe, et un ressenti physique qui ne correspond plus à ce qu'on voit (marche du bord de l'enrobé, roche).
+
+**Couleur.** Le studio règle `MI_BolleneRockfaceTrack0814c` avec `ColorMult VPW` à 0,14 (usure peinte, très sombre) et
+`Mat3_AdditionalBlendFromTop_Amount` à 1,18 (terre de sentier plaquée par le dessus, étirée sur nos faces plus raides).
+Les 15 variantes `MI_GC_RocheJeu_*` (data/reference/matieres_du_jeu.json) prennent `ColorMult VPW` 0,85 et la couche
+de terre à 0,08 ; clarté 3,0 / 3,4 (clair 3,5 / 3,9), saturation 0,40 (ocre 0,50), comme `MI_GC_Roche` validée en jeu.
+
+**Forme (16, PiedDeRoche).** Le plafond à la pente de la roche creusait derrière les pièces des pans de terrain presque
+verticaux. Désormais la passe de calage relève aussi la crête de la roche posée (décalage et hauteur, par mètre), et le
+terrain visible suit : à plat jusqu'au pied plus `recul_m`, sous la droite pied-crête jusqu'à la crête (caché derrière la
+face), puis derrière la crête un replat juste sous elle (`sous_crete_m` 0,12, remblai qui enterre le haut de la pièce) ou
+une pente de 52° au plus si le talus est plus haut (`creux_max_m` 2,5). Fondu sur les 4 derniers mètres de la zone.
+Pièces (roches_du_jeu.py) : longueur limitée par la courbure du bord, flèche 0,25 m au plus (L ≤ √(8·0,25/κ)) ; sans
+pièce assez courte, la meilleure malgré tout (avant, la paroi s'arrêtait : 3 parois vides vers le PK 4 100 au premier essai).
+
+**Physique (09).** `terrain_comme_le_decor()` applique au terrain physique la même marche de bord (BordRelief : rang de
+sommets à 0,24 m, marche médiane 5,1 cm) et le même pied de roche (état calé écrit par 16 dans
+`data/processed/pied_de_roche.npz`). `roches_physiques()` ajoute 966 pavés `PM_WallRock` (2 m de long, 1,2 m
+d'épaisseur, enfouis de 0,5 m, front au front de la roche posée + 5 cm). Contrôles : primitif TSD+ identique au bit
+près (route et adhérence inchangées), bornes de collision inchangées (Y min 215,369), 6 348 obstacles gardés, 0 sur la
+chaussée, placement du décor inchangé (0,0 cm), contrôles ALL PASS.
+
+**Essai en jeu par Claude (v30, 12/12/2026 matin).** Roulé du départ au PK 450 (clavier, boîte passée en automatique le
+temps de l'essai, périphérique « Automatique » avec l'accord du directeur). Constats : roche moins noire mais encore
+gris-bleu foncé à côté du calcaire gris clair de la vidéo de course (PK 336) et des blocs Megascans au pied ; au PK 400,
+le terrain monté sous la droite pied-crête ressortait devant une face creuse (pan raide, texture étirée). Corrections
+(v31) : `ColorMult VPW` 1,0, clarté 3,7 / 4,1 (clair 4,2 / 4,6), saturation 0,30, teinte réchauffée ; terrain sous la
+roche monté à 55 % de la crête seulement (`part_hauteur`), replat derrière la crête à 85 % (`part_replat`), rejoint en
+0,6 m (`monte_m`) sans marche verticale. La passe de choix des pièces garde le terrain de la v30 (sinon les pièces
+changent et laissent des trous, vu hors jeu au PK 300).
+
+**v32 (essai en jeu de la v31, Claude puis le directeur, PK 300).** La roche plus claire est juste à l'ombre, mais une nappe
+brune à traînées verticales couvrait encore le haut des pièces basses : le terrain derrière la crête remontait plus haut
+que leur bord avant et retombait dessus, texture étirée. La passe de calage relève maintenant, par tranche de 1 m, la
+silhouette de la roche vue de la route (point le plus haut posé devant chaque décalage, pas de 0,25 m jusqu'à 8 m) ;
+le terrain visible et le terrain physique restent `sous_silhouette_m` (0,12 m) dessous, du pied jusqu'à 1 m derrière la
+crête, jamais sous le plan du bord. Aperçus hors jeu propres aux PK 300, 400, 2 135 et 4 100.
+
+**Retour arrière** : `SOL_COMME_DECOR` et `ROCHE_COLLISION["actif"]` à False dans 09 puis 4_construire ; couleurs : les
+anciennes valeurs sont dans l'historique git de matieres_du_jeu.json.

@@ -1,19 +1,19 @@
 {
  "conteneur": {
-  "fichiers": 1774,
+  "fichiers": 1776,
   "hors_de_notre_dossier": 0
  },
  "niveau": {
-  "maillages_poses": 780,
-  "attendus": 780,
-  "instances": 826469,
-  "attendues": 826469,
+  "maillages_poses": 972,
+  "attendus": 972,
+  "instances": 826754,
+  "attendues": 826754,
   "composants_d_instances": 182,
   "instances_hors_vegetation": {
-   "SM_GrandCaunetStoneA": 20247,
-   "SM_GrandCaunetStoneB": 18196,
-   "SM_GrandCaunetStoneC": 15967,
-   "SM_GrandCaunetStoneD": 4632,
+   "SM_GrandCaunetStoneA": 20396,
+   "SM_GrandCaunetStoneB": 18283,
+   "SM_GrandCaunetStoneC": 16014,
+   "SM_GrandCaunetStoneD": 4681,
    "SM_MetalGuardrailASimpleBegin": 6,
    "SM_MetalGuardrailASimpleCenter": 225,
    "SM_MetalGuardrailASimpleEnd": 6,
@@ -48,17 +48,17 @@
   "composants_a_disparition_reglee": 108,
   "herbes_mal_reglees": [],
   "decalques": {
-   "poses": 687,
-   "attendus": 687,
+   "poses": 689,
+   "attendus": 689,
    "par_materiau": {
-    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalDirtDebree": 45,
-    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalGravel": 84,
+    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalDirtDebree": 44,
+    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalGravel": 89,
     "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_DirtDecal_MontecarloDirtOnAsphalt": 4,
     "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_DirtDecal_MontecarloDirtTracks01": 14,
     "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDecal_LightRubber": 277,
     "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltTiresMarksDecal": 173,
     "/Game/Environments/RallyShared/DecalMaterialInstances/MI_PineNeedles": 11,
-    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalPebbles": 79
+    "/Game/Environments/AlsaceShared/DecalMaterialInstances/MI_AsphaltDirtDecalPebbles": 77
    },
    "sans_taille_propre": 0,
    "vegetation_qui_recoit_les_decalques": []
@@ -104,226 +104,202 @@
    }
   },
   "parois_du_jeu": {
-   "poses": 182,
-   "attendus": 182,
+   "poses": 374,
+   "attendus": 374,
    "par_maillage_et_variante": {
-    "SM_BolleneRockfaceTrack0115d_Split_0 + MI_GC_RocheJeu_clair_050": [
+    "SM_BolleneRockfaceTrack0115d_Split_0 + MI_GC_RocheJeu_gris_025": [
+     2,
+     2
+    ],
+    "SM_BolleneRockfaceTrack0115d_Split_0 + MI_GC_RocheJeu_gris_035": [
      1,
      1
     ],
-    "SM_BolleneRockfaceTrack0115d_Split_0 + MI_GC_RocheJeu_gris_035": [
-     3,
-     3
+    "SM_BolleneRockfaceTrack0115d_Split_0 + MI_GC_RocheJeu_ocre_025": [
+     1,
+     1
     ],
-    "SM_BolleneRockfaceTrack0116a_Split_0 + MI_GC_RocheJeu_clair_050": [
+    "SM_BolleneRockfaceTrack0116a_Split_0 + MI_GC_RocheJeu_clair_035": [
      4,
      4
     ],
-    "SM_BolleneRockfaceTrack0116a_Split_0 + MI_GC_RocheJeu_clair_070": [
-     1,
-     1
+    "SM_BolleneRockfaceTrack0116a_Split_0 + MI_GC_RocheJeu_clair_050": [
+     6,
+     6
     ],
     "SM_BolleneRockfaceTrack0116a_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
-    ],
-    "SM_BolleneRockfaceTrack0116a_Split_0 + MI_GC_RocheJeu_gris_035": [
      2,
      2
+    ],
+    "SM_BolleneRockfaceTrack0116a_Split_0 + MI_GC_RocheJeu_gris_035": [
+     7,
+     7
     ],
     "SM_BolleneRockfaceTrack1112_Split_0 + MI_GC_RocheJeu_clair_050": [
      1,
      1
     ],
-    "SM_BolleneRockfaceTrack1112_Split_0 + MI_GC_RocheJeu_clair_070": [
-     1,
-     1
+    "SM_BolleneRockfaceTrack1112_Split_0 + MI_GC_RocheJeu_gris_025": [
+     2,
+     2
     ],
     "SM_BolleneRockfaceTrack1112_Split_0 + MI_GC_RocheJeu_gris_035": [
-     3,
-     3
+     9,
+     9
     ],
     "SM_BolleneRockfaceTrack1113b_Split_0 + MI_GC_RocheJeu_gris_035": [
-     3,
-     3
-    ],
-    "SM_BolleneRockfaceTrack1113b_Split_0 + MI_GC_RocheJeu_ocre_025": [
      1,
      1
     ],
-    "SM_BolleneRockfaceTrack1213a_Split_0 + MI_GC_RocheJeu_gris_035": [
-     1,
-     1
-    ],
-    "SM_BolleneRockfaceTrack1213a_Split_0 + MI_GC_RocheJeu_ocre_025": [
-     1,
-     1
-    ],
-    "SM_BolleneRockfaceTrack1213b_Split_0 + MI_GC_RocheJeu_clair_050": [
-     2,
-     2
+    "SM_BolleneRockfaceTrack1213b_Split_0 + MI_GC_RocheJeu_gris_025": [
+     4,
+     4
     ],
     "SM_BolleneRockfaceTrack1213b_Split_0 + MI_GC_RocheJeu_gris_035": [
-     2,
-     2
+     7,
+     7
     ],
     "SM_BolleneRockfaceTrack1213b_Split_0 + MI_GC_RocheJeu_ocre_025": [
      1,
      1
     ],
-    "SM_BolleneRockfaceTrack1213c_Split_0 + MI_GC_RocheJeu_gris_035": [
-     1,
-     1
-    ],
-    "SM_BolleneRockfaceTrack1213d_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
-    ],
-    "SM_BolleneRockfaceTrack1213d_Split_0 + MI_GC_RocheJeu_gris_035": [
+    "SM_BolleneRockfaceTrack1213f_Split_0 + MI_GC_RocheJeu_clair_035": [
      1,
      1
     ],
     "SM_BolleneRockfaceTrack1213f_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
+     5,
+     5
     ],
     "SM_BolleneRockfaceTrack1213f_Split_0 + MI_GC_RocheJeu_gris_035": [
-     2,
-     2
+     11,
+     11
     ],
-    "SM_BolleneRockfaceTrack1213f_Split_0 + MI_GC_RocheJeu_ocre_025": [
-     1,
-     1
-    ],
-    "SM_BolleneRockfaceTrack1214a_Split_0 + MI_GC_RocheJeu_clair_050": [
+    "SM_BolleneRockfaceTrack1214a_Split_0 + MI_GC_RocheJeu_clair_025": [
      1,
      1
     ],
     "SM_BolleneRockfaceTrack1214a_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
-    ],
-    "SM_BolleneRockfaceTrack1214a_Split_0 + MI_GC_RocheJeu_gris_035": [
-     2,
-     2
-    ],
-    "SM_BolleneRockfaceTrack1214b_Split_0 + MI_GC_RocheJeu_clair_035": [
-     1,
-     1
-    ],
-    "SM_BolleneRockfaceTrack1214b_Split_0 + MI_GC_RocheJeu_gris_035": [
      4,
      4
     ],
-    "SM_BolleneRockfaceTrack1214b_Split_0 + MI_GC_RocheJeu_gris_050": [
+    "SM_BolleneRockfaceTrack1214a_Split_0 + MI_GC_RocheJeu_gris_035": [
+     7,
+     7
+    ],
+    "SM_BolleneRockfaceTrack1214b_Split_0 + MI_GC_RocheJeu_clair_025": [
      1,
      1
     ],
-    "SM_BolleneRockfaceTrack1313b_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
+    "SM_BolleneRockfaceTrack1214b_Split_0 + MI_GC_RocheJeu_clair_050": [
+     6,
+     6
     ],
-    "SM_BolleneRockfaceTrack1313d_Split_0 + MI_GC_RocheJeu_clair_025": [
-     1,
-     1
+    "SM_BolleneRockfaceTrack1214b_Split_0 + MI_GC_RocheJeu_gris_025": [
+     5,
+     5
     ],
-    "SM_BolleneRockfaceTrack1313d_Split_0 + MI_GC_RocheJeu_ocre_025": [
-     1,
-     1
-    ],
-    "SM_BolleneRockfaceTrack1313e_Split_0 + MI_GC_RocheJeu_clair_025": [
-     1,
-     1
-    ],
-    "SM_BolleneRockfaceTrack1313e_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack0314c_Split_0 + MI_GC_RocheJeu_gris_025": [
-     2,
-     2
-    ],
-    "SM_MonBolRockfaceTrack0414a_Split_0 + MI_GC_RocheJeu_gris_025": [
-     2,
-     2
-    ],
-    "SM_MonBolRockfaceTrack0414a_Split_0 + MI_GC_RocheJeu_gris_035": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack0414e_Split_0 + MI_GC_RocheJeu_gris_025": [
-     2,
-     2
-    ],
-    "SM_MonBolRockfaceTrack0414e_Split_0 + MI_GC_RocheJeu_gris_035": [
-     1,
-     1
+    "SM_BolleneRockfaceTrack1214b_Split_0 + MI_GC_RocheJeu_gris_035": [
+     30,
+     30
     ],
     "SM_MonBolRockfaceTrack0614e_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack0714a_Split_0 + MI_GC_RocheJeu_gris_025": [
      2,
      2
     ],
-    "SM_MonBolRockfaceTrack0714a_Split_0 + MI_GC_RocheJeu_gris_035": [
+    "SM_MonBolRockfaceTrack0614e_Split_0 + MI_GC_RocheJeu_gris_035": [
      1,
      1
+    ],
+    "SM_MonBolRockfaceTrack0614e_Split_0 + MI_GC_RocheJeu_ocre_025": [
+     1,
+     1
+    ],
+    "SM_MonBolRockfaceTrack0715b_Split_0 + MI_GC_RocheJeu_clair_035": [
+     1,
+     1
+    ],
+    "SM_MonBolRockfaceTrack0715b_Split_0 + MI_GC_RocheJeu_gris_025": [
+     3,
+     3
     ],
     "SM_MonBolRockfaceTrack0715b_Split_0 + MI_GC_RocheJeu_gris_035": [
      3,
      3
     ],
-    "SM_MonBolRockfaceTrack0715b_Split_0 + MI_GC_RocheJeu_gris_050": [
-     1,
-     1
+    "SM_MonBolRockfaceTrack0813c_Split_0 + MI_GC_RocheJeu_clair_025": [
+     2,
+     2
     ],
     "SM_MonBolRockfaceTrack0813c_Split_0 + MI_GC_RocheJeu_clair_050": [
      2,
      2
     ],
-    "SM_MonBolRockfaceTrack0813c_Split_0 + MI_GC_RocheJeu_clair_070": [
+    "SM_MonBolRockfaceTrack0813c_Split_0 + MI_GC_RocheJeu_gris_035": [
+     6,
+     6
+    ],
+    "SM_MonBolRockfaceTrack0813c_Split_0 + MI_GC_RocheJeu_ocre_025": [
      1,
      1
     ],
-    "SM_MonBolRockfaceTrack0813c_Split_0 + MI_GC_RocheJeu_gris_035": [
+    "SM_MonBolRockfaceTrack0813d_Split_0 + MI_GC_RocheJeu_clair_025": [
+     1,
+     1
+    ],
+    "SM_MonBolRockfaceTrack0813d_Split_0 + MI_GC_RocheJeu_clair_050": [
+     1,
+     1
+    ],
+    "SM_MonBolRockfaceTrack0813d_Split_0 + MI_GC_RocheJeu_gris_025": [
+     5,
+     5
+    ],
+    "SM_MonBolRockfaceTrack0813d_Split_0 + MI_GC_RocheJeu_gris_035": [
+     6,
+     6
+    ],
+    "SM_MonBolRockfaceTrack0813d_Split_0 + MI_GC_RocheJeu_gris_050": [
+     2,
+     2
+    ],
+    "SM_MonBolRockfaceTrack0813e_Split_0 + MI_GC_RocheJeu_clair_050": [
+     6,
+     6
+    ],
+    "SM_MonBolRockfaceTrack0813e_Split_0 + MI_GC_RocheJeu_clair_070": [
+     6,
+     6
+    ],
+    "SM_MonBolRockfaceTrack0813e_Split_0 + MI_GC_RocheJeu_gris_050": [
+     26,
+     26
+    ],
+    "SM_MonBolRockfaceTrack0813e_Split_0 + MI_GC_RocheJeu_ocre_050": [
      3,
      3
     ],
-    "SM_MonBolRockfaceTrack0813d_Split_0 + MI_GC_RocheJeu_gris_025": [
-     2,
-     2
-    ],
-    "SM_MonBolRockfaceTrack0813d_Split_0 + MI_GC_RocheJeu_gris_035": [
-     4,
-     4
-    ],
-    "SM_MonBolRockfaceTrack0813d_Split_0 + MI_GC_RocheJeu_gris_050": [
+    "SM_MonBolRockfaceTrack0814i_Split_0 + MI_GC_RocheJeu_clair_025": [
      1,
      1
-    ],
-    "SM_MonBolRockfaceTrack0813e_Split_0 + MI_GC_RocheJeu_clair_070": [
-     2,
-     2
-    ],
-    "SM_MonBolRockfaceTrack0813e_Split_0 + MI_GC_RocheJeu_gris_050": [
-     2,
-     2
-    ],
-    "SM_MonBolRockfaceTrack0814h_Split_0 + MI_GC_RocheJeu_gris_025": [
-     2,
-     2
     ],
     "SM_MonBolRockfaceTrack0814i_Split_0 + MI_GC_RocheJeu_clair_050": [
      2,
      2
     ],
     "SM_MonBolRockfaceTrack0814i_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
+     2,
+     2
     ],
     "SM_MonBolRockfaceTrack0814i_Split_0 + MI_GC_RocheJeu_gris_035": [
+     9,
+     9
+    ],
+    "SM_MonBolRockfaceTrack0814i_Split_0 + MI_GC_RocheJeu_ocre_025": [
+     3,
+     3
+    ],
+    "SM_MonBolRockfaceTrack0815c_Split_0 + MI_GC_RocheJeu_clair_035": [
      3,
      3
     ],
@@ -332,253 +308,181 @@
      1
     ],
     "SM_MonBolRockfaceTrack0815c_Split_0 + MI_GC_RocheJeu_clair_070": [
-     2,
-     2
-    ],
-    "SM_MonBolRockfaceTrack0815c_Split_0 + MI_GC_RocheJeu_gris_025": [
-     2,
-     2
+     3,
+     3
     ],
     "SM_MonBolRockfaceTrack0815c_Split_0 + MI_GC_RocheJeu_gris_035": [
-     1,
-     1
+     7,
+     7
     ],
     "SM_MonBolRockfaceTrack0815c_Split_0 + MI_GC_RocheJeu_gris_050": [
+     5,
+     5
+    ],
+    "SM_MonBolRockfaceTrack0815c_Split_0 + MI_GC_RocheJeu_ocre_035": [
      1,
      1
     ],
-    "SM_MonBolRockfaceTrack0815c_Split_0 + MI_GC_RocheJeu_ocre_025": [
+    "SM_MonBolRockfaceTrack0912a_Split_0 + MI_GC_RocheJeu_gris_025": [
      1,
      1
-    ],
-    "SM_MonBolRockfaceTrack0912a_Split_0 + MI_GC_RocheJeu_clair_050": [
-     2,
-     2
     ],
     "SM_MonBolRockfaceTrack0912a_Split_0 + MI_GC_RocheJeu_gris_035": [
      2,
      2
     ],
-    "SM_MonBolRockfaceTrack0912a_Split_0 + MI_GC_RocheJeu_gris_050": [
+    "SM_MonBolRockfaceTrack0912a_Split_0 + MI_GC_RocheJeu_ocre_025": [
      1,
      1
     ],
-    "SM_MonBolRockfaceTrack0912b_Split_0 + MI_GC_RocheJeu_clair_025": [
+    "SM_MonBolRockfaceTrack0912b_Split_0 + MI_GC_RocheJeu_clair_035": [
      2,
      2
     ],
-    "SM_MonBolRockfaceTrack0912b_Split_0 + MI_GC_RocheJeu_clair_035": [
-     1,
-     1
-    ],
     "SM_MonBolRockfaceTrack0912b_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
+     2,
+     2
     ],
     "SM_MonBolRockfaceTrack0912b_Split_0 + MI_GC_RocheJeu_gris_035": [
-     3,
-     3
+     11,
+     11
     ],
-    "SM_MonBolRockfaceTrack0912c_Split_0 + MI_GC_RocheJeu_gris_035": [
-     3,
-     3
-    ],
-    "SM_MonBolRockfaceTrack0912c_Split_0 + MI_GC_RocheJeu_ocre_025": [
+    "SM_MonBolRockfaceTrack0912b_Split_0 + MI_GC_RocheJeu_gris_050": [
      1,
      1
     ],
-    "SM_MonBolRockfaceTrack0912d_Split_0 + MI_GC_RocheJeu_clair_050": [
-     1,
-     1
+    "SM_MonBolRockfaceTrack0912b_Split_0 + MI_GC_RocheJeu_ocre_025": [
+     2,
+     2
     ],
-    "SM_MonBolRockfaceTrack0912d_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack0912d_Split_0 + MI_GC_RocheJeu_gris_035": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack0912d_Split_0 + MI_GC_RocheJeu_ocre_025": [
+    "SM_MonBolRockfaceTrack0912b_Split_0 + MI_GC_RocheJeu_ocre_035": [
      1,
      1
     ],
     "SM_MonBolRockfaceTrack0912e_Split_0 + MI_GC_RocheJeu_clair_050": [
-     1,
-     1
+     20,
+     20
     ],
     "SM_MonBolRockfaceTrack0912e_Split_0 + MI_GC_RocheJeu_gris_035": [
-     1,
-     1
+     11,
+     11
     ],
-    "SM_MonBolRockfaceTrack0913a_Split_0 + MI_GC_RocheJeu_gris_035": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack0913b_Split_0 + MI_GC_RocheJeu_clair_035": [
-     1,
-     1
+    "SM_MonBolRockfaceTrack0912e_Split_0 + MI_GC_RocheJeu_gris_050": [
+     9,
+     9
     ],
     "SM_MonBolRockfaceTrack0913b_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack0913b_Split_0 + MI_GC_RocheJeu_gris_035": [
      2,
      2
     ],
-    "SM_MonBolRockfaceTrack0913c_Split_0 + MI_GC_RocheJeu_clair_035": [
+    "SM_MonBolRockfaceTrack0913b_Split_0 + MI_GC_RocheJeu_gris_035": [
      1,
      1
     ],
-    "SM_MonBolRockfaceTrack0913c_Split_0 + MI_GC_RocheJeu_gris_025": [
+    "SM_MonBolRockfaceTrack0913d_Split_0 + MI_GC_RocheJeu_clair_050": [
      1,
      1
     ],
     "SM_MonBolRockfaceTrack0913d_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
+     6,
+     6
     ],
     "SM_MonBolRockfaceTrack0913d_Split_0 + MI_GC_RocheJeu_gris_035": [
-     2,
-     2
+     7,
+     7
     ],
     "SM_MonBolRockfaceTrack0913d_Split_0 + MI_GC_RocheJeu_ocre_025": [
      1,
      1
     ],
-    "SM_MonBolRockfaceTrack0913f_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack0915_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack0915_Split_0 + MI_GC_RocheJeu_gris_035": [
-     2,
-     2
-    ],
-    "SM_MonBolRockfaceTrack1012b_Split_0 + MI_GC_RocheJeu_clair_050": [
-     1,
-     1
-    ],
     "SM_MonBolRockfaceTrack1012b_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
+     5,
+     5
     ],
     "SM_MonBolRockfaceTrack1012b_Split_0 + MI_GC_RocheJeu_gris_035": [
-     2,
-     2
+     5,
+     5
     ],
     "SM_MonBolRockfaceTrack1012b_Split_0 + MI_GC_RocheJeu_ocre_025": [
      1,
      1
     ],
     "SM_MonBolRockfaceTrack1013a_Split_0 + MI_GC_RocheJeu_gris_025": [
-     3,
-     3
-    ],
-    "SM_MonBolRockfaceTrack1013a_Split_0 + MI_GC_RocheJeu_gris_035": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack1108a_Split_0 + MI_GC_RocheJeu_gris_035": [
      2,
      2
     ],
-    "SM_MonBolRockfaceTrack1108b_Split_0 + MI_GC_RocheJeu_gris_025": [
+    "SM_MonBolRockfaceTrack1013a_Split_0 + MI_GC_RocheJeu_ocre_025": [
      2,
      2
     ],
-    "SM_MonBolRockfaceTrack1108b_Split_0 + MI_GC_RocheJeu_gris_035": [
+    "SM_MonBolRockfaceTrack1108c_Split_0 + MI_GC_RocheJeu_clair_025": [
      2,
      2
     ],
     "SM_MonBolRockfaceTrack1108c_Split_0 + MI_GC_RocheJeu_clair_035": [
-     1,
-     1
+     4,
+     4
     ],
     "SM_MonBolRockfaceTrack1108c_Split_0 + MI_GC_RocheJeu_gris_025": [
-     3,
-     3
+     4,
+     4
+    ],
+    "SM_MonBolRockfaceTrack1108c_Split_0 + MI_GC_RocheJeu_gris_035": [
+     6,
+     6
     ],
     "SM_MonBolRockfaceTrack1108d_Split_0 + MI_GC_RocheJeu_gris_025": [
      1,
      1
     ],
-    "SM_MonBolRockfaceTrack1108d_Split_0 + MI_GC_RocheJeu_gris_035": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack1108d_Split_0 + MI_GC_RocheJeu_ocre_025": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack1108e_Split_0 + MI_GC_RocheJeu_clair_035": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack1108e_Split_0 + MI_GC_RocheJeu_clair_070": [
-     1,
-     1
+    "SM_MonBolRockfaceTrack1108e_Split_0 + MI_GC_RocheJeu_gris_025": [
+     3,
+     3
     ],
     "SM_MonBolRockfaceTrack1108e_Split_0 + MI_GC_RocheJeu_gris_035": [
      2,
      2
     ],
-    "SM_MonBolRockfaceTrack1108e_Split_0 + MI_GC_RocheJeu_gris_050": [
+    "SM_MonBolRockfaceTrack1108e_Split_0 + MI_GC_RocheJeu_ocre_025": [
      1,
      1
     ],
-    "SM_MonBolRockfaceTrack1109b_Split_0 + MI_GC_RocheJeu_clair_035": [
+    "SM_MonBolRockfaceTrack1109f_Split_0 + MI_GC_RocheJeu_clair_035": [
      1,
      1
     ],
-    "SM_MonBolRockfaceTrack1109b_Split_0 + MI_GC_RocheJeu_gris_035": [
-     2,
-     2
-    ],
-    "SM_MonBolRockfaceTrack1109c_Split_0 + MI_GC_RocheJeu_gris_035": [
+    "SM_MonBolRockfaceTrack1109f_Split_0 + MI_GC_RocheJeu_clair_050": [
      1,
      1
-    ],
-    "SM_MonBolRockfaceTrack1109d_Split_0 + MI_GC_RocheJeu_gris_035": [
-     2,
-     2
     ],
     "SM_MonBolRockfaceTrack1109f_Split_0 + MI_GC_RocheJeu_gris_025": [
-     2,
-     2
-    ],
-    "SM_MonBolRockfaceTrack1109f_Split_0 + MI_GC_RocheJeu_gris_035": [
      3,
      3
     ],
-    "SM_MonBolRockfaceTrack1109g_Split_0 + MI_GC_RocheJeu_gris_035": [
-     4,
-     4
+    "SM_MonBolRockfaceTrack1109f_Split_0 + MI_GC_RocheJeu_gris_035": [
+     5,
+     5
     ],
-    "SM_MonBolRockfaceTrack1109g_Split_0 + MI_GC_RocheJeu_gris_050": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack1211b_Split_0 + MI_GC_RocheJeu_gris_025": [
-     1,
-     1
-    ],
-    "SM_MonBolRockfaceTrack1211b_Split_0 + MI_GC_RocheJeu_gris_035": [
+    "SM_MonBolRockfaceTrack1109f_Split_0 + MI_GC_RocheJeu_ocre_025": [
      2,
      2
+    ],
+    "SM_MonBolRockfaceTrack1109g_Split_0 + MI_GC_RocheJeu_gris_025": [
+     2,
+     2
+    ],
+    "SM_MonBolRockfaceTrack1109g_Split_0 + MI_GC_RocheJeu_gris_035": [
+     7,
+     7
     ]
    },
    "inclines": [
-    182,
-    182
+    374,
+    374
    ],
    "mis_a_l_echelle": [
-    182,
-    182
+    374,
+    374
    ],
    "echelle_nulle": [],
    "echelle_non_uniforme": []
@@ -619,8 +523,8 @@
  },
  "erreurs": [],
  "reglages_du_jeu": {
-  "variantes": 62,
-  "controlees": 24,
+  "variantes": 64,
+  "controlees": 26,
   "manques": [],
   "parents": [
    "MI_BolleneAsphalt1",

@@ -185,6 +185,93 @@ def ir_vers_l93(p, ref):
 
 
 # --- sol physique ------------------------------------------------------------------------
+# 12/12/2026 (essai en jeu du directeur, v29) : « des changements de décor qui n'ont pas suivi au niveau physique […] la
+# différence entre la route et le bas-côté, et maintenant avec le relief rocheux ». Le terrain physique reçoit donc les
+# mêmes retouches que le terrain visible de 16_paquet_unreal.py : la marche de 4,5 à 7 cm au bord de l'enrobé
+# (BordRelief : un rang de sommets à 0,24 m du bord, puis l'abaissement) et le pied des parois de roche du jeu
+# (PiedDeRoche, état calé lu dans data/processed/pied_de_roche.npz, écrit par 16). Le ruban de chaussée (TSD+), ses
+# bords, son relief et son adhérence ne changent pas : seuls les sommets du terrain (DBK+, GRS+) bougent.
+SOL_COMME_DECOR = {"bord_relief": True, "pied_de_roche": True}
+# Roche du jeu : pavés PM_WallRock le long du pied des parois (avant, la voiture montait sur le talus physique et
+# traversait la roche visible). Front du pavé au front de roche posée (dégagement calé moins recul), haut jusqu'à la
+# crête (au plus hauteur_max_m), enfoui de enfoui_m, par tronçons de longueur_m.
+ROCHE_COLLISION = {"actif": True, "paroi": "PM_WallRock", "gabarit": "gc_roche_paroi", "longueur_m": 2.0,
+                   "epaisseur_m": 1.2, "hauteur_max_m": 3.0, "hauteur_min_m": 0.6, "enfoui_m": 0.5, "en_retrait_m": 0.05,
+                   "presence_min": 0.5}
+_S16 = {}
+
+
+def _s16():
+    if "m" not in _S16:
+        _S16["m"] = importlib.import_module("16_paquet_unreal")
+    return _S16["m"]
+
+
+def terrain_comme_le_decor(tp, tt, ch, ref, rapport):
+    """Terrain physique (glTF du projet, Y relatif) retouché comme le terrain visible (SOL_COMME_DECOR)."""
+    info = {}
+    s16 = None
+    if SOL_COMME_DECOR["bord_relief"]:
+        s16 = _s16()
+        s16.BORD_RELIEF["actif"] = True
+        br = s16.bord_relief(ch, ref)
+        n0 = len(tp)
+        tp, tt, _ = br.affiner(tp, tt)
+        l_ = br.abaissement_gltf(tp)
+        tp = tp.copy()
+        tp[:, 1] -= l_
+        info["bord_relief"] = {"sommets_ajoutes": len(tp) - n0, "sommets_abaisses": int((l_ > 0.005).sum()),
+                               "marche_mediane_m": round(float(np.median(l_[l_ > 0.02])), 3) if (l_ > 0.02).any() else 0.0}
+    f = OUT / "pied_de_roche.npz"
+    if SOL_COMME_DECOR["pied_de_roche"] and f.exists():
+        s16 = s16 or _s16()
+        pr = s16.PiedDeRoche.charger(f, ref)
+        tp, tt, _, b = pr.appliquer(tp, tt)
+        info["pied_de_roche"] = b
+    elif SOL_COMME_DECOR["pied_de_roche"]:
+        print("data/processed/pied_de_roche.npz absent : pied des parois non repris dans la physique (lancer 16 avant)")
+    rapport["terrain_comme_le_decor"] = info
+    print("sol physique retouché comme le décor :", info, flush=True)
+    return tp, np.asarray(tt, np.int64)
+
+
+def roches_physiques(ref):
+    """[(centre L93 (x, y, z), axe le long (dx, dy), largeur, hauteur, longueur)] des pavés de roche du jeu."""
+    f = OUT / "pied_de_roche.npz"
+    Q = ROCHE_COLLISION
+    if not (Q["actif"] and f.exists()):
+        return []
+    d = np.load(f)
+    E, N, T, P, D1, C, HC, F = (d[k] for k in ("E", "N", "T", "P", "D1", "C", "HC", "F"))
+    s16 = _s16()
+    recul = s16.PIED_ROCHE["recul_m"]
+    pas = s16.PIED_ROCHE["pas_m"]
+    n = max(1, int(round(Q["longueur_m"] / pas)))
+    out = []
+    # échantillons consécutifs (même paroi : écart < 2 pas) groupés par n
+    saut = np.r_[True, np.linalg.norm(np.diff(E[:, :2], axis=0), axis=1) > 2.5 * pas]
+    debuts = np.flatnonzero(saut)
+    fins = np.r_[debuts[1:], len(E)]
+    for a, b in zip(debuts, fins):
+        for i in range(a, b, n):
+            j = np.arange(i, min(i + n, b))
+            if len(j) < 2 or F[j].mean() < Q["presence_min"]:
+                continue
+            fr = float(np.min(D1[j] - recul)) + Q["en_retrait_m"]                    # front de la roche posée
+            h = float(np.clip(np.min(HC[j]), Q["hauteur_min_m"], Q["hauteur_max_m"]))
+            larg = Q["epaisseur_m"]
+            m = j[len(j) // 2]
+            t = E[j[-1], :2] - E[j[0], :2]
+            lg = float(np.linalg.norm(t)) + 0.4                                       # recouvrement entre pavés
+            t = t / max(np.linalg.norm(t), 1e-9)
+            nn = N[m, :2]
+            centre = E[m, :2] + nn * (fr + larg / 2)
+            z0 = float(E[m, 2] + P[m] * fr) - Q["enfoui_m"]
+            hh = h + Q["enfoui_m"]
+            out.append(((float(centre[0]), float(centre[1]), z0 + hh / 2), (float(t[0]), float(t[1])), larg, hh, lg))
+    return out
+
+
 def sol_physique(ch, ref, rapport):
     """Ruban de route (celui de l'étape 8) + terrain du modèle 3D (sommets fusionnés) + surfaces annexes des
     carrefours (étape 12) ; le terrain entièrement recouvert par une annexe est retiré. Y absolu."""
@@ -205,6 +292,7 @@ def sol_physique(ch, ref, rapport):
     _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
     tp, tt = tp[first], inv.ravel()[tt]
     tt = tt[(tt[:, 0] != tt[:, 1]) & (tt[:, 1] != tt[:, 2]) & (tt[:, 0] != tt[:, 2])]
+    tp, tt = terrain_comme_le_decor(tp, tt, ch, ref, rapport)
     for p in (rp, tp):
         p[:, 1] += ref["z0"]                      # Y relatif du modèle -> altitude NGF
 
@@ -442,6 +530,30 @@ def obstacles(ref):
         info["sources"].append("data/processed/arbres.csv (troncs)")
         info["par_materiau"]["troncs d'arbres"] = f"{len(arbres)} cylinder -> {paroi}"
         print(f"obstacles : {len(arbres)} troncs d'arbres à moins de {TRONCS['distance_max_m']:.0f} m du bord de chaussée -> {paroi}")
+    # roche du jeu au pied des parois (voir ROCHE_COLLISION)
+    rochers = roches_physiques(ref)
+    if rochers:
+        gab, paroi = ROCHE_COLLISION["gabarit"], ROCHE_COLLISION["paroi"]
+        gabarits[gab] = {
+            "source": "data/processed/pied_de_roche.npz (roche du jeu)", "renderables": [], "inactive_subentities": 0,
+            "constraints": 0,
+            "bodies": [{"sub_entity": gab, "static": True, "renderable": None, "shapes": [{
+                "id": f"{gab}_col_shape", "kind": "box", "dimensions": {"width": 1.0, "height": 1.0, "length": 1.0, "shell": 0.0},
+                "transform": {"position": [0.0, 0.5, 0.0], "rotation": [0.0, 0.0, 0.0, 1.0], "scale": None, "matrix": None},
+                "shape_class": gab, "dr2_material": None, "acr_wall": paroi, "breaks_on_impulse": None, "mesh_file": None}]}]}
+        for (x, y, z), (dx, dy), larg, hh, lg in rochers:
+            z_ax = np.array([dx, 0.0, -dy])
+            y_ax = np.array([0.0, 1.0, 0.0])
+            R = np.column_stack([np.cross(y_ax, z_ax), y_ax, z_ax])
+            L = np.array([larg, hh, lg])
+            c = vers_ir(np.array([[x, y, z]]), ref)[0]
+            base = c - R[:, 1] * L[1] / 2
+            instances.append({"id": f"{gab}_{len(instances):04d}", "template": gab, "kind": "basic", "tag": None,
+                              "transform": {"position": r3(base), "rotation": r3(quaternion(R), 6), "scale": r3(L, 4), "matrix": None},
+                              "_paroi": paroi, "_forme": "box", "_centre": c, "_R": R, "_L": L})
+        info["sources"].append("data/processed/pied_de_roche.npz (roche du jeu)")
+        info["par_materiau"]["roche du jeu"] = f"{len(rochers)} box -> {paroi}"
+        print(f"obstacles : {len(rochers)} pavés de roche au pied des parois -> {paroi}")
     # objets de bord de route posés avec des maillages du jeu (scripts/mobilier.py) : poteaux, haie, barrières
     import mobilier
     poses, _ = mobilier.objets()

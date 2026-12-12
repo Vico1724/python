@@ -29,7 +29,8 @@ RELEVE = ROOT / "pc" / "etape2_unreal" / "releves" / "roches_du_jeu.json"
 REGLAGES = {
     "marge_m": 0.20,                 # aucune roche visible plus près du bord de l'enrobé
     "recouvrement_m": 2.5,
-    "longueur_m": (4.5, 34.0),       # longueur posée d'une pièce (route sinueuse : une pièce rigide trop longue s'en écarte)
+    "longueur_m": (4.5, 34.0),
+    "fleche_m": 0.25,                # 12/12/2026 : écart maximal d'une pièce rigide au tracé courbe du bord       # longueur posée d'une pièce (route sinueuse : une pièce rigide trop longue s'en écarte)
     "sommets_essai": 2600,           # sommets tirés au sort pour régler et noter une pose
     "tours": 7,
     # échelle préférée et inclinaison par type relevé : A front massif, B bande basse de bancs cassés, C plaquettes, E blocs
@@ -113,6 +114,11 @@ class Paroi:
         self.Hb = np.array([self.H[i * self.par_m:(i + 1) * self.par_m].mean() for i in range(self.nb)])
         tg = np.gradient(self.BU[:, :2], axis=0)
         self.tg = tg / np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9)
+        # courbure du bord (1/m), lissée sur 3 m : une pièce rigide ne doit pas s'écarter de plus de `fleche_m` du tracé
+        th = np.unwrap(np.arctan2(self.tg[:, 1], self.tg[:, 0]))
+        k_ = np.abs(np.gradient(th) / max(self.pas, 1e-6))
+        w_ = max(1, int(round(3.0 / max(self.pas, 1e-6))))
+        self.kappa = np.convolve(np.pad(k_, w_, mode="edge"), np.ones(w_) / w_, mode="same")[w_:-w_]
 
     def sol(self, i, o):
         """Altitude du terrain visible à la station i, au décalage o du bord de l'enrobé (chaussée : niveau du bord)."""
@@ -231,21 +237,27 @@ def poser(par, pieces, rng, usage):
     while (n - 1 - i) * par.pas > R["longueur_m"][0] * 0.6:
         reste = (n - 1 - i) * par.pas
         meilleur = None
-        for pc in pieces:
-            jH = slice(i, min(n, i + int(min(pc.L * cfg["echelle"], 30.0) / par.pas) + 1))
-            Hq = float(np.quantile(par.H[jH], 0.9))
-            s1 = max(cfg["echelle"], 1.2 * Hq / pc.h)
-            for s in {round(float(np.clip(s1, *cfg["bornes"])), 3), round(float(np.clip(1.45 * s1, *cfg["bornes"])), 3)}:
-                lg = pc.L * s
-                if not (R["longueur_m"][0] <= lg <= min(R["longueur_m"][1], reste + 0.5)) or s * pc.h < 1.1 * Hq:
-                    continue
-                for sens in (1.0, -1.0):
-                    r = regler(par, pc, s, i, sens, rng)
-                    if r is None:
+        for strict in (True, False):           # sans pièce assez courte pour la courbe : la meilleure malgré tout
+            if meilleur is not None:
+                break
+            for pc in pieces:
+                jH = slice(i, min(n, i + int(min(pc.L * cfg["echelle"], 30.0) / par.pas) + 1))
+                Hq = float(np.quantile(par.H[jH], 0.9))
+                s1 = max(cfg["echelle"], 1.2 * Hq / pc.h)
+                for s in {round(float(np.clip(s1, *cfg["bornes"])), 3), round(float(np.clip(1.45 * s1, *cfg["bornes"])), 3)}:
+                    lg = pc.L * s
+                    kmax = float(par.kappa[i:min(n, i + int(lg / par.pas) + 1)].max())
+                    l_courbe = math.sqrt(8.0 * R["fleche_m"] / kmax) if (kmax > 1e-6 and strict) else 1e9
+                    if not (R["longueur_m"][0] <= lg <= min(R["longueur_m"][1], reste + 0.5, max(l_courbe, R["longueur_m"][0]))) \
+                            or s * pc.h < 1.1 * Hq:
                         continue
-                    c = note(par, pc, r, usage, cfg["echelle"])
-                    if meilleur is None or c < meilleur[0]:
-                        meilleur = (c, pc, r)
+                    for sens in (1.0, -1.0):
+                        r = regler(par, pc, s, i, sens, rng)
+                        if r is None:
+                            continue
+                        c = note(par, pc, r, usage, cfg["echelle"]) + (0.0 if strict else 0.5 * max(0.0, lg - 4.5))
+                        if meilleur is None or c < meilleur[0]:
+                            meilleur = (c, pc, r)
         if meilleur is None:
             break
         c, pc, r = meilleur
