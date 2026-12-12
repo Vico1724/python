@@ -81,6 +81,7 @@ def verifier(manifeste, etendue):
     # véhicules du jeu : un acteur par ligne, la variante « feux éteints » du jeu sur l'emplacement des feux
     import csv
     n_veh, n_remplaces, mal_eteints = 0, 0, []
+    man_par_nom = {x["nom"]: x for x in man["elements"]}
     for e in el:
         if e["type"] != "InstanceGroup" or e.get("composant") != "acteurs":
             continue
@@ -96,7 +97,9 @@ def verifier(manifeste, etendue):
         for a in poses.values():
             om = a.props["static_mesh_component"].props.get("override_materials", {})
             for m in e.get("materiaux_de_remplacement", []):
-                if om.get(m["emplacement"]) is not u.ASSETS.get(m["materiau_jeu"]):
+                # « materiau » : une de nos variantes (parois rocheuses du jeu, 12/12/2026), au chemin de son élément
+                voulu = u.ASSETS.get(m["materiau_jeu"] if m.get("materiau_jeu") else man_par_nom[m["materiau"]]["chemin_ue"])
+                if voulu is None or om.get(m["emplacement"]) is not voulu:
                     mal_eteints.append(a.get_actor_label())
     if mal_eteints:
         erreurs.append(f"véhicules sans la variante « feux éteints » sur l'emplacement des feux : {mal_eteints[:3]}")

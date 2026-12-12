@@ -1,0 +1,36 @@
+diff --git a/tools/acr-ref/MeshUv.cs b/tools/acr-ref/MeshUv.cs
+index 8397896..436b8e5 100644
+--- a/tools/acr-ref/MeshUv.cs
++++ b/tools/acr-ref/MeshUv.cs
+@@ -48,6 +48,31 @@ internal static class MeshUv
+             double Med(List<double> l) { if (l.Count == 0) return double.NaN; l.Sort(); return l[l.Count / 2]; }
+             Console.WriteLine($"  UV{c}: U {u0:0.###}..{u1:0.###}, V {v0:0.###}..{v1:0.###}; median metres per unit U {Med(mu):0.###}, V {Med(mv):0.###}");
+         }
++        if (mesh.StaticMaterials is { } mats)
++            for (int m = 0; m < mats.Length; m++)
++                Console.WriteLine($"  material {m} {mats[m].MaterialSlotName}: {mats[m].MaterialInterface?.ResolvedObject?.GetPathName()}");
++        if (o.Out is not null)
++        {
++            // Wavefront OBJ of LOD0 (centimetres, UE axes), vertex colours as "v x y z r g b", UV0 as vt: read-only survey of the
++            // game's own rock meshes, to place them (never copied into a mod).
++            var inv = System.Globalization.CultureInfo.InvariantCulture;
++            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(o.Out))!);
++            using var w = new StreamWriter(o.Out);
++            for (int i = 0; i < pos.Length; i++)
++            {
++                var c = colours is { Length: > 0 } ? string.Create(inv, $" {colours[i].R / 255f:0.###} {colours[i].G / 255f:0.###} {colours[i].B / 255f:0.###}") : "";
++                w.WriteLine(string.Create(inv, $"v {pos[i].X:0.##} {pos[i].Y:0.##} {pos[i].Z:0.##}{c}"));
++            }
++            for (int i = 0; i < pos.Length; i++)
++                w.WriteLine(string.Create(inv, $"vt {vb.UV[i].UV[0].U:0.####} {vb.UV[i].UV[0].V:0.####}"));
++            foreach (var s in lod.Sections!)
++            {
++                w.WriteLine($"usemtl {mesh.StaticMaterials?[s.MaterialIndex].MaterialSlotName}");
++                for (int t = s.FirstIndex; t < s.FirstIndex + s.NumTriangles * 3; t += 3)
++                    w.WriteLine($"f {idx[t] + 1}/{idx[t] + 1} {idx[t + 1] + 1}/{idx[t + 1] + 1} {idx[t + 2] + 1}/{idx[t + 2] + 1}");
++            }
++            Console.WriteLine($"  obj -> {o.Out}");
++        }
+         int limit = o.Limit ?? 24;
+         for (int k = 0; k < limit; k++)
+         {

@@ -1,0 +1,2188 @@
+{
+ "note": "Relevé des parois rocheuses recoupé sur les vidéos (11/12/2026), demandé par le directeur parce que le pied des reliefs est flouté sur Street View. Méthode : pour chacune des 44 entrées de parois_rocheuses.json, une image tous les 25 m le long de la paroi (136 points), tirée de la vidéo de reconnaissance (caméra 30 m avant le PK visé ; calage data/processed/calage_reco.json corrigé par calage_reco_reperes.json) et de la vidéo de course n° 2 de docs/references_videos.md (« Rallye de St Baume 2025 - VMRS - ES1 », 1920 × 1080 ; caméra 15 m avant ; temps ↔ PK interpolé sur les objets de confiance élevée ou moyenne de releve_course/partie_1-2.json), vues côte à côte, puis comparées aux vues de côté Street View déjà téléchargées (PK multiples de 50). Les trous entre parois ont été parcourus sur la course tous les 30 m. Aucune nouvelle image Street View. Lecture à l'œil : distances et hauteurs à ±0,5 m, PK à ±15-25 m (calage de la course lâche entre PK 690 et 1219 et entre 4099 et 4957). Types : A front massif karstique ou en gros blocs ; B bande basse litée-fracturée (parfois surmontée de gradins dans la garrigue) ; C plaquettes délitées ; D talus de marne et cailloutis ; E blocs et lapiaz épars ; F rocaille ou talus bas. Constat sur le pied : la roche sort du sol à l'aplomb, sans cône d'éboulis, derrière un liseré de 0,3 à 0,8 m de terre et de gravier (feuilles, quelques pierres tombées). Bande d'herbe de 1,5 à 3 m dans certains virages seulement (PK 311, 486-511, 646, 5605). Aucun caniveau maçonné ni fossé vu au pied des parois. Les talus de marne (D) partent directement du bord avec un petit tablier de débris fins. Les faces A et B sont à peu près planes : les bancs ne forment pas de marches saillantes, seulement des joints. Les seuls ressauts sont plus haut dans la pente (gradins de garrigue, PK 620-770). Couleurs : sous le ciel couvert des vidéos, les calcaires paraissent gris clair et les talus de marne beige-ocre ; au soleil de Street View, les mêmes paraissent blanc craie. Limites : côté droit vérifié seulement là où il apparaissait dans le champ. Sur la reconnaissance, la paroi gauche sort du champ dans les virages à gauche ; la course, plus grand-angle, tranche alors. PK 0-262 et au-delà de 6464 vus seulement sur la course, une image tous les 30 m. Hauteurs estimées d'après la voiture et les balises. Les images de travail restent hors du dépôt, dans le dossier temporaire de la session.",
+ "date": "11/12/2026",
+ "sources": {
+  "reconnaissance": "C:/Users/Clement/Desktop/Projet_grand_caunet/reconnaissance/reconnaissance_es_le_grand_caunet.mp4",
+  "course": "C:/Users/Clement/Desktop/Projet_grand_caunet/Rallye de St Baume 2025 - VMRS - ES1 - Le Grand Caunet.mp4",
+  "street_view": "C:/Users/Clement/Desktop/Projet_grand_caunet/grand_caunet_streetview_bords/ (vues _gauche et _droite)"
+ },
+ "types": {
+  "A": "front massif karstique ou en gros blocs, 2-4 m, 75-90°, face plane à bosses arrondies et fissures verticales, au ras du bord",
+  "B": "bande basse (1-2,5 m) de bancs horizontaux de 10-40 cm cassés en blocs, face plane à joints, au ras du bord ; garrigue au-dessus, parfois en gradins",
+  "C": "calcaire en plaquettes (2-15 cm), délité, 1-3 m, 45-75°, gris ou ocre sur terre rouge",
+  "D": "talus de marne et cailloutis, 40-60°, 2-3,5 m, sans face franche, beige-ocre (blanc au soleil)",
+  "E": "blocs anguleux ou arrondis et dalles de lapiaz épars, < 1,5 m, discontinus",
+  "F": "rocaille ou talus bas < 1 m sous la végétation"
+ },
+ "parois": [
+  {
+   "indice_parois_rocheuses": 1,
+   "pk_debut": 262.0,
+   "pk_fin": 276.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F rocaille basse",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.5
+    ],
+    "entre_les_deux": "herbe sèche et terre",
+    "sortie_du_sol": "pierres posées sur une pente douce, pas de face"
+   },
+   "face": {
+    "type": "talus de rocaille, blocs épars"
+   },
+   "inclinaison_deg": [
+    20,
+    35
+   ],
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "couleur": "gris clair",
+   "vegetation": "70 % : garrigue, chênes",
+   "sommet": "garrigue",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course",
+   "pk_vus": [
+    269
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme (éboulis)."
+  },
+  {
+   "indice_parois_rocheuses": 2,
+   "pk_debut": 278.0,
+   "pk_fin": 416.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "A front massif fracturé en gros blocs",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     3.0
+    ],
+    "entre_les_deux": "bande d'herbe verte et de terre avec feuilles mortes (2-3 m dans le virage vers PK 311, 0,5-1 m ailleurs) ; quelques pierres tombées",
+    "sortie_du_sol": "la roche sort nettement du sol, sans cône d'éboulis"
+   },
+   "face": {
+    "type": "fracturée en gros blocs polygonaux (30-80 cm), litage peu lisible",
+    "pendage": "horizontal à légèrement incliné",
+    "marches_saillantes": "non : face d'ensemble plane, relief des blocs 10-20 cm, pas de corniches"
+   },
+   "inclinaison_deg": [
+    70,
+    85
+   ],
+   "hauteur_m": [
+    [
+     286,
+     1.0
+    ],
+    [
+     311,
+     2.5
+    ],
+    [
+     336,
+     2.5
+    ],
+    [
+     350,
+     2.5
+    ],
+    [
+     361,
+     2.5
+    ],
+    [
+     386,
+     1.2
+    ],
+    [
+     411,
+     0.8
+    ]
+   ],
+   "couleur": "gris moyen à gris clair, lichens, pas de traînées noires marquées",
+   "vegetation": "face presque nue (< 10 %), quelques touffes dans les joints ; garrigue et chênes au-dessus",
+   "sommet": "arête nette, garrigue et chênes verts qui débordent",
+   "confiance": "moyenne",
+   "source": "course (face bien vue) + Street View PK 350 ; la reconnaissance a la paroi hors champ dans le virage",
+   "pk_vus": [
+    286,
+    311,
+    336,
+    361,
+    386,
+    411
+   ],
+   "ecart_avec_parois_rocheuses": "Hauteur sous-estimée (0,9-2,2) : 2-2,5 m entre PK ≈ 300 et 370. De 380 à 416, talus bas de rocaille (≈ 1 m)."
+  },
+  {
+   "indice_parois_rocheuses": 3,
+   "pk_debut": 478.0,
+   "pk_fin": 533.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "A front massif en retrait",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     1.5,
+     3.0
+    ],
+    "entre_les_deux": "bande d'herbe et de broussailles",
+    "sortie_du_sol": "roche nette, derrière la bande d'herbe"
+   },
+   "face": {
+    "type": "massive à fracturée, joints verticaux, quelques bancs de 30-60 cm",
+    "pendage": "horizontal",
+    "marches_saillantes": "non : face à peu près plane, bancs marqués seulement par des joints et des arêtes cassées (relief < 10-15 cm)"
+   },
+   "inclinaison_deg": [
+    70,
+    80
+   ],
+   "hauteur_m": [
+    1.5,
+    2.0
+   ],
+   "couleur": "gris clair, taches ocre",
+   "vegetation": "20 % : buissons au pied et dans les fissures, pins dessus",
+   "sommet": "garrigue et pins",
+   "confiance": "moyenne",
+   "source": "course + Street View PK 500",
+   "pk_vus": [
+    486,
+    511
+   ],
+   "ecart_avec_parois_rocheuses": "Retrait 1,5 m confirmé (jusqu'à 3 m) ; hauteur un peu plus forte (≈ 2 m)."
+  },
+  {
+   "indice_parois_rocheuses": 4,
+   "pk_debut": 535.0,
+   "pk_fin": 575.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "B paroi basse fracturée",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.2,
+     0.5
+    ],
+    "entre_les_deux": "liseré de terre et cailloux",
+    "sortie_du_sol": "roche au ras du bord, petit tablier de cailloux"
+   },
+   "face": {
+    "type": "fracturée en blocs anguleux"
+   },
+   "inclinaison_deg": [
+    60,
+    75
+   ],
+   "hauteur_m": [
+    [
+     543,
+     2.0
+    ],
+    [
+     568,
+     0.8
+    ]
+   ],
+   "couleur": "gris, terre brune",
+   "vegetation": "30 %",
+   "sommet": "garrigue",
+   "confiance": "basse",
+   "source": "course (une image)",
+   "pk_vus": [
+    543,
+    568
+   ],
+   "ecart_avec_parois_rocheuses": "Vers PK 540-550, une vraie paroi fracturée de ≈ 2 m au ras de la route (fichier : éboulis 0,4-0,8 m) ; calage de la course lâche ici."
+  },
+  {
+   "indice_parois_rocheuses": 5,
+   "pk_debut": 575.0,
+   "pk_fin": 583.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F rocaille basse",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     1.0,
+     1.5
+    ],
+    "entre_les_deux": "herbe et terre",
+    "sortie_du_sol": "pas de face"
+   },
+   "face": {
+    "type": "quelques pierres sous la garrigue"
+   },
+   "inclinaison_deg": [
+    20,
+    30
+   ],
+   "hauteur_m": [
+    0.3,
+    0.8
+   ],
+   "couleur": "gris-beige",
+   "vegetation": "80 %",
+   "sommet": "garrigue",
+   "confiance": "basse",
+   "source": "course + reconnaissance",
+   "pk_vus": [
+    579
+   ],
+   "ecart_avec_parois_rocheuses": "Presque rien de visible."
+  },
+  {
+   "indice_parois_rocheuses": 6,
+   "pk_debut": 588.0,
+   "pk_fin": 772.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "B bande basse litée-fracturée surmontée de gradins de garrigue",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     1.0
+    ],
+    "entre_les_deux": "bande de terre et d'herbe (verte, jusqu'à 1,5 m à PK 646) ; pas de caniveau",
+    "sortie_du_sol": "la roche sort nettement du sol, à l'aplomb, sans cône"
+   },
+   "face": {
+    "type": "bancs calcaires horizontaux cassés en blocs, front à peu près plan au pied ; au-dessus, pente de garrigue à 30-35° coupée de petites barres rocheuses de 0,3-1 m",
+    "bancs_cm": "15-40",
+    "pendage": "horizontal",
+    "marches_saillantes": "au pied : non (face plane, joints) ; plus haut dans la pente : oui, ressauts de 0,3-1 m séparés par de la garrigue, jamais en dalles en porte-à-faux"
+   },
+   "inclinaison_deg": [
+    75,
+    90
+   ],
+   "hauteur_m": [
+    [
+     596,
+     0.8
+    ],
+    [
+     621,
+     2.0
+    ],
+    [
+     646,
+     2.0
+    ],
+    [
+     671,
+     1.2
+    ],
+    [
+     696,
+     1.3
+    ],
+    [
+     721,
+     1.5
+    ],
+    [
+     746,
+     2.0
+    ],
+    [
+     771,
+     1.0
+    ]
+   ],
+   "couleur": "gris clair à blanc grisé, taches ocre-rouille (SV 650), lichens",
+   "vegetation": "face nue à 10-20 % (touffes, lierre ponctuel) ; pente au-dessus couverte à 60-70 % de garrigue (chêne kermès, romarin, cistes) et pins",
+   "sommet": "la bande basse finit sur une pente de garrigue où affleurent d'autres barres ; pins",
+   "confiance": "haute",
+   "source": "reconnaissance (PK 696-746 très nets) + course + Street View 650-750",
+   "pk_vus": [
+    596,
+    621,
+    646,
+    671,
+    696,
+    721,
+    746,
+    771
+   ],
+   "ecart_avec_parois_rocheuses": "Emprise conforme. Front au pied : 1-2 m ; toute la pente au-dessus (5-8 m) est rocheuse en gradins, ce que le fichier ne décrit pas."
+  },
+  {
+   "indice_parois_rocheuses": 7,
+   "pk_debut": 774.0,
+   "pk_fin": 795.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F rocaille / talus bas",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.0
+    ],
+    "entre_les_deux": "terre et herbe sèche",
+    "sortie_du_sol": "dalles et pierres posées"
+   },
+   "face": {
+    "type": "talus de rocaille et dalles cassées"
+   },
+   "inclinaison_deg": [
+    30,
+    45
+   ],
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "couleur": "blanc-gris",
+   "vegetation": "50 %",
+   "sommet": "garrigue",
+   "confiance": "moyenne",
+   "source": "course + reconnaissance + SV 800",
+   "pk_vus": [
+    784
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme."
+  },
+  {
+   "indice_parois_rocheuses": 8,
+   "pk_debut": 795.0,
+   "pk_fin": 808.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F rocaille / talus bas",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     1.0,
+     2.5
+    ],
+    "entre_les_deux": "herbe sèche",
+    "sortie_du_sol": "pas de face"
+   },
+   "face": {
+    "type": "pente de rocaille sous garrigue"
+   },
+   "inclinaison_deg": [
+    25,
+    40
+   ],
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "couleur": "blanc-gris",
+   "vegetation": "60 %",
+   "sommet": "garrigue et pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 800",
+   "pk_vus": [
+    802
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme."
+  },
+  {
+   "indice_parois_rocheuses": 9,
+   "pk_debut": 812.0,
+   "pk_fin": 926.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "B bande basse litée-fracturée",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     0.5
+    ],
+    "entre_les_deux": "liseré de terre, quelques plaquettes tombées",
+    "sortie_du_sol": "roche au ras, nette"
+   },
+   "face": {
+    "type": "bancs minces à moyens cassés en blocs et plaquettes, front plan",
+    "bancs_cm": "10-30",
+    "pendage": "horizontal à faiblement incliné",
+    "marches_saillantes": "non : face à peu près plane, bancs marqués seulement par des joints et des arêtes cassées (relief < 10-15 cm)"
+   },
+   "inclinaison_deg": [
+    70,
+    85
+   ],
+   "hauteur_m": [
+    [
+     820,
+     1.0
+    ],
+    [
+     845,
+     0.8
+    ],
+    [
+     870,
+     1.5
+    ],
+    [
+     895,
+     1.8
+    ],
+    [
+     920,
+     1.0
+    ]
+   ],
+   "couleur": "gris-beige, ocre par places",
+   "vegetation": "10-20 % sur la face ; garrigue au-dessus",
+   "sommet": "garrigue et herbe sèche qui retombent",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 850-900",
+   "pk_vus": [
+    820,
+    845,
+    870,
+    895,
+    920
+   ],
+   "ecart_avec_parois_rocheuses": "Hauteur un peu sous-estimée (0,6-1,2) : 1,5-1,8 m vers PK 870-900."
+  },
+  {
+   "indice_parois_rocheuses": 10,
+   "pk_debut": 944.0,
+   "pk_fin": 962.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F rocaille basse",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     1.0,
+     1.5
+    ],
+    "entre_les_deux": "herbe",
+    "sortie_du_sol": "pas de face"
+   },
+   "face": {
+    "type": "pierres sous la végétation"
+   },
+   "inclinaison_deg": [
+    20,
+    35
+   ],
+   "hauteur_m": [
+    0.3,
+    0.6
+   ],
+   "couleur": "blanc-gris",
+   "vegetation": "80 %",
+   "sommet": "chênes",
+   "confiance": "basse",
+   "source": "course + SV 950",
+   "pk_vus": [
+    953
+   ],
+   "ecart_avec_parois_rocheuses": "Quasi invisible (SV 950 : végétation)."
+  },
+  {
+   "indice_parois_rocheuses": 11,
+   "pk_debut": 966.0,
+   "pk_fin": 1197.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "B bande basse litée-fracturée, puis A ponctuel",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     0.6
+    ],
+    "entre_les_deux": "liseré de terre et gravier, plaquettes tombées",
+    "sortie_du_sol": "roche au ras, nette"
+   },
+   "face": {
+    "type": "PK 966-1100 : bancs minces horizontaux en plaquettes, face plane ; PK 1110-1150 : front plus massif à joints verticaux (aspect en colonnes)",
+    "bancs_cm": "5-25",
+    "pendage": "horizontal",
+    "marches_saillantes": "non : plan ; les bancs ressortent de quelques cm seulement"
+   },
+   "inclinaison_deg": [
+    70,
+    90
+   ],
+   "hauteur_m": [
+    [
+     974,
+     1.0
+    ],
+    [
+     999,
+     1.2
+    ],
+    [
+     1024,
+     1.3
+    ],
+    [
+     1049,
+     1.2
+    ],
+    [
+     1074,
+     1.5
+    ],
+    [
+     1099,
+     0.8
+    ],
+    [
+     1124,
+     2.3
+    ],
+    [
+     1149,
+     1.5
+    ],
+    [
+     1174,
+     1.2
+    ]
+   ],
+   "couleur": "gris clair à blanc, taches ocre et rouille, terre rouge par endroits (SV 1100)",
+   "vegetation": "face nue (< 15 %) ; garrigue dense au-dessus, pins",
+   "sommet": "garrigue qui déborde en bourrelet",
+   "confiance": "haute",
+   "source": "reconnaissance + course + Street View 1000-1200",
+   "pk_vus": [
+    974,
+    999,
+    1024,
+    1049,
+    1074,
+    1099,
+    1124,
+    1149,
+    1174
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme ; 2-2,5 m vers PK 1115-1135 (fichier 1,6 max)."
+  },
+  {
+   "indice_parois_rocheuses": 12,
+   "pk_debut": 1258.0,
+   "pk_fin": 1306.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F talus bas de terre et pierres",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     1.0,
+     2.0
+    ],
+    "entre_les_deux": "herbe sèche, feuilles",
+    "sortie_du_sol": "pas de face"
+   },
+   "face": {
+    "type": "talus de terre et pierres"
+   },
+   "inclinaison_deg": [
+    20,
+    35
+   ],
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "couleur": "brun, beige",
+   "vegetation": "70 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 1250-1300",
+   "pk_vus": [
+    1266,
+    1291
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme (bas)."
+  },
+  {
+   "indice_parois_rocheuses": 13,
+   "pk_debut": 1306.0,
+   "pk_fin": 1318.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F rocaille basse",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.0
+    ],
+    "entre_les_deux": "herbe sèche",
+    "sortie_du_sol": "pierres posées"
+   },
+   "face": {
+    "type": "rocaille"
+   },
+   "inclinaison_deg": [
+    20,
+    35
+   ],
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "couleur": "blanc-gris",
+   "vegetation": "60 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "course + SV 1300",
+   "pk_vus": [
+    1312
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme."
+  },
+  {
+   "indice_parois_rocheuses": 14,
+   "pk_debut": 1318.0,
+   "pk_fin": 1338.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "F affleurements bas",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.0
+    ],
+    "entre_les_deux": "terre, herbe sèche",
+    "sortie_du_sol": "affleurements isolés"
+   },
+   "face": {
+    "type": "petits bancs affleurants sur pente douce"
+   },
+   "inclinaison_deg": [
+    25,
+    40
+   ],
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "couleur": "gris, ocre",
+   "vegetation": "60 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 1300-1350",
+   "pk_vus": [
+    1328
+   ],
+   "ecart_avec_parois_rocheuses": "Genre « lite » trop fort : affleurements bas discontinus."
+  },
+  {
+   "indice_parois_rocheuses": 15,
+   "pk_debut": 1338.0,
+   "pk_fin": 1366.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F affleurements bas",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.0
+    ],
+    "entre_les_deux": "terre",
+    "sortie_du_sol": "dalles affleurantes"
+   },
+   "face": {
+    "type": "dalles et blocs"
+   },
+   "inclinaison_deg": [
+    25,
+    40
+   ],
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "couleur": "gris-beige",
+   "vegetation": "60 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course",
+   "pk_vus": [
+    1346
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme."
+  },
+  {
+   "indice_parois_rocheuses": 16,
+   "pk_debut": 1366.0,
+   "pk_fin": 1396.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "B bande basse fracturée",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.0
+    ],
+    "entre_les_deux": "terre et herbe",
+    "sortie_du_sol": "roche nette"
+   },
+   "face": {
+    "type": "bancs fracturés gris",
+    "pendage": "horizontal",
+    "marches_saillantes": "non : face à peu près plane, bancs marqués seulement par des joints et des arêtes cassées (relief < 10-15 cm)"
+   },
+   "inclinaison_deg": [
+    60,
+    75
+   ],
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "couleur": "gris, terre brun-rouge",
+   "vegetation": "30 %",
+   "sommet": "garrigue, pins",
+   "confiance": "moyenne",
+   "source": "course + reconnaissance + SV 1350-1400",
+   "pk_vus": [
+    1374
+   ],
+   "ecart_avec_parois_rocheuses": "Vers PK 1370-1385, petite paroi fracturée plutôt qu'éboulis."
+  },
+  {
+   "indice_parois_rocheuses": 17,
+   "pk_debut": 1575.0,
+   "pk_fin": 1646.0,
+   "cote": "gauche",
+   "genre_fichier": "blocs",
+   "type_releve": "E blocs anguleux dans la terre rouge",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.2,
+     0.5
+    ],
+    "entre_les_deux": "liseré de terre rouge",
+    "sortie_du_sol": "blocs qui sortent directement de la terre"
+   },
+   "face": {
+    "type": "gros blocs anguleux gris (30-80 cm) noyés dans une terre ocre-rouge ; ailleurs plaquettes empilées"
+   },
+   "inclinaison_deg": [
+    55,
+    75
+   ],
+   "hauteur_m": [
+    [
+     1583,
+     1.5
+    ],
+    [
+     1608,
+     1.2
+    ],
+    [
+     1633,
+     1.0
+    ]
+   ],
+   "couleur": "gris sur terre ocre-rouge",
+   "vegetation": "30 % ; chênes et garrigue au-dessus",
+   "sommet": "garrigue et chênes",
+   "confiance": "moyenne",
+   "source": "course + reconnaissance + SV 1600",
+   "pk_vus": [
+    1550,
+    1583,
+    1608,
+    1633
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme ; commence plutôt vers PK 1545-1550 (blocs vus à la course juste après le pont)."
+  },
+  {
+   "indice_parois_rocheuses": 18,
+   "pk_debut": 1663.0,
+   "pk_fin": 1772.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "E blocs et lapiaz épars",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     2.0
+    ],
+    "entre_les_deux": "herbe et terre ; dalles nues",
+    "sortie_du_sol": "dalles et boules calcaires posées sur une pente douce, discontinues"
+   },
+   "face": {
+    "type": "lapiaz : dalles nues et blocs arrondis blanc-gris, un gros bloc au ras vers PK 1721 ; pas de front continu"
+   },
+   "inclinaison_deg": [
+    15,
+    40
+   ],
+   "hauteur_m": [
+    [
+     1696,
+     0.8
+    ],
+    [
+     1721,
+     1.5
+    ],
+    [
+     1746,
+     0.6
+    ],
+    [
+     1771,
+     1.3
+    ]
+   ],
+   "couleur": "blanc à gris clair, terre ocre",
+   "vegetation": "40 % : garrigue basse, pins",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 1700-1750",
+   "pk_vus": [
+    1671,
+    1696,
+    1721,
+    1746,
+    1771
+   ],
+   "ecart_avec_parois_rocheuses": "PK 1663-1685 : pont à parapets des deux côtés, pas de roche. Le reste n'est pas une « face continue » : blocs et dalles épars."
+  },
+  {
+   "indice_parois_rocheuses": 19,
+   "pk_debut": 1794.3,
+   "pk_fin": 1808.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "C plaquettes délitées ocre",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     0.8
+    ],
+    "entre_les_deux": "terre rouge",
+    "sortie_du_sol": "roche nette sous la terre rouge"
+   },
+   "face": {
+    "type": "plaquettes et bancs minces fracturés",
+    "bancs_cm": "3-15",
+    "pendage": "incliné"
+   },
+   "inclinaison_deg": [
+    45,
+    60
+   ],
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "couleur": "ocre-rouille et gris foncé, terre rouge",
+   "vegetation": "40 %",
+   "sommet": "garrigue",
+   "confiance": "moyenne",
+   "source": "course + SV 1800",
+   "pk_vus": [
+    1801
+   ],
+   "ecart_avec_parois_rocheuses": "Roche délitée plutôt qu'éboulis."
+  },
+  {
+   "indice_parois_rocheuses": 20,
+   "pk_debut": 1810.0,
+   "pk_fin": 1869.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "C plaquettes délitées ocre",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     0.6
+    ],
+    "entre_les_deux": "liseré de terre ocre et débris",
+    "sortie_du_sol": "roche nette, petit tablier de plaquettes"
+   },
+   "face": {
+    "type": "bancs minces en plaquettes, cassés en dalles qui débordent un peu (relief 10-20 cm)",
+    "bancs_cm": "3-15",
+    "pendage": "incliné de 15-30°",
+    "marches_saillantes": "léger : dalles cassées en petits surplombs, sans escalier régulier"
+   },
+   "inclinaison_deg": [
+    55,
+    75
+   ],
+   "hauteur_m": [
+    [
+     1818,
+     1.0
+    ],
+    [
+     1843,
+     1.5
+    ],
+    [
+     1868,
+     2.5
+    ]
+   ],
+   "couleur": "ocre-rouille, beige, taches blanc craie (PK 1868), gris foncé",
+   "vegetation": "20-30 % ; chênes et pins au-dessus",
+   "sommet": "terre rouge et garrigue",
+   "confiance": "moyenne",
+   "source": "course + reconnaissance + SV 1800-1850",
+   "pk_vus": [
+    1818,
+    1843,
+    1868
+   ],
+   "ecart_avec_parois_rocheuses": "Teinte « gris » inadaptée : ocre-rouille dominante."
+  },
+  {
+   "indice_parois_rocheuses": 21,
+   "pk_debut": 1885.0,
+   "pk_fin": 1916.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "F talus de terre claire",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     1.0,
+     3.0
+    ],
+    "entre_les_deux": "herbe",
+    "sortie_du_sol": "pas de face"
+   },
+   "face": {
+    "type": "talus de terre et calcaire blanc, bancs bas sous la garrigue (SV 1900)"
+   },
+   "inclinaison_deg": [
+    25,
+    40
+   ],
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "couleur": "blanc crème",
+   "vegetation": "60 %",
+   "sommet": "pins",
+   "confiance": "basse",
+   "source": "reconnaissance + course + SV 1900",
+   "pk_vus": [
+    1893
+   ],
+   "ecart_avec_parois_rocheuses": "Très bas ; la course ne montre qu'un bas-côté plat."
+  },
+  {
+   "indice_parois_rocheuses": 22,
+   "pk_debut": 1934.0,
+   "pk_fin": 1982.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "B bande basse claire",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     1.0
+    ],
+    "entre_les_deux": "terre beige",
+    "sortie_du_sol": "roche nette"
+   },
+   "face": {
+    "type": "calcaire blanc fracturé en blocs, face plane",
+    "marches_saillantes": "non : face à peu près plane, bancs marqués seulement par des joints et des arêtes cassées (relief < 10-15 cm)"
+   },
+   "inclinaison_deg": [
+    60,
+    80
+   ],
+   "hauteur_m": [
+    [
+     1942,
+     1.5
+    ],
+    [
+     1967,
+     1.0
+    ]
+   ],
+   "couleur": "blanc craie à beige, ocre",
+   "vegetation": "30 %",
+   "sommet": "garrigue",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 1950-2000",
+   "pk_vus": [
+    1942,
+    1967
+   ],
+   "ecart_avec_parois_rocheuses": "Teinte plutôt craie que gris."
+  },
+  {
+   "indice_parois_rocheuses": 23,
+   "pk_debut": 1996.0,
+   "pk_fin": 2193.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "A front massif karstique (paroi principale)",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.2,
+     0.6
+    ],
+    "entre_les_deux": "liseré de gravier et terre sombre, quelques pierres tombées ; pas de caniveau",
+    "sortie_du_sol": "la roche sort nettement du sol à l'aplomb, sans cône d'éboulis"
+   },
+   "face": {
+    "type": "massive, surfaces arrondies par la dissolution, grandes fissures verticales (aspect en piliers à PK 2004 et 2150) ; litage presque invisible",
+    "marches_saillantes": "non : grande face plane à bosses arrondies ; pas de bancs en escalier",
+    "joints": "verticaux, espacés de 0,5-2 m"
+   },
+   "inclinaison_deg": [
+    75,
+    90
+   ],
+   "hauteur_m": [
+    [
+     2004,
+     2.0
+    ],
+    [
+     2029,
+     1.0
+    ],
+    [
+     2054,
+     2.5
+    ],
+    [
+     2079,
+     2.5
+    ],
+    [
+     2104,
+     1.2
+    ],
+    [
+     2129,
+     3.5
+    ],
+    [
+     2154,
+     3.5
+    ],
+    [
+     2179,
+     3.0
+    ]
+   ],
+   "couleur": "gris clair à blanc (SV 2150 : blanc éclatant au soleil), traînées rouille, lichens gris foncé à PK 2179",
+   "vegetation": "face nue (< 10 %), quelques arbustes dans les fissures ; garrigue et pins en crête",
+   "sommet": "arête irrégulière, garrigue et chênes verts qui débordent",
+   "confiance": "haute",
+   "source": "reconnaissance + course + Street View 2100-2150",
+   "pk_vus": [
+    2004,
+    2029,
+    2054,
+    2079,
+    2104,
+    2129,
+    2154,
+    2179
+   ],
+   "ecart_avec_parois_rocheuses": "Emprise conforme ; 3-3,5 m entre PK 2120 et 2180. Peu ou pas de roche de 2185 à 2193 (SV 2200 : talus de terre)."
+  },
+  {
+   "indice_parois_rocheuses": 24,
+   "pk_debut": 2278.0,
+   "pk_fin": 2472.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "D talus de marne et cailloutis",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.0,
+     0.5
+    ],
+    "entre_les_deux": "rien ou liseré de débris fins ; le talus touche le bord",
+    "sortie_du_sol": "pas de face : pente régulière qui part du bas-côté, tablier de débris fins"
+   },
+   "face": {
+    "type": "talus taillé dans des marnes et calcaires marneux délités ; quelques bancs durs de 10-20 cm à mi-pente",
+    "bancs_cm": "10-20 (rares)",
+    "pendage": "incliné",
+    "marches_saillantes": "non : pente régulière, bancs marqués seulement par des joints et des arêtes cassées (relief < 10-15 cm)"
+   },
+   "inclinaison_deg": [
+    45,
+    60
+   ],
+   "hauteur_m": [
+    [
+     2286,
+     2.5
+    ],
+    [
+     2311,
+     2.0
+    ],
+    [
+     2336,
+     2.0
+    ],
+    [
+     2361,
+     2.0
+    ],
+    [
+     2386,
+     3.0
+    ],
+    [
+     2411,
+     3.0
+    ],
+    [
+     2436,
+     3.5
+    ],
+    [
+     2461,
+     3.0
+    ]
+   ],
+   "couleur": "beige-ocre et brun-rouge sous ciel couvert (PK 2286-2311 rougeâtre) ; blanc crème au soleil (Street View)",
+   "vegetation": "20-40 % : herbe sèche, touffes, quelques arbustes ; pins et chênes en crête",
+   "sommet": "terre et garrigue, racines",
+   "confiance": "haute",
+   "source": "reconnaissance + course + Street View 2300-2450",
+   "pk_vus": [
+    2286,
+    2311,
+    2336,
+    2361,
+    2386,
+    2411,
+    2436,
+    2461
+   ],
+   "ecart_avec_parois_rocheuses": "Genre « lite » et face raide inadaptés : talus incliné de marne ; la teinte « craie » n'est vraie qu'au soleil. Vers PK 2361, un peu de roche grise de ≈ 2 m."
+  },
+  {
+   "indice_parois_rocheuses": 25,
+   "pk_debut": 2658.0,
+   "pk_fin": 2758.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "D talus de marne / roche fracturée",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.0,
+     0.5
+    ],
+    "entre_les_deux": "terre et débris",
+    "sortie_du_sol": "talus ou roche fracturée au ras"
+   },
+   "face": {
+    "type": "PK 2658-2705 : aire de stationnement sableuse, aucune paroi ; PK 2710-2758 : talus et roche fracturée ocre-gris"
+   },
+   "inclinaison_deg": [
+    45,
+    70
+   ],
+   "hauteur_m": [
+    [
+     2716,
+     1.0
+    ],
+    [
+     2741,
+     2.0
+    ],
+    [
+     2750,
+     2.5
+    ]
+   ],
+   "couleur": "ocre-gris ; blanc au soleil (SV 2750)",
+   "vegetation": "30 %",
+   "sommet": "garrigue, pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 2650-2750",
+   "pk_vus": [
+    2666,
+    2691,
+    2716,
+    2741
+   ],
+   "ecart_avec_parois_rocheuses": "Début à reculer à PK ≈ 2705 : de 2658 à 2700, aire sableuse (voitures, camping-car), pas de paroi."
+  },
+  {
+   "indice_parois_rocheuses": 26,
+   "pk_debut": 2779.0,
+   "pk_fin": 3027.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "D talus de marne et cailloutis",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.0,
+     0.5
+    ],
+    "entre_les_deux": "débris fins ; parfois rien",
+    "sortie_du_sol": "pas de face : talus qui part du bord, tablier de débris"
+   },
+   "face": {
+    "type": "talus de marne blanche à beige et calcaire en plaquettes, quelques lits durs plus saillants",
+    "bancs_cm": "5-20",
+    "pendage": "incliné",
+    "marches_saillantes": "non : pente régulière, bancs marqués seulement par des joints et des arêtes cassées (relief < 10-15 cm)"
+   },
+   "inclinaison_deg": [
+    40,
+    55
+   ],
+   "hauteur_m": [
+    [
+     2787,
+     1.0
+    ],
+    [
+     2812,
+     2.5
+    ],
+    [
+     2837,
+     2.0
+    ],
+    [
+     2862,
+     2.5
+    ],
+    [
+     2887,
+     2.5
+    ],
+    [
+     2912,
+     1.5
+    ],
+    [
+     2937,
+     1.5
+    ],
+    [
+     2962,
+     2.5
+    ],
+    [
+     2987,
+     0.5
+    ]
+   ],
+   "couleur": "blanc crème à beige, gris clair",
+   "vegetation": "20-40 % : touffes d'herbe, cistes, pins sur la crête",
+   "sommet": "terre et garrigue",
+   "confiance": "haute",
+   "source": "reconnaissance + course + Street View 2800-3000",
+   "pk_vus": [
+    2787,
+    2812,
+    2837,
+    2862,
+    2887,
+    2912,
+    2937,
+    2962,
+    2987,
+    3012
+   ],
+   "ecart_avec_parois_rocheuses": "Talus, pas face raide. Fin vers PK ≈ 2975 ; de 2980 à 3027, talus < 0,5 m."
+  },
+  {
+   "indice_parois_rocheuses": 0,
+   "pk_debut": 3036.0,
+   "pk_fin": 3186.0,
+   "cote": "droite",
+   "genre_fichier": "lite",
+   "type_releve": "D talus de marne et cailloutis",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     1.0
+    ],
+    "entre_les_deux": "bande d'herbe sèche et de terre, petit tablier de débris fins au pied",
+    "sortie_du_sol": "pas de face franche : le talus part du bas-côté, sans marche"
+   },
+   "face": {
+    "type": "talus de marne / calcaire marneux délité et cailloutis, quelques plaquettes en saillie",
+    "pendage": "lits fins peu visibles, inclinés",
+    "marches_saillantes": "non : pente régulière, bancs marqués seulement par des joints et des arêtes cassées (relief < 10-15 cm)"
+   },
+   "inclinaison_deg": [
+    40,
+    50
+   ],
+   "hauteur_m": [
+    [
+     3044,
+     2.0
+    ],
+    [
+     3094,
+     2.5
+    ],
+    [
+     3119,
+     3.0
+    ],
+    [
+     3144,
+     2.5
+    ],
+    [
+     3169,
+     1.5
+    ]
+   ],
+   "couleur": "beige à ocre clair sous ciel couvert, blanc-gris au soleil (Street View)",
+   "vegetation": "30-50 % : herbe sèche, touffes de garrigue, quelques chênes kermès ; pins et chênes en crête",
+   "sommet": "arrondi, terre et garrigue qui retombent",
+   "confiance": "moyenne",
+   "source": "course (côté droit bien vu) + Street View PK 3050-3200",
+   "pk_vus": [
+    3044,
+    3069,
+    3094,
+    3119,
+    3144,
+    3169,
+    3200
+   ],
+   "ecart_avec_parois_rocheuses": "Genre « lite » et « continue » inadaptés : talus incliné sans face raide ; hauteur jusqu'à 3 m plausible. Se prolonge jusqu'à PK ≈ 3210."
+  },
+  {
+   "indice_parois_rocheuses": 27,
+   "pk_debut": 3477.0,
+   "pk_fin": 3524.0,
+   "cote": "gauche",
+   "genre_fichier": "blocs",
+   "type_releve": "C roche fracturée en pente",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     1.0
+    ],
+    "entre_les_deux": "feuilles mortes et terre",
+    "sortie_du_sol": "roche nette, petits éboulis"
+   },
+   "face": {
+    "type": "calcaire fracturé en blocs et plaquettes, pente rocheuse"
+   },
+   "inclinaison_deg": [
+    50,
+    65
+   ],
+   "hauteur_m": [
+    1.5,
+    2.5
+   ],
+   "couleur": "gris-brun, ocre, terre rouge",
+   "vegetation": "40 % ; chênes au-dessus",
+   "sommet": "chênes et garrigue",
+   "confiance": "moyenne",
+   "source": "course + reconnaissance + SV 3500",
+   "pk_vus": [
+    3485,
+    3510
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme."
+  },
+  {
+   "indice_parois_rocheuses": 28,
+   "pk_debut": 3722.0,
+   "pk_fin": 3756.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "B front lité régulier",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     0.5
+    ],
+    "entre_les_deux": "liseré de terre, mousse et gravier",
+    "sortie_du_sol": "roche à l'aplomb, sans cône"
+   },
+   "face": {
+    "type": "bancs horizontaux réguliers, face plane recoupée de joints verticaux (aspect de mur appareillé)",
+    "bancs_cm": "15-35",
+    "pendage": "horizontal",
+    "marches_saillantes": "non : face plane, les joints de banc sont en creux de quelques cm"
+   },
+   "inclinaison_deg": [
+    80,
+    90
+   ],
+   "hauteur_m": [
+    1.8,
+    2.5
+   ],
+   "couleur": "gris clair à gris moyen",
+   "vegetation": "< 10 % sur la face ; herbe et pins en crête",
+   "sommet": "arête nette, herbe et pins",
+   "confiance": "haute",
+   "source": "reconnaissance + course + Street View 3750",
+   "pk_vus": [
+    3730,
+    3755
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme ; ressemble à un mur en pierre sèche, mais SV 3750 montre de la roche en place. Une bande basse (≈ 1 m) continue vers PK 3770."
+  },
+  {
+   "indice_parois_rocheuses": 29,
+   "pk_debut": 3822.0,
+   "pk_fin": 4064.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "B bande basse litée-fracturée",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     1.0
+    ],
+    "entre_les_deux": "bande de gravier et d'herbe (non floutée sur SV 3850-4050) ; tablier de débris à PK 4030",
+    "sortie_du_sol": "roche nette au ras de la bande"
+   },
+   "face": {
+    "type": "calcaire en bancs minces cassés en blocs et plaquettes, face plane",
+    "bancs_cm": "10-30",
+    "pendage": "horizontal à faiblement incliné",
+    "marches_saillantes": "non : face à peu près plane, bancs marqués seulement par des joints et des arêtes cassées (relief < 10-15 cm)"
+   },
+   "inclinaison_deg": [
+    60,
+    80
+   ],
+   "hauteur_m": [
+    [
+     3830,
+     1.0
+    ],
+    [
+     3855,
+     1.0
+    ],
+    [
+     3880,
+     1.5
+    ],
+    [
+     3905,
+     1.5
+    ],
+    [
+     3930,
+     1.8
+    ],
+    [
+     3955,
+     1.8
+    ],
+    [
+     3980,
+     2.0
+    ],
+    [
+     4005,
+     2.5
+    ],
+    [
+     4030,
+     2.0
+    ],
+    [
+     4055,
+     1.5
+    ]
+   ],
+   "couleur": "gris clair à blanc, un peu d'ocre",
+   "vegetation": "face nue (< 10 %) ; garrigue verte dense juste au-dessus",
+   "sommet": "garrigue (chêne kermès) qui retombe en bourrelet",
+   "confiance": "haute",
+   "source": "course + reconnaissance + Street View 3850-4050",
+   "pk_vus": [
+    3830,
+    3855,
+    3880,
+    3905,
+    3930,
+    3955,
+    3980,
+    4005,
+    4030,
+    4055
+   ],
+   "ecart_avec_parois_rocheuses": "Hauteur sous-estimée (0,8-1,5) : 1,5-2,5 m entre 3900 et 4050."
+  },
+  {
+   "indice_parois_rocheuses": 30,
+   "pk_debut": 4079.9,
+   "pk_fin": 4106.7,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "C talus de plaquettes en retrait",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     3.0,
+     6.0
+    ],
+    "entre_les_deux": "aire de gravier du lacet",
+    "sortie_du_sol": "roche ou plaquettes en retrait"
+   },
+   "face": {
+    "type": "bancs fracturés et plaquettes (SV 4100)"
+   },
+   "inclinaison_deg": [
+    45,
+    70
+   ],
+   "hauteur_m": [
+    1.5,
+    3.0
+   ],
+   "couleur": "gris-blanc",
+   "vegetation": "40 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 4100",
+   "pk_vus": [
+    4088
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme (retrait 3 m)."
+  },
+  {
+   "indice_parois_rocheuses": 31,
+   "pk_debut": 4112.0,
+   "pk_fin": 4180.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "C plaquettes délitées",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.0,
+     0.5
+    ],
+    "entre_les_deux": "terre rouge, plaquettes tombées",
+    "sortie_du_sol": "talus de plaquettes qui part du bord"
+   },
+   "face": {
+    "type": "calcaire en plaquettes très minces, délité, en talus raide",
+    "bancs_cm": "2-8",
+    "pendage": "incliné",
+    "marches_saillantes": "non : surface plane hérissée de plaquettes"
+   },
+   "inclinaison_deg": [
+    40,
+    60
+   ],
+   "hauteur_m": [
+    [
+     4120,
+     3.0
+    ],
+    [
+     4145,
+     1.0
+    ],
+    [
+     4170,
+     1.2
+    ]
+   ],
+   "couleur": "gris moyen à gris foncé, terre rouge-brun",
+   "vegetation": "20 % ; garrigue et pins",
+   "sommet": "garrigue",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 4100-4200",
+   "pk_vus": [
+    4120,
+    4145,
+    4170
+   ],
+   "ecart_avec_parois_rocheuses": "Hauteur sous-estimée au début (≈ 3 m vers PK 4115-4130)."
+  },
+  {
+   "indice_parois_rocheuses": 32,
+   "pk_debut": 4200.9,
+   "pk_fin": 4258.4,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "C plaquettes délitées",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.0,
+     0.5
+    ],
+    "entre_les_deux": "terre rouge",
+    "sortie_du_sol": "plaquettes au ras"
+   },
+   "face": {
+    "type": "talus de plaquettes"
+   },
+   "inclinaison_deg": [
+    45,
+    60
+   ],
+   "hauteur_m": [
+    0.8,
+    1.8
+   ],
+   "couleur": "gris, terre rouge",
+   "vegetation": "30 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "course + SV 4200-4250",
+   "pk_vus": [
+    4209,
+    4234
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme."
+  },
+  {
+   "indice_parois_rocheuses": 33,
+   "pk_debut": 4258.4,
+   "pk_fin": 4270.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "C plaquettes basses",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     0.6
+    ],
+    "entre_les_deux": "terre",
+    "sortie_du_sol": "plaquettes"
+   },
+   "face": {
+    "type": "éboulis de plaquettes"
+   },
+   "inclinaison_deg": [
+    35,
+    50
+   ],
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "couleur": "gris-blanc",
+   "vegetation": "40 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "course + SV 4250",
+   "pk_vus": [
+    4264
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme."
+  },
+  {
+   "indice_parois_rocheuses": 34,
+   "pk_debut": 4272.0,
+   "pk_fin": 4334.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "C plaquettes délitées",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.2,
+     0.5
+    ],
+    "entre_les_deux": "liseré de terre",
+    "sortie_du_sol": "roche nette"
+   },
+   "face": {
+    "type": "bancs minces inclinés cassés en plaquettes",
+    "bancs_cm": "3-15",
+    "pendage": "incliné de 20-30°",
+    "marches_saillantes": "léger : tranches de bancs inclinées, relief 5-10 cm"
+   },
+   "inclinaison_deg": [
+    60,
+    75
+   ],
+   "hauteur_m": [
+    [
+     4280,
+     1.0
+    ],
+    [
+     4305,
+     1.8
+    ],
+    [
+     4330,
+     2.0
+    ]
+   ],
+   "couleur": "gris, ocre",
+   "vegetation": "20 %",
+   "sommet": "garrigue, chênes",
+   "confiance": "moyenne",
+   "source": "course + reconnaissance + SV 4300",
+   "pk_vus": [
+    4280,
+    4305,
+    4330
+   ],
+   "ecart_avec_parois_rocheuses": "Hauteur un peu sous-estimée ; s'arrête avant le pont (parapet SV 4350)."
+  },
+  {
+   "indice_parois_rocheuses": 35,
+   "pk_debut": 4394.2,
+   "pk_fin": 4425.3,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F rocaille basse",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.0
+    ],
+    "entre_les_deux": "herbe",
+    "sortie_du_sol": "pierres"
+   },
+   "face": {
+    "type": "talus de rocaille"
+   },
+   "inclinaison_deg": [
+    20,
+    35
+   ],
+   "hauteur_m": [
+    0.4,
+    0.8
+   ],
+   "couleur": "blanc-gris",
+   "vegetation": "60 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "course + SV 4400",
+   "pk_vus": [
+    4402
+   ],
+   "ecart_avec_parois_rocheuses": "Hauteur max 1,5 un peu forte."
+  },
+  {
+   "indice_parois_rocheuses": 36,
+   "pk_debut": 4425.3,
+   "pk_fin": 4446.4,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "C plaquettes empilées",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.0,
+     0.5
+    ],
+    "entre_les_deux": "liseré de terre",
+    "sortie_du_sol": "roche au ras"
+   },
+   "face": {
+    "type": "plaquettes grises empilées, très litées",
+    "bancs_cm": "2-8",
+    "pendage": "horizontal à incliné",
+    "marches_saillantes": "non"
+   },
+   "inclinaison_deg": [
+    60,
+    80
+   ],
+   "hauteur_m": [
+    1.5,
+    2.0
+   ],
+   "couleur": "gris",
+   "vegetation": "20 %",
+   "sommet": "garrigue",
+   "confiance": "moyenne",
+   "source": "course + SV 4450",
+   "pk_vus": [
+    4436
+   ],
+   "ecart_avec_parois_rocheuses": "Hauteur sous-estimée (0,4-0,7 dans le fichier, ≈ 1,5-2 m vus)."
+  },
+  {
+   "indice_parois_rocheuses": 37,
+   "pk_debut": 4460.1,
+   "pk_fin": 4513.2,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "C plaquettes / rocaille",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.5
+    ],
+    "entre_les_deux": "herbe et terre",
+    "sortie_du_sol": "plaquettes affleurantes"
+   },
+   "face": {
+    "type": "plaquettes près du lacet, puis rocaille basse"
+   },
+   "inclinaison_deg": [
+    30,
+    60
+   ],
+   "hauteur_m": [
+    [
+     4468,
+     2.0
+    ],
+    [
+     4493,
+     0.6
+    ]
+   ],
+   "couleur": "blanc-gris",
+   "vegetation": "50 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 4450-4500",
+   "pk_vus": [
+    4468,
+    4493
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme."
+  },
+  {
+   "indice_parois_rocheuses": 38,
+   "pk_debut": 4581.4,
+   "pk_fin": 4630.6,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F rocaille très basse",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.0
+    ],
+    "entre_les_deux": "herbe et terre",
+    "sortie_du_sol": "pierres"
+   },
+   "face": {
+    "type": "talus bas"
+   },
+   "inclinaison_deg": [
+    20,
+    30
+   ],
+   "hauteur_m": [
+    0.3,
+    0.6
+   ],
+   "couleur": "gris-brun",
+   "vegetation": "70 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 4600-4650",
+   "pk_vus": [
+    4589,
+    4614
+   ],
+   "ecart_avec_parois_rocheuses": "PK 4581-4600 : pont à parapets de béton des deux côtés, pas de roche. Le reste : talus de terre < 0,6 m."
+  },
+  {
+   "indice_parois_rocheuses": 39,
+   "pk_debut": 4779.2,
+   "pk_fin": 4819.3,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F rocaille très basse",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.0
+    ],
+    "entre_les_deux": "herbe",
+    "sortie_du_sol": "alignement de pierres"
+   },
+   "face": {
+    "type": "pierres et un gros bloc isolé (PK ≈ 4812)"
+   },
+   "inclinaison_deg": [
+    15,
+    30
+   ],
+   "hauteur_m": [
+    0.3,
+    0.6
+   ],
+   "couleur": "blanc-gris",
+   "vegetation": "70 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 4800",
+   "pk_vus": [
+    4787,
+    4812
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme."
+  },
+  {
+   "indice_parois_rocheuses": 40,
+   "pk_debut": 4819.3,
+   "pk_fin": 4865.5,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F talus de terre",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.0
+    ],
+    "entre_les_deux": "herbe",
+    "sortie_du_sol": "pas de roche franche"
+   },
+   "face": {
+    "type": "talus de terre beige et pierres"
+   },
+   "inclinaison_deg": [
+    30,
+    45
+   ],
+   "hauteur_m": [
+    0.5,
+    1.5
+   ],
+   "couleur": "beige, ocre",
+   "vegetation": "60 %",
+   "sommet": "pins",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 4800-4850",
+   "pk_vus": [
+    4827,
+    4852
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme (bas)."
+  },
+  {
+   "indice_parois_rocheuses": 41,
+   "pk_debut": 5572.0,
+   "pk_fin": 5672.0,
+   "cote": "gauche",
+   "genre_fichier": "lite",
+   "type_releve": "C front de plaquettes blanches",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     3.0
+    ],
+    "entre_les_deux": "bande d'herbe verte et de terre (0,5-1 m à PK 5630, 2-3 m à PK 5605)",
+    "sortie_du_sol": "roche nette derrière la bande"
+   },
+   "face": {
+    "type": "calcaire blanc en bancs très minces, face plane très litée",
+    "bancs_cm": "2-10",
+    "pendage": "horizontal à faiblement incliné",
+    "marches_saillantes": "non : face plane finement litée"
+   },
+   "inclinaison_deg": [
+    60,
+    75
+   ],
+   "hauteur_m": [
+    [
+     5580,
+     1.0
+    ],
+    [
+     5605,
+     3.0
+    ],
+    [
+     5630,
+     2.0
+    ],
+    [
+     5655,
+     0.8
+    ]
+   ],
+   "couleur": "blanc à gris très clair",
+   "vegetation": "15 % ; herbe et pins en crête",
+   "sommet": "herbe sèche et pins",
+   "confiance": "haute",
+   "source": "reconnaissance + course + SV 5600-5650",
+   "pk_vus": [
+    5580,
+    5605,
+    5630,
+    5655,
+    5690
+   ],
+   "ecart_avec_parois_rocheuses": "Hauteur max 3,5 un peu forte (≈ 3 m) ; en retrait de 2-3 m à PK 5605 (fichier 0,2)."
+  },
+  {
+   "indice_parois_rocheuses": 42,
+   "pk_debut": 6128.0,
+   "pk_fin": 6190.0,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F talus bas herbeux",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.3,
+     1.0
+    ],
+    "entre_les_deux": "herbe",
+    "sortie_du_sol": "pierres blanches et petits bancs sous l'herbe"
+   },
+   "face": {
+    "type": "talus bas"
+   },
+   "inclinaison_deg": [
+    20,
+    35
+   ],
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "couleur": "blanc, herbe verte",
+   "vegetation": "70 %",
+   "sommet": "herbe et chênes",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 6150-6200",
+   "pk_vus": [
+    6136,
+    6161,
+    6186
+   ],
+   "ecart_avec_parois_rocheuses": "Conforme."
+  },
+  {
+   "indice_parois_rocheuses": 43,
+   "pk_debut": 6438.9,
+   "pk_fin": 6464.1,
+   "cote": "gauche",
+   "genre_fichier": "eboulis",
+   "type_releve": "F talus bas herbeux",
+   "pied": {
+    "distance_bord_enrobe_m": [
+     0.5,
+     1.0
+    ],
+    "entre_les_deux": "herbe",
+    "sortie_du_sol": "rien de rocheux visible"
+   },
+   "face": {
+    "type": "talus d'herbe"
+   },
+   "inclinaison_deg": [
+    15,
+    25
+   ],
+   "hauteur_m": [
+    0.3,
+    0.5
+   ],
+   "couleur": "herbe",
+   "vegetation": "90 %",
+   "sommet": "herbe",
+   "confiance": "moyenne",
+   "source": "reconnaissance + course + SV 6450",
+   "pk_vus": [
+    6447
+   ],
+   "ecart_avec_parois_rocheuses": "Rien de rocheux sur les deux vidéos ; quelques pierres sur SV 6450 seulement."
+  }
+ ],
+ "absentes_du_fichier": [
+  {
+   "pk_debut": 1420,
+   "pk_fin": 1440,
+   "cote": "gauche",
+   "description": "talus bas de terre et pierres ≈ 1 m",
+   "source": "course PK 1430",
+   "confiance": "basse"
+  },
+  {
+   "pk_debut": 1545,
+   "pk_fin": 1575,
+   "cote": "gauche",
+   "description": "blocs gris arrondis ≈ 1,5 m juste après le pont, prolongement de la paroi 1575-1646",
+   "source": "course PK 1550",
+   "confiance": "basse"
+  },
+  {
+   "pk_debut": 3186,
+   "pk_fin": 3210,
+   "cote": "droite",
+   "description": "le talus de marne de droite continue (≈ 2 m)",
+   "source": "course PK 3200, SV 3200",
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut": 3756,
+   "pk_fin": 3790,
+   "cote": "gauche",
+   "description": "bande rocheuse grise basse (≈ 1 m) entre les parois 3722-3756 et 3822-4064",
+   "source": "course PK 3770",
+   "confiance": "basse"
+  },
+  {
+   "pk_debut": 5672,
+   "pk_fin": 5700,
+   "cote": "gauche",
+   "description": "liseré de pierres et petits bancs ≈ 0,5-0,8 m",
+   "source": "course PK 5690",
+   "confiance": "basse"
+  }
+ ],
+ "a_retirer": [
+  {
+   "pk_debut": 1663,
+   "pk_fin": 1685,
+   "cote": "gauche",
+   "raison": "pont à parapets des deux côtés (reconnaissance et course, PK 1671)"
+  },
+  {
+   "pk_debut": 2658,
+   "pk_fin": 2705,
+   "cote": "gauche",
+   "raison": "aire de stationnement sableuse (voitures, camping-car), pas de paroi (reconnaissance et course, PK 2666-2691)"
+  },
+  {
+   "pk_debut": 2975,
+   "pk_fin": 3027,
+   "cote": "gauche",
+   "raison": "bas-côté plat et débouché ; talus < 0,5 m (course PK 2987-3012)"
+  },
+  {
+   "pk_debut": 4581,
+   "pk_fin": 4600,
+   "cote": "gauche",
+   "raison": "pont à parapets de béton (reconnaissance et course, PK 4589)"
+  },
+  {
+   "pk_debut": 6438.9,
+   "pk_fin": 6464.1,
+   "cote": "gauche",
+   "raison": "talus d'herbe sans roche visible sur les deux vidéos"
+  },
+  {
+   "pk_debut": 575,
+   "pk_fin": 583,
+   "cote": "gauche",
+   "raison": "rien de rocheux visible (facultatif)"
+  },
+  {
+   "pk_debut": 944,
+   "pk_fin": 962,
+   "cote": "gauche",
+   "raison": "rocaille invisible sous la végétation (facultatif)"
+  }
+ ],
+ "images_de_reference": "ref_<pk>_<cote>_<source>.jpg dans le dossier temporaire de la session (parois_videos/ref), hors dépôt"
+}

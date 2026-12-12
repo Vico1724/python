@@ -932,3 +932,31 @@ Relevé contre bâti, par face (bandes du relevé de ±25 m : « roche sur » es
 **À relancer** : `15b_sols_du_jeu.py` (les polygones d'éboulis ont rétréci), puis 16 et `chaine_decor.ps1` (le factice `MI_GC_Roche_craie` est ajouté par `liste_factices.py`).
 
 **Retour arrière** : `ROCHE_CONTINUE["actif"] = False` et `VEG_ROCHE["actif"] = False` dans 16 ; la sauvegarde de la liste des parois remise en place.
+
+## 26. Parois rocheuses habillées des roches sculptées du jeu (12/12/2026)
+
+**Retour du directeur** : « la qualité est médiocre. Je veux que cela soit photoréaliste, qu'importe le nombre de polygones ! N'existe-t-il pas des roches modélisées dans le jeu ? [...] même si elles ont des strates en vrai, elles ne sont pas en escalier et ce ne sont pas des excroissances. » Puis : « recroise Street View avec les différentes vidéos car le bas des reliefs sur Street View est parfois flouté », et, devant l'aperçu du PK 2 135 : « es-tu sûr que la roche ne va pas jusqu'au sol ? »
+
+**Ce qui change** : les parois de roche en place ne sont plus fabriquées par 16. Elles sont habillées des parois sculptées par le studio pour Bollène (Monte-Carlo), posées en acteurs avec rotation complète et échelle uniforme.
+
+| Étape | Fichier | Résultat |
+|---|---|---|
+| Recensement des roches du jeu | `pc/etape2_unreal/outils/relever_roches.py`, retouche 0017 d'acr-ref (`mesh-uv --out`) | 127 parois de Bollène lues, 69 retenues ; mesures dans `pc/etape2_unreal/releves/roches_du_jeu.json` ; les formes restent hors du dépôt (`Z:\acrxs\unreal\lu\roches`) |
+| Recoupement vidéos / Street View | `data/reference/releve_parois_videos.json`, `scripts/outils/parois_videos.py` | 44 parois : 25 en roche en place (types A, B, C, E), 19 en éboulis ou marne (types D, F) qui restent en sol et pierres ; hauteurs et pieds corrigés |
+| Pose des pièces | `scripts/roches_du_jeu.py`, appelé par `parois_rocheuses()` de 16 | 182 pièces sur 25 parois (2 012 m), 1,76 million de triangles |
+| Pied de la roche | `PIED_ROCHE`, `PiedDeRoche`, `caler_pied_des_roches()` dans 16 | terrain VISIBLE dégagé devant et sous la roche ; terrain physique inchangé |
+| Matériaux | `data/reference/matieres_du_jeu.json` (`MI_GC_RocheJeu_<teinte>_<classe>`) | variantes de `MI_BolleneRockfaceTrack0814c` ; carrelage multiplié par la classe d'échelle |
+| Éditeur | `construire_niveau.py`, `liste_factices.py`, `creer_factices.py`, `relire_decor.py` | acteurs avec tangage et roulis, matériau de remplacement, contrôle 8 de la relecture |
+
+**L'erreur du pied** : notre terrain monte en talus dès le bord de l'enrobé (08 n'a pas de sommet entre le bord et 0,5 à 1,5 m), alors que la reconnaissance (PK 2 154) et la course (PK 2 129) montrent la roche qui sort du sol à l'aplomb, à 0,2-0,6 m de l'enrobé. Un coin de talus cachait donc le pied de la roche. Correction en deux passes :
+1. les pièces sont réglées sur le terrain dégagé le long du pied relevé ;
+2. le dégagement est calé sur la roche réellement posée : sol à plat (dévers prolongé) jusqu'à 0,35 m derrière le premier point de roche, puis plafond qui monte presque à la pente de la roche. Un trou de moins de 5 m entre deux pièces est dégagé comme elles.
+
+**Contrôle systématique** (`data/processed/roches_du_jeu.json`, clé `profil`, par tranche de 1 m) : sur 2 077 tranches, 28 ont encore le point de roche visible le plus bas à plus de 0,35 m au-dessus du bord (extrémités des parois surtout), 21 n'ont pas de roche. Le pied reste à plus de 1,3 m du bord sur cinq parois où le relevé le place là (PK 278-416, 478-533, 1 686-1 772, 4 082-4 102, 5 584-5 672).
+
+**Limites** :
+- le terrain physique n'a pas bougé : une voiture qui sort de l'enrobé vers la paroi monte sur le talus physique, invisible, et traverse la roche visible ;
+- teintes des trois variantes (gris, clair, ocre) non vues en jeu ;
+- les falaises lointaines des versants gardent la roche fabriquée.
+
+**Retour arrière** : `ROCHE_DU_JEU["actif"] = False` dans 16 et `data/reference/parois_rocheuses.avant_videos_20261212.json` remis en place.

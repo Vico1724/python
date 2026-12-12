@@ -608,6 +608,396 @@
   "MI_GC_BordEnrobe": {
    "herite_de": "/Game/Environments/MonteCarloS1Bollene/AsphaltMaterial/MI_BolleneAsphalt1SideFirstChildInner",
    "pourquoi": "11/12/2026, bord de l'enrobé en relief façon Munster (scripts/16_paquet_unreal.py, BORD_RELIEF ; docs/14 § 23) : liseré et tranche des deux bords. Parent : la bande de bord intérieure de Bollène (IsTrim, masque T_AlsaceAsphalt1FlatGravel1_TRIM qui ronge l'asphalte en dents irrégulières et le fond dans la terre T_Soil_Dirt, TrimMaskUV (1 ; 0,3 ; 0,05)), fille de MI_BolleneAsphalt1 comme notre enrobé : même asphalte plaqué d'après le monde. 16 y pose en plus la teinte et le contraste de MI_GC_Enrobe (Base_Tint, ColorContrastMacro), pour que le liseré ait exactement la couleur de la chaussée ; des réglages « scalaires » ou « vecteurs » ajoutés ici s'y ajouteraient. Clé « herite_de » : le factice du parent est déclaré par pc/etape2_unreal/outils/liste_factices.py (PARENTS_DU_JEU). Retour arrière : 16_paquet_unreal.py --bord-relief 0."
+  },
+  "MI_GC_RocheJeu_gris_025": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     1.9,
+     0.5,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.6,
+     0.5,
+     1.0,
+     0.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.2197,
+    "Mat2_UVTiling": 0.2538,
+    "Tiling VPW": 0.01835
+   }
+  },
+  "MI_GC_RocheJeu_gris_035": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     1.9,
+     0.5,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.6,
+     0.5,
+     1.0,
+     0.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.3075,
+    "Mat2_UVTiling": 0.3554,
+    "Tiling VPW": 0.02569
+   }
+  },
+  "MI_GC_RocheJeu_gris_050": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     1.9,
+     0.5,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.6,
+     0.5,
+     1.0,
+     0.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.4394,
+    "Mat2_UVTiling": 0.5077,
+    "Tiling VPW": 0.0367
+   }
+  },
+  "MI_GC_RocheJeu_gris_070": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     1.9,
+     0.5,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.6,
+     0.5,
+     1.0,
+     0.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.6151,
+    "Mat2_UVTiling": 0.7107,
+    "Tiling VPW": 0.05138
+   }
+  },
+  "MI_GC_RocheJeu_gris_100": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     1.9,
+     0.5,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.6,
+     0.5,
+     1.0,
+     0.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.8787,
+    "Mat2_UVTiling": 1.0153,
+    "Tiling VPW": 0.0734
+   }
+  },
+  "MI_GC_RocheJeu_clair_025": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     2.2,
+     0.42,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     3.0,
+     0.42,
+     1.0,
+     0.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.2197,
+    "Mat2_UVTiling": 0.2538,
+    "Tiling VPW": 0.01835
+   }
+  },
+  "MI_GC_RocheJeu_clair_035": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     2.2,
+     0.42,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     3.0,
+     0.42,
+     1.0,
+     0.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.3075,
+    "Mat2_UVTiling": 0.3554,
+    "Tiling VPW": 0.02569
+   }
+  },
+  "MI_GC_RocheJeu_clair_050": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     2.2,
+     0.42,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     3.0,
+     0.42,
+     1.0,
+     0.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.4394,
+    "Mat2_UVTiling": 0.5077,
+    "Tiling VPW": 0.0367
+   }
+  },
+  "MI_GC_RocheJeu_clair_070": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     2.2,
+     0.42,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     3.0,
+     0.42,
+     1.0,
+     0.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.6151,
+    "Mat2_UVTiling": 0.7107,
+    "Tiling VPW": 0.05138
+   }
+  },
+  "MI_GC_RocheJeu_clair_100": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     2.2,
+     0.42,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     3.0,
+     0.42,
+     1.0,
+     0.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.8787,
+    "Mat2_UVTiling": 1.0153,
+    "Tiling VPW": 0.0734
+   }
+  },
+  "MI_GC_RocheJeu_ocre_025": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     1.9,
+     0.62,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.5,
+     0.62,
+     1.0,
+     0.0
+    ],
+    "Mat1_TintMult": [
+     1.0,
+     0.92,
+     0.78,
+     1.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.2197,
+    "Mat2_UVTiling": 0.2538,
+    "Tiling VPW": 0.01835
+   }
+  },
+  "MI_GC_RocheJeu_ocre_035": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     1.9,
+     0.62,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.5,
+     0.62,
+     1.0,
+     0.0
+    ],
+    "Mat1_TintMult": [
+     1.0,
+     0.92,
+     0.78,
+     1.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.3075,
+    "Mat2_UVTiling": 0.3554,
+    "Tiling VPW": 0.02569
+   }
+  },
+  "MI_GC_RocheJeu_ocre_050": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     1.9,
+     0.62,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.5,
+     0.62,
+     1.0,
+     0.0
+    ],
+    "Mat1_TintMult": [
+     1.0,
+     0.92,
+     0.78,
+     1.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.4394,
+    "Mat2_UVTiling": 0.5077,
+    "Tiling VPW": 0.0367
+   }
+  },
+  "MI_GC_RocheJeu_ocre_070": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     1.9,
+     0.62,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.5,
+     0.62,
+     1.0,
+     0.0
+    ],
+    "Mat1_TintMult": [
+     1.0,
+     0.92,
+     0.78,
+     1.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.6151,
+    "Mat2_UVTiling": 0.7107,
+    "Tiling VPW": 0.05138
+   }
+  },
+  "MI_GC_RocheJeu_ocre_100": {
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "maitre": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu.",
+   "vecteurs": {
+    "Mat1_AlbedoControls": [
+     1.9,
+     0.62,
+     1.0,
+     0.0
+    ],
+    "Mat2_AlbedoControls": [
+     2.5,
+     0.62,
+     1.0,
+     0.0
+    ],
+    "Mat1_TintMult": [
+     1.0,
+     0.92,
+     0.78,
+     1.0
+    ]
+   },
+   "scalaires": {
+    "Mat1_UVTiling": 0.8787,
+    "Mat2_UVTiling": 1.0153,
+    "Tiling VPW": 0.0734
+   }
   }
  },
  "parametres_des_maitres": {

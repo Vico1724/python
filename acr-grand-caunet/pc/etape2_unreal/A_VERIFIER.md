@@ -25,6 +25,7 @@ Chaque appel incertain est isolé dans une fonction courte dont le nom commence 
 | `v_ajouter_instances` | `add_instances(transforms, should_return_indices, world_space)` | Classe `InstancedStaticMeshComponent`. Si la signature diffère, ajouter les instances une à une avec `add_instance(transform)` (plus lent). |
 | `v_transfo` | `Transform(location=..., rotation=Rotator(roll, pitch, yaw), scale=...)` | Vérifier l'ordre des arguments de `Rotator` en Python : le script les nomme pour l'éviter. |
 | `v_dossier_saved` | `Paths.project_saved_dir()` | Classe `Paths`. |
+| `v_retirer_acteur` (12/12/2026) | `EditorActorSubsystem.destroy_actor(acteur)` : parois rocheuses du jeu (`GC_RocheJeu_*`) retirées puis reposées, acteurs `SM_GrandCaunet*` absents de la sélection retirés | Seul appel de retrait d'acteur du script. Repli : `EditorLevelLibrary.destroy_actor(acteur)` (ancien nom, déprécié) ou `acteur.destroy_actor()`. |
 | fin du script | `main()` lancé quand le fichier est exécuté par `py fichier.py` | Si rien ne se passe, ajouter un appel `main()` en dernière ligne. |
 
 **Ce qui n'est pas incertain** (vérifié ici) :

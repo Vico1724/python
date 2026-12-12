@@ -1461,6 +1461,256 @@
    }
   },
   {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0115d_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack0115d_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0116a_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack0116a_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1112_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1112_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1113b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1113b_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213a_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1213a_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1213b_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213c_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1213c_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213d_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1213d_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213f_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1213f_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1214a_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1214a_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1214b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1214b_Split_0_gris_050)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1313b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1313b_Split_0_gris_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1313d_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1313d_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1313e_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_BolleneRockfaceTrack1313e_Split_0_gris_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0314c_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0314c_Split_0_gris_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0414a_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0414a_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0414e_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0414e_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0614e_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0614e_Split_0_gris_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0714a_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0714a_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0715b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0715b_Split_0_gris_050)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0813c_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0813c_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0813d_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0813d_Split_0_gris_050)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0813e_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0813e_Split_0_gris_050)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0814h_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0814h_Split_0_gris_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0814i_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0814i_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0815c_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0815c_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0912a_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0912a_Split_0_gris_050)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0912b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0912b_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0912c_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0912c_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0912d_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0912d_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0912e_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0912e_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913a_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0913a_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0913b_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913c_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0913c_Split_0_gris_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913d_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0913d_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913f_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0913f_Split_0_gris_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0915_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack0915_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1012b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1012b_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1013a_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1013a_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1108a_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1108a_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1108b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1108b_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1108c_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1108c_Split_0_gris_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1108d_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1108d_Split_0_ocre_025)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1108e_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1108e_Split_0_gris_050)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1109b_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109c_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1109c_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109d_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1109d_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109f_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1109f_Split_0_gris_035)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109g_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1109g_Split_0_gris_050)"
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1211b_Split_0",
+   "type": "StaticMesh",
+   "essai": "maillage du jeu désigné par le manifeste (GC_RocheJeu_SM_MonBolRockfaceTrack1211b_Split_0_gris_035)"
+  },
+  {
    "objet": "/Game/Environments/RallyShared/Materials/M_TerrainMaster_light",
    "type": "Material",
    "essai": "E3",
@@ -3321,16 +3571,6 @@
    "pourquoi": "terrain de Bollène : paillis, aiguilles de pin, herbe haute, herbe sèche, terre et cailloux déjà actifs. Parent des variantes MI_Sol_* du paquet (scripts/16_paquet_unreal.py --sol jeu), qui le désignent elles-mêmes (\"parent_du_jeu\") et n'y règlent que leurs deux masques, la carte de couleur et son cadrage"
   },
   {
-   "objet": "/Game/Environments/MonteCarloS1Bollene/AsphaltMaterial/MI_BolleneAsphalt1SideFirstChildInner",
-   "type": "MaterialInstanceConstant",
-   "parent": "/Game/Environments/MonteCarloS1Bollene/AsphaltMaterial/MI_BolleneAsphalt1",
-   "role": "parent_du_jeu",
-   "pour": [],
-   "static_switch": {},
-   "essai": "E3b",
-   "pourquoi": "bande de bord intérieure de Bollène (IsTrim : asphalte rongé en dents irrégulières par le masque T_AlsaceAsphalt1FlatGravel1_TRIM, puis terre) : parent de MI_GC_BordEnrobe, liseré et tranche du bord de l'enrobé en relief (scripts/16_paquet_unreal.py, BORD_RELIEF, 11/12/2026), qui le désigne lui-même (\"parent_du_jeu\") et n'y règle que la teinte et le contraste de MI_GC_Enrobe"
-  },
-  {
    "objet": "/Game/Props/MonteCarloProps/MonBolStoneWallsA/MI_MonBolStoneWallsA",
    "type": "MaterialInstanceConstant",
    "parent": "/Game/Environments/AlsaceShared/TileableMaterial/M_TwoTileableMaterialsBlend2",
@@ -3365,6 +3605,196 @@
    "static_switch": {},
    "essai": "E3b",
    "pourquoi": "parois de craie (11/12/2026) : tranchées en calcaire blanc crayeux, délité, beige clair au soleil, relevées sur Street View aux PK 2 280-2 470 et 2 660-3 025 à gauche, 3 036-3 186 à droite (data/reference/releve_bords_sv.json, planches figures/bords_sv/). Même roche du jeu que MI_GC_Roche (même parent, même dépliage), plus claire (2,4 -> 2,8), un peu moins saturée et teinte plus crème ; variation de couleur adoucie (dépôts sombres moins marqués) et moins de terre sur les dessus (la craie s'effrite, rien n'y tient). Non vérifié en jeu : si elle sort « blanc neige » au soleil (septième version, 14/11/2026, clarté 3,0), revenir vers 2,6."
+  },
+  {
+   "objet": "/Game/Environments/MonteCarloS1Bollene/AsphaltMaterial/MI_BolleneAsphalt1SideFirstChildInner",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Environments/MonteCarloS1Bollene/AsphaltMaterial/MI_BolleneAsphalt1",
+   "role": "parent_du_jeu",
+   "pour": [],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "bande de bord intérieure de Bollène (IsTrim : asphalte rongé en dents irrégulières par le masque T_AlsaceAsphalt1FlatGravel1_TRIM, puis terre) : parent de MI_GC_BordEnrobe, liseré et tranche du bord de l'enrobé en relief (scripts/16_paquet_unreal.py, BORD_RELIEF, 11/12/2026), qui le désigne lui-même (\"parent_du_jeu\") et n'y règle que la teinte et le contraste de MI_GC_Enrobe"
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_gris_025"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_gris_035"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_gris_050"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_gris_070"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_gris_100"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_clair_025"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_clair_035"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_clair_050"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_clair_070"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_clair_100"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_ocre_025"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_ocre_035"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_ocre_050"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_ocre_070"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
+  },
+  {
+   "objet": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c",
+   "type": "MaterialInstanceConstant",
+   "parent": "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+   "role": "parent_du_jeu",
+   "pour": [
+    "MI_GC_RocheJeu_ocre_100"
+   ],
+   "static_switch": {},
+   "essai": "E3b",
+   "pourquoi": "12/12/2026, roche du jeu : variante de MI_BolleneRockfaceTrack0814c (paroi de Bollène : T_RockWallUeijag3ew et lichen T_LichenCoveredRockUjyiac0lw, peinture de sommets, réglages du studio) posée sur les parois sculptées de Bollène. Le carrelage (Mat1_UVTiling 0,8787, Mat2_UVTiling 1,0153, Tiling VPW 0,0734 chez le studio) est multiplié par la classe d'échelle de la pièce, pour garder la taille réelle du motif. Teinte : le studio règle la clarté à 1,65 et 2,26 et la saturation à 0,65 ; calcaire gris clair du Grand Caunet : un peu plus clair et moins saturé (gris), blanc-gris (clair), plus chaud (ocre). Pas encore vu en jeu."
   },
   {
    "objet": "/Game/Environments/AlsaceShared/TerrainTextures/T_AlsaceGreenGrass1_C",

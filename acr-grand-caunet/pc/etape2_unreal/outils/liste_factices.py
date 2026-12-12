@@ -62,6 +62,20 @@ PARENTS_DU_JEU = [
                  "de l'enrobé en relief (scripts/16_paquet_unreal.py, BORD_RELIEF, 11/12/2026), qui le désigne lui-même "
                  "(\"parent_du_jeu\") et n'y règle que la teinte et le contraste de MI_GC_Enrobe"},
 ]
+# Parents connus de variantes du jeu (12/12/2026, parois rocheuses du jeu) : une variante du jeu prise comme parent d'une
+# des nôtres peut elle-même être fille d'une autre variante du jeu. Son factice doit alors être une VARIANTE (pas un
+# matériau) fille du factice de celle-ci, jusqu'au maître : le paquet cuit désigne le parent par son chemin et sa classe.
+# Complété par releves/variantes.json (champ "parent") et par "maitre" dans data/reference/matieres_du_jeu.json.
+LIGNEE_DU_JEU = {
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent":
+        "/Game/Environments/AlsaceShared/TileableMaterial/M_TwoTileableMaterialsBlend2",
+    "/Game/Environments/MonteCarloS2Sisteron/TerrainMaterial/MI_SisteronRockfacesParent":
+        "/Game/Environments/AlsaceShared/TileableMaterial/M_TwoTileableMaterialsBlend2",
+    # donné par le directeur le 12/12/2026 (non relu par relever_jeu.py)
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c":
+        "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfacesParent",
+}
+MAITRE_PAR_DEFAUT = "/Game/Environments/AlsaceShared/TileableMaterial/M_TwoTileableMaterialsBlend2"
 # Maillages du jeu posés tels quels par le paquet (scripts/16_paquet_unreal.py, glissières). "bornes_cm" : bornes
 # réelles lues dans le jeu, données au cube factice pour que les instances ne soient pas éliminées trop tôt.
 MAILLAGES_POSES = {
@@ -181,12 +195,41 @@ def matieres_du_jeu():
     if not f.exists():
         return [], {}, []
     m = json.loads(f.read_text(encoding="utf-8"))
-    parents = [{"objet": v["parent"], "parent": v.get("maitre", "/Game/Environments/AlsaceShared/TileableMaterial/M_TwoTileableMaterialsBlend2"),
+    # "maitre" : parent de la variante du jeu ; à défaut, sa lignée connue (LIGNEE_DU_JEU), sinon le maître des murs
+    parents = [{"objet": v["parent"], "parent": v.get("maitre") or LIGNEE_DU_JEU.get(v["parent"], MAITRE_PAR_DEFAUT),
                 "pour": [nom], "pourquoi": v.get("pourquoi", "")} for nom, v in m.get("materiaux", {}).items() if v.get("parent")]
     textures = set()
     for bloc in list(m.get("sol", {}).get("couches", {}).values()) + list(m.get("materiaux", {}).values()):
         textures |= {t for t in bloc.get("textures", {}).values() if t.startswith("/Game/") and "/GrandCaunet/" not in t}
     return parents, m.get("parametres_des_maitres", {}), sorted(textures)
+
+
+def maillages_du_manifeste():
+    """{chemin /Game/... : élément InstanceGroup} des maillages du jeu que le manifeste du paquet désigne
+    (paquet_unreal/manifeste.json, s'il existe). Depuis le 12/12/2026, les parois rocheuses sculptées du jeu
+    (GeneratedSplits de Bollène et Sisteron, MonBolRockfaces...) n'arrivent que par là : aucune liste de data/ ne les nomme."""
+    f = RACINE / "paquet_unreal" / "manifeste.json"
+    if not f.exists():
+        return {}
+    man = json.loads(f.read_text(encoding="utf-8"))
+    # les groupes peuvent aussi désigner NOS maillages (modèles d'instances du paquet : blocs, pierres, poteaux) : importés,
+    # jamais factices
+    nos = {e["chemin_ue"] for e in man["elements"] if e.get("chemin_ue")}
+    racine = man.get("chemins", {}).get("racine", "/Game/Environments/GrandCaunet")
+    return {e["maillage_jeu"]: e for e in man["elements"] if e["type"] == "InstanceGroup" and e.get("maillage_jeu")
+            and e["maillage_jeu"] not in nos and not e["maillage_jeu"].startswith(racine + "/")}
+
+
+def ordonner_variantes(liste):
+    """Variantes factices dont le parent est une autre variante de la liste : parent d'abord (creer_factices.py les crée
+    dans l'ordre de la liste). Tri stable par profondeur dans la lignée."""
+    parent_de = {x["objet"]: x.get("parent") for x in liste}
+
+    def profondeur(o, vus=()):
+        p = parent_de.get(o)
+        return 0 if p not in parent_de or p in vus else 1 + profondeur(p, vus + (o,))
+
+    return sorted(liste, key=lambda x: profondeur(x["objet"]))
 
 
 def main():
@@ -225,22 +268,56 @@ def main():
                               **({"bornes_cm": t["bornes_cm"]} if t.get("bornes_cm") else {}),
                               **({"emplacements_de_materiau": v["emplacements"]} if v else {})})
                 deja.add(t["maillage_jeu"])
+    # maillages du jeu désignés par le manifeste et absents des listes ci-dessus (parois rocheuses du jeu, 12/12/2026),
+    # avec le nombre d'emplacements de matériau du vrai maillage ("emplacements_de_materiau" du groupe, un entier) :
+    # au-delà de l'unique emplacement du cube, le composant perdrait le remplacement posé sur l'emplacement voulu
+    par_objet = {x["objet"]: x for x in liste if x["type"] == "StaticMesh"}
+    for c, e in sorted(maillages_du_manifeste().items()):
+        n = e.get("emplacements_de_materiau")
+        n = len(n) if isinstance(n, list) else int(n or 1)
+        x = par_objet.get(c)
+        if x is None:
+            x = {"objet": c, "type": "StaticMesh", "essai": f"maillage du jeu désigné par le manifeste ({e['nom']})",
+                 **({"bornes_cm": e["bornes_cm"]} if e.get("bornes_cm") else {})}
+            liste.append(x)
+            par_objet[c] = x
+        if n > 1 and len(x.get("emplacements_de_materiau") or []) < n:
+            x["emplacements_de_materiau"] = list(x.get("emplacements_de_materiau") or []) + [
+                f"emplacement_{i}" for i in range(len(x.get("emplacements_de_materiau") or []), n)]
     liste += [materiau(o, maitres, "E3") for o in AUTRES_MATERIAUX]
     # matières choisies le 13/11/2026 (data/reference/matieres_du_jeu.json) : un matériau réattribué quitte son ancien parent
     en_plus, params_maitres, textures_jeu = matieres_du_jeu()
     repris = {n for p in en_plus for n in p["pour"]}
     parents = [dict(p, pour=[n for n in p["pour"] if n not in repris]) for p in PARENTS_DU_JEU] + en_plus
+    # lignée des variantes du jeu (12/12/2026) : le parent d'une variante du jeu qui est lui-même une variante du jeu
+    # (MI_BolleneRockfaceTrack0814c -> MI_BolleneRockfacesParent -> M_TwoTileableMaterialsBlend2) reçoit un factice de
+    # variante, fille du factice de son propre parent, et non un matériau
+    lignee = dict(LIGNEE_DU_JEU)
+    lignee.update({k: v["parent"] for k, v in (variantes or {}).items() if v.get("parent")})
+    lignee.update({p["objet"]: p["parent"] for p in parents})
+    objets = {p["objet"] for p in parents}
+    for p in list(parents):
+        c = p["parent"]
+        while c in lignee and c not in objets:
+            parents.append({"objet": c, "parent": lignee[c], "pour": [], "role": "intermediaire_du_jeu",
+                            "pourquoi": f"variante du jeu entre {p['objet'].rsplit('/', 1)[1]} et son maître (lignée du jeu)"})
+            objets.add(c)
+            c = lignee[c]
     # parents sans relevé : matériau factice portant les paramètres que nos variantes y règlent (ou vide)
     connus = {x["objet"] for x in liste if not x.get("a_completer")}
     # (un parent qui est lui-même une variante du jeu de cette liste, comme MI_BolleneAsphalt1, a déjà son factice)
-    for parent in sorted({p["parent"] for p in parents} - connus - {p["objet"] for p in parents}):
+    for parent in sorted({p["parent"] for p in parents} - connus - objets):
+        if parent.rsplit("/", 1)[1].startswith("MI_"):
+            print(f"attention : {parent} semble une variante du jeu de lignée inconnue ; factice créé comme matériau "
+                  f"(compléter LIGNEE_DU_JEU ou \"maitre\" dans matieres_du_jeu.json)")
         liste = [x for x in liste if x["objet"] != parent]
         pm = params_maitres.get(parent, {})
         liste.append({"objet": parent, "type": "Material", "parametres_texture": sorted(pm.get("textures", [])),
                       "parametres_scalaires": sorted(pm.get("scalaires", [])), "parametres_vecteur": sorted(pm.get("vecteurs", [])),
                       "essai": "parent d'une variante du jeu dont nos variantes héritent ; paramètres : matieres_du_jeu.json"})
-    liste += [{"objet": p["objet"], "type": "MaterialInstanceConstant", "parent": p["parent"], "role": "parent_du_jeu",
-               "pour": p["pour"], "static_switch": {}, "essai": "E3b", "pourquoi": p["pourquoi"]} for p in parents]
+    liste += ordonner_variantes([{"objet": p["objet"], "type": "MaterialInstanceConstant", "parent": p["parent"],
+                                  "role": p.get("role", "parent_du_jeu"), "pour": p["pour"], "static_switch": {}, "essai": "E3b",
+                                  "pourquoi": p["pourquoi"]} for p in parents])
     liste += [{"objet": t, "type": "Texture2D", "essai": "texture du jeu désignée par une de nos variantes (jamais livrée)"}
               for t in textures_jeu]
     # décalques du jeu sur la chaussée : maîtres (matériaux factices sans paramètre), puis variantes, parent avant enfant

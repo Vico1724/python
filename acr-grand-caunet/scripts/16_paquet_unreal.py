@@ -55,6 +55,7 @@ from PIL import Image
 from scipy.spatial import cKDTree
 
 import regles_arbres
+import roches_du_jeu
 from acr_geo import FIG, OUT, REF, ROOT
 
 _spec = importlib.util.spec_from_file_location("modele_3d", Path(__file__).with_name("08_modele_3d.py"))
@@ -1085,6 +1086,228 @@ class BordRelief:
         return self.abaissement(g[:, 0] + self.ref["x0"], self.ref["y0"] - g[:, 2], g[:, 1] + self.ref["z0"])
 
 
+# 12/12/2026 : « es-tu sûr qu'au PK 2 135 la roche ne va pas jusqu'au sol ? ». Les images de la reconnaissance (PK 2 154)
+# et de la course (PK 2 129) montrent la roche qui sort du sol à l'aplomb, à 0,2-0,6 m de l'enrobé, derrière un liseré
+# plat de gravier et de terre. Notre terrain, lui, monte en talus dès le bord de l'enrobé (08 n'a pas de sommet entre le
+# bord et 0,5 à 1,5 m) : un coin de talus cachait le pied de la roche. Le terrain VISIBLE est donc dégagé devant et sous
+# les parois habillées de roche du jeu : à plat (dévers prolongé) du bord jusqu'à `recul_m` derrière le pied relevé,
+# puis sous un plafond qui monte presque à la pente de la roche. Le terrain physique (08, 09) n'en sait rien.
+PIED_ROCHE = {"actif": True, "pas_m": 0.25, "recul_m": 0.35, "rang_m": 0.45, "pente_en_moins_deg": 10.0, "fondu_bout_m": 3.0,
+              "portee_m": 7.0, "devers": (-0.06, 0.02), "o_min_m": 0.38,
+              "profondeur_max_m": 2.0}
+_PIED_ROCHE = {}
+
+
+def pied_de_roche(ch=None, ref=None):
+    """Le PiedDeRoche de la spéciale (construit au premier appel), ou None s'il n'y a pas de paroi en roche du jeu."""
+    if not (PIED_ROCHE["actif"] and ROCHE_DU_JEU["actif"]):
+        return None
+    if "objet" not in _PIED_ROCHE:
+        if ch is None:
+            ch, ref = m08.chaussee(), json.loads((MOD / "repere.json").read_text(encoding="utf-8"))
+        o = PiedDeRoche(ch, ref)
+        _PIED_ROCHE["objet"] = o if o.n_parois else None
+    return _PIED_ROCHE["objet"]
+
+
+class _PaquetMuet:
+    """Faux paquet : ne garde rien (passe de calage de caler_pied_des_roches)."""
+
+    def __init__(self):
+        self.vus = set()
+
+    def texture(self, nom, *a, **k):
+        self.vus.add(nom)
+
+    def materiau(self, nom, *a, **k):
+        self.vus.add(nom)
+
+    def maillage(self, *a, **k):
+        pass
+
+
+_RJ = {"poses": {}, "fronts": {}}
+
+
+def caler_pied_des_roches(ref):
+    """Deux passes (12/12/2026) : les pièces de roche du jeu sont réglées sur le terrain dégagé le long du pied RELEVÉ ;
+    puis le dégagement est calé sur la roche posée (PiedDeRoche.caler), pour qu'aucun coin de talus ne reste devant
+    une pièce en retrait. La passe réelle de parois_rocheuses reprend les mêmes poses et les relit sur le terrain final."""
+    pr = pied_de_roche()
+    if pr is None or pr.cale:
+        return
+    print("roche du jeu : passe de calage (poses des pièces sur le pied relevé)…", flush=True)
+    _RJ["poses"].clear()
+    _RJ["fronts"].clear()
+    parois_rocheuses(_PaquetMuet(), ref, Sol())
+    EMPRISES_ROCHE.clear()
+    pr.caler(_RJ["fronts"])
+    print("roche du jeu : terrain visible calé sur la roche posée", flush=True)
+
+
+class PiedDeRoche:
+    """Dégage le terrain visible au pied des parois habillées de roche du jeu (PIED_ROCHE)."""
+
+    def __init__(self, ch, ref):
+        Q = PIED_ROCHE
+        self.ref = ref
+        f = REF / "parois_rocheuses.json"
+        parois = [e for e in json.loads(f.read_text(encoding="utf-8"))["parois"] if e.get("roche_du_jeu")] if f.exists() else []
+        seul = ROCHE_DU_JEU.get("seulement")
+        if seul:
+            parois = [e for e in parois if int(e["pk_debut_m"]) in seul]
+        self.n_parois = len(parois)
+        pk = ch["pk"]
+        E, N, T, P, D1, K, F, PKs = [], [], [], [], [], [], [], []
+        self.tranches, self.cale, n_ = {}, False, 0
+        for e in parois:
+            a, b = float(e["pk_debut_m"]), float(e["pk_fin_m"])
+            s = np.arange(a, b + 1e-6, Q["pas_m"])
+            cle = "G" if e["cote"] == "gauche" else "D"
+            pe = np.column_stack([np.interp(s, pk, ch[cle][:, j]) for j in range(3)])
+            pa = np.column_stack([np.interp(s, pk, ch["A"][:, j]) for j in range(3)])
+            n = pe[:, :2] - pa[:, :2]
+            demi = np.maximum(np.linalg.norm(n, axis=1), 0.3)
+            n /= demi[:, None]
+            incl = e.get("inclinaison_deg")
+            incl = min(float(np.mean(incl)), 84.0) if incl else 75.0
+            E.append(pe)
+            N.append(n)
+            T.append(np.column_stack([-n[:, 1], n[:, 0]]))
+            P.append(np.clip((pe[:, 2] - pa[:, 2]) / demi, *Q["devers"]))
+            D1.append(np.full(len(s), max(float(e.get("decalage_m", 0.5)), Q["o_min_m"]) + Q["recul_m"]))
+            K.append(np.full(len(s), math.tan(math.radians(max(incl - Q["pente_en_moins_deg"], 35.0)))))
+            F.append(_monte(np.minimum(s - a, b - s) / Q["fondu_bout_m"]))
+            PKs.append(s)
+            self.tranches[(round(a, 1), e["cote"])] = slice(n_, n_ + len(s))
+            n_ += len(s)
+        if parois:
+            self.E, self.N, self.T = np.vstack(E), np.vstack(N), np.vstack(T)
+            self.P, self.D1, self.K, self.F, self.PK = (np.concatenate(x) for x in (P, D1, K, F, PKs))
+            self.D0, self.F0 = self.D1.copy(), self.F.copy()                 # tracé théorique (pied relevé), avant calage
+            self.arbre = cKDTree(self.E[:, :2])
+
+    def caler(self, fronts):
+        """Cale le dégagement sur la roche réellement posée. fronts : {(pk de début, côté): (PK des tranches, distance au
+        bord de l'enrobé du premier point de roche au-dessus du sol, nan sans roche)}. Le sol est plat jusqu'à recul_m
+        derrière ce front (jamais plus de profondeur_max_m au-delà du pied relevé) ; sans roche (trou entre deux pièces),
+        le talus reste comme il est."""
+        Q = PIED_ROCHE
+        n = max(3, int(round(1.5 / Q["pas_m"])) | 1)
+        lisse = lambda a: np.convolve(np.pad(a, n, mode="edge"), np.ones(n) / n, mode="same")[n:-n]      # noqa: E731
+        for cle, sl in self.tranches.items():
+            s_ = self.PK[sl]
+            # la paroi posée peut être rognée ou recalée par rapport au fichier : on prend les fronts du même côté
+            # dont les PK recoupent cette tranche
+            lot = [v for c, v in fronts.items() if c[1] == cle[1] and len(v[0]) and v[0][0] <= s_[-1] and v[0][-1] >= s_[0]]
+            if not lot:
+                self.F[sl] = 0.0
+                continue
+            pk, fr = (np.concatenate([np.asarray(v[j], float) for v in lot]) for j in (0, 1))
+            o_ = np.argsort(pk, kind="stable")
+            pk, fr = pk[o_], fr[o_]
+            ok = np.isfinite(fr)
+            if not ok.any():
+                self.F[sl] = 0.0
+                continue
+            # un trou de moins de 5 m entre deux pièces est dégagé comme elles (sinon : une dent de talus entre deux roches)
+            po = pk[ok]
+            ja = np.searchsorted(po, pk)
+            pont = (ja > 0) & (ja < len(po))
+            pont[pont] = (po[np.minimum(ja[pont], len(po) - 1)] - po[ja[pont] - 1]) < 5.0
+            ok = ok | pont
+            f2 = np.interp(s_, po, fr[np.isfinite(fr)])
+            f2 = np.array([f2[max(0, j - n // 2):j + n // 2 + 1].max() for j in range(len(f2))])      # le plus reculé à ±0,75 m
+            self.D1[sl] = np.clip(lisse(f2), 0.15, self.D0[sl] - Q["recul_m"] + Q["profondeur_max_m"]) + Q["recul_m"]
+            pres = np.interp(s_, pk, ok.astype(float), left=0.0, right=0.0)
+            self.F[sl] = self.F0[sl] * _monte(np.clip(2.0 * lisse(pres) - 0.5, 0.0, 1.0))
+        self.cale = True
+
+    def _zone(self, pos):
+        """Pour des sommets glTF : (dans la zone d'une paroi, échantillon du bord, décalage au bord)."""
+        xy = np.column_stack([pos[:, 0] + self.ref["x0"], self.ref["y0"] - pos[:, 2]])
+        dist, k = self.arbre.query(xy, distance_upper_bound=PIED_ROCHE["portee_m"])
+        ok = k < len(self.E)
+        k = np.where(ok, k, 0)
+        v = xy - self.E[k, :2]
+        d = np.einsum("ij,ij->i", v, self.N[k])
+        t = np.einsum("ij,ij->i", v, self.T[k])
+        ok &= (d > -0.03) & (np.abs(t) < 0.75 * PIED_ROCHE["pas_m"] + 0.02 * np.abs(d))      # sommets du bord compris
+        return ok, k, d
+
+    @staticmethod
+    def _couper(pos, tri, nrm, u, niveau):
+        """Coupe les arêtes qui traversent u = niveau (u : nombre par sommet, nan hors zone) ; même point de coupe pour
+        les deux triangles d'une arête, surface inchangée. Rend (pos, tri, nrm, u)."""
+        w = u - niveau
+        franc = np.isfinite(w) & (np.abs(w) > 0.03)
+        a, b = tri, tri[:, [1, 2, 0]]
+        coupee = franc[a] & franc[b] & (w[a] * w[b] < 0)
+        cand = np.flatnonzero(coupee.any(1))
+        if not len(cand):
+            return pos, tri, nrm, u
+        P_, N_, coupe = [pos], [nrm] if nrm is not None else None, {}
+        nv = len(pos)
+        nouveaux, garde = [], np.ones(len(tri), bool)
+        for t in cand:
+            v = [int(x) for x in tri[t]]
+            m = []
+            for j in range(3):
+                if not coupee[t, j]:
+                    m.append(None)
+                    continue
+                x, y = v[j], v[(j + 1) % 3]
+                cle = (min(x, y), max(x, y))
+                if cle not in coupe:
+                    r = w[x] / (w[x] - w[y])
+                    P_.append((pos[x] + r * (pos[y] - pos[x]))[None])
+                    if N_ is not None:
+                        q = nrm[x] + r * (nrm[y] - nrm[x])
+                        N_.append((q / max(np.linalg.norm(q), 1e-9))[None])
+                    coupe[cle] = nv
+                    nv += 1
+                m.append(coupe[cle])
+            ici = [j for j in range(3) if m[j] is not None]
+            garde[t] = False
+            if len(ici) == 1:
+                j = ici[0]
+                x, y, o, q = v[j], v[(j + 1) % 3], v[(j + 2) % 3], m[j]
+                nouveaux += [(x, q, o), (q, y, o)]
+            elif len(ici) == 2:
+                j = ({0, 1, 2} - set(ici)).pop()
+                x, y, c = v[j], v[(j + 1) % 3], v[(j + 2) % 3]
+                pb, pa = m[(j + 1) % 3], m[(j + 2) % 3]
+                nouveaux += [(pb, c, pa), (x, y, pb), (x, pb, pa)]
+            else:
+                garde[t] = True                     # trois arêtes : impossible pour une ligne de niveau ; laissé tel quel
+        pos = np.vstack(P_)
+        nrm = np.vstack(N_) if N_ is not None else None
+        u = np.concatenate([u, np.full(len(pos) - len(u), niveau)])
+        tri = np.vstack([tri[garde], np.array(nouveaux, tri.dtype).reshape(-1, 3)])
+        return pos, tri, nrm, u
+
+    def appliquer(self, pos, tri, nrm=None):
+        """Terrain glTF (pos, tri[, nrm]) : deux rangs de sommets (derrière le pied, puis rang_m plus loin), et le
+        terrain ramené sous le plan du bord puis sous le plafond. Rend (pos, tri, nrm, bilan)."""
+        Q = PIED_ROCHE
+        pos = np.array(pos, np.float64)
+        n0 = len(pos)
+        ok, k, d = self._zone(pos)
+        u = np.where(ok, d - self.D1[k], np.nan)
+        for niveau in (0.0, Q["rang_m"], -Q["recul_m"] - 0.02):
+            pos, tri, nrm, u = self._couper(pos, tri, nrm, u, niveau)
+        ok, k, d = self._zone(pos)
+        j = np.flatnonzero(ok)
+        k, d = k[j], d[j]
+        plan = self.E[k, 2] + self.P[k] * d - 0.02 * np.clip(d / 0.2, 0.0, 1.0)       # le bord de l'enrobé ne bouge pas
+        plafond = plan + np.maximum(d - self.D1[k], 0.0) * self.K[k]
+        z = pos[j, 1] + self.ref["z0"]
+        l_ = self.F[k] * np.maximum(z - plafond, 0.0)
+        pos[j, 1] -= l_
+        return pos, tri, nrm, {"sommets_ajoutes": len(pos) - n0, "sommets_abaisses": int((l_ > 0.005).sum()),
+                               "abaissement_max_m": round(float(l_.max()), 2) if len(l_) else 0.0}
+
+
 def lisere_d_enrobe(P, ref, ch, pkf, args):
     """Liseré d'enrobé et tranche des deux bords (BORD_RELIEF), en maillages par tronçon de 200 m, matière
     MI_GC_BordEnrobe. Rend la liste des noms de maillages."""
@@ -1529,6 +1752,12 @@ def terrain_jeu(P, ref, args, ch, ruban):
         l_ = br.abaissement(x93, y93, pos[:, 1] + ref["z0"])
         pos[:, 1] -= l_
         print(f"  bord en relief : {int((l_ > 0.001).sum())} sommets du terrain abaissés (au plus {100 * l_.max():.1f} cm)")
+    pr = pied_de_roche(ch, ref)
+    if pr is not None:
+        pos, tri, nrm, b_ = pr.appliquer(pos, tri, nrm)
+        x93, y93 = pos[:, 0] + ref["x0"], ref["y0"] - pos[:, 2]
+        print(f"  pied des parois de roche : {b_['sommets_ajoutes']} sommets ajoutés, {b_['sommets_abaisses']} abaissés "
+              f"(au plus {b_['abaissement_max_m']} m) sur {pr.n_parois} parois ; terrain physique inchangé")
     # portage de La Sainte Baume par Mazaugues - Rougiers (11/12/2026) : faces raides et nues du couloir sorties du
     # terrain, refaites en roche fine (roche_des_talus)
     garde_t = roche_des_talus(P, ref, pos, tri, ch)
@@ -2172,6 +2401,14 @@ class Sol:
             dec = np.cumsum([0] + [len(m["pos"]) for m in ms[:-1]])
             pos, tri, _ = br.affiner(pos, np.vstack([m["idx"] + d for m, d in zip(ms, dec)]))
             pos[:, 1] -= br.abaissement_gltf(pos)
+            self.T = pos[tri]
+        pr = pied_de_roche() if fichier == "terrain_sol.glb" else None
+        if pr is not None:              # terrain visible dégagé au pied des parois de roche du jeu (PIED_ROCHE)
+            if br is None:
+                pos = np.vstack([m["pos"] for m in ms]).astype(np.float64)
+                dec = np.cumsum([0] + [len(m["pos"]) for m in ms[:-1]])
+                tri = np.vstack([m["idx"].reshape(-1, 3) + d for m, d in zip(ms, dec)])
+            pos, tri, _, _ = pr.appliquer(pos, tri)
             self.T = pos[tri]
         if garder is not None:
             self.T = self.T[garder(self.T[:, :, [0, 2]].mean(1))]
@@ -4388,6 +4625,13 @@ VEG_ROCHE = {"actif": True, "crete_par_m": (0.25, 1.15), "replat_par_m": (0.10, 
                         "/Game/Foliage/GroundCover/DryGrass06/SM_Drygrass06": (0.26, (0.45, 0.85)),
                         "/Game/Foliage/GroundCover/WildGrass/SM_WildGrass03": (0.22, (1.6, 2.9)),
                         "/Game/Foliage/GroundCover/GreenGrassLong02/SM_GreengrassLong02": (0.18, (0.7, 1.2))}}
+# 12/12/2026 : « la qualité est médiocre [...] N'existe-t-il pas des roches modélisées dans le jeu ? ». Les parois relevées
+# en roche en place (parois_rocheuses.json, clé « roche_du_jeu », types A, B, C, E du recoupement vidéos / Street View) ne
+# sont plus fabriquées : elles sont habillées des parois sculptées de Bollène, posées en acteurs (scripts/roches_du_jeu.py,
+# pc/etape2_unreal/outils/relever_roches.py). Matériaux : variantes de MI_BolleneRockfaceTrack0814c (réglages du studio),
+# une par teinte et par classe d'échelle (matieres_du_jeu.json : le carrelage de la texture suit l'échelle de la pièce).
+ROCHE_DU_JEU = {"actif": True, "seulement": [int(x) for x in __import__("os").environ.get("GC_PAROIS", "").split(",") if x], "materiau": "MI_GC_RocheJeu_{teinte}_{classe:03d}", "dossier": "instances/roches_du_jeu",
+                "crete_par_m": (0.30, 0.95), "recul_crete_m": 0.25}
 EMPRISES_ROCHE = []          # emprises des faces de roche (Lambert 93), remplies par parois_rocheuses : hors_des_parois
 
 
@@ -4496,6 +4740,9 @@ def parois_rocheuses(P, ref, sol):
     n_o = int(round(ROCHE["portee_m"] / do)) + 1
     t0, t1 = (math.tan(math.radians(a)) for a in ROCHE["pente_deg"])
     n_faits, longueur, n_tri = 0, 0.0, 0
+    RJ = ROCHE_DU_JEU
+    rj_pieces = roches_du_jeu.bibliotheque(SEED) if RJ["actif"] and any(e_.get("roche_du_jeu") for e_ in cfg["parois"]) else []
+    rj_usage, rj_poses, rj_bilan = {}, [], []
     # masque de roche nue (portage du cycle 2 de La Sainte Baume) : lu une fois, échantillonné en Lambert 93
     masque = None
     f_m = ROOT / ROCHE_MASQUE["fichier"]
@@ -4605,6 +4852,94 @@ def parois_rocheuses(P, ref, sol):
         h_plafond = ROCHE_MASQUE["plafond_corrige"] * max(h_corr) if h_corr else ROCHE_MASQUE["hauteur_max_m"]
         H = np.maximum(H, np.minimum(H_masque, h_plafond) * (0.1 + 0.9 * fin))
         h_monte.append(float(np.median(H - H_rel)))
+        if rj_pieces and e.get("roche_du_jeu") and RJ.get("seulement") and int(e["pk_debut_m"]) not in RJ["seulement"]:
+            continue                                                        # essais : quelques parois seulement
+        if rj_pieces and e.get("roche_du_jeu"):
+            # roche du jeu : pièces sculptées de Bollène réglées sur la hauteur RELEVÉE (H_rel : le masque de roche nue ne
+            # la remonte pas, les vidéos font foi), le pied à la distance relevée du bord de l'enrobé
+            par_ = roches_du_jeu.Paroi(S, B, dehors, H_rel, T, OO, max(float(e["decalage_m"]), ROCHE["marge_chaussee_m"] + 0.08),
+                                       e.get("type_releve"), e.get("inclinaison_deg"))
+            cle_ = (round(float(e["pk_debut_m"]), 1), cote)
+            calage_ = cle_ not in _RJ["poses"]
+            if calage_:
+                _RJ["poses"][cle_] = roches_du_jeu.poser(par_, rj_pieces, np.random.default_rng(SEED + 311 + k), rj_usage)
+            poses_ = _RJ["poses"][cle_]
+            front_ = np.full(par_.nb, np.nan)
+            teinte_ = e.get("teinte", "gris")
+            v_sv_ = _vegetation_sur_roche(S, cote)
+            rng_c = np.random.default_rng(SEED + 331 + k)
+            q_c, s_c, o_c, d_c = [], [], [], []
+            h_vues, o_mins, profil_ = [], [], {}
+            for po in poses_:
+                lec = roches_du_jeu.lecture(par_, po, degager=calage_)
+                if calage_:                                                 # premier point de roche au-dessus du sol, par tranche
+                    i_w, o_w, h_w, _ = par_.lire(lec["W"])
+                    m_w = (h_w > 0.03) & (h_w < 0.9)
+                    f_w = np.full(par_.nb, np.inf)
+                    np.minimum.at(f_w, np.minimum(i_w[m_w] // par_.par_m, par_.nb - 1), o_w[m_w])
+                    front_ = np.fmin(front_, np.where(np.isfinite(f_w), f_w, np.nan))
+                pc_ = po["piece"]
+                cl_ = roches_du_jeu.classe(po["s"])
+                im_ = (po["i0"] + po["i1"]) // 2
+                rj_poses.append({"maillage_jeu": pc_.m["chemin"], "nom": pc_.nom, "materiau": RJ["materiau"].format(teinte=teinte_, classe=int(round(100 * cl_))),
+                                 "pos_cm": [round(100.0 * float(x), 1) for x in lec["pos_U"]], "lacet_deg": round(lec["lacet"], 3),
+                                 "tangage_deg": round(lec["tangage"], 3), "roulis_deg": round(lec["roulis"], 3), "echelle": round(po["s"], 4),
+                                 "pk_m": round(float(S[im_]), 1), "cote": cote, "paroi": f"{e['pk_debut_m']:.0f}-{e['pk_fin_m']:.0f}",
+                                 "type": par_.type, "teinte": teinte_, "triangles": pc_.n_tri, "note": round(po["note"], 3),
+                                 "ecart_pied_m": round(po["rms_pied"], 2), "ecart_hauteur_m": round(po["rms_hauteur"], 2),
+                                 "bas_visible": round(po["flottant"], 3), "inclinaison_deg": round(po["incl"], 1),
+                                 "recule_m": round(po["recule"], 2), "masque_par_le_terrain": round(lec["masque"], 2),
+                                 "visible": round(lec["visible"], 2)})
+                n_tri += pc_.n_tri
+                tr_ = lec["tranches"]
+                ks_ = sorted(tr_)
+                if hasattr(P, "roche_du_jeu"):                              # aperçus hors jeu : la forme posée
+                    P.roche_du_jeu(lec["W"][:, [0, 2, 1]], pc_.F)
+                if len(ks_) >= 2:
+                    ii_ = np.minimum(np.array(ks_) * par_.par_m + par_.par_m // 2, ns - 1)
+                    lo_ = EL[ii_] + nL[ii_] * (np.array([tr_[k_]["pied_o"] for k_ in ks_]) - 0.15)[:, None]
+                    hi_ = EL[ii_] + nL[ii_] * (np.array([max(tr_[k_]["crete_o"], tr_[k_]["o_max"]) for k_ in ks_]) + 0.5)[:, None]
+                    poly = shapely.Polygon(np.vstack([lo_, hi_[::-1]])).buffer(0.4)
+                    if not poly.is_empty:
+                        EMPRISES_ROCHE.append(poly)
+                        emprises.append({"type": "Feature", "geometry": shapely.geometry.mapping(poly),
+                                         "properties": {"pk": [round(float(S[ii_[0]]), 1), round(float(S[ii_[-1]]), 1)], "cote": cote,
+                                                        "hauteur_max_m": round(lec["h_max"], 2), "teinte": teinte_, "roche_du_jeu": pc_.nom}})
+                for k_ in ks_:                                              # garrigue juste derrière la crête
+                    i_ = min(k_ * par_.par_m + par_.par_m // 2, ns - 1)
+                    p_ = RJ["crete_par_m"][0] + (RJ["crete_par_m"][1] - RJ["crete_par_m"][0]) * float(v_sv_[i_])
+                    if tr_[k_]["crete_h"] > 0.35 and rng_c.random() < p_:
+                        u_ = tr_[k_]["crete_U"]
+                        q_c.append(np.array([u_[0], u_[2] - 0.05, u_[1]]) + dehors[i_] * RJ["recul_crete_m"])
+                        s_c.append(float(S[i_]))
+                        o_c.append(tr_[k_]["crete_o"] + RJ["recul_crete_m"])
+                        d_c.append(min(tr_[k_]["crete_h"], 2.5))
+                    h_vues.append(tr_[k_]["crete_h"])
+                    c_ = profil_.setdefault(int(k_), [9.0, 0.0, 9.0])
+                    c_[0], c_[1], c_[2] = min(c_[0], tr_[k_]["pied_o"]), max(c_[1], tr_[k_]["crete_h"]), min(c_[2], tr_[k_]["pied_h"])
+                if lec["o_min"] is not None:
+                    o_mins.append(lec["o_min"])
+            if calage_:
+                _RJ["fronts"][cle_] = (S[np.minimum(np.arange(par_.nb) * par_.par_m + par_.par_m // 2, ns - 1)], front_)
+            if q_c:
+                vegetation.append(("crete", np.array(q_c), np.array(s_c), np.array(o_c), np.array(d_c)))
+            rj_bilan.append({"paroi": f"{e['pk_debut_m']:.0f}-{e['pk_fin_m']:.0f} {cote}", "type": par_.type, "pieces": len(poses_),
+                             "hauteur_voulue_m": [round(float(np.quantile(H_rel, 0.2)), 2), round(float(H_rel.max()), 2)],
+                             "hauteur_vue_mediane_m": round(float(np.median(h_vues)), 2) if h_vues else 0.0,
+                             "hauteur_vue_max_m": round(float(np.max(h_vues)), 2) if h_vues else 0.0,
+                             "pied_min_m": round(float(min(o_mins)), 2) if o_mins else None,
+                             "ecart_pied_m": round(float(np.mean([p_["rms_pied"] for p_ in poses_])), 2) if poses_ else None,
+                             "ecart_hauteur_m": round(float(np.mean([p_["rms_hauteur"] for p_ in poses_])), 2) if poses_ else None,
+                             "bas_visible_max": round(float(max(p_["flottant"] for p_ in poses_)), 3) if poses_ else None,
+                             # par tranche de 1 m : PK, pied visible (m du bord), crête visible, hauteur voulue, et hauteur du
+                             # point de roche visible le plus bas au-dessus du bord de l'enrobé (m) : la roche doit sortir du sol
+                             "profil": [[round(float(S[min(k_ * par_.par_m, ns - 1)]), 0), round(profil_[k_][0], 2) if k_ in profil_ else None,
+                                         round(profil_[k_][1], 2) if k_ in profil_ else 0.0, round(float(par_.Hb[k_]), 2),
+                                         round(profil_[k_][2], 2) if k_ in profil_ else None]
+                                        for k_ in range(par_.nb)]})
+            n_faits += 1
+            longueur += pk1 - pk0
+            continue
         bilan_parois.append((f"{e['pk_debut_m']}-{e['pk_fin_m']} {cote}", float(np.median(H_rel)), float(np.median(H)),
                              float(H.max()), bool(h_corr)))
 
@@ -4961,6 +5296,47 @@ def parois_rocheuses(P, ref, sol):
         n_faits += 1
         longueur += pk1 - pk0
         n_tri += len(tri)
+    if rj_poses:
+        # une table par (pièce du jeu, variante de teinte et d'échelle) : acteurs posés par construire_niveau.py
+        cat = catalogue_du_jeu() if hasattr(P, "ajoute") else set()
+        groupes = {}
+        for po in rj_poses:
+            groupes.setdefault((po["maillage_jeu"], po["materiau"]), []).append(po)
+        for (chemin, mat), lot in sorted(groupes.items()):
+            if not hasattr(P, "ajoute"):
+                break
+            if mat not in P.vus:
+                P.materiau(mat, f"{UE}/Shared/Materials", {"couleur": "T_GC_Roche", "orm": "T_GC_ORM_R230M000"}, ["complet"],
+                           note="roche du jeu à notre teinte : parent MI_BolleneRockfaceTrack0814c (réglages du studio), "
+                                "teinte et carrelage dans matieres_du_jeu.json")
+            nom = chemin.rsplit("/", 1)[1]
+            suff = mat[len("MI_GC_RocheJeu_"):]
+            fichier = Path(RJ["dossier"]) / f"{nom}_{suff}.csv"
+            out = P.sortie / fichier
+            out.parent.mkdir(parents=True, exist_ok=True)
+            with open(out, "w", newline="", encoding="utf-8") as fh:
+                w = csv.writer(fh, lineterminator="\n")
+                w.writerow(["id", "x_cm", "y_cm", "z_cm", "lacet_deg", "tangage_deg", "roulis_deg", "echelle", "pk_m"])
+                for i, po in enumerate(lot):
+                    w.writerow([i, *(f"{x:.1f}" for x in po["pos_cm"]), f"{po['lacet_deg']:.3f}", f"{po['tangage_deg']:.3f}",
+                                f"{po['roulis_deg']:.3f}", f"{po['echelle']:.4f}", f"{po['pk_m']:.0f}"])
+            P.ajoute({"type": "InstanceGroup", "nom": f"GC_RocheJeu_{nom}_{suff}", "maillage_jeu": chemin, "present_au_catalogue": chemin in cat,
+                      "fichier": fichier.as_posix(), "nombre": len(lot), "composant": "acteurs", "dossier_outliner": "GrandCaunet/Roche",
+                      "collision": "NoCollision", "emplacements_de_materiau": 1,
+                      "materiaux_de_remplacement": [{"emplacement": 0, "materiau": mat, "role": "roche du jeu à notre teinte"}],
+                      "hauteur_native_cm": None, "retirees_sur_chaussee": 0, "essais": ["complet"]})
+        print(f"  roche du jeu : {len(rj_poses)} pièces de Bollène ({len({po['nom'] for po in rj_poses})} formes différentes) sur "
+              f"{len(rj_bilan)} parois, {sum(po['triangles'] for po in rj_poses)} triangles, échelles "
+              f"{min(po['echelle'] for po in rj_poses):.2f} à {max(po['echelle'] for po in rj_poses):.2f}")
+        for b_ in rj_bilan:
+            print(f"    paroi {b_['paroi']:18s} {b_['type']} : {b_['pieces']:2d} pièces, hauteur voulue {b_['hauteur_voulue_m'][0]:.1f}-"
+                  f"{b_['hauteur_voulue_m'][1]:.1f} m, vue médiane {b_['hauteur_vue_mediane_m']:.1f} (max {b_['hauteur_vue_max_m']:.1f}), "
+                  f"pied au plus près à {b_['pied_min_m']} m, écarts pied {b_['ecart_pied_m']} m hauteur {b_['ecart_hauteur_m']} m, "
+                  f"bas visible {b_['bas_visible_max']}")
+        (OUT / "roches_du_jeu.json").write_text(json.dumps({"note": "poses des parois rocheuses du jeu (16_paquet_unreal.py, "
+                                                            "scripts/roches_du_jeu.py) ; repère du paquet, cm",
+                                                            "parois": rj_bilan, "poses": rj_poses}, ensure_ascii=False, indent=1),
+                                                encoding="utf-8")
     print(f"  parois rocheuses : {n_faits} parois, {longueur:.0f} m, {n_tri} triangles"
           + (f" ; roche montée au-dessus du relevé (masque de roche nue) : médiane {np.median(h_monte):.1f} m, "
              f"maximum des médianes {max(h_monte):.1f} m" if h_monte else ""))
@@ -5340,6 +5716,11 @@ def main():
     BORD_RELIEF["actif"] = bool(args.bord_relief) and args.sol == "jeu" and not args.echantillon     # 11/12/2026
     _BORD_RELIEF.clear()
     bord_relief(ch, ref)
+    _PIED_ROCHE.clear()
+    if args.sol == "jeu" and not args.echantillon and not args.pk_min and not args.pk_max:
+        caler_pied_des_roches(ref)                # avant le terrain : il est dégagé au pied de la roche posée
+    else:
+        PIED_ROCHE["actif"] = False
     P = Paquet(sortie, Axes(args.axes), args.echantillon, args.pk_min, args.pk_max)
     P._centre_e4 = pkf.A[int(np.argmin(np.abs(ch["pk"] - sum(PK_E4) / 2)))]
     mire(P)

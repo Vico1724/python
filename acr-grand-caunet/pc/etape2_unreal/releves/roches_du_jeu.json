@@ -1,0 +1,4979 @@
+{
+ "source": "maillages du jeu lus par acr-ref mesh-uv (archives d'origine, build 26756580) ; mesures seulement",
+ "unite": "mètres, repère du maillage (axes Unreal)",
+ "retenue": {
+  "front_min": 0.8,
+  "res_pied_max_m": 2.6,
+  "longueur_m": [
+   9.0,
+   135.0
+  ],
+  "hauteur_m": [
+   3.0,
+   12.5
+  ],
+  "densite_min": 8.0,
+  "uv_m": [
+   2.0,
+   7.0
+  ]
+ },
+ "lecture": {
+  "axe": "direction horizontale le long de la paroi",
+  "face": "direction horizontale vers laquelle la face regarde",
+  "recul_m": "retrait horizontal de la crête par rapport au pied",
+  "front": "1 = toute la nappe regarde du même côté"
+ },
+ "gabarits": "Z:\\acrxs\\unreal\\lu\\roches\\gabarits",
+ "pieces": {
+  "SM_BolleneRockfaceTrack0115a_Split_0": {
+   "longueur_m": 100.6,
+   "hauteur_mediane_m": 7.95,
+   "hauteur_max_m": 15.45,
+   "front": 0.87,
+   "courbure_1_m": 0.00497,
+   "res_pied_m": 0.72,
+   "pente_pied": -0.0421,
+   "pente_crete": -0.1459,
+   "recul_m": 5.93,
+   "inclinaison_deg": 53.3,
+   "densite_tri_m2": 16.6,
+   "triangles": 22692,
+   "axe": [
+    0.86544,
+    0.50102
+   ],
+   "face": [
+    0.50102,
+    -0.86544
+   ],
+   "centre_m": [
+    -134.929,
+    18.935
+   ],
+   "t0_m": -41.749,
+   "z_crete_mediane_m": 12.091,
+   "z_pied_median_m": 5.603,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0115a_Split_0",
+   "uv_m": [
+    3.213,
+    3.215
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack0115b_Split_0": {
+   "longueur_m": 96.6,
+   "hauteur_mediane_m": 6.28,
+   "hauteur_max_m": 7.92,
+   "front": 0.94,
+   "courbure_1_m": -0.00315,
+   "res_pied_m": 2.11,
+   "pente_pied": 0.076,
+   "pente_crete": 0.0431,
+   "recul_m": 5.73,
+   "inclinaison_deg": 47.6,
+   "densite_tri_m2": 2.5,
+   "triangles": 2416,
+   "axe": [
+    0.95631,
+    0.29236
+   ],
+   "face": [
+    0.29236,
+    -0.95631
+   ],
+   "centre_m": [
+    92.072,
+    33.556
+   ],
+   "t0_m": -43.309,
+   "z_crete_mediane_m": 2.501,
+   "z_pied_median_m": -2.995,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0115b_Split_0",
+   "uv_m": [
+    3.209,
+    3.213
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0115c_Split_0": {
+   "longueur_m": 96.7,
+   "hauteur_mediane_m": 8.0,
+   "hauteur_max_m": 10.37,
+   "front": 0.86,
+   "courbure_1_m": -0.00641,
+   "res_pied_m": 2.21,
+   "pente_pied": -0.0417,
+   "pente_crete": -0.0364,
+   "recul_m": 5.54,
+   "inclinaison_deg": 55.3,
+   "densite_tri_m2": 17.5,
+   "triangles": 18210,
+   "axe": [
+    0.99786,
+    -0.0654
+   ],
+   "face": [
+    -0.0654,
+    -0.99786
+   ],
+   "centre_m": [
+    -41.655,
+    24.729
+   ],
+   "t0_m": -49.84,
+   "z_crete_mediane_m": 5.192,
+   "z_pied_median_m": -1.591,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0115c_Split_0",
+   "uv_m": [
+    3.212,
+    3.216
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0115b"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack0115d_Split_0": {
+   "longueur_m": 49.9,
+   "hauteur_mediane_m": 6.89,
+   "hauteur_max_m": 7.39,
+   "front": 0.88,
+   "courbure_1_m": 0.00785,
+   "res_pied_m": 0.13,
+   "pente_pied": -0.0832,
+   "pente_crete": -0.0789,
+   "recul_m": 4.67,
+   "inclinaison_deg": 55.9,
+   "densite_tri_m2": 18.2,
+   "triangles": 8639,
+   "axe": [
+    0.99989,
+    0.0151
+   ],
+   "face": [
+    0.0151,
+    -0.99989
+   ],
+   "centre_m": [
+    26.683,
+    19.027
+   ],
+   "t0_m": -25.469,
+   "z_crete_mediane_m": -2.134,
+   "z_pied_median_m": -8.574,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0115d_Split_0",
+   "uv_m": [
+    3.221,
+    3.218
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0115b"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack0115e_Split_0": {
+   "longueur_m": 90.4,
+   "hauteur_mediane_m": 2.5,
+   "hauteur_max_m": 3.79,
+   "front": 0.9,
+   "courbure_1_m": 0.00193,
+   "res_pied_m": 0.62,
+   "pente_pied": -0.0824,
+   "pente_crete": -0.0793,
+   "recul_m": 2.2,
+   "inclinaison_deg": 48.7,
+   "densite_tri_m2": 23.1,
+   "triangles": 7476,
+   "axe": [
+    0.99764,
+    -0.06865
+   ],
+   "face": [
+    -0.06865,
+    -0.99764
+   ],
+   "centre_m": [
+    107.852,
+    7.238
+   ],
+   "t0_m": -48.929,
+   "z_crete_mediane_m": -13.328,
+   "z_pied_median_m": -15.637,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0115e_Split_0",
+   "uv_m": [
+    3.229,
+    3.237
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0116a_Split_0": {
+   "longueur_m": 19.3,
+   "hauteur_mediane_m": 4.38,
+   "hauteur_max_m": 6.09,
+   "front": 0.92,
+   "courbure_1_m": 0.01234,
+   "res_pied_m": 0.2,
+   "pente_pied": 0.0813,
+   "pente_crete": 0.0638,
+   "recul_m": 1.67,
+   "inclinaison_deg": 69.2,
+   "densite_tri_m2": 41.1,
+   "triangles": 4824,
+   "axe": [
+    0.98384,
+    -0.17905
+   ],
+   "face": [
+    -0.17905,
+    -0.98384
+   ],
+   "centre_m": [
+    142.877,
+    -15.137
+   ],
+   "t0_m": -9.699,
+   "z_crete_mediane_m": -0.565,
+   "z_pied_median_m": -5.294,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0116a_Split_0",
+   "uv_m": [
+    3.088,
+    3.161
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack0116b_Split_0": {
+   "longueur_m": 87.6,
+   "hauteur_mediane_m": 4.41,
+   "hauteur_max_m": 4.92,
+   "front": 0.94,
+   "courbure_1_m": 0.00419,
+   "res_pied_m": 1.83,
+   "pente_pied": -0.0042,
+   "pente_crete": 0.0033,
+   "recul_m": 2.19,
+   "inclinaison_deg": 63.6,
+   "densite_tri_m2": 1.8,
+   "triangles": 1022,
+   "axe": [
+    0.9581,
+    0.28644
+   ],
+   "face": [
+    0.28644,
+    -0.9581
+   ],
+   "centre_m": [
+    123.571,
+    -5.615
+   ],
+   "t0_m": -43.525,
+   "z_crete_mediane_m": 8.717,
+   "z_pied_median_m": 4.36,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0116b_Split_0",
+   "uv_m": [
+    3.178,
+    3.149
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0116c_Split_0": {
+   "longueur_m": 39.2,
+   "hauteur_mediane_m": 6.9,
+   "hauteur_max_m": 8.61,
+   "front": 0.92,
+   "courbure_1_m": -0.00171,
+   "res_pied_m": 0.57,
+   "pente_pied": 0.0305,
+   "pente_crete": 0.152,
+   "recul_m": 0.83,
+   "inclinaison_deg": 83.1,
+   "densite_tri_m2": 22.0,
+   "triangles": 8807,
+   "axe": [
+    0.68936,
+    0.72442
+   ],
+   "face": [
+    0.72442,
+    -0.68936
+   ],
+   "centre_m": [
+    49.184,
+    -58.87
+   ],
+   "t0_m": -18.609,
+   "z_crete_mediane_m": 8.469,
+   "z_pied_median_m": 1.773,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0116c_Split_0",
+   "uv_m": [
+    56.074,
+    56.137
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0116d_Split_0": {
+   "longueur_m": 23.2,
+   "hauteur_mediane_m": 3.93,
+   "hauteur_max_m": 4.84,
+   "front": 0.85,
+   "courbure_1_m": -0.0293,
+   "res_pied_m": 0.31,
+   "pente_pied": -0.1365,
+   "pente_crete": -0.1021,
+   "recul_m": 1.46,
+   "inclinaison_deg": 69.6,
+   "densite_tri_m2": 45.5,
+   "triangles": 7000,
+   "axe": [
+    0.86067,
+    -0.50916
+   ],
+   "face": [
+    -0.50916,
+    -0.86067
+   ],
+   "centre_m": [
+    22.546,
+    -65.035
+   ],
+   "t0_m": -12.046,
+   "z_crete_mediane_m": 7.924,
+   "z_pied_median_m": 3.457,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0116d_Split_0",
+   "uv_m": [
+    26.878,
+    26.813
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0116e_Split_0": {
+   "longueur_m": 55.8,
+   "hauteur_mediane_m": 3.72,
+   "hauteur_max_m": 4.67,
+   "front": 0.95,
+   "courbure_1_m": 0.00276,
+   "res_pied_m": 0.59,
+   "pente_pied": -0.0708,
+   "pente_crete": -0.0501,
+   "recul_m": 2.06,
+   "inclinaison_deg": 61.0,
+   "densite_tri_m2": 19.0,
+   "triangles": 6438,
+   "axe": [
+    0.16048,
+    -0.98704
+   ],
+   "face": [
+    -0.98704,
+    -0.16048
+   ],
+   "centre_m": [
+    -1.022,
+    10.577
+   ],
+   "t0_m": -30.108,
+   "z_crete_mediane_m": 14.151,
+   "z_pied_median_m": 10.378,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack0116e_Split_0",
+   "uv_m": [
+    26.147,
+    26.113
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0116c"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack1112_Split_0": {
+   "longueur_m": 29.3,
+   "hauteur_mediane_m": 7.16,
+   "hauteur_max_m": 10.6,
+   "front": 0.94,
+   "courbure_1_m": 0.00232,
+   "res_pied_m": 0.16,
+   "pente_pied": -0.0921,
+   "pente_crete": -0.3081,
+   "recul_m": 4.66,
+   "inclinaison_deg": 56.9,
+   "densite_tri_m2": 25.6,
+   "triangles": 7516,
+   "axe": [
+    0.38108,
+    -0.92454
+   ],
+   "face": [
+    -0.92454,
+    -0.38108
+   ],
+   "centre_m": [
+    -178.963,
+    -437.588
+   ],
+   "t0_m": -12.774,
+   "z_crete_mediane_m": -57.135,
+   "z_pied_median_m": -64.694,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1112_Split_0",
+   "uv_m": [
+    3.431,
+    3.433
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1113"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1113a_Split_0": {
+   "longueur_m": 82.7,
+   "hauteur_mediane_m": 6.51,
+   "hauteur_max_m": 9.36,
+   "front": 0.86,
+   "courbure_1_m": -0.01167,
+   "res_pied_m": 1.49,
+   "pente_pied": -0.0811,
+   "pente_crete": -0.088,
+   "recul_m": 5.05,
+   "inclinaison_deg": 52.2,
+   "densite_tri_m2": 23.8,
+   "triangles": 17919,
+   "axe": [
+    -0.94612,
+    -0.32383
+   ],
+   "face": [
+    -0.32383,
+    0.94612
+   ],
+   "centre_m": [
+    0.643,
+    -253.318
+   ],
+   "t0_m": -37.483,
+   "z_crete_mediane_m": -26.583,
+   "z_pied_median_m": -33.512,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1113a_Split_0",
+   "uv_m": [
+    3.419,
+    3.41
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1113"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1113b_Split_0": {
+   "longueur_m": 63.2,
+   "hauteur_mediane_m": 10.73,
+   "hauteur_max_m": 14.44,
+   "front": 0.92,
+   "courbure_1_m": -0.00933,
+   "res_pied_m": 0.67,
+   "pente_pied": -0.2343,
+   "pente_crete": -0.1719,
+   "recul_m": 10.74,
+   "inclinaison_deg": 45.0,
+   "densite_tri_m2": 23.4,
+   "triangles": 23426,
+   "axe": [
+    0.50236,
+    -0.86466
+   ],
+   "face": [
+    -0.86466,
+    -0.50236
+   ],
+   "centre_m": [
+    -164.87,
+    -464.008
+   ],
+   "t0_m": -33.817,
+   "z_crete_mediane_m": -53.167,
+   "z_pied_median_m": -66.474,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1113b_Split_0",
+   "uv_m": [
+    3.349,
+    3.342
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1113"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1213a_Split_0": {
+   "longueur_m": 67.2,
+   "hauteur_mediane_m": 8.2,
+   "hauteur_max_m": 9.41,
+   "front": 0.88,
+   "courbure_1_m": -0.00267,
+   "res_pied_m": 2.27,
+   "pente_pied": -0.0871,
+   "pente_crete": -0.08,
+   "recul_m": 5.95,
+   "inclinaison_deg": 54.1,
+   "densite_tri_m2": 17.7,
+   "triangles": 14565,
+   "axe": [
+    -0.26835,
+    -0.96332
+   ],
+   "face": [
+    -0.96332,
+    0.26835
+   ],
+   "centre_m": [
+    153.39,
+    33.356
+   ],
+   "t0_m": -35.806,
+   "z_crete_mediane_m": 15.525,
+   "z_pied_median_m": 6.96,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213a_Split_0",
+   "uv_m": [
+    6.479,
+    5.588
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1213b_Split_0": {
+   "longueur_m": 34.7,
+   "hauteur_mediane_m": 9.01,
+   "hauteur_max_m": 11.09,
+   "front": 0.94,
+   "courbure_1_m": -0.00544,
+   "res_pied_m": 0.22,
+   "pente_pied": -0.0757,
+   "pente_crete": 0.0197,
+   "recul_m": 7.37,
+   "inclinaison_deg": 50.7,
+   "densite_tri_m2": 17.5,
+   "triangles": 7818,
+   "axe": [
+    0.8857,
+    -0.46425
+   ],
+   "face": [
+    -0.46425,
+    -0.8857
+   ],
+   "centre_m": [
+    161.473,
+    -3.362
+   ],
+   "t0_m": -17.969,
+   "z_crete_mediane_m": 11.578,
+   "z_pied_median_m": 2.359,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213b_Split_0",
+   "uv_m": [
+    3.79,
+    3.797
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1213c_Split_0": {
+   "longueur_m": 104.7,
+   "hauteur_mediane_m": 8.09,
+   "hauteur_max_m": 10.17,
+   "front": 0.91,
+   "courbure_1_m": -0.00562,
+   "res_pied_m": 1.1,
+   "pente_pied": -0.0821,
+   "pente_crete": -0.1051,
+   "recul_m": 6.27,
+   "inclinaison_deg": 52.2,
+   "densite_tri_m2": 14.2,
+   "triangles": 17628,
+   "axe": [
+    -0.82901,
+    -0.55924
+   ],
+   "face": [
+    -0.55924,
+    0.82901
+   ],
+   "centre_m": [
+    128.031,
+    -74.753
+   ],
+   "t0_m": -52.416,
+   "z_crete_mediane_m": 2.738,
+   "z_pied_median_m": -6.185,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213c_Split_0",
+   "uv_m": [
+    5.064,
+    3.816
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1213d_Split_0": {
+   "longueur_m": 72.6,
+   "hauteur_mediane_m": 9.63,
+   "hauteur_max_m": 11.08,
+   "front": 0.9,
+   "courbure_1_m": 0.00257,
+   "res_pied_m": 2.47,
+   "pente_pied": -0.0816,
+   "pente_crete": -0.0404,
+   "recul_m": 8.26,
+   "inclinaison_deg": 49.4,
+   "densite_tri_m2": 13.8,
+   "triangles": 14674,
+   "axe": [
+    0.80663,
+    -0.59106
+   ],
+   "face": [
+    -0.59106,
+    -0.80663
+   ],
+   "centre_m": [
+    114.857,
+    -127.853
+   ],
+   "t0_m": -36.806,
+   "z_crete_mediane_m": -4.629,
+   "z_pied_median_m": -14.475,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213d_Split_0",
+   "uv_m": [
+    3.295,
+    3.299
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1213e_Split_0": {
+   "longueur_m": 127.4,
+   "hauteur_mediane_m": 6.98,
+   "hauteur_max_m": 8.37,
+   "front": 0.87,
+   "courbure_1_m": -0.00679,
+   "res_pied_m": 1.56,
+   "pente_pied": -0.0821,
+   "pente_crete": -0.0858,
+   "recul_m": 6.62,
+   "inclinaison_deg": 46.5,
+   "densite_tri_m2": 14.4,
+   "triangles": 20855,
+   "axe": [
+    0.87461,
+    -0.48482
+   ],
+   "face": [
+    -0.48482,
+    -0.87461
+   ],
+   "centre_m": [
+    88.858,
+    -239.827
+   ],
+   "t0_m": -62.435,
+   "z_crete_mediane_m": -19.083,
+   "z_pied_median_m": -25.908,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213e_Split_0",
+   "uv_m": [
+    3.236,
+    3.228
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1213"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1213f_Split_0": {
+   "longueur_m": 27.0,
+   "hauteur_mediane_m": 7.81,
+   "hauteur_max_m": 9.16,
+   "front": 0.88,
+   "courbure_1_m": -0.05082,
+   "res_pied_m": 0.69,
+   "pente_pied": -0.1639,
+   "pente_crete": -0.2295,
+   "recul_m": 7.48,
+   "inclinaison_deg": 46.2,
+   "densite_tri_m2": 14.7,
+   "triangles": 4507,
+   "axe": [
+    -0.26923,
+    -0.96308
+   ],
+   "face": [
+    -0.96308,
+    0.26923
+   ],
+   "centre_m": [
+    47.502,
+    -185.354
+   ],
+   "t0_m": -13.047,
+   "z_crete_mediane_m": -11.026,
+   "z_pied_median_m": -18.823,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1213f_Split_0",
+   "uv_m": [
+    4.365,
+    4.333
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1213"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1214a_Split_0": {
+   "longueur_m": 30.0,
+   "hauteur_mediane_m": 6.9,
+   "hauteur_max_m": 8.48,
+   "front": 0.94,
+   "courbure_1_m": -0.01873,
+   "res_pied_m": 0.57,
+   "pente_pied": 0.008,
+   "pente_crete": 0.146,
+   "recul_m": 5.09,
+   "inclinaison_deg": 53.6,
+   "densite_tri_m2": 14.0,
+   "triangles": 3529,
+   "axe": [
+    -0.73209,
+    -0.68121
+   ],
+   "face": [
+    -0.68121,
+    0.73209
+   ],
+   "centre_m": [
+    183.308,
+    -46.765
+   ],
+   "t0_m": -16.57,
+   "z_crete_mediane_m": 6.181,
+   "z_pied_median_m": -0.863,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1214a_Split_0",
+   "uv_m": [
+    3.24,
+    3.243
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1214b_Split_0": {
+   "longueur_m": 19.1,
+   "hauteur_mediane_m": 8.05,
+   "hauteur_max_m": 9.99,
+   "front": 0.92,
+   "courbure_1_m": -0.01649,
+   "res_pied_m": 0.83,
+   "pente_pied": -0.4426,
+   "pente_crete": -0.4638,
+   "recul_m": 5.72,
+   "inclinaison_deg": 54.6,
+   "densite_tri_m2": 17.7,
+   "triangles": 3283,
+   "axe": [
+    0.85642,
+    -0.51627
+   ],
+   "face": [
+    -0.51627,
+    -0.85642
+   ],
+   "centre_m": [
+    180.491,
+    -14.664
+   ],
+   "t0_m": -9.52,
+   "z_crete_mediane_m": 10.017,
+   "z_pied_median_m": 0.79,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1214b_Split_0",
+   "uv_m": [
+    3.787,
+    3.791
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1313a_Split_0": {
+   "longueur_m": 166.9,
+   "hauteur_mediane_m": 6.74,
+   "hauteur_max_m": 9.07,
+   "front": 0.86,
+   "courbure_1_m": 0.00555,
+   "res_pied_m": 3.25,
+   "pente_pied": -0.0886,
+   "pente_crete": -0.0819,
+   "recul_m": 5.56,
+   "inclinaison_deg": 50.5,
+   "densite_tri_m2": 18.0,
+   "triangles": 33099,
+   "axe": [
+    0.97165,
+    0.23643
+   ],
+   "face": [
+    0.23643,
+    -0.97165
+   ],
+   "centre_m": [
+    12.809,
+    145.102
+   ],
+   "t0_m": -84.985,
+   "z_crete_mediane_m": 31.602,
+   "z_pied_median_m": 23.738,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1313a_Split_0",
+   "uv_m": [
+    3.013,
+    2.991
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1313"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack1313b_Split_0": {
+   "longueur_m": 57.5,
+   "hauteur_mediane_m": 10.11,
+   "hauteur_max_m": 11.67,
+   "front": 0.85,
+   "courbure_1_m": -0.01462,
+   "res_pied_m": 1.62,
+   "pente_pied": -0.0198,
+   "pente_crete": -0.0577,
+   "recul_m": 7.04,
+   "inclinaison_deg": 55.2,
+   "densite_tri_m2": 17.5,
+   "triangles": 14860,
+   "axe": [
+    0.63782,
+    -0.77018
+   ],
+   "face": [
+    -0.77018,
+    -0.63782
+   ],
+   "centre_m": [
+    124.391,
+    134.975
+   ],
+   "t0_m": -28.789,
+   "z_crete_mediane_m": 23.881,
+   "z_pied_median_m": 13.229,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1313b_Split_0",
+   "uv_m": [
+    4.004,
+    3.037
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1313"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1313c_Split_0": {
+   "longueur_m": 162.7,
+   "hauteur_mediane_m": 9.23,
+   "hauteur_max_m": 13.02,
+   "front": 0.91,
+   "courbure_1_m": -0.00388,
+   "res_pied_m": 2.03,
+   "pente_pied": -0.0865,
+   "pente_crete": -0.0959,
+   "recul_m": 7.05,
+   "inclinaison_deg": 52.7,
+   "densite_tri_m2": 11.3,
+   "triangles": 23944,
+   "axe": [
+    -0.65042,
+    -0.75958
+   ],
+   "face": [
+    -0.75958,
+    0.65042
+   ],
+   "centre_m": [
+    97.606,
+    36.243
+   ],
+   "t0_m": -82.869,
+   "z_crete_mediane_m": 13.58,
+   "z_pied_median_m": 4.501,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1313c_Split_0",
+   "uv_m": [
+    4.361,
+    3.96
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1313"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack1313d_Split_0": {
+   "longueur_m": 109.2,
+   "hauteur_mediane_m": 9.68,
+   "hauteur_max_m": 11.11,
+   "front": 0.88,
+   "courbure_1_m": -0.00347,
+   "res_pied_m": 1.76,
+   "pente_pied": -0.0816,
+   "pente_crete": -0.0983,
+   "recul_m": 9.11,
+   "inclinaison_deg": 46.8,
+   "densite_tri_m2": 11.6,
+   "triangles": 18997,
+   "axe": [
+    0.6088,
+    -0.79332
+   ],
+   "face": [
+    -0.79332,
+    -0.6088
+   ],
+   "centre_m": [
+    75.956,
+    -72.336
+   ],
+   "t0_m": -52.511,
+   "z_crete_mediane_m": 1.766,
+   "z_pied_median_m": -7.801,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1313d_Split_0",
+   "uv_m": [
+    3.599,
+    2.515
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1313"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1313e_Split_0": {
+   "longueur_m": 75.4,
+   "hauteur_mediane_m": 8.05,
+   "hauteur_max_m": 9.63,
+   "front": 0.92,
+   "courbure_1_m": 0.00396,
+   "res_pied_m": 1.56,
+   "pente_pied": -0.0828,
+   "pente_crete": -0.0763,
+   "recul_m": 6.73,
+   "inclinaison_deg": 50.1,
+   "densite_tri_m2": 14.0,
+   "triangles": 12390,
+   "axe": [
+    -0.75426,
+    -0.65657
+   ],
+   "face": [
+    -0.65657,
+    0.75426
+   ],
+   "centre_m": [
+    80.423,
+    -153.996
+   ],
+   "t0_m": -38.247,
+   "z_crete_mediane_m": -6.535,
+   "z_pied_median_m": -14.739,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1313e_Split_0",
+   "uv_m": [
+    6.667,
+    5.867
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1313"
+   ],
+   "retenue": true
+  },
+  "SM_BolleneRockfaceTrack1413a_Split_0": {
+   "longueur_m": 40.3,
+   "hauteur_mediane_m": 6.99,
+   "hauteur_max_m": 12.97,
+   "front": 0.34,
+   "courbure_1_m": -0.02091,
+   "res_pied_m": 1.93,
+   "pente_pied": -0.0567,
+   "pente_crete": -0.077,
+   "recul_m": 5.2,
+   "inclinaison_deg": 53.3,
+   "densite_tri_m2": 44.7,
+   "triangles": 32802,
+   "axe": [
+    0.10719,
+    -0.99424
+   ],
+   "face": [
+    -0.99424,
+    -0.10719
+   ],
+   "centre_m": [
+    -32.156,
+    -55.17
+   ],
+   "t0_m": -20.489,
+   "z_crete_mediane_m": -0.304,
+   "z_pied_median_m": -7.267,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1413a_Split_0",
+   "uv_m": [
+    3.671,
+    3.672
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1413"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack1413b_Split_0": {
+   "longueur_m": 60.1,
+   "hauteur_mediane_m": 6.97,
+   "hauteur_max_m": 8.46,
+   "front": 0.79,
+   "courbure_1_m": -0.00812,
+   "res_pied_m": 2.49,
+   "pente_pied": -0.0818,
+   "pente_crete": -0.0399,
+   "recul_m": 5.69,
+   "inclinaison_deg": 50.8,
+   "densite_tri_m2": 34.9,
+   "triangles": 23327,
+   "axe": [
+    0.99398,
+    -0.10957
+   ],
+   "face": [
+    -0.10957,
+    -0.99398
+   ],
+   "centre_m": [
+    -73.779,
+    27.191
+   ],
+   "t0_m": -26.464,
+   "z_crete_mediane_m": 6.849,
+   "z_pied_median_m": 0.769,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1413b_Split_0",
+   "uv_m": [
+    3.253,
+    3.247
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1413"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack1413c_Split_0": {
+   "longueur_m": 31.7,
+   "hauteur_mediane_m": 6.36,
+   "hauteur_max_m": 9.23,
+   "front": 0.67,
+   "courbure_1_m": -0.07657,
+   "res_pied_m": 2.18,
+   "pente_pied": -0.0813,
+   "pente_crete": -0.0677,
+   "recul_m": 6.85,
+   "inclinaison_deg": 42.9,
+   "densite_tri_m2": 44.3,
+   "triangles": 17358,
+   "axe": [
+    0.43581,
+    -0.90004
+   ],
+   "face": [
+    -0.90004,
+    -0.43581
+   ],
+   "centre_m": [
+    -27.056,
+    -4.504
+   ],
+   "t0_m": -15.811,
+   "z_crete_mediane_m": 2.593,
+   "z_pied_median_m": -4.067,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1413c_Split_0",
+   "uv_m": [
+    3.881,
+    3.88
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack1413d_Split_0": {
+   "longueur_m": 101.2,
+   "hauteur_mediane_m": 8.53,
+   "hauteur_max_m": 12.14,
+   "front": 0.87,
+   "courbure_1_m": 0.00728,
+   "res_pied_m": 4.0,
+   "pente_pied": -0.0966,
+   "pente_crete": -0.1351,
+   "recul_m": 6.17,
+   "inclinaison_deg": 54.1,
+   "densite_tri_m2": 45.2,
+   "triangles": 54787,
+   "axe": [
+    -0.57071,
+    -0.82115
+   ],
+   "face": [
+    -0.82115,
+    0.57071
+   ],
+   "centre_m": [
+    -29.653,
+    -124.751
+   ],
+   "t0_m": -46.145,
+   "z_crete_mediane_m": -6.052,
+   "z_pied_median_m": -14.522,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_BolleneRockfaceTrack1413d_Split_0",
+   "uv_m": [
+    3.125,
+    3.128
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0314a_Split_0": {
+   "longueur_m": 100.8,
+   "hauteur_mediane_m": 4.57,
+   "hauteur_max_m": 6.35,
+   "front": 0.9,
+   "courbure_1_m": 0.0095,
+   "res_pied_m": 0.44,
+   "pente_pied": -0.0761,
+   "pente_crete": -0.0588,
+   "recul_m": 2.7,
+   "inclinaison_deg": 59.4,
+   "densite_tri_m2": 25.9,
+   "triangles": 17311,
+   "axe": [
+    0.91936,
+    0.39342
+   ],
+   "face": [
+    0.39342,
+    -0.91936
+   ],
+   "centre_m": [
+    -59.767,
+    -74.104
+   ],
+   "t0_m": -53.355,
+   "z_crete_mediane_m": -14.479,
+   "z_pied_median_m": -19.091,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0314a_Split_0",
+   "uv_m": [
+    4.036,
+    4.012
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0314b_Split_0": {
+   "longueur_m": 93.6,
+   "hauteur_mediane_m": 6.23,
+   "hauteur_max_m": 7.74,
+   "front": 0.65,
+   "courbure_1_m": -0.03641,
+   "res_pied_m": 3.5,
+   "pente_pied": -0.1095,
+   "pente_crete": -0.1151,
+   "recul_m": 3.29,
+   "inclinaison_deg": 62.1,
+   "densite_tri_m2": 26.1,
+   "triangles": 28709,
+   "axe": [
+    -0.47501,
+    -0.87998
+   ],
+   "face": [
+    -0.87998,
+    0.47501
+   ],
+   "centre_m": [
+    -113.632,
+    12.736
+   ],
+   "t0_m": -50.589,
+   "z_crete_mediane_m": 8.134,
+   "z_pied_median_m": 1.314,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0314b_Split_0",
+   "uv_m": [
+    3.937,
+    3.953
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0314c_Split_0": {
+   "longueur_m": 72.8,
+   "hauteur_mediane_m": 9.11,
+   "hauteur_max_m": 12.63,
+   "front": 0.9,
+   "courbure_1_m": -0.00445,
+   "res_pied_m": 0.62,
+   "pente_pied": -0.0801,
+   "pente_crete": -0.0262,
+   "recul_m": 4.44,
+   "inclinaison_deg": 64.0,
+   "densite_tri_m2": 24.6,
+   "triangles": 23250,
+   "axe": [
+    -0.36388,
+    -0.93145
+   ],
+   "face": [
+    -0.93145,
+    0.36388
+   ],
+   "centre_m": [
+    4.977,
+    133.92
+   ],
+   "t0_m": -38.81,
+   "z_crete_mediane_m": 26.189,
+   "z_pied_median_m": 16.456,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0314c_Split_0",
+   "uv_m": [
+    4.016,
+    4.025
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0314d_Split_0": {
+   "longueur_m": 5.7,
+   "hauteur_mediane_m": 4.13,
+   "hauteur_max_m": 5.11,
+   "front": 0.93,
+   "courbure_1_m": -0.34971,
+   "res_pied_m": 0.05,
+   "pente_pied": 0.5012,
+   "pente_crete": -0.2713,
+   "recul_m": 4.29,
+   "inclinaison_deg": 43.9,
+   "densite_tri_m2": 28.8,
+   "triangles": 794,
+   "axe": [
+    -0.20765,
+    -0.9782
+   ],
+   "face": [
+    -0.9782,
+    0.20765
+   ],
+   "centre_m": [
+    26.91,
+    173.098
+   ],
+   "t0_m": -2.365,
+   "z_crete_mediane_m": 24.217,
+   "z_pied_median_m": 20.086,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0314d_Split_0",
+   "uv_m": [
+    4.036,
+    3.969
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0314h_Split_0": {
+   "longueur_m": 26.0,
+   "hauteur_mediane_m": 9.62,
+   "hauteur_max_m": 15.72,
+   "front": 0.75,
+   "courbure_1_m": -0.04047,
+   "res_pied_m": 0.18,
+   "pente_pied": 0.0212,
+   "pente_crete": -0.1412,
+   "recul_m": 9.87,
+   "inclinaison_deg": 44.3,
+   "densite_tri_m2": 23.8,
+   "triangles": 9658,
+   "axe": [
+    -0.28707,
+    -0.95791
+   ],
+   "face": [
+    -0.95791,
+    0.28707
+   ],
+   "centre_m": [
+    -19.794,
+    118.039
+   ],
+   "t0_m": -12.049,
+   "z_crete_mediane_m": 13.3,
+   "z_pied_median_m": 3.343,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0314h_Split_0",
+   "uv_m": [
+    3.962,
+    3.967
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0314i_Split_0": {
+   "longueur_m": 77.0,
+   "hauteur_mediane_m": 6.46,
+   "hauteur_max_m": 9.53,
+   "front": 0.59,
+   "courbure_1_m": -0.01587,
+   "res_pied_m": 4.83,
+   "pente_pied": -0.121,
+   "pente_crete": -0.1134,
+   "recul_m": 4.27,
+   "inclinaison_deg": 56.6,
+   "densite_tri_m2": 24.3,
+   "triangles": 21378,
+   "axe": [
+    0.14003,
+    -0.99015
+   ],
+   "face": [
+    -0.99015,
+    -0.14003
+   ],
+   "centre_m": [
+    -120.733,
+    -80.819
+   ],
+   "t0_m": -42.378,
+   "z_crete_mediane_m": -1.011,
+   "z_pied_median_m": -7.366,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0314i_Split_0",
+   "uv_m": [
+    4.055,
+    4.02
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0314l_Split_0": {
+   "longueur_m": 81.1,
+   "hauteur_mediane_m": 10.87,
+   "hauteur_max_m": 15.29,
+   "front": 0.91,
+   "courbure_1_m": 0.00483,
+   "res_pied_m": 0.97,
+   "pente_pied": -0.0834,
+   "pente_crete": -0.0942,
+   "recul_m": 6.73,
+   "inclinaison_deg": 58.2,
+   "densite_tri_m2": 23.3,
+   "triangles": 28362,
+   "axe": [
+    -0.70111,
+    -0.71305
+   ],
+   "face": [
+    -0.71305,
+    0.70111
+   ],
+   "centre_m": [
+    -33.727,
+    68.159
+   ],
+   "t0_m": -40.033,
+   "z_crete_mediane_m": 20.612,
+   "z_pied_median_m": 9.764,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0314l_Split_0",
+   "uv_m": [
+    4.082,
+    4.017
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0414a_Split_0": {
+   "longueur_m": 50.0,
+   "hauteur_mediane_m": 4.83,
+   "hauteur_max_m": 7.39,
+   "front": 0.92,
+   "courbure_1_m": -0.00237,
+   "res_pied_m": 0.22,
+   "pente_pied": -0.0847,
+   "pente_crete": -0.0338,
+   "recul_m": 3.15,
+   "inclinaison_deg": 56.9,
+   "densite_tri_m2": 25.6,
+   "triangles": 9312,
+   "axe": [
+    -0.42985,
+    -0.9029
+   ],
+   "face": [
+    -0.9029,
+    0.42985
+   ],
+   "centre_m": [
+    36.733,
+    195.284
+   ],
+   "t0_m": -26.267,
+   "z_crete_mediane_m": 27.178,
+   "z_pied_median_m": 21.642,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0414a_Split_0",
+   "uv_m": [
+    4.057,
+    4.019
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0414b_Split_0": {
+   "longueur_m": 51.2,
+   "hauteur_mediane_m": 8.71,
+   "hauteur_max_m": 10.79,
+   "front": 0.77,
+   "courbure_1_m": -0.02295,
+   "res_pied_m": 1.47,
+   "pente_pied": -0.0929,
+   "pente_crete": -0.0845,
+   "recul_m": 8.6,
+   "inclinaison_deg": 45.4,
+   "densite_tri_m2": 20.8,
+   "triangles": 18932,
+   "axe": [
+    -0.42294,
+    -0.90616
+   ],
+   "face": [
+    -0.90616,
+    0.42294
+   ],
+   "centre_m": [
+    61.87,
+    247.096
+   ],
+   "t0_m": -26.165,
+   "z_crete_mediane_m": 35.945,
+   "z_pied_median_m": 26.889,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0414b_Split_0",
+   "uv_m": [
+    4.044,
+    4.024
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0414c_Split_0": {
+   "longueur_m": 67.7,
+   "hauteur_mediane_m": 8.94,
+   "hauteur_max_m": 13.2,
+   "front": 0.65,
+   "courbure_1_m": -0.04607,
+   "res_pied_m": 2.26,
+   "pente_pied": -0.102,
+   "pente_crete": -0.1162,
+   "recul_m": 8.01,
+   "inclinaison_deg": 48.1,
+   "densite_tri_m2": 22.3,
+   "triangles": 28469,
+   "axe": [
+    0.12,
+    -0.99277
+   ],
+   "face": [
+    -0.99277,
+    -0.12
+   ],
+   "centre_m": [
+    66.396,
+    309.362
+   ],
+   "t0_m": -31.909,
+   "z_crete_mediane_m": 40.79,
+   "z_pied_median_m": 32.144,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0414c_Split_0",
+   "uv_m": [
+    4.056,
+    3.998
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0414d_Split_0": {
+   "longueur_m": 104.4,
+   "hauteur_mediane_m": 7.37,
+   "hauteur_max_m": 10.25,
+   "front": 0.74,
+   "courbure_1_m": -0.02399,
+   "res_pied_m": 3.46,
+   "pente_pied": -0.0863,
+   "pente_crete": -0.1207,
+   "recul_m": 6.36,
+   "inclinaison_deg": 49.2,
+   "densite_tri_m2": 23.1,
+   "triangles": 32130,
+   "axe": [
+    -0.06092,
+    -0.99814
+   ],
+   "face": [
+    -0.99814,
+    0.06092
+   ],
+   "centre_m": [
+    70.951,
+    402.052
+   ],
+   "t0_m": -49.865,
+   "z_crete_mediane_m": 50.994,
+   "z_pied_median_m": 41.36,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0414d_Split_0",
+   "uv_m": [
+    4.1,
+    4.006
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0414e_Split_0": {
+   "longueur_m": 69.2,
+   "hauteur_mediane_m": 11.73,
+   "hauteur_max_m": 12.74,
+   "front": 0.93,
+   "courbure_1_m": -0.00657,
+   "res_pied_m": 0.97,
+   "pente_pied": -0.1216,
+   "pente_crete": -0.1011,
+   "recul_m": 7.03,
+   "inclinaison_deg": 59.0,
+   "densite_tri_m2": 22.8,
+   "triangles": 24502,
+   "axe": [
+    -0.53042,
+    -0.84774
+   ],
+   "face": [
+    -0.84774,
+    0.53042
+   ],
+   "centre_m": [
+    110.997,
+    477.005
+   ],
+   "t0_m": -35.594,
+   "z_crete_mediane_m": 61.205,
+   "z_pied_median_m": 49.595,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0414e_Split_0",
+   "uv_m": [
+    2.592,
+    2.497
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_MonBolRockfaceTrack0314"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0414f_Split_0": {
+   "longueur_m": 53.2,
+   "hauteur_mediane_m": 9.35,
+   "hauteur_max_m": 15.11,
+   "front": 0.86,
+   "courbure_1_m": 0.00239,
+   "res_pied_m": 1.4,
+   "pente_pied": 0.0557,
+   "pente_crete": 0.0116,
+   "recul_m": 5.42,
+   "inclinaison_deg": 59.9,
+   "densite_tri_m2": 4.6,
+   "triangles": 4423,
+   "axe": [
+    0.86875,
+    -0.49524
+   ],
+   "face": [
+    -0.49524,
+    -0.86875
+   ],
+   "centre_m": [
+    -225.561,
+    -532.992
+   ],
+   "t0_m": -24.662,
+   "z_crete_mediane_m": -125.473,
+   "z_pied_median_m": -135.541,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0414f_Split_0",
+   "uv_m": [
+    4.028,
+    4.043
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0514b_Split_0": {
+   "longueur_m": 215.4,
+   "hauteur_mediane_m": 10.19,
+   "hauteur_max_m": 24.2,
+   "front": 0.91,
+   "courbure_1_m": 0.00108,
+   "res_pied_m": 3.4,
+   "pente_pied": -0.0833,
+   "pente_crete": -0.1209,
+   "recul_m": 8.5,
+   "inclinaison_deg": 50.1,
+   "densite_tri_m2": 6.1,
+   "triangles": 23448,
+   "axe": [
+    -0.4759,
+    -0.8795
+   ],
+   "face": [
+    -0.8795,
+    0.4759
+   ],
+   "centre_m": [
+    -219.05,
+    -365.606
+   ],
+   "t0_m": -107.441,
+   "z_crete_mediane_m": -107.534,
+   "z_pied_median_m": -118.518,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0514b_Split_0",
+   "uv_m": [
+    4.1,
+    4.108
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0514d_Split_0": {
+   "longueur_m": 48.0,
+   "hauteur_mediane_m": 18.6,
+   "hauteur_max_m": 26.41,
+   "front": 0.83,
+   "courbure_1_m": -0.02597,
+   "res_pied_m": 1.11,
+   "pente_pied": -0.1105,
+   "pente_crete": -0.5362,
+   "recul_m": 29.53,
+   "inclinaison_deg": 32.2,
+   "densite_tri_m2": 3.7,
+   "triangles": 7401,
+   "axe": [
+    0.04231,
+    -0.9991
+   ],
+   "face": [
+    -0.9991,
+    -0.04231
+   ],
+   "centre_m": [
+    -201.434,
+    -196.915
+   ],
+   "t0_m": -21.757,
+   "z_crete_mediane_m": -81.878,
+   "z_pied_median_m": -100.479,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0514d_Split_0",
+   "uv_m": [
+    2.995,
+    3.0
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0515a_Split_0": {
+   "longueur_m": 77.8,
+   "hauteur_mediane_m": 10.32,
+   "hauteur_max_m": 17.61,
+   "front": 0.95,
+   "courbure_1_m": -0.03491,
+   "res_pied_m": 2.0,
+   "pente_pied": 0.1165,
+   "pente_crete": 0.1175,
+   "recul_m": 20.06,
+   "inclinaison_deg": 27.2,
+   "densite_tri_m2": 1.7,
+   "triangles": 3373,
+   "axe": [
+    -0.81612,
+    -0.57788
+   ],
+   "face": [
+    -0.57788,
+    0.81612
+   ],
+   "centre_m": [
+    -145.615,
+    -276.685
+   ],
+   "t0_m": -39.453,
+   "z_crete_mediane_m": -94.312,
+   "z_pied_median_m": -105.006,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0515a_Split_0",
+   "uv_m": [
+    4.049,
+    4.049
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0515b_Split_0": {
+   "longueur_m": 73.9,
+   "hauteur_mediane_m": 20.77,
+   "hauteur_max_m": 29.59,
+   "front": 0.89,
+   "courbure_1_m": -0.02277,
+   "res_pied_m": 7.88,
+   "pente_pied": 0.0789,
+   "pente_crete": -0.1176,
+   "recul_m": 30.94,
+   "inclinaison_deg": 33.9,
+   "densite_tri_m2": 2.8,
+   "triangles": 8412,
+   "axe": [
+    0.99391,
+    -0.11022
+   ],
+   "face": [
+    -0.11022,
+    -0.99391
+   ],
+   "centre_m": [
+    -132.924,
+    -231.759
+   ],
+   "t0_m": -33.411,
+   "z_crete_mediane_m": -84.201,
+   "z_pied_median_m": -104.777,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0515b_Split_0",
+   "uv_m": [
+    3.058,
+    3.067
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0614a_Split_0": {
+   "longueur_m": 122.9,
+   "hauteur_mediane_m": 14.45,
+   "hauteur_max_m": 26.07,
+   "front": 0.92,
+   "courbure_1_m": 0.00128,
+   "res_pied_m": 0.93,
+   "pente_pied": -0.1023,
+   "pente_crete": 0.0132,
+   "recul_m": 12.62,
+   "inclinaison_deg": 48.9,
+   "densite_tri_m2": 3.9,
+   "triangles": 14304,
+   "axe": [
+    -0.12544,
+    -0.9921
+   ],
+   "face": [
+    -0.9921,
+    0.12544
+   ],
+   "centre_m": [
+    -178.613,
+    -122.807
+   ],
+   "t0_m": -68.618,
+   "z_crete_mediane_m": -77.946,
+   "z_pied_median_m": -92.187,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0614a_Split_0",
+   "uv_m": [
+    2.868,
+    2.866
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0614b_Split_0": {
+   "longueur_m": 92.3,
+   "hauteur_mediane_m": 20.12,
+   "hauteur_max_m": 26.12,
+   "front": 0.79,
+   "courbure_1_m": -0.01111,
+   "res_pied_m": 2.04,
+   "pente_pied": -0.1,
+   "pente_crete": -0.0283,
+   "recul_m": 16.94,
+   "inclinaison_deg": 49.9,
+   "densite_tri_m2": 6.8,
+   "triangles": 24917,
+   "axe": [
+    0.19337,
+    -0.98113
+   ],
+   "face": [
+    -0.98113,
+    -0.19337
+   ],
+   "centre_m": [
+    -182.507,
+    -16.328
+   ],
+   "t0_m": -47.724,
+   "z_crete_mediane_m": -62.136,
+   "z_pied_median_m": -82.921,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0614b_Split_0",
+   "uv_m": [
+    3.897,
+    3.899
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0614c_Split_0": {
+   "longueur_m": 95.4,
+   "hauteur_mediane_m": 8.17,
+   "hauteur_max_m": 12.64,
+   "front": 0.86,
+   "courbure_1_m": -0.00709,
+   "res_pied_m": 1.31,
+   "pente_pied": -0.0501,
+   "pente_crete": 0.0479,
+   "recul_m": 4.94,
+   "inclinaison_deg": 58.8,
+   "densite_tri_m2": 8.7,
+   "triangles": 10683,
+   "axe": [
+    0.86586,
+    -0.50028
+   ],
+   "face": [
+    -0.50028,
+    -0.86586
+   ],
+   "centre_m": [
+    -216.849,
+    56.912
+   ],
+   "t0_m": -51.651,
+   "z_crete_mediane_m": -67.723,
+   "z_pied_median_m": -75.64,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0614c_Split_0",
+   "uv_m": [
+    3.703,
+    3.717
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0614d_Split_0": {
+   "longueur_m": 104.8,
+   "hauteur_mediane_m": 20.77,
+   "hauteur_max_m": 25.88,
+   "front": 0.7,
+   "courbure_1_m": -0.01434,
+   "res_pied_m": 2.84,
+   "pente_pied": 0.0904,
+   "pente_crete": 0.162,
+   "recul_m": 23.93,
+   "inclinaison_deg": 40.9,
+   "densite_tri_m2": 6.2,
+   "triangles": 24327,
+   "axe": [
+    0.64734,
+    -0.7622
+   ],
+   "face": [
+    -0.7622,
+    -0.64734
+   ],
+   "centre_m": [
+    -207.665,
+    74.767
+   ],
+   "t0_m": -52.825,
+   "z_crete_mediane_m": -45.823,
+   "z_pied_median_m": -66.456,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0614d_Split_0",
+   "uv_m": [
+    3.994,
+    3.99
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0614e_Split_0": {
+   "longueur_m": 42.0,
+   "hauteur_mediane_m": 8.62,
+   "hauteur_max_m": 12.29,
+   "front": 0.84,
+   "courbure_1_m": -0.03016,
+   "res_pied_m": 0.51,
+   "pente_pied": 0.0836,
+   "pente_crete": 0.256,
+   "recul_m": 3.68,
+   "inclinaison_deg": 66.9,
+   "densite_tri_m2": 12.6,
+   "triangles": 6405,
+   "axe": [
+    -0.04455,
+    -0.99901
+   ],
+   "face": [
+    -0.99901,
+    0.04455
+   ],
+   "centre_m": [
+    -165.436,
+    -8.692
+   ],
+   "t0_m": -23.703,
+   "z_crete_mediane_m": -49.192,
+   "z_pied_median_m": -58.083,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0614e_Split_0",
+   "uv_m": [
+    4.025,
+    4.013
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0615a_Split_0": {
+   "longueur_m": 76.3,
+   "hauteur_mediane_m": 7.18,
+   "hauteur_max_m": 10.18,
+   "front": 0.89,
+   "courbure_1_m": -0.00775,
+   "res_pied_m": 1.82,
+   "pente_pied": 0.0927,
+   "pente_crete": 0.0724,
+   "recul_m": 5.72,
+   "inclinaison_deg": 51.5,
+   "densite_tri_m2": 15.0,
+   "triangles": 12644,
+   "axe": [
+    0.34615,
+    -0.93818
+   ],
+   "face": [
+    -0.93818,
+    -0.34615
+   ],
+   "centre_m": [
+    -61.374,
+    83.8
+   ],
+   "t0_m": -36.054,
+   "z_crete_mediane_m": 2.565,
+   "z_pied_median_m": -5.348,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0615a_Split_0",
+   "uv_m": [
+    3.647,
+    3.651
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0615b_Split_0": {
+   "longueur_m": 195.7,
+   "hauteur_mediane_m": 13.12,
+   "hauteur_max_m": 20.45,
+   "front": 0.8,
+   "courbure_1_m": 0.00034,
+   "res_pied_m": 7.52,
+   "pente_pied": -0.0898,
+   "pente_crete": -0.091,
+   "recul_m": 14.43,
+   "inclinaison_deg": 42.3,
+   "densite_tri_m2": 6.3,
+   "triangles": 29438,
+   "axe": [
+    0.08034,
+    -0.99677
+   ],
+   "face": [
+    -0.99677,
+    -0.08034
+   ],
+   "centre_m": [
+    -97.429,
+    -68.176
+   ],
+   "t0_m": -94.168,
+   "z_crete_mediane_m": -17.437,
+   "z_pied_median_m": -32.232,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0615b_Split_0",
+   "uv_m": [
+    2.96,
+    2.947
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0615c_Split_0": {
+   "longueur_m": 36.8,
+   "hauteur_mediane_m": 3.79,
+   "hauteur_max_m": 5.11,
+   "front": 0.56,
+   "courbure_1_m": -0.0212,
+   "res_pied_m": 0.45,
+   "pente_pied": -0.0089,
+   "pente_crete": 0.0172,
+   "recul_m": 5.8,
+   "inclinaison_deg": 33.1,
+   "densite_tri_m2": 12.0,
+   "triangles": 4388,
+   "axe": [
+    0.38721,
+    -0.92199
+   ],
+   "face": [
+    -0.92199,
+    -0.38721
+   ],
+   "centre_m": [
+    -113.374,
+    -156.154
+   ],
+   "t0_m": -22.535,
+   "z_crete_mediane_m": -39.777,
+   "z_pied_median_m": -43.254,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0615c_Split_0",
+   "uv_m": [
+    2.343,
+    2.341
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0615d_Split_0": {
+   "longueur_m": 107.2,
+   "hauteur_mediane_m": 14.64,
+   "hauteur_max_m": 25.46,
+   "front": 0.69,
+   "courbure_1_m": -0.01661,
+   "res_pied_m": 3.21,
+   "pente_pied": 0.074,
+   "pente_crete": -0.0225,
+   "recul_m": 23.06,
+   "inclinaison_deg": 32.4,
+   "densite_tri_m2": 6.9,
+   "triangles": 24398,
+   "axe": [
+    0.10429,
+    -0.99455
+   ],
+   "face": [
+    -0.99455,
+    -0.10429
+   ],
+   "centre_m": [
+    -144.429,
+    -11.002
+   ],
+   "t0_m": -50.313,
+   "z_crete_mediane_m": -41.031,
+   "z_pied_median_m": -53.244,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0615d_Split_0",
+   "uv_m": [
+    3.656,
+    3.645
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0615e_Split_0": {
+   "longueur_m": 18.7,
+   "hauteur_mediane_m": 12.83,
+   "hauteur_max_m": 23.18,
+   "front": 0.96,
+   "courbure_1_m": -0.33224,
+   "res_pied_m": 1.63,
+   "pente_pied": -0.8531,
+   "pente_crete": -0.452,
+   "recul_m": 10.65,
+   "inclinaison_deg": 50.3,
+   "densite_tri_m2": 4.3,
+   "triangles": 1303,
+   "axe": [
+    0.90021,
+    -0.43546
+   ],
+   "face": [
+    -0.43546,
+    -0.90021
+   ],
+   "centre_m": [
+    -157.522,
+    56.803
+   ],
+   "t0_m": -10.472,
+   "z_crete_mediane_m": -36.46,
+   "z_pied_median_m": -51.09,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0615e_Split_0",
+   "uv_m": [
+    3.606,
+    3.616
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0615f_Split_0": {
+   "longueur_m": 57.4,
+   "hauteur_mediane_m": 6.5,
+   "hauteur_max_m": 8.67,
+   "front": 0.86,
+   "courbure_1_m": -0.00587,
+   "res_pied_m": 1.52,
+   "pente_pied": -0.0948,
+   "pente_crete": -0.0711,
+   "recul_m": 6.54,
+   "inclinaison_deg": 44.8,
+   "densite_tri_m2": 10.6,
+   "triangles": 6581,
+   "axe": [
+    0.45529,
+    -0.89034
+   ],
+   "face": [
+    -0.89034,
+    -0.45529
+   ],
+   "centre_m": [
+    -45.413,
+    -271.285
+   ],
+   "t0_m": -30.504,
+   "z_crete_mediane_m": -35.586,
+   "z_pied_median_m": -43.378,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0615f_Split_0",
+   "uv_m": [
+    1.851,
+    1.852
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0615g_Split_0": {
+   "longueur_m": 119.4,
+   "hauteur_mediane_m": 8.83,
+   "hauteur_max_m": 14.75,
+   "front": 0.87,
+   "courbure_1_m": -0.0117,
+   "res_pied_m": 2.19,
+   "pente_pied": -0.1086,
+   "pente_crete": -0.1366,
+   "recul_m": 7.13,
+   "inclinaison_deg": 51.1,
+   "densite_tri_m2": 10.4,
+   "triangles": 16821,
+   "axe": [
+    -0.76511,
+    -0.6439
+   ],
+   "face": [
+    -0.6439,
+    0.76511
+   ],
+   "centre_m": [
+    -11.459,
+    -197.895
+   ],
+   "t0_m": -56.979,
+   "z_crete_mediane_m": -27.473,
+   "z_pied_median_m": -36.94,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0615g_Split_0",
+   "uv_m": [
+    1.954,
+    1.952
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0615h_Split_0": {
+   "longueur_m": 57.8,
+   "hauteur_mediane_m": 16.73,
+   "hauteur_max_m": 28.19,
+   "front": 0.87,
+   "courbure_1_m": 0.00391,
+   "res_pied_m": 1.25,
+   "pente_pied": -0.0705,
+   "pente_crete": 0.0943,
+   "recul_m": 22.6,
+   "inclinaison_deg": 36.5,
+   "densite_tri_m2": 4.1,
+   "triangles": 8369,
+   "axe": [
+    0.9619,
+    -0.27339
+   ],
+   "face": [
+    -0.27339,
+    -0.9619
+   ],
+   "centre_m": [
+    -185.616,
+    -226.68
+   ],
+   "t0_m": -29.454,
+   "z_crete_mediane_m": -88.044,
+   "z_pied_median_m": -105.023,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0615h_Split_0",
+   "uv_m": [
+    3.097,
+    3.089
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0615l_Split_0": {
+   "longueur_m": 16.5,
+   "hauteur_mediane_m": 3.57,
+   "hauteur_max_m": 4.43,
+   "front": 0.47,
+   "courbure_1_m": -0.20241,
+   "res_pied_m": 0.45,
+   "pente_pied": -0.0357,
+   "pente_crete": 0.0312,
+   "recul_m": 5.26,
+   "inclinaison_deg": 34.1,
+   "densite_tri_m2": 11.8,
+   "triangles": 1719,
+   "axe": [
+    -0.07748,
+    -0.99699
+   ],
+   "face": [
+    -0.99699,
+    0.07748
+   ],
+   "centre_m": [
+    -204.366,
+    7.578
+   ],
+   "t0_m": -8.484,
+   "z_crete_mediane_m": -80.632,
+   "z_pied_median_m": -83.936,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0615l_Split_0",
+   "uv_m": [
+    3.723,
+    3.725
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0615o_Split_0": {
+   "longueur_m": 168.9,
+   "hauteur_mediane_m": 10.5,
+   "hauteur_max_m": 22.87,
+   "front": 0.88,
+   "courbure_1_m": -0.00604,
+   "res_pied_m": 5.2,
+   "pente_pied": -0.1774,
+   "pente_crete": -0.2168,
+   "recul_m": 14.4,
+   "inclinaison_deg": 36.1,
+   "densite_tri_m2": 2.0,
+   "triangles": 6863,
+   "axe": [
+    -0.23609,
+    -0.97173
+   ],
+   "face": [
+    -0.97173,
+    0.23609
+   ],
+   "centre_m": [
+    -225.098,
+    -428.177
+   ],
+   "t0_m": -83.56,
+   "z_crete_mediane_m": -104.114,
+   "z_pied_median_m": -113.9,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0615o_Split_0",
+   "uv_m": [
+    4.038,
+    4.036
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0714a_Split_0": {
+   "longueur_m": 56.1,
+   "hauteur_mediane_m": 8.64,
+   "hauteur_max_m": 11.96,
+   "front": 0.9,
+   "courbure_1_m": -0.00485,
+   "res_pied_m": 0.81,
+   "pente_pied": -0.0645,
+   "pente_crete": 0.123,
+   "recul_m": 7.99,
+   "inclinaison_deg": 47.3,
+   "densite_tri_m2": 10.3,
+   "triangles": 7746,
+   "axe": [
+    0.99838,
+    -0.05696
+   ],
+   "face": [
+    -0.05696,
+    -0.99838
+   ],
+   "centre_m": [
+    -198.727,
+    -36.085
+   ],
+   "t0_m": -32.152,
+   "z_crete_mediane_m": 20.721,
+   "z_pied_median_m": 12.078,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0714a_Split_0",
+   "uv_m": [
+    3.946,
+    3.941
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0715a_Split_0": {
+   "longueur_m": 145.2,
+   "hauteur_mediane_m": 8.44,
+   "hauteur_max_m": 13.04,
+   "front": 0.9,
+   "courbure_1_m": -0.00411,
+   "res_pied_m": 0.62,
+   "pente_pied": -0.0747,
+   "pente_crete": -0.1061,
+   "recul_m": 6.75,
+   "inclinaison_deg": 51.3,
+   "densite_tri_m2": 10.4,
+   "triangles": 21544,
+   "axe": [
+    0.97189,
+    0.23542
+   ],
+   "face": [
+    0.23542,
+    -0.97189
+   ],
+   "centre_m": [
+    -106.435,
+    -32.84
+   ],
+   "t0_m": -68.67,
+   "z_crete_mediane_m": 11.799,
+   "z_pied_median_m": 4.601,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0715a_Split_0",
+   "uv_m": [
+    3.923,
+    3.931
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0715b_Split_0": {
+   "longueur_m": 36.9,
+   "hauteur_mediane_m": 7.87,
+   "hauteur_max_m": 12.72,
+   "front": 0.88,
+   "courbure_1_m": 0.03434,
+   "res_pied_m": 0.35,
+   "pente_pied": -0.0744,
+   "pente_crete": -0.3287,
+   "recul_m": 8.06,
+   "inclinaison_deg": 44.3,
+   "densite_tri_m2": 10.7,
+   "triangles": 5453,
+   "axe": [
+    0.66091,
+    0.75047
+   ],
+   "face": [
+    0.75047,
+    -0.66091
+   ],
+   "centre_m": [
+    79.597,
+    88.066
+   ],
+   "t0_m": -16.364,
+   "z_crete_mediane_m": -4.041,
+   "z_pied_median_m": -13.33,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0715b_Split_0",
+   "uv_m": [
+    3.889,
+    3.898
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0715c_Split_0": {
+   "longueur_m": 99.6,
+   "hauteur_mediane_m": 5.89,
+   "hauteur_max_m": 10.05,
+   "front": 0.86,
+   "courbure_1_m": -0.01282,
+   "res_pied_m": 1.33,
+   "pente_pied": -0.0869,
+   "pente_crete": -0.1199,
+   "recul_m": 4.1,
+   "inclinaison_deg": 55.2,
+   "densite_tri_m2": 12.2,
+   "triangles": 11190,
+   "axe": [
+    0.90668,
+    0.42181
+   ],
+   "face": [
+    0.42181,
+    -0.90668
+   ],
+   "centre_m": [
+    11.729,
+    -0.986
+   ],
+   "t0_m": -46.228,
+   "z_crete_mediane_m": 0.905,
+   "z_pied_median_m": -4.578,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0715c_Split_0",
+   "uv_m": [
+    3.804,
+    3.827
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0715d_Split_0": {
+   "longueur_m": 113.1,
+   "hauteur_mediane_m": 9.06,
+   "hauteur_max_m": 10.42,
+   "front": 0.93,
+   "courbure_1_m": 0.00259,
+   "res_pied_m": 1.22,
+   "pente_pied": -0.0652,
+   "pente_crete": -0.0646,
+   "recul_m": 7.85,
+   "inclinaison_deg": 49.1,
+   "densite_tri_m2": 10.5,
+   "triangles": 15748,
+   "axe": [
+    0.12617,
+    -0.99201
+   ],
+   "face": [
+    -0.99201,
+    -0.12617
+   ],
+   "centre_m": [
+    131.46,
+    38.318
+   ],
+   "t0_m": -56.788,
+   "z_crete_mediane_m": -8.343,
+   "z_pied_median_m": -17.931,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0715d_Split_0",
+   "uv_m": [
+    3.301,
+    3.299
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0715e_Split_0": {
+   "longueur_m": 86.0,
+   "hauteur_mediane_m": 6.83,
+   "hauteur_max_m": 10.44,
+   "front": 0.84,
+   "courbure_1_m": -0.01191,
+   "res_pied_m": 2.08,
+   "pente_pied": -0.0676,
+   "pente_crete": -0.1223,
+   "recul_m": 8.17,
+   "inclinaison_deg": 39.9,
+   "densite_tri_m2": 10.8,
+   "triangles": 11556,
+   "axe": [
+    -0.10542,
+    -0.99443
+   ],
+   "face": [
+    -0.99443,
+    0.10542
+   ],
+   "centre_m": [
+    122.255,
+    -60.772
+   ],
+   "t0_m": -39.675,
+   "z_crete_mediane_m": -16.012,
+   "z_pied_median_m": -24.994,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0715e_Split_0",
+   "uv_m": [
+    3.044,
+    3.037
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0715f_Split_0": {
+   "longueur_m": 110.2,
+   "hauteur_mediane_m": 7.78,
+   "hauteur_max_m": 10.87,
+   "front": 0.88,
+   "courbure_1_m": -0.00088,
+   "res_pied_m": 1.69,
+   "pente_pied": -0.0584,
+   "pente_crete": -0.0519,
+   "recul_m": 6.31,
+   "inclinaison_deg": 50.9,
+   "densite_tri_m2": 11.3,
+   "triangles": 14495,
+   "axe": [
+    -0.80527,
+    -0.59291
+   ],
+   "face": [
+    -0.59291,
+    0.80527
+   ],
+   "centre_m": [
+    62.346,
+    -149.099
+   ],
+   "t0_m": -56.364,
+   "z_crete_mediane_m": -23.003,
+   "z_pied_median_m": -31.267,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0715f_Split_0",
+   "uv_m": [
+    1.971,
+    1.955
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0715g_Split_0": {
+   "longueur_m": 125.1,
+   "hauteur_mediane_m": 9.2,
+   "hauteur_max_m": 15.99,
+   "front": 0.91,
+   "courbure_1_m": -0.00538,
+   "res_pied_m": 0.89,
+   "pente_pied": -0.0794,
+   "pente_crete": -0.1799,
+   "recul_m": 7.91,
+   "inclinaison_deg": 49.3,
+   "densite_tri_m2": 9.0,
+   "triangles": 16567,
+   "axe": [
+    0.19494,
+    -0.98081
+   ],
+   "face": [
+    -0.98081,
+    -0.19494
+   ],
+   "centre_m": [
+    -74.672,
+    -227.547
+   ],
+   "t0_m": -52.591,
+   "z_crete_mediane_m": -9.519,
+   "z_pied_median_m": -18.769,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0715g_Split_0",
+   "uv_m": [
+    3.115,
+    3.13
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0813a_Split_0": {
+   "longueur_m": 81.3,
+   "hauteur_mediane_m": 5.32,
+   "hauteur_max_m": 10.94,
+   "front": 0.9,
+   "courbure_1_m": 0.00391,
+   "res_pied_m": 2.95,
+   "pente_pied": -0.0312,
+   "pente_crete": -0.0412,
+   "recul_m": 2.61,
+   "inclinaison_deg": 63.9,
+   "densite_tri_m2": 23.4,
+   "triangles": 9673,
+   "axe": [
+    0.81736,
+    -0.57613
+   ],
+   "face": [
+    -0.57613,
+    -0.81736
+   ],
+   "centre_m": [
+    -209.634,
+    126.534
+   ],
+   "t0_m": -41.735,
+   "z_crete_mediane_m": 52.549,
+   "z_pied_median_m": 46.713,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0813a_Split_0",
+   "uv_m": [
+    3.298,
+    3.298
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0813b_Split_0": {
+   "longueur_m": 61.4,
+   "hauteur_mediane_m": 9.0,
+   "hauteur_max_m": 17.08,
+   "front": 0.87,
+   "courbure_1_m": -0.00907,
+   "res_pied_m": 0.67,
+   "pente_pied": 0.0919,
+   "pente_crete": 0.1831,
+   "recul_m": 3.88,
+   "inclinaison_deg": 66.7,
+   "densite_tri_m2": 16.8,
+   "triangles": 15530,
+   "axe": [
+    0.81062,
+    -0.58557
+   ],
+   "face": [
+    -0.58557,
+    -0.81062
+   ],
+   "centre_m": [
+    -221.832,
+    154.718
+   ],
+   "t0_m": -32.887,
+   "z_crete_mediane_m": 63.885,
+   "z_pied_median_m": 54.361,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0813b_Split_0",
+   "uv_m": [
+    3.451,
+    3.443
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0813c_Split_0": {
+   "longueur_m": 30.4,
+   "hauteur_mediane_m": 4.18,
+   "hauteur_max_m": 7.31,
+   "front": 0.93,
+   "courbure_1_m": -0.00117,
+   "res_pied_m": 0.08,
+   "pente_pied": 0.085,
+   "pente_crete": 0.2297,
+   "recul_m": 1.85,
+   "inclinaison_deg": 66.1,
+   "densite_tri_m2": 20.0,
+   "triangles": 3742,
+   "axe": [
+    0.7711,
+    -0.63671
+   ],
+   "face": [
+    -0.63671,
+    -0.7711
+   ],
+   "centre_m": [
+    -186.0,
+    127.755
+   ],
+   "t0_m": -16.628,
+   "z_crete_mediane_m": 61.964,
+   "z_pied_median_m": 57.752,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0813c_Split_0",
+   "uv_m": [
+    3.47,
+    3.472
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814d"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0813d_Split_0": {
+   "longueur_m": 29.1,
+   "hauteur_mediane_m": 4.21,
+   "hauteur_max_m": 4.64,
+   "front": 0.86,
+   "courbure_1_m": 0.00254,
+   "res_pied_m": 0.08,
+   "pente_pied": -0.0832,
+   "pente_crete": -0.0741,
+   "recul_m": 3.11,
+   "inclinaison_deg": 53.6,
+   "densite_tri_m2": 20.1,
+   "triangles": 4249,
+   "axe": [
+    0.74373,
+    -0.66848
+   ],
+   "face": [
+    -0.66848,
+    -0.74373
+   ],
+   "centre_m": [
+    -183.305,
+    156.956
+   ],
+   "t0_m": -15.422,
+   "z_crete_mediane_m": 81.409,
+   "z_pied_median_m": 77.186,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0813d_Split_0",
+   "uv_m": [
+    3.925,
+    3.92
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0813e_Split_0": {
+   "longueur_m": 11.1,
+   "hauteur_mediane_m": 4.51,
+   "hauteur_max_m": 4.87,
+   "front": 0.88,
+   "courbure_1_m": -0.07053,
+   "res_pied_m": 0.25,
+   "pente_pied": 0.0677,
+   "pente_crete": 0.1404,
+   "recul_m": 3.72,
+   "inclinaison_deg": 50.5,
+   "densite_tri_m2": 28.3,
+   "triangles": 1999,
+   "axe": [
+    0.79623,
+    -0.605
+   ],
+   "face": [
+    -0.605,
+    -0.79623
+   ],
+   "centre_m": [
+    -197.645,
+    172.156
+   ],
+   "t0_m": -6.001,
+   "z_crete_mediane_m": 83.624,
+   "z_pied_median_m": 79.29,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0813e_Split_0",
+   "uv_m": [
+    2.949,
+    2.943
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814a"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0814b_Split_0": {
+   "longueur_m": 110.1,
+   "hauteur_mediane_m": 11.96,
+   "hauteur_max_m": 22.65,
+   "front": 0.82,
+   "courbure_1_m": -0.00798,
+   "res_pied_m": 1.02,
+   "pente_pied": -0.0881,
+   "pente_crete": 0.0761,
+   "recul_m": 10.88,
+   "inclinaison_deg": 47.7,
+   "densite_tri_m2": 12.0,
+   "triangles": 32980,
+   "axe": [
+    0.97664,
+    -0.2149
+   ],
+   "face": [
+    -0.2149,
+    -0.97664
+   ],
+   "centre_m": [
+    -121.416,
+    111.545
+   ],
+   "t0_m": -61.491,
+   "z_crete_mediane_m": 82.066,
+   "z_pied_median_m": 70.967,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0814b_Split_0",
+   "uv_m": [
+    3.668,
+    3.657
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0814d_Split_0": {
+   "longueur_m": 79.1,
+   "hauteur_mediane_m": 8.12,
+   "hauteur_max_m": 12.24,
+   "front": 0.9,
+   "courbure_1_m": -0.00057,
+   "res_pied_m": 0.63,
+   "pente_pied": 0.0726,
+   "pente_crete": -0.0372,
+   "recul_m": 2.38,
+   "inclinaison_deg": 73.7,
+   "densite_tri_m2": 17.0,
+   "triangles": 10930,
+   "axe": [
+    0.89396,
+    -0.44816
+   ],
+   "face": [
+    -0.44816,
+    -0.89396
+   ],
+   "centre_m": [
+    -150.266,
+    107.417
+   ],
+   "t0_m": -28.541,
+   "z_crete_mediane_m": 69.271,
+   "z_pied_median_m": 61.315,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0814d_Split_0",
+   "uv_m": [
+    3.489,
+    3.488
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814d"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0814f_Split_0": {
+   "longueur_m": 213.4,
+   "hauteur_mediane_m": 6.46,
+   "hauteur_max_m": 11.44,
+   "front": 0.85,
+   "courbure_1_m": 0.00053,
+   "res_pied_m": 5.62,
+   "pente_pied": -0.0814,
+   "pente_crete": -0.0628,
+   "recul_m": 4.29,
+   "inclinaison_deg": 56.4,
+   "densite_tri_m2": 15.6,
+   "triangles": 34724,
+   "axe": [
+    0.864,
+    0.50349
+   ],
+   "face": [
+    0.50349,
+    -0.864
+   ],
+   "centre_m": [
+    -14.276,
+    66.605
+   ],
+   "t0_m": -112.001,
+   "z_crete_mediane_m": 35.403,
+   "z_pied_median_m": 28.338,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0814f_Split_0",
+   "uv_m": [
+    3.127,
+    3.131
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0814g_Split_0": {
+   "longueur_m": 21.2,
+   "hauteur_mediane_m": 8.94,
+   "hauteur_max_m": 11.54,
+   "front": 0.46,
+   "courbure_1_m": -0.07444,
+   "res_pied_m": 0.35,
+   "pente_pied": -0.1866,
+   "pente_crete": 0.016,
+   "recul_m": 5.14,
+   "inclinaison_deg": 60.1,
+   "densite_tri_m2": 13.9,
+   "triangles": 4716,
+   "axe": [
+    0.58184,
+    0.8133
+   ],
+   "face": [
+    0.8133,
+    -0.58184
+   ],
+   "centre_m": [
+    59.787,
+    81.134
+   ],
+   "t0_m": -11.252,
+   "z_crete_mediane_m": 24.618,
+   "z_pied_median_m": 15.221,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0814g_Split_0",
+   "uv_m": [
+    3.361,
+    3.351
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0814h_Split_0": {
+   "longueur_m": 78.3,
+   "hauteur_mediane_m": 7.67,
+   "hauteur_max_m": 10.08,
+   "front": 0.87,
+   "courbure_1_m": -0.01019,
+   "res_pied_m": 0.26,
+   "pente_pied": -0.0864,
+   "pente_crete": -0.083,
+   "recul_m": 4.71,
+   "inclinaison_deg": 58.5,
+   "densite_tri_m2": 15.3,
+   "triangles": 13405,
+   "axe": [
+    0.86372,
+    0.50398
+   ],
+   "face": [
+    0.50398,
+    -0.86372
+   ],
+   "centre_m": [
+    118.94,
+    128.507
+   ],
+   "t0_m": -40.088,
+   "z_crete_mediane_m": 23.691,
+   "z_pied_median_m": 15.345,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0814h_Split_0",
+   "uv_m": [
+    3.482,
+    3.49
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0814i_Split_0": {
+   "longueur_m": 23.9,
+   "hauteur_mediane_m": 5.75,
+   "hauteur_max_m": 6.47,
+   "front": 0.87,
+   "courbure_1_m": -0.01742,
+   "res_pied_m": 0.37,
+   "pente_pied": 0.013,
+   "pente_crete": 0.0372,
+   "recul_m": 3.03,
+   "inclinaison_deg": 62.2,
+   "densite_tri_m2": 16.2,
+   "triangles": 2899,
+   "axe": [
+    0.83656,
+    0.54788
+   ],
+   "face": [
+    0.54788,
+    -0.83656
+   ],
+   "centre_m": [
+    166.66,
+    158.226
+   ],
+   "t0_m": -11.898,
+   "z_crete_mediane_m": 16.77,
+   "z_pied_median_m": 11.019,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0814i_Split_0",
+   "uv_m": [
+    4.955,
+    4.968
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0814l_Split_0": {
+   "longueur_m": 40.3,
+   "hauteur_mediane_m": 7.12,
+   "hauteur_max_m": 9.73,
+   "front": 0.78,
+   "courbure_1_m": -0.06299,
+   "res_pied_m": 4.75,
+   "pente_pied": 0.0053,
+   "pente_crete": 0.0773,
+   "recul_m": 12.41,
+   "inclinaison_deg": 29.8,
+   "densite_tri_m2": 26.8,
+   "triangles": 15237,
+   "axe": [
+    0.22915,
+    -0.97339
+   ],
+   "face": [
+    -0.97339,
+    -0.22915
+   ],
+   "centre_m": [
+    -160.264,
+    7.679
+   ],
+   "t0_m": -21.224,
+   "z_crete_mediane_m": -40.913,
+   "z_pied_median_m": -47.872,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0814l_Split_0",
+   "uv_m": [
+    3.184,
+    3.186
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    ""
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0815a_Split_0": {
+   "longueur_m": 114.8,
+   "hauteur_mediane_m": 6.0,
+   "hauteur_max_m": 8.15,
+   "front": 0.88,
+   "courbure_1_m": -0.00727,
+   "res_pied_m": 1.59,
+   "pente_pied": -0.0876,
+   "pente_crete": -0.0763,
+   "recul_m": 2.88,
+   "inclinaison_deg": 64.3,
+   "densite_tri_m2": 23.6,
+   "triangles": 18207,
+   "axe": [
+    -0.05988,
+    -0.99821
+   ],
+   "face": [
+    -0.99821,
+    0.05988
+   ],
+   "centre_m": [
+    -67.519,
+    28.271
+   ],
+   "t0_m": -56.821,
+   "z_crete_mediane_m": 10.075,
+   "z_pied_median_m": 4.301,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0815a_Split_0",
+   "uv_m": [
+    3.337,
+    3.339
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0815b_Split_0": {
+   "longueur_m": 80.2,
+   "hauteur_mediane_m": 14.52,
+   "hauteur_max_m": 15.75,
+   "front": 0.93,
+   "courbure_1_m": -0.00416,
+   "res_pied_m": 0.36,
+   "pente_pied": -0.0779,
+   "pente_crete": -0.0278,
+   "recul_m": 13.3,
+   "inclinaison_deg": 47.5,
+   "densite_tri_m2": 8.4,
+   "triangles": 14629,
+   "axe": [
+    -0.0308,
+    -0.99953
+   ],
+   "face": [
+    -0.99953,
+    0.0308
+   ],
+   "centre_m": [
+    -72.494,
+    -137.487
+   ],
+   "t0_m": -42.504,
+   "z_crete_mediane_m": 3.539,
+   "z_pied_median_m": -10.562,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0815b_Split_0",
+   "uv_m": [
+    3.07,
+    3.084
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0815c_Split_0": {
+   "longueur_m": 18.0,
+   "hauteur_mediane_m": 4.62,
+   "hauteur_max_m": 5.12,
+   "front": 0.91,
+   "courbure_1_m": -0.00997,
+   "res_pied_m": 0.1,
+   "pente_pied": -0.0907,
+   "pente_crete": -0.1198,
+   "recul_m": 2.78,
+   "inclinaison_deg": 59.0,
+   "densite_tri_m2": 17.3,
+   "triangles": 1956,
+   "axe": [
+    0.66893,
+    0.74332
+   ],
+   "face": [
+    0.74332,
+    -0.66893
+   ],
+   "centre_m": [
+    181.171,
+    169.593
+   ],
+   "t0_m": -9.274,
+   "z_crete_mediane_m": 14.157,
+   "z_pied_median_m": 9.419,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0815c_Split_0",
+   "uv_m": [
+    4.139,
+    4.16
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0912a_Split_0": {
+   "longueur_m": 49.7,
+   "hauteur_mediane_m": 5.34,
+   "hauteur_max_m": 6.62,
+   "front": 0.91,
+   "courbure_1_m": 5e-05,
+   "res_pied_m": 0.24,
+   "pente_pied": -0.0784,
+   "pente_crete": -0.0293,
+   "recul_m": 3.78,
+   "inclinaison_deg": 54.7,
+   "densite_tri_m2": 39.4,
+   "triangles": 16218,
+   "axe": [
+    0.3038,
+    -0.95274
+   ],
+   "face": [
+    -0.95274,
+    -0.3038
+   ],
+   "centre_m": [
+    -14.438,
+    78.918
+   ],
+   "t0_m": -27.446,
+   "z_crete_mediane_m": 10.5,
+   "z_pied_median_m": 5.185,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0912a_Split_0",
+   "uv_m": [
+    3.763,
+    3.762
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0912a"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0912b_Split_0": {
+   "longueur_m": 17.9,
+   "hauteur_mediane_m": 4.44,
+   "hauteur_max_m": 5.59,
+   "front": 0.9,
+   "courbure_1_m": -0.01605,
+   "res_pied_m": 0.21,
+   "pente_pied": 0.0694,
+   "pente_crete": -0.0301,
+   "recul_m": 3.06,
+   "inclinaison_deg": 55.5,
+   "densite_tri_m2": 39.6,
+   "triangles": 4451,
+   "axe": [
+    0.39193,
+    -0.91999
+   ],
+   "face": [
+    -0.91999,
+    -0.39193
+   ],
+   "centre_m": [
+    -4.3,
+    36.858
+   ],
+   "t0_m": -8.33,
+   "z_crete_mediane_m": 5.43,
+   "z_pied_median_m": 1.106,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0912b_Split_0",
+   "uv_m": [
+    3.707,
+    3.709
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0912b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0912c_Split_0": {
+   "longueur_m": 91.8,
+   "hauteur_mediane_m": 9.16,
+   "hauteur_max_m": 10.94,
+   "front": 0.93,
+   "courbure_1_m": 0.00229,
+   "res_pied_m": 0.88,
+   "pente_pied": -0.0788,
+   "pente_crete": -0.0305,
+   "recul_m": 3.44,
+   "inclinaison_deg": 69.4,
+   "densite_tri_m2": 30.0,
+   "triangles": 32871,
+   "axe": [
+    0.96601,
+    -0.25852
+   ],
+   "face": [
+    -0.25852,
+    -0.96601
+   ],
+   "centre_m": [
+    58.238,
+    3.814
+   ],
+   "t0_m": -50.042,
+   "z_crete_mediane_m": 4.172,
+   "z_pied_median_m": -4.959,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0912c_Split_0",
+   "uv_m": [
+    3.54,
+    3.534
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0912c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0912d_Split_0": {
+   "longueur_m": 62.9,
+   "hauteur_mediane_m": 7.73,
+   "hauteur_max_m": 9.02,
+   "front": 0.91,
+   "courbure_1_m": -0.00509,
+   "res_pied_m": 1.1,
+   "pente_pied": -0.0962,
+   "pente_crete": -0.1178,
+   "recul_m": 3.55,
+   "inclinaison_deg": 65.3,
+   "densite_tri_m2": 24.3,
+   "triangles": 16227,
+   "axe": [
+    0.72555,
+    -0.68817
+   ],
+   "face": [
+    -0.68817,
+    -0.72555
+   ],
+   "centre_m": [
+    116.508,
+    -34.471
+   ],
+   "t0_m": -31.705,
+   "z_crete_mediane_m": -3.176,
+   "z_pied_median_m": -11.352,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0912d_Split_0",
+   "uv_m": [
+    4.196,
+    4.336
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0912c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0912e_Split_0": {
+   "longueur_m": 13.0,
+   "hauteur_mediane_m": 9.22,
+   "hauteur_max_m": 9.99,
+   "front": 0.84,
+   "courbure_1_m": 0.00483,
+   "res_pied_m": 0.08,
+   "pente_pied": -0.0735,
+   "pente_crete": 0.1049,
+   "recul_m": 7.63,
+   "inclinaison_deg": 50.4,
+   "densite_tri_m2": 18.2,
+   "triangles": 3170,
+   "axe": [
+    0.28652,
+    -0.95807
+   ],
+   "face": [
+    -0.95807,
+    -0.28652
+   ],
+   "centre_m": [
+    3.447,
+    -180.107
+   ],
+   "t0_m": -6.308,
+   "z_crete_mediane_m": -7.934,
+   "z_pied_median_m": -17.147,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0912e_Split_0",
+   "uv_m": [
+    3.698,
+    3.696
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1012b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0913a_Split_0": {
+   "longueur_m": 100.7,
+   "hauteur_mediane_m": 5.93,
+   "hauteur_max_m": 9.48,
+   "front": 0.88,
+   "courbure_1_m": 0.00492,
+   "res_pied_m": 1.9,
+   "pente_pied": -0.0863,
+   "pente_crete": -0.1029,
+   "recul_m": 4.67,
+   "inclinaison_deg": 51.8,
+   "densite_tri_m2": 23.8,
+   "triangles": 24625,
+   "axe": [
+    0.63855,
+    -0.76958
+   ],
+   "face": [
+    -0.76958,
+    -0.63855
+   ],
+   "centre_m": [
+    37.669,
+    3.305
+   ],
+   "t0_m": -47.548,
+   "z_crete_mediane_m": -6.559,
+   "z_pied_median_m": -12.503,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913a_Split_0",
+   "uv_m": [
+    3.454,
+    3.453
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0912c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0913b_Split_0": {
+   "longueur_m": 47.1,
+   "hauteur_mediane_m": 6.47,
+   "hauteur_max_m": 8.69,
+   "front": 0.89,
+   "courbure_1_m": 0.00391,
+   "res_pied_m": 0.95,
+   "pente_pied": -0.0845,
+   "pente_crete": -0.229,
+   "recul_m": 3.74,
+   "inclinaison_deg": 60.0,
+   "densite_tri_m2": 23.7,
+   "triangles": 10314,
+   "axe": [
+    0.98234,
+    0.18713
+   ],
+   "face": [
+    0.18713,
+    -0.98234
+   ],
+   "centre_m": [
+    86.217,
+    -40.294
+   ],
+   "t0_m": -20.397,
+   "z_crete_mediane_m": -12.641,
+   "z_pied_median_m": -19.111,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913b_Split_0",
+   "uv_m": [
+    3.511,
+    3.506
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0912c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0913c_Split_0": {
+   "longueur_m": 55.2,
+   "hauteur_mediane_m": 5.19,
+   "hauteur_max_m": 7.88,
+   "front": 0.8,
+   "courbure_1_m": 0.01602,
+   "res_pied_m": 0.4,
+   "pente_pied": -0.0795,
+   "pente_crete": -0.03,
+   "recul_m": 7.15,
+   "inclinaison_deg": 36.0,
+   "densite_tri_m2": 23.3,
+   "triangles": 16346,
+   "axe": [
+    0.33658,
+    -0.94165
+   ],
+   "face": [
+    -0.94165,
+    -0.33658
+   ],
+   "centre_m": [
+    131.513,
+    -69.032
+   ],
+   "t0_m": -28.308,
+   "z_crete_mediane_m": -17.61,
+   "z_pied_median_m": -23.205,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913c_Split_0",
+   "uv_m": [
+    3.271,
+    3.268
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0912c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0913d_Split_0": {
+   "longueur_m": 26.4,
+   "hauteur_mediane_m": 6.44,
+   "hauteur_max_m": 8.98,
+   "front": 0.87,
+   "courbure_1_m": 0.03495,
+   "res_pied_m": 0.58,
+   "pente_pied": -0.1193,
+   "pente_crete": -0.0452,
+   "recul_m": 5.58,
+   "inclinaison_deg": 49.1,
+   "densite_tri_m2": 16.6,
+   "triangles": 4484,
+   "axe": [
+    0.48222,
+    -0.87605
+   ],
+   "face": [
+    -0.87605,
+    -0.48222
+   ],
+   "centre_m": [
+    -250.293,
+    186.699
+   ],
+   "t0_m": -13.654,
+   "z_crete_mediane_m": 59.545,
+   "z_pied_median_m": 52.762,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913d_Split_0",
+   "uv_m": [
+    3.826,
+    3.836
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0913e_Split_0": {
+   "longueur_m": 29.5,
+   "hauteur_mediane_m": 3.06,
+   "hauteur_max_m": 5.15,
+   "front": 0.78,
+   "courbure_1_m": -0.05626,
+   "res_pied_m": 1.3,
+   "pente_pied": -0.0085,
+   "pente_crete": 0.0387,
+   "recul_m": 4.33,
+   "inclinaison_deg": 35.3,
+   "densite_tri_m2": 23.8,
+   "triangles": 5003,
+   "axe": [
+    0.51999,
+    -0.85417
+   ],
+   "face": [
+    -0.85417,
+    -0.51999
+   ],
+   "centre_m": [
+    -204.844,
+    183.548
+   ],
+   "t0_m": -16.404,
+   "z_crete_mediane_m": 84.049,
+   "z_pied_median_m": 80.894,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913e_Split_0",
+   "uv_m": [
+    3.066,
+    3.06
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814a"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0913f_Split_0": {
+   "longueur_m": 111.5,
+   "hauteur_mediane_m": 8.14,
+   "hauteur_max_m": 11.34,
+   "front": 0.93,
+   "courbure_1_m": 0.00389,
+   "res_pied_m": 0.63,
+   "pente_pied": -0.0823,
+   "pente_crete": -0.11,
+   "recul_m": 2.0,
+   "inclinaison_deg": 76.2,
+   "densite_tri_m2": 24.3,
+   "triangles": 30123,
+   "axe": [
+    0.72561,
+    0.68811
+   ],
+   "face": [
+    0.68811,
+    -0.72561
+   ],
+   "centre_m": [
+    269.98,
+    -19.778
+   ],
+   "t0_m": -53.484,
+   "z_crete_mediane_m": -19.974,
+   "z_pied_median_m": -26.911,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913f_Split_0",
+   "uv_m": [
+    3.301,
+    3.324
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0912c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0913g_Split_0": {
+   "longueur_m": 91.7,
+   "hauteur_mediane_m": 7.52,
+   "hauteur_max_m": 9.59,
+   "front": 0.89,
+   "courbure_1_m": 0.0146,
+   "res_pied_m": 1.7,
+   "pente_pied": -0.0838,
+   "pente_crete": -0.0644,
+   "recul_m": 3.88,
+   "inclinaison_deg": 62.7,
+   "densite_tri_m2": 24.5,
+   "triangles": 24412,
+   "axe": [
+    0.99992,
+    0.01263
+   ],
+   "face": [
+    0.01263,
+    -0.99992
+   ],
+   "centre_m": [
+    186.346,
+    -48.11
+   ],
+   "t0_m": -46.845,
+   "z_crete_mediane_m": -10.978,
+   "z_pied_median_m": -18.155,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0913g_Split_0",
+   "uv_m": [
+    2.632,
+    2.66
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0912c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack0915_Split_0": {
+   "longueur_m": 69.9,
+   "hauteur_mediane_m": 5.94,
+   "hauteur_max_m": 6.96,
+   "front": 0.89,
+   "courbure_1_m": 0.00902,
+   "res_pied_m": 1.16,
+   "pente_pied": -0.0677,
+   "pente_crete": -0.0529,
+   "recul_m": 3.08,
+   "inclinaison_deg": 62.6,
+   "densite_tri_m2": 15.8,
+   "triangles": 9220,
+   "axe": [
+    0.69703,
+    0.71705
+   ],
+   "face": [
+    0.71705,
+    -0.69703
+   ],
+   "centre_m": [
+    208.169,
+    200.097
+   ],
+   "t0_m": -35.482,
+   "z_crete_mediane_m": 12.664,
+   "z_pied_median_m": 6.491,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack0915_Split_0",
+   "uv_m": [
+    5.169,
+    5.172
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0814c"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1012a_Split_0": {
+   "longueur_m": 107.6,
+   "hauteur_mediane_m": 6.48,
+   "hauteur_max_m": 10.23,
+   "front": 0.73,
+   "courbure_1_m": -0.01626,
+   "res_pied_m": 2.7,
+   "pente_pied": -0.0966,
+   "pente_crete": -0.1352,
+   "recul_m": 5.56,
+   "inclinaison_deg": 49.4,
+   "densite_tri_m2": 17.9,
+   "triangles": 24593,
+   "axe": [
+    -0.04608,
+    -0.99894
+   ],
+   "face": [
+    -0.99894,
+    0.04608
+   ],
+   "centre_m": [
+    150.698,
+    73.261
+   ],
+   "t0_m": -43.392,
+   "z_crete_mediane_m": 58.879,
+   "z_pied_median_m": 52.627,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1012a_Split_0",
+   "uv_m": [
+    2.669,
+    2.671
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1012a"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack1012b_Split_0": {
+   "longueur_m": 35.0,
+   "hauteur_mediane_m": 7.43,
+   "hauteur_max_m": 10.43,
+   "front": 0.89,
+   "courbure_1_m": -0.00352,
+   "res_pied_m": 0.13,
+   "pente_pied": -0.0704,
+   "pente_crete": 0.037,
+   "recul_m": 7.21,
+   "inclinaison_deg": 45.8,
+   "densite_tri_m2": 16.9,
+   "triangles": 7365,
+   "axe": [
+    0.08922,
+    -0.99601
+   ],
+   "face": [
+    -0.99601,
+    -0.08922
+   ],
+   "centre_m": [
+    -77.253,
+    15.501
+   ],
+   "t0_m": -18.796,
+   "z_crete_mediane_m": 7.461,
+   "z_pied_median_m": -0.35,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1012b_Split_0",
+   "uv_m": [
+    3.688,
+    3.689
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1012b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1012c_Split_0": {
+   "longueur_m": 40.1,
+   "hauteur_mediane_m": 7.14,
+   "hauteur_max_m": 11.16,
+   "front": 0.79,
+   "courbure_1_m": -0.01876,
+   "res_pied_m": 0.14,
+   "pente_pied": -0.0808,
+   "pente_crete": 0.0504,
+   "recul_m": 7.91,
+   "inclinaison_deg": 42.1,
+   "densite_tri_m2": 17.2,
+   "triangles": 9645,
+   "axe": [
+    0.42655,
+    -0.90446
+   ],
+   "face": [
+    -0.90446,
+    -0.42655
+   ],
+   "centre_m": [
+    -71.441,
+    -26.59
+   ],
+   "t0_m": -22.565,
+   "z_crete_mediane_m": 3.34,
+   "z_pied_median_m": -3.726,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1012c_Split_0",
+   "uv_m": [
+    3.66,
+    3.662
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1012b"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack1012d_Split_0": {
+   "longueur_m": 36.0,
+   "hauteur_mediane_m": 5.94,
+   "hauteur_max_m": 9.84,
+   "front": 0.72,
+   "courbure_1_m": -0.00276,
+   "res_pied_m": 1.13,
+   "pente_pied": -0.0079,
+   "pente_crete": 0.0336,
+   "recul_m": 8.58,
+   "inclinaison_deg": 34.7,
+   "densite_tri_m2": 17.2,
+   "triangles": 8286,
+   "axe": [
+    0.40924,
+    -0.91243
+   ],
+   "face": [
+    -0.91243,
+    -0.40924
+   ],
+   "centre_m": [
+    -1.333,
+    -159.008
+   ],
+   "t0_m": -17.521,
+   "z_crete_mediane_m": -8.511,
+   "z_pied_median_m": -15.341,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1012d_Split_0",
+   "uv_m": [
+    3.426,
+    3.426
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1012b"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack1013a_Split_0": {
+   "longueur_m": 47.0,
+   "hauteur_mediane_m": 9.5,
+   "hauteur_max_m": 10.31,
+   "front": 0.81,
+   "courbure_1_m": -0.01432,
+   "res_pied_m": 1.91,
+   "pente_pied": -0.0025,
+   "pente_crete": -0.0824,
+   "recul_m": 9.03,
+   "inclinaison_deg": 46.5,
+   "densite_tri_m2": 17.1,
+   "triangles": 11267,
+   "axe": [
+    -0.90121,
+    -0.43337
+   ],
+   "face": [
+    -0.43337,
+    0.90121
+   ],
+   "centre_m": [
+    193.492,
+    116.515
+   ],
+   "t0_m": -23.59,
+   "z_crete_mediane_m": 69.444,
+   "z_pied_median_m": 60.875,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1013a_Split_0",
+   "uv_m": [
+    2.254,
+    2.294
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1012a"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1108a_Split_0": {
+   "longueur_m": 100.4,
+   "hauteur_mediane_m": 8.84,
+   "hauteur_max_m": 10.48,
+   "front": 0.95,
+   "courbure_1_m": -0.00138,
+   "res_pied_m": 0.5,
+   "pente_pied": 0.0387,
+   "pente_crete": 0.0265,
+   "recul_m": 8.74,
+   "inclinaison_deg": 45.3,
+   "densite_tri_m2": 13.9,
+   "triangles": 19210,
+   "axe": [
+    0.99942,
+    -0.03413
+   ],
+   "face": [
+    -0.03413,
+    -0.99942
+   ],
+   "centre_m": [
+    -71.956,
+    -14.183
+   ],
+   "t0_m": -48.635,
+   "z_crete_mediane_m": -4.619,
+   "z_pied_median_m": -12.808,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1108a_Split_0",
+   "uv_m": [
+    3.668,
+    3.669
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1108a"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1108b_Split_0": {
+   "longueur_m": 59.7,
+   "hauteur_mediane_m": 8.98,
+   "hauteur_max_m": 11.76,
+   "front": 0.95,
+   "courbure_1_m": 0.00451,
+   "res_pied_m": 0.29,
+   "pente_pied": 0.0484,
+   "pente_crete": -0.0516,
+   "recul_m": 7.31,
+   "inclinaison_deg": 50.8,
+   "densite_tri_m2": 13.9,
+   "triangles": 10661,
+   "axe": [
+    0.90066,
+    0.43452
+   ],
+   "face": [
+    0.43452,
+    -0.90066
+   ],
+   "centre_m": [
+    29.37,
+    18.116
+   ],
+   "t0_m": -27.115,
+   "z_crete_mediane_m": -1.563,
+   "z_pied_median_m": -10.881,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1108b_Split_0",
+   "uv_m": [
+    3.754,
+    3.751
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1108b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1108c_Split_0": {
+   "longueur_m": 31.1,
+   "hauteur_mediane_m": 10.84,
+   "hauteur_max_m": 12.79,
+   "front": 0.81,
+   "courbure_1_m": -0.01605,
+   "res_pied_m": 1.0,
+   "pente_pied": -0.1794,
+   "pente_crete": -0.2167,
+   "recul_m": 6.78,
+   "inclinaison_deg": 58.0,
+   "densite_tri_m2": 17.3,
+   "triangles": 9350,
+   "axe": [
+    0.91034,
+    -0.41387
+   ],
+   "face": [
+    -0.41387,
+    -0.91034
+   ],
+   "centre_m": [
+    67.725,
+    33.457
+   ],
+   "t0_m": -15.074,
+   "z_crete_mediane_m": 3.091,
+   "z_pied_median_m": -7.659,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1108c_Split_0",
+   "uv_m": [
+    3.486,
+    3.479
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1108b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1108d_Split_0": {
+   "longueur_m": 48.2,
+   "hauteur_mediane_m": 8.05,
+   "hauteur_max_m": 9.49,
+   "front": 0.89,
+   "courbure_1_m": -0.01456,
+   "res_pied_m": 0.58,
+   "pente_pied": 0.0944,
+   "pente_crete": 0.0574,
+   "recul_m": 5.68,
+   "inclinaison_deg": 54.8,
+   "densite_tri_m2": 17.5,
+   "triangles": 10113,
+   "axe": [
+    0.79398,
+    -0.60795
+   ],
+   "face": [
+    -0.60795,
+    -0.79398
+   ],
+   "centre_m": [
+    100.218,
+    8.313
+   ],
+   "t0_m": -23.276,
+   "z_crete_mediane_m": 2.402,
+   "z_pied_median_m": -5.811,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1108d_Split_0",
+   "uv_m": [
+    3.506,
+    3.5
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1108b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1108e_Split_0": {
+   "longueur_m": 42.9,
+   "hauteur_mediane_m": 7.7,
+   "hauteur_max_m": 8.46,
+   "front": 0.92,
+   "courbure_1_m": -0.02009,
+   "res_pied_m": 0.63,
+   "pente_pied": 0.1453,
+   "pente_crete": 0.1116,
+   "recul_m": 8.27,
+   "inclinaison_deg": 43.0,
+   "densite_tri_m2": 23.1,
+   "triangles": 11851,
+   "axe": [
+    0.92177,
+    0.38774
+   ],
+   "face": [
+    0.38774,
+    -0.92177
+   ],
+   "centre_m": [
+    158.051,
+    6.767
+   ],
+   "t0_m": -20.777,
+   "z_crete_mediane_m": 8.959,
+   "z_pied_median_m": 0.86,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1108e_Split_0",
+   "uv_m": [
+    3.747,
+    3.75
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1108b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1109a_Split_0": {
+   "longueur_m": 86.4,
+   "hauteur_mediane_m": 14.65,
+   "hauteur_max_m": 16.75,
+   "front": 0.81,
+   "courbure_1_m": 0.00519,
+   "res_pied_m": 3.42,
+   "pente_pied": -0.0881,
+   "pente_crete": -0.0878,
+   "recul_m": 10.15,
+   "inclinaison_deg": 55.3,
+   "densite_tri_m2": 12.9,
+   "triangles": 26422,
+   "axe": [
+    0.5709,
+    -0.82102
+   ],
+   "face": [
+    -0.82102,
+    -0.5709
+   ],
+   "centre_m": [
+    -98.973,
+    67.745
+   ],
+   "t0_m": -38.92,
+   "z_crete_mediane_m": 17.002,
+   "z_pied_median_m": 2.797,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109a_Split_0",
+   "uv_m": [
+    3.866,
+    3.868
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1109a"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack1109b_Split_0": {
+   "longueur_m": 53.1,
+   "hauteur_mediane_m": 6.73,
+   "hauteur_max_m": 7.88,
+   "front": 0.93,
+   "courbure_1_m": -0.00495,
+   "res_pied_m": 1.08,
+   "pente_pied": 0.0559,
+   "pente_crete": -0.0603,
+   "recul_m": 5.39,
+   "inclinaison_deg": 51.3,
+   "densite_tri_m2": 29.9,
+   "triangles": 13905,
+   "axe": [
+    0.52108,
+    -0.85351
+   ],
+   "face": [
+    -0.85351,
+    -0.52108
+   ],
+   "centre_m": [
+    -112.831,
+    53.371
+   ],
+   "t0_m": -21.353,
+   "z_crete_mediane_m": 0.227,
+   "z_pied_median_m": -5.54,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109b_Split_0",
+   "uv_m": [
+    3.893,
+    3.893
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1109b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1109c_Split_0": {
+   "longueur_m": 58.6,
+   "hauteur_mediane_m": 4.96,
+   "hauteur_max_m": 9.36,
+   "front": 0.85,
+   "courbure_1_m": -0.0113,
+   "res_pied_m": 1.2,
+   "pente_pied": 0.0245,
+   "pente_crete": -0.038,
+   "recul_m": 6.54,
+   "inclinaison_deg": 37.2,
+   "densite_tri_m2": 30.0,
+   "triangles": 17729,
+   "axe": [
+    0.98103,
+    -0.19383
+   ],
+   "face": [
+    -0.19383,
+    -0.98103
+   ],
+   "centre_m": [
+    -58.564,
+    9.136
+   ],
+   "t0_m": -25.789,
+   "z_crete_mediane_m": 5.021,
+   "z_pied_median_m": 0.113,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109c_Split_0",
+   "uv_m": [
+    3.747,
+    3.748
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1109b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1109d_Split_0": {
+   "longueur_m": 88.4,
+   "hauteur_mediane_m": 5.51,
+   "hauteur_max_m": 5.99,
+   "front": 0.93,
+   "courbure_1_m": -0.00702,
+   "res_pied_m": 0.87,
+   "pente_pied": -0.0037,
+   "pente_crete": 0.0007,
+   "recul_m": 4.65,
+   "inclinaison_deg": 49.9,
+   "densite_tri_m2": 29.5,
+   "triangles": 21233,
+   "axe": [
+    0.85073,
+    -0.52561
+   ],
+   "face": [
+    -0.52561,
+    -0.85073
+   ],
+   "centre_m": [
+    18.404,
+    -20.251
+   ],
+   "t0_m": -44.379,
+   "z_crete_mediane_m": 5.466,
+   "z_pied_median_m": 0.072,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109d_Split_0",
+   "uv_m": [
+    3.157,
+    3.15
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1109a"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1109e_Split_0": {
+   "longueur_m": 45.4,
+   "hauteur_mediane_m": 5.35,
+   "hauteur_max_m": 7.71,
+   "front": 0.88,
+   "courbure_1_m": -0.02351,
+   "res_pied_m": 0.45,
+   "pente_pied": 0.0802,
+   "pente_crete": 0.0919,
+   "recul_m": 4.41,
+   "inclinaison_deg": 50.5,
+   "densite_tri_m2": 17.5,
+   "triangles": 6603,
+   "axe": [
+    0.46167,
+    -0.88705
+   ],
+   "face": [
+    -0.88705,
+    -0.46167
+   ],
+   "centre_m": [
+    73.206,
+    -74.315
+   ],
+   "t0_m": -23.004,
+   "z_crete_mediane_m": 7.778,
+   "z_pied_median_m": 1.96,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109e_Split_0",
+   "uv_m": [
+    3.789,
+    3.792
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1109f"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1109f_Split_0": {
+   "longueur_m": 33.5,
+   "hauteur_mediane_m": 9.41,
+   "hauteur_max_m": 9.93,
+   "front": 0.92,
+   "courbure_1_m": 0.01687,
+   "res_pied_m": 0.31,
+   "pente_pied": 0.0529,
+   "pente_crete": -0.0569,
+   "recul_m": 6.22,
+   "inclinaison_deg": 56.5,
+   "densite_tri_m2": 17.0,
+   "triangles": 7155,
+   "axe": [
+    -0.78567,
+    -0.61865
+   ],
+   "face": [
+    -0.61865,
+    0.78567
+   ],
+   "centre_m": [
+    78.93,
+    -124.706
+   ],
+   "t0_m": -15.795,
+   "z_crete_mediane_m": 15.338,
+   "z_pied_median_m": 6.449,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109f_Split_0",
+   "uv_m": [
+    3.964,
+    3.965
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1109f"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1109g_Split_0": {
+   "longueur_m": 33.2,
+   "hauteur_mediane_m": 5.96,
+   "hauteur_max_m": 6.49,
+   "front": 0.94,
+   "courbure_1_m": 0.01244,
+   "res_pied_m": 0.14,
+   "pente_pied": 0.0771,
+   "pente_crete": 0.0767,
+   "recul_m": 4.25,
+   "inclinaison_deg": 54.5,
+   "densite_tri_m2": 24.1,
+   "triangles": 6912,
+   "axe": [
+    0.87429,
+    0.48541
+   ],
+   "face": [
+    0.48541,
+    -0.87429
+   ],
+   "centre_m": [
+    186.836,
+    25.781
+   ],
+   "t0_m": -15.97,
+   "z_crete_mediane_m": 10.0,
+   "z_pied_median_m": 4.047,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1109g_Split_0",
+   "uv_m": [
+    3.679,
+    3.678
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1108b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1111a_Split_0": {
+   "longueur_m": 98.0,
+   "hauteur_mediane_m": 5.19,
+   "hauteur_max_m": 7.95,
+   "front": 0.8,
+   "courbure_1_m": -0.00274,
+   "res_pied_m": 4.3,
+   "pente_pied": 0.0447,
+   "pente_crete": 0.0759,
+   "recul_m": 4.31,
+   "inclinaison_deg": 50.3,
+   "densite_tri_m2": 30.0,
+   "triangles": 27954,
+   "axe": [
+    0.65777,
+    0.75322
+   ],
+   "face": [
+    0.75322,
+    -0.65777
+   ],
+   "centre_m": [
+    -49.546,
+    4.703
+   ],
+   "t0_m": -46.996,
+   "z_crete_mediane_m": 6.917,
+   "z_pied_median_m": 2.015,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1111a_Split_0",
+   "uv_m": [
+    3.216,
+    3.218
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1111a"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack1211a_Split_0": {
+   "longueur_m": 120.9,
+   "hauteur_mediane_m": 7.55,
+   "hauteur_max_m": 10.83,
+   "front": 0.9,
+   "courbure_1_m": -0.00066,
+   "res_pied_m": 1.65,
+   "pente_pied": 0.0464,
+   "pente_crete": 0.0933,
+   "recul_m": 4.59,
+   "inclinaison_deg": 58.7,
+   "densite_tri_m2": 27.1,
+   "triangles": 35779,
+   "axe": [
+    -0.42017,
+    0.90745
+   ],
+   "face": [
+    0.90745,
+    0.42017
+   ],
+   "centre_m": [
+    -27.253,
+    25.177
+   ],
+   "t0_m": -67.965,
+   "z_crete_mediane_m": -3.861,
+   "z_pied_median_m": -11.593,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1211a_Split_0",
+   "uv_m": [
+    2.554,
+    2.564
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1211a"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1211b_Split_0": {
+   "longueur_m": 56.4,
+   "hauteur_mediane_m": 5.63,
+   "hauteur_max_m": 8.04,
+   "front": 0.92,
+   "courbure_1_m": -0.00668,
+   "res_pied_m": 0.56,
+   "pente_pied": -0.03,
+   "pente_crete": -0.0616,
+   "recul_m": 5.28,
+   "inclinaison_deg": 46.8,
+   "densite_tri_m2": 27.0,
+   "triangles": 14381,
+   "axe": [
+    0.81088,
+    0.58522
+   ],
+   "face": [
+    0.58522,
+    -0.81088
+   ],
+   "centre_m": [
+    -25.341,
+    88.319
+   ],
+   "t0_m": -25.88,
+   "z_crete_mediane_m": -5.172,
+   "z_pied_median_m": -10.68,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1211b_Split_0",
+   "uv_m": [
+    3.533,
+    3.538
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1211b"
+   ],
+   "retenue": true
+  },
+  "SM_MonBolRockfaceTrack1412a_Split_0": {
+   "longueur_m": 122.2,
+   "hauteur_mediane_m": 3.11,
+   "hauteur_max_m": 9.05,
+   "front": 0.66,
+   "courbure_1_m": -0.00676,
+   "res_pied_m": 6.04,
+   "pente_pied": -0.009,
+   "pente_crete": -0.0342,
+   "recul_m": 4.99,
+   "inclinaison_deg": 31.9,
+   "densite_tri_m2": 17.9,
+   "triangles": 25279,
+   "axe": [
+    0.49402,
+    0.86945
+   ],
+   "face": [
+    0.86945,
+    -0.49402
+   ],
+   "centre_m": [
+    67.754,
+    41.12
+   ],
+   "t0_m": -43.952,
+   "z_crete_mediane_m": -10.051,
+   "z_pied_median_m": -13.172,
+   "chemin": "/Game/Environments/MonteCarloS1Bollene/GeneratedSplits/SM_MonBolRockfaceTrack1412a_Split_0",
+   "uv_m": [
+    3.068,
+    3.077
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack1412a"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0114a": {
+   "longueur_m": 128.7,
+   "hauteur_mediane_m": 34.46,
+   "hauteur_max_m": 49.53,
+   "front": 0.47,
+   "courbure_1_m": -0.00989,
+   "res_pied_m": 4.2,
+   "pente_pied": -0.0798,
+   "pente_crete": -0.3072,
+   "recul_m": 35.82,
+   "inclinaison_deg": 43.9,
+   "densite_tri_m2": 2.0,
+   "triangles": 21713,
+   "axe": [
+    0.24514,
+    -0.96949
+   ],
+   "face": [
+    -0.96949,
+    -0.24514
+   ],
+   "centre_m": [
+    46.211,
+    44.962
+   ],
+   "t0_m": -66.741,
+   "z_crete_mediane_m": 80.16,
+   "z_pied_median_m": 45.588,
+   "chemin": "/Game/Props/MonteCarloProps/MonBolRockfaces/SM_BolleneRockfaceTrack0114a",
+   "uv_m": [
+    3.896,
+    3.935
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0114b": {
+   "longueur_m": 400.3,
+   "hauteur_mediane_m": 65.52,
+   "hauteur_max_m": 91.15,
+   "front": 0.71,
+   "courbure_1_m": -0.00167,
+   "res_pied_m": 16.73,
+   "pente_pied": -0.0894,
+   "pente_crete": -0.0962,
+   "recul_m": 69.1,
+   "inclinaison_deg": 43.5,
+   "densite_tri_m2": 1.0,
+   "triangles": 51839,
+   "axe": [
+    0.12186,
+    -0.99255
+   ],
+   "face": [
+    -0.99255,
+    -0.12186
+   ],
+   "centre_m": [
+    9.011,
+    138.213
+   ],
+   "t0_m": -184.771,
+   "z_crete_mediane_m": 47.554,
+   "z_pied_median_m": -14.494,
+   "chemin": "/Game/Props/MonteCarloProps/MonBolRockfaces/SM_BolleneRockfaceTrack0114b",
+   "uv_m": [
+    12.273,
+    12.272
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0114"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0214a": {
+   "longueur_m": 177.0,
+   "hauteur_mediane_m": 88.97,
+   "hauteur_max_m": 101.41,
+   "front": 0.72,
+   "courbure_1_m": -0.00137,
+   "res_pied_m": 16.62,
+   "pente_pied": 0.019,
+   "pente_crete": 0.3126,
+   "recul_m": 109.7,
+   "inclinaison_deg": 39.0,
+   "densite_tri_m2": 0.4,
+   "triangles": 11303,
+   "axe": [
+    0.41821,
+    -0.90835
+   ],
+   "face": [
+    -0.90835,
+    -0.41821
+   ],
+   "centre_m": [
+    93.602,
+    400.417
+   ],
+   "t0_m": -100.421,
+   "z_crete_mediane_m": 156.921,
+   "z_pied_median_m": 68.413,
+   "chemin": "/Game/Props/MonteCarloProps/MonBolRockfaces/SM_BolleneRockfaceTrack0214a",
+   "uv_m": [
+    3.068,
+    3.074
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0214b": {
+   "longueur_m": 277.9,
+   "hauteur_mediane_m": 62.26,
+   "hauteur_max_m": 74.33,
+   "front": 0.7,
+   "courbure_1_m": -0.00031,
+   "res_pied_m": 14.48,
+   "pente_pied": -0.1177,
+   "pente_crete": -0.0874,
+   "recul_m": 57.0,
+   "inclinaison_deg": 47.5,
+   "densite_tri_m2": 0.6,
+   "triangles": 17325,
+   "axe": [
+    0.67564,
+    -0.73723
+   ],
+   "face": [
+    -0.73723,
+    -0.67564
+   ],
+   "centre_m": [
+    -35.185,
+    431.096
+   ],
+   "t0_m": -144.197,
+   "z_crete_mediane_m": 74.675,
+   "z_pied_median_m": 15.628,
+   "chemin": "/Game/Props/MonteCarloProps/MonBolRockfaces/SM_BolleneRockfaceTrack0214b",
+   "uv_m": [
+    23.873,
+    24.055
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0214c": {
+   "longueur_m": 201.0,
+   "hauteur_mediane_m": 35.99,
+   "hauteur_max_m": 57.91,
+   "front": 0.75,
+   "courbure_1_m": -0.01142,
+   "res_pied_m": 10.56,
+   "pente_pied": -0.0615,
+   "pente_crete": 0.1229,
+   "recul_m": 41.69,
+   "inclinaison_deg": 40.8,
+   "densite_tri_m2": 2.1,
+   "triangles": 33613,
+   "axe": [
+    0.03102,
+    -0.99952
+   ],
+   "face": [
+    -0.99952,
+    -0.03102
+   ],
+   "centre_m": [
+    40.961,
+    214.631
+   ],
+   "t0_m": -101.701,
+   "z_crete_mediane_m": 92.953,
+   "z_pied_median_m": 55.908,
+   "chemin": "/Game/Props/MonteCarloProps/MonBolRockfaces/SM_BolleneRockfaceTrack0214c",
+   "uv_m": [
+    3.982,
+    3.961
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_BolleneRockfaceTrack0314a": {
+   "longueur_m": 79.5,
+   "hauteur_mediane_m": 30.21,
+   "hauteur_max_m": 44.43,
+   "front": 0.71,
+   "courbure_1_m": -0.02491,
+   "res_pied_m": 2.57,
+   "pente_pied": -0.1354,
+   "pente_crete": -0.5264,
+   "recul_m": 22.46,
+   "inclinaison_deg": 53.4,
+   "densite_tri_m2": 5.4,
+   "triangles": 25400,
+   "axe": [
+    0.99894,
+    0.04609
+   ],
+   "face": [
+    0.04609,
+    -0.99894
+   ],
+   "centre_m": [
+    100.656,
+    -163.123
+   ],
+   "t0_m": -36.271,
+   "z_crete_mediane_m": -7.54,
+   "z_pied_median_m": -38.404,
+   "chemin": "/Game/Props/MonteCarloProps/MonBolRockfaces/SM_BolleneRockfaceTrack0314a",
+   "uv_m": [
+    100.914,
+    99.681
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0314m": {
+   "longueur_m": 274.8,
+   "hauteur_mediane_m": 116.05,
+   "hauteur_max_m": 164.22,
+   "front": 0.69,
+   "courbure_1_m": -0.00666,
+   "res_pied_m": 3.85,
+   "pente_pied": 0.245,
+   "pente_crete": 0.0195,
+   "recul_m": 123.99,
+   "inclinaison_deg": 43.1,
+   "densite_tri_m2": 0.4,
+   "triangles": 20887,
+   "axe": [
+    0.75878,
+    -0.65135
+   ],
+   "face": [
+    -0.65135,
+    -0.75878
+   ],
+   "centre_m": [
+    7.188,
+    541.196
+   ],
+   "t0_m": -118.095,
+   "z_crete_mediane_m": 200.451,
+   "z_pied_median_m": 85.693,
+   "chemin": "/Game/Props/MonteCarloProps/MonBolRockfaces/SM_MonBolRockfaceTrack0314m",
+   "uv_m": [
+    3.088,
+    3.082
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Engine/EngineMaterials/WorldGridMaterial"
+   ],
+   "retenue": false
+  },
+  "SM_MonBolRockfaceTrack0514a": {
+   "longueur_m": 93.8,
+   "hauteur_mediane_m": 10.41,
+   "hauteur_max_m": 14.41,
+   "front": 0.81,
+   "courbure_1_m": -0.02896,
+   "res_pied_m": 2.03,
+   "pente_pied": -0.0044,
+   "pente_crete": -0.0019,
+   "recul_m": 8.69,
+   "inclinaison_deg": 50.1,
+   "densite_tri_m2": 7.1,
+   "triangles": 10863,
+   "axe": [
+    0.61372,
+    -0.78952
+   ],
+   "face": [
+    -0.78952,
+    -0.61372
+   ],
+   "centre_m": [
+    -267.067,
+    -498.776
+   ],
+   "t0_m": -43.82,
+   "z_crete_mediane_m": -119.766,
+   "z_pied_median_m": -129.75,
+   "chemin": "/Game/Props/MonteCarloProps/MonBolRockfaces/SM_MonBolRockfaceTrack0514a",
+   "uv_m": [
+    3.978,
+    4.001
+   ],
+   "emplacements_de_materiau": 1,
+   "materiaux": [
+    "/Game/Props/MonteCarloProps/MonBolRockfaces/MI_BolleneRockfaceTrack0715a"
+   ],
+   "retenue": false
+  }
+ }
+}

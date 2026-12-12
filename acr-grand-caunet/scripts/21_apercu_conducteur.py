@@ -42,16 +42,27 @@ class Recolte:
     def maillage(self, nom, fam, dest, pos, nrm, uv, tri, *a, **k):
         self.m.append((np.asarray(pos, float), np.asarray(tri)))
 
+    def roche_du_jeu(self, pos, tri):
+        """Pièce de roche du jeu posée (roches_du_jeu.py) : sommets glTF du projet, triangles."""
+        self.m.append((np.asarray(pos, float), np.asarray(tri)))
+
 
 def scene(ref):
     """[(positions glTF, triangles, teinte)] : terrain, chaussée, ouvrages, bande de bord, parois rocheuses."""
     out = []
+    s16.caler_pied_des_roches(ref)                # terrain visible calé sur la roche posée (deux passes, comme 16)
     for fichier, teinte in (("terrain_sol.glb", "terrain"), ("route.glb", "chaussee"), ("ouvrages.glb", "mur"), ("annexes.glb", "annexe"),
                             ("balisage.glb", "mur")):
         for m in s16.lire_glb(s16.MOD / fichier):
             nom = str(m["mat"]["nom"]).lower() + " " + str(m["nom"]).lower()
             tt = teinte if teinte != "annexe" else ("marquage" if "marqu" in nom else "terre" if ("terre" in nom or "plein" in nom) else "annexe")
-            out.append((np.asarray(m["pos"], float), np.asarray(m["idx"]).reshape(-1, 3), tt))
+            pos_, tri_ = np.asarray(m["pos"], float), np.asarray(m["idx"]).reshape(-1, 3)
+            pr = s16.pied_de_roche() if fichier == "terrain_sol.glb" else None
+            if pr is not None:                                            # terrain visible dégagé au pied des parois
+                pos_, tri_, _, b_ = pr.appliquer(pos_, tri_)
+                if b_["sommets_abaisses"]:
+                    print("pied des parois :", b_)
+            out.append((pos_, tri_, tt))
     for m in s16.lire_glb(s16.MOD / "route_habillee.glb"):                # lignes blanches de la chaussée
         if "marqu" in (str(m["mat"]["nom"]) + str(m["nom"])).lower():
             out.append((np.asarray(m["pos"], float) + np.array([0.0, 0.02, 0.0]), np.asarray(m["idx"]).reshape(-1, 3), "marquage"))

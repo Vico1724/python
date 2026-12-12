@@ -166,10 +166,15 @@ def materiau(x):
     EAL.save_asset(objet)
 
 
-def variante(x):
+def variante(x, variantes_de_la_liste=None):
     objet = x["objet"]
     if EAL.does_asset_exist(objet):
         return
+    # parent qui est lui-même une variante du jeu de la liste (lignée des parois rocheuses du jeu, 12/12/2026 :
+    # MI_BolleneRockfaceTrack0814c -> MI_BolleneRockfacesParent) : créé d'abord, quel que soit l'ordre de la liste
+    p = (variantes_de_la_liste or {}).get(x["parent"])
+    if p is not None and p is not x and not EAL.does_asset_exist(x["parent"]):
+        variante(p, {k: v for k, v in variantes_de_la_liste.items() if k != objet})
     parent = unreal.load_asset(x["parent"])
     if parent is None:
         unreal.log_warning(f"variante factice {objet} ignorée : parent {x['parent']} absent")
@@ -206,6 +211,7 @@ def main():
     liste = json.load(open(LISTE, encoding="utf-8"))["factices"]
     # les matériaux d'abord : les variantes factices ont besoin de leur parent
     ordre = {"Material": 0, "MaterialInstanceConstant": 1, "StaticMesh": 2, "Blueprint": 3}
+    mic = {x["objet"]: x for x in liste if x["type"] == "MaterialInstanceConstant"}
     for x in sorted(liste, key=lambda x: ordre.get(x["type"], 9)):
         if x["type"] == "StaticMesh":
             maillage(x["objet"], x.get("bornes_cm"))
@@ -217,7 +223,7 @@ def main():
                 continue
             materiau(x)
         elif x["type"] == "MaterialInstanceConstant":
-            variante(x)
+            variante(x, mic)
         elif x["type"] == "Blueprint":
             blueprint(x["objet"], x.get("parent"))
         elif x["type"] == "Texture2D":

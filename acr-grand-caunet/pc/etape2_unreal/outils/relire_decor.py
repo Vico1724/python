@@ -15,13 +15,16 @@ Contrôles :
      végétation qui ne les reçoit pas ;
   7. les véhicules du jeu ont les feux éteints : chaque composant porte la variante « feux éteints » du paquet sur
      l'emplacement des feux, et aucun de ses emplacements (remplacement, sinon matériau du maillage du jeu) n'est rendu
-     par une variante dont le static switch UseEmissives est vrai (hérité du parent s'il n'est pas réglé).
+     par une variante dont le static switch UseEmissives est vrai (hérité du parent s'il n'est pas réglé) ;
+  8. les parois rocheuses sculptées du jeu (GC_RocheJeu_*) : nombre par maillage et par variante, maillages présents
+     dans le jeu, notre variante sur l'emplacement 0, échelles non nulles, tangage, roulis et échelles gardés.
 Ce script ne prouve pas l'affichage en jeu.
 
 Usage : python pc/etape2_unreal/outils/relire_decor.py [--conteneur Z:/acrxs/unreal/dist] [--paquet paquet_unreal]
 Sortie : pc/etape2_unreal/releves/relecture_decor.json ; code 1 si un contrôle échoue.
 """
 import argparse
+import csv
 import json
 import os
 import re
@@ -37,6 +40,7 @@ KIT = Path(__file__).resolve().parents[1]
 RACINE = KIT.parents[1]
 CELLULE = "1LS8FPM8JIMX697U3QIPKC01K"
 MASQUE_DU_JEU = "acr/Content/Environments/MonteCarloS1Bollene/TerrainMasks/T_Bollene1001_M1.uasset"
+PREFIXE_ROCHE_JEU = "GC_RocheJeu_"            # parois rocheuses sculptées du jeu (construire_niveau.py, 12/12/2026)
 
 
 def dxt5(data, w, h):
@@ -149,7 +153,9 @@ def feux_allumes(chemin, exporter, memo):
 
 def controler_feux(j, man, exporter):
     """Contrôle 7 sur le niveau cuit relu (j) : (bilan, erreurs). exporter(chemin du paquet) -> exports du jeu."""
-    groupes = {e["maillage_jeu"]: e for e in man["elements"] if e["type"] == "InstanceGroup" and e.get("composant") == "acteurs"}
+    # véhicules seulement : les parois rocheuses du jeu (GC_RocheJeu_*) ont leur propre contrôle (controler_roches)
+    groupes = {e["maillage_jeu"]: e for e in man["elements"] if e["type"] == "InstanceGroup" and e.get("composant") == "acteurs"
+               and not e["nom"].startswith(PREFIXE_ROCHE_JEU)}
     if not groupes:
         return {}, []
     vehicules = [o for o in j if o["Type"] == "StaticMeshComponent" and chemin_ue((o.get("Properties") or {}).get("StaticMesh")) in groupes]
@@ -168,6 +174,8 @@ def controler_feux(j, man, exporter):
         effectifs = [om[i] if i < len(om) and om[i] else d for i, d in enumerate(defauts[sm])]
         acteur = (o.get("Outer") or {}).get("ObjectName", "?").rstrip("'").rsplit(".", 1)[-1]
         for m in groupes[sm].get("materiaux_de_remplacement", []):
+            if not m.get("materiau_jeu"):
+                continue
             if m["emplacement"] >= len(effectifs) or effectifs[m["emplacement"]] != m["materiau_jeu"]:
                 sans.append(f"{acteur} ({sm.rsplit('/', 1)[1]}, emplacement {m['emplacement']})")
         lum = [c for c in effectifs if c and feux_allumes(c, exporter, memo) is not False]
@@ -184,6 +192,84 @@ def controler_feux(j, man, exporter):
         erreurs.append(f"{len(sans)} véhicules sans la variante « feux éteints » sur l'emplacement des feux, par exemple {sans[:2]}")
     if allumes:
         erreurs.append(f"{len(allumes)} véhicules aux feux allumés (UseEmissives) ou illisibles, par exemple {allumes[:2]}")
+    return bilan, erreurs
+
+
+def controler_roches(j, man, paquet, tout):
+    """Contrôle 8 sur le niveau cuit relu (j) : (bilan, erreurs). Parois rocheuses sculptées du jeu (groupes « acteurs »
+    GC_RocheJeu_*) : nombre d'acteurs par (maillage du jeu, variante sur l'emplacement 0) d'après le manifeste, maillages
+    présents dans les archives du jeu, variantes présentes, échelles non nulles et uniformes, et tangage, roulis et
+    échelles de la table bien gardés (comptes ; la cuisson n'écrit pas une valeur par défaut : rotation nulle, échelle 1).
+    Rien à contrôler si le manifeste n'a aucun groupe GC_RocheJeu_."""
+    groupes = [e for e in man["elements"] if e["type"] == "InstanceGroup" and e.get("composant") == "acteurs"
+               and e["nom"].startswith(PREFIXE_ROCHE_JEU)]
+    if not groupes:
+        return {}, []
+    par_nom = {e["nom"]: e for e in man["elements"]}
+    voulus, inclines, mis_a_l_echelle, erreurs = {}, 0, 0, []
+    for e in groupes:
+        m0 = next((m for m in e.get("materiaux_de_remplacement", []) if int(m["emplacement"]) == 0), None)
+        if m0 is None:
+            mi = None
+        elif m0.get("materiau"):
+            mi = (par_nom.get(m0["materiau"]) or {}).get("chemin_ue")
+            if mi is None:
+                erreurs.append(f"{e['nom']} : variante {m0['materiau']} absente du manifeste")
+        else:
+            mi = m0.get("materiau_jeu")
+        voulus[(e["maillage_jeu"], mi)] = voulus.get((e["maillage_jeu"], mi), 0) + e["nombre"]
+        with open(Path(paquet) / e["fichier"], encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                inclines += abs(float(r.get("tangage_deg") or 0.0)) > 0.01 or abs(float(r.get("roulis_deg") or 0.0)) > 0.01
+                mis_a_l_echelle += abs(float(r.get("echelle") or 1.0) - 1.0) > 1e-3
+    maillages = {k[0] for k in voulus}
+    roches = [o for o in j if o["Type"] == "StaticMeshComponent" and chemin_ue((o.get("Properties") or {}).get("StaticMesh")) in maillages]
+    poses, nulles, non_uniformes, inclines_cuits, echelles_cuites = {}, [], [], 0, 0
+    for o in roches:
+        p = o["Properties"]
+        om = [chemin_ue(m) for m in (p.get("OverrideMaterials") or [])]
+        k = (chemin_ue(p["StaticMesh"]), om[0] if om else None)
+        poses[k] = poses.get(k, 0) + 1
+        acteur = (o.get("Outer") or {}).get("ObjectName", "?").rstrip("'").rsplit(".", 1)[-1]
+        s = p.get("RelativeScale3D") or {}
+        sx, sy, sz = (float(s.get(c, 1.0)) for c in "XYZ")
+        if min(abs(sx), abs(sy), abs(sz)) < 1e-4:
+            nulles.append(acteur)
+        elif max(sx, sy, sz) - min(sx, sy, sz) > 1e-3 * max(abs(sx), 1.0):
+            non_uniformes.append(acteur)
+        echelles_cuites += abs(sx - 1.0) > 1e-3
+        rot = p.get("RelativeRotation") or {}
+        inclines_cuits += abs(float(rot.get("Pitch", 0.0))) > 0.01 or abs(float(rot.get("Roll", 0.0))) > 0.01
+
+    def court(k):
+        return f"{k[0].rsplit('/', 1)[1]} + {k[1].rsplit('/', 1)[1] if k[1] else 'sans variante'}"
+
+    attendus = sum(voulus.values())
+    bilan = {"poses": len(roches), "attendus": attendus,
+             "par_maillage_et_variante": {court(k): [poses.get(k, 0), v] for k, v in sorted(voulus.items(), key=lambda kv: str(kv[0]))},
+             "inclines": [inclines_cuits, inclines], "mis_a_l_echelle": [echelles_cuites, mis_a_l_echelle],
+             "echelle_nulle": nulles[:10], "echelle_non_uniforme": non_uniformes[:10]}
+    if poses != voulus:
+        autres = {court(k): v for k, v in poses.items() if k not in voulus}
+        manques = {court(k): [poses.get(k, 0), v] for k, v in voulus.items() if poses.get(k, 0) != v}
+        erreurs.append(f"{len(roches)} parois du jeu posées pour {attendus} attendues ; écarts (posées, attendues) : "
+                       f"{dict(list(manques.items())[:3])}" + (f" ; variantes inattendues : {dict(list(autres.items())[:3])}" if autres else ""))
+    absents = sorted(c for c in maillages if paquet_du_jeu(c) not in tout)
+    if absents:
+        erreurs.append(f"maillages de paroi absents du jeu : {absents[:3]}")
+    sans = sorted({k[1] for k in voulus if k[1] and paquet_du_jeu(k[1]) not in tout})
+    if sans:
+        erreurs.append(f"variantes des parois du jeu absentes du conteneur et du jeu : {sans[:3]}")
+    if any(k[1] is None for k in voulus):
+        erreurs.append("groupe de parois du jeu sans matériau de remplacement sur l'emplacement 0 dans le manifeste")
+    if nulles:
+        erreurs.append(f"{len(nulles)} parois du jeu à l'échelle nulle, par exemple {nulles[:2]}")
+    if non_uniformes:
+        erreurs.append(f"{len(non_uniformes)} parois du jeu à l'échelle non uniforme, par exemple {non_uniformes[:2]}")
+    if inclines_cuits != inclines:
+        erreurs.append(f"{inclines_cuits} parois du jeu inclinées (tangage ou roulis) dans le niveau pour {inclines} dans les tables")
+    if echelles_cuites != mis_a_l_echelle:
+        erreurs.append(f"{echelles_cuites} parois du jeu à une échelle autre que 1 dans le niveau pour {mis_a_l_echelle} dans les tables")
     return bilan, erreurs
 
 
@@ -318,10 +404,15 @@ def main():
     if feux:
         bilan["niveau"]["vehicules"] = feux
         erreurs += err_feux
-        voulues = {m["materiau_jeu"] for e in man["elements"] for m in e.get("materiaux_de_remplacement", [])}
+        voulues = {m["materiau_jeu"] for e in man["elements"] for m in e.get("materiaux_de_remplacement", []) if m.get("materiau_jeu")}
         absentes = sorted(c for c in voulues if paquet_du_jeu(c) not in tout)
         if absentes:
             erreurs.append(f"variantes « feux éteints » absentes du jeu : {absentes}")
+    # parois rocheuses sculptées du jeu (12/12/2026) : acteurs de maillage du jeu, rotation complète, notre variante
+    roches, err_roches = controler_roches(j, man, a.paquet, tout)
+    if roches:
+        bilan["niveau"]["parois_du_jeu"] = roches
+        erreurs += err_roches
 
     # sol « façon jeu »
     sol = man.get("sol", {})

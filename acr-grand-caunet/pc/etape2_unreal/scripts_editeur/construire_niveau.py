@@ -20,6 +20,8 @@ Construit le décor de la spéciale GrandCaunet à partir d'un manifeste produit
      releves/maillages_vegetation.json existe, le maillage de chaque plante est rechoisi dans le dossier de son
      essence d'après sa taille (attribution.py) : le manifeste les tire au hasard, souches comprises ;
      décalques du jeu sur la chaussée (groupes « DecalGroup », depuis le 15/11/2026) : un DecalActor par ligne ;
+     parois rocheuses sculptées du jeu (groupes « acteurs » GC_RocheJeu_*, 12/12/2026) : un acteur par ligne, rotation
+     complète, échelle uniforme, une de nos variantes sur l'emplacement 0 ; retirées et reposées à chaque construction ;
   7. enregistrement, et rapport JSON dans <projet>/Saved/GrandCaunet/.
 
 Utilisation, dans l'éditeur (Outils > Exécuter un script Python, ou console « py ») :
@@ -63,6 +65,12 @@ RELIEF_PLAT = "T_GC_Relief_Plat"
 # ne suivrait plus celui de la dalle, d'où des fentes de loin ; cycle 9 de La Sainte Baume).
 LODS_AUTO = {"prefixes": ("SM_GrandCaunetRock_", "SM_GrandCaunetTalusRoche"),
              "paliers": ((1.0, 1.0), (0.5, 0.30), (0.25, 0.12), (0.1, 0.04))}
+# Parois rocheuses sculptées du jeu (12/12/2026, à la place des parois fabriquées par le paquet) : groupes « acteurs » du
+# manifeste dont le nom commence ainsi. Leurs poses changent d'une version à l'autre sous les mêmes étiquettes : leurs
+# acteurs sont retirés puis reposés à chaque construction (Construction.retirer_perimes).
+PREFIXE_ROCHE_JEU = "GC_RocheJeu_"
+# étiquettes des acteurs de maillage posés d'après le manifeste (acteur.label = nom du maillage du paquet)
+PREFIXE_MAILLAGES_DU_PAQUET = "SM_GrandCaunet"
 
 
 def lods_voulus(e):
@@ -304,9 +312,10 @@ def v_acteurs_du_niveau():
     return list(unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors())
 
 
-def v_poser_maillage(sm, pos, lacet, label, dossier_outliner, ombre=True):
+def v_poser_maillage(sm, pos, lacet, label, dossier_outliner, ombre=True, tangage=0.0, roulis=0.0):
+    """tangage et roulis : parois rocheuses du jeu (12/12/2026), posées avec une rotation complète ; 0 pour le reste."""
     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
-    a = eas.spawn_actor_from_object(sm, unreal.Vector(*pos), unreal.Rotator(roll=0.0, pitch=0.0, yaw=lacet))
+    a = eas.spawn_actor_from_object(sm, unreal.Vector(*pos), unreal.Rotator(roll=float(roulis), pitch=float(tangage), yaw=lacet))
     a.set_actor_label(label)
     a.set_folder_path(dossier_outliner)
     c = a.get_editor_property("static_mesh_component")
@@ -314,6 +323,12 @@ def v_poser_maillage(sm, pos, lacet, label, dossier_outliner, ombre=True):
     c.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
     c.set_editor_property("cast_shadow", bool(ombre))
     return a
+
+
+def v_retirer_acteur(acteur):
+    """Retire un acteur du niveau ouvert (parois du jeu reposées à chaque construction, acteurs périmés).
+    [à vérifier : EditorActorSubsystem.destroy_actor, UE 5.x ; jamais appelé ailleurs dans ce fichier]"""
+    return unreal.get_editor_subsystem(unreal.EditorActorSubsystem).destroy_actor(acteur)
 
 
 def v_remplacer_materiau(acteur, emplacement, mi):
@@ -441,6 +456,7 @@ class Construction:
                         for nom in x.get("pour", []):
                             self.parents_du_jeu[nom] = x["objet"]
         self.rapport["variantes_sur_un_materiau_du_jeu"] = 0
+        self.variantes = {}                            # nom -> variante créée (executer), pour les remplacements « materiau »
         self._relief_plat = None
         self.placement = self.origine_ir = None
         if a.placement:
@@ -537,6 +553,10 @@ class Construction:
         # jamais posés seuls, désignés ensuite par des groupes d'instances)
         mesh = [e for e in self.el if e["type"] == "StaticMesh" and (e.get("acteur") or e.get("modele_d_instances"))]
         mats = {e["materiau"] for e in mesh if e.get("materiau")}
+        # nos variantes posées en remplacement sur des acteurs de maillage du jeu (parois rocheuses du jeu, 12/12/2026,
+        # « materiau » ; la forme « materiau_jeu » désigne une variante du jeu, qui n'est pas à créer)
+        mats |= {m["materiau"] for e in self.el if e["type"] == "InstanceGroup" and e.get("composant") == "acteurs"
+                 for m in e.get("materiaux_de_remplacement", []) if m.get("materiau")}
         mi = [self.par_nom[m] for m in sorted(mats) if m in self.par_nom]
         tex = sorted({t for m in mi for t in m["parametres_texture"].values()})
         return [self.par_nom[t] for t in tex if t in self.par_nom], mi, mesh
@@ -776,6 +796,29 @@ class Construction:
         z = p_cm[2] / 100.0 + rep["z0"]
         return R.l93_vers_unreal_acrxs(x, y, z, self.origine_ir, self.placement), lacet - self.placement["theta_deg"]
 
+    def retirer_perimes(self, mesh_el):
+        """Niveau ouvert, avant toute pose (12/12/2026). Un acteur dont l'étiquette existe déjà n'est pas reposé : sans ce
+        ménage, une construction sur un niveau gardé (--incremental sans suppression de la cellule) garderait
+        - les parois rocheuses du jeu (GC_RocheJeu_*) à leurs anciennes poses : leurs étiquettes ne changent pas d'une
+          version à l'autre ; elles sont donc toutes retirées, puis reposées par instances() d'après le manifeste ;
+        - les acteurs de maillage du paquet (SM_GrandCaunet*) que la sélection ne contient plus, par exemple les parois de
+          l'ancienne méthode (SM_GrandCaunetRock_*), dont purger() a supprimé le maillage : ils resteraient vides."""
+        voulus = {e["acteur"]["label"] for e in mesh_el if e.get("acteur")}
+        n_roche = n_autres = 0
+        for x in v_acteurs_du_niveau():
+            label = x.get_actor_label()
+            if label.startswith(PREFIXE_ROCHE_JEU):
+                n_roche += 1
+            elif label.startswith(PREFIXE_MAILLAGES_DU_PAQUET) and label not in voulus:
+                n_autres += 1
+            else:
+                continue
+            v_retirer_acteur(x)
+        self.rapport["acteurs_retires"] = {"parois_du_jeu_reposees": n_roche, "maillages_absents_du_manifeste": n_autres}
+        if n_roche or n_autres:
+            v_journal(f"{n_roche} parois du jeu retirées avant d'être reposées, {n_autres} acteurs de maillage absents de la "
+                      f"sélection retirés")
+
     def eclairage(self):
         if self.a.sans_eclairage:
             return
@@ -813,19 +856,31 @@ class Construction:
                     self.alerte(f"{e['maillage_jeu']} : factice absent (lancer creer_factices.py) ; {e['nom']} ignoré")
                     continue
                 sm = v_charger(e["maillage_jeu"])
+                roche = e["nom"].startswith(PREFIXE_ROCHE_JEU)
                 # feux éteints (16_paquet_unreal.py, materiaux_de_remplacement) : variante du jeu désignée par son factice.
                 # Un véhicule dont la variante ne peut être posée n'est pas posé : il garderait les feux de son maillage
                 # (SM_MpvA : feux allumés et clignotants en marche, essai de la seizième version).
-                remplace = [(int(m["emplacement"]), m["materiau_jeu"]) for m in e.get("materiaux_de_remplacement", [])]
-                manque = [c for _, c in remplace if not v_existe(c)]
+                # Parois rocheuses du jeu (12/12/2026) : « materiau » désigne une de NOS variantes (élément MaterialInstance
+                # du manifeste), créée par executer() avant la pose (self.variantes) ; une paroi sans elle n'est pas posée.
+                remplace, manque = [], []
+                for m in e.get("materiaux_de_remplacement", []):
+                    if m.get("materiau"):
+                        mi = self.variantes.get(m["materiau"])
+                        if mi is None:
+                            manque.append(f"variante {m['materiau']} absente du manifeste ou non créée")
+                    else:
+                        mi = v_charger(m["materiau_jeu"]) if v_existe(m["materiau_jeu"]) else None
+                        if mi is None:
+                            manque.append(f"{m['materiau_jeu']} : factice absent (lancer creer_factices.py)")
+                    remplace.append((int(m["emplacement"]), mi))
                 if manque:
-                    self.alerte(f"{manque[0]} : factice absent (lancer creer_factices.py) ; {e['nom']} ignoré (feux allumés sinon)")
+                    self.alerte(f"{manque[0]} ; {e['nom']} ignoré" + ("" if roche else " (feux allumés sinon)"))
                     continue
                 if remplace and v_nombre_emplacements(sm) < max(i for i, _ in remplace) + 1:
                     self.alerte(f"{e['maillage_jeu']} : factice à {v_nombre_emplacements(sm)} emplacements de matériau pour "
                                 f"{e.get('emplacements_de_materiau')} dans le jeu (relancer creer_factices.py) ; {e['nom']} ignoré")
                     continue
-                remplace = [(i, v_charger(c)) for i, c in remplace]
+                dossier_outliner = e.get("dossier_outliner") or "GrandCaunet/Mobilier"
                 deja = {x.get_actor_label() for x in v_acteurs_du_niveau()}
                 with open(self.fichier(e), encoding="utf-8") as f:
                     for r in csv.DictReader(f):
@@ -837,13 +892,20 @@ class Construction:
                         if label in deja:
                             continue
                         p, lacet = self.position((float(r["x_cm"]), float(r["y_cm"]), float(r["z_cm"])), float(r["lacet_deg"]))
-                        a = v_poser_maillage(sm, p, lacet, label, "GrandCaunet/Mobilier")
+                        # tangage et roulis (0 si la colonne manque) : inchangés en mode acrxs, qui ne tourne qu'autour de
+                        # la verticale (self.position ne retire theta qu'au lacet)
+                        a = v_poser_maillage(sm, p, lacet, label, dossier_outliner, True,
+                                             float(r.get("tangage_deg") or 0.0), float(r.get("roulis_deg") or 0.0))
                         for i, mi in remplace:
                             v_remplacer_materiau(a, i, mi)
                         s = float(r.get("echelle") or 1.0)
+                        if s <= 0.0:
+                            self.alerte(f"{label} : échelle {s} dans la table ; posé à l'échelle 1")
+                            s = 1.0
                         if abs(s - 1.0) > 1e-3:
                             a.set_actor_scale3d(unreal.Vector(s, s, s))
-                        self.rapport["acteurs_de_mobilier"] = self.rapport.get("acteurs_de_mobilier", 0) + 1
+                        cle = "acteurs_de_roche" if roche else "acteurs_de_mobilier"
+                        self.rapport[cle] = self.rapport.get(cle, 0) + 1
                         if remplace:
                             self.rapport["materiaux_remplaces"] = self.rapport.get("materiaux_remplaces", 0) + len(remplace)
                 continue
@@ -923,6 +985,7 @@ class Construction:
         self.purger()
         textures = {e["nom"]: self.importer_texture(e) for e in tex_el}
         variantes = {e["nom"]: self.variante(e, textures) for e in mi_el}
+        self.variantes = variantes                       # posées ensuite par instances() sur les parois du jeu
         maillages = {}
         for e in mesh_el:
             sm = self.importer_maillage(e)
@@ -938,6 +1001,7 @@ class Construction:
             # --niveau : voie hybride, le niveau prend le chemin d'une cellule de Hafren South (PROTOCOLE.md § 0 quater)
             niveau = a.niveau or self.man["essais"][a.etendue]["niveau"]
             v_ouvrir_ou_creer_niveau(niveau)
+            self.retirer_perimes(mesh_el)
             deja = {x.get_actor_label() for x in v_acteurs_du_niveau()}
             for e in mesh_el:
                 ac = e.get("acteur")

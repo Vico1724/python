@@ -1,0 +1,2144 @@
+{
+ "note": "Parois et talus rocheux du bord de route, RELUS le 13/11/2026 sur des planches de la vidéo de reconnaissance (une vue tous les 6 m, scripts/24_planches_parois.py ; relevé brut dans data/reference/releve_parois_v2/). Chaque emprise est lue au PK où la roche arrive à hauteur de la voiture, puis ramenée au PK réel par scripts/calage_reco.py. Pourquoi cette relecture : en jeu (quatrième version), des parois étaient décalées de 20 à 40 m, deux fois trop hautes, ou posées là où il n'y a qu'un talus de terre ou de rocaille. L'ancienne liste est gardée sous parois_avant_la_relecture. decalage_m = distance du bord de chaussée au pied ; hauteur_m = au-dessus de la chaussée.",
+ "genres": {
+  "lite": "roche en place, front continu et raide : maillage de roche (16_paquet_unreal.py)",
+  "eboulis": "rocaille : talus incliné de pierres, de roche brisée et de terre ; pas de maillage, le sol y est peint en pierraille (15b_sols_du_jeu.py) et semé de pierres calcaires (16_paquet_unreal.py)",
+  "blocs": "roche en place en gros blocs disjoints : maillage de roche (16_paquet_unreal.py)"
+ },
+ "parois": [
+  {
+   "pk_debut_m": 3036.0,
+   "pk_fin_m": 3186.0,
+   "cote": "droite",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    1.0,
+    2.8
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc crayeux à beige, délité",
+   "teinte": "craie",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     3038.0,
+     1.0
+    ],
+    [
+     3055.0,
+     1.5
+    ],
+    [
+     3075.0,
+     1.4
+    ],
+    [
+     3100.0,
+     2.0
+    ],
+    [
+     3125.0,
+     2.8
+    ],
+    [
+     3140.0,
+     2.4
+    ],
+    [
+     3160.0,
+     1.5
+    ],
+    [
+     3184.0,
+     1.0
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    3036,
+    3186
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 3 050 à 3 150 (à droite) : talus de calcaire marneux blanc-gris délité, 1 à 2,5 m, herbe verte au pied, garrigue dessus"
+  },
+  {
+   "pk_debut_m": 262.0,
+   "pk_fin_m": 276.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    0.5,
+    1.2
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "blanc-gris",
+   "pk_reconnaissance_m": [
+    262,
+    292
+   ],
+   "zone_relue": 1,
+   "confiance": "moyenne",
+   "rogne_street_view": [
+    262.0,
+    292.0
+   ]
+  },
+  {
+   "pk_debut_m": 278.0,
+   "pk_fin_m": 416.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    0.9,
+    2.2
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     280.0,
+     0.9
+    ],
+    [
+     300.0,
+     1.2
+    ],
+    [
+     330.0,
+     1.6
+    ],
+    [
+     350.0,
+     2.2
+    ],
+    [
+     368.0,
+     2.0
+    ],
+    [
+     385.0,
+     1.4
+    ],
+    [
+     400.0,
+     1.2
+    ],
+    [
+     414.0,
+     0.9
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    278,
+    416
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 300 : banc de calcaire gris clair en lits de 0,8 à 1,5 m au ras ; PK 350 : paroi continue de 2 à 2,5 m ; PK 400 : bancs de 1 à 1,5 m"
+  },
+  {
+   "pk_debut_m": 478.0,
+   "pk_fin_m": 533.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    1.6
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     480.0,
+     1.0
+    ],
+    [
+     495.0,
+     1.5
+    ],
+    [
+     515.0,
+     1.6
+    ],
+    [
+     530.0,
+     1.0
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    478,
+    533
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 500 : affleurement de calcaire gris clair en bancs de 1,2 à 1,8 m, en retrait, herbe sèche devant"
+  },
+  {
+   "pk_debut_m": 535.0,
+   "pk_fin_m": 575.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.4,
+    0.8
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "brun (feuilles) avec pierres grises",
+   "pk_reconnaissance_m": [
+    535,
+    575
+   ],
+   "zone_relue": 3,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 575.0,
+   "pk_fin_m": 583.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.8,
+    1.2
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "gris-beige",
+   "pk_reconnaissance_m": [
+    575,
+    583
+   ],
+   "zone_relue": 4,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 588.0,
+   "pk_fin_m": 772.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    0.6,
+    2.2
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     590.0,
+     0.6
+    ],
+    [
+     605.0,
+     1.1
+    ],
+    [
+     620.0,
+     1.6
+    ],
+    [
+     650.0,
+     1.8
+    ],
+    [
+     672.0,
+     1.7
+    ],
+    [
+     690.0,
+     0.9
+    ],
+    [
+     705.0,
+     1.0
+    ],
+    [
+     725.0,
+     2.1
+    ],
+    [
+     745.0,
+     2.2
+    ],
+    [
+     760.0,
+     1.5
+    ],
+    [
+     770.0,
+     1.0
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    588,
+    772
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 650 : paroi de calcaire en bancs horizontaux de 1,5 à 2 m ; PK 700 : bancs affleurants de 0,5 à 1,5 m sous la garrigue ; PK 750 : talus rocheux très fracturé de 1,5 à 2,5 m, garrigue dans les fissures"
+  },
+  {
+   "pk_debut_m": 774.0,
+   "pk_fin_m": 795.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "blanc-gris, blocs épars et dalles",
+   "pk_reconnaissance_m": [
+    755,
+    795
+   ],
+   "zone_relue": 6,
+   "confiance": "bonne",
+   "rogne_street_view": [
+    755.0,
+    795.0
+   ]
+  },
+  {
+   "pk_debut_m": 795.0,
+   "pk_fin_m": 808.0,
+   "cote": "gauche",
+   "decalage_m": 2.5,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "blanc-gris",
+   "pk_reconnaissance_m": [
+    795,
+    808
+   ],
+   "zone_relue": 6,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 812.0,
+   "pk_fin_m": 926.0,
+   "cote": "gauche",
+   "decalage_m": 0.4,
+   "hauteur_m": [
+    0.6,
+    1.2
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     814.0,
+     0.7
+    ],
+    [
+     830.0,
+     0.9
+    ],
+    [
+     850.0,
+     1.1
+    ],
+    [
+     875.0,
+     1.2
+    ],
+    [
+     895.0,
+     0.9
+    ],
+    [
+     915.0,
+     0.8
+    ],
+    [
+     924.0,
+     0.6
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    812,
+    926
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 800 à 900 : bancs calcaires gris bas, 0,5 à 1,2 m, au ras, garrigue et pins dessus"
+  },
+  {
+   "pk_debut_m": 944.0,
+   "pk_fin_m": 962.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "blanc-gris",
+   "pk_reconnaissance_m": [
+    944,
+    962
+   ],
+   "zone_relue": 9,
+   "confiance": "bonne"
+  },
+  {
+   "pk_debut_m": 966.0,
+   "pk_fin_m": 1197.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    0.9,
+    1.6
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     968.0,
+     0.9
+    ],
+    [
+     985.0,
+     1.3
+    ],
+    [
+     1010.0,
+     1.4
+    ],
+    [
+     1030.0,
+     1.4
+    ],
+    [
+     1050.0,
+     1.3
+    ],
+    [
+     1075.0,
+     1.2
+    ],
+    [
+     1095.0,
+     1.6
+    ],
+    [
+     1115.0,
+     1.6
+    ],
+    [
+     1135.0,
+     1.0
+    ],
+    [
+     1155.0,
+     1.0
+    ],
+    [
+     1175.0,
+     1.4
+    ],
+    [
+     1195.0,
+     1.0
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    966,
+    1197
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 1 000 à 1 200 : talus rocheux continu de calcaire gris clair fracturé, 1 à 2 m, au ras, garrigue dense et pins dessus"
+  },
+  {
+   "pk_debut_m": 1258.0,
+   "pk_fin_m": 1306.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.8,
+    1.5
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "beige-ocre et blanc",
+   "pk_reconnaissance_m": [
+    1258,
+    1306
+   ],
+   "zone_relue": 14,
+   "confiance": "bonne"
+  },
+  {
+   "pk_debut_m": 1306.0,
+   "pk_fin_m": 1318.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "blanc-gris, gros affleurements",
+   "pk_reconnaissance_m": [
+    1306,
+    1318
+   ],
+   "zone_relue": 14,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 1318.0,
+   "pk_fin_m": 1338.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris et ocre, banc rocheux",
+   "pk_reconnaissance_m": [
+    1318,
+    1338
+   ],
+   "zone_relue": 15,
+   "confiance": "bonne"
+  },
+  {
+   "pk_debut_m": 1338.0,
+   "pk_fin_m": 1366.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.8,
+    1.2
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "gris-beige, blocs",
+   "pk_reconnaissance_m": [
+    1338,
+    1366
+   ],
+   "zone_relue": 16,
+   "confiance": "bonne"
+  },
+  {
+   "pk_debut_m": 1366.0,
+   "pk_fin_m": 1396.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "brun-rouge (terre et feuilles) avec pierres",
+   "pk_reconnaissance_m": [
+    1366,
+    1396
+   ],
+   "zone_relue": 16,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 1575.0,
+   "pk_fin_m": 1646.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    0.6,
+    1.3
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     1577.0,
+     0.6
+    ],
+    [
+     1590.0,
+     0.8
+    ],
+    [
+     1605.0,
+     1.2
+    ],
+    [
+     1625.0,
+     1.3
+    ],
+    [
+     1644.0,
+     1.0
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    1575,
+    1646
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 1 600 : talus rocheux continu de blocs calcaires gris disjoints dans une terre rouge, 1 à 1,5 m"
+  },
+  {
+   "pk_debut_m": 1663.0,
+   "pk_fin_m": 1772.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    0.6,
+    1.2
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     1665.0,
+     1.0
+    ],
+    [
+     1685.0,
+     1.2
+    ],
+    [
+     1700.0,
+     1.1
+    ],
+    [
+     1725.0,
+     0.9
+    ],
+    [
+     1750.0,
+     0.8
+    ],
+    [
+     1770.0,
+     0.6
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    1663,
+    1772
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 1 700 : dalle et bancs de calcaire blanc-gris, 0,5 à 1,5 m ; PK 1 750 : calcaire blanc fracturé en dalles de 0,5 à 1 m"
+  },
+  {
+   "pk_debut_m": 1794.3,
+   "pk_fin_m": 1808.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "ocre et brun",
+   "pk_reconnaissance_m": [
+    1794,
+    1826
+   ],
+   "zone_relue": 20,
+   "confiance": "bonne",
+   "rogne_street_view": [
+    1794.3,
+    1827.3
+   ]
+  },
+  {
+   "pk_debut_m": 1810.0,
+   "pk_fin_m": 1869.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    0.8,
+    1.3
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     1812.0,
+     0.8
+    ],
+    [
+     1830.0,
+     1.2
+    ],
+    [
+     1850.0,
+     1.3
+    ],
+    [
+     1866.0,
+     1.0
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    1810,
+    1869
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 1 850 : bancs de calcaire gris en lits fins sous une terre rouge, 1 à 1,5 m continus"
+  },
+  {
+   "pk_debut_m": 1885.0,
+   "pk_fin_m": 1916.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    0.8,
+    1.1
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     1887.0,
+     0.8
+    ],
+    [
+     1900.0,
+     1.1
+    ],
+    [
+     1914.0,
+     1.0
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    1885,
+    1916
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 1 900 : banc continu de calcaire gris en lits fins, 0,8 à 1,2 m"
+  },
+  {
+   "pk_debut_m": 1934.0,
+   "pk_fin_m": 1982.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    0.8,
+    1.2
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     1936.0,
+     0.8
+    ],
+    [
+     1950.0,
+     1.2
+    ],
+    [
+     1965.0,
+     1.0
+    ],
+    [
+     1980.0,
+     1.2
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    1934,
+    1982
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 1 950 : talus de calcaire blanc très clair, broyé et fissuré, 1 à 1,5 m"
+  },
+  {
+   "pk_debut_m": 1996.0,
+   "pk_fin_m": 2193.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    1.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     1998.0,
+     1.0
+    ],
+    [
+     2015.0,
+     1.2
+    ],
+    [
+     2035.0,
+     1.6
+    ],
+    [
+     2060.0,
+     1.5
+    ],
+    [
+     2090.0,
+     1.4
+    ],
+    [
+     2110.0,
+     2.0
+    ],
+    [
+     2125.0,
+     3.0
+    ],
+    [
+     2140.0,
+     3.8
+    ],
+    [
+     2152.0,
+     4.0
+    ],
+    [
+     2165.0,
+     3.2
+    ],
+    [
+     2180.0,
+     2.2
+    ],
+    [
+     2191.0,
+     1.4
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    1996,
+    2193
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 2 050 et 2 100 : banc continu de calcaire gris clair de 1 à 2 m sous terre rouge et garrigue dense ; PK 2 150 : haute paroi de calcaire gris très clair à grandes fissures verticales, 4 m"
+  },
+  {
+   "pk_debut_m": 2278.0,
+   "pk_fin_m": 2472.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    1.4,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc crayeux à beige, délité",
+   "teinte": "craie",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     2280.0,
+     1.4
+    ],
+    [
+     2300.0,
+     1.5
+    ],
+    [
+     2320.0,
+     2.0
+    ],
+    [
+     2340.0,
+     2.8
+    ],
+    [
+     2360.0,
+     3.0
+    ],
+    [
+     2385.0,
+     2.8
+    ],
+    [
+     2405.0,
+     2.6
+    ],
+    [
+     2430.0,
+     2.6
+    ],
+    [
+     2450.0,
+     2.6
+    ],
+    [
+     2468.0,
+     1.6
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    2278,
+    2472
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 2 300 : calcaire marneux beige-gris délité, 1 à 2 m ; PK 2 350 : grand talus rocheux gris-blanc, 2,5 à 4 m ; PK 2 400 et 2 450 : calcaire crayeux beige clair, 2 à 3 m"
+  },
+  {
+   "pk_debut_m": 2658.0,
+   "pk_fin_m": 2758.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    0.8,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc crayeux à beige, délité",
+   "teinte": "craie",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     2660.0,
+     0.8
+    ],
+    [
+     2680.0,
+     1.0
+    ],
+    [
+     2700.0,
+     1.3
+    ],
+    [
+     2720.0,
+     1.2
+    ],
+    [
+     2735.0,
+     2.4
+    ],
+    [
+     2748.0,
+     3.0
+    ],
+    [
+     2756.0,
+     2.0
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    2658,
+    2758
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 2 650 et 2 700 : talus de calcaire blanc délité de 1 à 1,5 m ; PK 2 750 : haute tranchée de calcaire blanc crayeux, 2,5 à 4 m"
+  },
+  {
+   "pk_debut_m": 2779.0,
+   "pk_fin_m": 3027.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    0.9,
+    3.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire blanc crayeux à beige, délité",
+   "teinte": "craie",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     2781.0,
+     2.2
+    ],
+    [
+     2795.0,
+     3.0
+    ],
+    [
+     2810.0,
+     2.6
+    ],
+    [
+     2830.0,
+     1.8
+    ],
+    [
+     2850.0,
+     1.5
+    ],
+    [
+     2875.0,
+     1.4
+    ],
+    [
+     2900.0,
+     1.2
+    ],
+    [
+     2925.0,
+     1.4
+    ],
+    [
+     2948.0,
+     2.2
+    ],
+    [
+     2965.0,
+     1.8
+    ],
+    [
+     2985.0,
+     1.1
+    ],
+    [
+     3020.0,
+     0.9
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    2779,
+    3027
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 2 800 : talus raide de calcaire blanc-gris délité, 2 à 3 m ; PK 2 850 : calcaire blanc sous un fourré de chênes ; PK 2 950 : talus rocheux continu de calcaire beige-blanc délité, 1,5 à 2,5 m ; PK 3 000 : 0,8 à 1,2 m sous les pins"
+  },
+  {
+   "pk_debut_m": 3477.0,
+   "pk_fin_m": 3524.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "blocs",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     3479.0,
+     1.4
+    ],
+    [
+     3490.0,
+     2.0
+    ],
+    [
+     3505.0,
+     1.6
+    ],
+    [
+     3522.0,
+     1.0
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    3477,
+    3524
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 3 500 : talus raide de terre rousse et de blocs calcaires gris, 1,5 à 2 m"
+  },
+  {
+   "pk_debut_m": 3722.0,
+   "pk_fin_m": 3756.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    1.0,
+    2.3
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris-beige, plaquettes calcaires empilées, rouille par endroits",
+   "pk_reconnaissance_m": [
+    3722,
+    3756
+   ],
+   "pk_corrige_m": [
+    3725.0,
+    3753.0
+   ],
+   "source": "relecture de la reconnaissance du 14/11/2026 (data/reference/relecture_reco_v8.json, PK 3722-3756 : 2 à 2,3 m de 3724 à 3738, 1,2 à 1,5 m vers 3745, ≈ 0,8 m au bout ; verge d'herbe de 0,5 à 1 m au pied) et paire du PK 3720 (figures/compare_jeu_14_11_v11/pk_3720.jpg)",
+   "confiance": "bonne",
+   "controle": "test de la douzième version (14/11/2026) : remplace le mur de pierre sèche de 2,2 m (parapets_hors_tablier 3722,5-3756,5, gauche), rendu en « immense parapet » à la sortie du carrefour du Lion d'Or là où la reconnaissance montre un talus de roche litée. pk_corrige_m est resserré de 3 m à chaque bout parce que 16_paquet_unreal.py allonge chaque paroi de 6 m et la fait mourir en sifflet sur 7 m : la roche visible couvre ainsi ≈ 3721-3757. La collision reste assurée par le mur invisible (rendu « roche ») de ouvrages_parapets.json."
+  },
+  {
+   "pk_debut_m": 3822.0,
+   "pk_fin_m": 4064.0,
+   "cote": "gauche",
+   "decalage_m": 0.2,
+   "hauteur_m": [
+    0.8,
+    1.5
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     3824.0,
+     0.8
+    ],
+    [
+     3845.0,
+     1.0
+    ],
+    [
+     3870.0,
+     1.5
+    ],
+    [
+     3895.0,
+     1.0
+    ],
+    [
+     3920.0,
+     1.1
+    ],
+    [
+     3955.0,
+     1.5
+    ],
+    [
+     3985.0,
+     1.4
+    ],
+    [
+     4005.0,
+     1.1
+    ],
+    [
+     4030.0,
+     1.0
+    ],
+    [
+     4050.0,
+     1.0
+    ],
+    [
+     4062.0,
+     0.8
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    3822,
+    4064
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 3 850 à 4 050 : banc continu de calcaire gris clair fracturé, 0,8 à 1,5 m, nappe de garrigue verte dessus"
+  },
+  {
+   "pk_debut_m": 4079.9,
+   "pk_fin_m": 4106.7,
+   "cote": "gauche",
+   "decalage_m": 3.0,
+   "hauteur_m": [
+    2.0,
+    4.0
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "gris-brun, beige, lits minces horizontaux",
+   "pk_reconnaissance_m": [
+    4070,
+    4097
+   ],
+   "zone_relue": 38,
+   "confiance": "moyenne",
+   "avant_le_test_v12": {
+    "decalage_m": 4.0,
+    "pk_corrige_m": null,
+    "hauteur_corrigee_m": null
+   },
+   "pk_corrige_m": [
+    4082.0,
+    4102.0
+   ],
+   "hauteur_corrigee_m": [
+    1.2,
+    2.5
+   ],
+   "controle": "test de la douzième version (14/11/2026) : le mur de pierre sèche de 2,3 m posé devant cette paroi (parapets_hors_tablier 4079-4105, gauche) est retiré : c'est elle qui rend le talus de plaquettes de l'extérieur de l'épingle du km 4,08. Recul du pied ramené de 4,0 à 3,0 m (derrière la surlargeur de gravier, relecture_reco_v8.json), hauteur 2 à 2,5 m s'abaissant vers 1 m au bout (1,2 à 2,5 m au lieu de 2 à 4 m). pk_corrige_m 4082-4102 : avec l'allonge de 6 m et le sifflet de 7 m de 16_paquet_unreal.py, et l'arrêt contre le parapet béton du ponceau 4074 (fin 4080), la roche visible couvre ≈ 4081-4108. La collision reste assurée par le mur invisible (rendu « roche ») de ouvrages_parapets.json."
+  },
+  {
+   "pk_debut_m": 4112.0,
+   "pk_fin_m": 4180.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    0.7,
+    1.1
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     4114.0,
+     0.7
+    ],
+    [
+     4130.0,
+     1.0
+    ],
+    [
+     4155.0,
+     1.1
+    ],
+    [
+     4178.0,
+     0.8
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    4112,
+    4180
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 4 150 : bancs calcaires gris fracturés dans une terre rouge-brique, 0,8 à 1,2 m, garrigue verte dessus"
+  },
+  {
+   "pk_debut_m": 4200.9,
+   "pk_fin_m": 4258.4,
+   "cote": "gauche",
+   "decalage_m": 0.6,
+   "hauteur_m": [
+    0.8,
+    1.5
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "gris, blanc-gris",
+   "pk_reconnaissance_m": [
+    4192,
+    4250
+   ],
+   "zone_relue": 39,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 4258.4,
+   "pk_fin_m": 4270.0,
+   "cote": "gauche",
+   "decalage_m": 0.6,
+   "hauteur_m": [
+    0.3,
+    0.6
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "blanc-gris",
+   "pk_reconnaissance_m": [
+    4250,
+    4295
+   ],
+   "zone_relue": 40,
+   "confiance": "faible",
+   "rogne_street_view": [
+    4258.4,
+    4303.0
+   ]
+  },
+  {
+   "pk_debut_m": 4272.0,
+   "pk_fin_m": 4334.0,
+   "cote": "gauche",
+   "decalage_m": 0.3,
+   "hauteur_m": [
+    0.7,
+    1.1
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     4274.0,
+     0.7
+    ],
+    [
+     4290.0,
+     1.0
+    ],
+    [
+     4310.0,
+     1.1
+    ],
+    [
+     4332.0,
+     0.8
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    4272,
+    4334
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 4 300 : talus continu de calcaire gris en plaquettes et dalles empilées, 0,8 à 1,2 m, nappe de garrigue"
+  },
+  {
+   "pk_debut_m": 4394.2,
+   "pk_fin_m": 4425.3,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.5
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "blanc-gris",
+   "pk_reconnaissance_m": [
+    4390,
+    4424
+   ],
+   "zone_relue": 42,
+   "confiance": "faible"
+  },
+  {
+   "pk_debut_m": 4425.3,
+   "pk_fin_m": 4446.4,
+   "cote": "gauche",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    0.4,
+    0.7
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "blanc-gris",
+   "pk_reconnaissance_m": [
+    4424,
+    4447
+   ],
+   "zone_relue": 42,
+   "confiance": "bonne",
+   "avant_street_view": {
+    "hauteur_m": [
+     2.0,
+     2.5
+    ]
+   },
+   "note_street_view": "PK 4 400 et 4 450 (planches) : talus bas de plaquettes calcaires de 0,3 à 0,5 m sous herbe et garrigue, et non une paroi de 2 à 2,5 m ; gardé bas (« roche_a_retirer » de confiance 0,7 : la roche existe, basse)",
+   "source_correction": "street_view_2026_12_11"
+  },
+  {
+   "pk_debut_m": 4460.1,
+   "pk_fin_m": 4513.2,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.5,
+    1.2
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "gris-blanc, terre brun-rouge",
+   "pk_reconnaissance_m": [
+    4462,
+    4515
+   ],
+   "zone_relue": 43,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 4581.4,
+   "pk_fin_m": 4630.6,
+   "cote": "gauche",
+   "decalage_m": 0.6,
+   "hauteur_m": [
+    0.8,
+    1.2
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "gris-brun, terre brune",
+   "pk_reconnaissance_m": [
+    4583,
+    4632
+   ],
+   "zone_relue": 44,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 4779.2,
+   "pk_fin_m": 4819.3,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.3,
+    0.6
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "blanc-gris, herbe",
+   "pk_reconnaissance_m": [
+    4780,
+    4820
+   ],
+   "zone_relue": 45,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 4819.3,
+   "pk_fin_m": 4865.5,
+   "cote": "gauche",
+   "decalage_m": 0.6,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "ocre, blanc-gris",
+   "pk_reconnaissance_m": [
+    4820,
+    4866
+   ],
+   "zone_relue": 45,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 5572.0,
+   "pk_fin_m": 5672.0,
+   "cote": "gauche",
+   "decalage_m": 0.2,
+   "hauteur_m": [
+    0.7,
+    3.5
+   ],
+   "genre": "lite",
+   "raide": true,
+   "couleur": "calcaire gris clair fracturé en bancs",
+   "teinte": "gris",
+   "continue": true,
+   "profil_hauteur_m": [
+    [
+     5588.0,
+     2.0
+    ],
+    [
+     5600.0,
+     3.4
+    ],
+    [
+     5615.0,
+     3.5
+    ],
+    [
+     5630.0,
+     2.8
+    ],
+    [
+     5645.0,
+     1.3
+    ],
+    [
+     5660.0,
+     1.0
+    ],
+    [
+     5670.0,
+     0.7
+    ]
+   ],
+   "pk_reconnaissance_m": [
+    5572,
+    5672
+   ],
+   "confiance": "bonne",
+   "source": "street_view_2026_12_11",
+   "releve_street_view": "PK 5 600 : paroi de calcaire gris très clair à fissures, 3 à 4 m, garrigue et pins au sommet ; PK 5 650 : bancs blancs de 0,5 à 1,5 m"
+  },
+  {
+   "pk_debut_m": 6128.0,
+   "pk_fin_m": 6190.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    0.6,
+    1.0
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "blanc, herbe verte",
+   "pk_reconnaissance_m": [
+    6128,
+    6190
+   ],
+   "zone_relue": 48,
+   "confiance": "moyenne"
+  },
+  {
+   "pk_debut_m": 6438.9,
+   "pk_fin_m": 6464.1,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.4,
+    0.8
+   ],
+   "genre": "eboulis",
+   "raide": false,
+   "couleur": "blanc, herbe verte",
+   "pk_reconnaissance_m": [
+    6436,
+    6460
+   ],
+   "zone_relue": 49,
+   "confiance": "moyenne"
+  }
+ ],
+ "parois_avant_la_relecture": [
+  {
+   "pk_debut_m": 345.0,
+   "pk_fin_m": 400.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 520.0,
+   "pk_fin_m": 555.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 555.0,
+   "pk_fin_m": 622.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.5,
+    2.0
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 680.0,
+   "pk_fin_m": 745.0,
+   "cote": "gauche",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    1.5,
+    2.5
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 745.0,
+   "pk_fin_m": 800.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 820.0,
+   "pk_fin_m": 855.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 855.0,
+   "pk_fin_m": 878.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    1.2,
+    1.5
+   ],
+   "genre": "lite",
+   "collision": "mur de data/reference/ouvrages_parapets.json"
+  },
+  {
+   "pk_debut_m": 960.0,
+   "pk_fin_m": 1040.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 1095.0,
+   "pk_fin_m": 1135.0,
+   "cote": "gauche",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    1.8,
+    2.2
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 1135.0,
+   "pk_fin_m": 1175.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 1180.0,
+   "pk_fin_m": 1205.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.5,
+    2.0
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 1262.0,
+   "pk_fin_m": 1310.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    0.3,
+    0.6
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 1322.0,
+   "pk_fin_m": 1345.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.0,
+    1.2
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 1345.0,
+   "pk_fin_m": 1400.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    0.8,
+    1.0
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 1575.0,
+   "pk_fin_m": 1625.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    1.2
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 1728.0,
+   "pk_fin_m": 1760.0,
+   "cote": "gauche",
+   "decalage_m": 0.7,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "lite",
+   "collision": "mur de data/reference/ouvrages_parapets.json"
+  },
+  {
+   "pk_debut_m": 1800.0,
+   "pk_fin_m": 1865.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 1885.0,
+   "pk_fin_m": 1915.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.5,
+    0.8
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 1935.0,
+   "pk_fin_m": 1962.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "eboulis",
+   "recalage_pk_m": -4,
+   "note_recalage": "relief laser : sur place le terrain n'atteint que 82% de la hauteur relevée ; 92% une fois la paroi glissée de -4 m"
+  },
+  {
+   "pk_debut_m": 1962.0,
+   "pk_fin_m": 1985.0,
+   "cote": "gauche",
+   "decalage_m": 0.7,
+   "hauteur_m": [
+    1.0,
+    1.3
+   ],
+   "genre": "blocs",
+   "recalage_pk_m": 10,
+   "note_recalage": "relief laser : sur place le terrain n'atteint que 65% de la hauteur relevée ; 100% une fois la paroi glissée de +10 m"
+  },
+  {
+   "pk_debut_m": 2000.0,
+   "pk_fin_m": 2012.0,
+   "cote": "gauche",
+   "decalage_m": 0.7,
+   "hauteur_m": [
+    0.9,
+    1.1
+   ],
+   "genre": "blocs"
+  },
+  {
+   "pk_debut_m": 2024.0,
+   "pk_fin_m": 2035.0,
+   "cote": "gauche",
+   "decalage_m": 0.7,
+   "hauteur_m": [
+    0.9,
+    1.1
+   ],
+   "genre": "blocs",
+   "collision": "mur de data/reference/ouvrages_parapets.json"
+  },
+  {
+   "pk_debut_m": 2075.0,
+   "pk_fin_m": 2100.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.9,
+    1.1
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 2100.0,
+   "pk_fin_m": 2140.0,
+   "cote": "gauche",
+   "decalage_m": 0.4,
+   "hauteur_m": [
+    2.0,
+    2.5
+   ],
+   "genre": "lite",
+   "collision": "mur de data/reference/ouvrages_parapets.json"
+  },
+  {
+   "pk_debut_m": 2155.0,
+   "pk_fin_m": 2188.0,
+   "cote": "gauche",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    1.5,
+    2.0
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 2352.0,
+   "pk_fin_m": 2435.0,
+   "cote": "gauche",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    3.0,
+    4.0
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 2780.0,
+   "pk_fin_m": 2845.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.8,
+    3.5
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 2920.0,
+   "pk_fin_m": 2935.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    1.5,
+    2.0
+   ],
+   "genre": "lite",
+   "recalage_pk_m": 24,
+   "allonge_m": 16.0,
+   "note_recalage": "relief laser : sur place le terrain n'atteint que 16% de la hauteur relevée ; 100% une fois la paroi glissée de +24 m et allongée de 16 m"
+  },
+  {
+   "pk_debut_m": 3040.0,
+   "pk_fin_m": 3075.0,
+   "cote": "droite",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 3085.0,
+   "pk_fin_m": 3140.0,
+   "cote": "droite",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 3455.0,
+   "pk_fin_m": 3495.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    3.0,
+    4.0
+   ],
+   "genre": "lite",
+   "recalage_pk_m": 28,
+   "note_recalage": "relief laser : sur place le terrain n'atteint que 32% de la hauteur relevée ; 85% une fois la paroi glissée de +28 m",
+   "pk_corrige_m": [
+    3472.0,
+    3510.0
+   ],
+   "hauteur_corrigee_m": [
+    2.5,
+    3.2
+   ],
+   "note_correction": "essai du 13/11/2026 (quatrième version) : au PK 3520 le jeu montrait une paroi de 4 à 5 m là où la reconnaissance montre un talus de terre. Images de la reconnaissance du PK 3455 au PK 3530 relues : la roche commence au ponceau et finit une quarantaine de mètres plus loin, haute de 2,5 à 3 m. Le ponceau étant au PK 3473 (vide du relevé laser), le calage de la reconnaissance est en avance de 17 m ici : paroi du PK 3472 au PK 3510, au lieu du glissement automatique de 28 m"
+  },
+  {
+   "pk_debut_m": 3835.0,
+   "pk_fin_m": 3880.0,
+   "cote": "gauche",
+   "decalage_m": 0.7,
+   "hauteur_m": [
+    1.0,
+    2.0
+   ],
+   "genre": "lite",
+   "collision": "mur de data/reference/ouvrages_parapets.json"
+  },
+  {
+   "pk_debut_m": 3945.0,
+   "pk_fin_m": 4000.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    2.0,
+    3.0
+   ],
+   "genre": "blocs"
+  },
+  {
+   "pk_debut_m": 4206.0,
+   "pk_fin_m": 4235.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 4250.0,
+   "pk_fin_m": 4275.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    0.9,
+    1.1
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 4315.0,
+   "pk_fin_m": 4330.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.3,
+    1.6
+   ],
+   "genre": "blocs"
+  },
+  {
+   "pk_debut_m": 4430.0,
+   "pk_fin_m": 4447.0,
+   "cote": "gauche",
+   "decalage_m": 1.5,
+   "hauteur_m": [
+    1.8,
+    2.2
+   ],
+   "genre": "lite"
+  },
+  {
+   "pk_debut_m": 4470.0,
+   "pk_fin_m": 4520.0,
+   "cote": "gauche",
+   "decalage_m": 1.2,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "eboulis",
+   "recalage_pk_m": 10,
+   "note_recalage": "relief laser : sur place le terrain n'atteint que 71% de la hauteur relevée ; 100% une fois la paroi glissée de +10 m"
+  },
+  {
+   "pk_debut_m": 4580.0,
+   "pk_fin_m": 4660.0,
+   "cote": "gauche",
+   "decalage_m": 0.5,
+   "hauteur_m": [
+    1.0,
+    1.5
+   ],
+   "genre": "eboulis",
+   "recalage_pk_m": 10,
+   "note_recalage": "relief laser : sur place le terrain n'atteint que 75% de la hauteur relevée ; 87% une fois la paroi glissée de +10 m"
+  },
+  {
+   "pk_debut_m": 4822.0,
+   "pk_fin_m": 4850.0,
+   "cote": "gauche",
+   "decalage_m": 0.8,
+   "hauteur_m": [
+    1.3,
+    1.6
+   ],
+   "genre": "eboulis",
+   "recalage_pk_m": 14,
+   "note_recalage": "relief laser : sur place le terrain n'atteint que 83% de la hauteur relevée ; 100% une fois la paroi glissée de +14 m"
+  },
+  {
+   "pk_debut_m": 4930.0,
+   "pk_fin_m": 4960.0,
+   "cote": "gauche",
+   "decalage_m": 1.0,
+   "hauteur_m": [
+    1.3,
+    1.6
+   ],
+   "genre": "eboulis"
+  },
+  {
+   "pk_debut_m": 5588.0,
+   "pk_fin_m": 5628.0,
+   "cote": "gauche",
+   "decalage_m": 2.0,
+   "hauteur_m": [
+    3.0,
+    4.0
+   ],
+   "genre": "lite",
+   "recalage_pk_m": 8,
+   "note_recalage": "relief laser : sur place le terrain n'atteint que 83% de la hauteur relevée ; 100% une fois la paroi glissée de +8 m"
+  },
+  {
+   "pk_debut_m": 6440.0,
+   "pk_fin_m": 6468.0,
+   "cote": "gauche",
+   "decalage_m": 2.5,
+   "hauteur_m": [
+    0.5,
+    1.0
+   ],
+   "genre": "eboulis"
+  }
+ ],
+ "street_view_20261211": {
+  "note": "Faces continues reprises du relevé Street View du 11/12/2026 (releve_bords_sv.json, écarts « roche_a_ajouter », « roche_a_ajouter_sur_rocaille », « roche_a_rehausser ») : scripts/outils/parois_street_view.py. Liste d'avant : parois_rocheuses.avant_street_view_20261211.json. Clés nouvelles : profil_hauteur_m ([PK, hauteur visible]), teinte (gris : MI_GC_Roche ; craie : MI_GC_Roche_craie), continue (face d'un seul tenant, sans lacune).",
+  "faces": 20,
+  "longueur_faces_m": 2448,
+  "eboulis_retires": [
+   "350-372 gauche eboulis",
+   "372-396 gauche eboulis",
+   "516-535 gauche eboulis",
+   "658-668 gauche eboulis",
+   "731-755 gauche eboulis",
+   "808-847 gauche eboulis",
+   "962-972 gauche eboulis",
+   "1034-1075 gauche eboulis",
+   "1075-1088 gauche eboulis",
+   "1122-1162 gauche eboulis",
+   "1186-1196 gauche eboulis",
+   "1570-1605 gauche eboulis",
+   "1697-1723 gauche eboulis",
+   "1723-1754 gauche eboulis",
+   "1827-1853 gauche eboulis",
+   "1853-1866 gauche eboulis",
+   "1880-1897 gauche eboulis",
+   "1897-1916 gauche eboulis",
+   "1933-1960 gauche eboulis",
+   "1960-1972 gauche eboulis",
+   "2002-2020 gauche eboulis",
+   "2020-2040 gauche eboulis",
+   "2059-2113 gauche eboulis",
+   "2170-2196 gauche eboulis",
+   "2352-2447 gauche eboulis",
+   "2750-2780 gauche eboulis",
+   "2780-2806 gauche eboulis",
+   "2806-2842 gauche eboulis",
+   "2842-2867 gauche eboulis",
+   "2867-2881 gauche eboulis",
+   "2886-2911 gauche eboulis",
+   "3037-3070 droite eboulis",
+   "3090-3114 droite eboulis",
+   "3141-3184 droite eboulis",
+   "3502-3522 gauche eboulis",
+   "3818-3859 gauche eboulis",
+   "3890-3905 gauche eboulis",
+   "4005-4039 gauche eboulis",
+   "4008-4049 gauche eboulis",
+   "4303-4333 gauche eboulis",
+   "5628-5654 gauche eboulis"
+  ],
+  "parois_fondues": [
+   "333-350 gauche lite",
+   "583-612 gauche lite",
+   "668-731 gauche lite",
+   "847-874 gauche lite",
+   "972-1034 gauche lite",
+   "1088-1122 gauche lite",
+   "1162-1186 gauche lite",
+   "1605-1635 gauche lite",
+   "1661-1697 gauche lite",
+   "1972-1984 gauche lite",
+   "2113-2130 gauche lite",
+   "2130-2150 gauche lite",
+   "2150-2170 gauche lite",
+   "2447-2467 gauche lite",
+   "2911-2960 gauche lite",
+   "3114-3141 droite lite",
+   "3475-3502 gauche lite",
+   "3859-3890 gauche lite",
+   "3938-4005 gauche lite",
+   "5570-5613 gauche lite",
+   "5613-5628 gauche lite"
+  ],
+  "rognees": [
+   "262-292 gauche eboulis -> 262-276",
+   "755-795 gauche eboulis -> 774-795",
+   "1794-1827 gauche eboulis -> 1794-1808",
+   "4258-4303 gauche eboulis -> 4258-4270"
+  ]
+ }
+}

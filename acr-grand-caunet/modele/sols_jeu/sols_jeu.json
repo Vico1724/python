@@ -83,11 +83,11 @@
  },
  "abords_11_12_2026": {
   "talus_eboulis_melange_moyen": {
-   "aiguilles_de_pin": 0.257,
-   "herbe_haute": 0.02,
-   "herbe_seche": 0.222,
-   "terre": 0.101,
-   "cailloux": 0.133
+   "aiguilles_de_pin": 0.176,
+   "herbe_haute": 0.008,
+   "herbe_seche": 0.199,
+   "terre": 0.105,
+   "cailloux": 0.15
   },
   "mousse_part_moyenne": 0.0188,
   "part_en_taches": 0.0577,
@@ -160,5 +160,5 @@
    }
   }
  },
- "duree_s": 251
+ "duree_s": 254
 }

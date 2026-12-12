@@ -318,6 +318,9 @@ class Actor(_Objet):
     def set_folder_path(self, p):
         self.dossier = p
 
+    def set_actor_scale3d(self, v):
+        self.echelle = v
+
 
 class DirectionalLight(Actor):
     pass
@@ -374,6 +377,13 @@ class _EAS:
 
     def get_all_level_actors(self):
         return list(ACTEURS)
+
+    # parois rocheuses du jeu retirées puis reposées à chaque construction (12/12/2026)
+    def destroy_actor(self, a):
+        if a in ACTEURS:
+            ACTEURS.remove(a)
+            return True
+        return False
 
 
 class _LES:
