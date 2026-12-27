@@ -1,0 +1,47 @@
+diff --git a/tools/acr-ref/Rally.cs b/tools/acr-ref/Rally.cs
+index c56eff5..93b640e 100644
+--- a/tools/acr-ref/Rally.cs
++++ b/tools/acr-ref/Rally.cs
+@@ -105,6 +105,26 @@ internal static class Rally
+         return r;
+     }
+ 
++    /// Row handles whose Table is `table` and Row is `rowName`: positions of the Row FName (the Table FName is the 8 bytes
++    /// before it). A game row can use one name for two handles of different tables (the Munster track: Location "Alsace"
++    /// and WeatherTypesDistribution "Alsace"), which a plain FName search cannot tell apart (0012, 27/11/2026).
++    static List<int> FindHandle(Table t, byte[] row, string table, string rowName)
++    {
++        int ti = t.Pkg.FindName(table);
++        if (ti < 0) return new List<int>();
++        return FindName(t, row, rowName).Where(h => h >= 8 && BitConverter.ToInt32(row, h - 8) == ti && BitConverter.ToInt32(row, h - 4) == 0).ToList();
++    }
++
++    static byte[] SwapHandle(Table t, byte[] row, string table, string from, string to, int expected, string what)
++    {
++        var hits = FindHandle(t, row, table, from);
++        if (hits.Count != expected) throw new InvalidDataException($"{what}: {table} {from} found {hits.Count} times, expected {expected}");
++        var r = (byte[])row.Clone();
++        int idx = t.Name(to);
++        foreach (int h in hits) BinaryPrimitives.WriteInt32LittleEndian(r.AsSpan(h), idx);
++        return r;
++    }
++
+     /// Removes the row-handle array element whose Row is `rowName`; the int32 Num before the array is decremented.
+     static byte[] RemoveHandle(Table t, byte[] row, string rowName, string what)
+     {
+@@ -250,9 +270,13 @@ internal static class Rally
+             string tpl = S(trk, "template");
+             var r = t.Row(tpl);
+             r = SwapName(t, r, S(trk, "template_level"), level, 1, $"track {tpl} Asset");
+-            r = SwapName(t, r, S(trk, "template_location"), locRow, 1, $"track {tpl} Location");
++            // Location and weather by table (0012): a game track names both after its rally ("Alsace")
++            r = SwapHandle(t, r, "TracksLocations", S(trk, "template_location"), locRow, 1, $"track {tpl} Location");
++            // a game track has several variants (Munster: six): only template_variant is kept, as ours (0012)
++            foreach (var extra in trk["template_other_variants"]?.AsArray().Select(x => x!.GetValue<string>()) ?? Enumerable.Empty<string>())
++                r = RemoveHandle(t, r, extra, $"track {tpl} Variants");
+             r = SwapName(t, r, S(trk, "template_variant"), variant, 1, $"track {tpl} Variants");
+-            r = SwapName(t, r, S(trk, "template_weather_distribution"), S(trk, "weather_distribution"), 1, $"track {tpl} WeatherTypesDistribution");
++            r = SwapHandle(t, r, "WeatherTypesDistributions", S(trk, "template_weather_distribution"), S(trk, "weather_distribution"), 1, $"track {tpl} WeatherTypesDistribution");
+             r = SetFloat(r, (float)trk["template_optimal_air_temperature"]!.GetValue<double>(), (float)trk["optimal_air_temperature"]!.GetValue<double>(), $"track {tpl} OptimalAirTemperature");
+             r = SetText(t, r, 0, S(trk, "name"), $"track {tpl} Name");
+             t.Rows.Add((trkRow, r));

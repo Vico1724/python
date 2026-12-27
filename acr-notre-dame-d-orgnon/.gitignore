@@ -1,0 +1,34 @@
+# Dépôt PUBLIC : jamais de vidéo, d'image de vidéo, de roadbook, de clé, de photo de rue entière, ni de données brutes.
+data/raw/
+__pycache__/
+*.pyc
+*.mp4
+*.mkv
+*.webm
+*.laz
+*.pdf
+# Rasters et relevés lourds, régénérables par la chaîne
+data/processed/*.tif
+data/processed/*.npz
+data/processed/*.npy
+data/processed/arbres.csv
+data/processed/arbustes.csv.gz
+data/processed/couloir/
+# Modèles 3D complets : régénérables (étapes 08 à 16)
+modele/*.glb
+modele/textures_sol/
+modele/sols_jeu/*.npz
+modele/sols_jeu/*.npy
+modele/apercu/*.glb
+# Paquet d'import Unreal complet : régénérable avec scripts/16_paquet_unreal.py
+paquet_unreal/
+paquet_unreal_*/
+# Figures lourdes ou tirées des photos entières
+figures/reco/
+figures/course/
+figures/apercu_*/
+figures/planches_*/
+figures/phase5/
+figures/controle_parapets_sv/
+journal/*.log
+VERROU.json

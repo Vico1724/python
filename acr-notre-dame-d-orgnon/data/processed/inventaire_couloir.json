@@ -1,0 +1,67 @@
+{
+  "rayon_couloir_m": 300,
+  "couches": {
+    "batiment": 37,
+    "bdforet_formation_vegetale": 35,
+    "construction_lineaire": 11,
+    "construction_ponctuelle": 4,
+    "construction_surfacique": 0,
+    "detail_orographique": 0,
+    "equipement_de_transport": 0,
+    "haie": 32,
+    "lieu_dit_non_habite": 1,
+    "ligne_electrique": 0,
+    "ligne_orographique": 0,
+    "pylone": 0,
+    "reservoir": 1,
+    "surface_hydrographique": 0,
+    "terrain_de_sport": 0,
+    "troncon_de_route": 171,
+    "troncon_hydrographique": 21,
+    "zone_d_activite": 2,
+    "zone_de_vegetation": 37
+  },
+  "batiments": {
+    "a_moins_de_25_m": 1,
+    "a_moins_de_50_m": 12,
+    "a_moins_de_100_m": 15,
+    "a_moins_de_300_m": 37
+  },
+  "bdforet_formation_vegetale_part_dans_100m_pct": {
+    "Forêt fermée à mélange de conifères prépondérants et feuillus": 32.3,
+    "Forêt fermée à mélange de feuillus prépondérants et conifères": 24.0,
+    "Forêt fermée de pin d’Alep pur": 15.3,
+    "Forêt fermée à mélange de feuillus": 7.1,
+    "Forêt ouverte de conifères purs": 5.0,
+    "Forêt fermée à mélange de pins purs": 2.8,
+    "Forêt ouverte à mélange de feuillus et conifères": 1.0,
+    "Lande": 0.5,
+    "Forêt fermée de chênes sempervirents purs": 0.1
+  },
+  "zone_de_vegetation_part_dans_100m_pct": {
+    "Forêt fermée mixte": 56.3,
+    "Forêt fermée de conifères": 18.1,
+    "Forêt fermée de feuillus": 7.2,
+    "Forêt ouverte": 6.0,
+    "Haie": 0.8,
+    "Lande ligneuse": 0.5,
+    "Bois": 0.4,
+    "Verger": 0.0
+  },
+  "carrefours_dans_es": {
+    "Sentier": 14,
+    "Chemin": 7,
+    "Route empierrée": 9
+  },
+  "hauteur_vegetation_m": {
+    "bande_m": "5 à 30 m de l'axe",
+    "part_couvert_sup_2m_pct": 76,
+    "mediane_des_arbres_m": 8.4,
+    "p90_des_arbres_m": 15.8,
+    "max_m": 24.6
+  },
+  "communes_longueur_axe_complet_m": {
+    "Saint-Zacharie (83120)": 5557,
+    "Plan-d'Aups-Sainte-Baume (83093)": 724
+  }
+}

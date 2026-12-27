@@ -1,0 +1,25 @@
+{
+  "note": "Position des lignes de chronométrage. Le PK 0 du projet est la ligne de départ retenue. Relevé du 26/12/2026 sur la vidéo de course de l'ES 2 (g1sBVDSArls), recalée sur les photos 360° Panoramax.",
+  "depart": {
+    "decalage_par_rapport_au_calage_pk_m": 0,
+    "source": "vidéo de l'ES 2 de 2026 (g1sBVDSArls) : la caméra de la voiture arrêtée au départ se trouve entre les PK -1 et 2, d'après les deux gros pins de droite et le poteau de gauche, placés grâce aux photos 360° Panoramax. Le PK 0 est 28 m après la coordonnée imprimée ; les postes 1 à 3 tombent alors à moins de 3 m de leur PK officiel.",
+    "incertitude_m": 5
+  },
+  "arrivee": {
+    "pk_dans_le_calage_officiel_m": 5862,
+    "source": "même vidéo, d'après trois arbres placés grâce aux photos 360° : les deux cellules de chronométrage tombent au même PK, le panneau rouge au PK 5859. La vidéo de nuit (zv1U7iVholg) montre la même arrivée. Contre-épreuve : la route exportée mesure 5 881 m en 3D pour 5 879 m officiels.",
+    "incertitude_m": 3
+  },
+  "_valeurs_du_grand_caunet": {
+    "depart": {
+      "decalage_par_rapport_au_calage_pk_m": -20,
+      "source": "décision du directeur (10/11/2026) d'après la vidéo embarquée n° 2 (2025, ES 1) : cellule de départ 20 m avant la position déduite des PK officiels",
+      "incertitude_m": 15
+    },
+    "arrivee": {
+      "pk_dans_le_calage_officiel_m": 6702,
+      "source": "PK officiel, confirmé par la vidéo embarquée n° 2 : panneau rouge et cellule à la sortie de la dernière courbe à droite",
+      "incertitude_m": 15
+    }
+  }
+}

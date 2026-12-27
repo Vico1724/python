@@ -1,0 +1,25 @@
+{
+  "methode": "calage officiel = médiane des écarts sur les 9 points intermédiaires de la carte ; PK 0 du projet = ligne de départ retenue (lignes_es.json), décalée de ce calage ; PK mesurés en distance horizontale sur l'axe BD TOPO",
+  "decalage_depart_par_rapport_au_calage_officiel_m": 0,
+  "longueur_officielle_m": 5879.0,
+  "longueur_entre_lignes_axe_bdtopo_m": 5862,
+  "depart_cale": {
+    "pk_m": 0.0,
+    "lat": 43.371136,
+    "lon": 5.712635,
+    "x_l93": 919927.8,
+    "y_l93": 6256222.8
+  },
+  "arrivee_calee": {
+    "pk_m": 5862,
+    "lat": 43.342431,
+    "lon": 5.724474,
+    "x_l93": 920997.3,
+    "y_l93": 6253066.8
+  },
+  "ecart_type_residus_intermediaires_m": 8.2,
+  "residu_max_intermediaires_m": 18.0,
+  "arrivee_imprimee_pk_mesure_m": 5895.0,
+  "depart_imprime_ecart_lateral_m": 0.7,
+  "incertitude_position_lignes_m": 15
+}

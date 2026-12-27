@@ -1,0 +1,44 @@
+{
+  "longueur_officielle_m": 5879.0,
+  "longueur_entre_lignes_axe_bdtopo_m": 5862,
+  "longueur_3d_mesuree_m": 5873.0,
+  "altitude_depart_m": 301.8,
+  "altitude_arrivee_m": 579.5,
+  "altitude_max_m": 579.5,
+  "pk_altitude_max_m": 5861,
+  "altitude_min_m": 294.9,
+  "pk_altitude_min_m": 166,
+  "denivele_positif_m": 300,
+  "denivele_negatif_m": 22,
+  "pente_moyenne_pct": 4.74,
+  "pente_max_montee_pct": 28.2,
+  "pente_max_descente_pct": -12.2,
+  "part_du_parcours_pente_sup_12pct": 3.46,
+  "nombre_virages": 90,
+  "virages_par_categorie": {
+    "1": 17,
+    "2": 30,
+    "3": 25,
+    "4": 7,
+    "épingle": 11
+  },
+  "virage_le_plus_serre": {
+    "n": 85,
+    "pk_corde_m": 5244,
+    "sens": "droite",
+    "rayon_mini_m": 3,
+    "angle_deg": 194
+  },
+  "plus_longue_portion_sans_virage_m": {
+    "longueur": 219,
+    "de_pk": 4154,
+    "a_pk": 4373
+  },
+  "largeur_chaussee_bdtopo_m_par_longueur": {
+    "D480 - 4 m": 5851,
+    "D480/S82 - 4 m": 11
+  },
+  "ouvrages_dans_es": 3,
+  "ecart_moyen_lissage_altitude_cm": 1.7,
+  "avertissement": "rayons et catégories indicatifs (axe BD TOPO, précision 2,5 m) ; à affiner en phase 3"
+}

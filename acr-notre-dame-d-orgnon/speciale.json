@@ -1,0 +1,92 @@
+{
+  "_lisez_moi": "speciale.json de Notre-Dame d'Orgnon (ES 2 et 5 du Sainte-Baume Rallye 2026) : 5,879 km, D480, de Saint-Zacharie vers Plan-d'Aups, en montée.",
+  "id": "notre_dame_d_orgnon",
+  "id_stage_ir": "notre_dame_d_orgnon_rally_01_route_0",
+  "nom": "Notre-Dame d'Orgnon",
+  "lieu": "Var, France",
+  "rallye": "Sainte-Baume Rallye",
+  "rallye_menu": "Sainte Baume Rallye",
+  "presentation_rallye": null,
+  "logo_rallye": null,
+  "pk_fond_rallye_m": 999,
+  "annee": 2026,
+  "es": "2, 5",
+  "revetement": "asphalte",
+  "saison": "automne",
+  "_routes_bd_topo": "D480/S82 : tronçon de 22 m vers le PK 0,35, numéroté ainsi dans BD TOPO. Sans lui, 02_trace_es.py coupe la route.",
+  "routes_bd_topo": [
+    "D480",
+    "D480/S82"
+  ],
+  "routes_ouvrages": {
+    "avant": "D480",
+    "apres": "D480",
+    "pk_limite_m": 3000,
+    "pk_pont_modele_m": 1917
+  },
+  "grands_carrefours_routes": [],
+  "intermediaires_chrono": [
+    "INTER2",
+    "INTER3"
+  ],
+  "longueur_menu_km": 5.879,
+  "_pk": "PK comptés depuis la ligne de départ. Départ et arrivée : relevés sur la vidéo de course de 2026, recalée sur les photos 360°. Stop : coordonnée imprimée projetée sur la route. PK officiels de l'arrivée et du stop : 5879 et 6155.",
+  "pk_arrivee_m": 5862,
+  "pk_stop_m": 6160,
+  "emprise_lonlat": [
+    5.7,
+    43.333,
+    5.748,
+    43.381
+  ],
+  "pk_essai": {
+    "e3": 1917,
+    "e4": [
+      1820,
+      2020
+    ],
+    "figure_chaussee": [
+      2100,
+      2400
+    ]
+  },
+  "videos": {
+    "reconnaissance": null,
+    "course": null
+  },
+  "streetview": "streetview/",
+  "options": {
+    "personnages": true,
+    "officiels": true,
+    "parc_assistance": {
+      "actif": false,
+      "emprise": "parking"
+    },
+    "noms_au_menu": true,
+    "ciel_local": true,
+    "asphalte": true,
+    "humidite_niveau": 0.0,
+    "meteo": "Alsace",
+    "temperature_reference_c": 30.0
+  },
+  "controles": {
+    "pk_apercus": [
+      0,
+      130,
+      832,
+      999,
+      1917,
+      2460,
+      3135,
+      3160,
+      4000,
+      4753,
+      5030,
+      5240,
+      5530,
+      5740,
+      5862
+    ]
+  },
+  "hote": "Hafren South 1/2"
+}

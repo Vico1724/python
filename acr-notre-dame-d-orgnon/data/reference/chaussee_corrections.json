@@ -1,0 +1,7 @@
+{
+  "note": "SQUELETTE créé par creer_speciale.py le 27/12/2026 pour Notre-Dame d'Orgnon : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Corrections manuelles des bords de chaussée, appliquées par scripts/07_chaussee_precise.py après le calcul automatique. Coordonnées Lambert-93 (EPSG:2154), en mètres, dans le sens de marche (gauche / droite). PK dans le repère courant (PK 0 = ligne de départ retenue). Dans chaque zone, les bords sont lus à l'intersection de la normale à l'axe automatique avec ces polylignes, raccordés progressivement sur 10 m aux extrémités, puis l'axe est recalculé comme milieu des deux bords et les stations y sont réparties régulièrement (les PK hors zones ne bougent pas).",
+  "zones": [],
+  "largeurs": [],
+  "note_largeurs": "Corrections de largeur, appliquées par scripts/07_chaussee_precise.py après les zones ci-dessus (dont les stations ne sont jamais touchées). Pour chaque entrée, le ou les bords désignés par « cote » (gauche, droite ou symetrique) sont déplacés le long de la normale à l'axe pour atteindre largeur_m ; mode « fixe » (largeur imposée), « minimum » ou « maximum » (seules les stations hors de la borne sont corrigées). Le raccord se fait sur 10 m au-delà de chaque extrémité. Les entrées de confiance faible ne sont appliquées que si la largeur calculée est manifestement fausse (plus de 8 m sur une route à deux voies marquée).",
+  "largeurs_ecartees": []
+}

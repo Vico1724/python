@@ -1,0 +1,16 @@
+{
+  "note": "SQUELETTE créé par creer_speciale.py le 27/12/2026 pour Notre-Dame d'Orgnon : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Carrefours dont les voies non empruntées par la spéciale sont modélisées à part, lus par scripts/12_carrefours_annexes.py. Coordonnées Lambert-93 (EPSG:2154) en mètres, PK dans le repère courant (PK 0 = départ). Chaque élément porte sa source (« vu sur » : nuage LiDAR HD classé IGN, MNT, Street View d'octobre 2025, vue aérienne et plan Google fournis par le directeur, vidéo embarquée n° 2) ou « supposé ». Pour ajouter un carrefour : un objet de plus dans « carrefours » (actif = true). Les polygones de surface peuvent déborder sur la chaussée de la spéciale : le script la retranche, ce qui recolle exactement leur bord sur la ligne de fermeture.",
+  "balisage_par_defaut": {
+    "rubalise": {
+      "decalage_bord_m": 0.6,
+      "pas_poteaux_m": 3.0,
+      "hauteur_m": 1.0,
+      "famille_jeu": "rubalise sur piquets (RallyProps/TapePlasticPoleA + acteur de ruban)",
+      "maillage_jeu": "acr/Content/Props/RallyProps/TapePlasticPoleA/SM_PlasticTapePoleA",
+      "acteur_ruban_jeu": "acr/Content/Data/Environments/Common/BC_NarrowTapeActor"
+    },
+    "distance_min_obstacle_m": 0.8,
+    "remarque": "Décision du directeur (12/11/2026) : piquets et rubalise seulement. Dimensions des maillages du jeu inconnues (catalogue de noms seulement). Sur la vidéo n° 2 (t ≈ 182-186 s), la fermeture réelle est un grillage avertisseur orange à panneaux à chevrons, tendu du pied du grand pin jusqu'au bloc blanc (panneau bleu) au bout du parapet de pierre ; des rubalises bordent les accotements de la D3D."
+  },
+  "carrefours": []
+}

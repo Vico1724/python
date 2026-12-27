@@ -1,0 +1,85 @@
+{
+  "rallye": "Sainte-Baume Rallye 2026",
+  "dates": "13 novembre 2026 (ES 2 à 14 h 59, ES 5 à 18 h 51, horaires théoriques de la première voiture)",
+  "epreuve": "E.S. 2, 5 - Notre Dame d'Orgnon",
+  "longueur_officielle_km": 5.879,
+  "revetement": "asphalte",
+  "source": {
+    "document": "Roadbook SBRC 2026.pdf (ASA Marseille) : carte p. 23, cases p. 24-25 ; fiche « E.S. 2, 5 Notre Dame d'Orgnon.pdf »",
+    "note": "PK en km depuis le départ ; coordonnées telles qu'imprimées. INTER4 : PK 4,753 de la carte retenu ; la case p. 24 imprime 4,963, démenti par le tracé BD TOPO (4,794 mesuré)."
+  },
+  "points": [
+    {
+      "id": "CH",
+      "pk_km": -0.1,
+      "lat": 43.37217,
+      "lon": 5.71283,
+      "role": "controle_horaire",
+      "label": "C.H. 2"
+    },
+    {
+      "id": "DEPART",
+      "pk_km": 0.0,
+      "lat": 43.37139,
+      "lon": 5.71261,
+      "role": "depart",
+      "label": "Départ de l'ES 2 (D.E.S.)"
+    },
+    {
+      "id": "INTER1",
+      "pk_km": 0.999,
+      "lat": 43.36827,
+      "lon": 5.7211,
+      "role": "intermediaire",
+      "label": "Poste 1 (radio), chapelle Notre-Dame d'Orgnon, zone public 1"
+    },
+    {
+      "id": "INTER2",
+      "pk_km": 1.918,
+      "lat": 43.36509,
+      "lon": 5.73085,
+      "role": "intermediaire",
+      "label": "Poste 2 (radio), pont d'Angèle"
+    },
+    {
+      "id": "INTER3",
+      "pk_km": 3.135,
+      "lat": 43.35726,
+      "lon": 5.7355,
+      "role": "intermediaire",
+      "label": "Poste 3 (radio), le Pas de Peyruis"
+    },
+    {
+      "id": "INTER4",
+      "pk_km": 4.753,
+      "lat": 43.34802,
+      "lon": 5.72381,
+      "role": "intermediaire",
+      "label": "Poste 4 (radio), zone public 2"
+    },
+    {
+      "id": "ARRIVEE",
+      "pk_km": 5.879,
+      "lat": 43.34247,
+      "lon": 5.72488,
+      "role": "arrivee",
+      "label": "Arrivée lancée (A.E.S. 2)"
+    },
+    {
+      "id": "RALENTISSEUR",
+      "pk_km": 5.975,
+      "lat": 43.34296,
+      "lon": 5.72627,
+      "role": "liaison",
+      "label": "Ralentisseur : chicane de cônes après l'arrivée"
+    },
+    {
+      "id": "STOP",
+      "pk_km": 6.155,
+      "lat": 43.34353,
+      "lon": 5.72751,
+      "role": "point_stop",
+      "label": "Point stop (C.P.S. 2), la Grande Bastide"
+    }
+  ]
+}
