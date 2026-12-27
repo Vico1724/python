@@ -62,6 +62,11 @@ def releves():
     return R
 
 
+def murets():
+    """Murs de pierres sèches relevés à la main (data/reference/murets.json)."""
+    f = REF / "murets.json"; return json.loads(f.read_text(encoding="utf-8"))["murets"] if f.exists() else []
+
+
 def lot(a):
     """Ruban d'un lot de route (PK final a à a + LOT) : par côté, positions (colonnes, rangs, 3) et masque de roche."""
     import lidar_brut as lb
@@ -86,6 +91,9 @@ def lot(a):
             v = slice(max(u - 20, 0), u + 28); zz = zone[v]
             if zz.any():
                 q = sc[v][zz]; g = np.argsort(-q); cum = np.cumsum(aire[v][zz][g]); r = ro[min(u + 4, len(J) - 1)]; seuil = q[g][min(np.searchsorted(cum, r * cum[-1]), len(g) - 1)]; F[u:u + 8] = zone[u:u + 8] & (sc[u:u + 8] >= max(seuil, 24.0))
+        for m in murets():                                   # murs de pierres sèches : zones données, sur leur partie raide
+            if m["cote"] == c:
+                F |= bon & ((s[J] >= m["pk_debut_m"]) & (s[J] <= m["pk_fin_m"]))[:, None] & (d >= m["de_m"]) & (d <= m["a_m"]) & (lire(pente, P) > 20)
         W = np.concatenate([np.zeros((len(J), 1)), np.cumsum(np.hypot(DD, np.diff(gaussian_filter1d(h, 1.0, axis=0), axis=1)), 1)], 1); W = gaussian_filter1d(W, 4.0, axis=0); vk = np.arange(RANGS) * PAS
         dk = np.stack([np.interp(vk, W[q], d, right=np.nan) for q in range(len(J))]); ok = np.isfinite(dk); dk = np.where(ok, dk, PORTEE); Q = E[:, None, :2] + N[:, None] * dk[..., None]; zq = lire(Z, Q)
         col = np.broadcast_to(np.arange(len(J))[:, None], dk.shape); M = map_coordinates(F.astype(np.float32), [col, dk / DD], order=1) > 0.5; coeur = (s[J] >= a) & (s[J] < a + LOT)

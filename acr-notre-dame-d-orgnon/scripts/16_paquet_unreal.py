@@ -3709,6 +3709,8 @@ def main():
         parois_rocheuses(P, ref, Sol())
         import paquet_roche                                  # NDO : parois au relief du nuage brut et à la couleur des photos
         bilan_roche = paquet_roche.poser(P, sys.modules[__name__], ref, None)
+        import constructions                                 # NDO : portail d'Orgnon, oratoires, mur de l'oliveraie, glissière en rondins
+        constructions.poser(P, sys.modules[__name__], ref)
         bilan_inst.update(pierraille_des_talus(P, ref, Sol(), pkf, ruban))
     if args.herbes == "jeu" and not args.echantillon and args.pk_min is None and (MOD / "sols_jeu" / "sols_jeu.json").exists():
         bilan_inst.update(herbes_du_bord(P, ref, ch, pkf, Sol(), ruban, args))

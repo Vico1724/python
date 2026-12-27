@@ -1,0 +1,12 @@
+{
+ "note": "Murs et murets de pierres sèches du bord de route vus sur les photos 360°, 27/12/2026. PK final ; « de_m » et « a_m » : distance au bord de l'enrobé du pied et du haut du mur, lue sur les coupes du nuage LiDAR brut. scripts/roche_lidar.py les traite comme des parois : relief du nuage, couleur et pierres lues sur les photos.",
+ "murets": [
+  {"cote": "g", "pk_debut_m": -89.0, "pk_fin_m": -86.4, "de_m": 0.9, "a_m": 2.4, "note": "soutènement en pierres sèches grises, en partie écroulé (0,8 m)"},
+  {"cote": "d", "pk_debut_m": 3244.5, "pk_fin_m": 3253.0, "de_m": 0.1, "a_m": 1.1, "note": "muret bas qui soutient le pré, couvert d'herbe"},
+  {"cote": "g", "pk_debut_m": 5654.5, "pk_fin_m": 5658.0, "de_m": 6.3, "a_m": 7.7, "note": "mur gris en haut du talus, sous les arbres"},
+  {"cote": "g", "pk_debut_m": 5664.0, "pk_fin_m": 5675.2, "de_m": 4.4, "a_m": 6.0, "note": "mur gris d'environ 1 m en haut du talus, continu sous les chênes"},
+  {"cote": "d", "pk_debut_m": 5990.0, "pk_fin_m": 6002.6, "de_m": 0.15, "a_m": 1.45, "note": "mur de soutènement de l'oliveraie au bord de la route, pierres claires et moussues, lierre à son début"},
+  {"cote": "d", "pk_debut_m": 6005.6, "pk_fin_m": 6009.0, "de_m": 2.6, "a_m": 4.8, "note": "reste de muret sur le talus"},
+  {"cote": "d", "pk_debut_m": 6152.0, "pk_fin_m": 6156.4, "de_m": 10.2, "a_m": 11.8, "note": "muret d'environ 1 m qui soutient la terrasse de la Grande Bastide"}
+ ]
+}

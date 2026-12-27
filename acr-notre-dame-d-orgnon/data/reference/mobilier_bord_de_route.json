@@ -2036,6 +2036,44 @@
     "enfoui_m": 0.0
    }
   },
+  "projet_Grillage": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonGrillage",
+   "maillage_du_projet": true,
+   "description": "travée de grillage de 2,5 m sur piquets rouillés (scripts/objets_du_projet.py)",
+   "lacet_relatif_deg": 90,
+   "enfoncement_m": 0.35,
+   "bornes_cm": {
+    "min": [
+     -126,
+     -2,
+     0
+    ],
+    "max": [
+     126,
+     2,
+     176
+    ]
+   }
+  },
+  "projet_GrillageBas": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonGrillageBas",
+   "maillage_du_projet": true,
+   "description": "clôture basse à fanions rouges (scripts/objets_du_projet.py)",
+   "lacet_relatif_deg": 90,
+   "enfoncement_m": 0.35,
+   "bornes_cm": {
+    "min": [
+     -126,
+     -2,
+     0
+    ],
+    "max": [
+     126,
+     2,
+     111
+    ]
+   }
+  },
   "projet_FeuOrange": {
    "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonFeuOrange",
    "maillage_du_projet": true,
@@ -2795,6 +2833,267 @@
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "borne D 480 n° 7"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 955.65,
+   "cote": "gauche",
+   "decalage_m": 1.7,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0396 : grillage fin sur piquets rouillés devant le champ d'oliviers"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 957.95,
+   "cote": "gauche",
+   "decalage_m": 1.7,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0396 : grillage fin sur piquets rouillés devant le champ d'oliviers"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 960.25,
+   "cote": "gauche",
+   "decalage_m": 1.7,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0396 : grillage fin sur piquets rouillés devant le champ d'oliviers"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 962.55,
+   "cote": "gauche",
+   "decalage_m": 1.7,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0396 : grillage fin sur piquets rouillés devant le champ d'oliviers"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 964.85,
+   "cote": "gauche",
+   "decalage_m": 1.7,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0396 : grillage fin sur piquets rouillés devant le champ d'oliviers"
+  },
+  {
+   "type": "projet_GrillageBas",
+   "pk_m": 985.18,
+   "cote": "gauche",
+   "decalage_m": 4.9,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "clo0404 : clôture basse à fanions rouges"
+  },
+  {
+   "type": "projet_GrillageBas",
+   "pk_m": 987.75,
+   "cote": "gauche",
+   "decalage_m": 4.9,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "clo0404 : clôture basse à fanions rouges"
+  },
+  {
+   "type": "projet_GrillageBas",
+   "pk_m": 990.32,
+   "cote": "gauche",
+   "decalage_m": 4.9,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "clo0404 : clôture basse à fanions rouges"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1022.79,
+   "cote": "gauche",
+   "decalage_m": 3.1,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0426 : grillage noyé dans les buissons"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1025.16,
+   "cote": "gauche",
+   "decalage_m": 3.1,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0426 : grillage noyé dans les buissons"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1027.54,
+   "cote": "gauche",
+   "decalage_m": 3.1,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0426 : grillage noyé dans les buissons"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1029.91,
+   "cote": "gauche",
+   "decalage_m": 3.1,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0426 : grillage noyé dans les buissons"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1032.29,
+   "cote": "gauche",
+   "decalage_m": 3.1,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0426 : grillage noyé dans les buissons"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1034.66,
+   "cote": "gauche",
+   "decalage_m": 3.1,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0426 : grillage noyé dans les buissons"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1037.04,
+   "cote": "gauche",
+   "decalage_m": 3.1,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0426 : grillage noyé dans les buissons"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1039.41,
+   "cote": "gauche",
+   "decalage_m": 3.1,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0426 : grillage noyé dans les buissons"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1053.58,
+   "cote": "gauche",
+   "decalage_m": 8.97,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1056.13,
+   "cote": "gauche",
+   "decalage_m": 8.72,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1058.68,
+   "cote": "gauche",
+   "decalage_m": 8.47,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1061.24,
+   "cote": "gauche",
+   "decalage_m": 8.21,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1063.79,
+   "cote": "gauche",
+   "decalage_m": 7.96,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1066.35,
+   "cote": "gauche",
+   "decalage_m": 7.7,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1068.9,
+   "cote": "gauche",
+   "decalage_m": 7.45,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1071.45,
+   "cote": "gauche",
+   "decalage_m": 7.2,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1074.01,
+   "cote": "gauche",
+   "decalage_m": 6.94,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1076.56,
+   "cote": "gauche",
+   "decalage_m": 6.69,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1079.12,
+   "cote": "gauche",
+   "decalage_m": 6.43,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1081.67,
+   "cote": "gauche",
+   "decalage_m": 6.18,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
+  },
+  {
+   "type": "projet_Grillage",
+   "pk_m": 1084.22,
+   "cote": "gauche",
+   "decalage_m": 5.93,
+   "lacet_en_plus_deg": -90,
+   "nature": "permanent",
+   "source": "gri0435 et gri0437 : grillage penché au bord du ravin"
   },
   {
    "type": "projet_PoteauBois",

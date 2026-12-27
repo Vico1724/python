@@ -107,6 +107,12 @@
   {"poteau_pk_m": 299.9, "pied_pk_m": 300.0, "cote": "g", "modele": "JambeDeForce"},
   {"poteau_pk_m": 643.8, "pied_pk_m": 644.2, "cote": "g", "modele": "JambeDeForce"}
  ],
+ "grillages": [
+  {"pk_debut_m": 954.5, "pk_fin_m": 966.0, "cote": "g", "decalage_m": 1.7, "modele": "Grillage", "source": "gri0396 : grillage fin sur piquets rouillés devant le champ d'oliviers"},
+  {"pk_debut_m": 983.9, "pk_fin_m": 991.6, "cote": "g", "decalage_m": 4.9, "modele": "GrillageBas", "source": "clo0404 : clôture basse à fanions rouges"},
+  {"pk_debut_m": 1021.6, "pk_fin_m": 1040.6, "cote": "g", "decalage_m": 3.1, "modele": "Grillage", "source": "gri0426 : grillage noyé dans les buissons"},
+  {"pk_debut_m": 1052.3, "pk_fin_m": 1085.5, "cote": "g", "decalage_m": [9.1, 5.8], "modele": "Grillage", "source": "gri0435 et gri0437 : grillage penché au bord du ravin"}
+ ],
  "cordons_de_pierres": [
   {"pk_debut_m": -36.2, "pk_fin_m": -28.7, "cote": "d", "decalage_m": 1.6, "hauteur_m": [0.15, 0.35], "pas_m": 0.7, "profondeur_m": 0.3},
   {"pk_debut_m": -17.3, "pk_fin_m": -8.2, "cote": "d", "decalage_m": 1.95, "hauteur_m": [0.12, 0.3], "pas_m": 0.7, "profondeur_m": 0.3},

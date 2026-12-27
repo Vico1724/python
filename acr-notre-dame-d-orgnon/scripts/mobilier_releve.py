@@ -68,6 +68,15 @@ def permanents(objets, P):
     return out
 
 
+def grillages(P):
+    """Clôtures en travées de 2,5 m, parallèles au bord de la route."""
+    out = []
+    for g in P["grillages"]:
+        n = max(int(round((g["pk_fin_m"] - g["pk_debut_m"]) / 2.5)), 1); pk = g["pk_debut_m"] + (np.arange(n) + 0.5) * (g["pk_fin_m"] - g["pk_debut_m"]) / n; d = np.interp(pk, [g["pk_debut_m"], g["pk_fin_m"]], np.broadcast_to(g["decalage_m"], 2))
+        out += [{"type": f"projet_{g['modele']}", "pk_m": round(float(a), 2), "cote": COTE[g["cote"]], "decalage_m": round(float(b), 2), "lacet_en_plus_deg": -90 if g["cote"] == "g" else 90, "nature": "permanent", "source": g["source"]} for a, b in zip(pk, d)]
+    return out
+
+
 def poteaux(objets, P):
     """Ligne aérienne (poteaux relevés, câbles), poteaux isolés et jambes de force."""
     L = [o for o in objets if o["type"].startswith("poteau")]
@@ -125,7 +134,7 @@ def principal():
     for famille in ("depart", "parcours", "arrivee", "stop"):
         for o in C[famille]:
             pk, dec = (decalage_du_pied(objets, o["au_pied_de"]) if o.get("au_pied_de") else (au_pk_final(o), o["decalage_m"])); course.append({"type": o["type"], "pk_m": round(pk, 2), "cote": COTE[o["cote"]], "decalage_m": round(dec, 2), "lacet_en_plus_deg": o["lacet_en_plus_deg"], "nature": "rallye", "vu": o.get("vu", True), "source": f"vidéo de course, {famille} : {o['source']}"})
-    fixes = permanents(objets, P); J["lignes_electriques"], seuls = poteaux(objets, P); R, dans = rochers(objets)
+    fixes = permanents(objets, P) + grillages(P); J["lignes_electriques"], seuls = poteaux(objets, P); R, dans = rochers(objets)
     # l'armature d'un petit rocher ne doit pas traverser un panneau ou un véhicule de course : rien à moins de 0,6 m
     J["objets"] = fixes + seuls + course + R
     J["rochers"] = [{**o, "cote": COTE[o["cote"]], "nature": "permanent", "source": "pierres basses vues sur les photos 360°"} for o in P["cordons_de_pierres"] + P["tas_de_pierres"]]

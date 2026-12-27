@@ -145,7 +145,18 @@ ELANCE = {"pin_alep": 0.12, "pin_sylvestre": 0.12, "cypres": 0.06}              
 
 def diametre(essence, H):
     """Diamètre courant d'un tronc que les photos ne donnent pas : taillis serré, donc fûts minces."""
-    return np.where(np.asarray(H) > 0, (0.019 if "pin" in essence else 0.016) * np.asarray(H, float) + 0.03, 0.05)
+    return np.where(np.asarray(H) > 0, (0.017 if "pin" in essence else 0.013) * np.asarray(H, float) + 0.03, 0.05)
+
+
+def entier(essence, H, base, R, rng):
+    """Arbre lointain (24 m du bord et plus) : un seul modèle, posé au sol à sa vraie hauteur, le plus proche en largeur. Pas de tronc
+    ajouté : un petit feuillage en haut d'un long fût (premier essai) se voyait de loin comme une sucette."""
+    F = formes(); mieux = None; H = max(H, 0.6)
+    for chemin, malus in MODELES[essence][1]:
+        _, hm, prof, nu, _ = F[chemin.rsplit("/", 1)[1]]; s = H / hm; c = malus + rng.uniform(0, 0.30) + 0.8 * abs(math.log(s * prof.max() / max(1.35 * R, 0.16 * H))) + 0.6 * abs(nu - 0.7 * min(base / H, 0.8)) + 1.5 * max(abs(math.log(s)) - 0.75, 0)
+        if mieux is None or c < mieux[0]:
+            mieux = (c, chemin, s)
+    return [(f"/Game/{ARBRES}{mieux[1]}", mieux[2], 0.0, 0.0)]
 
 
 def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng):
@@ -195,7 +206,7 @@ def tronc(L, H, essence, diam, alea, penche):
     if m in FEUILLU_AU_SOL or len(L) > 1:
         jonction = pied + 0.30 * hm * s0                                          # le tronc monte dans le feuillage
     else:
-        r = max(r, min(0.95 * r0 * s0, 0.30)); jonction = pied + 0.01 * hm * s0
+        r = min(max(r, 0.95 * r0 * s0), 1.25 * r); jonction = pied + 0.01 * hm * s0           # jamais plus de 1,25 fois le vrai rayon
     g = "FutPin" if "pin" in essence or "cedre" in essence else "FutChene"; s = r / RAYON_FUT; besoin = jonction / penche + 0.35; v = "AB"[int(alea * 97) % 2]
     n = next((k for k in (1, 2, 3, 4, 5) if MODELES_DE_TRONC[f"{g}{k}{v}"]["long"] * s >= besoin), 5); long = MODELES_DE_TRONC[f"{g}{n}{v}"]["long"]; s = max(s, besoin / long)
     return f"{g}{n}{v}", s, jonction - long * s

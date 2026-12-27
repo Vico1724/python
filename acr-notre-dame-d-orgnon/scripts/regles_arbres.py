@@ -194,6 +194,9 @@ def emprises_degagees(racine):
              "droite": np.array([[float(x["x_droite"]), float(x["y_droite"])] for x in r])}
     out = []
     for e in json.loads(f.read_text(encoding="utf-8"))["emprises"]:
+        if e.get("polygone_l93"):                                   # NDO : contour lu sur l'orthophoto (scripts/aires_releve.py)
+            out.append((shapely.Polygon(e["polygone_l93"]).buffer(0), e["matiere"]))
+            continue
         s = np.arange(e["pk_debut_m"], e["pk_fin_m"] + 0.5, 1.0)
         B = np.column_stack([np.interp(s, pk, bords[e["cote"]][:, k]) for k in (0, 1)])
         C = np.column_stack([np.interp(s, pk, A[:, k]) for k in (0, 1)])

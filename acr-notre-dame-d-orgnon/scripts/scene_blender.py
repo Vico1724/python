@@ -40,6 +40,11 @@ PORTEE = {"terrain_jeu": 700.0, "lointain": 1e9, "falaises": 2500.0, "route": 50
 # Couleurs (sRVB, 0 à 1) supposées des six couches du sol telles que le jeu les montre au soleil
 SOL = {"paillis": (0.62, 0.57, 0.48), "aiguilles": (0.46, 0.35, 0.24), "herbe_verte": (0.36, 0.42, 0.19),
        "herbe_seche": (0.60, 0.53, 0.36), "terre": (0.57, 0.45, 0.33), "roche": (0.70, 0.67, 0.60)}
+# Grain des couches : textures libres (Poly Haven, CC0) qui tiennent lieu de celles du jeu, absentes du cloud ; ramenées aux couleurs ci-dessus.
+# Hors dépôt : sans elles, l'aperçu se contente d'un bruit. (couche : fichier, côté du motif en m, clarté gardée du grain)
+GRAINS = Path("/home/user/donnees/cc0/sols")
+GRAIN = {"paillis": ("gravel_ground_01", 3.0), "aiguilles": ("forest_leaves_04", 2.0), "herbe_verte": ("leafy_grass", 3.0), "herbe_seche": ("withered_grass", 4.0), "terre": ("forest_ground_04", 3.0),
+         "roche": ("rocks_ground_05", 4.0), "enrobe": ("tarred_gravel", 2.0)}
 MATIERES = {"MI_GC_Enrobe": (0.50, 0.49, 0.47), "MI_GC_Beton": (0.66, 0.64, 0.59), "MI_GC_Dalle": (0.45, 0.45, 0.45),
             "MI_GC_Pont_enduit": (0.47, 0.43, 0.37), "MI_GC_Pont_dessus": (0.55, 0.50, 0.43), "MI_GC_Pont_pierre": (0.44, 0.41, 0.36),
             "MI_GC_Pont_dessus_clair": (0.70, 0.66, 0.59), "MI_GC_Pont_beton": (0.64, 0.61, 0.56), "MI_GC_Pont_lisse": (0.55, 0.64, 0.56),
@@ -197,8 +202,20 @@ def image(f, lineaire=False):
     return im
 
 
+def couche(N, P, cle, coul, repli):
+    """Couleur d'une couche du sol : grain d'une texture libre, à la couleur moyenne voulue (projection sur trois plans)."""
+    f = GRAINS / f"{GRAIN[cle][0]}_diff.jpg"
+    if not f.exists():
+        return N.grain(rvba(coul), P, repli)
+    im = image(f); q = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(q); m = lin(q.reshape(-1, 4)[::7, :3]).mean(0); k = tuple(float(a / b) for a, b in zip(rvba(coul)[:3], m)) + (1.0,); s = 1.0 / GRAIN[cle][1]
+    v = N.n("ShaderNodeVectorMath", {0: P, 1: (s, s, s)}, operation="MULTIPLY").outputs[0]; x = N.n("ShaderNodeTexImage", {"Vector": v}, image=image(f), projection="BOX", projection_blend=0.3).outputs["Color"]
+    return N.melange(1.0, N.melange(1.0, x, k, "MULTIPLY"), N.n("ShaderNodeCombineColor", {i: N.bruit(P, 0.35, 3.0, 0.86, 1.14) for i in range(3)}).outputs[0], "MULTIPLY")
+
+
 def matiere_simple(nom, coul):
     N = Noeuds(nom); P = N.n("ShaderNodeNewGeometry").outputs["Position"]
+    if nom == "MI_GC_Enrobe" and (GRAINS / "tarred_gravel_diff.jpg").exists():
+        c = couche(N, P, "enrobe", coul, []); N.t.links.new(N.n("ShaderNodeBump", {"Height": N.n("ShaderNodeRGBToBW", {0: c}).outputs[0], "Strength": 0.4, "Distance": 0.01}).outputs[0], N.b.inputs["Normal"]); return N.fini(c)
     if nom == "MI_GC_Enrobe":                                       # enduit gravillonné : gros grain, plages claires
         N.relief(P, 90.0, 0.35, 0.006); return N.fini(N.grain(rvba(coul), P, [(160.0, 0.55, 1.45), (1.3, 0.90, 1.10), (0.12, 0.93, 1.07)]))
     if "Lisse" in nom or "Trou" in nom:
@@ -221,15 +238,15 @@ def matiere_sol(nom, m1, m2, carte, clarte):
     N = Noeuds(nom, 0.95); P = N.n("ShaderNodeNewGeometry").outputs["Position"]; uv = N.n("ShaderNodeUVMap", uv_map="UV").outputs[0]
     A = N.n("ShaderNodeTexImage", {"Vector": uv}, image=image(m1, True), extension="EXTEND"); B = N.n("ShaderNodeTexImage", {"Vector": uv}, image=image(m2, True), extension="EXTEND")
     a, b = N.n("ShaderNodeSeparateColor", {0: A.outputs["Color"]}), N.n("ShaderNodeSeparateColor", {0: B.outputs["Color"]})
-    c = N.grain(rvba(SOL["paillis"]), P, [(55.0, 0.55, 1.45), (9.0, 0.78, 1.22)])
+    c = couche(N, P, "paillis", SOL["paillis"], [(55.0, 0.55, 1.45), (9.0, 0.78, 1.22)])
     for cle, masque, g in (("aiguilles", a.outputs[0], [(70.0, 0.55, 1.45), (7.0, 0.75, 1.25)]), ("herbe_verte", a.outputs[1], [(80.0, 0.5, 1.5), (4.0, 0.8, 1.2)]),
                            ("herbe_seche", a.outputs[2], [(80.0, 0.55, 1.45), (4.0, 0.8, 1.2)]), ("terre", A.outputs["Alpha"], [(35.0, 0.7, 1.3), (3.0, 0.85, 1.15)]),
                            ("roche", b.outputs[0], [(25.0, 0.6, 1.4), (4.0, 0.75, 1.25)])):
-        c = N.melange(masque, c, N.grain(rvba(SOL[cle]), P, g))
+        c = N.melange(masque, c, couche(N, P, cle, SOL[cle], g))
     if carte is not None:                                          # carte de couleur : teinte relative à sa clarté moyenne, à moitié force
         t = N.n("ShaderNodeTexImage", {"Vector": N.n("ShaderNodeUVMap", uv_map="CARTE").outputs[0]}, image=image(carte)); k = 1.0 / float(lin(clarte))
         c = N.melange(0.5, c, N.melange(1.0, c, N.melange(1.0, t.outputs["Color"], (k, k, k, 1.0), "MULTIPLY"), "MULTIPLY"))
-    N.relief(P, 30.0, 0.7, 0.03)
+    N.t.links.new(N.n("ShaderNodeBump", {"Height": N.n("ShaderNodeRGBToBW", {0: c}).outputs[0], "Strength": 0.6, "Distance": 0.03}).outputs[0], N.b.inputs["Normal"])
     return N.fini(c)
 
 
@@ -309,6 +326,25 @@ def touffe(nom, haut, large, mats):
 
 
 # --- scène ----------------------------------------------------------------------------------------------------
+# Teintes des objets du jeu absents d'ici (boîtes aux vraies dimensions ; véhicules en volumes simples)
+COULEURS_JEU = {"panneau_arrivee": (0.75, 0.10, 0.09), "panneau_annonce_arrivee": (0.88, 0.72, 0.10), "panneau_radio": (0.86, 0.72, 0.12), "panneau_stop": (0.75, 0.08, 0.08), "panneau_fin_de_zone": (0.80, 0.74, 0.62), "panneau_depart": (0.75, 0.10, 0.09),
+                "horloge_de_depart": (0.12, 0.12, 0.13), "table_pliante": (0.78, 0.78, 0.76), "chaise_pliante": (0.15, 0.22, 0.36), "extincteur": (0.74, 0.08, 0.07), "piquet_rubalise": (0.90, 0.90, 0.88),
+                "voiture_garee_fourgon": (0.62, 0.68, 0.74), "voiture_garee_monospace": (0.42, 0.44, 0.46), "voiture_garee_citadine": (0.70, 0.71, 0.72), "voiture_garee_berline": (0.86, 0.86, 0.85), "voiture_garee_organisation": (0.45, 0.08, 0.08)}
+
+
+def voiture(nom, lo, hi, coul, fourgon):
+    """Voiture en volumes simples (caisse, vitres, roues) aux dimensions du modèle du jeu ; avant vers +x."""
+    L, H = hi[0] - lo[0], hi[2] - lo[2]; prof = [(0, .22), (0, .62), (.04, .97), (.72, 1.0), (.86, .62), (.99, .55), (1, .22)] if fourgon else [(0, .22), (0, .62), (.12, .92), (.30, 1.0), (.55, .98), (.72, .64), (.97, .54), (1, .22)]
+    vit = [(.06, .66), (.08, .92), (.70, .94), (.82, .66)] if fourgon else [(.07, .64), (.16, .90), (.31, .95), (.54, .93), (.68, .64)]; V, F, I = [], [], []
+
+    def flanc(pts, y0, y1, m):
+        n, k = len(pts), len(V); V.extend([(lo[0] + a * L, y, lo[2] + b * H) for y in (y0, y1) for a, b in pts]); F.extend([tuple(range(k, k + n)), tuple(range(k + 2 * n - 1, k + n - 1, -1))] + [(k + i, k + n + i, k + n + (i + 1) % n, k + (i + 1) % n) for i in range(n)]); I.extend([m] * (n + 2))
+    flanc(prof, -hi[1], -lo[1], 0); flanc(vit, -hi[1] - 0.004, -lo[1] + 0.004, 1)
+    for a in (.17, .82):
+        flanc([(a + .33 / L * math.cos(q), (.33 + .33 * math.sin(q)) / H) for q in np.linspace(0, 2 * math.pi, 12, endpoint=False)], -hi[1] - 0.006, -lo[1] + 0.006, 1)
+    me = bpy.data.meshes.new(nom); me.from_pydata(V, [], F); me.materials.append(matiere_simple("caisse_" + nom, coul)); me.materials.append(matiere_simple("vitres", (0.05, 0.055, 0.06))); me.polygons.foreach_set("material_index", I); me.update(); return me
+
+
 class Scene:
     def __init__(self, cams, exclure=()):
         self.m = json.loads((PAQUET / "manifeste.json").read_text(encoding="utf-8")); self.ref = json.loads((ROOT / "modele" / "repere.json").read_text(encoding="utf-8"))
@@ -332,7 +368,7 @@ class Scene:
     def _props(self):
         f = ROOT / "data" / "reference" / "mobilier_bord_de_route.json"
         t = json.loads(f.read_text(encoding="utf-8")).get("types", {}) if f.exists() else {}
-        return {v["maillage"].rsplit("/", 1)[-1]: v for v in t.values() if isinstance(v, dict) and "maillage" in v}
+        return {v["maillage_jeu"].rsplit("/", 1)[-1]: {**v, "type": k} for k, v in t.items() if isinstance(v, dict) and "maillage_jeu" in v}
 
     def feuille(self, nom, coul):
         if nom not in self.mats:
@@ -395,9 +431,12 @@ class Scene:
         elif dim and any(k.lower() in nom.lower() for k in HERBE):
             me = touffe(nom, dim["haut_cm"] / 100, dim["largeur_cm"] / 100, self.feuille)
         else:
-            t = self.props.get(nom, {}); d = t.get("dimensions_m") or [0.4, 0.4, t.get("hauteur_native_m", 1.0)]; x, y, z = d[0] / 2, d[1] / 2, d[2]
-            P = np.array([[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0], [-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]]); F = np.array([[0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7], [4, 5, 6], [4, 6, 7]])
-            me = maillage(nom, P, F, None, self.matiere("objet_du_jeu"))
+            t = self.props.get(nom, {}); b = t.get("bornes_cm") or {"min": [-20, -20, 0], "max": [20, 20, 100 * t.get("hauteur_native_m", 1.0)]}; lo, hi = np.array(b["min"]) / 100, np.array(b["max"]) / 100; k = t.get("type", "")
+            if k.startswith("voiture"):
+                me = voiture(nom, lo, hi, COULEURS_JEU.get(k, (0.55, 0.56, 0.58)), "fourgon" in k)
+            else:
+                P = np.array([[x, -y, z] for z in (lo[2], hi[2]) for x, y in ((lo[0], hi[1]), (hi[0], hi[1]), (hi[0], lo[1]), (lo[0], lo[1]))]); F = np.array([[0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7], [4, 5, 6], [4, 6, 7]])
+                me = maillage(nom, P, F, None, matiere_simple("jeu_" + k, COULEURS_JEU.get(k, (0.6, 0.57, 0.5))))
         o = bpy.data.objects.new(nom, me); self.reserve.collection.objects.link(o); self.modeles[chemin] = o
         return o
 
@@ -429,7 +468,8 @@ class Scene:
         w = self.sc.world or bpy.data.worlds.new("ciel"); self.sc.world = w; w.use_nodes = True; T = w.node_tree; T.nodes.clear()
         s = T.nodes.new("ShaderNodeTexSky"); s.sky_type = "MULTIPLE_SCATTERING"; s.sun_disc = True; s.sun_elevation = math.radians(el); s.sun_rotation = math.radians(az); s.altitude = 400; s.air_density = 1.0; s.aerosol_density = 1.6; s.ozone_density = 1.0
         b, o = T.nodes.new("ShaderNodeBackground"), T.nodes.new("ShaderNodeOutputWorld"); b.inputs[1].default_value = 1.0; q = T.nodes.new("ShaderNodeMix"); q.data_type, q.blend_type = "RGBA", "MULTIPLY"; E = [i for i in q.inputs if i.enabled]; E[0].default_value = 1.0; E[2].default_value = (1.0, 0.94, 0.82, 1.0)   # ombres neutres, comme sur les photos
-        T.links.new(s.outputs[0], E[1]); T.links.new(next(x for x in q.outputs if x.enabled), b.inputs[0]); T.links.new(b.outputs[0], o.inputs[0])
+        h = T.nodes.new("ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value = 0.55; T.links.new(s.outputs[0], h.inputs["Color"])          # écart de couleur soleil / ombre adouci, comme par l'appareil
+        T.links.new(h.outputs[0], E[1]); T.links.new(next(x for x in q.outputs if x.enabled), b.inputs[0]); T.links.new(b.outputs[0], o.inputs[0])
 
     def rendre(self, cam, sortie, ech, fils):
         sc = self.sc; r = sc.render; r.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"; cy.samples = ech; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.use_denoising = True

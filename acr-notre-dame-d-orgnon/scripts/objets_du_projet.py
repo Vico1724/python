@@ -393,6 +393,18 @@ def _portail_de_champ():
     q.tube((-l, 0.28, 0), (l, 1.28, 0), 0.022, 0.022, "m_rouille", 6, bouts=False); a = np.linspace(0, 2 * np.pi, 17)[:-1]; q.plaque([(0.12 * math.cos(t), 1.10 + 0.12 * math.sin(t)) for t in a], "interdit", 0.24, 0.24, 0.98, z=0.045); q.plaque([(-1.15, 0.72), (-0.85, 0.72), (-0.85, 1.14), (-1.15, 1.14)], "m_blanc", 2.4, 0.42, 0.72, z=0.045); return q
 
 
+def _grillage(h=1.35, l=2.5, fanion=False):
+    """Travée de grillage : un piquet de fer rouillé, fils tendus et mailles larges (fils pleins : pas d'image percée dans M_Simple)."""
+    q = Piece(); q.tube((-l / 2, -0.35, 0), (-l / 2, h + 0.06, 0), 0.02, 0.02, "m_rouille", 6)
+    for y in np.linspace(0.08, h, 4 if fanion else 7):
+        q.tube((-l / 2, y, 0), (l / 2, y, 0), 0.0022, 0.0022, "m_galva", 3, bouts=False)
+    for x in ([] if fanion else np.arange(-l / 2 + 0.25, l / 2, 0.25)):
+        q.tube((x, 0.08, 0), (x, h, 0), 0.0016, 0.0016, "m_galva", 3, bouts=False)
+    if fanion:
+        q.rect("interdit", 0.16, 0.10, h - 0.10, z=0.004, ep=0.004, dos="m_rouge")
+    return q
+
+
 def _radio_sur_mat(face, bas=0.90, w=0.60):
     q = Piece(); q.rect(face, w, w, bas, z=0.03, ep=0.008, dos="m_blanc"); q.tube((0, -0.3, 0), (0, bas + w * 0.9, 0), 0.018, 0.018, "m_bois", 6); return q
 
@@ -438,6 +450,7 @@ MODELES = {
     "BarriereDFCI": (lambda: _barriere(disque="arret"), "barrière DFCI verte, disque « arrêt interdit »", _pave(4.2, 0.15, 1.1, "PM_WallMetalBigObject")), "BarriereRouillee": (lambda: _barriere(4.2, "m_rouille"), "barrière de fer rouillé", _pave(4.2, 0.15, 1.1, "PM_WallMetalBigObject")),
     "Citerne": (_citerne, "cuve incendie verte couchée, taguée", _pave(6.2, 2.3, 2.4, "PM_WallMetalBigObject")), "PanneauDES": (lambda: _panneau_au_sol("des", 0.72, 0.72, 0.10), "panneau de départ « D.E.S. PK00,000 »", None), "PanneauCellule": (lambda: _panneau_au_sol("cellule", 0.72, 0.72, 0.10), "panneau « ATTENTION CELLULE PASSAGE INTERDIT »", None),
     "Cellule": (_cellule, "cellule de chronométrage sur petit trépied", None), "ChevaletDroite": (lambda: _chevalet("chevron_d"), "chevalet de chicane, chevrons vers la droite", _pave(0.3, 0.7, 0.75, "PM_WallPlasticBarrier")), "ChevaletGauche": (lambda: _chevalet("chevron_g"), "chevalet de chicane, chevrons vers la gauche", _pave(0.3, 0.7, 0.75, "PM_WallPlasticBarrier")),
+    "Grillage": (_grillage, "travée de grillage de 2,5 m sur piquets rouillés", None), "GrillageBas": (lambda: _grillage(0.70, 2.5, True), "clôture basse à fanions rouges", None),
     "FeuOrange": (_feu, "feu orange sur piquet rouge à pied blanc", None), "Balise": (_balise, "balise blanche à bandes rouges", None),
 }
 CABLE = {"PoteauAjoure": {"hauteur_m": 8.72, "ecarts_m": [-0.45, 0.0, 0.45]}, "PoteauBois": {"hauteur_m": 6.82, "ecarts_m": [-0.10, 0.0, 0.10]}, "PoteauGris": {"hauteur_m": 6.82, "ecarts_m": [-0.10, 0.0, 0.10]}}

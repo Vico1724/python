@@ -67,7 +67,7 @@ def balance(hdr, photo, c):
     de la vue avant ; les vues de côté du même endroit reprennent ce réglage."""
     if c["regard"] in ("avant", "arriere"):
         h, w = photo.shape[:2]; z = (slice(int(0.80 * h), int(0.97 * h)), slice(int(0.38 * w), int(0.62 * w))); lin = lambda x: np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)     # noqa: E731
-        p, q = np.median(lin(photo[z] / 255.0), (0, 1)) + 1e-4, np.median(hdr[z], (0, 1)) + 1e-5; g = (p / p.mean()) / (q / q.mean()); BALANCE[c["rang"]] = np.clip(g / g[1], 0.5, 2.0)
+        p, q = np.median(lin(photo[z] / 255.0), (0, 1)) + 1e-4, np.median(hdr[z], (0, 1)) + 1e-5; g = (p / p.mean()) / (q / q.mean()); BALANCE[c["rang"]] = np.clip(g / g[1], 0.5, 2.0) ** 0.5     # à moitié : la route n'est pas partout du même gris
     if c["rang"] in BALANCE:
         return BALANCE[c["rang"]]
     return BALANCE[min(BALANCE, key=lambda k: abs(k - c["rang"]))] if BALANCE else np.ones(3)
