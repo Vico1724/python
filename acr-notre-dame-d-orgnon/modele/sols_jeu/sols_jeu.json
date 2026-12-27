@@ -26,7 +26,7 @@
   "herbe_haute": 0.046,
   "herbe_seche": 0.139,
   "terre": 0.058,
-  "cailloux": 0.029
+  "cailloux": 0.03
  },
  "couleur_1m": {
   "fichier": "couleur_1m.npy",
@@ -60,5 +60,5 @@
  "accotement_m": 1.5,
  "graine": 20261112,
  "aires_de_gravier_de_la_zone_de_depart": {},
- "duree_s": 87
+ "duree_s": 81
 }

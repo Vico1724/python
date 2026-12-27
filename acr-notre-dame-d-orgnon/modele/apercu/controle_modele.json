@@ -40,8 +40,8 @@
     ],
     "texture_px_par_dalle": 2048,
     "terrain": {
-      "sommets": 316437,
-      "triangles": 617931,
+      "sommets": 348939,
+      "triangles": 626151,
       "dalles": 21,
       "sommets_de_bord": 12798,
       "recalage_bords_mnt_m": {
@@ -70,10 +70,10 @@
         "triangles_normale_vers_le_haut_pct": 100.0
       },
       "terrain": {
-        "taille_mo": 34.68,
+        "taille_mo": 34.91,
         "maillages": 21,
-        "sommets": 318453,
-        "triangles": 617931,
+        "sommets": 322578,
+        "triangles": 626151,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -88,8 +88,8 @@
       },
       "ecart_bords_route_terrain_hors_ponts": {
         "bords_testes": 12558,
-        "sommets_partages_pct": 99.443,
-        "ecart_vertical_max_m": 8.777,
+        "sommets_partages_pct": 99.459,
+        "ecart_vertical_max_m": 8.865,
         "ecart_vertical_p99_m": 0.0
       }
     }
@@ -111,8 +111,8 @@
     ],
     "texture_px_par_dalle": 512,
     "terrain": {
-      "sommets": 88798,
-      "triangles": 163666,
+      "sommets": 128164,
+      "triangles": 187303,
       "dalles": 20,
       "sommets_de_bord": 12798,
       "recalage_bords_mnt_m": {
@@ -141,10 +141,10 @@
         "triangles_normale_vers_le_haut_pct": 100.0
       },
       "terrain": {
-        "taille_mo": 6.49,
+        "taille_mo": 7.16,
         "maillages": 20,
-        "sommets": 89814,
-        "triangles": 163666,
+        "sommets": 101668,
+        "triangles": 187303,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -159,7 +159,7 @@
       },
       "ecart_bords_route_terrain_hors_ponts": {
         "bords_testes": 12558,
-        "sommets_partages_pct": 99.331,
+        "sommets_partages_pct": 99.355,
         "ecart_vertical_max_m": 8.865,
         "ecart_vertical_p99_m": 0.0
       }

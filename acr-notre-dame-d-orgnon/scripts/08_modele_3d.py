@@ -274,6 +274,14 @@ def terrain(ch, ref, deck, mnt, bands, tex_px, quality, ortho):
     d, k = cKDTree(E[:, :2]).query(np.column_stack([gx, gy]))
     w = np.clip(1 - d / BLEND, 0, 1)
     gz = gz + w * dz[k]
+    # NDO : sous les parois et talus de roche, le terrain prend le relief du nuage LiDAR brut (le MNT à 50 cm rabote les parois) ; un sommet
+    # tous les 50 cm, 8 cm derrière la roche visible (scripts/paquet_roche.py) ; les nœuds de la grille voisins s'effacent
+    import paquet_roche
+    R = paquet_roche.sommets_du_terrain()
+    if len(R):
+        R = R[~shapely.contains_xy(near, R[:, 0], R[:, 1]) & (cKDTree(E[:, :2]).query(R[:, :2])[0] > 0.30)]
+        libre = cKDTree(R[:, :2]).query(np.column_stack([gx, gy]))[0] > 0.45
+        gx, gy, gz = np.concatenate([gx[libre], R[:, 0]]), np.concatenate([gy[libre], R[:, 1]]), np.concatenate([gz[libre], R[:, 2]])
     P = np.vstack([E, np.column_stack([gx, gy, gz])])
 
     tri = Delaunay(P[:, :2]).simplices

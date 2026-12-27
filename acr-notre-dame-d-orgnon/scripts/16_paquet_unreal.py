@@ -3114,12 +3114,16 @@ def materiau_roche(P):
     if getattr(P, "_roche_declaree", False):
         return
     P._roche_declaree = True
+    # NDO (27/12/2026) : plus de roche du jeu (refusée par le directeur) ; nos textures, tirées d'un scan libre et de la teinte moyenne des
+    # parois mesurée sur les photos 360° (scripts/textures_roche.py), sur le matériau simple du jeu
+    tex_ = REF / "textures_projet"
     if "T_GC_Roche" not in P.vus:
-        P.texture("T_GC_Roche", "commun", f"{UE}/Shared/Textures", image_unie(ROCHE["couleur_secours"]), ["complet"])
+        P.texture("T_GC_Roche", "commun", f"{UE}/Shared/Textures", Image.open(tex_ / "roche_bloc_couleur.jpg").convert("RGB"), ["complet"])
+        P.texture("T_GC_Roche_N", "commun", f"{UE}/Shared/Textures", Image.open(tex_ / "roche_bloc_relief.png").convert("RGB"), ["complet"], relief=True)
     if "T_GC_ORM_R230M000" not in P.vus:
         P.texture("T_GC_ORM_R230M000", "commun", f"{UE}/Shared/Textures", image_unie((255, 230, 0)), ["complet"])
-    P.materiau("MI_GC_Roche", f"{UE}/Shared/Materials", {"couleur": "T_GC_Roche", "orm": "T_GC_ORM_R230M000"}, ["complet"],
-               note="parois rocheuses : parent du jeu MI_BolleneRockfacesParent (factices.json), réglages dans matieres_du_jeu.json")
+    P.materiau("MI_GC_Roche", f"{UE}/Shared/Materials", {"couleur": "T_GC_Roche", "orm": "T_GC_ORM_R230M000", "relief": "T_GC_Roche_N"}, ["complet"],
+               note="blocs et pierres du projet : scan Poly Haven (CC0) à la teinte des parois mesurée sur les photos 360°")
 
 
 def parois_rocheuses(P, ref, sol):
@@ -3699,6 +3703,8 @@ def main():
     if args.mobilier == "jeu" and not args.echantillon and args.pk_min is None:
         bilan_inst.update(mobilier_du_bord(P, ref, pkf, Sol(), args))
         parois_rocheuses(P, ref, Sol())
+        import paquet_roche                                  # NDO : parois au relief du nuage brut et à la couleur des photos
+        bilan_roche = paquet_roche.poser(P, sys.modules[__name__], ref, None)
         bilan_inst.update(pierraille_des_talus(P, ref, Sol(), pkf, ruban))
     if args.herbes == "jeu" and not args.echantillon and args.pk_min is None and (MOD / "sols_jeu" / "sols_jeu.json").exists():
         bilan_inst.update(herbes_du_bord(P, ref, ch, pkf, Sol(), ruban, args))

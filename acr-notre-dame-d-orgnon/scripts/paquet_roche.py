@@ -1,0 +1,175 @@
+"""Parois et talus de roche du décor : nos maillages, nos textures (27/12/2026).
+
+Appelé par 16_paquet_unreal.py (poser), par 08_modele_3d.py (sommets_du_terrain) et par 15b (carte_de_roche). Tout vient de
+data/reference/roche_lidar.npz et de textures_projet/roche_* (scripts/roche_lidar.py et textures_roche.py, dans le cloud).
+
+Rien du jeu ici, à la demande du directeur : ni ses roches sculptées, ni leurs matières. Chaque paroi porte sa propre image :
+la couleur lue sur les photos 360° tous les 12,5 cm (gris clair, terre rouge, coulures), affinée au centimètre par le grain et les
+fissures de scans libres. Le terrain passe 8 cm derrière la roche visible : le sol physique suit donc le même relief brut.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import roche_lidar as rl  # noqa: E402
+
+TEX = rl.REF / "textures_projet"
+RES, PAGE, MARGE = 0.0125, 4096, 6                 # m par pixel, côté d'une planche de texture, marge autour d'une paroi (pixels)
+LONGUEUR = 150                                     # colonnes de 25 cm au plus par morceau de paroi
+RETRAIT, ENFOUI, AVANT = 0.08, 0.16, 0.015         # m : terrain derrière la roche ; bord de la paroi rentré dans le sol ; paroi devant
+GENRES = {"massif": 20.0, "casse": 8.14, "marne": 3.0}
+
+
+def lisse(x, a, b):
+    t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+
+
+def normales(P, M):
+    """Normales (vers le haut) du ruban, tirées des seules mailles de roche."""
+    def pente(axe):
+        a, b = np.roll(P, -1, axe), np.roll(P, 1, axe); ma, mb = np.roll(M, -1, axe), np.roll(M, 1, axe); i = [slice(None)] * 2; i[axe] = -1; ma[tuple(i)] = False; i[axe] = 0; mb[tuple(i)] = False
+        return np.where((ma & mb)[..., None], (a - b) / 2, np.where(ma[..., None], a - P, np.where(mb[..., None], P - b, 0.0)))
+    n = np.cross(pente(0), pente(1)); n /= np.maximum(np.linalg.norm(n, axis=2), 1e-9)[..., None]; return n * np.where(n[..., 2:] < 0, -1.0, 1.0)
+
+
+def mailles(P, M):
+    """Carreaux de roche : quatre sommets connus, pas repliés (virages serrés)."""
+    q = M[:-1, :-1] & M[1:, :-1] & M[:-1, 1:] & M[1:, 1:]; a, b, c = P[1:, :-1] - P[:-1, :-1], P[:-1, 1:] - P[:-1, :-1], P[1:, 1:] - P[:-1, 1:]; l1, l2 = (np.linalg.norm(v, axis=2) for v in (a, c)); n = np.linalg.norm(np.cross(a, b), axis=2)
+    return q & (l1 > 0.06) & (l2 > 0.06) & (l1 < 0.9) & (l2 < 0.9) & (n > 0.008) & ((a * c).sum(2) > 0)
+
+
+def sommets_du_terrain():
+    """Sommets à donner au terrain (08) : un sur deux dans chaque sens, 8 cm derrière la roche visible."""
+    if not rl.FICHIER.exists():
+        return np.zeros((0, 3))
+    R, _ = rl.charger(); S = []
+    for c in "gd":
+        P, M, _ = R[c]; N = normales(P, M); k = M.copy(); k[1::2] = False; k[:, 1::2] = False; S.append(P[k] - RETRAIT * N[k])
+    return np.vstack(S)
+
+
+def carte_de_roche(tr, forme):
+    """Part de roche visible par point de la carte des sols (0..1) : le sol peint en roche déborde un peu autour des parois."""
+    from scipy.ndimage import gaussian_filter
+    A = np.zeros(forme, np.float32)
+    if rl.FICHIER.exists():
+        R, _ = rl.charger()
+        for c in "gd":
+            P, M, _ = R[c]; X = P[M]; col, lig = ~tr * (X[:, 0], X[:, 1]); ok = (lig >= 0) & (col >= 0) & (lig < forme[0]) & (col < forme[1]); A[lig[ok].astype(int), col[ok].astype(int)] = 1.0
+    return np.clip(gaussian_filter(A, 0.9) * 1.5, 0, 1)
+
+
+def morceaux(R):
+    """Parois découpées : [(côté, i0, i1, k0, k1, carreaux)], rangées le long de la route."""
+    from scipy.ndimage import find_objects, label
+    out = []
+    for c in "gd":
+        q = mailles(*R[c][:2]); t, n = label(q)
+        for m, (a, b) in enumerate(find_objects(t), 1):
+            for i0 in range(a.start, a.stop, LONGUEUR):
+                i1 = min(i0 + LONGUEUR, a.stop); g = t[i0:i1, b] == m
+                if g.sum() < 12:
+                    continue
+                kk = np.flatnonzero(g.any(0)); out.append((c, i0, i1, b.start + kk[0], b.start + kk[-1] + 1, g[:, kk[0]:kk[-1] + 1]))
+    return sorted(out, key=lambda m: m[1])
+
+
+def ranger(L):
+    """Planches de texture : parois voisines ensemble ; renvoie [(planche, x, y)] en pixels, dans l'ordre de L."""
+    px = round(rl.PAS / RES); T = [((m[2] - m[1]) * px + 2 * MARGE, (m[4] - m[3]) * px + 2 * MARGE) for m in L]; place = [None] * len(L)
+
+    def essayer(I):
+        x = y = haut = 0; pos = {}
+        for i in sorted(I, key=lambda i: -T[i][1]):
+            w, h = T[i]
+            if x + w > PAGE:
+                x, y, haut = 0, y + haut, 0
+            if y + h > PAGE:
+                return None
+            pos[i] = (x, y); x += w; haut = max(haut, h)
+        return pos
+    page, a = 0, 0
+    while a < len(L):
+        b, pos = a + 1, essayer([a])
+        while b < len(L) and (p := essayer(range(a, b + 1))) is not None:
+            b, pos = b + 1, p
+        for i, xy in pos.items():
+            place[i] = (page, *xy)
+        page, a = page + 1, b
+    return place, page
+
+
+def _image(f, mode="RGB"):
+    from PIL import Image
+    return np.asarray(Image.open(TEX / f).convert(mode))
+
+
+def genres(P, M):
+    """Part des trois genres de roche (massif, cassé, marne) par maille de 25 cm, d'après la pente ; et normales du ruban."""
+    from scipy.ndimage import gaussian_filter
+    W, N = {}, {}
+    for c in "gd":
+        N[c] = normales(P[c], M[c]); pente = np.degrees(np.arccos(np.clip(N[c][..., 2], 0, 1))); pente = gaussian_filter(np.where(M[c], pente, 0), 2.0) / (gaussian_filter(M[c].astype(np.float32), 2.0) + 1e-4)
+        w = np.stack([lisse(pente, 50, 66), np.zeros_like(pente), 1 - lisse(pente, 31, 43)], -1); w[..., 1] = np.clip(1 - w[..., 0] - w[..., 2], 0, 1); W[c] = (w / w.sum(2, keepdims=True)).astype(np.float32)
+    return W, N
+
+
+_LU = {}
+
+
+def detail(W, c, col, rang, pas, relief=False):
+    """Grain des scans libres au point (colonne, rang) : clarté relative (h, l) ou relief (h, l, 3) ; « pas » en pixels de 1,25 cm."""
+    import cv2
+    S = 0; i0 = max(0, int(col.min()) - 2); w = cv2.remap(W[i0:int(col.max()) + 3], rang.astype(np.float32), (col - i0).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); u, v = col * rl.PAS + (7.3 if c == "d" else 0.0), rang * rl.PAS
+    for q, (nom, cote) in enumerate(GENRES.items()):
+        k = (nom, relief, pas)
+        if k not in _LU:
+            T = _image(f"roche_{nom}_relief.png").astype(np.float32) / 127.5 - 1 if relief else _image(f"roche_{nom}_detail.jpg", "L").astype(np.float32) / 127.5; n = round(cote / (RES * pas)); _LU[k] = cv2.resize(T, (n, n), interpolation=cv2.INTER_AREA) if n < T.shape[0] else T
+        T = _LU[k]; n = T.shape[0]; S = S + w[..., q:q + 1] * np.atleast_3d(cv2.remap(T, ((u / cote * n) % n).astype(np.float32), ((-v / cote * n) % n).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP))
+    return S if relief else S[..., 0]
+
+
+def poser(P, m16, ref, sol, qualite=88):
+    """Textures, matières et maillages des parois ; renvoie un petit bilan."""
+    import cv2
+    from PIL import Image
+    from scipy.ndimage import gaussian_filter
+    if not rl.FICHIER.exists():
+        print("  parois du projet : aucune (roche_lidar.npz absent)"); return {}
+    R, pk0 = rl.charger(); L = morceaux(R); place, pages = ranger(L); px = round(rl.PAS / RES); D, T, essais = f"{m16.UE}/Bridges/Meshes", f"{m16.UE}/Shared/Textures", ["complet"]
+    W, N = genres({c: R[c][0] for c in "gd"}, {c: R[c][1] for c in "gd"}); QM = {c: mailles(*R[c][:2]) for c in "gd"}; bilan = {"planches": pages, "parois": len(L), "maillages": 0, "triangles": 0, "surface_m2": 0}
+    if "T_GC_ORM_R230M000" not in P.vus:
+        P.texture("T_GC_ORM_R230M000", "commun", T, m16.image_unie((255, 230, 0)), essais)
+    fl = lambda A, s: cv2.GaussianBlur(A, (0, 0), s, borderType=cv2.BORDER_REPLICATE)  # noqa: E731
+    for pg in range(pages):
+        I = [i for i in range(len(L)) if place[i][0] == pg]; blocs = {}; G, B = np.ones((PAGE, PAGE), np.float32), np.zeros((PAGE // 2, PAGE // 2, 3), np.float32); B[..., 2] = 1.0; F = _image(f"roche_photo_{pg:02d}.jpg"); H = np.zeros((PAGE // 2, PAGE // 2), np.float32)
+        for i in I:
+            c, i0, i1, k0, k1, g = L[i]; _, x0, y0 = place[i]; w, h = (i1 - i0) * px + 2 * MARGE, (k1 - k0) * px + 2 * MARGE
+
+            def grille(n):
+                return np.meshgrid(i0 + ((np.arange(w // n) + 0.5) * n - MARGE) / px, k0 + (h - (np.arange(h // n) + 0.5) * n - MARGE) / px)
+            d = np.log(np.clip(detail(W[c], c, *grille(1), 1), 0.25, 2.0)); G[y0:y0 + h, x0:x0 + w] = np.exp(0.75 * np.clip(d - fl(d, 4.0), -0.7, 0.5))[:PAGE - y0, :PAGE - x0]                                      # grain fin (moins de 5 cm)
+            s = np.s_[y0 // 2:(y0 + h) // 2, x0 // 2:(x0 + w) // 2]; z = np.log(np.maximum(F[s].astype(np.float32).mean(2) / 255, 0.05)) * 2.2; H = 0.022 * np.clip(z - fl(z, 5.0), -1.2, 0.5) + 0.030 * np.clip(fl(z, 3.0) - fl(z, 14.0), -0.8, 0.5)          # creux sombres, bosses claires (m)
+            n = detail(W[c], c, *grille(2), 2, True); gy, gx = np.gradient(H, 2 * RES); B[s] = np.dstack([n[..., 0] / np.maximum(n[..., 2], 0.2) * 0.45 - np.clip(gx, -0.9, 0.9), n[..., 1] / np.maximum(n[..., 2], 0.2) * 0.45 + np.clip(-gy, -0.9, 0.9), np.ones_like(gx)])
+            blocs.setdefault(int(i0 * rl.PAS // 100), []).append(i); bilan["surface_m2"] += float(g.sum()) * rl.PAS ** 2
+        A = cv2.resize(F, (PAGE, PAGE), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255; A = np.where(A <= 0.04045, A / 12.92, ((A + 0.055) / 1.055) ** 2.4) * G[..., None]
+        A = np.where(A <= 0.0031308, 12.92 * A, 1.055 * np.maximum(A, 0) ** (1 / 2.4) - 0.055); B /= np.maximum(np.linalg.norm(B, axis=2, keepdims=True), 1e-6); nom = f"T_GC_Calcaire_{pg:02d}"
+        P.texture(nom, "roche", T, Image.fromarray((np.clip(A, 0, 1) * 255 + 0.5).astype(np.uint8)), essais, qualite=qualite); P.texture(nom + "_N", "roche", T, Image.fromarray(np.clip((B * 0.5 + 0.5) * 255 + 0.5, 0, 255).astype(np.uint8)), essais, relief=True)
+        P.materiau(f"MI_GC_Calcaire_{pg:02d}", f"{m16.UE}/Shared/Materials", {"couleur": nom, "orm": "T_GC_ORM_R230M000", "relief": nom + "_N"}, essais, note="paroi du projet : couleur et fissures lues sur les photos 360° (Région Sud, Panoramax, Etalab 2.0), grain de scans Poly Haven (CC0)")
+        for b, J in sorted(blocs.items()):
+            pos, nrm, uv, tri = [], [], [], []; n0 = 0
+            for i in J:
+                c, i0, i1, k0, k1, g = L[i]; _, x0, y0 = place[i]; X, NN = R[c][0][i0:i1 + 1, k0:k1 + 1], N[c][i0:i1 + 1, k0:k1 + 1]; ni, nk = X.shape[:2]; pl = np.pad(g, 1); tous = pl[:-1, :-1] & pl[1:, :-1] & pl[:-1, 1:] & pl[1:, 1:]; un = pl[:-1, :-1] | pl[1:, :-1] | pl[:-1, 1:] | pl[1:, 1:]
+                # bords communs à deux morceaux d'une même paroi : ce ne sont pas des bords libres
+                qp = np.pad(QM[c], 1)[i0:i1 + 2, k0:k1 + 2]; tous = qp[:-1, :-1] & qp[1:, :-1] & qp[:-1, 1:] & qp[1:, 1:]
+                Y = X + NN * np.where(tous, AVANT, -ENFOUI)[..., None]; num = -np.ones((ni, nk), int); num[un] = np.arange(un.sum()); a, bb = np.nonzero(g); q = np.column_stack([num[a, bb], num[a + 1, bb], num[a + 1, bb + 1], num[a, bb + 1]]); court = np.linalg.norm(Y[a, bb] - Y[a + 1, bb + 1], axis=1) <= np.linalg.norm(Y[a + 1, bb] - Y[a, bb + 1], axis=1)
+                f = np.where(court[:, None], q[:, [0, 1, 2, 0, 2, 3]], q[:, [0, 1, 3, 1, 2, 3]]).reshape(-1, 3); f = f if c == "g" else f[:, [0, 2, 1]]; ii, kk = np.nonzero(un)
+                pos.append(m16.m08.to_gltf(Y[un], ref).astype(float)); e = NN[un]; nrm.append(np.column_stack([e[:, 0], e[:, 2], -e[:, 1]])); uv.append(np.column_stack([(x0 + MARGE + ii * px) / PAGE, (y0 + MARGE + (nk - 1 - kk) * px) / PAGE])); tri.append(f + n0); n0 += int(un.sum())
+            tri = np.vstack(tri).astype(np.uint32); s0 = pk0 + min(L[i][1] for i in J) * rl.PAS; s1 = pk0 + max(L[i][2] for i in J) * rl.PAS
+            P.maillage(f"SM_{m16.NOM}Wall_{pg:02d}_{b:03d}", "roche", D, np.vstack(pos), np.vstack(nrm), np.vstack(uv), tri, f"MI_GC_Calcaire_{pg:02d}", essais, pk=(s0, s1)); bilan["maillages"] += 1; bilan["triangles"] += len(tri)
+    bilan["surface_m2"] = round(bilan["surface_m2"]); print(f"  parois du projet : {bilan['parois']} parois, {bilan['surface_m2']} m2, {bilan['maillages']} maillages, {bilan['triangles']} triangles, {pages} planches de couleur"); return bilan

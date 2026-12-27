@@ -1,18 +1,24 @@
 """Talus et parois de roche du bord de route, tirés du nuage LiDAR brut et des photos 360° (27/12/2026).
 
-    python scripts/roche_lidar.py            # -> data/reference/roche_lidar.npz et roche_lidar.json (environ 1 min)
+    python scripts/roche_lidar.py            # relief et couleurs -> data/reference/roche_lidar.npz et .json (1 à 2 min)
+    python scripts/roche_lidar.py relief     # relief seul (20 s) ; garde les couleurs si la grille n'a pas changé
 
 Demande du directeur : de la roche seulement là où les photos la montrent, au relief du nuage brut (le MNT à 50 cm rabote les
-parois), à la teinte des photos. Méthode :
-  - sol du nuage brut (classe 2, une vingtaine de points par m²) lissé à 16 cm, lu sur une grille de 25 cm ;
-  - part et hauteur de roche nue lues sur chaque photo (data/reference/releve_bords), des deux côtés, interpolées le long de la route ;
-  - dans chaque tranche de route, la roche va aux mailles les plus raides et les plus accidentées, jusqu'à la part lue sur la photo ;
-  - teinte : couleur de la roche sur la photo, rapportée à celle de l'enrobé de la même photo (même lumière).
-Le nuage et les photos ne sont pas dans le dépôt : le résultat, petit, y est gardé, et scripts/paquet_roche.py s'en sert seul.
+parois), à la teinte des photos, avec nos propres parois. Méthode :
+  - un ruban de chaque côté de la route : une colonne tous les 25 cm le long du bord de l'enrobé, un rang tous les 25 cm de pente
+    (longueur mesurée sur le talus : une paroi verticale a donc autant de mailles qu'un sol plat) ;
+  - altitude : sol du nuage brut (classe 2, une vingtaine de points par m²) lissé à 14 cm ;
+  - part et hauteur de roche nue lues sur chaque photo (data/reference/releve_bords), interpolées le long de la route : dans chaque
+    tranche, la roche va aux mailles les plus raides et les plus accidentées, jusqu'à la part lue, et s'arrête à la crête du talus ;
+  - couleur : celle de la photo la mieux placée, tous les 12,5 cm, rapportée à celle de l'enrobé dans la même lumière.
+Le nuage et les photos ne sont pas dans le dépôt : le résultat, petit, y est gardé ; 08 (terrain) et paquet_roche.py ne lisent que lui.
 """
 from __future__ import annotations
 
+import csv
+import functools
 import json
+import multiprocessing
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -20,101 +26,224 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-REF = Path(__file__).resolve().parents[1] / "data" / "reference"
-FIN, PAS, SIGMA = 0.125, 0.25, 0.16               # m : grille de calcul, grille gardée, lissage
-PORTEE = 15.0                                     # m au-delà du bord de l'enrobé
-LOT = 240.0                                       # m de route par lot
+sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parent / "outils"))
+RACINE = Path(__file__).resolve().parents[1]
+REF, OUT = RACINE / "data" / "reference", RACINE / "data" / "processed"
+FIN, PAS, SIGMA, DD = 0.125, 0.25, 0.14, 0.125     # m : grille du nuage, maille du ruban, lissage, pas de lecture en travers
+PORTEE, RANGS, LOT = 15.0, 90, 240.0                # m au-delà du bord ; rangs de 25 cm de pente ; m de route par lot
+FICHIER = REF / "roche_lidar.npz"
 
 
+@functools.lru_cache(maxsize=1)
+def rubans():
+    """Bords de l'enrobé final tous les 25 cm : PK final, et par côté points, normales vers l'extérieur, altitudes."""
+    from scipy.ndimage import gaussian_filter1d
+    with open(OUT / "chaussee_precise.csv", encoding="utf-8") as f:
+        r = list(csv.DictReader(f))
+    pk = np.array([float(v["pk_m"]) for v in r]); s = np.arange(pk[0], pk[-1] + 1e-6, PAS); R = {"s": s, "axe": np.column_stack([np.interp(s, pk, [float(v[k]) for v in r]) for k in ("x_axe", "y_axe")])}
+    for c, nom, sg in (("g", "gauche", 1.0), ("d", "droite", -1.0)):
+        E = np.column_stack([np.interp(s, pk, [float(v[f"{a}_{nom}"]) for v in r]) for a in "xyz"]); L = gaussian_filter1d(E[:, :2], 6.0, axis=0, mode="nearest"); T = np.gradient(L, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1), 1e-9)[:, None]
+        N = gaussian_filter1d(sg * np.column_stack([-T[:, 1], T[:, 0]]), 4.0, axis=0, mode="nearest"); R[c] = (E, N / np.linalg.norm(N, axis=1)[:, None])
+    return R
+
+
+@functools.lru_cache(maxsize=1)
 def releves():
-    """Relevés photo triés : pk de relevé et, par côté, roche (0..1), hauteur, largeur d'accotement, genre de ce qui suit."""
+    """Relevés photo triés par PK final ; par côté : roche (0..1), hauteur, largeur d'accotement, genre de ce qui suit."""
+    import pk_releve
     P, vus = [], set()
     for f in sorted((REF / "releve_bords").glob("bords_*.json")):
         P += json.loads(f.read_text(encoding="utf-8"))
-    P = [e for e in sorted(P, key=lambda e: e["pk"]) if not (e["photo"] in vus or vus.add(e["photo"]))]; n = lambda v: float(v or 0)  # noqa: E731
-    R = {"pk": np.array([e["pk"] for e in P], float), "photo": [e["photo"] for e in P]}
+    P = [e for e in P if not (e["photo"] in vus or vus.add(e["photo"]))]; pk = pk_releve.convertir([e["pk"] for e in P]); o = np.argsort(pk); P = [P[k] for k in o]; n = lambda v: float(v or 0)  # noqa: E731
+    R = {"pk": pk[o]}
     for c in "gd":
-        R[c] = {"roche": np.array([n(e[c].get("roche")) / 100 for e in P]), "h": np.array([n(e[c].get("hroche")) for e in P]), "larg": np.array([min(n(e[c].get("larg")), 6.0) for e in P]),
-                "apres": np.array([e[c].get("apres") or "" for e in P])}
+        ap = np.array([e[c].get("apres") or "" for e in P]); ro = np.array([n(e[c].get("roche")) / 100 for e in P])
+        R[c] = {"roche": np.where(ap == "paroi", np.maximum(ro, 0.6), ro), "h": np.array([max(n(e[c].get("hroche")), 0.4) for e in P]), "larg": np.array([min(n(e[c].get("larg")), 6.0) for e in P]), "apres": ap}
     return R
 
 
 def lot(a):
-    """Un lot de route : nœuds de la grille de 25 cm classés « roche », avec leur altitude."""
+    """Ruban d'un lot de route (PK final a à a + LOT) : par côté, positions (colonnes, rangs, 3) et masque de roche."""
     import lidar_brut as lb
     import pk_releve
-    from scipy.ndimage import gaussian_filter, label, binary_closing, binary_opening
+    from scipy.ndimage import gaussian_filter, gaussian_filter1d, map_coordinates
     from scipy.spatial import cKDTree
-    b = a + LOT; D = lb.troncon(a - 25, b + 25); k = np.isin(D["classe"], (2, 17)); X = D["xyz"][k]; del D
-    s, t = lb.repere_route(X[:, :2]); ok = np.abs(t) < PORTEE + 6; X, s, t = X[ok], s[ok], t[ok]; o = np.floor(X[:, :2].min(0)) - 1; n = np.ceil((X[:, :2].max(0) + 1 - o) / FIN).astype(int) + 1
-    i = np.rint((X[:, :2] - o) / FIN).astype(int); z0 = float(np.median(X[:, 2])); S, C = np.zeros(n, np.float32), np.zeros(n, np.float32); np.add.at(S, (i[:, 0], i[:, 1]), X[:, 2] - z0); np.add.at(C, (i[:, 0], i[:, 1]), 1.0)
-    S2, C2 = gaussian_filter(S, 3 * SIGMA / FIN), gaussian_filter(C, 3 * SIGMA / FIN); S, C = gaussian_filter(S, SIGMA / FIN), gaussian_filter(C, SIGMA / FIN); w = np.clip(C / 0.06, 0, 1); z = w * S / np.maximum(C, 1e-6) + (1 - w) * S2 / np.maximum(C2, 1e-6)
-    q = round(PAS / FIN); o2 = o; Z = z[::q, ::q]; vide = C2[::q, ::q] < 0.004; ii, jj = np.nonzero(~vide); xy = np.column_stack([o2[0] + ii * PAS, o2[1] + jj * PAS]); s, t = lb.repere_route(xy)
-    gx, gy = np.gradient(gaussian_filter(Z, 1.0), PAS); pente = np.degrees(np.arctan(np.hypot(gx, gy))); lisse = gaussian_filter(Z, 3.0); rugueux = np.sqrt(gaussian_filter((Z - lisse) ** 2, 2.0))
-    # bords de l'enrobé (relevés, PK de relevé) et altitude de la route
-    R = releves(); zr = pk_releve.z_route(s, de="releve") - z0; h = Z[ii, jj] - zr; rng = np.random.default_rng(int(a) + 5000)
-    tb = bord(s, t); d = np.abs(t) - tb; F = np.zeros(len(s), bool); sc = pente[ii, jj] + 60.0 * np.clip(rugueux[ii, jj], 0, 0.25)
-    m = gaussian_filter(rng.normal(size=Z.shape), 3.0); m /= m.std(); sc = sc + 4.0 * m[ii, jj]
+    V = rubans(); R = releves(); s = V["s"]; J = np.flatnonzero((s >= a - 10) & (s < a + LOT + 10)); u0, u1 = pk_releve.convertir([max(a - 10, s[0]), min(a + LOT + 10, s[-1])], de="final", vers="releve")
+    D = lb.troncon(u0 - 25, u1 + 25); k = np.isin(D["classe"], (2, 17)); X = D["xyz"][k]; del D; lo, hi = V["axe"][J].min(0) - 24, V["axe"][J].max(0) + 24; X = X[((X[:, :2] > lo) & (X[:, :2] < hi)).all(1)]
+    o = np.floor(lo); n = np.ceil((hi - o) / FIN).astype(int) + 2; i = np.rint((X[:, :2] - o) / FIN).astype(int); z0 = float(np.median(X[:, 2])); S, C = np.zeros(n, np.float32), np.zeros(n, np.float32); np.add.at(S, (i[:, 0], i[:, 1]), X[:, 2] - z0); np.add.at(C, (i[:, 0], i[:, 1]), 1.0)
+    S2, C2 = gaussian_filter(S, 3.2 * SIGMA / FIN), gaussian_filter(C, 3.2 * SIGMA / FIN); S, C = gaussian_filter(S, SIGMA / FIN), gaussian_filter(C, SIGMA / FIN); w = np.clip(C / 0.08, 0, 1); Z = w * S / np.maximum(C, 1e-6) + (1 - w) * S2 / np.maximum(C2, 1e-6)
+    gx, gy = np.gradient(gaussian_filter(Z, 2.0), FIN); pente = np.degrees(np.arctan(np.hypot(gx, gy))); rug = np.sqrt(gaussian_filter((Z - gaussian_filter(Z, 6.0)) ** 2, 4.0)); vide = C2 < 0.002
+    lire = lambda A, P, ordre=1: map_coordinates(A, [(P[..., 0] - o[0]) / FIN, (P[..., 1] - o[1]) / FIN], order=ordre, mode="nearest")  # noqa: E731
+    arbre = cKDTree(V["axe"][::2]); d = np.arange(0, PORTEE + 1e-6, DD); rng = np.random.default_rng(int(a) + 5000); out = {}
     for c in "gd":
-        L = R[c]; ro = np.interp(s, R["pk"], np.where(np.isin(L["apres"], ("paroi",)), np.maximum(L["roche"], 0.6), L["roche"])); H = np.interp(s, R["pk"], np.maximum(L["h"], 0.4)); la = np.interp(s, R["pk"], L["larg"])
-        cote = (t < 0) if c == "g" else (t > 0); zone = cote & (d > np.maximum(0.5 * la, 0.15)) & (d < PORTEE) & (h < H + 0.6) & (h > -0.6) & (ro > 0.08) & (s >= a - 8) & (s < b + 8)
-        if not zone.any():
-            continue
-        # le talus s'arrête à sa crête : première rupture de pente (moins de 22°) passé 60 % de la hauteur lue sur la photo ; au-dessus, la
-        # pente boisée reprend souvent, mais ce n'est plus la roche vue sur la photo
-        bt = np.floor(d[zone] / 0.5).astype(int); bs = np.floor(s[zone] / 2.0).astype(int); bs0 = bs.min(); prof = np.full((bs.max() - bs0 + 1, int(PORTEE / 0.5) + 1), np.nan); clef = (bs - bs0) * prof.shape[1] + bt
-        ordre = np.argsort(clef, kind="stable"); u_, deb = np.unique(clef[ordre], return_index=True); hz = h[zone][ordre]
-        for k_, grp in zip(u_, np.split(hz, deb[1:])):
-            prof[k_ // prof.shape[1], k_ % prof.shape[1]] = np.median(grp)
-        fin = np.full(len(prof), PORTEE); Hs = np.interp((np.arange(len(prof)) + bs0) * 2.0 + 1.0, R["pk"], np.maximum(L["h"], 0.4))
-        for u_ in range(len(prof)):
-            lig = prof[u_]; bons = np.flatnonzero(np.isfinite(lig))
-            for x0, x1 in zip(bons[:-1], bons[1:]):
-                if lig[x0] >= 0.6 * Hs[u_] and (lig[x1] - lig[x0]) / (0.5 * (x1 - x0)) < 0.40:
-                    fin[u_] = 0.5 * x0 + 0.5; break
-        fin = np.minimum(fin, np.maximum(np.roll(fin, 1), np.roll(fin, -1)) + 0.5); idx = np.flatnonzero(zone); zone[idx[d[idx] > fin[bs - bs0] + 0.25 * m[ii[idx], jj[idx]]]] = False
-        if not zone.any():
-            continue
-        K = np.flatnonzero(zone); aire = 1.0 / np.cos(np.radians(np.minimum(pente[ii[K], jj[K]], 80))); bi = np.floor(s[K] / 2.0).astype(int)
-        for u in np.unique(bi):
-            v = np.abs(s[K] - (2.0 * u + 1.0)) < 6.0; o_ = np.argsort(-sc[K][v]); cum = np.cumsum(aire[v][o_]) / aire[v].sum(); r = float(np.interp(2.0 * u + 1.0, R["pk"], L["roche"])); r = max(r, 0.6) if (L["apres"][np.abs(R["pk"] - (2.0 * u + 1.0)).argmin()] == "paroi") else r
-            seuil = sc[K][v][o_][min(np.searchsorted(cum, r), len(o_) - 1)]; F[K[bi == u]] = sc[K[bi == u]] >= max(seuil, 24.0)
-    G = np.zeros(Z.shape, bool); G[ii[F], jj[F]] = True; G = binary_opening(binary_closing(G, iterations=2), iterations=1); lab, nl = label(G)
-    if nl:
-        T = np.bincount(lab.ravel()); G &= T[lab] * PAS * PAS > 0.6
-    iG = G[ii, jj] & (s >= a) & (s < b); return np.column_stack([xy[iG], Z[ii[iG], jj[iG]] + z0]), s[iG], t[iG], pente[ii[iG], jj[iG]]
+        E, N = V[c][0][J], V[c][1][J]; P = E[:, None, :2] + N[:, None] * d[None, :, None]; demi = np.linalg.norm(E[:, :2] - V["axe"][J], axis=1); loin = arbre.query(P.reshape(-1, 2))[0].reshape(P.shape[:2]); bon = np.logical_and.accumulate(loin > 0.78 * (d + demi[:, None]) - 0.2, axis=1) & (lire(vide.astype(np.float32), P) < 0.5)
+        z = lire(Z, P); h = z - (E[:, 2:] - z0); L = R[c]; ro, H, la = (np.interp(s[J], R["pk"], L[q]) for q in ("roche", "h", "larg")); br = gaussian_filter(rng.normal(size=h.shape), (6.0, 12.0)); br /= br.std()
+        sc = lire(pente, P) + 60.0 * np.clip(lire(rug, P), 0, 0.25) + 4.0 * br; zone = bon & (d > np.maximum(0.5 * la, 0.15)[:, None]) & (h < H[:, None] + 0.6) & (h > -0.6) & (ro > 0.08)[:, None]
+        # crête : première rupture de pente (moins de 22°) passé 60 % de la hauteur lue sur la photo ; au-dessus, ce n'est plus la roche vue
+        hs = gaussian_filter1d(h, 4.0, axis=0); p1 = (hs[:, 8:] - hs[:, :-8]) / (8 * DD); cr = (p1 < 0.40) & (hs[:, :-8] >= 0.6 * H[:, None]); fin = np.where(cr.any(1), d[np.argmax(cr, 1)] + 0.35, PORTEE); fin = np.minimum(fin, np.interp(np.arange(len(fin)), np.arange(len(fin)), gaussian_filter1d(fin, 4.0) + 0.8)); zone &= d[None] < fin[:, None] + 0.2 * br
+        aire = np.sqrt(1 + np.gradient(h, DD, axis=1) ** 2); F = np.zeros(h.shape, bool)
+        for u in range(0, len(J), 8):
+            v = slice(max(u - 20, 0), u + 28); zz = zone[v]
+            if zz.any():
+                q = sc[v][zz]; g = np.argsort(-q); cum = np.cumsum(aire[v][zz][g]); r = ro[min(u + 4, len(J) - 1)]; seuil = q[g][min(np.searchsorted(cum, r * cum[-1]), len(g) - 1)]; F[u:u + 8] = zone[u:u + 8] & (sc[u:u + 8] >= max(seuil, 24.0))
+        W = np.concatenate([np.zeros((len(J), 1)), np.cumsum(np.hypot(DD, np.diff(gaussian_filter1d(h, 1.0, axis=0), axis=1)), 1)], 1); W = gaussian_filter1d(W, 4.0, axis=0); vk = np.arange(RANGS) * PAS
+        dk = np.stack([np.interp(vk, W[q], d, right=np.nan) for q in range(len(J))]); ok = np.isfinite(dk); dk = np.where(ok, dk, PORTEE); Q = E[:, None, :2] + N[:, None] * dk[..., None]; zq = lire(Z, Q)
+        col = np.broadcast_to(np.arange(len(J))[:, None], dk.shape); M = map_coordinates(F.astype(np.float32), [col, dk / DD], order=1) > 0.5; coeur = (s[J] >= a) & (s[J] < a + LOT)
+        out[c] = (J[coeur], np.concatenate([Q, zq[..., None] + z0], -1)[coeur], (M & ok)[coeur], bon[:, 0][coeur])
+    return out
 
 
-_B = None
+def nettoyer(M):
+    """Taches trop petites, trous et dentelures retirés, sur le ruban entier."""
+    from scipy.ndimage import binary_closing, binary_opening, label
+    e = np.ones((3, 3), bool); G = np.pad(M, 3); G = binary_closing(G, e, iterations=2); G = binary_opening(G, e, iterations=1)[3:-3, 3:-3]
+    t, n = label(G); T = np.bincount(t.ravel()); T[0] = 0; G &= T[t] * PAS * PAS > 0.9; t, n = label(~G); T = np.bincount(t.ravel()); return G | ((~G) & (T[t] * PAS * PAS < 0.4))
 
 
-def bord(s, t):
-    """Écart à l'axe de relevé du bord de l'enrobé, du côté de t (m, > 0), d'après la chaussée finale."""
-    global _B
-    if _B is None:
-        import csv
-        import lidar_brut as lb
-        with open(REF.parents[0] / "processed" / "chaussee_precise.csv", encoding="utf-8") as f:
-            r = list(csv.DictReader(f))
-        _B = []
-        for c in ("gauche", "droite"):
-            q = np.array([[float(v[f"x_{c}"]), float(v[f"y_{c}"])] for v in r]); s_, t_ = lb.repere_route(q); o = np.argsort(s_); _B.append((s_[o], np.abs(t_[o])))
-    return np.where(t < 0, np.interp(s, *_B[0]), np.interp(s, *_B[1]))
+def relief():
+    V = rubans(); s = V["s"]; A = np.arange(np.floor(s[0] / LOT) * LOT, s[-1], LOT); P = {c: np.zeros((len(s), RANGS, 3)) for c in "gd"}; M = {c: np.zeros((len(s), RANGS), bool) for c in "gd"}
+    with ProcessPoolExecutor(3) as ex:
+        for r in ex.map(lot, A):
+            for c in "gd":
+                P[c][r[c][0]], M[c][r[c][0]] = r[c][1], r[c][2]
+    return s, P, {c: nettoyer(M[c]) for c in "gd"}
+
+
+# --- couleurs -------------------------------------------------------------------------------------------------
+def fin2(A):
+    """Tableau du ruban doublé dans les deux sens (12,5 cm)."""
+    B = np.empty((2 * A.shape[0] - 1,) + A.shape[1:]); B[::2] = A; B[1::2] = (A[1:] + A[:-1]) / 2; C = np.empty((B.shape[0], 2 * B.shape[1] - 1) + B.shape[2:]); C[:, ::2] = B; C[:, 1::2] = (B[:, 1:] + B[:, :-1]) / 2; return C
+
+
+def _photo(a):
+    """Couleurs linéaires (R, V, B) lues sur une photo aux points demandés, et enrobé au soleil et à l'ombre de la même photo."""
+    import cv2
+    import chaussee_photos as cp
+    import photos360 as p3
+    cv2.setNumThreads(1); i, Q = a; ids, q, C, sp = cp.poses(); im = cv2.imread(str(p3.PHOTOS / "hd" / f"{ids[i]}.jpg"), cv2.IMREAD_REDUCED_COLOR_4)[..., ::-1].astype(np.float32) / 255; im = np.where(im <= 0.04045, im / 12.92, ((im + 0.055) / 1.055) ** 2.4).astype(np.float32)
+    pyr = [im]
+    for _ in range(3):
+        pyr.append(cv2.resize(pyr[-1], None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA))
+
+    def lire(P):
+        az, el, _ = cp.projeter(P, q[i], C[i]); D = np.linalg.norm(P - C[i], axis=1); px = D * 2 * np.pi / im.shape[1]; niv = np.clip(np.round(np.log2(0.055 / px)), 0, 3).astype(int); r = np.zeros((len(P), 3), np.float32)
+        for k in range(4):
+            m = niv == k
+            if m.any():
+                h, w = pyr[k].shape[:2]; r[m] = cv2.remap(pyr[k], ((az[m] / 360 + 0.5) * w - 0.5).astype(np.float32)[None], ((0.5 - el[m] / 180) * h - 0.5).astype(np.float32)[None], cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)[0]
+        return r
+    ds, t = np.meshgrid(np.concatenate([np.arange(-16, -4.9, 0.5), np.arange(5, 16.1, 0.5)]), np.arange(-1.5, 1.6, 0.5)); ss = sp[i] + ds.ravel(); x, y = cp.sur_axe(ss, t.ravel()); P = np.column_stack([x, y, cp.altitude(ss, t.ravel(), x, y)]); route = lire(P)
+    return i, lire(Q), route
+
+
+def couleurs(s, P, M):
+    """Par côté : couleur brute (linéaire) tous les 12,5 cm, sur les mailles de roche élargies d'un rang."""
+    import chaussee_photos as cp
+    from scipy.ndimage import binary_dilation
+    ids, q, C, sp = cp.poses(); T, I = {}, {}
+    for c in "gd":
+        F = fin2(P[c]); D = fin2(binary_dilation(M[c], np.ones((3, 3), bool)).astype(float)) > 0.4; du, dv = np.gradient(F, axis=0), np.gradient(F, axis=1); N = np.cross(du, dv); N /= np.maximum(np.linalg.norm(N, axis=2), 1e-9)[..., None]; N *= np.sign(N[..., 2:] + 1e-9)
+        k = np.flatnonzero(D.ravel()); X, NN = F.reshape(-1, 3)[k], N.reshape(-1, 3)[k]; best = np.full(len(k), -1.0); qui = np.zeros(len(k), int)
+        from scipy.spatial import cKDTree
+        d, v = cKDTree(C[:, :2]).query(X[:, :2], k=8)
+        for m in range(8):
+            r = C[v[:, m]] - X; L = np.linalg.norm(r, axis=1); co = (r * NN).sum(1) / L; note = np.clip(co, 0.02, 1) ** 0.7 / np.maximum(L, 2.5); g = note > best; best[g], qui[g] = note[g], v[g, m]
+        T[c] = (k, D.shape, X, qui)
+    J = []
+    for i in np.unique(np.concatenate([T[c][3] for c in "gd"])):
+        J.append((int(i), np.vstack([T[c][2][T[c][3] == i] for c in "gd"])))
+    R = {c: np.zeros((len(T[c][0]), 3), np.float32) for c in "gd"}; route = {}
+    with ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("spawn")) as ex:       # « fork » se bloque après OpenCV
+        for i, val, ro in ex.map(_photo, J, chunksize=4):
+            n = int((T["g"][3] == i).sum()); R["g"][T["g"][3] == i], R["d"][T["d"][3] == i] = val[:n], val[n:]; route[i] = ro
+    return {c: {"k": T[c][0], "forme": T[c][1], "photo": T[c][3], "lin": R[c]} for c in "gd"}, route
+
+
+LUM = np.array([0.2126, 0.7152, 0.0722])
+ENROBE = np.array([0.214, 0.205, 0.187])           # albédo linéaire admis pour l'enduit gris de la D480 (sRVB 0,50 0,49 0,47)
+
+
+def srgb(c):
+    c = np.clip(c, 0, None); return np.where(c <= 0.0031308, 12.92 * c, 1.055 * c ** (1 / 2.4) - 0.055)
+
+
+def flou(A, W, sig):
+    from scipy.ndimage import gaussian_filter
+    n = gaussian_filter(W, sig); return np.stack([gaussian_filter(A[..., k] * W, sig) for k in range(A.shape[-1])], -1) / np.maximum(n, 1e-6)[..., None], n
+
+
+def lumieres(photos, route):
+    """Enrobé au soleil et à l'ombre de chaque photo (linéaire) : deux groupes de clarté ; valeurs des voisines quand un groupe manque."""
+    n = len(photos); S, O = np.full((n, 3), np.nan), np.full((n, 3), np.nan); L = route @ LUM
+    for i in range(n):
+        l = np.log(np.maximum(L[i], 1e-4)); o = np.argsort(l); l = l[o]; k = np.arange(8, len(l) - 8); m = [abs(l[j:].mean() - l[:j].mean()) - 0.9 * (l[j:].std() + l[:j].std()) for j in k]; j = int(k[int(np.argmax(m))])
+        if l[j:].mean() - l[:j].mean() > 0.75:
+            O[i], S[i] = np.median(route[i][o[:j]], 0), np.median(route[i][o[j:]], 0)
+        else:                                       # une seule lumière : le bleu dit laquelle (l'ombre, éclairée par le ciel, est plus bleue)
+            c = np.median(route[i], 0); (O if c[2] / c[0] > 0.80 else S)[i] = c
+    r = np.nanmedian(S / O, 0); return np.where(np.isnan(S), O * r, S), np.where(np.isnan(O), S / r, O), r
+
+
+def albedo(forme, k, photo, lin, photos, S, O):
+    """Couleur de la roche sans lumière ni ombre ni feuillage, tous les 12,5 cm (sRVB, uint8), et mailles lues."""
+    from scipy.ndimage import binary_dilation, gaussian_filter
+    ix = np.searchsorted(photos, photo); T = forme[0] * forme[1]; pleine = lambda v: (lambda A: (A.__setitem__(k, v), A)[1])(np.zeros((T,) + v.shape[1:], np.float32)).reshape(forme + v.shape[1:])     # noqa: E731
+    l, ls, lo = (np.log(np.maximum(v @ LUM, 1e-5)) for v in (lin, S[ix], O[ix])); mx, mn = lin.max(1), np.maximum(lin.min(1), 1e-6); sat = (mx - mn) / np.maximum(mx, 1e-6); r, g, b = lin.T; e = np.maximum(mx - mn, 1e-9)
+    t = np.where(mx == r, (g - b) / e, np.where(mx == g, 2 + (b - r) / e, 4 + (r - g) / e)) * 60 % 360; V = pleine(np.ones(len(k), np.float32)) > 0; blanc = pleine((mx > 0.93).astype(np.float32)) > 0
+    # part de soleil, lue sur la clarté moyenne à 60 cm près (point par point, elle ferait des taches bleues et orange)
+    W0 = V.astype(np.float32); lm = flou(pleine(l)[..., None], W0, 4.0)[0][..., 0][V]; w = 1 / (1 + np.exp(-(lm - (0.55 * ls + 0.45 * lo + 0.12)) / 0.30)); ill = np.exp(w[:, None] * np.log(np.maximum(S[ix], 1e-5)) + (1 - w[:, None]) * np.log(np.maximum(O[ix], 1e-5)))
+    a = lin / np.maximum(ill, 1e-6) * ENROBE; mxa, mna = a.max(1), a.min(1); tv = ((t > 50) & (t < 190) & (sat > 0.42)); G = pleine(tv.astype(np.float32)) > 0; A = pleine(a.astype(np.float32)); ok = V & ~binary_dilation(gaussian_filter(G.astype(np.float32), 1.0) > 0.45, iterations=1)
+    lA = np.log(np.maximum(A, 1e-3)); L = lA @ LUM.astype(np.float32); C = lA - L[..., None]; C[blanc] = (0.03, 0.0, -0.09); X = np.concatenate([L[..., None], C], -1); W = ok.astype(np.float32); moy, n1 = flou(X, W, 6.0); loin, n2 = flou(X, W, 40.0)
+    p = np.clip(n1 / 0.10, 0, 1)[..., None]; moy = p * moy + (1 - p) * np.where(n2[..., None] > 1e-3, loin, np.array([np.log(0.27), 0.03, 0.0, -0.09])); niv = np.clip(np.where(n2 > 1e-3, 0.6 * loin[..., 0] + 0.4 * moy[..., 0], np.log(0.27)), np.log(0.19), np.log(0.42))
+    fin = np.where(ok, np.clip(L - moy[..., 0], -1.0, 0.6) * 0.8, 0.0); proche, n0 = flou(C, W, 1.2); q = np.clip(n0 / 0.35, 0, 1)[..., None]; ch = q * proche + (1 - q) * moy[..., 1:]
+    ch = np.clip(ch, (-0.06, -0.12, -0.50), (0.42, 0.06, 0.04)) * 0.78         # la roche va du gris clair à la terre rouge, jamais au bleu ni au vert
+    return (np.clip(srgb(np.exp(ch + (niv + fin)[..., None])), 0, 1) * 255 + 0.5).astype(np.uint8), V, ok
+
+
+# --- fichiers gardés ----------------------------------------------------------------------------------------------
+PLIS = 8                                          # l'image déroulée (50 000 x 179) est pliée en huit bandes
+
+
+def fines(M):
+    """Mailles de 12,5 cm coloriées : la roche, élargie d'un rang."""
+    from scipy.ndimage import binary_dilation
+    return fin2(binary_dilation(M, np.ones((3, 3), bool)).astype(float)) > 0.4
+
+
+def plier(A):
+    n = int(np.ceil(len(A) / PLIS)); B = np.concatenate([A, np.repeat(A[-1:], n * PLIS - len(A), 0)]); return np.concatenate(np.split(B, PLIS), 1).transpose(1, 0, 2)
+
+
+def deplier(I, forme):
+    return np.concatenate(np.split(I.transpose(1, 0, 2), PLIS, 1), 0)[:forme[0]]
+
+
+def charger():
+    """Relit le relevé : {côté: (positions (colonnes, rangs, 3) en Lambert-93, masque, couleurs sRVB tous les 12,5 cm)}, PK de la colonne 0."""
+    from PIL import Image
+    d = np.load(FICHIER); out = {}; n = int(d["colonnes"])
+    for c in "gd":
+        P, M = np.zeros((n, RANGS, 3)), np.zeros((n, RANGS), bool); i, k = d[f"{c}_col"], d[f"{c}_rang"]; P[i, k] = d["origine"] + d[f"{c}_xyz_cm"] / 100.0; M[i, k] = True
+        f = REF / "textures_projet" / f"roche_couleurs_{c}.jpg"; out[c] = (P, M, deplier(np.asarray(Image.open(f).convert("RGB")), (2 * n - 1, 2 * RANGS - 1)) if f.exists() else None)
+    return out, float(d["pk0"])
 
 
 def main():
-    import pk_releve
-    t0 = time.time(); R = releves(); A = np.arange(np.floor(R["pk"][0] / LOT) * LOT, R["pk"][-1] + 1, LOT)
-    with ProcessPoolExecutor(3) as ex:
-        L = list(ex.map(lot, A))
-    P = np.vstack([l[0] for l in L]); s, t, pente = (np.concatenate([l[k] for l in L]) for k in (1, 2, 3))
-    ij = np.rint(P[:, :2] / PAS).astype(np.int64); o = ij.min(0); u, i = np.unique((ij[:, 0] - o[0]) * 1000000 + ij[:, 1] - o[1], return_index=True); P, s, t, pente, ij = P[i], s[i], t[i], pente[i], ij[i]
-    np.savez_compressed(REF / "roche_lidar.npz", origine=o * PAS, pas=PAS, i=(ij[:, 0] - o[0]).astype(np.uint16), j=(ij[:, 1] - o[1]).astype(np.uint16), z_cm=np.rint((P[:, 2] - 200.0) * 100).astype(np.uint16), t_cm=np.rint(t * 100).astype(np.int16),
-                        s_dm=np.rint((s + 200) * 10).astype(np.uint16))
-    J = {"description": "mailles de roche nue du bord de route (25 cm), altitude du nuage LiDAR brut ; scripts/roche_lidar.py", "mailles": len(P), "surface_en_plan_m2": round(len(P) * PAS * PAS), "surface_de_paroi_m2": round(float((1 / np.cos(np.radians(np.minimum(pente, 80)))).sum()) * PAS * PAS),
-         "pente_mediane_deg": round(float(np.median(pente)), 1), "gauche": int((t < 0).sum()), "droite": int((t > 0).sum())}
-    (REF / "roche_lidar.json").write_text(json.dumps(J, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n"); print(json.dumps(J, ensure_ascii=False)); print(f"{time.time() - t0:.0f} s")
+    t0 = time.time(); s, P, M = relief(); D = {}; o = np.floor(P["g"][:, 0].min(0)) - 40
+    for c in "gd":
+        i, k = np.nonzero(M[c]); D |= {f"{c}_col": i.astype(np.uint16), f"{c}_rang": k.astype(np.uint8), f"{c}_xyz_cm": np.rint((P[c][i, k] - o) * 100).astype(np.int32)}
+    J = {"description": "roche nue du bord de route : ruban de mailles de 25 cm (le long du bord, puis de la pente), relief du nuage LiDAR brut ; scripts/roche_lidar.py", "surface_m2": {c: round(float(M[c].sum()) * PAS * PAS) for c in "gd"},
+         "part_des_bords": {c: round(float(M[c].any(1).mean()), 3) for c in "gd"}, "hauteur_max_m": round(max(float((P[c][..., 2] - P[c][:, :1, 2])[M[c]].max()) for c in "gd"), 1)}
+    print(f"relief : {time.time() - t0:.0f} s", J["surface_m2"], J["part_des_bords"], J["hauteur_max_m"], flush=True)
+    np.savez_compressed(FICHIER, origine=o, pas=PAS, pk0=s[0], colonnes=len(s), **D)
+    if "relief" not in sys.argv[1:]:
+        from PIL import Image
+        K, route = couleurs(s, P, M); ph = np.array(sorted(route)); S, O, rap = lumieres(ph, np.array([route[i] for i in ph])); J["photos"] = len(ph); J["enrobe_soleil_sur_ombre"] = rap.round(2).tolist(); J["couleur_mediane_srvb"] = {}
+        for c in "gd":
+            A, _, ok = albedo(K[c]["forme"], K[c]["k"], K[c]["photo"], K[c]["lin"], ph, S, O); J["couleur_mediane_srvb"][c] = np.median(A[ok], 0).tolist()
+            Image.fromarray(plier(A)).save(REF / "textures_projet" / f"roche_couleurs_{c}.jpg", quality=90, subsampling=0, optimize=True)
+        print(f"couleurs : {len(ph)} photos, {time.time() - t0:.0f} s", flush=True)
+    (REF / "roche_lidar.json").write_text(json.dumps(J, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

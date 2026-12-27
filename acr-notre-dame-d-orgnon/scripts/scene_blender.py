@@ -40,7 +40,7 @@ PORTEE = {"terrain_jeu": 700.0, "lointain": 1e9, "falaises": 2500.0, "route": 50
 # Couleurs (sRVB, 0 à 1) supposées des six couches du sol telles que le jeu les montre au soleil
 SOL = {"paillis": (0.62, 0.57, 0.48), "aiguilles": (0.46, 0.35, 0.24), "herbe_verte": (0.36, 0.42, 0.19),
        "herbe_seche": (0.60, 0.53, 0.36), "terre": (0.57, 0.45, 0.33), "roche": (0.70, 0.67, 0.60)}
-MATIERES = {"MI_GC_Enrobe": (0.50, 0.49, 0.47), "MI_GC_Beton": (0.66, 0.64, 0.59), "MI_GC_Dalle": (0.45, 0.45, 0.45), "MI_GC_Roche": (0.72, 0.69, 0.63),
+MATIERES = {"MI_GC_Enrobe": (0.50, 0.49, 0.47), "MI_GC_Beton": (0.66, 0.64, 0.59), "MI_GC_Dalle": (0.45, 0.45, 0.45),
             "MI_GC_Pont_enduit": (0.47, 0.43, 0.37), "MI_GC_Pont_dessus": (0.55, 0.50, 0.43), "MI_GC_Pont_pierre": (0.44, 0.41, 0.36),
             "MI_GC_Pont_dessus_clair": (0.70, 0.66, 0.59), "MI_GC_Pont_beton": (0.64, 0.61, 0.56), "MI_GC_Pont_lisse": (0.55, 0.64, 0.56),
             "MI_GC_Pont_trou": (0.03, 0.03, 0.03)}

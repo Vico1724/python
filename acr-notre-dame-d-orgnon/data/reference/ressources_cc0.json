@@ -120,6 +120,30 @@
     "Diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_diff_1k.jpg",
     "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/jolcham_oak_bark_01/jolcham_oak_bark_01_nor_gl_1k.jpg"
    }
+  },
+  "roche_massif": {
+   "source": "https://polyhaven.com/a/marble_cliff_05",
+   "licence": "CC0",
+   "cote_m": 20.0,
+   "traitement": "détail de clarté et relief (DirectX) ; la couleur vient des photos 360°"
+  },
+  "roche_casse": {
+   "source": "https://polyhaven.com/a/marble_cliff_06",
+   "licence": "CC0",
+   "cote_m": 8.14,
+   "traitement": "détail de clarté et relief (DirectX) ; la couleur vient des photos 360°"
+  },
+  "roche_marne": {
+   "source": "https://polyhaven.com/a/rocks_ground_08",
+   "licence": "CC0",
+   "cote_m": 3.0,
+   "traitement": "détail de clarté et relief (DirectX) ; la couleur vient des photos 360°"
+  },
+  "roche_bloc": {
+   "source": "https://polyhaven.com/a/rock_boulder_dry",
+   "licence": "CC0",
+   "cote_m": 1.8,
+   "traitement": "teinte moyenne des parois mesurée sur les photos 360°"
   }
  }
 }
