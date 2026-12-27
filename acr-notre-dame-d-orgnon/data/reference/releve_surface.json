@@ -1,0 +1,3850 @@
+{
+ "note": "Surface de la chaussée lue sur les vues de dessus des photos 360° (2 cm/px), feuille par feuille de 100 m. PK du repère de relevé (axe_de_releve.csv) ; écart en mètres, négatif = gauche de la course. Consigne : docs/releve/consigne_surface.md.",
+ "source": "Région Sud, Panoramax, Etalab 2.0, photos du 12/09/2025",
+ "feuilles": [
+  {
+   "feuille": "pk-0100",
+   "etat": "enduit gris gravillonné homogène, sans réparation ni fissure visible ; accotements de terre et d'aiguilles hors de l'enrobé",
+   "elements": []
+  },
+  {
+   "feuille": "pk+0000",
+   "etat": "enduit gris gravillonné homogène, sans fissure visible ; bords nets (voiture garée à droite vers PK 70 ; teinte rosée vers PK 87-93 due au raccord de photos)",
+   "elements": []
+  },
+  {
+   "feuille": "pk+0100",
+   "etat": "enduit gris homogène ; aiguilles et terre rousses sur les bords entre PK 100 et 150 (muret et parapet) ; plus clair et net après 175",
+   "elements": [
+    {
+     "genre": "aiguilles",
+     "pk": [
+      125,
+      140
+     ],
+     "ecart": [
+      -2.0,
+      -1.5
+     ],
+     "dens": 10,
+     "desc": "liseré d'aiguilles et de terre le long du bord gauche, au pied du muret",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "aiguilles",
+     "pk": [
+      125,
+      139
+     ],
+     "ecart": [
+      1.4,
+      2.1
+     ],
+     "dens": 13,
+     "desc": "bande d'aiguilles rousses sur l'enrobé, bord droit, contre le parapet",
+     "conf": "elevee"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+0200",
+   "etat": "enduit gris sombre homogène, sans fissure visible (voiture à droite vers PK 276-282)",
+   "elements": [
+    {
+     "genre": "reprise",
+     "pk": [
+      296.5,
+      300.0
+     ],
+     "ecart": [
+      2.0,
+      2.5
+     ],
+     "desc": "bande plus sombre au bord droit, à bords assez droits, avec petites taches",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+0300",
+   "etat": "enduit gris homogène, sans fissure visible ; deux inscriptions « P17C » ; bords bien tenus",
+   "elements": [
+    {
+     "genre": "peinture",
+     "pk": [
+      337.3,
+      338.7
+     ],
+     "ecart": [
+      1.6,
+      2.0
+     ],
+     "desc": "inscription blanche « P17C », à l'envers sur l'image, hauteur 35 cm",
+     "conf": "elevee"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      354.5,
+      356.1
+     ],
+     "ecart": [
+      -1.5,
+      -1.1
+     ],
+     "desc": "inscription blanche « P17C », à l'endroit, hauteur 35 cm",
+     "conf": "elevee"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      389.9,
+      393.2
+     ],
+     "ecart": [
+      1.5,
+      2.2
+     ],
+     "desc": "plaque blanchâtre irrégulière près du bord droit (peut-être un reflet de soleil)",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+0400",
+   "etat": "enduit gris sombre homogène (feuille à l'ombre), sans fissure nette",
+   "elements": [
+    {
+     "genre": "reprise",
+     "pk": [
+      461.8,
+      464.6
+     ],
+     "ecart": [
+      -0.7,
+      1.0
+     ],
+     "desc": "petites plaques plus lisses, gris bleuté, au milieu",
+     "conf": "faible"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      496.2,
+      496.5
+     ],
+     "ecart": [
+      -1.8,
+      -1.25
+     ],
+     "desc": "petit rectangle blanc en travers, côté gauche",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+0500",
+   "etat": "enduit gris sombre homogène, sans fissure nette ; les disques tous les 5 m entre 575 et 600 viennent des photos",
+   "elements": [
+    {
+     "genre": "traces_pneus",
+     "pk": [
+      500,
+      515
+     ],
+     "ecart": [
+      -1.1,
+      0.0
+     ],
+     "desc": "traînées sombres le long de la route, côté gauche",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      566.0,
+      568.8
+     ],
+     "ecart": [
+      1.1,
+      1.9
+     ],
+     "desc": "petites pièces sombres et lisses, bords droits, côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      584.7,
+      585.2
+     ],
+     "ecart": [
+      0.6,
+      1.6
+     ],
+     "desc": "petite tache brun orangé allongée",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+0600",
+   "etat": "enduit gris homogène, plus clair et plus grenu après 650 ; quelques petites pièces sombres ; accotements d'aiguilles hors de l'enrobé",
+   "elements": [
+    {
+     "genre": "reprise",
+     "pk": [
+      619.8,
+      625.0
+     ],
+     "ecart": [
+      1.5,
+      2.8
+     ],
+     "desc": "zones plus sombres au bord droit, à contour anguleux",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      640.0,
+      650.0
+     ],
+     "ecart": [
+      2.0,
+      3.0
+     ],
+     "desc": "bandes plus sombres et lisses au bord droit",
+     "conf": "faible"
+    },
+    {
+     "genre": "traces_pneus",
+     "pk": [
+      655.5,
+      658.5
+     ],
+     "ecart": [
+      -0.8,
+      -0.35
+     ],
+     "desc": "deux traits sombres parallèles, légèrement en biais",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "autre",
+     "pk": [
+      670.9,
+      671.6
+     ],
+     "ecart": [
+      1.9,
+      2.3
+     ],
+     "desc": "petite plaque claire à bord net (arrachement ou pierre)",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      690.5,
+      698.8
+     ],
+     "ecart": [
+      1.0,
+      1.5
+     ],
+     "desc": "petites pièces allongées, lisses, côté droit",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+0700",
+   "etat": "enduit gris, sain jusqu'à 725 ; bord gauche cassé entre 726 et 736 puis repris jusqu'à 750 ; arcs bleus après 750 dus aux photos",
+   "elements": [
+    {
+     "genre": "bord_effrite",
+     "pk": [
+      726.5,
+      736.0
+     ],
+     "ecart": [
+      -1.6,
+      -0.2
+     ],
+     "desc": "bord gauche cassé en dents, enrobé manquant jusque près de l'axe",
+     "conf": "elevee"
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      727.0,
+      736.0
+     ],
+     "ecart": [
+      -1.6,
+      -0.4
+     ],
+     "desc": "cailloux et terre claire dans la partie manquante, à gauche",
+     "conf": "elevee",
+     "dens": 80
+    },
+    {
+     "genre": "joint_long",
+     "pk": [
+      737.0,
+      749.0
+     ],
+     "ecart": [
+      -1.4,
+      -1.0
+     ],
+     "desc": "bord droit d'une bande d'enrobé le long du côté gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      738.5,
+      746.5
+     ],
+     "ecart": [
+      1.0,
+      1.8
+     ],
+     "desc": "petites pièces plus claires ou plus lisses, côté droit",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+0800",
+   "etat": "enduit gris sombre ; élargissement vers 815-835 ; enrobé sans fissure nette, plus clair après 855 ; arcs bleus dus aux photos",
+   "elements": [
+    {
+     "genre": "peinture",
+     "pk": [
+      814.2,
+      815.2
+     ],
+     "ecart": [
+      -0.95,
+      -0.55
+     ],
+     "desc": "inscription blanche « 17D » (le P est à peine visible), hauteur 35 cm",
+     "conf": "elevee"
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      825.0,
+      829.0
+     ],
+     "ecart": [
+      -2.5,
+      -1.8
+     ],
+     "desc": "cailloux débordant sur l'enrobé, côté gauche de l'élargissement",
+     "conf": "moyenne",
+     "dens": 50
+    }
+   ]
+  },
+  {
+   "feuille": "pk+0900",
+   "etat": "enduit gris clair, très éclairé ; sans fissure visible ; poussière et terre claire sur les bords",
+   "elements": [
+    {
+     "genre": "terre",
+     "pk": [
+      920.0,
+      930.0
+     ],
+     "ecart": [
+      1.1,
+      1.8
+     ],
+     "desc": "terre claire rosée sur le bord droit",
+     "conf": "moyenne",
+     "dens": 35
+    },
+    {
+     "genre": "traces_pneus",
+     "pk": [
+      940.0,
+      946.0
+     ],
+     "ecart": [
+      0.2,
+      0.9
+     ],
+     "desc": "fines rayures parallèles le long de la route",
+     "conf": "faible"
+    },
+    {
+     "genre": "terre",
+     "pk": [
+      950.0,
+      962.0
+     ],
+     "ecart": [
+      0.9,
+      1.6
+     ],
+     "desc": "bande de terre et de gravillons fins, bord droit",
+     "conf": "moyenne",
+     "dens": 40
+    }
+   ]
+  },
+  {
+   "feuille": "pk+1000",
+   "etat": "enduit gris grenu, sans fissure nette ; plus sombre (ombre) après 1050 (voiture à droite vers 1020)",
+   "elements": [
+    {
+     "genre": "reprise",
+     "pk": [
+      1005.2,
+      1007.6
+     ],
+     "ecart": [
+      -1.3,
+      -0.3
+     ],
+     "desc": "rectangle plus sombre aux bords flous",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      1010.8,
+      1011.2
+     ],
+     "ecart": [
+      1.2,
+      1.8
+     ],
+     "desc": "petite marque jaune",
+     "conf": "faible"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      1059.0,
+      1060.2
+     ],
+     "ecart": [
+      -1.05,
+      -0.6
+     ],
+     "desc": "tache sombre",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      1069.0,
+      1069.6
+     ],
+     "ecart": [
+      -0.65,
+      -0.05
+     ],
+     "desc": "tache ronde sombre",
+     "conf": "elevee"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+1100",
+   "etat": "enduit gris homogène, sans défaut net ; élargissement vers 1185-1200",
+   "elements": [
+    {
+     "genre": "joint_long",
+     "pk": [
+      1100.0,
+      1125.0
+     ],
+     "ecart": [
+      -0.65,
+      -0.45
+     ],
+     "desc": "trait sombre fin et droit le long de la route",
+     "conf": "faible"
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      1158.0,
+      1161.5
+     ],
+     "ecart": [
+      1.6,
+      2.4
+     ],
+     "desc": "plaque de gravillons clairs au bord droit",
+     "conf": "faible",
+     "dens": 40
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      1185.0,
+      1200.0
+     ],
+     "ecart": [
+      -3.3,
+      -2.6
+     ],
+     "desc": "gravillons clairs sur le bord gauche élargi",
+     "conf": "moyenne",
+     "dens": 40
+    }
+   ]
+  },
+  {
+   "feuille": "pk+1200",
+   "etat": "enduit gris brun homogène ; plusieurs longues bandes noires réparées le long des bords ; pas de fissure nette",
+   "elements": [
+    {
+     "genre": "reprise",
+     "pk": [
+      1200.0,
+      1206.0
+     ],
+     "ecart": [
+      1.05,
+      1.7
+     ],
+     "desc": "bande rectangulaire d'enrobé noir et lisse, bords droits",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1222.3,
+      1225.0
+     ],
+     "ecart": [
+      1.5,
+      2.2
+     ],
+     "desc": "début d'une bande noire au bord droit",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1225.0,
+      1232.9
+     ],
+     "ecart": [
+      1.45,
+      2.2
+     ],
+     "desc": "suite et fin de la bande noire au bord droit",
+     "conf": "elevee"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      1258.3,
+      1261.0
+     ],
+     "ecart": [
+      -1.8,
+      2.1
+     ],
+     "desc": "marques brunes en stries, en travers de la route (traces boueuses)",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1259.0,
+      1267.0
+     ],
+     "ecart": [
+      1.8,
+      2.2
+     ],
+     "desc": "bande plus sombre près du bord droit",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1275.6,
+      1288.0
+     ],
+     "ecart": [
+      -2.0,
+      -1.35
+     ],
+     "desc": "longue bande noire le long du bord gauche, fin nette",
+     "conf": "elevee"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+1300",
+   "etat": "enduit gris homogène avec de nombreuses pièces noires et lisses, surtout le long des deux bords ; pas de fissure nette",
+   "elements": [
+    {
+     "genre": "reprise",
+     "pk": [
+      1303.0,
+      1307.2
+     ],
+     "ecart": [
+      -2.0,
+      -1.4
+     ],
+     "desc": "bande sombre le long du bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1308.5,
+      1310.1
+     ],
+     "ecart": [
+      1.55,
+      2.35
+     ],
+     "desc": "pièce noire ovale au bord droit",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1342.4,
+      1345.6
+     ],
+     "ecart": [
+      -1.65,
+      -1.35
+     ],
+     "desc": "deux petites taches noires, petites pièces au bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1348.7,
+      1349.7
+     ],
+     "ecart": [
+      -0.1,
+      0.8
+     ],
+     "desc": "pièce noire en biais, bords nets",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1348.7,
+      1350.0
+     ],
+     "ecart": [
+      2.15,
+      2.7
+     ],
+     "desc": "pièce noire au bord droit",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1350.0,
+      1366.0
+     ],
+     "ecart": [
+      -1.9,
+      -1.1
+     ],
+     "desc": "longue bande sombre et lisse côté gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1350.0,
+      1352.7
+     ],
+     "ecart": [
+      2.2,
+      2.8
+     ],
+     "desc": "rectangle noir au bord droit",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1364.6,
+      1375.0
+     ],
+     "ecart": [
+      2.55,
+      3.1
+     ],
+     "desc": "longue bande noire au bord droit",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1375.0,
+      1377.6
+     ],
+     "ecart": [
+      2.1,
+      2.9
+     ],
+     "desc": "pièce sombre au bord droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1392.8,
+      1394.7
+     ],
+     "ecart": [
+      -2.0,
+      -1.1
+     ],
+     "desc": "pièce noire arrondie au bord gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      1393.4,
+      1393.9
+     ],
+     "ecart": [
+      -1.75,
+      -1.3
+     ],
+     "desc": "petite marque blanche (chiffre ou flèche) sur la pièce noire",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+1400",
+   "etat": "enduit gris homogène ; longue bande de reprise sombre côté gauche de 1430 à 1448 ; voiture à droite vers 1430 ; soleil fort après 1488",
+   "elements": [
+    {
+     "genre": "reprise",
+     "pk": [
+      1414.8,
+      1421.0
+     ],
+     "ecart": [
+      0.4,
+      1.1
+     ],
+     "desc": "pièces plus claires et lisses, bords droits, côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1430.0,
+      1448.0
+     ],
+     "ecart": [
+      -2.0,
+      -1.1
+     ],
+     "desc": "longue bande sombre et lisse le long du bord gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1440.0,
+      1443.0
+     ],
+     "ecart": [
+      1.0,
+      1.35
+     ],
+     "desc": "petite bande plus sombre côté droit",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1464.0,
+      1466.0
+     ],
+     "ecart": [
+      -2.0,
+      -1.45
+     ],
+     "desc": "pièce sombre au bord gauche",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+1500",
+   "etat": "enduit gris, très ensoleillé jusqu'à 1550 ; longue fissure près de l'axe droit de 1552 à 1574 ; formes noires en oiseau tous les 5 m dues aux photos (non relevées)",
+   "elements": [
+    {
+     "genre": "peinture",
+     "pk": [
+      1505.7,
+      1506.1
+     ],
+     "ecart": [
+      -1.25,
+      -0.75
+     ],
+     "desc": "petit carré blanc (ou reflet du poteau voisin)",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1519.0,
+      1521.2
+     ],
+     "ecart": [
+      -1.65,
+      -1.2
+     ],
+     "desc": "pièce sombre au bord gauche",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      1547.0,
+      1550.0
+     ],
+     "ecart": [
+      1.3,
+      1.9
+     ],
+     "desc": "trait sombre le long du bord droit",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      1552.0,
+      1574.0
+     ],
+     "ecart": [
+      0.4,
+      1.1
+     ],
+     "desc": "longue fissure sombre, ondulée, continue",
+     "conf": "elevee"
+    },
+    {
+     "genre": "faiencage",
+     "pk": [
+      1560.0,
+      1565.0
+     ],
+     "ecart": [
+      0.9,
+      1.7
+     ],
+     "desc": "surface cassée et rugueuse sous la fissure",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      1565.2,
+      1565.8
+     ],
+     "ecart": [
+      -2.4,
+      -1.6
+     ],
+     "desc": "courte fissure en biais",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1590.4,
+      1598.6
+     ],
+     "ecart": [
+      -1.85,
+      -0.65
+     ],
+     "desc": "grand rectangle d'enrobé plus lisse, bords droits",
+     "conf": "elevee"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+1600",
+   "etat": "enduit gris homogène, sombre ; fissure fine côté gauche de 1645 à 1660 ; disques tous les 5 m dus aux photos",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      1645.5,
+      1648.7
+     ],
+     "ecart": [
+      -0.5,
+      -0.3
+     ],
+     "desc": "fissure fine et droite",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      1650.0,
+      1660.0
+     ],
+     "ecart": [
+      -0.75,
+      -0.5
+     ],
+     "desc": "fissure fine le long de la route",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1652.0,
+      1664.0
+     ],
+     "ecart": [
+      1.8,
+      2.5
+     ],
+     "desc": "bande plus sombre à contour irrégulier au bord droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1688.6,
+      1690.6
+     ],
+     "ecart": [
+      -1.9,
+      -1.1
+     ],
+     "desc": "pièce sombre au bord gauche",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+1700",
+   "etat": "enduit gris homogène ; bandes de reprise sombres le long des bords après 1750 ; liseré de gravillons clairs au bord droit",
+   "elements": [
+    {
+     "genre": "reprise",
+     "pk": [
+      1706.8,
+      1708.8
+     ],
+     "ecart": [
+      -1.6,
+      -1.0
+     ],
+     "desc": "pièce sombre au bord gauche",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1750.0,
+      1755.0
+     ],
+     "ecart": [
+      1.5,
+      2.1
+     ],
+     "desc": "bande noire au bord droit, fin nette",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1759.0,
+      1766.0
+     ],
+     "ecart": [
+      -1.95,
+      -1.25
+     ],
+     "desc": "bande noire au bord gauche, bords nets",
+     "conf": "elevee"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1777.0,
+      1785.0
+     ],
+     "ecart": [
+      -2.25,
+      -1.75
+     ],
+     "desc": "bande sombre au bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1792.0,
+      1800.0
+     ],
+     "ecart": [
+      -2.0,
+      -1.25
+     ],
+     "desc": "bande sombre au bord gauche",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+1800",
+   "etat": "enduit gris sombre (ombre), nombreuses bandes de reprise le long des deux bords ; pas de fissure visible",
+   "elements": [
+    {
+     "genre": "reprise",
+     "pk": [
+      1800.6,
+      1805.0
+     ],
+     "ecart": [
+      -1.85,
+      -1.3
+     ],
+     "desc": "bande sombre au bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1821.0,
+      1830.0
+     ],
+     "ecart": [
+      -1.9,
+      -1.3
+     ],
+     "desc": "bande sombre au bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1834.0,
+      1843.0
+     ],
+     "ecart": [
+      -2.5,
+      -1.5
+     ],
+     "desc": "zone sombre et lisse au bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1837.6,
+      1840.8
+     ],
+     "ecart": [
+      1.2,
+      1.8
+     ],
+     "desc": "pièce noire au bord droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1850.0,
+      1861.0
+     ],
+     "ecart": [
+      1.3,
+      1.8
+     ],
+     "desc": "longue bande sombre côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1883.8,
+      1888.2
+     ],
+     "ecart": [
+      -2.05,
+      -1.45
+     ],
+     "desc": "pièce noire au bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1894.0,
+      1896.0
+     ],
+     "ecart": [
+      1.5,
+      2.0
+     ],
+     "desc": "petite pièce noire au bord droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      1896.0,
+      1896.3
+     ],
+     "ecart": [
+      -1.55,
+      -1.0
+     ],
+     "desc": "marque jaune orangé en travers, côté gauche",
+     "conf": "elevee"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+1900",
+   "etat": "enduit gris clair grenu, très contrasté soleil/ombre ; pont ou muret vers 1910 ; petites reprises sombres côté droit ; disques tous les 5 m dus aux photos",
+   "elements": [
+    {
+     "genre": "terre",
+     "pk": [
+      1907.0,
+      1910.0
+     ],
+     "ecart": [
+      0.9,
+      2.0
+     ],
+     "desc": "terre rosée apportée par un accès à droite",
+     "conf": "moyenne",
+     "dens": 40
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      1929.0,
+      1933.5
+     ],
+     "ecart": [
+      -1.9,
+      -1.55
+     ],
+     "desc": "fissure fine irrégulière côté gauche",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1944.8,
+      1949.0
+     ],
+     "ecart": [
+      0.65,
+      1.1
+     ],
+     "desc": "rectangle sombre et lisse côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      1954.0,
+      1959.0
+     ],
+     "ecart": [
+      0.6,
+      0.85
+     ],
+     "desc": "fissure fine côté droit",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1958.8,
+      1963.2
+     ],
+     "ecart": [
+      0.65,
+      1.3
+     ],
+     "desc": "rectangle sombre côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1965.0,
+      1967.8
+     ],
+     "ecart": [
+      0.65,
+      1.3
+     ],
+     "desc": "rectangle sombre côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1969.7,
+      1972.8
+     ],
+     "ecart": [
+      0.6,
+      1.3
+     ],
+     "desc": "rectangle sombre côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      1978.0,
+      1985.0
+     ],
+     "ecart": [
+      1.0,
+      1.55
+     ],
+     "desc": "bande sombre à bords droits côté droit",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      1988.0,
+      2000.0
+     ],
+     "ecart": [
+      -2.1,
+      -1.85
+     ],
+     "desc": "trait sombre droit le long du côté gauche",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+2000",
+   "etat": "enduit gris à grain apparent, homogène ; bords nets, débris surtout hors de l'enrobé",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      2001.2,
+      2003.8
+     ],
+     "ecart": [
+      -2.0,
+      -1.7
+     ],
+     "desc": "trait sombre très fin près du bord gauche",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      2037.4,
+      2037.8
+     ],
+     "ecart": [
+      -1.8,
+      1.8
+     ],
+     "desc": "fin trait sombre en travers, droit ; possible couture de photo",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+2100",
+   "etat": "enduit gris homogène, sans réparation visible ; accotement gauche de terre et cailloux, litière rousse à droite, hors de l'enrobé pour l'essentiel",
+   "elements": []
+  },
+  {
+   "feuille": "pk+2200",
+   "etat": "enduit gris clair à grain régulier, sans fissure nette ni réparation ; bords propres",
+   "elements": []
+  },
+  {
+   "feuille": "pk+2300",
+   "etat": "enduit clair (plein soleil) à grain gros ; chaussée élargie à droite vers 2300-2324 ; quelques traits longitudinaux très pâles",
+   "elements": [
+    {
+     "genre": "gravillons",
+     "pk": [
+      2312.0,
+      2324.0
+     ],
+     "ecart": [
+      2.3,
+      3.4
+     ],
+     "dens": 30,
+     "desc": "surface plus grenue et mouchetée sur la surlargeur droite, gravier probable",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      2309.0,
+      2318.0
+     ],
+     "ecart": [
+      0.3,
+      0.6
+     ],
+     "desc": "trait sombre fin et discontinu le long de la route",
+     "conf": "faible"
+    },
+    {
+     "genre": "traces_pneus",
+     "pk": [
+      2328.0,
+      2345.0
+     ],
+     "ecart": [
+      -1.0,
+      -0.4
+     ],
+     "desc": "lignes pâles parallèles le long de la route",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+2400",
+   "etat": "enduit gris à grain apparent ; fissure fine longitudinale près de l'axe par endroits, surtout de 2450 à 2500 ; litière et herbe hors de l'enrobé",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      2431.0,
+      2438.0
+     ],
+     "ecart": [
+      -0.4,
+      -0.2
+     ],
+     "desc": "trait fin près de l'axe",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      2450.0,
+      2474.0
+     ],
+     "ecart": [
+      -0.2,
+      0.4
+     ],
+     "desc": "fissure fine, légèrement ondulée, près de l'axe",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      2453.5,
+      2456.0
+     ],
+     "ecart": [
+      0.7,
+      1.6
+     ],
+     "desc": "zone sombre irrégulière à droite de l'axe (usure ou réparation ponctuelle)",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      2475.0,
+      2497.0
+     ],
+     "ecart": [
+      0.3,
+      0.8
+     ],
+     "desc": "longue fissure fine et continue à droite de l'axe",
+     "conf": "elevee"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+2500",
+   "etat": "enduit très clair, grenu, homogène (plein soleil) ; rocher et cailloux à gauche hors de l'enrobé ; forme blanche vers 2513,4 au bord gauche = probablement une borne projetée, pas de la peinture",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      2500.0,
+      2508.0
+     ],
+     "ecart": [
+      -0.5,
+      -0.3
+     ],
+     "desc": "trait sombre fin le long de la route",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      2505.0,
+      2513.0
+     ],
+     "ecart": [
+      0.4,
+      0.7
+     ],
+     "desc": "trait sombre fin à droite de l'axe",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      2511.3,
+      2511.9
+     ],
+     "ecart": [
+      0.4,
+      0.8
+     ],
+     "desc": "petite tache sombre",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+2600",
+   "etat": "enduit clair grenu, homogène, sans réparation ; bord droit avec liseré de gravier en limite",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      2617.0,
+      2624.0
+     ],
+     "ecart": [
+      0.4,
+      0.8
+     ],
+     "desc": "trait sombre fin, légèrement oblique, à droite de l'axe",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+2700",
+   "etat": "enduit gris à grain gros, homogène, sans réparation ni fissure nette ; bords propres, chaussée un peu élargie vers 2730-2740",
+   "elements": []
+  },
+  {
+   "feuille": "pk+2800",
+   "etat": "enduit gris clair ; vers 2826-2858 surface rapiécée et fissurée (bandes plus lisses, pièce rectangulaire), homogène avant et après",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      2826.0,
+      2834.0
+     ],
+     "ecart": [
+      0.1,
+      0.5
+     ],
+     "desc": "fissure fine ondulée près de l'axe",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      2831.5,
+      2837.0
+     ],
+     "ecart": [
+      0.4,
+      1.3
+     ],
+     "desc": "bande d'enrobé plus lisse, bords peu marqués",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      2846.5,
+      2849.5
+     ],
+     "ecart": [
+      1.5,
+      2.4
+     ],
+     "desc": "rectangle d'enrobé plus sombre et lisse, bords droits",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "joint_long",
+     "pk": [
+      2847.5,
+      2857.0
+     ],
+     "ecart": [
+      0.3,
+      0.8
+     ],
+     "desc": "bande étroite et lisse le long de la route, avec bords droits",
+     "conf": "faible"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      2856.6,
+      2857.2
+     ],
+     "ecart": [
+      0.3,
+      0.8
+     ],
+     "desc": "petite zone sombre irrégulière (trou ou tache)",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+2900",
+   "etat": "enduit gris à grain apparent, sans fissure nette ; inscription blanche au bord gauche vers 2991",
+   "elements": [
+    {
+     "genre": "peinture",
+     "pk": [
+      2990.3,
+      2991.9
+     ],
+     "ecart": [
+      -2.4,
+      -2.0
+     ],
+     "desc": "inscription blanche, à l'envers sur l'image, lue « P18A » (lecture incertaine), hauteur env. 30 cm",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+3000",
+   "etat": "enduit gris fin, à l'ombre, avec bandes de roulement plus sombres ; surfaces de gravier clair en bordure (droite 3004-3018, gauche 3089-3100)",
+   "elements": [
+    {
+     "genre": "gravillons",
+     "pk": [
+      3004.0,
+      3018.0
+     ],
+     "ecart": [
+      1.8,
+      2.6
+     ],
+     "dens": 90,
+     "desc": "gravier clair le long du bord droit, débordant à l'intérieur du pointillé",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "traces_pneus",
+     "pk": [
+      3010.0,
+      3025.0
+     ],
+     "ecart": [
+      0.1,
+      0.6
+     ],
+     "desc": "bande sombre le long de la route",
+     "conf": "faible"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      3086.2,
+      3086.6
+     ],
+     "ecart": [
+      0.8,
+      1.1
+     ],
+     "desc": "petite marque sombre",
+     "conf": "faible"
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      3090.0,
+      3099.0
+     ],
+     "ecart": [
+      -2.6,
+      -1.6
+     ],
+     "dens": 60,
+     "desc": "gravier clair d'un dégagement à gauche, qui empiète sur le bord",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+3100",
+   "etat": "zone élargie (dégagement, voitures garées à gauche 3100-3113) ; enrobé gris usé, rapiécé vers 3105-3110 ; gravier et terre clairs vers 3113-3118 et 3143-3160 ; inscription blanche à 3194",
+   "elements": [
+    {
+     "genre": "reprise",
+     "pk": [
+      3104.8,
+      3107.5
+     ],
+     "ecart": [
+      -1.2,
+      1.2
+     ],
+     "desc": "pièce rectangulaire un peu plus sombre",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      3108.7,
+      3110.0
+     ],
+     "ecart": [
+      -1.4,
+      2.0
+     ],
+     "desc": "deux traits sombres en biais (possible ombre portée)",
+     "conf": "faible"
+    },
+    {
+     "genre": "terre",
+     "pk": [
+      3113.0,
+      3118.0
+     ],
+     "ecart": [
+      -2.0,
+      -0.5
+     ],
+     "dens": 50,
+     "desc": "poussière et terre claire venant du dégagement gauche",
+     "conf": "faible"
+    },
+    {
+     "genre": "grille",
+     "pk": [
+      3129.2,
+      3129.9
+     ],
+     "ecart": [
+      -2.0,
+      -1.3
+     ],
+     "desc": "grille d'avaloir carrée sombre, posée de biais",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3137.0,
+      3139.0
+     ],
+     "ecart": [
+      -0.9,
+      1.0
+     ],
+     "desc": "traits sombres ramifiés au milieu de la chaussée",
+     "conf": "faible"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      3150.5,
+      3158.0
+     ],
+     "ecart": [
+      -1.4,
+      -0.4
+     ],
+     "desc": "traînées sombres allongées dans la moitié gauche",
+     "conf": "faible"
+    },
+    {
+     "genre": "raccord",
+     "pk": [
+      3162.3,
+      3162.7
+     ],
+     "ecart": [
+      -1.6,
+      1.2
+     ],
+     "desc": "joint droit en travers de la route (près d'un ouvrage)",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      3193.9,
+      3195.2
+     ],
+     "ecart": [
+      -1.7,
+      -1.2
+     ],
+     "desc": "inscription blanche « P…B » (lue P12B ou P17B), à l'endroit sur l'image, hauteur env. 35 cm",
+     "conf": "elevee"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+3200",
+   "etat": "enduit gris à grain gros ; large accotement de gravier clair à gauche jusque vers 3224 ; fissure fine près de l'axe entre 3228 et 3265",
+   "elements": [
+    {
+     "genre": "peinture",
+     "pk": [
+      3200.6,
+      3200.9
+     ],
+     "ecart": [
+      -1.5,
+      -1.0
+     ],
+     "desc": "petit rectangle jaune au bord gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      3200.0,
+      3224.0
+     ],
+     "ecart": [
+      -2.2,
+      -1.4
+     ],
+     "dens": 90,
+     "desc": "gravier clair de l'accotement gauche à l'intérieur du pointillé",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3228.0,
+      3232.0
+     ],
+     "ecart": [
+      0.8,
+      1.1
+     ],
+     "desc": "fissure fine à droite de l'axe",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      3238.6,
+      3241.0
+     ],
+     "ecart": [
+      0.6,
+      2.0
+     ],
+     "desc": "pièce un peu plus sombre, bord droit visible côté amont",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3241.0,
+      3250.0
+     ],
+     "ecart": [
+      0.0,
+      0.8
+     ],
+     "desc": "fissure fine légèrement oblique",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3253.0,
+      3263.0
+     ],
+     "ecart": [
+      0.4,
+      0.7
+     ],
+     "desc": "fissure fine le long de la route, à droite de l'axe",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+3300",
+   "etat": "enduit gris clair (très surexposé 3325-3350) ; gravier clair en nappe au bord droit de 3325 à 3375 ; taches sombres ; plus sombre (ombre) après 3375",
+   "elements": [
+    {
+     "genre": "gravillons",
+     "pk": [
+      3326.0,
+      3348.0
+     ],
+     "ecart": [
+      2.2,
+      3.2
+     ],
+     "dens": 80,
+     "desc": "nappe de gravier clair au bord droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      3351.0,
+      3353.5
+     ],
+     "ecart": [
+      -0.2,
+      1.3
+     ],
+     "desc": "petites gouttes sombres éparses",
+     "conf": "faible"
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      3355.0,
+      3375.0
+     ],
+     "ecart": [
+      1.6,
+      2.6
+     ],
+     "dens": 90,
+     "desc": "gravier clair au bord droit, débordant sur l'enrobé",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      3371.0,
+      3372.1
+     ],
+     "ecart": [
+      0.7,
+      1.4
+     ],
+     "desc": "tache noire compacte (huile probable)",
+     "conf": "elevee"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      3378.2,
+      3379.6
+     ],
+     "ecart": [
+      0.8,
+      1.5
+     ],
+     "desc": "tache ou petite pièce sombre irrégulière",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "autre",
+     "pk": [
+      3383.0,
+      3384.0
+     ],
+     "ecart": [
+      -1.5,
+      0.5
+     ],
+     "desc": "marque blanchâtre irrégulière (dépôt ou effet de photo)",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+3400",
+   "etat": "enduit gris usé (ombre jusqu'à 3470), fissures fines à partir de 3450 ; herbe sèche et litière rousse aux bords, à peine sur l'enrobé",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3403.0,
+      3403.8
+     ],
+     "ecart": [
+      0.4,
+      0.9
+     ],
+     "desc": "courte fissure en biais",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3405.2,
+      3407.7
+     ],
+     "ecart": [
+      -1.0,
+      -0.5
+     ],
+     "desc": "fissure nette en biais dans la moitié gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3450.0,
+      3474.0
+     ],
+     "ecart": [
+      0.9,
+      1.6
+     ],
+     "desc": "fissures fines discontinues le long de la moitié droite",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      3457.5,
+      3459.8
+     ],
+     "ecart": [
+      1.9,
+      3.0
+     ],
+     "desc": "pièce plus sombre au bord droit élargi",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3475.0,
+      3495.0
+     ],
+     "ecart": [
+      1.4,
+      1.8
+     ],
+     "desc": "fissure fine le long de la route",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      3485.0,
+      3485.4
+     ],
+     "ecart": [
+      -1.6,
+      0.6
+     ],
+     "desc": "fine fissure en travers",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      3495.0,
+      3495.4
+     ],
+     "ecart": [
+      -0.6,
+      1.6
+     ],
+     "desc": "fine fissure en travers",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+3500",
+   "etat": "enduit clair grenu (plein soleil), chaussée large à droite ; longue fissure fine dans la moitié droite, surtout 3501-3524 ; herbe sèche à gauche",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3501.0,
+      3524.0
+     ],
+     "ecart": [
+      0.9,
+      1.5
+     ],
+     "desc": "longue fissure fine et ondulée, avec une branche vers 3514",
+     "conf": "elevee"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      3532.8,
+      3533.2
+     ],
+     "ecart": [
+      -1.7,
+      -1.1
+     ],
+     "desc": "petit rectangle blanc au bord gauche (marque peinte ou papier)",
+     "conf": "faible"
+    },
+    {
+     "genre": "faiencage",
+     "pk": [
+      3534.0,
+      3537.0
+     ],
+     "ecart": [
+      0.7,
+      1.5
+     ],
+     "desc": "petit réseau de fissures fines",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3538.0,
+      3547.0
+     ],
+     "ecart": [
+      1.4,
+      1.7
+     ],
+     "desc": "fissure fine",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3550.0,
+      3556.0
+     ],
+     "ecart": [
+      1.1,
+      1.7
+     ],
+     "desc": "fissures fines discontinues",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3566.0,
+      3575.0
+     ],
+     "ecart": [
+      1.4,
+      1.8
+     ],
+     "desc": "fissure fine",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+3600",
+   "etat": "enduit clair grenu, fissures fines fréquentes dans la moitié droite, quelques taches sombres ; herbe sèche et litière hors de l'enrobé",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3600.5,
+      3606.0
+     ],
+     "ecart": [
+      0.5,
+      0.9
+     ],
+     "desc": "fissure fine ondulée",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3609.0,
+      3622.0
+     ],
+     "ecart": [
+      0.4,
+      1.2
+     ],
+     "desc": "fissure fine légèrement oblique",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3632.0,
+      3637.0
+     ],
+     "ecart": [
+      1.3,
+      1.7
+     ],
+     "desc": "fissure fine",
+     "conf": "faible"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      3637.5,
+      3642.0
+     ],
+     "ecart": [
+      0.6,
+      1.3
+     ],
+     "desc": "mouchetures sombres groupées",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      3648.5,
+      3649.2
+     ],
+     "ecart": [
+      -1.4,
+      1.6
+     ],
+     "desc": "fissure fine sinueuse en travers",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3650.0,
+      3657.0
+     ],
+     "ecart": [
+      1.3,
+      1.7
+     ],
+     "desc": "fissure fine",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "tache",
+     "pk": [
+      3660.5,
+      3663.0
+     ],
+     "ecart": [
+      -0.3,
+      1.5
+     ],
+     "desc": "zone sombre diffuse",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3678.0,
+      3695.0
+     ],
+     "ecart": [
+      1.2,
+      1.6
+     ],
+     "desc": "longue fissure fine le long de la moitié droite",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+3700",
+   "etat": "enduit clair grenu avec fissures nettes en long et en travers, surtout 3700-3775 ; pas de réparation visible",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3703.0,
+      3724.0
+     ],
+     "ecart": [
+      1.4,
+      1.8
+     ],
+     "desc": "longue fissure fine dans la moitié droite",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      3707.7,
+      3708.1
+     ],
+     "ecart": [
+      -1.5,
+      1.5
+     ],
+     "desc": "fissure fine en travers",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      3714.0,
+      3714.4
+     ],
+     "ecart": [
+      -0.7,
+      0.3
+     ],
+     "desc": "courte fissure en travers",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3726.0,
+      3730.0
+     ],
+     "ecart": [
+      1.4,
+      1.8
+     ],
+     "desc": "fissure fine",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      3729.2,
+      3729.7
+     ],
+     "ecart": [
+      -1.3,
+      0.0
+     ],
+     "desc": "fissure nette et sinueuse en travers, moitié gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      3731.8,
+      3732.5
+     ],
+     "ecart": [
+      -1.9,
+      1.5
+     ],
+     "desc": "fissure nette sinueuse sur presque toute la largeur",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3739.0,
+      3749.0
+     ],
+     "ecart": [
+      -1.0,
+      -0.6
+     ],
+     "desc": "fissure fine",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3755.0,
+      3774.0
+     ],
+     "ecart": [
+      -1.2,
+      -0.6
+     ],
+     "desc": "longue fissure continue dans la moitié gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3775.0,
+      3778.0
+     ],
+     "ecart": [
+      -0.7,
+      -0.5
+     ],
+     "desc": "suite ténue de la fissure",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+3800",
+   "etat": "enduit gris usé, peu de défauts ; une fissure ramifiée vers 3841 ; accotements de terre et cailloux, herbe sèche, hors de l'enrobé",
+   "elements": [
+    {
+     "genre": "joint_long",
+     "pk": [
+      3803.0,
+      3822.0
+     ],
+     "ecart": [
+      0.9,
+      1.2
+     ],
+     "desc": "trait droit et fin le long de la moitié droite (joint ou trace)",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3840.5,
+      3842.0
+     ],
+     "ecart": [
+      0.3,
+      1.4
+     ],
+     "desc": "fissure sinueuse et ramifiée en biais, moitié droite",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3865.0,
+      3872.0
+     ],
+     "ecart": [
+      -1.4,
+      -1.1
+     ],
+     "desc": "fissure fine",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+3900",
+   "etat": "enduit gris-beige grenu, fissures fines près des deux bords entre 3945 et 3980 ; voiture blanche garée à droite 3941-3946 (ignorée)",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3946.0,
+      3950.0
+     ],
+     "ecart": [
+      1.3,
+      1.8
+     ],
+     "desc": "fissures fines ramifiées",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3950.0,
+      3958.0
+     ],
+     "ecart": [
+      1.6,
+      2.0
+     ],
+     "desc": "fissure fine près du bord droit",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3956.0,
+      3974.0
+     ],
+     "ecart": [
+      -1.4,
+      -1.0
+     ],
+     "desc": "longue fissure fine près du bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "traces_pneus",
+     "pk": [
+      3964.0,
+      3974.0
+     ],
+     "ecart": [
+      1.2,
+      2.4
+     ],
+     "desc": "traînées courbes claires et sombres dans la moitié droite",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      3976.0,
+      3981.0
+     ],
+     "ecart": [
+      -1.4,
+      -1.2
+     ],
+     "desc": "trait fin près du bord gauche",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+4000",
+   "etat": "enduit gris grenu homogène, très peu de défauts ; litière rousse en liseré aux bords, herbe sèche au-delà",
+   "elements": [
+    {
+     "genre": "autre",
+     "pk": [
+      4006.5,
+      4010.0
+     ],
+     "ecart": [
+      0.3,
+      0.7
+     ],
+     "desc": "traînée blanchâtre le long de la route (marque effacée ou éraflure)",
+     "conf": "faible"
+    },
+    {
+     "genre": "autre",
+     "pk": [
+      4020.5,
+      4020.8
+     ],
+     "ecart": [
+      1.1,
+      1.3
+     ],
+     "desc": "petit point blanc rond",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      4058.5,
+      4062.0
+     ],
+     "ecart": [
+      1.3,
+      2.0
+     ],
+     "desc": "petite zone plus lisse et plus sombre au bord droit",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+4100",
+   "etat": "enduit gris gravillonné homogène, chaussée d'environ 4 m, bon état ; forte ombre d'arbres",
+   "elements": [
+    {
+     "genre": "bord_effrite",
+     "pk": [
+      4159.0,
+      4165.0
+     ],
+     "ecart": [
+      1.4,
+      1.8
+     ],
+     "desc": "bord droit irrégulier, rongé, avec un peu de gravier",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      4188.3,
+      4188.6
+     ],
+     "ecart": [
+      -0.3,
+      0.7
+     ],
+     "desc": "courte fissure fine en travers, dans l'ombre",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+4200",
+   "etat": "enduit gris homogène, quelques fissures fines le long des bords ; aiguilles rousses au bord droit après 4262",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4205.0,
+      4207.0
+     ],
+     "ecart": [
+      1.5,
+      1.8
+     ],
+     "desc": "fissure fine près du bord droit",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4218.0,
+      4220.5
+     ],
+     "ecart": [
+      0.3,
+      0.5
+     ],
+     "desc": "fissure fine",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4228.0,
+      4249.0
+     ],
+     "ecart": [
+      -1.5,
+      -1.1
+     ],
+     "desc": "fissure fine discontinue le long du bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4250.0,
+      4265.0
+     ],
+     "ecart": [
+      2.7,
+      3.1
+     ],
+     "desc": "trait fissuré le long du bord droit, dans l'ombre",
+     "conf": "faible"
+    },
+    {
+     "genre": "aiguilles",
+     "pk": [
+      4263,
+      4274
+     ],
+     "ecart": [
+      2.1,
+      3.0
+     ],
+     "dens": 50,
+     "desc": "aiguilles rousses sur le bord droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "aiguilles",
+     "pk": [
+      4284,
+      4300
+     ],
+     "ecart": [
+      0.8,
+      1.2
+     ],
+     "dens": 40,
+     "desc": "frange d'aiguilles rousses au bord droit",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+4300",
+   "etat": "enduit gris-beige homogène, fissures longitudinales côté gauche à partir de 4362",
+   "elements": [
+    {
+     "genre": "bord_effrite",
+     "pk": [
+      4307.0,
+      4311.0
+     ],
+     "ecart": [
+      -2.6,
+      -2.2
+     ],
+     "desc": "bord gauche dentelé",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4362.0,
+      4363.2
+     ],
+     "ecart": [
+      0.3,
+      0.8
+     ],
+     "desc": "courte fissure en biais",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4370.0,
+      4373.0
+     ],
+     "ecart": [
+      -1.7,
+      -1.5
+     ],
+     "desc": "fissure fine côté gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4376.5,
+      4384.0
+     ],
+     "ecart": [
+      -1.6,
+      -0.8
+     ],
+     "desc": "fissure nette, sinueuse, côté gauche, qui glisse vers l'axe",
+     "conf": "elevee"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+4400",
+   "etat": "enduit gris clair homogène jusqu'à 4470, puis plus sombre à l'ombre ; gravier clair au bord droit ; fissures de plus en plus nombreuses après 4475",
+   "elements": [
+    {
+     "genre": "gravillons",
+     "pk": [
+      4405,
+      4425
+     ],
+     "ecart": [
+      0.9,
+      1.7
+     ],
+     "dens": 70,
+     "desc": "gravier clair débordant du bas-côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      4419.5,
+      4419.9
+     ],
+     "ecart": [
+      0.2,
+      0.6
+     ],
+     "desc": "petit carré blanc d'environ 30 cm (marque peinte ou objet posé)",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      4425,
+      4435
+     ],
+     "ecart": [
+      0.8,
+      1.6
+     ],
+     "dens": 60,
+     "desc": "gravier clair au bord droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      4429.9,
+      4430.3
+     ],
+     "ecart": [
+      0.0,
+      0.3
+     ],
+     "desc": "petit carré blanc d'environ 30 cm, semblable à celui de 4419,7",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4431.5,
+      4433.0
+     ],
+     "ecart": [
+      -3.4,
+      -2.8
+     ],
+     "desc": "fissure courbe et ouverte au bord gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4434.0,
+      4449.0
+     ],
+     "ecart": [
+      -2.9,
+      -2.6
+     ],
+     "desc": "fissure le long du bord gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4450.0,
+      4454.0
+     ],
+     "ecart": [
+      0.0,
+      0.4
+     ],
+     "desc": "fissure fine près de l'axe",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4461.0,
+      4475.0
+     ],
+     "ecart": [
+      -0.6,
+      0.1
+     ],
+     "desc": "fissure fine et longue qui remonte doucement vers la gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4475.0,
+      4480.0
+     ],
+     "ecart": [
+      -1.3,
+      -1.1
+     ],
+     "desc": "fissure fine côté gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      4475,
+      4486
+     ],
+     "ecart": [
+      1.1,
+      1.7
+     ],
+     "dens": 60,
+     "desc": "cailloux du bas-côté au bord droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "faiencage",
+     "pk": [
+      4482.5,
+      4489.5
+     ],
+     "ecart": [
+      -1.6,
+      0.8
+     ],
+     "desc": "réseau de fissures fines",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      4487.3,
+      4487.7
+     ],
+     "ecart": [
+      -3.0,
+      -1.5
+     ],
+     "desc": "fissure en travers de la moitié gauche",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+4500",
+   "etat": "enduit gris un peu fissuré, bordé de terre rouge à droite ; beaucoup d'ombre",
+   "elements": [
+    {
+     "genre": "terre",
+     "pk": [
+      4502.0,
+      4506.0
+     ],
+     "ecart": [
+      1.4,
+      2.2
+     ],
+     "dens": 60,
+     "desc": "terre rouge sur le bord droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4510.0,
+      4511.5
+     ],
+     "ecart": [
+      0.6,
+      0.8
+     ],
+     "desc": "courte fissure ondulée",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4517.0,
+      4520.0
+     ],
+     "ecart": [
+      0.6,
+      0.8
+     ],
+     "desc": "fissure fine",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      4535,
+      4543
+     ],
+     "ecart": [
+      1.2,
+      1.7
+     ],
+     "dens": 60,
+     "desc": "gravier au bord droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "autre",
+     "pk": [
+      4542.3,
+      4542.9
+     ],
+     "ecart": [
+      -2.8,
+      -2.2
+     ],
+     "desc": "rectangle blanc penché près du bord gauche (marque peinte ou objet)",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4560.0,
+      4564.0
+     ],
+     "ecart": [
+      -0.2,
+      0.0
+     ],
+     "desc": "fissure fine près de l'axe",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4567.0,
+      4572.0
+     ],
+     "ecart": [
+      0.3,
+      0.7
+     ],
+     "desc": "fissure fine",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "faiencage",
+     "pk": [
+      4595.0,
+      4600.0
+     ],
+     "ecart": [
+      -0.4,
+      1.1
+     ],
+     "desc": "fissures fines croisées, côté droit",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+4600",
+   "etat": "enduit gris homogène ; chaussée élargie d'environ 5 m après 4675 ; grille au bord gauche vers 4674",
+   "elements": [
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      4610.7,
+      4611.3
+     ],
+     "ecart": [
+      -1.4,
+      -0.2
+     ],
+     "desc": "fissure fine en biais",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4633.0,
+      4636.0
+     ],
+     "ecart": [
+      1.0,
+      1.3
+     ],
+     "desc": "fissure fine côté droit",
+     "conf": "faible"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      4667.8,
+      4669.8
+     ],
+     "ecart": [
+      -1.4,
+      0.1
+     ],
+     "desc": "carré un peu plus sombre (peut-être une ombre)",
+     "conf": "faible"
+    },
+    {
+     "genre": "grille",
+     "pk": [
+      4674.1,
+      4674.8
+     ],
+     "ecart": [
+      -1.8,
+      -1.0
+     ],
+     "desc": "grille métallique carrée, claire, au bord gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      4673.8,
+      4674.2
+     ],
+     "ecart": [
+      -1.0,
+      1.7
+     ],
+     "desc": "joint ou fissure partant de la grille en travers de la route",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      4686.1,
+      4686.8
+     ],
+     "ecart": [
+      -0.3,
+      0.0
+     ],
+     "desc": "petit trait blanc en biais",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+4700",
+   "etat": "enduit gris uniforme, large (au moins 5 m), sans défaut visible ; bas-côté gauche sableux hors chaussée",
+   "elements": []
+  },
+  {
+   "feuille": "pk+4800",
+   "etat": "enduit gris clair uniforme et large, bon état, quelques fissures isolées (ombres de la voiture de prise de vue à gauche, ignorées)",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4831.0,
+      4831.7
+     ],
+     "ecart": [
+      0.9,
+      1.4
+     ],
+     "desc": "petite fissure isolée",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      4836.2,
+      4836.6
+     ],
+     "ecart": [
+      -1.5,
+      -0.7
+     ],
+     "desc": "courte fissure près du bord gauche",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4862.0,
+      4873.0
+     ],
+     "ecart": [
+      2.4,
+      3.1
+     ],
+     "desc": "fissure fine et discontinue côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4876.2,
+      4881.5
+     ],
+     "ecart": [
+      -0.9,
+      -0.6
+     ],
+     "desc": "fissure nette et sinueuse côté gauche",
+     "conf": "elevee"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+4900",
+   "etat": "enduit gris homogène, large, peu fissuré ; terre rouge sur le bord gauche vers 4925-4937",
+   "elements": [
+    {
+     "genre": "terre",
+     "pk": [
+      4925.0,
+      4937.0
+     ],
+     "ecart": [
+      -1.7,
+      -1.2
+     ],
+     "desc": "terre rouge sur le bord gauche",
+     "conf": "moyenne",
+     "dens": 70
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4938.0,
+      4939.2
+     ],
+     "ecart": [
+      2.3,
+      3.0
+     ],
+     "desc": "courte fissure en biais côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4940.0,
+      4943.0
+     ],
+     "ecart": [
+      0.3,
+      0.5
+     ],
+     "desc": "fissure très fine",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      4993.5,
+      4999.0
+     ],
+     "ecart": [
+      -1.3,
+      -1.1
+     ],
+     "desc": "fissure le long du bord gauche",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+5000",
+   "etat": "enduit gris, bords souillés de terre rouge au début ; bord gauche cassé par endroits après 5050",
+   "elements": [
+    {
+     "genre": "terre",
+     "pk": [
+      5000.0,
+      5012.0
+     ],
+     "ecart": [
+      1.6,
+      2.2
+     ],
+     "desc": "terre rouge sur le bord droit",
+     "conf": "moyenne",
+     "dens": 40
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5011.0,
+      5014.0
+     ],
+     "ecart": [
+      -1.0,
+      -0.6
+     ],
+     "desc": "fissure fine côté gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "terre",
+     "pk": [
+      5021.0,
+      5025.0
+     ],
+     "ecart": [
+      -2.4,
+      -1.8
+     ],
+     "desc": "terre rouge débordant sur le bord gauche",
+     "conf": "faible",
+     "dens": 50
+    },
+    {
+     "genre": "gravillons",
+     "pk": [
+      5037.0,
+      5045.0
+     ],
+     "ecart": [
+      0.9,
+      1.5
+     ],
+     "desc": "gravier et cailloux au bord droit",
+     "conf": "moyenne",
+     "dens": 40
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5052.0,
+      5060.0
+     ],
+     "ecart": [
+      -2.1,
+      -1.3
+     ],
+     "desc": "longue fissure ou joint le long du bord gauche, gravier au-delà",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "bord_effrite",
+     "pk": [
+      5085.0,
+      5089.0
+     ],
+     "ecart": [
+      -2.9,
+      -2.4
+     ],
+     "desc": "bord gauche cassé, en dents",
+     "conf": "elevee"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+5100",
+   "etat": "enduit gris foncé à l'ombre, fissures longitudinales et bord gauche abîmé ; feuilles mortes sur les bas-côtés (roue de voiture vers 5107, ignorée)",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5128.0,
+      5134.5
+     ],
+     "ecart": [
+      -1.1,
+      -0.5
+     ],
+     "desc": "fissure côté gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "bord_effrite",
+     "pk": [
+      5135.0,
+      5142.0
+     ],
+     "ecart": [
+      -1.9,
+      -1.5
+     ],
+     "desc": "bord gauche irrégulier, rongé",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5142.0,
+      5147.0
+     ],
+     "ecart": [
+      -0.6,
+      -0.3
+     ],
+     "desc": "fissure fine près de l'axe",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5150.0,
+      5156.0
+     ],
+     "ecart": [
+      -2.2,
+      -1.9
+     ],
+     "desc": "fissure le long du bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5150.0,
+      5164.0
+     ],
+     "ecart": [
+      0.3,
+      0.6
+     ],
+     "desc": "longue fissure fine côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "bord_effrite",
+     "pk": [
+      5159.0,
+      5160.5
+     ],
+     "ecart": [
+      -2.5,
+      -2.0
+     ],
+     "desc": "éclat cassé dans le bord gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5190.6,
+      5192.0
+     ],
+     "ecart": [
+      0.0,
+      1.2
+     ],
+     "desc": "fissure en biais",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+5200",
+   "etat": "enduit gris foncé ; chaussée très élargie vers 5228-5245, zone abîmée à plaques claires 5238-5257 ; deux joints en travers vers 5263 et 5293 ; bas-côtés caillouteux",
+   "elements": [
+    {
+     "genre": "autre",
+     "pk": [
+      5238.0,
+      5243.0
+     ],
+     "ecart": [
+      0.3,
+      1.4
+     ],
+     "desc": "plaque claire à bords nets : revêtement pelé ou ancienne couche à nu",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "faiencage",
+     "pk": [
+      5242.0,
+      5250.0
+     ],
+     "ecart": [
+      -1.3,
+      0.5
+     ],
+     "desc": "revêtement fissuré avec écailles claires",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "joint_long",
+     "pk": [
+      5250.0,
+      5257.0
+     ],
+     "ecart": [
+      -0.8,
+      1.5
+     ],
+     "desc": "joint ou grande fissure en biais, suite de la zone abîmée",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "raccord",
+     "pk": [
+      5262.6,
+      5262.9
+     ],
+     "ecart": [
+      -1.8,
+      2.6
+     ],
+     "desc": "trait droit en travers de toute la route, sans changement net de teinte",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "autre",
+     "pk": [
+      5287.0,
+      5290.3
+     ],
+     "ecart": [
+      -1.6,
+      -1.2
+     ],
+     "desc": "petites plaques claires côté gauche",
+     "conf": "faible"
+    },
+    {
+     "genre": "raccord",
+     "pk": [
+      5292.6,
+      5293.0
+     ],
+     "ecart": [
+      -1.7,
+      2.9
+     ],
+     "desc": "trait droit en travers de la route",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "reprise",
+     "pk": [
+      5293.2,
+      5294.8
+     ],
+     "ecart": [
+      -1.5,
+      0.0
+     ],
+     "desc": "pièce claire aux contours irréguliers",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+5300",
+   "etat": "enduit gris homogène, bon état ; feuilles mortes le long des deux bords (voiture garée à droite vers 5317-5323, ignorée)",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5385.0,
+      5387.0
+     ],
+     "ecart": [
+      0.9,
+      1.2
+     ],
+     "desc": "courte fissure dans l'ombre",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+5400",
+   "etat": "enduit gris, nettement fissuré vers 5460-5467 ; bords salis de feuilles et de terre",
+   "elements": [
+    {
+     "genre": "bord_effrite",
+     "pk": [
+      5440.8,
+      5443.0
+     ],
+     "ecart": [
+      -1.5,
+      -1.2
+     ],
+     "desc": "bord gauche cassé",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5443.0,
+      5447.0
+     ],
+     "ecart": [
+      -1.5,
+      -1.2
+     ],
+     "desc": "fissure qui prolonge la cassure du bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "faiencage",
+     "pk": [
+      5459.5,
+      5467.0
+     ],
+     "ecart": [
+      -1.6,
+      1.6
+     ],
+     "desc": "réseau de fissures sur presque toute la largeur",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5498.5,
+      5500.0
+     ],
+     "ecart": [
+      -1.3,
+      0.5
+     ],
+     "desc": "fissure en biais",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+5500",
+   "etat": "enduit gris, fissuré entre 5527 et 5546, plus propre ensuite ; feuilles et terre aux bords (voiture garée vers 5583-5588, ignorée)",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5505.0,
+      5509.0
+     ],
+     "ecart": [
+      -2.1,
+      -1.7
+     ],
+     "desc": "fissure le long du bord gauche",
+     "conf": "faible"
+    },
+    {
+     "genre": "peinture",
+     "pk": [
+      5517.1,
+      5517.5
+     ],
+     "ecart": [
+      -2.1,
+      -1.7
+     ],
+     "desc": "petit carré blanc, dans l'ombre de la voiture de prise de vue (marque, objet ou défaut d'image)",
+     "conf": "faible"
+    },
+    {
+     "genre": "faiencage",
+     "pk": [
+      5527.0,
+      5531.5
+     ],
+     "ecart": [
+      -1.3,
+      1.6
+     ],
+     "desc": "fissures fines en réseau",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      5536.0,
+      5536.7
+     ],
+     "ecart": [
+      0.2,
+      1.9
+     ],
+     "desc": "fissure nette en travers de la moitié droite",
+     "conf": "elevee"
+    },
+    {
+     "genre": "faiencage",
+     "pk": [
+      5537.0,
+      5540.0
+     ],
+     "ecart": [
+      -1.7,
+      -0.7
+     ],
+     "desc": "fissures croisées côté gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_transversale",
+     "pk": [
+      5545.4,
+      5546.0
+     ],
+     "ecart": [
+      0.2,
+      1.8
+     ],
+     "desc": "fissure en travers côté droit",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "autre",
+     "pk": [
+      5584.2,
+      5585.3
+     ],
+     "ecart": [
+      -1.7,
+      -1.4
+     ],
+     "desc": "tache claire à bords nets (papier, soleil ou manque d'enrobé)",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+5600",
+   "etat": "enduit gris homogène, bon état ; feuilles mortes sur les deux bas-côtés (voiture garée à droite vers 5616-5622, ignorée)",
+   "elements": [
+    {
+     "genre": "bord_effrite",
+     "pk": [
+      5658.0,
+      5662.0
+     ],
+     "ecart": [
+      -2.6,
+      -2.2
+     ],
+     "desc": "bord gauche irrégulier",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+5700",
+   "etat": "enduit gris, quelques zones fissurées, bord gauche cassé vers 5750-5764 ; chaussée sinueuse et large ; terre et feuilles sur les bas-côtés",
+   "elements": [
+    {
+     "genre": "faiencage",
+     "pk": [
+      5716.0,
+      5720.0
+     ],
+     "ecart": [
+      0.2,
+      1.4
+     ],
+     "desc": "fissures fines en réseau",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "raccord",
+     "pk": [
+      5725.8,
+      5726.2
+     ],
+     "ecart": [
+      -1.6,
+      1.8
+     ],
+     "desc": "trait fin en travers, peut-être un joint",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5750.0,
+      5758.0
+     ],
+     "ecart": [
+      -2.0,
+      -1.5
+     ],
+     "desc": "fissure le long du bord gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "bord_effrite",
+     "pk": [
+      5758.0,
+      5764.0
+     ],
+     "ecart": [
+      -2.0,
+      -1.4
+     ],
+     "desc": "bord gauche cassé et irrégulier",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5764.0,
+      5768.0
+     ],
+     "ecart": [
+      1.5,
+      2.6
+     ],
+     "desc": "fissures fines côté droit",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5780.0,
+      5781.5
+     ],
+     "ecart": [
+      -1.2,
+      0.0
+     ],
+     "desc": "courte fissure en biais",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5796.0,
+      5798.0
+     ],
+     "ecart": [
+      -3.0,
+      -2.7
+     ],
+     "desc": "courte fissure près du bord gauche",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+5800",
+   "etat": "enduit gris très clair et homogène, fissures longitudinales fines et fréquentes jusque vers 5875",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5800.0,
+      5810.0
+     ],
+     "ecart": [
+      -0.2,
+      0.0
+     ],
+     "desc": "longue fissure fine près de l'axe",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5817.0,
+      5821.0
+     ],
+     "ecart": [
+      -1.2,
+      -1.0
+     ],
+     "desc": "fissure fine côté gauche",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5825.0,
+      5833.0
+     ],
+     "ecart": [
+      -1.3,
+      -1.0
+     ],
+     "desc": "fissure fine peu marquée",
+     "conf": "faible"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5835.0,
+      5842.0
+     ],
+     "ecart": [
+      -1.2,
+      -0.6
+     ],
+     "desc": "fissure nette côté gauche",
+     "conf": "elevee"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5871.0,
+      5875.0
+     ],
+     "ecart": [
+      -0.5,
+      -0.2
+     ],
+     "desc": "fissure fine",
+     "conf": "moyenne"
+    },
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      5888.0,
+      5892.0
+     ],
+     "ecart": [
+      -1.1,
+      -0.9
+     ],
+     "desc": "fissure fine",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+5900",
+   "etat": "enduit gris très clair, propre, sans fissure visible",
+   "elements": [
+    {
+     "genre": "peinture",
+     "pk": [
+      5923.0,
+      5923.4
+     ],
+     "ecart": [
+      -1.4,
+      -1.0
+     ],
+     "desc": "petit carré blanc (marque ou objet posé)",
+     "conf": "moyenne"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+6000",
+   "etat": "enduit gris très clair (surexposé par endroits), bon état ; herbe sur les bas-côtés",
+   "elements": [
+    {
+     "genre": "fissure_longitudinale",
+     "pk": [
+      6000.0,
+      6003.0
+     ],
+     "ecart": [
+      0.5,
+      0.7
+     ],
+     "desc": "fissure très fine",
+     "conf": "faible"
+    }
+   ]
+  },
+  {
+   "feuille": "pk+6100",
+   "etat": "enduit clair surexposé, ombres d'arbres ; la vue s'arrête vers 6168 (le reste de la feuille est vide)",
+   "elements": [
+    {
+     "genre": "autre",
+     "pk": [
+      6122.6,
+      6123.3
+     ],
+     "ecart": [
+      0.1,
+      0.6
+     ],
+     "desc": "objet sombre allongé sur la chaussée (branche ou débris)",
+     "conf": "faible"
+    }
+   ]
+  }
+ ]
+}

@@ -22,7 +22,7 @@ APRES = {"paroi", "talus_roche", "talus_terre", "plat", "descente", "parapet", "
 ESPECES = {"pin_alep", "pin_sylvestre", "chene_vert", "chene_blanc", "chene_kermes", "genevrier", "cypres", "olivier", "buis", "romarin", "ciste",
            "thym", "genet", "lentisque", "filaire", "arbousier", "erable", "frene", "peuplier", "figuier", "ronces", "lierre", "salsepareille",
            "herbe_haute"}
-TYPES = {"arbre", "poteau_bois", "poteau_beton", "poteau_metal", "cable", "panneau", "borne", "balise", "cloture", "grillage", "portail",
+TYPES = {"arbre", "chemin", "poteau_bois", "poteau_beton", "poteau_metal", "cable", "panneau", "borne", "balise", "cloture", "grillage", "portail",
          "barriere", "mur", "muret", "parapet", "garde_corps", "glissiere", "buse", "tampon", "armoire", "maison", "citerne", "rocher", "souche",
          "tas_de_pierres", "ruine", "ligne_peinte", "autre"}
 esp_ok = lambda e: e in ESPECES or str(e).startswith("autre:")

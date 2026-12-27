@@ -2637,7 +2637,8 @@ def details_de_chaussee(P, ref, ch, sol, chaussee, marquage, ruban):
     noms = list(F["maillages"])
     poids = np.array([F["maillages"][n][0] for n in noms])
     petits = np.array([not F["maillages"][n][3] for n in noms])
-    enrobe, trait = Sol.de_maillages(chaussee), Sol.de_maillages(marquage)
+    enrobe = Sol.de_maillages(chaussee)
+    trait = Sol.de_maillages(marquage) if marquage else (lambda x, z: np.full(len(x), np.nan))      # route sans ligne peinte
     feuilles = []
     for cote in ("gauche", "droite"):
         signe = 1.0 if cote == "droite" else -1.0

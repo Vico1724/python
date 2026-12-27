@@ -23,7 +23,10 @@ modele/apercu/*.glb
 # Paquet d'import Unreal complet : régénérable avec scripts/16_paquet_unreal.py
 paquet_unreal/
 paquet_unreal_*/
+# Export physique : régénérable (étape 09) ; le fichier texte stage.json, lui, est gardé
+export/**/*.glb
 # Figures lourdes ou tirées des photos entières
+figures/phase4/
 figures/reco/
 figures/course/
 figures/apercu_*/

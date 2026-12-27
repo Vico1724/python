@@ -99,6 +99,7 @@ SOURCES_OBSTACLES = ("ouvrages_collision.glb", "annexes_collision.glb", "balisag
 CATALOGUE = gzip.open(ROOT / "data" / "reference" / "catalogue_jeu_26756580.txt.gz", "rt", encoding="utf-8").read()
 CATALOGUE = "\n".join(f'"{m}"' for m in re.findall(r"PhysicalMaterials/(PM_\w+)\.uasset", CATALOGUE))
 SPLITS = ("INTER2", "INTER3")                      # points officiels retenus comme temps intermédiaires
+STOP_RECUL_M = 25.0                                # point stop avancé (repris d'acr-sainte-baume, essai du 28/11/2026)
 
 # notes du copilote (vocabulaire de config/pacenote-map.toml : direction left/right, sévérité "6".."1",
 # square, hairpin ; 6 = le plus rapide). Rayons = médianes de la spéciale hôte ACR (Pacenotes.cs, HostRadius)
@@ -1151,6 +1152,10 @@ def construire(ch, ref, prims, deck, obst, rap_sol):
         r = off[nom]
         spl[nom] = point_sur_axe(ch, float(r["x_l93"]), float(r["y_l93"]), float(r["pk_mesure_m"]))
     i_stop = spl.pop("STOP")[0]
+    # Le point stop officiel est au bout de nos données de route : l'outil de report des officiels ramène le déclencheur
+    # de 15 m et cale le commissaire au bout de la ligne, donc dans la zone d'arrêt ; et la dernière porte n'a pas de sol
+    # (PK 6168, premier essai du 26/12/2026). Le stop est avancé de STOP_RECUL_M, comme sur La Sainte Baume.
+    i_stop = int(np.searchsorted(pk, pk[i_stop] - STOP_RECUL_M))
 
     # portes tous les PAS_PORTES m ; la première et la dernière à 5 m des bouts du ruban (comme la porte 0 de DR2,
     # vers 5 m) pour que chacune ait du sol physique tout autour
@@ -1482,12 +1487,17 @@ def controle(dossier, deck_pk):
         if t["kind"] != "corner":
             continue
         a, b = t["brouillon"]["pk_virage"]
-        i0, i1 = np.searchsorted(gpk, a - 10), min(np.searchsorted(gpk, b + 10), len(gpk) - 2)
-        fv = np.diff(cen[i0:i1 + 2], axis=0)             # rotation cumulée (épingles de plus de 180°)
-        fv = fv / (np.linalg.norm(fv, axis=1, keepdims=True) + 1e-9)
-        droite = float(np.einsum("ij,ij->i", fv[1:], np.cross(fv[:-1], [0, 1, 0])).sum()) > 0
+        # Marge de 10 m, puis 5 et 0 : dans un enchaînement serré, 10 m de plus englobent le virage voisin, de sens contraire
+        # (Notre-Dame d'Orgnon, PK 5195 à gauche, 6 m avant l'épingle à droite du PK 5215) : le virage seul fait alors foi.
+        bon = False
+        for marge in (10, 5, 0):
+            i0, i1 = np.searchsorted(gpk, a - marge), min(np.searchsorted(gpk, b + marge), len(gpk) - 2)
+            fv = np.diff(cen[i0:i1 + 2], axis=0)         # rotation cumulée (épingles de plus de 180°)
+            fv = fv / (np.linalg.norm(fv, axis=1, keepdims=True) + 1e-9)
+            droite = float(np.einsum("ij,ij->i", fv[1:], np.cross(fv[:-1], [0, 1, 0])).sum()) > 0
+            bon |= droite == (t["direction"] == "right")
         n_v += 1
-        ok_sens += droite == (t["direction"] == "right")
+        ok_sens += bon
     r["notes_sens_vs_geometrie"] = {"virages": n_v, "coherents": ok_sens}
     need(ok_sens == n_v, "sens des notes incohérent")
     gdt = [t["gate_distance"] for t in st["pacenotes"]["tokens"]]

@@ -450,7 +450,7 @@ def marquage(ch, ref, rg, cfg, decks, ruban):
             bande_libre(Sd - zh["bande_m"] / 2, o, Sd + zh["bande_m"] / 2, o)
             n_bandes += 1
         stats[f"zone hachurée : {zh['nom']}"] = {"bandes": n_bandes, "longueur_m": round(s1 - s0, 1)}
-    return fusion(parts, "marquage", "marquage"), stats
+    return (fusion(parts, "marquage", "marquage") if parts else None), stats      # None : route sans aucune ligne peinte
 
 
 # --- aspect de la chaussée -----------------------------------------------------------------
@@ -773,6 +773,8 @@ def controle(dossier, ch, ref):
             fn = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
             r[f]["chaussee_normales_vers_le_haut_pct"] = round(float((fn[:, 1] > 0).mean() * 100), 2)
             # marquage : à l'intérieur de la chaussée, distance au bord, hauteur au-dessus
+            if "marquage" not in ch_m:                  # route sans ligne peinte
+                continue
             mp = ch_m["marquage"][1].astype(np.float64)
             xy = np.column_stack([mp[:, 0] + ref["x0"], ref["y0"] - mp[:, 2]])
             pts = shapely.points(xy)
@@ -992,7 +994,7 @@ def main():
                 "enduit_clair": {"jpeg": tex_enduit(px // 2), "rough": 0.95},   # même image que dans 12 (même nom de matière)
                 "blanc": {"color": [0.60, 0.585, 0.55], "rough": 0.85}, "chaperon": {"color": [0.62, 0.61, 0.58], "rough": 0.9},
                 "glissiere_lisse": {"color": [0.72, 0.74, 0.76], "rough": 0.45}, "glissiere_poteau": {"color": [0.55, 0.56, 0.58], "rough": 0.5}}
-        ecrire_glb(dossier / "route_habillee.glb", [route, marq, *aspect], mats)
+        ecrire_glb(dossier / "route_habillee.glb", [route, *([marq] if marq else []), *aspect], mats)
         ecrire_glb(dossier / "ouvrages.glb", meshes_ouv, mats)
         if version == "complet":
             mc = {"pierre": {"color": [0.6, 0.58, 0.54]}, "beton": {"color": [0.7, 0.7, 0.68]},

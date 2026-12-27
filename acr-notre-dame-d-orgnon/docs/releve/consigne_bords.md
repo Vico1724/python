@@ -50,7 +50,9 @@ Espèces : `pin_alep` (aiguilles fines, écorce grise à brun rouge, houppier cl
 
 **Objets (`objets`)** : chaque objet distinct à moins de 20 m du bord, sur la planche où il est **le plus proche du milieu** (ne le
 répète pas sur les planches voisines). Types :
-- `arbre` : tout tronc visible de plus de 20 cm à moins de 5 m du bord, et tout arbre remarquable (très gros, penché, isolé, mort) ;
+- `arbre` : tout tronc visible de plus de 20 cm à moins de 5 m du bord (s'il y en a plus de huit de ce côté, les huit plus gros), et tout arbre
+  remarquable (très gros, penché, isolé, mort) ; donne le pied même s'il est à moitié caché ;
+- `chemin` : piste ou sentier qui part de la route (`pied` = milieu de son entrée, au bord de l'enrobé ; `desc` : matière, largeur) ;
 - `poteau_bois`, `poteau_beton`, `poteau_metal`, `cable` (ligne qui traverse la route), `panneau` (dis le type et le texte lisible),
   `borne`, `balise`, `cloture`, `grillage`, `portail`, `barriere`, `mur`, `muret`, `parapet`, `garde_corps`, `glissiere`, `buse`, `tampon`,
   `armoire`, `maison`, `citerne`, `rocher` (bloc isolé de plus de 50 cm), `souche`, `tas_de_pierres`, `ruine`, `ligne_peinte`, `autre`.
@@ -60,3 +62,6 @@ répète pas sur les planches voisines). Types :
 - `pk`, `dist` : PK et distance au bord de l'enrobé (m) lus sur la règle jaune ; `diam` : diamètre du tronc (m) pour un arbre.
 - `desc` : une phrase courte et concrète (matière, couleur, état, texte du panneau, inclinaison).
 - `conf` : `elevee`, `moyenne` ou `faible`.
+
+Dans une épingle, les lignes jaunes se croisent et l'autre branche de la route apparaît au fond : fie-toi au PK écrit au bord de la ligne rouge la plus
+proche, et ne note pas un objet qui est de l'autre côté de l'autre branche. Un objet à plus de 20 m du bord ne se note pas.
