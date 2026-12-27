@@ -2304,6 +2304,10 @@ DETAILS = {
                                (-19.0, 1.0, 1.0, 1.0), (-6.16, 1.0, 1.0, 1.0), (-2.74, 1.0, 1.0, 1.0)]},
         "pneus": {"materiau": f"{DECALQUES}/MI_AsphaltTiresMarksDecal", "gabarits": [(1458, 512, 26)],
                   "couleurs": [(5.14, 1.0, 1.0, 1.0)]},
+        # NDO (27/12/2026) : fissures du jeu aux places relevées sur les photos (usure_reelle.py) ; gabarits et couleurs supposés, à regarder en jeu
+        "fissures": {"materiau": f"{DECALQUES}/MI_AsphaltDecalCracks_01", "gabarits": [(400, 300, 30)], "couleurs": [(1.0, 1.0, 1.0, 1.0)]},
+        "fissures_b": {"materiau": f"{DECALQUES}/MI_AsphaltDecalCracks_02", "comme": "fissures"},
+        "fissures_longues": {"materiau": f"{DECALQUES}/MI_AsphaltDecalCracksLong_01", "gabarits": [(800, 120, 30)], "couleurs": [(1.0, 1.0, 1.0, 1.0)]},
     },
     # litière du bord : terre et débris, ou aiguilles sous les pins. Paquets de 2 à 4 boîtes qui se chevauchent le long
     # du bord, tirés au sort d'après le couvert des arbres du semis et la courbure (bonus dans les virages serrés, et
@@ -2630,6 +2634,12 @@ def details_de_chaussee(P, ref, ch, sol, chaussee, marquage, ruban):
             L, W, prof = gabarit("ornieres", Db["ornieres_echelle"], (3.0, 9.0))
             poser("ornieres", s_m, 0.0, L, W, max(prof, 0.6), couleur("ornieres"), rng.uniform(-10.0, 10.0), direction=dirn,
                   sur_terrain=bord + dirn * rng.uniform(*Db["ornieres_a_m"]))
+    # NDO (27/12/2026) : usure relevée sur les photos ; elle remplace les paquets de débris, gravier et terre tirés au sort sur l'enrobé
+    import usure_reelle
+    if usure_reelle.FICHIER.exists():
+        for r_ in ("debris", "aiguilles", "gravillons", "terre"):
+            decalques[r_] = []
+        print("  usure relevée sur les photos :", usure_reelle.decalques(poser, bande, couleur, s_min, s_max))
     # 3. épingles : gomme sur la trajectoire, traces de pneus à la sortie (et au freinage des plus fermées)
     Ep = DETAILS["epingles"]
     n_epingles = 0
@@ -2801,7 +2811,7 @@ def figure_details(ch, decalques, feuilles_l93, choix, ech, pk_feuilles, couvert
                 col = {"pin": "#2f5d3a", "chene_vert": "#6f8f3f", "chene_pubescent": "#c08a2a"}.get(g, "#8aa")
                 ax.add_patch(Circle((x - o[0], y - o[1]), float(r["diametre_houppier_m"]) / 2, fc=col, alpha=0.13, ec="none", zorder=0))
     couleurs = {"debris": "#7a5a3a", "aiguilles": "#8c7a2a", "gravillons": "#c8b48a", "terre": "#a0522d", "ornieres": "#5a3d22",
-                "gomme": "#333333", "pneus": "#000000"}
+                "gomme": "#333333", "pneus": "#000000", "fissures": "#2a4a8a", "fissures_b": "#2a4a8a", "fissures_longues": "#2a4a8a"}
     vus = {}
     for role, lst in decalques.items():
         for x in lst:
@@ -3696,7 +3706,7 @@ def main():
     mi = lambda mat: mats[mat]                                            # noqa: E731
     chaussee = [m for m in route if m["mat"]["nom"] == "enrobe"]
     marquage = [m for m in route if m["mat"]["nom"] == "marquage"]
-    aspect = [m for m in route if m["mat"]["nom"] in ("reprise", "fissure")]          # pièces d'enrobé, fissures pontées
+    aspect = [m for m in route if m["mat"]["nom"] in ("reprise", "fissure") or m["mat"]["nom"].startswith(("reparation_", "peinture_", "grille_"))]      # NDO : usure relevée sur les photos (usure_reelle.py)
     noms = {"route": par_troncon(P, pkf, chaussee, "Road", "route", f"{UE}/Road/Meshes", mi, args, False),
             "marquage": par_troncon(P, pkf, marquage, "RoadMarking", "route", f"{UE}/Road/Meshes", mi, args, False),
             "aspect": par_troncon(P, pkf, aspect, "RoadWear", "route", f"{UE}/Road/Meshes", mi, args),
@@ -3716,6 +3726,8 @@ def main():
         bilan_roche = paquet_roche.poser(P, sys.modules[__name__], ref, None)
         import constructions                                 # NDO : portail d'Orgnon, oratoires, mur de l'oliveraie, glissière en rondins
         constructions.poser(P, sys.modules[__name__], ref)
+        import litiere                                       # NDO : liseré d'aiguilles, de feuilles, de gravier et de terre au bord de l'enrobé
+        bilan_inst.update(litiere.poser(P, sys.modules[__name__], ref, ch))
         bilan_inst.update(pierraille_des_talus(P, ref, Sol(), pkf, ruban))
     if args.herbes == "jeu" and not args.echantillon and args.pk_min is None and (MOD / "sols_jeu" / "sols_jeu.json").exists():
         bilan_inst.update(herbes_du_bord(P, ref, ch, pkf, Sol(), ruban, args))

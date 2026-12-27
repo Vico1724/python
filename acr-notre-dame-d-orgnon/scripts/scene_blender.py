@@ -36,10 +36,11 @@ import bpy  # noqa: E402
 
 # Portée de chargement autour des caméras, en mètres
 PORTEE = {"terrain_jeu": 700.0, "lointain": 1e9, "falaises": 2500.0, "route": 500.0, "ouvrages": 400.0, "autre": 400.0,
-          "arbres": 450.0, "reelles": 450.0, "broussailles": 240.0, "troncs": 220.0, "versants": 2200.0, "garrigue": 260.0, "arbustes": 260.0, "herbes": 70.0}
-# Couleurs (sRVB, 0 à 1) supposées des six couches du sol telles que le jeu les montre au soleil
-SOL = {"paillis": (0.62, 0.57, 0.48), "aiguilles": (0.46, 0.35, 0.24), "herbe_verte": (0.36, 0.42, 0.19),
-       "herbe_seche": (0.60, 0.53, 0.36), "terre": (0.57, 0.45, 0.33), "roche": (0.70, 0.67, 0.60)}
+          "arbres": 450.0, "reelles": 450.0, "broussailles": 240.0, "troncs": 220.0, "versants": 2200.0, "garrigue": 260.0, "arbustes": 260.0, "herbes": 70.0, "litiere": 60.0}
+# Couleurs (sRVB, 0 à 1) des six couches du sol : teintes mesurées sur les photos par rapport à l'enrobé (teinte_du_bord.py, enrobé 0,50/0,49/0,47).
+# Celles que le jeu montrera dépendent de ses propres textures, dont la couleur moyenne est inconnue ici : à comparer en jeu.
+SOL = {"paillis": (0.50, 0.445, 0.38), "aiguilles": (0.45, 0.375, 0.29), "herbe_verte": (0.35, 0.39, 0.20),
+       "herbe_seche": (0.50, 0.44, 0.31), "terre": (0.49, 0.41, 0.33), "roche": (0.62, 0.58, 0.52)}
 # Grain des couches : textures libres (Poly Haven, CC0) qui tiennent lieu de celles du jeu, absentes du cloud ; ramenées aux couleurs ci-dessus.
 # Hors dépôt : sans elles, l'aperçu se contente d'un bruit. (couche : fichier, côté du motif en m, clarté gardée du grain)
 GRAINS = Path("/home/user/donnees/cc0/sols")

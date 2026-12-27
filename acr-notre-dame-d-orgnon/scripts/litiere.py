@@ -135,8 +135,9 @@ def places(pk0, pk1):
 
 def poser(P, m16, ref, ch):
     """Déclare l'image, la matière et les plaques, puis écrit une table d'instances par plaque. Renvoie {groupe : nombre}."""
+    import constructions
     from PIL import Image
-    T, essais = f"{m16.UE}/Shared/Textures", ["complet"]; P.texture("T_GC_Litiere", "commun", T, Image.open(IMAGES / "litiere_couleur.jpg").convert("RGB"), essais, qualite=92); P.texture("T_GC_LitiereRelief", "commun", T, Image.open(IMAGES / "litiere_relief.jpg").convert("RGB"), essais, relief=True)
+    T, essais = f"{m16.UE}/Shared/Textures", ["complet"]; P.texture("T_GC_Litiere", "commun", T, Image.open(IMAGES / "litiere_couleur.jpg").convert("RGB"), essais, qualite=92); P.texture("T_GC_LitiereRelief", "commun", T, constructions.relief_propre(Image.open(IMAGES / "litiere_relief.jpg")), essais, relief=True)
     if "T_GC_ORM_R200M000" not in P.vus:
         P.texture("T_GC_ORM_R200M000", "commun", T, m16.image_unie((255, 200, 0)), essais)
     P.materiau("MI_GC_Litiere", f"{m16.UE}/Shared/Materials", {"couleur": "T_GC_Litiere", "orm": "T_GC_ORM_R200M000", "relief": "T_GC_LitiereRelief"}, essais, note="aiguilles, feuilles, gravier et terre du bord de l'enrobé (litiere.py)")

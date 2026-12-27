@@ -37,6 +37,7 @@ from scipy.spatial import cKDTree
 from shapely.geometry import LineString, Polygon
 
 import ponts
+import usure_reelle  # noqa: E402  (NDO : réparations, peintures et grilles vues sur les photos)
 from acr_geo import FIG, OUT, REF, ROOT, l93
 
 _spec = importlib.util.spec_from_file_location("modele_3d", Path(__file__).with_name("08_modele_3d.py"))
@@ -906,6 +907,9 @@ def main():
     route = chaussee_texturee(ch, ref, rg)
     marq, stats_m = marquage(ch, ref, rg, cfg_m, decks, route)
     aspect, stats_a = aspect_chaussee(ch, ref, rg, route)
+    # NDO (27/12/2026) : réparations, inscriptions peintes et grilles relevées sur les photos 360° (usure_reelle.py)
+    usure, stats_u = usure_reelle.ajouter(sys.modules[__name__], ch, ref, rg, route)
+    aspect = [*aspect, *usure]
     blanc = cfg_m["geometrie"]["couleur_rgb"]["valeur"]
 
     # --- ouvrages
@@ -989,7 +993,7 @@ def main():
     print(f"murs de soutènement BD TOPO à moins de {MUR_DIST_MAX:.0f} m de l'axe : {len(info_murs)} {info_murs}")
 
     rapport = {"ponts_modelises": bilan_ponts, "tabliers": tableau, "parapets_hors_tablier": hors, "glissieres": gl_bilan, "marquage": stats_m,
-               "aspect_chaussee": stats_a}
+               "aspect_chaussee": stats_a, "usure_reelle": stats_u}
     for version, px in VERSIONS.items():
         dossier = MOD if version == "complet" else MOD / "apercu"
         mats = {"enrobe": {"jpeg": tex_enrobe(px), "rough": 0.92}, "marquage": {"color": blanc, "rough": 0.6},
@@ -1001,6 +1005,7 @@ def main():
                 "blanc": {"color": [0.60, 0.585, 0.55], "rough": 0.85}, "chaperon": {"color": [0.62, 0.61, 0.58], "rough": 0.9},
                 "glissiere_lisse": {"color": [0.72, 0.74, 0.76], "rough": 0.45}, "glissiere_poteau": {"color": [0.55, 0.56, 0.58], "rough": 0.5}}
         mats.update(ponts.matieres(px))
+        mats.update(usure_reelle.matieres(sys.modules[__name__], px))
         ecrire_glb(dossier / "route_habillee.glb", [route, *([marq] if marq else []), *aspect], mats)
         ecrire_glb(dossier / "ouvrages.glb", meshes_ouv, mats)
         if version == "complet":

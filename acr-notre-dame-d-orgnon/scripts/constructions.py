@@ -214,6 +214,16 @@ def ensembles():
     return out
 
 
+def relief_propre(im, z_mini=0.22):
+    """Image de relief nettoyée : aucune face tournée vers l'arrière (bleu au-dessus du gris moyen), normales de longueur 1."""
+    from PIL import Image
+    n = np.asarray(im.convert("RGB")).astype(np.float32) / 127.5 - 1; n[..., 2] = np.maximum(n[..., 2], z_mini)
+    n /= np.linalg.norm(n, axis=2, keepdims=True); bas = n[..., 2] < z_mini
+    if bas.any():
+        h = np.sqrt((1 - z_mini ** 2) / np.maximum(n[bas, 0] ** 2 + n[bas, 1] ** 2, 1e-9)); n[bas, 0] *= h; n[bas, 1] *= h; n[bas, 2] = z_mini
+    return Image.fromarray(np.clip((n + 1) * 127.5 + 0.5, 0, 255).astype(np.uint8))
+
+
 def poser(P, m16, ref):
     """Images, matières et maillages (16_paquet_unreal.py)."""
     from PIL import Image
@@ -222,7 +232,7 @@ def poser(P, m16, ref):
         f, _, rug, note = MATIERES[mat]; nom = "T_GC_" + "".join(x.capitalize() for x in f.split("_")); orm = f"T_GC_ORM_R{rug:03d}M000"
         P.texture(nom, "constructions", T, Image.open(TEX / f"{f}.jpg").convert("RGB"), essais, qualite=92); d = {"couleur": nom, "orm": orm}
         if (TEX / f"{f}_relief.png").exists():
-            P.texture(nom + "_N", "constructions", T, Image.open(TEX / f"{f}_relief.png").convert("RGB"), essais, relief=True); d["relief"] = nom + "_N"
+            P.texture(nom + "_N", "constructions", T, relief_propre(Image.open(TEX / f"{f}_relief.png")), essais, relief=True); d["relief"] = nom + "_N"
         if orm not in P.vus:
             P.texture(orm, "commun", T, m16.image_unie((255, rug, 0)), essais)
         P.materiau("MI" + nom[1:], f"{m16.UE}/Shared/Materials", d, essais, note=note)

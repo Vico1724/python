@@ -32,17 +32,33 @@ python scripts/bords_chaussee.py lidar && python scripts/bords_chaussee.py photo
 python scripts/planches_releve.py planches                              # 508 planches de lecture
 ```
 
-## Où on en est
+## Où on en est (27/12/2026, 14 h 30 UTC)
 
-- [x] Étape 0 : projet créé, conforme ; reprise horaire créée (« Reprise Notre-Dame d'Orgnon »).
-- [x] Étapes 1 à 6 : points officiels, tracé, relief et photos aériennes.
-- [x] Photos 360° (1 241), LiDAR brut (10 dalles), 5 vidéos : téléchargés et contrôlés, hors du dépôt.
-- [x] Photos 360° orientées au dixième de degré ; vues de dessus de toute la route.
-- [x] Étapes 07, 07b, 07c : bords mesurés, lissage accepté, altitudes à 0,8 cm du LiDAR.
-- [ ] Relevé des deux côtés de la route (508 planches, consigne `docs/releve/consigne_bords.md`), de la surface, des vidéos.
-- [ ] Chaîne 08 à 16 avec les remèdes, puis ponts, roche, végétation, sol, lointain, course, caméras, menu.
-- [ ] Boucle photo / rendu, bascule PC, rapport.
+- [x] Étapes 0 à 6 : projet, données officielles, tracé, relief, photos aériennes, photos 360°, LiDAR brut, vidéos.
+- [x] Étapes 07, 07b, 07c : bords au mètre, lissage accepté, altitudes à 0,8 cm du LiDAR ; 20 corrections de bords après relecture de 220 vues.
+- [x] Relevé complet des deux côtés (508 planches), de la surface, des vidéos de course ; aucun fichier de relevé vide sans raison écrite.
+- [x] Trois ponts, sept murets, portail et oratoires d'Orgnon, glissière en rondins, grillages, ligne électrique, panneaux : modélisés.
+- [x] Parois : relief du nuage brut, texture lue sur les photos (390 parois).
+- [x] Vraies plantes : 43 900 arbres tirés du laser, essences des photos.
+- [x] Chaîne 08 à 16 sans erreur ; sol physique sans trou.
+- [ ] Bord de l'enrobé (litière), réparations et inscriptions peintes : écrits, à juger en image.
+- [ ] Boucle photo / rendu : essais r1 et r2 seulement. Il faut au moins deux tours complets (`python scripts/comparaison_photos.py <dossier> tour`).
+- [ ] Caméras de replay (`scripts/26_cameras_replay.py`), menu, étapes 13 et 15, essai de construction hors d'Unreal.
+- [ ] Bascule PC (`bascule/`), `RAPPORT.md`, clone neuf, suppression de la reprise horaire.
+
+## Ce qu'il faut savoir pour continuer
+
+- **Trois échelles de PK** : relevé (photos, planches, vidéos), final (chaîne 08 à 16), directeur (axe BD TOPO). Toujours convertir avec `scripts/pk_releve.py`.
+- **Ordre après un changement de relief ou de roche** : `roche_lidar.py` → 08 → 11 → 12 → 14 → 15b → 10 → 10b → 09 → 16. L'étape 16 lit `modele/terrain_sol.glb`, que seule l'étape 14 écrit : un oubli laisse l'ancien terrain devant les parois.
+- **Mémoire** : ne jamais lancer 15b ou 16 en même temps que des rendus Blender. Ne pas rendre pendant que 16 réécrit `paquet_unreal/`.
+- **Placement provisoire** (`pc/etape2_unreal/releves/placement_etape1.json`) : angle 60°, centré sur la route. La première construction de la route sur le PC donnera le vrai ; il faut alors refaire 15b et 16 avant le décor.
+- **Scripts propres à cette spéciale** : `bords_chaussee`, `bords_lus`, `chaussee_photos`, `vues_photos`, `pk_releve`, `lidar_brut`, `ponts`, `constructions`, `roche_lidar`, `roche_photos`, `paquet_roche`, `vegetation_lidar`, `vegetation_reelle`, `plantes_du_bord`, `paquet_vegetation`, `ecorces`, `essences_du_paysage`, `aires_releve`, `mobilier_releve`, `objets_du_projet`, `teinte_du_bord`, `carte_du_sol`, `litiere`, `usure_reelle`, `scene_blender`, `comparaison_photos`, étapes 07c et 10b.
+- Ce qui vient des photos et du nuage (hors dépôt) est gardé en petit dans `data/reference/` : le PC refait tout sans les retélécharger.
+- Durées : 08 39 s, 11 12 s, 12 8 s, 14 5 min, 15b 2 min, 10 2 min, 10b 20 s, 09 30 s, 16 5 min, 13 10 min.
 
 ## Commande suivante
 
-Relevé par agents : un fichier JSON par lot dans `/home/user/donnees/releves/`, contrôlé par `scripts/outils/verifier_releve.py`.
+```bash
+python scripts/comparaison_photos.py /home/user/donnees/comparaison/r2 0:ag 990:a 1003:g 1954:g 2748:g 1186:d 2200:a 4725:g 5850:a --ech 14 --taille 720x450
+```
+Regarder les planches, corriger par cause, puis lancer le premier tour complet.

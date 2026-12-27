@@ -66,11 +66,14 @@ M09 = importlib.import_module("09_export_stage_ir")      # vers_ir : même passa
 RACINE = Path(__file__).resolve().parents[1]
 RAPPORT = Path("Z:/acrxs/construction/ajout_acrxsnotredamedorgnon/stage-notredamedorgnon.report.json")
 INSTANCES = RACINE / "paquet_unreal" / "instances"
-GROUPES = ("arbres", "arbustes", "garrigue", "versants")
+GROUPES = ("arbres", "arbustes", "garrigue", "versants", "reelles", "broussailles", "troncs")      # NDO : plus les vraies plantes du bord (10b)
 SORTIE = RACINE / "data" / "processed" / "cameras_replay.json"
 STAGE = RACINE / "export" / "stage_ir" / "notre_dame_d_orgnon" / "stage.json"
 
-PK_FIN = 7377.0
+PK_FIN = None               # NDO : bout de la route, lu dans la chaussée
+HOTE = RACINE / "data" / "reference" / "cameras_hote.json"      # NDO : caméras du niveau hôte, quand le rapport de construction n'existe pas encore
+# NDO : caméra de la ligne de départ, demandée par le directeur : 4,5 m de haut, 6 m du bord, voiture entière, ni horloge ni rubalise devant
+DEPART = {"hauteur_m": 4.5, "decalage_m": 6.0, "pk": (-14.0, 24.0), "voiture_pk": (-4.4, 0.0), "zoom_des_le_pk": -45.0, "part_image": 0.34}
 PAS_CIBLES = 5.0            # m entre deux cibles
 HAUTEUR_CIBLE = 1.0         # m au-dessus de la chaussée
 PORTEE = 120.0              # m : cibles comptées autour de la caméra
@@ -142,13 +145,44 @@ def lire_vegetation(arbre_axe):
             pres = arbre_axe.query(np.column_stack([x, y]), distance_upper_bound=RAYON_VEGETATION)[0] < np.inf
             x, y, z, hh, d = x[pres], y[pres], z[pres], hh[pres], d[pres]
             n_plantes += len(x)
-            fut = next((v for k, v in FUT.items() if k in f.stem), 0.0)
+            fut = 0.0 if g in ("reelles", "broussailles", "troncs") else next((v for k, v in FUT.items() if k in f.stem), 0.0)
+            if g in ("reelles", "broussailles"):                 # NDO : morceaux de feuillage réels, pleins seulement au cœur
+                z, hh, d = z + 0.12 * hh, 0.8 * hh, 0.8 * d
+            elif g == "troncs":
+                d = np.full_like(d, 0.4)
             if fut > 0:
                 morceaux.append(np.column_stack([x, y, np.full_like(x, 0.15), z, z + fut * hh, np.zeros_like(x)]))
                 morceaux.append(np.column_stack([x, y, d / 2, z + fut * hh, z + hh, np.ones_like(x)]))
             else:
                 morceaux.append(np.column_stack([x, y, d / 2, z, z + hh, np.zeros_like(x)]))
+    morceaux.append(objets_du_bord())                           # NDO : véhicules, tentes, panneaux, horloge et poteaux
     return np.vstack(morceaux), n_plantes, (x0, y0, z0)
+
+
+def objets_du_bord():
+    """NDO : cylindres des objets posés au bord de la route (mobilier.py), des rubalises et des personnages."""
+    import mobilier
+    types, L = mobilier.charger()["types"], []
+    for o in mobilier.objets()[0]:
+        b = types.get(o["type"], {}).get("bornes_cm") if isinstance(types.get(o["type"]), dict) else None
+        if not b:
+            continue
+        e = float(o.get("echelle") or 1.0) / 100.0; (ax, ay, az), (bx, by, bz) = b["min"], b["max"]
+        a = math.radians(math.degrees(math.atan2(o["dir"][1], o["dir"][0])) - float(o.get("lacet_relatif_deg") or 0.0)); lx, ly = (bx - ax) * e, (by - ay) * e
+        n = max(1, int(math.ceil(max(lx, ly) / max(min(lx, ly), 0.5)))); t = (np.arange(n) + 0.5) / n - 0.5
+        ux, uy = ((math.cos(a), math.sin(a)), lx) if lx >= ly else ((math.sin(a), -math.cos(a)), ly)
+        for k in t:                                             # un objet long (fourgon, tente) : plusieurs cylindres en file
+            L.append((o["x"] + ux[0] * k * uy, o["y"] + ux[1] * k * uy, max(min(lx, ly) / 2, 0.06), o["z_sol"] + az * e, o["z_sol"] + bz * e, 0))
+    for p in mobilier.personnages():
+        L.append((p["x"], p["y"], 0.35, p["z_sol"], p["z_sol"] + 1.85, 0))
+    f = RACINE / "data" / "reference" / "releve_course.json"; r = Route()
+    for q in json.loads(f.read_text(encoding="utf-8")).get("rubalises", []) if f.exists() else []:
+        a, b = q.get("pk_debut_m", q.get("pk", [None])[0] if isinstance(q.get("pk"), list) else None), q.get("pk_fin_m", q.get("pk", [None, None])[-1] if isinstance(q.get("pk"), list) else None)
+        if a is None or b is None:
+            continue
+        for s in np.arange(a, b + 0.1, 0.5):
+            x, y, z, _ = r.point(float(s), q["cote"], float(q.get("decalage_m", 1.0))); L.append((x, y, 0.1, z, z + 1.05, 0))
+    return np.array(L, float).reshape(-1, 6)
 
 
 class Terrain:
@@ -241,6 +275,30 @@ def visibles(cam, cibles, grille, terrain):
     return vu & ~bas.any(axis=1)
 
 
+def camera_de_depart(route, terrain, cyl, libre, hors_route, deb, fin, n_rampes, s0):
+    """NDO : caméra de la ligne de départ (DEPART). Rend (place, PK, côté, coins de la voiture vus, rampes de zoom) ou None."""
+    def axe(pk, lat=0.0, h=0.0):
+        A = np.array([np.interp(pk, route.pk, route.A[:, k]) for k in range(3)]); T = np.array([np.interp(pk, route.pk, route.T[:, k]) for k in range(2)]); T /= np.linalg.norm(T)
+        return A + np.array([lat * T[1], -lat * T[0], h]), T
+    p0, p1 = DEPART["voiture_pk"]
+    coins = np.array([axe(pk, lat, h)[0] for pk in (p0, (p0 + p1) / 2, p1) for lat in (-0.9, 0.9) for h in (0.25, 1.35)])
+    milieu, T = axe((p0 + p1) / 2, 0.0, 0.8); suite = np.array([axe(pk, 0.0, HAUTEUR_CIBLE)[0] for pk in np.arange(2.0, 60.0, 2.0)])
+    b = np.vstack([coins[:, :2], suite[:, :2]]); grille = Grille(cyl, *(b.min(0) - 40), *(b.max(0) + 40)); L = []
+    for pk in np.arange(*DEPART["pk"], 1.0):
+        for cote in ("gauche", "droite"):
+            x, y, zb, _ = route.point(float(pk), cote, DEPART["decalage_m"]); z = terrain.z(np.array([x]), np.array([y]))[0]; z = (z if np.isfinite(z) else zb) + DEPART["hauteur_m"]
+            if not hors_route(np.array([x]), np.array([y]))[0] or not libre(np.array([x]), np.array([y]), np.array([z]))[0]:
+                continue
+            p = np.array([x, y, z]); v = milieu - p; dist = float(np.linalg.norm(v)); angle = math.degrees(math.acos(np.clip(abs(v[:2] @ T) / max(np.linalg.norm(v[:2]), 1e-6), 0, 1)))
+            devant = -(v[:2] @ T) > 0                               # la caméra est devant la voiture : on voit l'avant et le pilote
+            L.append((int(visibles(p, coins, grille, terrain).sum()), int(visibles(p, suite, grille, terrain).sum()), devant, -abs(angle - 40.0), p, float(pk), cote, dist))
+    if not L:
+        return None
+    nc = max(q[0] for q in L); q = max((q for q in L if q[0] == nc), key=lambda q: (q[2], q[1] >= 0.8 * max(u[1] for u in L), q[3])); f0 = float(np.clip(DEPART["part_image"] * CAPTEUR_MM * q[7] / LONGUEUR_VOITURE, FOCALE_MIN, FOCALE_MAX))
+    s1 = max(deb, DEPART["zoom_des_le_pk"]); loin = rampes_de_zoom(q[4], 0.0, fin, max(n_rampes - 1, 1), route, s0); loin[0][2] = round(f0, 1)
+    return q[4], q[5], q[6], (nc, len(coins)), ([[round(s1 + s0, 2), round(s0, 2), round(f0, 1), round(f0, 1)]] + loin)[:max(n_rampes, 1)]
+
+
 # --- main ----------------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -270,9 +328,17 @@ def main():
     print(f"végétation : {n_plantes} plantes à moins de {RAYON_VEGETATION:.0f} m de la route, {len(cyl)} cylindres "
           f"({time.time() - t0:.0f} s)")
 
-    rc = json.loads(a.rapport.read_text(encoding="utf-8"))["cell"]["replay_cameras"]
-    s0 = float(rc["start_line_s_m"])
-    cams = sorted(rc["items"], key=lambda c: c["trigger_s_m"])
+    if a.rapport.exists():
+        rc = json.loads(a.rapport.read_text(encoding="utf-8"))["cell"]["replay_cameras"]
+        s0 = float(rc["start_line_s_m"])
+        cams = sorted(rc["items"], key=lambda c: c["trigger_s_m"])
+    else:                                                       # NDO : pas encore de construction : caméras de l'hôte à l'échelle de la spéciale
+        arr = float(json.loads(STAGE.with_name("..").resolve().joinpath(f"controle_{STAGE.parent.name}.json").read_text(encoding="utf-8"))["longueur_competitive"]["pk_arrivee_plan_m"])
+        s0 = -float(route.pk[0])
+        cams = [{"name": c["nom"], "s_m": float(np.clip(c["place"] * arr, route.pk[0] + 1, route.pk[-1] - 1)) + s0, "lateral_m": c["ecart_axe_m"], "above_m": c["hauteur_m"],
+                 "trigger_s_m": float(np.clip(c["declencheur"] * arr, route.pk[0], route.pk[-1] - 1)) + s0, "ramps": c["rampes_de_zoom"]} for c in json.loads(HOTE.read_text(encoding="utf-8"))["cameras"]]
+        print(f"pas de rapport de construction : {len(cams)} caméras du niveau hôte reportées sur {arr:.0f} m ; à relancer sur le PC après la première construction")
+    PK_FIN = float(route.pk[-1])
 
     def hors_route(x, y):
         dd, k = arbre_axe.query(np.column_stack([x, y]))
@@ -366,6 +432,12 @@ def main():
             "avant": {"pk_m": round(pk_act, 1), "lateral_m": cam["lateral_m"], "hauteur_m": cam["above_m"],
                       "visibles": v_av, "cibles": c_av},
             "deplacement_m": round(m["dist"], 1)}
+        if deb <= 0 < fin:                                     # NDO : la caméra de la ligne de départ suit sa propre règle
+            dep = camera_de_depart(route, terrain, cyl, libre, hors_route, deb, fin, int(cam.get("ramps", 2)), s0)
+            if dep:
+                resultats[nom].update(position=[round(float(u), 3) for u in M09.vers_ir(dep[0][None, :], ref)[0]], pk_m=dep[1], cote=dep[2], decalage_m=DEPART["decalage_m"], hauteur_m=DEPART["hauteur_m"], zoom=dep[4],
+                                      depart={"coins_de_la_voiture_vus": dep[3][0], "sur": dep[3][1]})
+                print(f"caméra de départ ({nom}) : PK {dep[1]:.0f} {dep[2]}, {DEPART['hauteur_m']} m de haut, {DEPART['decalage_m']} m du bord ; {dep[3][0]} coins de la voiture vus sur {dep[3][1]} ; zoom {dep[4]}")
         print(f"{nom:<11} {deb:7.0f}-{fin:<7.0f} {m['pk']:6.0f} {m['cote']:<7} {m['dec']:4.1f} {m['h']:5.1f} "
               f"{v_av:4d}/{c_av:<4d} {m['v']:4d}/{m['c']:<4d} {m['v'] / len(pk_c):10.0%}")
 

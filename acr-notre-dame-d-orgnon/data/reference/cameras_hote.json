@@ -1,0 +1,301 @@
+{
+ "note": "Les 37 caméras de replay de Hafren South, le niveau hôte, telles que la construction du Grand Caunet les a relevées (rapport stage-build, retouche 0016). declencheur et place : part de la distance départ-arrivée (0 = départ, 1 = arrivée), car la construction les reporte à l'échelle de chaque spéciale. Sert à scripts/26_cameras_replay.py quand le rapport de construction de cette spéciale n'existe pas encore (dans le cloud).",
+ "cameras": [
+  {
+   "nom": "TvCamera",
+   "declencheur": -0.02435,
+   "place": -0.01685,
+   "ecart_axe_m": -4.32,
+   "hauteur_m": 2.49,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera1",
+   "declencheur": -0.00848,
+   "place": 0.00037,
+   "ecart_axe_m": 5.14,
+   "hauteur_m": 2.5,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera2",
+   "declencheur": 0.01838,
+   "place": 0.03176,
+   "ecart_axe_m": -4.7,
+   "hauteur_m": 2.49,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera3",
+   "declencheur": 0.04371,
+   "place": 0.04973,
+   "ecart_axe_m": 5.46,
+   "hauteur_m": 2.53,
+   "rampes_de_zoom": 3
+  },
+  {
+   "nom": "TvCamera4",
+   "declencheur": 0.06756,
+   "place": 0.07505,
+   "ecart_axe_m": 5.1,
+   "hauteur_m": 2.5,
+   "rampes_de_zoom": 0
+  },
+  {
+   "nom": "TvCamera5",
+   "declencheur": 0.08615,
+   "place": 0.10717,
+   "ecart_axe_m": -5.01,
+   "hauteur_m": 2.62,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera6",
+   "declencheur": 0.1192,
+   "place": 0.13586,
+   "ecart_axe_m": 4.62,
+   "hauteur_m": 4,
+   "rampes_de_zoom": 1
+  },
+  {
+   "nom": "TvCamera7",
+   "declencheur": 0.15476,
+   "place": 0.17887,
+   "ecart_axe_m": -4.75,
+   "hauteur_m": 2.46,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera8",
+   "declencheur": 0.18924,
+   "place": 0.20299,
+   "ecart_axe_m": -5.03,
+   "hauteur_m": 8.49,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera9",
+   "declencheur": 0.22045,
+   "place": 0.23409,
+   "ecart_axe_m": 4.11,
+   "hauteur_m": 2.49,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera10",
+   "declencheur": 0.24079,
+   "place": 0.26638,
+   "ecart_axe_m": 4.78,
+   "hauteur_m": 8.52,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera11",
+   "declencheur": 0.28696,
+   "place": 0.3065,
+   "ecart_axe_m": 7.42,
+   "hauteur_m": 8.5,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera12",
+   "declencheur": 0.32759,
+   "place": 0.34569,
+   "ecart_axe_m": 4.46,
+   "hauteur_m": 2.49,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera13",
+   "declencheur": 0.35948,
+   "place": 0.36272,
+   "ecart_axe_m": 5.03,
+   "hauteur_m": 2.5,
+   "rampes_de_zoom": 0
+  },
+  {
+   "nom": "TvCamera14",
+   "declencheur": 0.37942,
+   "place": 0.39014,
+   "ecart_axe_m": -4.29,
+   "hauteur_m": 2.52,
+   "rampes_de_zoom": 0
+  },
+  {
+   "nom": "TvCamera15",
+   "declencheur": 0.40285,
+   "place": 0.4136,
+   "ecart_axe_m": 4.67,
+   "hauteur_m": 3.97,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera16",
+   "declencheur": 0.42935,
+   "place": 0.44307,
+   "ecart_axe_m": 9.47,
+   "hauteur_m": 3.98,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera17",
+   "declencheur": 0.46495,
+   "place": 0.47592,
+   "ecart_axe_m": 4.83,
+   "hauteur_m": 2.45,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera18",
+   "declencheur": 0.49129,
+   "place": 0.49626,
+   "ecart_axe_m": -3.96,
+   "hauteur_m": 2.5,
+   "rampes_de_zoom": 1
+  },
+  {
+   "nom": "TvCamera19",
+   "declencheur": 0.51137,
+   "place": 0.52233,
+   "ecart_axe_m": 4.28,
+   "hauteur_m": 2.52,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera20",
+   "declencheur": 0.52904,
+   "place": 0.54319,
+   "ecart_axe_m": 11.67,
+   "hauteur_m": 8.47,
+   "rampes_de_zoom": 3
+  },
+  {
+   "nom": "TvCamera21",
+   "declencheur": 0.55328,
+   "place": 0.56483,
+   "ecart_axe_m": 4.8,
+   "hauteur_m": 8.53,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera22",
+   "declencheur": 0.57978,
+   "place": 0.59049,
+   "ecart_axe_m": 5.31,
+   "hauteur_m": 2.51,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera23",
+   "declencheur": 0.6071,
+   "place": 0.62318,
+   "ecart_axe_m": 4.09,
+   "hauteur_m": 6.99,
+   "rampes_de_zoom": 3
+  },
+  {
+   "nom": "TvCamera24",
+   "declencheur": 0.65078,
+   "place": 0.66464,
+   "ecart_axe_m": -6.23,
+   "hauteur_m": 4,
+   "rampes_de_zoom": 0
+  },
+  {
+   "nom": "TvCamera25",
+   "declencheur": 0.67057,
+   "place": 0.67178,
+   "ecart_axe_m": 4.7,
+   "hauteur_m": 2.49,
+   "rampes_de_zoom": 1
+  },
+  {
+   "nom": "TvCamera26",
+   "declencheur": 0.68538,
+   "place": 0.71931,
+   "ecart_axe_m": 4.32,
+   "hauteur_m": 2.46,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera27",
+   "declencheur": 0.73411,
+   "place": 0.7503,
+   "ecart_axe_m": 5.03,
+   "hauteur_m": 2.49,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera28",
+   "declencheur": 0.77486,
+   "place": 0.80437,
+   "ecart_axe_m": -4.31,
+   "hauteur_m": 8.47,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera29",
+   "declencheur": 0.83785,
+   "place": 0.85402,
+   "ecart_axe_m": 4.81,
+   "hauteur_m": 8.51,
+   "rampes_de_zoom": 3
+  },
+  {
+   "nom": "TvCamera30",
+   "declencheur": 0.87082,
+   "place": 0.8796,
+   "ecart_axe_m": 4.27,
+   "hauteur_m": 2.51,
+   "rampes_de_zoom": 0
+  },
+  {
+   "nom": "TvCamera31",
+   "declencheur": 0.89158,
+   "place": 0.90034,
+   "ecart_axe_m": -5.77,
+   "hauteur_m": 4.01,
+   "rampes_de_zoom": 0
+  },
+  {
+   "nom": "TvCamera32",
+   "declencheur": 0.91147,
+   "place": 0.92776,
+   "ecart_axe_m": 6.52,
+   "hauteur_m": 8.5,
+   "rampes_de_zoom": 1
+  },
+  {
+   "nom": "TvCamera33",
+   "declencheur": 0.94667,
+   "place": 0.96139,
+   "ecart_axe_m": -6.47,
+   "hauteur_m": 8.46,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera34",
+   "declencheur": 0.99889,
+   "place": 1.00917,
+   "ecart_axe_m": 5.59,
+   "hauteur_m": 6.97,
+   "rampes_de_zoom": 0
+  },
+  {
+   "nom": "TvCamera35",
+   "declencheur": 1.02093,
+   "place": 1.02824,
+   "ecart_axe_m": 5.18,
+   "hauteur_m": 2.49,
+   "rampes_de_zoom": 2
+  },
+  {
+   "nom": "TvCamera36",
+   "declencheur": 1.04329,
+   "place": 1.06099,
+   "ecart_axe_m": -5.41,
+   "hauteur_m": 2.49,
+   "rampes_de_zoom": 1
+  }
+ ]
+}
