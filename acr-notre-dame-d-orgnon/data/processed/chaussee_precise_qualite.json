@@ -1,0 +1,82 @@
+{
+  "longueur_depart_arrivee_m": 5858.8,
+  "longueur_officielle_m": 5879,
+  "largeur_m": {
+    "mediane": 4.56,
+    "p5": 3.92,
+    "p95": 5.75
+  },
+  "part_lineaire_par_source_pct": {
+    "lidar+ortho": 100.0,
+    "lidar": 0.0,
+    "ortho": 0.0,
+    "interpole": 0.0,
+    "manuel": 0.0,
+    "video": 0.0
+  },
+  "decalage_lateral_bdtopo_m": {
+    "mediane": 0.94,
+    "p95": 3.28,
+    "max": 9.38,
+    "pk_max": 524
+  },
+  "troncons_interpoles_sup_20m": {
+    "nombre": 0,
+    "troncons": []
+  },
+  "concordance_lidar_image": {
+    "part_des_bords_mesures_par_les_deux_pct": 21.6,
+    "ecart_median_m": 1.25,
+    "ecart_p90_m": 4.0
+  },
+  "devers_pct": {
+    "mediane_abs": 3.3,
+    "p95_abs": 6.8
+  },
+  "hors_es": {
+    "approche": {
+      "pk_debut_m": -120.0,
+      "pk_fin_m": -1.0,
+      "longueur_m": 120,
+      "part_interpolee_pct": 0.8,
+      "troncons_interpoles_sup_20m": []
+    },
+    "sortie": {
+      "pk_debut_m": 5859.0,
+      "pk_fin_m": 6157.0,
+      "longueur_m": 299,
+      "part_interpolee_pct": 0.3,
+      "troncons_interpoles_sup_20m": []
+    },
+    "note": "statistiques ci-dessus calculées sur la seule zone es ; approche = début de l'axe BD TOPO (contrôle horaire) -> départ, sortie = arrivée -> point stop + 60 m (point stop au PK 6158 du nouvel axe)"
+  },
+  "sources": {
+    "lidar+ortho": "les deux bords mesurés, LiDAR et image concordent (< 1 m)",
+    "lidar": "au moins un bord pris sur la seule rupture LiDAR (sous les arbres, à l'ombre)",
+    "ortho": "au moins un bord pris sur la seule image (pont, plate-forme sans rupture)",
+    "interpole": "au moins un bord interpolé sur plus de 3 m (pont sans image, débouché, surlargeur rejetée, aucune source fiable)",
+    "manuel": "bords numérisés à la main sur l'ortho (data/reference/chaussee_corrections.json)",
+    "video": "largeur imposée d'après le relevé des vidéos embarquées (liste « largeurs » de chaussee_corrections.json), raccords de 10 m compris"
+  },
+  "methode": "profils en travers tous les mètres (±15 m, pas 0,25 m) sur l'axe courant ; bord LiDAR = fin de la plate-forme lisse du MNT ; bord image = fin de l'asphalte visible (NDVI bas, luminosité de la route) hors arbres et ombre ; l'image fait foi quand elle mesure ; filtrage le long du parcours, interpolation, lissage (milieu σ 4 m, bords σ 2 m) ; 2 recentrages de l'axe",
+  "precision_indicative": "bords : ±0,5 m là où l'asphalte est visible ; 1 à 2 m possibles sous les arbres (plate-forme LiDAR incluant un accotement plat) ; axe : bien meilleur que la BD TOPO",
+  "corrections_manuelles": [],
+  "corrections_largeur_video": {
+    "entrees_appliquees": 0,
+    "stations_dans_les_entrees_par_confiance": {},
+    "stations_touchees_raccords_compris": 0,
+    "entrees": [],
+    "saut_max_aux_raccords_m": 0.0
+  },
+  "controles": {
+    "largeur_min_max_m": [
+      3.49,
+      7.77
+    ],
+    "quadrilateres_retournes": {
+      "nombre": 0,
+      "pk": []
+    },
+    "longueur_depart_arrivee_sur_axe_final_m": 5858.4
+  }
+}

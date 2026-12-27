@@ -55,6 +55,7 @@ from scipy.ndimage import (gaussian_filter1d, grey_closing, map_coordinates, med
 from scipy.signal import savgol_filter
 from shapely.geometry import LineString, Point, box
 
+import bords_mesures
 from acr_geo import FIG, OUT, RAW, ROOT, cumdist, resample, wgs, wms_tile, write_geojson
 
 LAYER_IRC = "ORTHOIMAGERY.ORTHOPHOTOS.IRC"   # ortho infrarouge couleur 20 cm (PIR, R, V)
@@ -390,6 +391,14 @@ def passe(R, xy, pk_ref):
     bridge, junc = zones_neutres(pk_ref)
     ort = bords_ortho(P, centre, bridge)
     edge, code = fusion(lid, ort, bridge, junc)
+    # Bords relevés au mètre (data/reference/bords_mesures.csv : LiDAR brut + photos 360°) : ils font foi partout où ils
+    # existent, ponts compris (parapets). La détection ci-dessus comptait les aires de gravier dans la route.
+    mes = bords_mesures.couper(xy, nr)
+    vu = np.isfinite(mes).all(axis=1)
+    if vu.any():
+        p = gaussian_filter1d(vu.astype(float), 2.0, mode="nearest") * vu              # raccord en douceur aux deux bouts
+        edge = np.where(vu[:, None], p[:, None] * np.nan_to_num(mes) + (1 - p[:, None]) * edge, edge)
+        code[vu] = 3
     return {"nr": nr, "P": P, "lid": lid, "ort": ort, "edge": edge, "code": code, "bridge": bridge}
 
 

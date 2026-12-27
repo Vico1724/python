@@ -23,12 +23,26 @@ python scripts/photos360.py telecharger               # 1 241 photos 360°, envi
 Vidéos : script NoTube du message du directeur, une à la fois, dans `/home/user/donnees/videos`.
 LiDAR brut : dix dalles citées dans le message du directeur, dans `/home/user/donnees/lidar`.
 
+Après le retour des photos et du LiDAR (dans l'ordre, une quinzaine de minutes) :
+```bash
+python scripts/lidar_brut.py extraire                                   # couloir du nuage brut
+python scripts/photos360.py sol; python scripts/outils/orientation_photos360.py bandes   # facultatif : l'orientation est déjà dans le dépôt
+python scripts/chaussee_photos.py bandes                                # vues de dessus de la route, 2 cm par pixel
+python scripts/bords_chaussee.py lidar && python scripts/bords_chaussee.py photos && python scripts/bords_chaussee.py fusion
+python scripts/planches_releve.py planches                              # 508 planches de lecture
+```
+
 ## Où on en est
 
 - [x] Étape 0 : projet créé, conforme ; reprise horaire créée (« Reprise Notre-Dame d'Orgnon »).
-- [x] Étapes 1 à 5 : points officiels, tracé (écart-type des PK 8,2 m), relief et photos aériennes.
-- [ ] Photos 360° et vidéos : téléchargement en cours.
+- [x] Étapes 1 à 6 : points officiels, tracé, relief et photos aériennes.
+- [x] Photos 360° (1 241), LiDAR brut (10 dalles), 5 vidéos : téléchargés et contrôlés, hors du dépôt.
+- [x] Photos 360° orientées au dixième de degré ; vues de dessus de toute la route.
+- [x] Étapes 07, 07b, 07c : bords mesurés, lissage accepté, altitudes à 0,8 cm du LiDAR.
+- [ ] Relevé des deux côtés de la route (508 planches, consigne `docs/releve/consigne_bords.md`), de la surface, des vidéos.
+- [ ] Chaîne 08 à 16 avec les remèdes, puis ponts, roche, végétation, sol, lointain, course, caméras, menu.
+- [ ] Boucle photo / rendu, bascule PC, rapport.
 
 ## Commande suivante
 
-Relevé des photos 360° (bords de chaussée, puis objets), voir `DECISIONS.md`.
+Relevé par agents : un fichier JSON par lot dans `/home/user/donnees/releves/`, contrôlé par `scripts/outils/verifier_releve.py`.

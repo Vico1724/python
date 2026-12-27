@@ -1,0 +1,176 @@
+{
+  "repere": {
+    "origine": {
+      "description": "axe de la chaussée au PK 0 (départ de l'ES)",
+      "lambert93_x_m": 919927.563,
+      "lambert93_y_m": 6256222.807,
+      "lon": 5.71263245,
+      "lat": 43.37113663,
+      "altitude_m": 301.772,
+      "systeme_altimetrique": "NGF-IGN69 (altitudes du MNT LiDAR HD)"
+    },
+    "unites": "mètres",
+    "axes": {
+      "X": "est",
+      "Y": "haut (altitude - altitude d'origine)",
+      "Z": "sud (-Z = nord)",
+      "repere": "direct (main droite), convention glTF 2.0 +Y vers le haut"
+    },
+    "passage_lambert93_vers_gltf": "X = x_L93 - x0 ; Y = z - z0 ; Z = -(y_L93 - y0)",
+    "passage_gltf_vers_lambert93": "x_L93 = X + x0 ; y_L93 = y0 - Z ; z = Y + z0",
+    "x0": 919927.563,
+    "y0": 6256222.807,
+    "z0": 301.772,
+    "nord": "nord Lambert-93 (convergence des méridiens d'environ -0,9° ici, non corrigée)"
+  },
+  "complet": {
+    "bandes_m": [
+      [
+        15,
+        1
+      ],
+      [
+        40,
+        2
+      ],
+      [
+        130.0,
+        4
+      ]
+    ],
+    "texture_px_par_dalle": 2048,
+    "terrain": {
+      "sommets": 316313,
+      "triangles": 618112,
+      "dalles": 21,
+      "sommets_de_bord": 12526,
+      "recalage_bords_mnt_m": {
+        "median_abs": 0.047,
+        "p95_abs": 0.214,
+        "max_abs": 3.8
+      }
+    },
+    "relecture": {
+      "route": {
+        "taille_mo": 0.91,
+        "maillages": 1,
+        "sommets": 18837,
+        "triangles": 25112,
+        "nan": false,
+        "bornes_min": [
+          -11.100000381469727,
+          -7.5,
+          -114.80000305175781
+        ],
+        "bornes_max": [
+          1908.0,
+          290.5,
+          3187.199951171875
+        ],
+        "triangles_normale_vers_le_haut_pct": 100.0
+      },
+      "terrain": {
+        "taille_mo": 34.68,
+        "maillages": 21,
+        "sommets": 318513,
+        "triangles": 618112,
+        "nan": false,
+        "bornes_min": [
+          -135.60000610351562,
+          -31.399999618530273,
+          -241.1999969482422
+        ],
+        "bornes_max": [
+          2032.4000244140625,
+          315.29998779296875,
+          3310.800048828125
+        ]
+      },
+      "ecart_bords_route_terrain_hors_ponts": {
+        "bords_testes": 12526,
+        "sommets_partages_pct": 99.904,
+        "ecart_vertical_max_m": 0.011,
+        "ecart_vertical_p99_m": 0.0
+      }
+    }
+  },
+  "apercu": {
+    "bandes_m": [
+      [
+        15,
+        2
+      ],
+      [
+        40,
+        4
+      ],
+      [
+        130.0,
+        8
+      ]
+    ],
+    "texture_px_par_dalle": 512,
+    "terrain": {
+      "sommets": 88563,
+      "triangles": 163634,
+      "dalles": 20,
+      "sommets_de_bord": 12526,
+      "recalage_bords_mnt_m": {
+        "median_abs": 0.047,
+        "p95_abs": 0.214,
+        "max_abs": 3.8
+      }
+    },
+    "relecture": {
+      "route": {
+        "taille_mo": 0.91,
+        "maillages": 1,
+        "sommets": 18837,
+        "triangles": 25112,
+        "nan": false,
+        "bornes_min": [
+          -11.100000381469727,
+          -7.5,
+          -114.80000305175781
+        ],
+        "bornes_max": [
+          1908.0,
+          290.5,
+          3187.199951171875
+        ],
+        "triangles_normale_vers_le_haut_pct": 100.0
+      },
+      "terrain": {
+        "taille_mo": 6.49,
+        "maillages": 20,
+        "sommets": 89768,
+        "triangles": 163634,
+        "nan": false,
+        "bornes_min": [
+          -135.60000610351562,
+          -31.399999618530273,
+          -241.1999969482422
+        ],
+        "bornes_max": [
+          2032.4000244140625,
+          315.29998779296875,
+          3310.800048828125
+        ]
+      },
+      "ecart_bords_route_terrain_hors_ponts": {
+        "bords_testes": 12526,
+        "sommets_partages_pct": 99.92,
+        "ecart_vertical_max_m": 0.005,
+        "ecart_vertical_p99_m": 0.0
+      }
+    }
+  },
+  "rendus_webgl": true,
+  "vues_rapprochees_pk": {
+    "pont": [
+      126,
+      131
+    ],
+    "virage": 5229
+  }
+}

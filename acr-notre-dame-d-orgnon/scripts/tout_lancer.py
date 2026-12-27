@@ -38,6 +38,7 @@ ETAPES = [
     (6, "06_figures.py", "cartes et graphiques de contrôle (fonds IGN téléchargés)", True),
     (7, "07_chaussee_precise.py", "axe précis et bords de chaussée, tous les mètres", False),
     (70, "07b_regulariser_chaussee.py", "régularisation de l'axe et des bords (bruit de mesure, coutures entre sources)", False),
+    (71, "07c_altitudes_lidar.py", "altitudes de la chaussée lues dans le LiDAR brut (hors dépôt ; sinon le fichier livré est gardé)", False),
     (8, "08_modele_3d.py", "modèle 3D : route et terrain texturé", False),
     (11, "11_route_ouvrages.py", "route texturée, marquage, tabliers et parapets", False),
     (12, "12_carrefours_annexes.py", "carrefours : voies fermées, îlot, balisage", False),
