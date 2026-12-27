@@ -40,14 +40,14 @@
     ],
     "texture_px_par_dalle": 2048,
     "terrain": {
-      "sommets": 316313,
-      "triangles": 618112,
+      "sommets": 316437,
+      "triangles": 617931,
       "dalles": 21,
-      "sommets_de_bord": 12526,
+      "sommets_de_bord": 12798,
       "recalage_bords_mnt_m": {
-        "median_abs": 0.047,
-        "p95_abs": 0.214,
-        "max_abs": 3.8
+        "median_abs": 0.048,
+        "p95_abs": 0.258,
+        "max_abs": 5.16
       }
     },
     "relecture": {
@@ -72,8 +72,8 @@
       "terrain": {
         "taille_mo": 34.68,
         "maillages": 21,
-        "sommets": 318513,
-        "triangles": 618112,
+        "sommets": 318453,
+        "triangles": 617931,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -87,9 +87,9 @@
         ]
       },
       "ecart_bords_route_terrain_hors_ponts": {
-        "bords_testes": 12526,
-        "sommets_partages_pct": 99.904,
-        "ecart_vertical_max_m": 0.011,
+        "bords_testes": 12558,
+        "sommets_partages_pct": 99.443,
+        "ecart_vertical_max_m": 8.777,
         "ecart_vertical_p99_m": 0.0
       }
     }
@@ -111,14 +111,14 @@
     ],
     "texture_px_par_dalle": 512,
     "terrain": {
-      "sommets": 88563,
-      "triangles": 163634,
+      "sommets": 88798,
+      "triangles": 163666,
       "dalles": 20,
-      "sommets_de_bord": 12526,
+      "sommets_de_bord": 12798,
       "recalage_bords_mnt_m": {
-        "median_abs": 0.047,
-        "p95_abs": 0.214,
-        "max_abs": 3.8
+        "median_abs": 0.048,
+        "p95_abs": 0.258,
+        "max_abs": 5.16
       }
     },
     "relecture": {
@@ -143,8 +143,8 @@
       "terrain": {
         "taille_mo": 6.49,
         "maillages": 20,
-        "sommets": 89768,
-        "triangles": 163634,
+        "sommets": 89814,
+        "triangles": 163666,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -158,9 +158,9 @@
         ]
       },
       "ecart_bords_route_terrain_hors_ponts": {
-        "bords_testes": 12526,
-        "sommets_partages_pct": 99.92,
-        "ecart_vertical_max_m": 0.005,
+        "bords_testes": 12558,
+        "sommets_partages_pct": 99.331,
+        "ecart_vertical_max_m": 8.865,
         "ecart_vertical_p99_m": 0.0
       }
     }
@@ -168,8 +168,8 @@
   "rendus_webgl": true,
   "vues_rapprochees_pk": {
     "pont": [
-      126,
-      131
+      103,
+      152
     ],
     "virage": 5229
   }

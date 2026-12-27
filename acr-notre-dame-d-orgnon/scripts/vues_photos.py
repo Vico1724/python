@@ -46,6 +46,15 @@ def camera(i, regard="avant", fov=90.0, largeur=1280, hauteur=720, elevation=-4.
             "elevation_deg": elevation, "fov_deg": fov, "largeur": largeur, "hauteur": hauteur}
 
 
+def viser(pk, t, z=0.4, recul=6.0, fov=45.0, largeur=960, hauteur=640):
+    """Caméra braquée sur un point (PK, écart à l'axe de relevé, hauteur au-dessus du sol), depuis la photo prise `recul` mètres avant."""
+    x, y = cp.sur_axe(np.array([float(pk)]), np.array([float(t)])); P = np.array([x[0], y[0], cp.altitude(np.array([float(pk)]), np.array([float(t)]), x, y)[0] + z])
+    i = pres(pk - recul); c = camera(i, "avant", fov, largeur, hauteur); d = P - np.array(c["position"])
+    c["cap_deg"] = round(float(np.degrees(np.arctan2(d[0], d[1]))) % 360, 3); c["elevation_deg"] = round(float(np.degrees(np.arctan2(d[2], np.hypot(d[0], d[1])))), 3)
+    c["regard"] = f"vers PK {pk} t {t:+.1f}"
+    return c
+
+
 def base(c):
     """Axes droite, avant, haut de la caméra, en Lambert."""
     a, e = np.radians(c["cap_deg"]), np.radians(c["elevation_deg"])
@@ -83,6 +92,17 @@ def pixels(c, P):
     d = np.atleast_2d(P) - np.array(c["position"]); dr, av, ha = base(c); f = c["largeur"] / 2 / np.tan(np.radians(c["fov_deg"]) / 2)
     z = d @ av; z = np.where(z > 0.05, z, np.nan)
     return c["largeur"] / 2 + f * (d @ dr) / z - 0.5, c["hauteur"] / 2 - f * (d @ ha) / z - 0.5, z
+
+
+def mosaique(cams, sortie, rang=3):
+    """Plusieurs vues quelconques (même taille) sur une planche légendée."""
+    L = []
+    for c in cams:
+        im = image(c); s = f"PK {c['pk']:.0f} {c['regard']}"
+        cv2.rectangle(im, (0, 0), (14 + 14 * len(s), 34), (0, 0, 0), -1); cv2.putText(im, s, (8, 25), 0, 0.75, (0, 255, 255), 2, cv2.LINE_AA); L.append(im)
+    while len(L) % rang:
+        L.append(np.zeros_like(L[0]))
+    cv2.imwrite(str(sortie), np.vstack([np.hstack(L[j:j + rang]) for j in range(0, len(L), rang)]), [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 
 def planche(pks, sortie, regard="avant", fov=90.0, rang=3, largeur=960, hauteur=600, elevation=-2.0):

@@ -1,24 +1,115 @@
 {
-  "note": "SQUELETTE créé par creer_speciale.py le 27/12/2026 pour Notre-Dame d'Orgnon : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Parapets des ouvrages de l'ES, lus par scripts/11_route_ouvrages.py. Chaque entrée est rattachée au tablier détecté sur l'axe précis (logique de 08_modele_3d.py) dont le centre est le plus proche de pk_centre_m (à 40 m près). Relevé sur la vidéo embarquée n° 2 (2025, ES 1, régularité) image par image ; temps vidéo t en secondes, PK estimé par PK ≈ (t - 11) / 323 x 6736 à ±150 m près, l'appariement vidéo / ouvrage se fait par l'ordre de passage et la forme du virage. Hauteurs et épaisseurs estimées à l'œil (référence : hauteur du capot ≈ 0,8 m, largeur d'une voie ≈ 3 m), incertitude ±0,15 m sur la hauteur, ±0,1 m sur l'épaisseur. Hauteur comptée depuis le bord de chaussée.",
-  "types": {
-    "pierre_des_blancs": "maçonnerie de moellons calcaires gris, dés (potelets) de béton peints en blanc tous les 3 à 4 m et chaperon blanc",
-    "pierre": "maçonnerie de moellons, chaperon de pierre ou de béton gris, sans dés blancs nets",
-    "beton": "béton lisse banché, couleur gris clair",
-    "aucun": "pas de parapet vu de ce côté (talus rocheux ou terrain au niveau de la chaussée)"
+ "note": "Parapets et murs le long de la route (27/12/2026). Les trois ponts sont modélisés pour de bon dans data/reference/ponts.json (scripts/ponts.py) : ici ne restent que leurs emprises (« rendu » : « pont »), pour que l'herbe, les arbres et la bande de sol du bord n'entrent pas dans les murs. Aucun mur de soutènement BD TOPO à moins de 40 m de la route (vérifié le 27/12/2026) : « murs_bdtopo_ignores » reste vide. Murets de pierres sèches et murs vus sur les photos : ajoutés par la fusion du relevé.",
+ "types": {
+  "pierre_des_blancs": "maçonnerie de moellons calcaires gris, dés (potelets) de béton peints en blanc tous les 3 à 4 m et chaperon blanc",
+  "pierre": "maçonnerie de moellons, chaperon de pierre ou de béton gris, sans dés blancs nets",
+  "beton": "béton lisse banché, couleur gris clair",
+  "aucun": "pas de parapet vu de ce côté (talus rocheux ou terrain au niveau de la chaussée)"
+ },
+ "valeurs_par_defaut": {
+  "pk_limite_D3D_D1_m": 3000,
+  "prolongement_par_defaut_m": 2.0,
+  "D480": {
+   "type": "beton",
+   "hauteur_m": 0.7,
+   "epaisseur_m": 0.3,
+   "statut": "supposé (repris du Grand Caunet)"
+  }
+ },
+ "ouvrages": [],
+ "vus_mais_non_modelises": [],
+ "note_releve_video": "Mise à jour du 11/11/2026 d'après le relevé vidéo systématique (data/reference/releve_video.json, docs/08_releve_video.md), où chaque objet est localisé à ±10 m environ (±20 m sur le premier kilomètre et demi). Les parapets qui ne sont pas portés par un tablier détecté, ou qui sont décalés de leur pont, sont décrits dans « parapets_hors_tablier » (bornes en PK de l'axe précis, PK 0 = ligne de départ).",
+ "parapets_hors_tablier": [
+  {
+   "pk_debut_m": 110.1,
+   "pk_fin_m": 140.3,
+   "gauche": {
+    "type": "pierre",
+    "rendu": "pont",
+    "hauteur_m": 0.5,
+    "epaisseur_m": 0.5,
+    "decalage_m": 0.0,
+    "statut": "mesuré (nuage brut et photos), pont Orgnon"
+   },
+   "droite": {
+    "type": "aucun"
+   }
   },
-  "valeurs_par_defaut": {
-    "pk_limite_D3D_D1_m": 3000,
-    "prolongement_par_defaut_m": 2.0,
-    "D480": {
-      "type": "beton",
-      "hauteur_m": 0.7,
-      "epaisseur_m": 0.3,
-      "statut": "supposé (repris du Grand Caunet)"
-    }
+  {
+   "pk_debut_m": 116.8,
+   "pk_fin_m": 144.2,
+   "droite": {
+    "type": "pierre",
+    "rendu": "pont",
+    "hauteur_m": 0.5,
+    "epaisseur_m": 0.5,
+    "decalage_m": 0.0,
+    "statut": "mesuré (nuage brut et photos), pont Orgnon"
+   },
+   "gauche": {
+    "type": "aucun"
+   }
   },
-  "ouvrages": [],
-  "vus_mais_non_modelises": [],
-  "note_releve_video": "Mise à jour du 11/11/2026 d'après le relevé vidéo systématique (data/reference/releve_video.json, docs/08_releve_video.md), où chaque objet est localisé à ±10 m environ (±20 m sur le premier kilomètre et demi). Les parapets qui ne sont pas portés par un tablier détecté, ou qui sont décalés de leur pont, sont décrits dans « parapets_hors_tablier » (bornes en PK de l'axe précis, PK 0 = ligne de départ).",
-  "parapets_hors_tablier": [],
-  "parapets_hors_tablier_avant_le_releve_de_reconnaissances": []
+  {
+   "pk_debut_m": 1902.7,
+   "pk_fin_m": 1919.8,
+   "gauche": {
+    "type": "pierre",
+    "rendu": "pont",
+    "hauteur_m": 0.5,
+    "epaisseur_m": 0.5,
+    "decalage_m": 0.0,
+    "statut": "mesuré (nuage brut et photos), pont Angèle"
+   },
+   "droite": {
+    "type": "aucun"
+   }
+  },
+  {
+   "pk_debut_m": 1904.8,
+   "pk_fin_m": 1920.4,
+   "droite": {
+    "type": "pierre",
+    "rendu": "pont",
+    "hauteur_m": 0.5,
+    "epaisseur_m": 0.5,
+    "decalage_m": 0.0,
+    "statut": "mesuré (nuage brut et photos), pont Angèle"
+   },
+   "gauche": {
+    "type": "aucun"
+   }
+  },
+  {
+   "pk_debut_m": 3143.2,
+   "pk_fin_m": 3150.0,
+   "gauche": {
+    "type": "beton",
+    "rendu": "pont",
+    "hauteur_m": 0.12,
+    "epaisseur_m": 0.26,
+    "decalage_m": 0.0,
+    "statut": "mesuré (nuage brut et photos), pont Peyruis"
+   },
+   "droite": {
+    "type": "aucun"
+   }
+  },
+  {
+   "pk_debut_m": 3141.4,
+   "pk_fin_m": 3149.5,
+   "droite": {
+    "type": "beton",
+    "rendu": "pont",
+    "hauteur_m": 0.12,
+    "epaisseur_m": 0.26,
+    "decalage_m": 0.0,
+    "statut": "mesuré (nuage brut et photos), pont Peyruis"
+   },
+   "gauche": {
+    "type": "aucun"
+   }
+  }
+ ],
+ "parapets_hors_tablier_avant_le_releve_de_reconnaissances": []
 }

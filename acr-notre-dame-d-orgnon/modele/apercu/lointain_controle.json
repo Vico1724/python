@@ -1,0 +1,167 @@
+{
+ "emprise_l93": {
+  "pres_5m": [
+   915300.0,
+   6248400.0,
+   926500.0,
+   6261000.0
+  ],
+  "loin_25m": [
+   889000.0,
+   6222500.0,
+   952500.0,
+   6287000.0
+  ]
+ },
+ "rayon_max_axe_m": 30000.0,
+ "horizon": {
+  "points_de_route": 62,
+  "directions": 180,
+  "part_horizon_au_dela_m": {
+   "3000": 0.0918,
+   "5000": 0.046,
+   "10000": 0.0203,
+   "20000": 0.0071,
+   "30000": 0.0003
+  },
+  "horizon_max_m": 36450.0,
+  "directions_ou_la_mer_est_visible": 0
+ },
+ "complet": {
+  "bandes_m": [
+   [
+    400,
+    5
+   ],
+   [
+    2000,
+    10
+   ],
+   [
+    4000,
+    20
+   ],
+   [
+    10000,
+    50
+   ],
+   [
+    20000,
+    100
+   ],
+   [
+    30000.0,
+    200
+   ]
+  ],
+  "sommets": 979833,
+  "triangles": 1957080,
+  "dalles": 275,
+  "bord": {
+   "boucles_de_bord": 8,
+   "sommets_bord_exterieur": 1934,
+   "aretes_de_bord_total": 14458
+  },
+  "aretes_de_bord_absentes_de_la_triangulation": 0,
+  "reprises_triangulation": 0,
+  "sommets_en_mer": 4124,
+  "textures": {
+   "px_min": 64,
+   "px_max": 2048,
+   "m_par_px_jusqu_a_1500m": 0.49,
+   "m_par_px_max": 11.33
+  },
+  "relecture": {
+   "taille_mo": 77.76,
+   "maillages": 275,
+   "nan": false,
+   "normales_vers_le_haut_pct": 100.0,
+   "uv_hors_0_1": 0,
+   "bornes_min": [
+    -29927.599609375,
+    -375.70001220703125,
+    -29977.19921875
+   ],
+   "bornes_max": [
+    31872.400390625,
+    839.2000122070312,
+    33022.80078125
+   ],
+   "raccord_08": {
+    "sommets_du_bord": 1934,
+    "retrouves_a_1mm_pct": 100.0,
+    "ecart_max_m": 0.0
+   },
+   "sommets_dans_le_couloir": 0
+  }
+ },
+ "apercu": {
+  "bandes_m": [
+   [
+    400,
+    16
+   ],
+   [
+    1200,
+    40
+   ],
+   [
+    4000,
+    80
+   ],
+   [
+    10000,
+    200
+   ],
+   [
+    20000,
+    400
+   ],
+   [
+    30000.0,
+    800
+   ]
+  ],
+  "sommets": 48309,
+  "triangles": 95531,
+  "dalles": 270,
+  "bord": {
+   "boucles_de_bord": 8,
+   "sommets_bord_exterieur": 962,
+   "aretes_de_bord_total": 13484
+  },
+  "aretes_de_bord_absentes_de_la_triangulation": 0,
+  "reprises_triangulation": 0,
+  "sommets_en_mer": 256,
+  "textures": {
+   "px_min": 64,
+   "px_max": 256,
+   "m_par_px_jusqu_a_1500m": 3.14,
+   "m_par_px_max": 112.53
+  },
+  "relecture": {
+   "taille_mo": 3.63,
+   "maillages": 270,
+   "nan": false,
+   "normales_vers_le_haut_pct": 100.0,
+   "uv_hors_0_1": 0,
+   "bornes_min": [
+    -29527.599609375,
+    -370.1000061035156,
+    -29377.19921875
+   ],
+   "bornes_max": [
+    31272.400390625,
+    824.2000122070312,
+    33022.80078125
+   ],
+   "raccord_08": {
+    "sommets_du_bord": 962,
+    "retrouves_a_1mm_pct": 100.0,
+    "ecart_max_m": 0.0
+   },
+   "sommets_dans_le_couloir": 0
+  }
+ },
+ "duree_s": 569
+}

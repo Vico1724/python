@@ -132,6 +132,10 @@ def ecrire(L, za, zg, zd, lg, ld):
     for i, r in enumerate(L):
         r["z_axe"], r["z_gauche"], r["z_droite"] = (round(float(v), 3) for v in (za[i], zg[i], zd[i]))
         r["devers_pct"] = round(float(-(zd[i] - zg[i]) / (lg[i] + ld[i]) * 100), 1)                  # > 0 : bord droit plus bas
+    import ponts                                                    # bords collés aux murs des ponts (data/reference/ponts.json)
+    n = ponts.coller_bords(L)
+    if n:
+        print(f"bords collés aux murs des ponts : {n} rangs")
     with open(F, "w", newline="", encoding="utf-8") as f:
         h = csv.DictWriter(f, fieldnames=list(L[0])); h.writeheader(); h.writerows(L)
     print("écrit : data/processed/chaussee_precise.csv")

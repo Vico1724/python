@@ -1,0 +1,3019 @@
+[
+ {
+  "photo": "aa2912ff",
+  "pk": 1268,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 1.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 55,
+    "h": 9,
+    "esp": {
+     "chene_vert": 50,
+     "chene_blanc": 40,
+     "pin_alep": 10
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "gravier_clair",
+   "sol2": null,
+   "larg": 1.5,
+   "apres": "talus_terre",
+   "roche": 5,
+   "hroche": 0.5,
+   "buis": {
+    "dens": 30,
+    "h": 1.0,
+    "esp": [
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 35,
+    "h": 7,
+    "esp": {
+     "chene_blanc": 60,
+     "chene_vert": 40
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1462,
+     645
+    ],
+    "haut": [
+     1290,
+     180
+    ],
+    "pk": 1274,
+    "dist": 3,
+    "desc": "gros chêne au tronc gris-brun penché, courbé à la base, sur le talus herbeux (pied caché dans l'herbe)",
+    "conf": "faible",
+    "diam": 0.5,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "chemin",
+    "pied": [
+     500,
+     1500
+    ],
+    "haut": [
+     100,
+     1275
+    ],
+    "pk": 1270,
+    "dist": 1.0,
+    "desc": "sentier de terre étroit (0,5 m) qui monte en biais sur le talus vers l'avant",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     62,
+     1350
+    ],
+    "haut": [
+     95,
+     1090
+    ],
+    "pk": 1275,
+    "dist": 2.5,
+    "desc": "petit arbre au tronc blanchâtre et branches claires, près du haut du sentier",
+    "conf": "moyenne",
+    "diam": 0.15,
+    "esp": "autre:feuillu à tronc pâle"
+   }
+  ]
+ },
+ {
+  "photo": "0262cc9b",
+  "pk": 1283,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": "herbe_seche",
+   "larg": 1.2,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 60,
+    "h": 1.8,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 60,
+     "chene_vert": 40
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "terre_brune",
+   "sol2": "feuilles_mortes",
+   "larg": 0.3,
+   "apres": "talus_terre",
+   "roche": 10,
+   "hroche": 4,
+   "buis": {
+    "dens": 30,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 35,
+    "h": 7,
+    "esp": {
+     "chene_blanc": 60,
+     "chene_vert": 30,
+     "pin_alep": 10
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     762,
+     715
+    ],
+    "haut": [
+     800,
+     330
+    ],
+    "pk": 1282,
+    "dist": 11,
+    "desc": "gros chêne sombre au tronc penché et fourchu, pied sous la crête",
+    "conf": "faible",
+    "diam": 0.4,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     692,
+     712
+    ],
+    "haut": [
+     645,
+     400
+    ],
+    "pk": 1281,
+    "dist": 11,
+    "desc": "chêne au tronc sombre tortueux",
+    "conf": "faible",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "5f7f5476",
+  "pk": 1298,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 0.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 1.8,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 65,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 70,
+     "chene_vert": 30
+    }
+   },
+   "surplomb": true
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.8,
+   "apres": "talus_terre",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 25,
+    "h": 1.0,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     570,
+     720
+    ],
+    "haut": [
+     540,
+     40
+    ],
+    "pk": 1297,
+    "dist": 5,
+    "desc": "très gros chêne au tronc rugueux, légèrement penché, pied caché par les buissons",
+    "conf": "moyenne",
+    "diam": 0.5,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     805,
+     790
+    ],
+    "haut": [
+     730,
+     180
+    ],
+    "pk": 1298,
+    "dist": 3.5,
+    "desc": "chêne à deux troncs sombres jumeaux",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     303,
+     1280
+    ],
+    "haut": [
+     290,
+     890
+    ],
+    "pk": 1304,
+    "dist": 5.5,
+    "desc": "tronc gris droit et haut avec lichen, au-dessus du talus",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "db3ed19f",
+  "pk": 1313,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": "herbe_seche",
+   "larg": 0.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 45,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 55,
+     "chene_vert": 30,
+     "pin_alep": 15
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "terre_brune",
+   "larg": 0.5,
+   "apres": "talus_terre",
+   "roche": 15,
+   "hroche": 2,
+   "buis": {
+    "dens": 20,
+    "h": 0.8,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 8,
+    "esp": {
+     "chene_blanc": 85,
+     "chene_vert": 15
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     742,
+     755
+    ],
+    "haut": [
+     800,
+     100
+    ],
+    "pk": 1313,
+    "dist": 4,
+    "desc": "gros chêne au tronc noueux, fourche à mi-hauteur",
+    "conf": "elevee",
+    "diam": 0.45,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     592,
+     715
+    ],
+    "haut": [
+     420,
+     90
+    ],
+    "pk": 1312,
+    "dist": 5,
+    "desc": "chêne penché aux branches en partie mortes",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "autre",
+    "pied": [
+     445,
+     830
+    ],
+    "haut": [
+     470,
+     790
+    ],
+    "pk": 1311,
+    "dist": 2,
+    "desc": "carton abandonné sur le bas-côté",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "rocher",
+    "pied": [
+     1025,
+     1350
+    ],
+    "haut": [
+     1030,
+     1312
+    ],
+    "pk": 1310,
+    "dist": 2,
+    "desc": "bloc de calcaire clair affleurant dans le talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     1097,
+     1262
+    ],
+    "haut": [
+     1100,
+     960
+    ],
+    "pk": 1309,
+    "dist": 4,
+    "desc": "chêne à tronc sombre droit en haut du talus",
+    "conf": "moyenne",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     1015,
+     1215
+    ],
+    "haut": [
+     1025,
+     1000
+    ],
+    "pk": 1310,
+    "dist": 5.5,
+    "desc": "chêne à tronc sombre en haut du talus",
+    "conf": "moyenne",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     585,
+     1195
+    ],
+    "haut": [
+     570,
+     900
+    ],
+    "pk": 1314,
+    "dist": 6,
+    "desc": "chêne à tronc droit dans le sous-bois",
+    "conf": "faible",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     302,
+     1240
+    ],
+    "haut": [
+     295,
+     1000
+    ],
+    "pk": 1318,
+    "dist": 5.5,
+    "desc": "chêne tortueux en haut du talus",
+    "conf": "faible",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "e7a733d0",
+  "pk": 1328,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 0.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 55,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 65,
+     "chene_vert": 30,
+     "pin_alep": 5
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "terre_brune",
+   "larg": 0.6,
+   "apres": "talus_terre",
+   "roche": 15,
+   "hroche": 2,
+   "buis": {
+    "dens": 35,
+    "h": 1.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "buis"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 85,
+     "chene_vert": 15
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1092,
+     760
+    ],
+    "haut": [
+     1105,
+     120
+    ],
+    "pk": 1330,
+    "dist": 4,
+    "desc": "grand chêne au tronc gris, houppier large, pied caché par la végétation",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     625,
+     1355
+    ],
+    "haut": [
+     620,
+     890
+    ],
+    "pk": 1329,
+    "dist": 3,
+    "desc": "chêne à tronc sombre droit dans le talus",
+    "conf": "elevee",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     1180,
+     1250
+    ],
+    "haut": [
+     1215,
+     900
+    ],
+    "pk": 1323,
+    "dist": 5,
+    "desc": "chêne à tronc sombre fourchu en haut du talus",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "rocher",
+    "pied": [
+     995,
+     1375
+    ],
+    "haut": [
+     990,
+     1340
+    ],
+    "pk": 1326,
+    "dist": 2,
+    "desc": "affleurement de calcaire clair dans le talus",
+    "conf": "faible"
+   }
+  ]
+ },
+ {
+  "photo": "8116061d",
+  "pk": 1343,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 2.0,
+   "apres": "plat",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 45,
+    "h": 1.5,
+    "esp": [
+     "chene_blanc",
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 45,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 75,
+     "chene_vert": 20,
+     "pin_alep": 5
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 0.8,
+   "apres": "talus_terre",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 35,
+    "h": 1.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     965,
+     632
+    ],
+    "haut": [
+     985,
+     170
+    ],
+    "pk": 1345,
+    "dist": 7,
+    "desc": "chêne élancé au tronc droit, seul devant la haie",
+    "conf": "moyenne",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     757,
+     1388
+    ],
+    "haut": [
+     770,
+     940
+    ],
+    "pk": 1343,
+    "dist": 3.5,
+    "desc": "gros chêne au tronc sombre avec lichen, deux troncs serrés",
+    "conf": "elevee",
+    "diam": 0.4,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "b3fe86e9",
+  "pk": 1359,
+  "g": {
+   "sol": "gravier_clair",
+   "sol2": null,
+   "larg": 4.5,
+   "apres": "aire",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "buis"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 60,
+     "chene_vert": 40
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 1.0,
+   "apres": "talus_terre",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 60,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 55,
+    "h": 7,
+    "esp": {
+     "chene_vert": 65,
+     "chene_blanc": 35
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1185,
+     658
+    ],
+    "haut": [
+     1195,
+     110
+    ],
+    "pk": 1360,
+    "dist": 6,
+    "desc": "très gros chêne au tronc gris clair droit, au fond de l'aire de gravier",
+    "conf": "elevee",
+    "diam": 0.65,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     502,
+     622
+    ],
+    "haut": [
+     540,
+     250
+    ],
+    "pk": 1356,
+    "dist": 5,
+    "desc": "chêne vert tortueux en lisière de l'aire",
+    "conf": "moyenne",
+    "diam": 0.25,
+    "esp": "chene_vert"
+   }
+  ]
+ },
+ {
+  "photo": "c943a4d2",
+  "pk": 1374,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 1.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 75,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 65,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 65,
+     "chene_vert": 30,
+     "pin_alep": 5
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "terre_brune",
+   "larg": 0.5,
+   "apres": "talus_roche",
+   "roche": 25,
+   "hroche": 2.5,
+   "buis": {
+    "dens": 45,
+    "h": 1.2,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 8,
+    "esp": {
+     "chene_vert": 80,
+     "chene_blanc": 20
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     540,
+     720
+    ],
+    "haut": [
+     690,
+     350
+    ],
+    "pk": 1372,
+    "dist": 6,
+    "desc": "tronc penché couvert de lierre",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     345,
+     650
+    ],
+    "haut": [
+     315,
+     250
+    ],
+    "pk": 1371,
+    "dist": 6,
+    "desc": "cépée de troncs gris minces",
+    "conf": "faible",
+    "diam": 0.2,
+    "esp": "autre:feuillu à tronc gris"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1070,
+     620
+    ],
+    "haut": [
+     1000,
+     440
+    ],
+    "pk": 1376,
+    "dist": 6,
+    "desc": "chêne mort en partie, branches grises nues très étalées",
+    "conf": "faible",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     652,
+     1285
+    ],
+    "haut": [
+     590,
+     1080
+    ],
+    "pk": 1376,
+    "dist": 5,
+    "desc": "chêne vert au tronc penché en haut du talus",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_vert"
+   }
+  ]
+ },
+ {
+  "photo": "5647f099",
+  "pk": 1389,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 85,
+    "h": 2.5,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "terre_brune",
+   "larg": 0.4,
+   "apres": "paroi",
+   "roche": 75,
+   "hroche": 4,
+   "buis": {
+    "dens": 20,
+    "h": 0.8,
+    "esp": [
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 7,
+    "esp": {
+     "chene_vert": 85,
+     "chene_blanc": 15
+    }
+   },
+   "surplomb": false
+  },
+  "objets": []
+ },
+ {
+  "photo": "57f6adcf",
+  "pk": 1404,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 0.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 90,
+    "h": 2.5,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 8,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "herbe_seche",
+   "larg": 0.5,
+   "apres": "talus_roche",
+   "roche": 20,
+   "hroche": 3,
+   "buis": {
+    "dens": 80,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "lierre",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 65,
+    "h": 8,
+    "esp": {
+     "chene_vert": 65,
+     "chene_blanc": 35
+    }
+   },
+   "surplomb": false
+  },
+  "objets": []
+ },
+ {
+  "photo": "b996e908",
+  "pk": 1420,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": "herbe_seche",
+   "larg": 0.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 75,
+    "h": 2.0,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 75,
+     "chene_vert": 25
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.6,
+   "apres": "talus_roche",
+   "roche": 15,
+   "hroche": 3,
+   "buis": {
+    "dens": 85,
+    "h": 2.5,
+    "esp": [
+     "chene_vert",
+     "lierre",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 80,
+    "h": 9,
+    "esp": {
+     "chene_vert": 60,
+     "chene_blanc": 40
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     325,
+     570
+    ],
+    "haut": [
+     310,
+     220
+    ],
+    "pk": 1416,
+    "dist": 8,
+    "desc": "gros chêne au tronc brun, houppier étalé, pied caché",
+    "conf": "faible",
+    "diam": 0.4,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1432,
+     612
+    ],
+    "haut": [
+     1360,
+     80
+    ],
+    "pk": 1426,
+    "dist": 2,
+    "desc": "chêne penché vers l'arrière, tronc couvert de lierre",
+    "conf": "faible",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     865,
+     1300
+    ],
+    "haut": [
+     830,
+     900
+    ],
+    "pk": 1420,
+    "dist": 4,
+    "desc": "tronc droit couvert de lierre, pied caché par les buissons",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_vert"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     945,
+     1290
+    ],
+    "haut": [
+     1000,
+     890
+    ],
+    "pk": 1419,
+    "dist": 4,
+    "desc": "tronc incliné couvert de lierre",
+    "conf": "moyenne",
+    "diam": 0.4,
+    "esp": "chene_vert"
+   }
+  ]
+ },
+ {
+  "photo": "192294d1",
+  "pk": 1436,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": "herbe_seche",
+   "larg": 1.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 85,
+    "h": 2.5,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 75,
+     "chene_vert": 25
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.3,
+   "apres": "talus_roche",
+   "roche": 15,
+   "hroche": 3,
+   "buis": {
+    "dens": 90,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "lierre"
+    ]
+   },
+   "arbres": {
+    "couvert": 85,
+    "h": 9,
+    "esp": {
+     "chene_vert": 70,
+     "chene_blanc": 30
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     815,
+     1185
+    ],
+    "haut": [
+     770,
+     885
+    ],
+    "pk": 1436,
+    "dist": 4,
+    "desc": "tronc clair avec lichen montant droit au-dessus des buissons",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     670,
+     1190
+    ],
+    "haut": [
+     180,
+     950
+    ],
+    "pk": 1438,
+    "dist": 4,
+    "desc": "chêne très penché, longue branche maîtresse avec lichen",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "f2f65d37",
+  "pk": 1450,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 1.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 60,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 85,
+    "h": 11,
+    "esp": {
+     "chene_blanc": 65,
+     "chene_vert": 35
+    }
+   },
+   "surplomb": true
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "terre_brune",
+   "larg": 0.5,
+   "apres": "talus_terre",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 1.8,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 75,
+     "chene_vert": 25
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     572,
+     765
+    ],
+    "haut": [
+     640,
+     40
+    ],
+    "pk": 1449,
+    "dist": 3.5,
+    "desc": "gros chêne sombre couvert de lierre, au bord de la descente",
+    "conf": "moyenne",
+    "diam": 0.5,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1105,
+     695
+    ],
+    "haut": [
+     1130,
+     120
+    ],
+    "pk": 1454,
+    "dist": 5,
+    "desc": "chêne à tronc sombre fourchu",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     990,
+     715
+    ],
+    "haut": [
+     950,
+     200
+    ],
+    "pk": 1453,
+    "dist": 5.5,
+    "desc": "chêne à tronc sombre incliné",
+    "conf": "faible",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "1c230ab1",
+  "pk": 1465,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 0.6,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 90,
+    "h": 2.5,
+    "esp": [
+     "chene_blanc",
+     "chene_vert",
+     "lierre"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 75,
+     "chene_vert": 25
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.5,
+   "apres": "talus_terre",
+   "roche": 10,
+   "hroche": 1.5,
+   "buis": {
+    "dens": 50,
+    "h": 1.0,
+    "esp": [
+     "chene_blanc",
+     "chene_vert",
+     "buis"
+    ]
+   },
+   "arbres": {
+    "couvert": 80,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 85,
+     "chene_vert": 15
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     695,
+     1235
+    ],
+    "haut": [
+     692,
+     885
+    ],
+    "pk": 1465,
+    "dist": 6,
+    "desc": "chêne à tronc droit sombre en haut du talus",
+    "conf": "moyenne",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     1115,
+     1285
+    ],
+    "haut": [
+     1065,
+     885
+    ],
+    "pk": 1462,
+    "dist": 4,
+    "desc": "chêne fourchu au tronc sombre moussu",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     130,
+     1245
+    ],
+    "haut": [
+     75,
+     900
+    ],
+    "pk": 1475,
+    "dist": 4,
+    "desc": "chêne à tronc penché avec lichen",
+    "conf": "faible",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "rocher",
+    "pied": [
+     265,
+     1465
+    ],
+    "haut": [
+     260,
+     1365
+    ],
+    "pk": 1468,
+    "dist": 1.5,
+    "desc": "bloc de calcaire moussu dans le bas du talus",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "7c3d3dae",
+  "pk": 1481,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 0.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 2.0,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 80,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 75,
+     "chene_vert": 25
+    }
+   },
+   "surplomb": true
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "gravier_clair",
+   "larg": 0.8,
+   "apres": "talus_terre",
+   "roche": 5,
+   "hroche": 1,
+   "buis": {
+    "dens": 35,
+    "h": 1.0,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1200,
+     708
+    ],
+    "haut": [
+     1150,
+     40
+    ],
+    "pk": 1483,
+    "dist": 4,
+    "desc": "très gros chêne au tronc couvert de lierre, grandes branches horizontales",
+    "conf": "elevee",
+    "diam": 0.55,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     398,
+     668
+    ],
+    "haut": [
+     360,
+     50
+    ],
+    "pk": 1477,
+    "dist": 5,
+    "desc": "grand chêne au tronc droit avec lichen",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     835,
+     1210
+    ],
+    "haut": [
+     850,
+     890
+    ],
+    "pk": 1480,
+    "dist": 6,
+    "desc": "chêne au tronc sombre fourchu en haut du talus",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "36f5f650",
+  "pk": 1496,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 1.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 80,
+    "h": 2.0,
+    "esp": [
+     "chene_blanc",
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "terre_brune",
+   "sol2": "gravier_clair",
+   "larg": 2.0,
+   "apres": "talus_terre",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 60,
+    "h": 1.8,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 65,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 70,
+     "chene_vert": 30
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "cloture",
+    "pied": [
+     855,
+     762
+    ],
+    "haut": [
+     855,
+     690
+    ],
+    "pk": 1497,
+    "dist": 2,
+    "desc": "quelques piquets de bois minces dans les herbes, fil non visible",
+    "conf": "faible"
+   },
+   {
+    "cote": "d",
+    "type": "chemin",
+    "pied": [
+     1310,
+     1525
+    ],
+    "haut": [
+     900,
+     1290
+    ],
+    "pk": 1492,
+    "dist": 0.5,
+    "desc": "piste de terre et gravier d'environ 3 m qui entre dans le bois, avec large entrée dégagée",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     380,
+     1325
+    ],
+    "haut": [
+     300,
+     890
+    ],
+    "pk": 1498,
+    "dist": 4,
+    "desc": "gros chêne au tronc gris couvert de lichen",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "4e79364d",
+  "pk": 1511,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "herbe_verte",
+   "larg": 1.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 80,
+    "h": 2.5,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 70,
+     "chene_vert": 30
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "terre_brune",
+   "larg": 0.5,
+   "apres": "talus_terre",
+   "roche": 10,
+   "hroche": 2,
+   "buis": {
+    "dens": 60,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "borne",
+    "pied": [
+     113,
+     626
+    ],
+    "haut": [
+     113,
+     568
+    ],
+    "pk": 1504,
+    "dist": 1.2,
+    "desc": "borne routière blanche à sommet arrondi, texte illisible",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     803,
+     1300
+    ],
+    "haut": [
+     770,
+     885
+    ],
+    "pk": 1511,
+    "dist": 4,
+    "desc": "chêne au tronc sombre fourchu en V",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     655,
+     1345
+    ],
+    "haut": [
+     615,
+     900
+    ],
+    "pk": 1512,
+    "dist": 3,
+    "desc": "tronc mince gris clair droit",
+    "conf": "moyenne",
+    "diam": 0.2,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     1125,
+     1320
+    ],
+    "haut": [
+     1165,
+     990
+    ],
+    "pk": 1508,
+    "dist": 4,
+    "desc": "chêne à tronc sombre sur le talus",
+    "conf": "faible",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "24d71779",
+  "pk": 1526,
+  "g": {
+   "sol": "gravier_clair",
+   "sol2": "terre_brune",
+   "larg": 4.0,
+   "apres": "aire",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 60,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 80,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 60,
+     "chene_vert": 40
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "feuilles_mortes",
+   "larg": 0.8,
+   "apres": "talus_roche",
+   "roche": 35,
+   "hroche": 3,
+   "buis": {
+    "dens": 60,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "lierre"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 65,
+     "chene_vert": 35
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1122,
+     610
+    ],
+    "haut": [
+     1130,
+     110
+    ],
+    "pk": 1529,
+    "dist": 7,
+    "desc": "gros chêne au tronc couvert de lierre au fond de l'aire",
+    "conf": "moyenne",
+    "diam": 0.45,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     435,
+     578
+    ],
+    "haut": [
+     445,
+     150
+    ],
+    "pk": 1518,
+    "dist": 11,
+    "desc": "chêne à tronc sombre droit",
+    "conf": "faible",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     715,
+     1220
+    ],
+    "haut": [
+     700,
+     950
+    ],
+    "pk": 1528,
+    "dist": 7,
+    "desc": "chêne à tronc sombre au-dessus de la roche",
+    "conf": "faible",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     980,
+     1150
+    ],
+    "haut": [
+     965,
+     890
+    ],
+    "pk": 1524,
+    "dist": 7,
+    "desc": "tronc couvert de lierre au-dessus de la roche",
+    "conf": "faible",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "90a56e67",
+  "pk": 1542,
+  "g": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 2.5,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 90,
+    "h": 2.8,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 45,
+    "h": 8,
+    "esp": {
+     "chene_blanc": 65,
+     "chene_vert": 35
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "talus_terre",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 60,
+    "h": 1.8,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "lierre"
+    ]
+   },
+   "arbres": {
+    "couvert": 80,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 70,
+     "chene_vert": 30
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     400,
+     1478
+    ],
+    "haut": [
+     395,
+     960
+    ],
+    "pk": 1546,
+    "dist": 2.5,
+    "desc": "tronc couvert de lierre, au bas du talus",
+    "conf": "elevee",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     825,
+     1262
+    ],
+    "haut": [
+     830,
+     930
+    ],
+    "pk": 1540,
+    "dist": 6,
+    "desc": "tronc couvert de lierre en haut du talus",
+    "conf": "moyenne",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "7e42c087",
+  "pk": 1557,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": "herbe_seche",
+   "larg": 0.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 90,
+    "h": 2.5,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 65,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 70,
+     "chene_vert": 30
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 1.0,
+   "apres": "talus_terre",
+   "roche": 10,
+   "hroche": 2.5,
+   "buis": {
+    "dens": 55,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "lierre"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "d",
+    "type": "rocher",
+    "pied": [
+     272,
+     1372
+    ],
+    "haut": [
+     268,
+     1288
+    ],
+    "pk": 1567,
+    "dist": 2,
+    "desc": "gros bloc de rocher gris arrondi affleurant dans le talus",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "f8c47770",
+  "pk": 1573,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": "herbe_seche",
+   "larg": 0.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 65,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 11,
+    "esp": {
+     "chene_blanc": 75,
+     "chene_vert": 25
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.6,
+   "apres": "talus_roche",
+   "roche": 25,
+   "hroche": 3,
+   "buis": {
+    "dens": 35,
+    "h": 0.8,
+    "esp": [
+     "chene_vert",
+     "lierre"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     325,
+     708
+    ],
+    "haut": [
+     290,
+     40
+    ],
+    "pk": 1571,
+    "dist": 3.5,
+    "desc": "grand chêne au tronc couvert de lierre, au bord du ravin",
+    "conf": "elevee",
+    "diam": 0.45,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     622,
+     595
+    ],
+    "haut": [
+     640,
+     60
+    ],
+    "pk": 1572,
+    "dist": 9,
+    "desc": "grand chêne au tronc droit avec lierre, dans la pente",
+    "conf": "moyenne",
+    "diam": 0.4,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     1055,
+     1308
+    ],
+    "haut": [
+     1110,
+     890
+    ],
+    "pk": 1569,
+    "dist": 4,
+    "desc": "tronc sombre droit, légèrement penché, dans le talus",
+    "conf": "moyenne",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     948,
+     1198
+    ],
+    "haut": [
+     760,
+     890
+    ],
+    "pk": 1571,
+    "dist": 5.5,
+    "desc": "gros chêne aux longues branches penchées vers la route",
+    "conf": "faible",
+    "diam": 0.45,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     492,
+     1162
+    ],
+    "haut": [
+     450,
+     890
+    ],
+    "pk": 1578,
+    "dist": 6,
+    "desc": "chêne au tronc avec lierre en haut du talus",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "3f7db7df",
+  "pk": 1591,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.6,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 60,
+    "h": 2.0,
+    "esp": [
+     "chene_blanc",
+     "chene_vert",
+     "lierre"
+    ]
+   },
+   "arbres": {
+    "couvert": 90,
+    "h": 11,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": true
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "roche",
+   "larg": 0.5,
+   "apres": "talus_roche",
+   "roche": 40,
+   "hroche": 3.5,
+   "buis": {
+    "dens": 35,
+    "h": 1.0,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "lierre"
+    ]
+   },
+   "arbres": {
+    "couvert": 80,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 70,
+     "chene_vert": 30
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     310,
+     770
+    ],
+    "haut": [
+     255,
+     60
+    ],
+    "pk": 1588,
+    "dist": 5,
+    "desc": "chêne à deux troncs couverts de lierre",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     910,
+     720
+    ],
+    "haut": [
+     850,
+     50
+    ],
+    "pk": 1592,
+    "dist": 6,
+    "desc": "gros chêne au tronc rugueux avec lierre",
+    "conf": "moyenne",
+    "diam": 0.45,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1160,
+     720
+    ],
+    "haut": [
+     1090,
+     150
+    ],
+    "pk": 1594,
+    "dist": 4,
+    "desc": "chêne à tronc sombre penché avec lierre",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "1fb19e80",
+  "pk": 1605,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.3,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 2.0,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 90,
+    "h": 11,
+    "esp": {
+     "chene_blanc": 75,
+     "chene_vert": 25
+    }
+   },
+   "surplomb": true
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "terre_brune",
+   "larg": 0.6,
+   "apres": "talus_roche",
+   "roche": 30,
+   "hroche": 3.5,
+   "buis": {
+    "dens": 60,
+    "h": 1.0,
+    "esp": [
+     "chene_vert",
+     "lierre",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 85,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 70,
+     "chene_vert": 30
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     735,
+     700
+    ],
+    "haut": [
+     690,
+     200
+    ],
+    "pk": 1605,
+    "dist": 6,
+    "desc": "grand chêne sombre très ramifié dans la pente",
+    "conf": "elevee",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     208,
+     1280
+    ],
+    "haut": [
+     120,
+     890
+    ],
+    "pk": 1609,
+    "dist": 4,
+    "desc": "chêne penché au tronc couvert de lierre",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "4a525aac",
+  "pk": 1620,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.3,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 2.0,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 90,
+    "h": 11,
+    "esp": {
+     "chene_blanc": 75,
+     "chene_vert": 25
+    }
+   },
+   "surplomb": true
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "terre_brune",
+   "larg": 0.6,
+   "apres": "talus_roche",
+   "roche": 20,
+   "hroche": 3,
+   "buis": {
+    "dens": 85,
+    "h": 1.2,
+    "esp": [
+     "lierre",
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 65,
+     "chene_vert": 35
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     940,
+     745
+    ],
+    "haut": [
+     970,
+     100
+    ],
+    "pk": 1621,
+    "dist": 5,
+    "desc": "gros chêne à plusieurs troncs sombres penchés dans la pente",
+    "conf": "moyenne",
+    "diam": 0.45,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "a45601a6",
+  "pk": 1635,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": "herbe_seche",
+   "larg": 0.4,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 2.0,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 85,
+    "h": 11,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": true
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": "terre_brune",
+   "larg": 0.6,
+   "apres": "talus_terre",
+   "roche": 10,
+   "hroche": 2,
+   "buis": {
+    "dens": 65,
+    "h": 1.2,
+    "esp": [
+     "chene_vert",
+     "lierre",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 85,
+    "h": 9,
+    "esp": {
+     "chene_vert": 55,
+     "chene_blanc": 45
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     425,
+     590
+    ],
+    "haut": [
+     120,
+     35
+    ],
+    "pk": 1627,
+    "dist": 10,
+    "desc": "tronc très penché couvert de lierre",
+    "conf": "faible",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     708,
+     722
+    ],
+    "haut": [
+     550,
+     30
+    ],
+    "pk": 1636,
+    "dist": 4,
+    "desc": "chêne sombre tortueux et fourchu dans la pente",
+    "conf": "elevee",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1145,
+     728
+    ],
+    "haut": [
+     1190,
+     35
+    ],
+    "pk": 1637,
+    "dist": 4,
+    "desc": "tronc mince gris droit et très haut",
+    "conf": "moyenne",
+    "diam": 0.2,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "717b1ec7",
+  "pk": 1650,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": "herbe_verte",
+   "larg": 0.3,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 95,
+    "h": 2.0,
+    "esp": [
+     "chene_blanc",
+     "lierre",
+     "ronces"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.6,
+   "apres": "talus_terre",
+   "roche": 10,
+   "hroche": 2,
+   "buis": {
+    "dens": 80,
+    "h": 1.8,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 80,
+    "h": 9,
+    "esp": {
+     "chene_blanc": 60,
+     "chene_vert": 40
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     200,
+     680
+    ],
+    "haut": [
+     240,
+     45
+    ],
+    "pk": 1646,
+    "dist": 3.5,
+    "desc": "gros chêne au tronc couvert de lierre",
+    "conf": "moyenne",
+    "diam": 0.5,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "c224bcf0",
+  "pk": 1665,
+  "g": {
+   "sol": "herbe_verte",
+   "sol2": "feuilles_mortes",
+   "larg": 0.3,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 95,
+    "h": 1.5,
+    "esp": [
+     "ronces",
+     "chene_blanc",
+     "lierre"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.6,
+   "apres": "talus_terre",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 1.2,
+    "esp": [
+     "lierre",
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 90,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     725,
+     1400
+    ],
+    "haut": [
+     575,
+     890
+    ],
+    "pk": 1665,
+    "dist": 3.5,
+    "desc": "tronc penché couvert de lierre dans le talus",
+    "conf": "elevee",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     165,
+     1295
+    ],
+    "haut": [
+     95,
+     900
+    ],
+    "pk": 1676,
+    "dist": 4,
+    "desc": "tronc couvert de lierre",
+    "conf": "faible",
+    "diam": 0.25,
+    "esp": "chene_blanc"
+   }
+  ]
+ },
+ {
+  "photo": "2ef01223",
+  "pk": 1680,
+  "g": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.6,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 45,
+    "h": 1.8,
+    "esp": [
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 90,
+    "h": 11,
+    "esp": {
+     "chene_blanc": 85,
+     "chene_vert": 15
+    }
+   },
+   "surplomb": true
+  },
+  "d": {
+   "sol": "feuilles_mortes",
+   "sol2": null,
+   "larg": 0.8,
+   "apres": "talus_terre",
+   "roche": 5,
+   "hroche": 1,
+   "buis": {
+    "dens": 55,
+    "h": 0.8,
+    "esp": [
+     "lierre",
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 85,
+    "h": 10,
+    "esp": {
+     "chene_blanc": 80,
+     "chene_vert": 20
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     688,
+     788
+    ],
+    "haut": [
+     720,
+     200
+    ],
+    "pk": 1680,
+    "dist": 3.5,
+    "desc": "gros chêne fourchu à plusieurs troncs, au bord de la pente",
+    "conf": "elevee",
+    "diam": 0.45,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     632,
+     765
+    ],
+    "haut": [
+     380,
+     470
+    ],
+    "pk": 1679,
+    "dist": 4,
+    "desc": "tronc très penché couvert de lierre et de mousse",
+    "conf": "moyenne",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "pied": [
+     1420,
+     610
+    ],
+    "haut": [
+     1400,
+     80
+    ],
+    "pk": 1690,
+    "dist": 2.5,
+    "desc": "grand tronc droit couvert de lierre près du bord",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     612,
+     1468
+    ],
+    "haut": [
+     630,
+     895
+    ],
+    "pk": 1680,
+    "dist": 2,
+    "desc": "tronc droit couvert de lierre au pied du talus",
+    "conf": "elevee",
+    "diam": 0.3,
+    "esp": "chene_blanc"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "pied": [
+     1405,
+     1335
+    ],
+    "haut": [
+     1500,
+     950
+    ],
+    "pk": 1673,
+    "dist": 4,
+    "desc": "chêne sombre penché et fourchu",
+    "conf": "moyenne",
+    "diam": 0.35,
+    "esp": "chene_blanc"
+   }
+  ]
+ }
+]

@@ -1,5 +1,5 @@
 {
- "source": "chaussee_precise.csv",
+ "source": "chaussee_precise_brut.csv",
  "points": 6279,
  "tolerances_m": {
   "lidar+ortho": 0.2,

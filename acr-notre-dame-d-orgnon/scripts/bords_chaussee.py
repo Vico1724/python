@@ -23,6 +23,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import chaussee_photos as cp  # noqa: E402
 import lidar_brut as lb  # noqa: E402
+import ponts  # noqa: E402
 from acr_geo import OUT, REF  # noqa: E402
 
 DS, DT, DEMI = 0.5, 0.05, 7.0
@@ -266,12 +267,8 @@ def ecrire():
     s = np.arange(np.ceil(S[0]), S[-1]); V = np.column_stack([np.interp(s, S, E[:, c]) for c in (0, 1)])       # bord visible
     B = V + np.array([-RECOUVERT, RECOUVERT])
     manque = np.clip(LARGEUR_MIN - (B[:, 1] - B[:, 0]), 0, None); B += np.column_stack([-manque / 2, manque / 2])
-    ponts = json.loads((REF / "ponts_lidar.json").read_text(encoding="utf-8"))["ponts"]; sur = np.zeros(len(s), bool)
-    for r in ponts.values():
-        K = np.array(r["pk"], float); p = np.clip(np.minimum(s - K[0], K[-1] - s) / 3.0, 0, 1); sur |= p >= 1      # raccord sur 3 m
-        for c, (n, sg) in enumerate((("gauche", -1), ("droite", 1))):
-            B[:, c] = (1 - p) * B[:, c] + p * sg * (np.interp(s, K, r[n]["interieur_m"]) - 0.04)
     B[:, 0] = np.minimum(B[:, 0], V[:, 0]); B[:, 1] = np.maximum(B[:, 1], V[:, 1])
+    B, sur = ponts.caler_bords(s.astype(float), B)                                   # contre les murs des ponts (ponts.json)
     G, D = np.column_stack(cp.sur_axe(s, B[:, 0])), np.column_stack(cp.sur_axe(s, B[:, 1]))
     with open(REF / "bords_mesures.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["pk_releve_m", "x_gauche", "y_gauche", "x_droite", "y_droite", "recouvert_gauche_m", "recouvert_droite_m", "pont"])

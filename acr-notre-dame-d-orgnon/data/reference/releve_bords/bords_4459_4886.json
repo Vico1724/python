@@ -1,0 +1,4708 @@
+[
+ {
+  "photo": "d503dee9",
+  "pk": 4459.0,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 0.8,
+   "apres": "talus_terre",
+   "roche": 25,
+   "hroche": 1.8,
+   "buis": {
+    "dens": 30,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "herbe_haute",
+     "pin_alep"
+    ]
+   },
+   "arbres": {
+    "couvert": 35,
+    "h": 12,
+    "esp": {
+     "pin_alep": 80,
+     "chene_vert": 15,
+     "chene_blanc": 5
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 1.5,
+   "apres": "descente",
+   "roche": 5,
+   "hroche": 1,
+   "buis": {
+    "dens": 35,
+    "h": 1.5,
+    "esp": [
+     "romarin",
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 30,
+    "h": 8,
+    "esp": {
+     "pin_alep": 75,
+     "chene_blanc": 25
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1030,
+     492
+    ],
+    "haut": [
+     1035,
+     60
+    ],
+    "pk": 4461.5,
+    "dist": 5.5,
+    "diam": 0.55,
+    "desc": "très gros pin en haut du talus, longues racines à nu qui courent sur la coupe de marne grise",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     662,
+     1520
+    ],
+    "haut": [
+     700,
+     1040
+    ],
+    "pk": 4460.5,
+    "dist": 7,
+    "diam": 0.25,
+    "desc": "jeune pin vert clair très fourni, juste sous la route",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     548,
+     1515
+    ],
+    "haut": [
+     560,
+     1120
+    ],
+    "pk": 4464,
+    "dist": 9,
+    "diam": 0.2,
+    "desc": "second jeune pin vert clair dans le creux",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "chene_blanc",
+    "pied": [
+     1125,
+     1525
+    ],
+    "haut": [
+     1060,
+     1150
+    ],
+    "pk": 4453.5,
+    "dist": 5.5,
+    "diam": 0.2,
+    "desc": "chêne blanc à feuillage clairsemé, en contrebas",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "56a2897e",
+  "pk": 4474.0,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "talus_terre",
+   "roche": 30,
+   "hroche": 2.5,
+   "buis": {
+    "dens": 25,
+    "h": 1.2,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 35,
+    "h": 10,
+    "esp": {
+     "pin_alep": 75,
+     "chene_blanc": 15,
+     "chene_vert": 10
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 1.5,
+   "apres": "descente",
+   "roche": 10,
+   "hroche": 1,
+   "buis": {
+    "dens": 35,
+    "h": 1.5,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 30,
+    "h": 9,
+    "esp": {
+     "pin_alep": 75,
+     "chene_blanc": 15,
+     "chene_vert": 10
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     540,
+     446
+    ],
+    "haut": [
+     450,
+     110
+    ],
+    "pk": 4471,
+    "dist": 10,
+    "diam": 0.45,
+    "desc": "grand pin penché au-dessus du talus, tronc incliné et houppier en parasol",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "chene_blanc",
+    "pied": [
+     1442,
+     515
+    ],
+    "haut": [
+     1430,
+     230
+    ],
+    "pk": 4480,
+    "dist": 2.5,
+    "diam": 0.25,
+    "desc": "chêne à plusieurs troncs minces au bord de la route, au pied du talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     405,
+     1392
+    ],
+    "haut": [
+     400,
+     1065
+    ],
+    "pk": 4488.5,
+    "dist": 10,
+    "diam": 0.25,
+    "desc": "pin à tronc fin en contrebas",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "45477073",
+  "pk": 4489.0,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "talus_roche",
+   "roche": 35,
+   "hroche": 3.5,
+   "buis": {
+    "dens": 45,
+    "h": 1.8,
+    "esp": [
+     "genevrier",
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 12,
+    "esp": {
+     "pin_alep": 80,
+     "chene_blanc": 15,
+     "chene_vert": 5
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "gravier_clair",
+   "sol2": "aiguilles",
+   "larg": 2.0,
+   "apres": "descente",
+   "roche": 5,
+   "hroche": 0.5,
+   "buis": {
+    "dens": 10,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 30,
+    "h": 11,
+    "esp": {
+     "pin_alep": 85,
+     "chene_blanc": 15
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     966,
+     505
+    ],
+    "haut": [
+     945,
+     30
+    ],
+    "pk": 4487.5,
+    "dist": 5.5,
+    "diam": 0.3,
+    "desc": "grand pin droit planté au milieu du talus pierreux",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "autre",
+    "pied": [
+     830,
+     520
+    ],
+    "haut": [
+     830,
+     190
+    ],
+    "pk": 4486.5,
+    "dist": 5,
+    "desc": "gros genévrier ou chêne vert touffu d'environ 3 m sur le talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1165,
+     378
+    ],
+    "haut": [
+     1110,
+     40
+    ],
+    "pk": 4490.5,
+    "dist": 7.5,
+    "diam": 0.25,
+    "desc": "pin penché en haut du talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1268,
+     377
+    ],
+    "haut": [
+     1215,
+     50
+    ],
+    "pk": 4501.0,
+    "dist": 6.5,
+    "diam": 0.3,
+    "desc": "pin à tronc sombre penché en haut du talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     818,
+     1505
+    ],
+    "haut": [
+     832,
+     890
+    ],
+    "pk": 4488,
+    "dist": 7,
+    "diam": 0.45,
+    "desc": "grand pin isolé, tronc nu et houppier très large chargé de pignes",
+    "conf": "elevee"
+   }
+  ]
+ },
+ {
+  "photo": "e2c310ea",
+  "pk": 4504.0,
+  "g": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 0.7,
+   "apres": "talus_roche",
+   "roche": 60,
+   "hroche": 4,
+   "buis": {
+    "dens": 30,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "herbe_haute",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 50,
+    "h": 11,
+    "esp": {
+     "pin_alep": 95,
+     "chene_vert": 5
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 2.0,
+   "apres": "descente",
+   "roche": 10,
+   "hroche": 0.5,
+   "buis": {
+    "dens": 35,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "herbe_haute",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 35,
+    "h": 10,
+    "esp": {
+     "pin_alep": 75,
+     "chene_blanc": 20,
+     "chene_vert": 5
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     640,
+     390
+    ],
+    "haut": [
+     610,
+     70
+    ],
+    "pk": 4498.5,
+    "dist": 12.0,
+    "diam": 0.45,
+    "desc": "gros pin penché au sommet du talus, houppier large et sombre",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1140,
+     412
+    ],
+    "haut": [
+     1120,
+     50
+    ],
+    "pk": 4506,
+    "dist": 9,
+    "diam": 0.25,
+    "desc": "pin à tronc coudé sur le replat au-dessus du talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1437,
+     448
+    ],
+    "haut": [
+     1450,
+     160
+    ],
+    "pk": 4513.0,
+    "dist": 4.0,
+    "diam": 0.25,
+    "desc": "pin fin un peu penché en haut du talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     290,
+     1422
+    ],
+    "haut": [
+     230,
+     900
+    ],
+    "pk": 4514.0,
+    "dist": 5.5,
+    "diam": 0.55,
+    "desc": "très gros pin à tronc sombre, grande branche maîtresse tordue, houppier qui avance vers la route",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "chene_blanc",
+    "pied": [
+     862,
+     1465
+    ],
+    "haut": [
+     850,
+     1220
+    ],
+    "pk": 4503,
+    "dist": 11,
+    "diam": 0.25,
+    "desc": "chêne tortueux au tronc sombre, feuillage clairsemé, en contrebas",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "6703bb8f",
+  "pk": 4519.0,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "talus_roche",
+   "roche": 65,
+   "hroche": 4,
+   "buis": {
+    "dens": 25,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 45,
+    "h": 10,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "terre_rouge",
+   "larg": 2.0,
+   "apres": "descente",
+   "roche": 5,
+   "hroche": 0.5,
+   "buis": {
+    "dens": 25,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "herbe_haute",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 45,
+    "h": 11,
+    "esp": {
+     "pin_alep": 85,
+     "chene_blanc": 15
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     298,
+     492
+    ],
+    "haut": [
+     270,
+     90
+    ],
+    "pk": 4513,
+    "dist": 8,
+    "diam": 0.25,
+    "desc": "pin droit sur la pente au début du talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1025,
+     405
+    ],
+    "haut": [
+     1015,
+     130
+    ],
+    "pk": 4522,
+    "dist": 9.5,
+    "diam": 0.25,
+    "desc": "pin penché au bord de la coupe de marne",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1338,
+     372
+    ],
+    "haut": [
+     1350,
+     40
+    ],
+    "pk": 4527,
+    "dist": 12,
+    "diam": 0.25,
+    "desc": "grand pin grêle au-dessus du talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     478,
+     1585
+    ],
+    "haut": [
+     470,
+     890
+    ],
+    "pk": 4522.5,
+    "dist": 3.5,
+    "diam": 0.45,
+    "desc": "grand pin à tronc fourchu en Y, écorce sombre, au bord de la route",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     618,
+     1505
+    ],
+    "haut": [
+     650,
+     1330
+    ],
+    "pk": 4529.0,
+    "dist": 17.0,
+    "diam": 0.3,
+    "desc": "pin à tronc tordu rougeâtre et branches sèches, derrière le pin fourchu",
+    "conf": "elevee"
+   }
+  ]
+ },
+ {
+  "photo": "ec1602f6",
+  "pk": 4534.0,
+  "g": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 0.6,
+   "apres": "talus_roche",
+   "roche": 75,
+   "hroche": 5,
+   "buis": {
+    "dens": 20,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 50,
+    "h": 10,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 60,
+    "h": 2.0,
+    "esp": [
+     "genevrier",
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 35,
+    "h": 8,
+    "esp": {
+     "pin_alep": 85,
+     "chene_blanc": 15
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     612,
+     388
+    ],
+    "haut": [
+     570,
+     60
+    ],
+    "pk": 4533,
+    "dist": 11,
+    "diam": 0.25,
+    "desc": "pin au tronc incliné en crête de talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     898,
+     348
+    ],
+    "haut": [
+     870,
+     90
+    ],
+    "pk": 4537,
+    "dist": 12,
+    "diam": 0.2,
+    "desc": "pin grêle en crête de talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1265,
+     500
+    ],
+    "haut": [
+     1250,
+     230
+    ],
+    "pk": 4540,
+    "dist": 4,
+    "diam": 0.25,
+    "desc": "pin sombre et touffu poussé dans le talus, près de la route",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "autre",
+    "pied": [
+     835,
+     1575
+    ],
+    "haut": [
+     830,
+     1250
+    ],
+    "pk": 4534,
+    "dist": 5,
+    "desc": "gros genévrier sombre et touffu d'environ 3 à 4 m, juste sous la route",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     598,
+     1520
+    ],
+    "haut": [
+     610,
+     1210
+    ],
+    "pk": 4537.0,
+    "dist": 8.0,
+    "diam": 0.2,
+    "desc": "jeune pin clair au tronc fin en contrebas",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "528732bc",
+  "pk": 4549.0,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 0.6,
+   "apres": "talus_roche",
+   "roche": 65,
+   "hroche": 4.5,
+   "buis": {
+    "dens": 30,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 55,
+    "h": 11,
+    "esp": {
+     "pin_alep": 95,
+     "chene_vert": 5
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 1.5,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 40,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "herbe_haute",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 30,
+    "h": 9,
+    "esp": {
+     "pin_alep": 85,
+     "chene_blanc": 15
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "borne",
+    "pied": [
+     147,
+     574
+    ],
+    "haut": [
+     146,
+     529
+    ],
+    "pk": 4541.5,
+    "dist": 3,
+    "desc": "petite borne blanche à sommet arrondi beige, avec un pictogramme noir en forme de flèche, sur le talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     645,
+     370
+    ],
+    "haut": [
+     590,
+     80
+    ],
+    "pk": 4547,
+    "dist": 10,
+    "diam": 0.35,
+    "desc": "grand pin penché en crête de talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     882,
+     330
+    ],
+    "haut": [
+     790,
+     70
+    ],
+    "pk": 4550,
+    "dist": 11,
+    "diam": 0.35,
+    "desc": "pin au tronc fortement incliné en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     938,
+     328
+    ],
+    "haut": [
+     915,
+     60
+    ],
+    "pk": 4550.5,
+    "dist": 11,
+    "diam": 0.25,
+    "desc": "pin voisin du pin incliné",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1212,
+     374
+    ],
+    "haut": [
+     1160,
+     40
+    ],
+    "pk": 4554,
+    "dist": 8,
+    "diam": 0.35,
+    "desc": "grand pin à tronc sombre en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1295,
+     366
+    ],
+    "haut": [
+     1270,
+     40
+    ],
+    "pk": 4555,
+    "dist": 8,
+    "diam": 0.3,
+    "desc": "second grand pin en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "souche",
+    "pied": [
+     815,
+     395
+    ],
+    "haut": [
+     860,
+     355
+    ],
+    "pk": 4549,
+    "dist": 7,
+    "desc": "bois mort gris (branches tombées) couché en haut du talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1082,
+     1512
+    ],
+    "haut": [
+     1050,
+     1360
+    ],
+    "pk": 4542.0,
+    "dist": 9.0,
+    "diam": 0.2,
+    "desc": "petit pin à tronc penché en contrebas",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "ccc09c08",
+  "pk": 4564.0,
+  "g": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 0.8,
+   "apres": "talus_roche",
+   "roche": 45,
+   "hroche": 4,
+   "buis": {
+    "dens": 40,
+    "h": 1.2,
+    "esp": [
+     "chene_vert",
+     "herbe_haute",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 11,
+    "esp": {
+     "pin_alep": 95,
+     "chene_vert": 5
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "terre_rouge",
+   "larg": 1.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 30,
+    "h": 1.2,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 45,
+    "h": 11,
+    "esp": {
+     "pin_alep": 95,
+     "chene_vert": 5
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     325,
+     427
+    ],
+    "haut": [
+     270,
+     60
+    ],
+    "pk": 4556.5,
+    "dist": 5.0,
+    "diam": 0.3,
+    "desc": "grand pin penché en crête, groupe de gauche",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     415,
+     418
+    ],
+    "haut": [
+     370,
+     60
+    ],
+    "pk": 4558.5,
+    "dist": 7,
+    "diam": 0.4,
+    "desc": "gros pin au tronc incliné en crête de talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     820,
+     340
+    ],
+    "haut": [
+     805,
+     30
+    ],
+    "pk": 4564,
+    "dist": 9,
+    "diam": 0.45,
+    "desc": "gros pin droit à tronc sombre au sommet du talus, racines à nu à sa droite",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1078,
+     345
+    ],
+    "haut": [
+     1085,
+     30
+    ],
+    "pk": 4567,
+    "dist": 9,
+    "diam": 0.35,
+    "desc": "pin à tronc courbe en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1138,
+     325
+    ],
+    "haut": [
+     1175,
+     60
+    ],
+    "pk": 4568,
+    "dist": 10,
+    "diam": 0.3,
+    "desc": "pin penché à droite en crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1398,
+     388
+    ],
+    "haut": [
+     1370,
+     140
+    ],
+    "pk": 4576.5,
+    "dist": 5.5,
+    "diam": 0.3,
+    "desc": "pin à tronc sinueux en S sur le talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     875,
+     1548
+    ],
+    "haut": [
+     830,
+     1100
+    ],
+    "pk": 4563.0,
+    "dist": 5.5,
+    "diam": 0.4,
+    "desc": "grand pin à écorce brune, penché, houppier large juste sous la route",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     768,
+     1517
+    ],
+    "haut": [
+     740,
+     1250
+    ],
+    "pk": 4564.5,
+    "dist": 12.0,
+    "diam": 0.2,
+    "desc": "pin plus fin derrière le grand pin",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1440,
+     1450
+    ],
+    "haut": [
+     1435,
+     1000
+    ],
+    "pk": 4557.0,
+    "dist": 1.5,
+    "diam": 0.45,
+    "desc": "gros pin à tronc droit et houppier touffu, près du bord",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     232,
+     1450
+    ],
+    "haut": [
+     400,
+     1130
+    ],
+    "pk": 4570.0,
+    "dist": 2.0,
+    "diam": 0.25,
+    "desc": "pin fortement penché en contrebas",
+    "conf": "faible"
+   }
+  ]
+ },
+ {
+  "photo": "7d2708ed",
+  "pk": 4580.0,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "aiguilles",
+   "larg": 0.8,
+   "apres": "talus_roche",
+   "roche": 30,
+   "hroche": 3,
+   "buis": {
+    "dens": 35,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 55,
+    "h": 11,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "aiguilles",
+   "larg": 1.5,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 40,
+    "h": 1.8,
+    "esp": [
+     "chene_blanc",
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 55,
+    "h": 12,
+    "esp": {
+     "pin_alep": 95,
+     "chene_blanc": 5
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     190,
+     420
+    ],
+    "haut": [
+     140,
+     200
+    ],
+    "pk": 4569.5,
+    "dist": 5.0,
+    "diam": 0.25,
+    "desc": "pin penché du bouquet de gauche",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     288,
+     396
+    ],
+    "haut": [
+     265,
+     60
+    ],
+    "pk": 4573,
+    "dist": 9,
+    "diam": 0.35,
+    "desc": "grand pin droit à tronc sombre du bouquet en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     322,
+     392
+    ],
+    "haut": [
+     310,
+     70
+    ],
+    "pk": 4571.5,
+    "dist": 7.0,
+    "diam": 0.25,
+    "desc": "pin voisin dans le bouquet",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     695,
+     375
+    ],
+    "haut": [
+     620,
+     60
+    ],
+    "pk": 4579,
+    "dist": 10,
+    "diam": 0.45,
+    "desc": "gros pin au tronc courbé, houppier étalé, en haut du talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "chene_vert",
+    "pied": [
+     1410,
+     440
+    ],
+    "haut": [
+     1400,
+     300
+    ],
+    "pk": 4586,
+    "dist": 8,
+    "diam": 0.2,
+    "desc": "petit chêne au tronc tordu sur le talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     690,
+     1595
+    ],
+    "haut": [
+     650,
+     890
+    ],
+    "pk": 4581.0,
+    "dist": 6.0,
+    "diam": 0.45,
+    "desc": "gros pin à écorce écailleuse, grande branche horizontale, juste sous la route",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     770,
+     1585
+    ],
+    "haut": [
+     830,
+     1000
+    ],
+    "pk": 4579.5,
+    "dist": 8.0,
+    "diam": 0.3,
+    "desc": "second pin à tronc sombre collé au premier",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     862,
+     1595
+    ],
+    "haut": [
+     1140,
+     890
+    ],
+    "pk": 4579.5,
+    "dist": 3,
+    "diam": 0.3,
+    "desc": "pin fortement penché vers les PK plus bas, tronc lisse, très visible",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1220,
+     1530
+    ],
+    "haut": [
+     1270,
+     940
+    ],
+    "pk": 4575.5,
+    "dist": 2.5,
+    "diam": 0.45,
+    "desc": "gros pin fourchu en contrebas",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "d3dec46c",
+  "pk": 4595.0,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "talus_terre",
+   "roche": 20,
+   "hroche": 2,
+   "buis": {
+    "dens": 60,
+    "h": 1.8,
+    "esp": [
+     "chene_vert",
+     "herbe_haute",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 55,
+    "h": 11,
+    "esp": {
+     "pin_alep": 90,
+     "chene_vert": 10
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": null,
+   "larg": 1.2,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 85,
+    "h": 2.2,
+    "esp": [
+     "chene_blanc",
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 35,
+    "h": 9,
+    "esp": {
+     "pin_alep": 90,
+     "chene_blanc": 10
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "chene_blanc",
+    "pied": [
+     268,
+     510
+    ],
+    "haut": [
+     200,
+     380
+    ],
+    "pk": 4591,
+    "dist": 3,
+    "diam": 0.2,
+    "desc": "petit arbre tordu au bois gris, presque sans feuilles, dans la pente",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     612,
+     540
+    ],
+    "haut": [
+     560,
+     130
+    ],
+    "pk": 4593.5,
+    "dist": 3.5,
+    "diam": 0.25,
+    "desc": "pin grêle penché au milieu du talus, proche de la route",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     938,
+     405
+    ],
+    "haut": [
+     900,
+     40
+    ],
+    "pk": 4597,
+    "dist": 8,
+    "diam": 0.25,
+    "desc": "deux troncs de pins voisins, le premier",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     964,
+     398
+    ],
+    "haut": [
+     945,
+     40
+    ],
+    "pk": 4597.5,
+    "dist": 8,
+    "diam": 0.25,
+    "desc": "second tronc de la paire",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1182,
+     440
+    ],
+    "haut": [
+     1170,
+     40
+    ],
+    "pk": 4598.5,
+    "dist": 5.5,
+    "diam": 0.35,
+    "desc": "grand pin sombre et fourni dans le talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1165,
+     1520
+    ],
+    "haut": [
+     1180,
+     1200
+    ],
+    "pk": 4586.5,
+    "dist": 9,
+    "diam": 0.25,
+    "desc": "pin clair à deux troncs en contrebas",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "155e094c",
+  "pk": 4610.0,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 0.8,
+   "apres": "talus_roche",
+   "roche": 65,
+   "hroche": 4.5,
+   "buis": {
+    "dens": 30,
+    "h": 1.2,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 55,
+    "h": 11,
+    "esp": {
+     "pin_alep": 95,
+     "chene_blanc": 5
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 1.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 35,
+    "h": 1.5,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 45,
+    "h": 11,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     150,
+     462
+    ],
+    "haut": [
+     100,
+     80
+    ],
+    "pk": 4602,
+    "dist": 7,
+    "diam": 0.3,
+    "desc": "grand pin droit à gauche du talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     615,
+     362
+    ],
+    "haut": [
+     330,
+     70
+    ],
+    "pk": 4608,
+    "dist": 9,
+    "diam": 0.5,
+    "desc": "très gros pin fortement couché vers les PK plus bas en crête de talus, racines à nu dessous",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     815,
+     285
+    ],
+    "haut": [
+     760,
+     60
+    ],
+    "pk": 4611,
+    "dist": 12,
+    "diam": 0.35,
+    "desc": "pin penché derrière le buisson de crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "autre",
+    "pied": [
+     775,
+     540
+    ],
+    "haut": [
+     775,
+     470
+    ],
+    "pk": 4610,
+    "dist": 4,
+    "desc": "grosses racines grises à nu qui pendent sur la coupe rocheuse",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1400,
+     392
+    ],
+    "haut": [
+     1385,
+     40
+    ],
+    "pk": 4621.0,
+    "dist": 4.0,
+    "diam": 0.4,
+    "desc": "grand pin droit sombre au-dessus du talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     625,
+     1507
+    ],
+    "haut": [
+     615,
+     890
+    ],
+    "pk": 4614.0,
+    "dist": 11.5,
+    "diam": 0.5,
+    "desc": "très grand pin isolé à tronc droit sombre et large houppier en parasol",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     292,
+     1450
+    ],
+    "haut": [
+     360,
+     1100
+    ],
+    "pk": 4617.5,
+    "dist": 4.0,
+    "diam": 0.3,
+    "desc": "pin à tronc fin penché, au bord de la route",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1335,
+     1497
+    ],
+    "haut": [
+     1350,
+     1090
+    ],
+    "pk": 4604.5,
+    "dist": 1.5,
+    "diam": 0.2,
+    "desc": "jeune pin élancé au feuillage jaune clair",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "03cd7d27",
+  "pk": 4626.0,
+  "g": {
+   "sol": "terre_brune",
+   "sol2": "herbe_seche",
+   "larg": 0.8,
+   "apres": "talus_terre",
+   "roche": 35,
+   "hroche": 3.5,
+   "buis": {
+    "dens": 10,
+    "h": 0.8,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 50,
+    "h": 11,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 1.5,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 30,
+    "h": 1.2,
+    "esp": [
+     "herbe_haute",
+     "genevrier",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 11,
+    "esp": {
+     "pin_alep": 95,
+     "chene_blanc": 5
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     438,
+     452
+    ],
+    "haut": [
+     440,
+     40
+    ],
+    "pk": 4620.5,
+    "dist": 6.5,
+    "diam": 0.55,
+    "desc": "très gros pin droit à écorce sombre en haut du talus, très visible",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     668,
+     366
+    ],
+    "haut": [
+     655,
+     200
+    ],
+    "pk": 4624,
+    "dist": 12,
+    "diam": 0.2,
+    "desc": "pin grêle en crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     775,
+     352
+    ],
+    "haut": [
+     740,
+     180
+    ],
+    "pk": 4625,
+    "dist": 12,
+    "diam": 0.25,
+    "desc": "pin penché en crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1165,
+     335
+    ],
+    "haut": [
+     1130,
+     60
+    ],
+    "pk": 4630,
+    "dist": 10,
+    "diam": 0.35,
+    "desc": "grand pin en crête, groupe de droite",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1245,
+     328
+    ],
+    "haut": [
+     1230,
+     60
+    ],
+    "pk": 4631,
+    "dist": 10,
+    "diam": 0.3,
+    "desc": "pin à tronc tordu en crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     612,
+     1530
+    ],
+    "haut": [
+     880,
+     890
+    ],
+    "pk": 4629.0,
+    "dist": 7.0,
+    "diam": 0.55,
+    "desc": "gros pin fortement penché vers la route et les PK plus bas, branches au-dessus de l'enrobé",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     342,
+     1468
+    ],
+    "haut": [
+     320,
+     880
+    ],
+    "pk": 4630.0,
+    "dist": 1.0,
+    "diam": 0.65,
+    "desc": "très gros pin à écorce noire crevassée, fourche haute et large houppier",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "0f556486",
+  "pk": 4641.0,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "terre_brune",
+   "larg": 0.8,
+   "apres": "talus_terre",
+   "roche": 30,
+   "hroche": 3.5,
+   "buis": {
+    "dens": 30,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 11,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "aiguilles",
+   "larg": 1.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 20,
+    "h": 1.2,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 65,
+    "h": 11,
+    "esp": {
+     "pin_alep": 95,
+     "chene_blanc": 5
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     510,
+     450
+    ],
+    "haut": [
+     370,
+     60
+    ],
+    "pk": 4637,
+    "dist": 6,
+    "diam": 0.5,
+    "desc": "gros pin tordu et penché vers les PK plus bas, dans le haut du talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     628,
+     348
+    ],
+    "haut": [
+     620,
+     200
+    ],
+    "pk": 4639,
+    "dist": 11,
+    "diam": 0.35,
+    "desc": "pin au tronc court et fourchu en crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     835,
+     340
+    ],
+    "haut": [
+     815,
+     150
+    ],
+    "pk": 4641,
+    "dist": 11,
+    "diam": 0.25,
+    "desc": "pin fin en crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1045,
+     358
+    ],
+    "haut": [
+     1000,
+     40
+    ],
+    "pk": 4643,
+    "dist": 9,
+    "diam": 0.35,
+    "desc": "premier de deux grands pins jumeaux en haut du ravineau",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1070,
+     352
+    ],
+    "haut": [
+     1065,
+     40
+    ],
+    "pk": 4643.5,
+    "dist": 9,
+    "diam": 0.35,
+    "desc": "second pin jumeau, tronc courbé",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1320,
+     355
+    ],
+    "haut": [
+     1345,
+     100
+    ],
+    "pk": 4647,
+    "dist": 9,
+    "diam": 0.4,
+    "desc": "pin à plusieurs troncs au sommet du talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     838,
+     1522
+    ],
+    "haut": [
+     850,
+     900
+    ],
+    "pk": 4640,
+    "dist": 9,
+    "diam": 0.35,
+    "desc": "grand pin droit isolé, houppier conique clair",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     378,
+     1438
+    ],
+    "haut": [
+     370,
+     1100
+    ],
+    "pk": 4648.5,
+    "dist": 6.5,
+    "diam": 0.35,
+    "desc": "pin trapu à tronc tordu et houppier dense couvert de pignes",
+    "conf": "elevee"
+   }
+  ]
+ },
+ {
+  "photo": "472e1de5",
+  "pk": 4657.0,
+  "g": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 1.0,
+   "apres": "talus_roche",
+   "roche": 35,
+   "hroche": 4.5,
+   "buis": {
+    "dens": 35,
+    "h": 1.2,
+    "esp": [
+     "chene_vert",
+     "herbe_haute",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 65,
+    "h": 11,
+    "esp": {
+     "pin_alep": 80,
+     "chene_blanc": 20
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "aiguilles",
+   "larg": 1.5,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 25,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_blanc",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 11,
+    "esp": {
+     "pin_alep": 70,
+     "chene_blanc": 30
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     268,
+     425
+    ],
+    "haut": [
+     200,
+     120
+    ],
+    "pk": 4649.5,
+    "dist": 8,
+    "diam": 0.35,
+    "desc": "pin penché à deux troncs en crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     450,
+     405
+    ],
+    "haut": [
+     420,
+     50
+    ],
+    "pk": 4652,
+    "dist": 7,
+    "diam": 0.45,
+    "desc": "grand pin au tronc fourchu en crête de talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "chene_blanc",
+    "pied": [
+     695,
+     345
+    ],
+    "haut": [
+     690,
+     90
+    ],
+    "pk": 4655.5,
+    "dist": 7.0,
+    "diam": 0.3,
+    "desc": "chêne au houppier sombre et rond en haut du talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1000,
+     355
+    ],
+    "haut": [
+     930,
+     50
+    ],
+    "pk": 4660.5,
+    "dist": 9,
+    "diam": 0.45,
+    "desc": "gros pin penché en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     588,
+     1498
+    ],
+    "haut": [
+     720,
+     920
+    ],
+    "pk": 4659.5,
+    "dist": 7.5,
+    "diam": 0.4,
+    "desc": "grand pin penché à houppier étalé vers les PK plus bas",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     660,
+     1505
+    ],
+    "haut": [
+     710,
+     1100
+    ],
+    "pk": 4659.0,
+    "dist": 8.0,
+    "diam": 0.2,
+    "desc": "pin fin derrière le pin penché",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "chene_blanc",
+    "pied": [
+     335,
+     1432
+    ],
+    "haut": [
+     330,
+     900
+    ],
+    "pk": 4663,
+    "dist": 8,
+    "diam": 0.35,
+    "desc": "grand chêne au feuillage jaunissant, tronc sombre",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     265,
+     1418
+    ],
+    "haut": [
+     250,
+     1150
+    ],
+    "pk": 4667.5,
+    "dist": 10.0,
+    "diam": 0.3,
+    "desc": "pin à tronc sombre en retrait",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1340,
+     1465
+    ],
+    "haut": [
+     1310,
+     1250
+    ],
+    "pk": 4648.0,
+    "dist": 4.0,
+    "diam": 0.3,
+    "desc": "pin trapu à tronc clair penché",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "044e88ad",
+  "pk": 4673.0,
+  "g": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 0.6,
+   "apres": "talus_roche",
+   "roche": 50,
+   "hroche": 4,
+   "buis": {
+    "dens": 30,
+    "h": 1.2,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 11,
+    "esp": {
+     "pin_alep": 90,
+     "chene_blanc": 10
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "aiguilles",
+   "sol2": "herbe_seche",
+   "larg": 2.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 30,
+    "h": 1.5,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 11,
+    "esp": {
+     "pin_alep": 95,
+     "chene_blanc": 5
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     430,
+     392
+    ],
+    "haut": [
+     450,
+     150
+    ],
+    "pk": 4664,
+    "dist": 9,
+    "diam": 0.35,
+    "desc": "grand pin à houppier en parasol en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     808,
+     343
+    ],
+    "haut": [
+     720,
+     80
+    ],
+    "pk": 4673.0,
+    "dist": 6.0,
+    "diam": 0.25,
+    "desc": "pin à tronc courbe en crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1218,
+     378
+    ],
+    "haut": [
+     1160,
+     60
+    ],
+    "pk": 4678.5,
+    "dist": 7,
+    "diam": 0.45,
+    "desc": "gros pin penché au-dessus de la coupe rocheuse",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "autre",
+    "pied": [
+     835,
+     425
+    ],
+    "haut": [
+     835,
+     355
+    ],
+    "pk": 4673,
+    "dist": 5,
+    "desc": "gros buisson de chêne vert au bord de la coupe, racines pendantes dessous",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     180,
+     1382
+    ],
+    "haut": [
+     110,
+     900
+    ],
+    "pk": 4684.5,
+    "dist": 6.5,
+    "diam": 0.35,
+    "desc": "pin sombre penché du bouquet serré",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     330,
+     1426
+    ],
+    "haut": [
+     230,
+     900
+    ],
+    "pk": 4681.0,
+    "dist": 8.0,
+    "diam": 0.35,
+    "desc": "pin à tronc sombre courbé",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     482,
+     1455
+    ],
+    "haut": [
+     580,
+     950
+    ],
+    "pk": 4677.5,
+    "dist": 7.0,
+    "diam": 0.4,
+    "desc": "grand pin à tronc noir coudé",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     695,
+     1474
+    ],
+    "haut": [
+     780,
+     950
+    ],
+    "pk": 4673.5,
+    "dist": 3.0,
+    "diam": 0.35,
+    "desc": "pin penché à tronc noir",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1440,
+     1450
+    ],
+    "haut": [
+     1390,
+     930
+    ],
+    "pk": 4664.0,
+    "dist": 3.5,
+    "diam": 0.3,
+    "desc": "grand pin droit à houppier clair",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "372e527a",
+  "pk": 4688.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "herbe_seche",
+   "larg": 0.9,
+   "apres": "talus_roche",
+   "roche": 45,
+   "hroche": 4.5,
+   "buis": {
+    "dens": 35,
+    "h": 0.8,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 65,
+    "h": 11,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": null,
+   "larg": 1.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 55,
+    "h": 1.5,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "romarin"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 11,
+    "esp": {
+     "pin_alep": 95,
+     "chene_vert": 5
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "autre",
+    "pied": [
+     330,
+     760
+    ],
+    "haut": [
+     330,
+     745
+    ],
+    "pk": 4686,
+    "dist": 0,
+    "desc": "cunette en béton clair au pied du talus, environ 80 cm, continue (visible dès le PK 4677 environ, jusqu'au-delà du lot)",
+    "conf": "elevee",
+    "pk2": 4886
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     218,
+     434
+    ],
+    "haut": [
+     240,
+     80
+    ],
+    "pk": 4678.5,
+    "dist": 4.5,
+    "diam": 0.4,
+    "desc": "grand pin à tronc tordu en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     688,
+     365
+    ],
+    "haut": [
+     640,
+     60
+    ],
+    "pk": 4687.0,
+    "dist": 5.0,
+    "diam": 0.45,
+    "desc": "gros pin sombre légèrement penché en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     862,
+     353
+    ],
+    "haut": [
+     790,
+     60
+    ],
+    "pk": 4689.5,
+    "dist": 6.0,
+    "diam": 0.45,
+    "desc": "gros pin penché vers les PK plus bas en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1185,
+     360
+    ],
+    "haut": [
+     1140,
+     110
+    ],
+    "pk": 4696.5,
+    "dist": 6.5,
+    "diam": 0.25,
+    "desc": "pin à houppier rond en crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1408,
+     395
+    ],
+    "haut": [
+     1345,
+     120
+    ],
+    "pk": 4702.0,
+    "dist": 3.5,
+    "diam": 0.3,
+    "desc": "pin courbé en parasol en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1115,
+     1471
+    ],
+    "haut": [
+     1125,
+     1050
+    ],
+    "pk": 4682.5,
+    "dist": 6.0,
+    "diam": 0.45,
+    "desc": "gros pin sombre très fourni en contrebas",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1365,
+     1448
+    ],
+    "haut": [
+     1330,
+     1050
+    ],
+    "pk": 4681.5,
+    "dist": 1.5,
+    "diam": 0.3,
+    "desc": "pin à tronc droit du bouquet",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "16d784bf",
+  "pk": 4704.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "herbe_seche",
+   "larg": 0.9,
+   "apres": "talus_roche",
+   "roche": 70,
+   "hroche": 6,
+   "buis": {
+    "dens": 15,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 55,
+    "h": 11,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": null,
+   "larg": 0.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 85,
+    "h": 2.5,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 40,
+    "h": 9,
+    "esp": {
+     "pin_alep": 85,
+     "chene_vert": 15
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     245,
+     450
+    ],
+    "haut": [
+     225,
+     160
+    ],
+    "pk": 4692,
+    "dist": 5.0,
+    "diam": 0.3,
+    "desc": "grand pin en crête à gauche",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     785,
+     366
+    ],
+    "haut": [
+     720,
+     40
+    ],
+    "pk": 4704,
+    "dist": 7,
+    "diam": 0.45,
+    "desc": "grand pin isolé à tronc gris clair penché, au bord même de la coupe de marne",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1243,
+     1490
+    ],
+    "haut": [
+     1280,
+     1100
+    ],
+    "pk": 4698,
+    "dist": 6,
+    "diam": 0.2,
+    "desc": "pin fin isolé à houppier clair",
+    "conf": "elevee"
+   }
+  ]
+ },
+ {
+  "photo": "4fc4b3b9",
+  "pk": 4719.0,
+  "g": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 0.8,
+   "apres": "talus_roche",
+   "roche": 70,
+   "hroche": 5,
+   "buis": {
+    "dens": 25,
+    "h": 0.8,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 50,
+    "h": 10,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 70,
+    "h": 2.0,
+    "esp": [
+     "chene_vert",
+     "genevrier",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 55,
+    "h": 10,
+    "esp": {
+     "pin_alep": 75,
+     "chene_vert": 25
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     515,
+     392
+    ],
+    "haut": [
+     530,
+     120
+    ],
+    "pk": 4713,
+    "dist": 8,
+    "diam": 0.45,
+    "desc": "grand pin à large houppier en crête de talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1032,
+     383
+    ],
+    "haut": [
+     990,
+     230
+    ],
+    "pk": 4723.0,
+    "dist": 7.0,
+    "diam": 0.3,
+    "desc": "pin penché en parasol en retrait de la crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "rocher",
+    "pied": [
+     805,
+     462
+    ],
+    "haut": [
+     805,
+     415
+    ],
+    "pk": 4719,
+    "dist": 6,
+    "desc": "blocs de calcaire clair en saillie en haut du talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     745,
+     1548
+    ],
+    "haut": [
+     720,
+     900
+    ],
+    "pk": 4719,
+    "dist": 7.5,
+    "diam": 0.45,
+    "desc": "grand pin droit à branches sèches chargées de pignes, seul devant le fourré",
+    "conf": "elevee"
+   }
+  ]
+ },
+ {
+  "photo": "ffd1949b",
+  "pk": 4734.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "herbe_seche",
+   "larg": 0.9,
+   "apres": "talus_roche",
+   "roche": 60,
+   "hroche": 4.5,
+   "buis": {
+    "dens": 25,
+    "h": 1.0,
+    "esp": [
+     "chene_vert",
+     "herbe_haute",
+     "genevrier"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 10,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": null,
+   "larg": 0.9,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 65,
+    "h": 1.8,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 70,
+    "h": 11,
+    "esp": {
+     "pin_alep": 65,
+     "pin_sylvestre": 30,
+     "chene_blanc": 5
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     343,
+     567
+    ],
+    "haut": [
+     250,
+     200
+    ],
+    "pk": 4730,
+    "dist": 2,
+    "diam": 0.2,
+    "desc": "jeune pin penché qui pousse au bas de la coupe, tout près de la route",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     798,
+     397
+    ],
+    "haut": [
+     640,
+     170
+    ],
+    "pk": 4734,
+    "dist": 7.5,
+    "diam": 0.45,
+    "desc": "très beau pin à tronc tordu penché vers les PK plus bas, au-dessus du banc rocheux",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "rocher",
+    "pied": [
+     640,
+     540
+    ],
+    "haut": [
+     640,
+     490
+    ],
+    "pk": 4733,
+    "dist": 4,
+    "desc": "banc de gros blocs calcaires en corniche à mi-talus, sur environ 15 m",
+    "conf": "elevee",
+    "pk2": 4740
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     488,
+     1492
+    ],
+    "haut": [
+     470,
+     1100
+    ],
+    "pk": 4739.0,
+    "dist": 7.0,
+    "diam": 0.35,
+    "desc": "deux troncs sombres de pins, le plus à droite",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_sylvestre",
+    "pied": [
+     732,
+     1518
+    ],
+    "haut": [
+     750,
+     1150
+    ],
+    "pk": 4735,
+    "dist": 9,
+    "diam": 0.25,
+    "desc": "pin fin à tronc rougeâtre",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_sylvestre",
+    "pied": [
+     1008,
+     1535
+    ],
+    "haut": [
+     1000,
+     1050
+    ],
+    "pk": 4729.5,
+    "dist": 7.0,
+    "diam": 0.3,
+    "desc": "pin touffu vert foncé à haut de tronc orangé",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "c142547f",
+  "pk": 4749.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "gravier_clair",
+   "larg": 0.9,
+   "apres": "talus_roche",
+   "roche": 70,
+   "hroche": 4.5,
+   "buis": {
+    "dens": 30,
+    "h": 1.2,
+    "esp": [
+     "chene_vert",
+     "romarin",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 50,
+    "h": 10,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "aiguilles",
+   "sol2": "herbe_seche",
+   "larg": 0.9,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 40,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "genevrier",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 80,
+    "h": 11,
+    "esp": {
+     "pin_alep": 95,
+     "chene_vert": 5
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     360,
+     423
+    ],
+    "haut": [
+     320,
+     150
+    ],
+    "pk": 4742.0,
+    "dist": 6.0,
+    "diam": 0.45,
+    "desc": "gros pin en parasol à longue branche penchée, en crête",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1096,
+     374
+    ],
+    "haut": [
+     1085,
+     170
+    ],
+    "pk": 4754.5,
+    "dist": 11,
+    "diam": 0.25,
+    "desc": "pin droit isolé sur le replat",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "autre",
+    "pied": [
+     950,
+     590
+    ],
+    "haut": [
+     860,
+     490
+    ],
+    "pk": 4750,
+    "dist": 4,
+    "desc": "grosse racine de pin à nu qui descend sur la corniche rocheuse",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "rocher",
+    "pied": [
+     640,
+     585
+    ],
+    "haut": [
+     640,
+     535
+    ],
+    "pk": 4748,
+    "dist": 4,
+    "desc": "banc de blocs calcaires clairs en corniche à mi-talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     325,
+     1476
+    ],
+    "haut": [
+     290,
+     950
+    ],
+    "pk": 4755,
+    "dist": 4.5,
+    "diam": 0.3,
+    "desc": "pin droit à tronc sombre proche de la route",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     455,
+     1528
+    ],
+    "haut": [
+     530,
+     900
+    ],
+    "pk": 4752.5,
+    "dist": 3.5,
+    "diam": 0.35,
+    "desc": "pin à tronc sombre incliné, au bord de la route",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1022,
+     1533
+    ],
+    "haut": [
+     1035,
+     1050
+    ],
+    "pk": 4745.5,
+    "dist": 5,
+    "diam": 0.2,
+    "desc": "pin fin à tronc sombre",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1212,
+     1515
+    ],
+    "haut": [
+     1235,
+     900
+    ],
+    "pk": 4742.5,
+    "dist": 5,
+    "diam": 0.3,
+    "desc": "pin élancé au feuillage clair",
+    "conf": "elevee"
+   }
+  ]
+ },
+ {
+  "photo": "1d140343",
+  "pk": 4764.0,
+  "g": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 0.8,
+   "apres": "talus_roche",
+   "roche": 65,
+   "hroche": 4.5,
+   "buis": {
+    "dens": 20,
+    "h": 0.8,
+    "esp": [
+     "herbe_haute",
+     "genevrier",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 45,
+    "h": 9,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "aiguilles",
+   "larg": 0.8,
+   "apres": "descente",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 45,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "genevrier",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 75,
+    "h": 11,
+    "esp": {
+     "pin_alep": 80,
+     "chene_blanc": 20
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     540,
+     420
+    ],
+    "haut": [
+     510,
+     200
+    ],
+    "pk": 4763,
+    "dist": 11,
+    "diam": 0.2,
+    "desc": "pin du bosquet en haut du talus blanc",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     690,
+     410
+    ],
+    "haut": [
+     660,
+     190
+    ],
+    "pk": 4765.5,
+    "dist": 11,
+    "diam": 0.2,
+    "desc": "second pin du bosquet",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     915,
+     1495
+    ],
+    "haut": [
+     940,
+     920
+    ],
+    "pk": 4763,
+    "dist": 7,
+    "diam": 0.35,
+    "desc": "pin droit à branches sèches et pignes, sous la route",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1148,
+     1485
+    ],
+    "haut": [
+     1220,
+     920
+    ],
+    "pk": 4761,
+    "dist": 7,
+    "diam": 0.2,
+    "desc": "pin fin au feuillage fourni",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     415,
+     1427
+    ],
+    "haut": [
+     480,
+     940
+    ],
+    "pk": 4772.0,
+    "dist": 10.5,
+    "diam": 0.35,
+    "desc": "pin au tronc sombre coudé",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "ebcc18b7",
+  "pk": 4780.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "gravier_clair",
+   "larg": 1.2,
+   "apres": "talus_roche",
+   "roche": 35,
+   "hroche": 3.5,
+   "buis": {
+    "dens": 20,
+    "h": 1.0,
+    "esp": [
+     "genevrier",
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 50,
+    "h": 10,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "gravier_clair",
+   "sol2": "terre_brune",
+   "larg": 8.0,
+   "apres": "aire",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 10,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "chene_blanc"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 11,
+    "esp": {
+     "pin_alep": 80,
+     "chene_blanc": 20
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "panneau",
+    "pied": [
+     361,
+     628
+    ],
+    "haut": [
+     362,
+     466
+    ],
+    "pk": 4776,
+    "dist": 3,
+    "desc": "panneau blanc sur poteau métal, texte entièrement recouvert de peinture noire",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "panneau",
+    "pied": [
+     449,
+     602
+    ],
+    "haut": [
+     448,
+     464
+    ],
+    "pk": 4776.5,
+    "dist": 3.5,
+    "desc": "panneau blanc réglementaire « Forêt domaniale de la Sainte-Baume », petit texte, sur poteau métal gris",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     200,
+     572
+    ],
+    "haut": [
+     190,
+     120
+    ],
+    "pk": 4772.5,
+    "dist": 5,
+    "diam": 0.25,
+    "desc": "jeune pin droit au feuillage clair avant les panneaux",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     765,
+     456
+    ],
+    "haut": [
+     640,
+     60
+    ],
+    "pk": 4779,
+    "dist": 7,
+    "diam": 0.25,
+    "desc": "pin penché vers les PK plus bas sur la butte",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     975,
+     396
+    ],
+    "haut": [
+     960,
+     100
+    ],
+    "pk": 4782,
+    "dist": 10,
+    "diam": 0.2,
+    "desc": "pin droit fin sur la butte",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1212,
+     446
+    ],
+    "haut": [
+     1170,
+     130
+    ],
+    "pk": 4784,
+    "dist": 7,
+    "diam": 0.3,
+    "desc": "pin à houppier rond au-dessus du talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     648,
+     1395
+    ],
+    "haut": [
+     560,
+     900
+    ],
+    "pk": 4782.5,
+    "dist": 9,
+    "diam": 0.7,
+    "desc": "énorme pin à écorce rougeâtre et large houppier, racines étalées à nu sur l'aire de terre",
+    "conf": "elevee"
+   }
+  ]
+ },
+ {
+  "photo": "83bde7e7",
+  "pk": 4795.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "gravier_clair",
+   "larg": 1.2,
+   "apres": "talus_roche",
+   "roche": 55,
+   "hroche": 5,
+   "buis": {
+    "dens": 15,
+    "h": 0.8,
+    "esp": [
+     "chene_vert",
+     "romarin",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 50,
+    "h": 9,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "gravier_clair",
+   "sol2": null,
+   "larg": 10.0,
+   "apres": "aire",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 5,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 60,
+    "h": 11,
+    "esp": {
+     "pin_alep": 90,
+     "chene_blanc": 10
+    }
+   },
+   "surplomb": true
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "panneau",
+    "pied": [
+     265,
+     548
+    ],
+    "haut": [
+     268,
+     444
+    ],
+    "pk": 4787.5,
+    "dist": 4,
+    "desc": "grand panneau en bois brun sur deux poteaux, texte blanc « Forêt Domaniale de la Sainte Baume »",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     635,
+     420
+    ],
+    "haut": [
+     620,
+     110
+    ],
+    "pk": 4792,
+    "dist": 9,
+    "diam": 0.25,
+    "desc": "pin droit du bouquet en haut du talus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     815,
+     512
+    ],
+    "haut": [
+     730,
+     120
+    ],
+    "pk": 4794.5,
+    "dist": 6,
+    "diam": 0.25,
+    "desc": "pin penché seul au milieu du talus clair",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1115,
+     452
+    ],
+    "haut": [
+     1070,
+     80
+    ],
+    "pk": 4798,
+    "dist": 7,
+    "diam": 0.3,
+    "desc": "pin droit planté dans le talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "chemin",
+    "pied": [
+     180,
+     1430
+    ],
+    "haut": [
+     180,
+     1420
+    ],
+    "pk": 4803,
+    "dist": 0,
+    "desc": "large piste de terre claire qui part de l'aire vers une barrière verte, environ 4 m",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     838,
+     1490
+    ],
+    "haut": [
+     560,
+     900
+    ],
+    "pk": 4794,
+    "dist": 3.5,
+    "diam": 0.3,
+    "desc": "pin très penché vers les PK plus hauts au bord de l'aire",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     895,
+     1466
+    ],
+    "haut": [
+     845,
+     900
+    ],
+    "pk": 4793.5,
+    "dist": 6,
+    "diam": 0.35,
+    "desc": "pin droit à tronc sombre juste derrière le pin penché",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1088,
+     1460
+    ],
+    "haut": [
+     1100,
+     900
+    ],
+    "pk": 4790.5,
+    "dist": 5,
+    "diam": 0.3,
+    "desc": "pin droit fin sur l'aire",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1330,
+     1398
+    ],
+    "haut": [
+     1340,
+     950
+    ],
+    "pk": 4787.5,
+    "dist": 11,
+    "diam": 0.45,
+    "desc": "gros pin à tronc court et fourche, en retrait de l'aire",
+    "conf": "elevee"
+   }
+  ]
+ },
+ {
+  "photo": "1c77fafa",
+  "pk": 4810.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "talus_roche",
+   "roche": 70,
+   "hroche": 5,
+   "buis": {
+    "dens": 25,
+    "h": 1.0,
+    "esp": [
+     "chene_vert",
+     "romarin",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 40,
+    "h": 10,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 2.0,
+   "apres": "aire",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 25,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 45,
+    "h": 10,
+    "esp": {
+     "pin_alep": 85,
+     "chene_blanc": 15
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1015,
+     346
+    ],
+    "haut": [
+     990,
+     60
+    ],
+    "pk": 4813.0,
+    "dist": 5.5,
+    "diam": 0.5,
+    "desc": "gros pin à large houppier seul au sommet de la coupe, très visible",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "rocher",
+    "pied": [
+     850,
+     665
+    ],
+    "haut": [
+     850,
+     630
+    ],
+    "pk": 4810,
+    "dist": 3,
+    "desc": "banc de blocs calcaires clairs en saillie au milieu de la coupe",
+    "conf": "elevee",
+    "pk2": 4817
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     385,
+     1482
+    ],
+    "haut": [
+     420,
+     900
+    ],
+    "pk": 4815.5,
+    "dist": 4,
+    "diam": 0.45,
+    "desc": "grand pin à tronc droit un peu penché au bord de la route",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1196,
+     1480
+    ],
+    "haut": [
+     1140,
+     930
+    ],
+    "pk": 4802.5,
+    "dist": 7,
+    "diam": 0.4,
+    "desc": "grand pin à tronc fourchu sur l'aire",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "chene_vert",
+    "pied": [
+     1048,
+     1478
+    ],
+    "haut": [
+     1040,
+     1350
+    ],
+    "pk": 4805,
+    "dist": 8,
+    "diam": 0.2,
+    "desc": "petit chêne à plusieurs tiges",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "barriere",
+    "pied": [
+     958,
+     1455
+    ],
+    "haut": [
+     958,
+     1415
+    ],
+    "pk": 4807,
+    "dist": 10,
+    "desc": "barrière forestière en métal vert avec panneau d'interdiction rond, en travers de la piste",
+    "conf": "elevee"
+   }
+  ]
+ },
+ {
+  "photo": "011c1f96",
+  "pk": 4825.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "talus_roche",
+   "roche": 80,
+   "hroche": 5,
+   "buis": {
+    "dens": 25,
+    "h": 0.8,
+    "esp": [
+     "chene_vert",
+     "romarin",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 40,
+    "h": 10,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 2.0,
+   "apres": "aire",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 15,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "romarin"
+    ]
+   },
+   "arbres": {
+    "couvert": 20,
+    "h": 9,
+    "esp": {
+     "pin_alep": 90,
+     "chene_blanc": 10
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     391,
+     406
+    ],
+    "haut": [
+     385,
+     90
+    ],
+    "pk": 4815.5,
+    "dist": 10.0,
+    "diam": 0.35,
+    "desc": "grand pin en crête à gauche",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     938,
+     1575
+    ],
+    "haut": [
+     930,
+     1060
+    ],
+    "pk": 4822.5,
+    "dist": 5,
+    "diam": 0.3,
+    "desc": "pin isolé au feuillage dense entre la route et l'aire",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "chene_vert",
+    "pied": [
+     1420,
+     1476
+    ],
+    "haut": [
+     1420,
+     1360
+    ],
+    "pk": 4817.5,
+    "dist": 1.0,
+    "diam": 0.2,
+    "desc": "petit chêne en boule au bord de l'aire",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "autre",
+    "pied": [
+     1283,
+     1417
+    ],
+    "haut": [
+     1283,
+     1395
+    ],
+    "pk": 4807.5,
+    "dist": 15.5,
+    "desc": "table ou banc de pique-nique en bois sur l'aire",
+    "conf": "faible"
+   }
+  ]
+ },
+ {
+  "photo": "92ffb117",
+  "pk": 4840.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "talus_roche",
+   "roche": 75,
+   "hroche": 5,
+   "buis": {
+    "dens": 25,
+    "h": 0.8,
+    "esp": [
+     "romarin",
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 40,
+    "h": 10,
+    "esp": {
+     "pin_alep": 95,
+     "chene_vert": 5
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "gravier_clair",
+   "sol2": "herbe_seche",
+   "larg": 3.0,
+   "apres": "aire",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 20,
+    "h": 1.0,
+    "esp": [
+     "herbe_haute",
+     "romarin",
+     "chene_vert"
+    ]
+   },
+   "arbres": {
+    "couvert": 10,
+    "h": 9,
+    "esp": {
+     "pin_alep": 90,
+     "chene_blanc": 10
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     543,
+     435
+    ],
+    "haut": [
+     535,
+     100
+    ],
+    "pk": 4835,
+    "dist": 9,
+    "diam": 0.45,
+    "desc": "gros pin droit à tronc sombre, seul dans le talus blanc, très visible",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "autre",
+    "pied": [
+     838,
+     440
+    ],
+    "haut": [
+     838,
+     265
+    ],
+    "pk": 4840.5,
+    "dist": 7,
+    "desc": "genévrier en colonne d'environ 3 m, vert sombre, sur le talus blanc",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     243,
+     1452
+    ],
+    "haut": [
+     330,
+     900
+    ],
+    "pk": 4848,
+    "dist": 4.5,
+    "diam": 0.4,
+    "desc": "grand pin penché vers les PK plus bas, chargé de pignes",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     195,
+     1432
+    ],
+    "haut": [
+     170,
+     1050
+    ],
+    "pk": 4849.5,
+    "dist": 5.5,
+    "diam": 0.3,
+    "desc": "second pin au tronc courbé à côté",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "chemin",
+    "pied": [
+     800,
+     1495
+    ],
+    "haut": [
+     800,
+     1470
+    ],
+    "pk": 4839.5,
+    "dist": 16.5,
+    "desc": "large piste de gravier clair en boucle sur l'aire, environ 4 m, à une dizaine de mètres de la route",
+    "conf": "moyenne"
+   }
+  ]
+ },
+ {
+  "photo": "863673cb",
+  "pk": 4855.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "talus_roche",
+   "roche": 80,
+   "hroche": 6,
+   "buis": {
+    "dens": 20,
+    "h": 0.6,
+    "esp": [
+     "romarin",
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 40,
+    "h": 10,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 3.0,
+   "apres": "aire",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 20,
+    "h": 0.8,
+    "esp": [
+     "herbe_haute",
+     "chene_vert",
+     "romarin"
+    ]
+   },
+   "arbres": {
+    "couvert": 20,
+    "h": 10,
+    "esp": {
+     "pin_alep": 95,
+     "chene_blanc": 5
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     170,
+     1398
+    ],
+    "haut": [
+     250,
+     950
+    ],
+    "pk": 4863,
+    "dist": 6,
+    "diam": 0.45,
+    "desc": "grand pin penché à large houppier, près du bord",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     605,
+     1455
+    ],
+    "haut": [
+     620,
+     1060
+    ],
+    "pk": 4858.5,
+    "dist": 8.5,
+    "diam": 0.25,
+    "desc": "pin droit isolé sur l'aire",
+    "conf": "elevee"
+   }
+  ]
+ },
+ {
+  "photo": "5de4568a",
+  "pk": 4871.0,
+  "g": {
+   "sol": "beton",
+   "sol2": "gravier_clair",
+   "larg": 1.0,
+   "apres": "talus_roche",
+   "roche": 80,
+   "hroche": 6,
+   "buis": {
+    "dens": 20,
+    "h": 0.8,
+    "esp": [
+     "romarin",
+     "chene_vert",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 45,
+    "h": 10,
+    "esp": {
+     "pin_alep": 100
+    }
+   },
+   "surplomb": false
+  },
+  "d": {
+   "sol": "herbe_seche",
+   "sol2": "gravier_clair",
+   "larg": 2.5,
+   "apres": "aire",
+   "roche": 0,
+   "hroche": 0,
+   "buis": {
+    "dens": 30,
+    "h": 1.5,
+    "esp": [
+     "chene_vert",
+     "chene_blanc",
+     "herbe_haute"
+    ]
+   },
+   "arbres": {
+    "couvert": 30,
+    "h": 9,
+    "esp": {
+     "pin_alep": 80,
+     "chene_blanc": 20
+    }
+   },
+   "surplomb": false
+  },
+  "objets": [
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     252,
+     508
+    ],
+    "haut": [
+     235,
+     230
+    ],
+    "pk": 4864,
+    "dist": 3.5,
+    "diam": 0.25,
+    "desc": "pin clair au milieu d'un gros buisson de chêne, au bas du talus",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     758,
+     343
+    ],
+    "haut": [
+     750,
+     60
+    ],
+    "pk": 4870,
+    "dist": 10,
+    "diam": 0.3,
+    "desc": "grand pin au sommet de la coupe blanche, au-dessus du milieu",
+    "conf": "elevee"
+   },
+   {
+    "cote": "g",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     1100,
+     330
+    ],
+    "haut": [
+     1095,
+     190
+    ],
+    "pk": 4875,
+    "dist": 12,
+    "diam": 0.2,
+    "desc": "pin à houppier rond jaune clair en crête",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "pin_alep",
+    "pied": [
+     785,
+     1486
+    ],
+    "haut": [
+     800,
+     1160
+    ],
+    "pk": 4870.5,
+    "dist": 8,
+    "diam": 0.35,
+    "desc": "pin au tronc coudé en baïonnette",
+    "conf": "elevee"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "chene_blanc",
+    "pied": [
+     1096,
+     1510
+    ],
+    "haut": [
+     1080,
+     1310
+    ],
+    "pk": 4867,
+    "dist": 4.5,
+    "diam": 0.2,
+    "desc": "petit arbre sec à deux troncs tordus",
+    "conf": "moyenne"
+   },
+   {
+    "cote": "d",
+    "type": "arbre",
+    "esp": "chene_blanc",
+    "pied": [
+     390,
+     1478
+    ],
+    "haut": [
+     390,
+     1290
+    ],
+    "pk": 4875.5,
+    "dist": 4,
+    "diam": 0.2,
+    "desc": "petit chêne au feuillage jaunissant",
+    "conf": "elevee"
+   }
+  ]
+ }
+]

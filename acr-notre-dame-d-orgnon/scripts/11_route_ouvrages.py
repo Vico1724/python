@@ -36,6 +36,7 @@ from PIL import Image
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, Polygon
 
+import ponts
 from acr_geo import FIG, OUT, REF, ROOT, l93
 
 _spec = importlib.util.spec_from_file_location("modele_3d", Path(__file__).with_name("08_modele_3d.py"))
@@ -958,6 +959,10 @@ def main():
             pcs, cb, _ = parapet(rg, ref, cote, s0, s1, p, mnt=mnt)
             corps = CORPS_LISSES.get(p["type"], "pierre")
             coll["beton" if p["type"] in CORPS_LISSES else "pierre"].append(cb)
+            if p.get("rendu") == "pont":             # mur d'un pont modélisé : forme et choc viennent de scripts/ponts.py
+                hors.append(f"{s0:.0f}-{s1:.0f} {cote} mur de pont (scripts/ponts.py)")
+                coll["beton" if p["type"] in CORPS_LISSES else "pierre"].pop()
+                continue
             if p.get("rendu") == "roche":            # paroi rocheuse : la collision reste, la forme vient de 16_paquet_unreal.py
                 hors.append(f"{s0:.0f}-{s1:.0f} {cote} paroi rocheuse (collision seule)")
                 continue
@@ -971,6 +976,7 @@ def main():
             if "chaperon" in pcs:
                 meshes_ouv.append(fusion(pcs["chaperon"], f"parapet_hors_tablier_{nom}_{cote}_chaperon", "chaperon"))
             hors.append(f"{s0:.0f}-{s1:.0f} {cote} {p['type']} {p['hauteur_m']} m ({p.get('statut', '')})")
+    bilan_ponts = ponts.ajouter(sys.modules[__name__], ref, meshes_ouv, coll)      # les vrais ponts (scripts/ponts.py)
     gl, gl_coll, gl_bilan = glissieres(rg, ref, mnt, ch)
     for k, v in gl.items():
         if v:
@@ -982,7 +988,7 @@ def main():
         coll["pierre"] += vm
     print(f"murs de soutènement BD TOPO à moins de {MUR_DIST_MAX:.0f} m de l'axe : {len(info_murs)} {info_murs}")
 
-    rapport = {"tabliers": tableau, "parapets_hors_tablier": hors, "glissieres": gl_bilan, "marquage": stats_m,
+    rapport = {"ponts_modelises": bilan_ponts, "tabliers": tableau, "parapets_hors_tablier": hors, "glissieres": gl_bilan, "marquage": stats_m,
                "aspect_chaussee": stats_a}
     for version, px in VERSIONS.items():
         dossier = MOD if version == "complet" else MOD / "apercu"
@@ -994,6 +1000,7 @@ def main():
                 "enduit_clair": {"jpeg": tex_enduit(px // 2), "rough": 0.95},   # même image que dans 12 (même nom de matière)
                 "blanc": {"color": [0.60, 0.585, 0.55], "rough": 0.85}, "chaperon": {"color": [0.62, 0.61, 0.58], "rough": 0.9},
                 "glissiere_lisse": {"color": [0.72, 0.74, 0.76], "rough": 0.45}, "glissiere_poteau": {"color": [0.55, 0.56, 0.58], "rough": 0.5}}
+        mats.update(ponts.matieres(px))
         ecrire_glb(dossier / "route_habillee.glb", [route, *([marq] if marq else []), *aspect], mats)
         ecrire_glb(dossier / "ouvrages.glb", meshes_ouv, mats)
         if version == "complet":

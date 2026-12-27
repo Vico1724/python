@@ -41,6 +41,7 @@ from shapely.geometry import LineString, Point, Polygon
 
 import aplanissements
 from acr_geo import FIG, OUT, RAW, ROOT, wgs
+import ponts  # noqa: E402
 
 MOD = ROOT / "modele"
 TILE = 500                   # m : dalle de terrain (une texture par dalle)
@@ -92,7 +93,8 @@ def tablier(ch, mnt):
                   - s0 for k in ("pk_debut_m", "pk_fin_m")]
             zone |= (ch["pk"] >= min(ab) - 8) & (ch["pk"] <= max(ab) + 8)
     gap = ch["A"][:, 2] - mnt.z(ch["A"][:, 0], ch["A"][:, 1])
-    return zone & (gap > DECK_GAP)
+    # ponts modélisés pour de bon (data/reference/ponts.json, scripts/ponts.py) : murs et voûte à la place du tablier
+    return zone & (gap > DECK_GAP) & ~ponts.rangs_de_pont(ch)
 
 
 def runs(mask):
@@ -253,16 +255,21 @@ def terrain(ch, ref, deck, mnt, bands, tex_px, quality, ortho):
         if b - a >= 1:
             ring = np.vstack([ch["G"][a:b + 1, :2], ch["D"][a:b + 1, :2][::-1]])
             holes.append(shapely.make_valid(Polygon(ring)))
-    hole = shapely.union_all(holes)
+    # ponts modélisés (scripts/ponts.py) : trou sous chaque mur, sol au pied des deux faces, ouverture sous l'arche
+    pts = ponts.bords_terrain(ch) or {"trous": [], "ouvertures": [], "sommets": np.zeros((0, 3)),
+                                      "oter": {"gauche": np.zeros(len(deck), bool), "droite": np.zeros(len(deck), bool)}}
+    hole = shapely.union_all(holes + pts["trous"])
+    ouvert = shapely.union_all(pts["ouvertures"])
+    hole = hole.difference(ouvert)
     shapely.prepare(hole)
-    near = hole.buffer(0.5)
+    near = shapely.union(hole, ouvert).buffer(0.5)
     shapely.prepare(near)
     out = ~shapely.contains_xy(near, gx, gy)
     gx, gy = gx[out], gy[out]
     gz = mnt.z(gx, gy)
 
     # sommets de bord (exactement ceux de la route) et recalage du MNT sur 2 m
-    E = np.vstack([ch["G"][~deck], ch["D"][~deck]])
+    E = np.vstack([ch["G"][~deck & ~pts["oter"]["gauche"]], ch["D"][~deck & ~pts["oter"]["droite"]], pts["sommets"]])
     dz = E[:, 2] - mnt.z(E[:, 0], E[:, 1])
     d, k = cKDTree(E[:, :2]).query(np.column_stack([gx, gy]))
     w = np.clip(1 - d / BLEND, 0, 1)
@@ -439,7 +446,7 @@ def main():
     # vues : ensemble oblique (aperçu) et rapprochée sur le plus long pont (complet)
     A = to_gltf(ch["A"], ref)
     c = (A.min(0) + A.max(0)) / 2
-    a, b = max(runs(deck), key=lambda ab: ab[1] - ab[0])
+    a, b = max(runs(deck | ponts.rangs_de_pont(ch)) or [(0, len(ch["pk"]) - 1)], key=lambda ab: ab[1] - ab[0])     # vue du plus long pont
     m = (a + b) // 2
     t = A[min(m + 60, len(A) - 1)] - A[max(m - 60, 0)]
     t /= np.linalg.norm(t)
