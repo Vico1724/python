@@ -1,0 +1,180 @@
+"""Habille les vraies plantes du bord de route avec les modèles du jeu (27/12/2026).
+
+Demande du directeur : « Position, hauteur et essence réelles, garrigue continue, feuillage dense, plantes à l'échelle uniforme »,
+et « pose-le un peu plus haut plutôt que de le rapetisser ». Le jeu n'a ni chêne vert ni chêne blanc, et ses arbres ont tous
+un feuillage qui descend bas : posés tels quels, ils faisaient une haie dense là où la vraie route montre des troncs.
+
+Pour chaque plante mesurée (data/reference/vegetation_reelle.csv.gz : hauteur, premières branches, rayon, essence, pied) :
+  - le modèle, l'échelle (uniforme) et la hauteur de pose sont choisis ensemble pour que la cime, le rayon et les premières
+    branches tombent aux vraies hauteurs ;
+  - si le feuillage doit commencer plus haut que celui du modèle, l'arbre est posé plus haut, sur un tronc à nous
+    (MODELES_DE_TRONC : fûts et cépées, écorce libre de droits) ;
+  - sous DEGAGE_M au-dessus de la route, aucune branche ne passe le bord de l'enrobé ; plus haut, le vrai surplomb est permis ;
+  - un arbre dont le pied et la cime ne sont pas à l'aplomb l'un de l'autre est penché d'autant (12° au plus).
+Utilisé par 10b_vegetation_reelle.py ; les troncs sont fabriqués par 16_paquet_unreal.py (`troncs_du_projet`).
+"""
+from __future__ import annotations
+
+import json
+import math
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+RELEVES = ROOT / "pc" / "etape2_unreal" / "releves"
+ARBRES, SOL = "Foliage/Trees/", "Foliage/GroundCover/"
+DEGAGE_M = 4.3            # au-dessus de la route : rien ne dépasse le bord de l'enrobé plus bas
+ENTRE_M = 0.05            # tolérance au bord de l'enrobé
+SURPLOMB_M = 0.8          # au-dessus de DEGAGE_M : surplomb permis en plus de celui qui est mesuré
+PENCHE_MAX = 12.0         # degrés
+# essence -> (nom français écrit dans la table, [(modèle, malus)]). Le malus ajoute au coût : modèle moins ressemblant, ou à garder rare.
+MODELES = {
+    "pin_alep": ("pin d'Alep", [("AleppoPine/SM_AleppoPine01", 0), ("AleppoPine/SM_AleppoPine02", 0), ("AleppoPine/SM_AleppoPine03", 0.12), ("AleppoPine/SM_AleppoPine04", 0.05), ("AleppoPine/SM_AleppoPine05", 0),
+                                ("AleppoPine/SM_AleppoPine06", 0.10), ("AleppoPine/SM_AleppoPine07", 0), ("AleppoPine/SM_AleppoPine08", 0.10), ("AleppoPine/SM_AleppoPine09", 0), ("AleppoPine/SM_AleppoPine10", 0.05),
+                                ("AleppoPine/SM_AleppoPine11", 0), ("AleppoPine/SM_AleppoPine14", 0.10), ("AleppoPine/SM_AleppoPine15", 0)]),
+    "pin_sylvestre": ("autre pin (pignon ou maritime)", [("BlackpineMonteCarlo/SM_BlackpineMonteCarlo06", 0), ("BlackpineMonteCarlo/SM_BlackpineMonteCarlo09", 0), ("BlackpineMonteCarlo/SM_BlackpineMonteCarlo01", 0.1)]),
+    "autre:cedre": ("cèdre", [("BlackpineMonteCarlo/SM_BlackpineMonteCarlo01", 0), ("BlackpineMonteCarlo/SM_BlackpineMonteCarlo02", 0), ("BlackpineMonteCarlo/SM_BlackpineMonteCarlo12", 0), ("BlackpineMonteCarlo/SM_BlackpineMonteCarlo03", 0)]),
+    "chene_vert": ("chêne vert", [("Boxthorn/SM_Boxthorn01", 0), ("Boxthorn/SM_Boxthorn02", 0), ("Boxthorn/SM_Boxthorn03", 0.05), ("Boxthorn/SM_Boxthorn05", 0)]),
+    "chene_blanc": ("chêne pubescent", [("BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo01", 0), ("BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo02", 0), ("BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo03", 0.02), ("Blackmaple/SM_Blackmaple06", 0.05)]),
+    "olivier": ("olivier", [("Olivetree/SM_Olivetree01", 0), ("Olivetree/SM_Olivetree02", 0), ("Olivetree/SM_Olivetree03", 0)]),
+    "cypres": ("cyprès", [("Cypress/SM_Cypress01", 0), ("Cypress/SM_Cypress02", 0)]),
+    "genevrier": ("genévrier", [("Cypress/SM_Cypress03", 0), ("Cypress/SM_Cypress04", 0)]),
+    "figuier": ("figuier", [("Fig/SM_Fig01", 0), ("Fig/SM_Fig02", 0)]),
+}
+for _e, _n in (("erable", "érable"), ("frene", "frêne"), ("peuplier", "peuplier"), ("autre:amandier", "amandier"), ("autre:poirier", "poirier"), ("autre:pecher", "pêcher")):
+    MODELES[_e] = (_n, MODELES["chene_blanc"][1])
+BUISSONS = {
+    "buisson_persistant": ("buisson de chêne vert, filaire ou buis", [("Boxthorn/SM_Boxthorn01", 0), ("Boxthorn/SM_Boxthorn02", 0), ("Boxthorn/SM_Boxthorn03", 0.05), ("Willow/SM_Willow_04a", 0.08)]),
+    "buisson_genevrier": ("genévrier", [("Cypress/SM_Cypress03", 0), ("Cypress/SM_Cypress04", 0)]),
+    "buisson_genet": ("genêt", [("Willow/SM_Willow_04a", 0), ("Willow/SM_Willow_03a", 0.05)]),
+    "buisson_garrigue": ("garrigue (romarin, ciste, thym)", [("Willow/SM_Willow_01", 0), ("Willow/SM_Willow_03a", 0), ("Willow/SM_Willow_03b", 0), ("WillowFlower/SM_WillowFlower_02", 0.05)]),
+    "buisson_ronces": ("ronces", [("Willow/SM_Willow_04a", 0), ("Boxthorn/SM_Boxthorn03", 0), ("Willow/SM_Willow_03a", 0)]),
+    "buisson_caduc": ("buisson de chêne blanc", [("BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo03", 0), ("BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo02", 0)]),
+}
+FEUILLU_AU_SOL = {"SM_Boxthorn01", "SM_Boxthorn02", "SM_Boxthorn03", "SM_AleppoPine06", "SM_BlackmapleMonteCarlo03"}    # le tronc rajouté se perd dans le feuillage
+# Troncs du projet : à l'échelle 1, 15 cm de rayon à la jonction. Fûts : la jonction (haut du fût visible) est à `long` au-dessus
+# de la base, plus un cône de 0,5 m qui entre dans le modèle. Cépées (chênes en touffe) : base au sol, tiges de `long` m.
+RAYON_FUT = 0.15
+MODELES_DE_TRONC = {f"{g}{n}{v}": {"genre": g, "long": l, "graine": 100 * k + 10 * n + ord(v)} for k, g in enumerate(("FutPin", "FutChene")) for n, l in ((1, 2.0), (2, 3.6), (3, 6.5), (4, 11.0)) for v in "AB"}
+MODELES_DE_TRONC |= {f"Cepee{v}": {"genre": "Cepee", "long": 3.0, "graine": 900 + ord(v), "tiges": t} for v, t in (("A", 2), ("B", 3), ("C", 4))}
+
+
+def nom_de_tronc(m):
+    return f"SM_NotreDameDOrgnon{m}"
+
+
+@lru_cache(maxsize=1)
+def formes():
+    """{maillage : (dossier du jeu, hauteur, dix rayons, part du tronc nu, rayon au pied)}, en mètres, à l'échelle 1."""
+    P = {n: v for ms in json.loads((RELEVES / "profils_arbres.json").read_text(encoding="utf-8"))["familles"].values() for n, v in ms.items()}
+    D = {}
+    for d, ms in json.loads((RELEVES / "maillages_vegetation.json").read_text(encoding="utf-8"))["dossiers"].items():
+        for m, v in ms.items():
+            D[m] = (d, *v)
+    out = {}
+    for m, (d, h, l) in D.items():
+        if m in P:
+            r = np.array(P[m]["rayons_m"], float); H = float(P[m]["haut_m"])
+        else:
+            H = h / 100; r = np.interp((np.arange(10) + 0.5) / 10, [0, 0.15, 0.4, 0.8, 1], [0.55, 0.9, 1.0, 0.75, 0.3]) * l / 200
+        nu = 0.1 * int(np.argmax(r > 0.4 * r.max())); out[m] = (d, H, r, nu, float(r[0]))
+    return out
+
+
+# --- repères de la route (identiques dans le cloud et sur le PC) ------------------------------------------
+def bords():
+    import csv
+    r = list(csv.DictReader(open(ROOT / "data" / "processed" / "chaussee_precise.csv", encoding="utf-8")))
+    return np.array([float(x["pk_m"]) for x in r]), {k: np.array([[float(x[f"{a}_{k}"]) for a in "xyz"] for x in r]) for k in ("axe", "gauche", "droite")}
+
+
+def au_bord(xy, B):
+    """(PK final, écart à l'axe, distance au bord de l'enrobé du même côté, altitude de la route)."""
+    import pk_releve
+    pk, t = pk_releve.reperer(xy); s, L = B; demi = {k: np.interp(pk, s, np.linalg.norm(L[k][:, :2] - L["axe"][:, :2], axis=1)) for k in ("gauche", "droite")}
+    return pk, t, np.abs(t) - np.where(t < 0, demi["gauche"], demi["droite"]), np.interp(pk, s, L["axe"][:, 2])
+
+
+def vers_l_exterieur(pk, t):
+    """Vecteurs unitaires (n, 2) qui s'éloignent de l'axe, du côté de chaque point."""
+    import pk_releve
+    a = pk_releve._axe("final"); i = np.clip(np.searchsorted(a["s"], pk), 0, len(a["s"]) - 1)
+    return a["N"][i] * np.where(np.asarray(t) < 0, -1.0, 1.0)[:, None]
+
+
+# --- choix du modèle ---------------------------------------------------------------------------------------
+def habiller(essence, H, base, R, bord, dz, surplomb, cote, rng, arbre=True):
+    """Modèle, échelle et rehausse de n plantes de même essence.
+    H, base, R : hauteur, premières branches, rayon (m) ; bord : distance du pied au bord de l'enrobé ; dz : altitude du pied moins celle de
+    la route ; surplomb : ce dont la vraie cime dépasse sur l'enrobé ; cote (n, 10) : déplacement de l'axe de l'arbre vers la route, par dixième
+    de hauteur (arbre penché). Renvoie un dict de tableaux ; `ok` faux : aucun modèle ne tient."""
+    F = formes(); table = (MODELES if arbre else BUISSONS)[essence][1]; n = len(H); H, base, R = np.maximum(H, 0.25), np.asarray(base, float), np.maximum(R, 0.12)
+    rh = np.array([0, 0.06, 0.12, 0.2, 0.28, 0.36, 0.45, 0.55, 0.65]) if arbre else np.array([0.0]); mieux = np.full(n, np.inf); sortie = {"modele": np.zeros(n, int), "echelle": np.zeros(n), "rehausse": np.zeros(n)}
+    k10 = (np.arange(10) + 0.5) / 10; r_vrai = np.clip(0.0125 * H + 0.02, 0.04, 0.30)
+    e0, e1 = (0.18, 1.6) if arbre else (0.12, 1.7)
+    for q, (chemin, malus) in enumerate(table):
+        m = chemin.rsplit("/", 1)[1]; _, hm, prof, nu, r0 = F[m]; gris = rng.uniform(0, 0.22, n)
+        for z in rh:
+            for red in ((1.0,) if arbre else (1.0, 0.75, 0.55)):
+                zo = z * H; s = red * (H - zo) / hm; rm = prof.max() * s; b = zo + nu * hm * s
+                c = malus + gris + np.abs(np.log(rm / R)) + 1.3 * np.abs(b - base) / np.maximum(H, 1.0) + 0.12 * (z > 0) + 0.25 * z + 0.9 * np.maximum(np.abs(np.log(np.maximum(s, 1e-3))) - 1.1, 0) + (1 - red)
+                if z > 0 and m not in FEUILLU_AU_SOL:                      # pied du modèle trop épais pour être posé en l'air
+                    c = c + 0.5 * np.maximum(r0 * s / r_vrai - 1.7, 0)
+                c = np.where((s < e0) | (s > e1), c + 3.0, c)
+                if arbre:
+                    # rien sur l'enrobé sous DEGAGE_M ; plus haut, au plus le vrai surplomb et SURPLOMB_M
+                    zt = zo[:, None] + k10[None] * hm * s[:, None] + dz[:, None]; dep = prof[None] * s[:, None] - (bord[:, None] - cote); bas = zt < DEGAGE_M
+                    c = c + 4.0 * np.where(bas, np.maximum(dep - ENTRE_M, 0), np.maximum(dep - np.maximum(surplomb, 0)[:, None] - SURPLOMB_M, 0)).max(1)
+                else:
+                    c = c + 6.0 * np.maximum(rm * 0.9 - np.maximum(bord, 0) - 0.12, 0)
+                g = c < mieux; mieux = np.where(g, c, mieux); sortie["modele"][g] = q; sortie["echelle"][g] = s[g]; sortie["rehausse"][g] = zo[g]
+    sortie["cout"] = mieux; noms = [c for c, _ in table]; sortie["maillage"] = np.array([f"/Game/{(ARBRES if not c.startswith('Willow') else SOL)}{c}" for c in noms], dtype=object)[sortie["modele"]]
+    # débord qui reste après le meilleur choix : sous DEGAGE_M, sur l'enrobé
+    P = np.array([F[c.rsplit("/", 1)[1]][2] for c in noms])[sortie["modele"]]; hm = np.array([F[c.rsplit("/", 1)[1]][1] for c in noms])[sortie["modele"]]; s = sortie["echelle"]
+    zt = sortie["rehausse"][:, None] + k10[None] * (hm * s)[:, None] + dz[:, None]; dep = P * s[:, None] - (bord[:, None] - cote); sortie["debord_bas"] = np.where(zt < DEGAGE_M, dep, -9).max(1); sortie["rayon"] = P.max(1) * s; sortie["haut_modele"] = hm * s
+    return sortie
+
+
+def tronc(maillage, echelle, rehausse, haut_modele, H, essence, diam, alea, penche):
+    """(modèle de tronc, échelle, hauteur de sa base au-dessus du pied) sous un arbre posé à `rehausse` ; None s'il n'en faut pas."""
+    if rehausse < 0.10:
+        return None
+    m = maillage.rsplit("/", 1)[1]; F = formes()[m]; d = diam if diam and np.isfinite(diam) else 0.025 * H + 0.04; r = min(max(0.5 * d, 0.035), 0.42)
+    if m in FEUILLU_AU_SOL and "pin" not in essence:
+        haut = rehausse + 0.35 * haut_modele                                      # le tronc monte dans le feuillage
+        if alea < 0.55 and H < 9.5 and not (diam and np.isfinite(diam) and diam > 0.24):
+            v = "ABC"[int(alea / 0.55 * 3) % 3]; return f"Cepee{v}", haut / MODELES_DE_TRONC[f"Cepee{v}"]["long"], 0.0
+        jonction = haut
+    else:
+        r = max(r, min(0.95 * F[4] * echelle, 0.34)); jonction = rehausse + 0.01 * haut_modele
+    g = "FutPin" if "pin" in essence or "cedre" in essence else "FutChene"; s = r / RAYON_FUT; besoin = jonction / max(math.cos(math.radians(penche)), 0.8) + 0.35; v = "AB"[int(alea * 97) % 2]
+    n = next((k for k in (1, 2, 3, 4) if MODELES_DE_TRONC[f"{g}{k}{v}"]["long"] * s >= besoin), 4); L = MODELES_DE_TRONC[f"{g}{n}{v}"]["long"]; s = max(s, besoin / L)
+    return f"{g}{n}{v}", s, jonction - L * s
+
+
+def forme_de_tronc(m):
+    """Maillage d'un tronc du projet : positions (Y vers le haut), normales, UV (1 = 1 m), triangles ; base à Y = 0, axe au milieu."""
+    d = MODELES_DE_TRONC[m]; rng = np.random.default_rng(d["graine"]); L = d["long"]; V, N, U, T, k0 = [], [], [], [], 0
+
+    def tige(P, r, cotes):
+        nonlocal k0
+        n = len(P); t = np.gradient(P, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); u = np.cross(t, [0.0, 0.0, 1.0]); u /= np.linalg.norm(u, axis=1, keepdims=True); w = np.cross(t, u)
+        a = np.linspace(0, 2 * math.pi, cotes + 1); bosse = 1 + 0.07 * np.sin(3 * a[:-1] + rng.uniform(0, 6)) + rng.normal(0, 0.03, cotes); bosse = np.append(bosse, bosse[0])
+        s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); R = r[:, None] * bosse[None] * (1 + rng.normal(0, 0.02, (n, 1)))
+        dir_ = np.cos(a)[None, :, None] * u[:, None] + np.sin(a)[None, :, None] * w[:, None]; V.append((P[:, None] + R[:, :, None] * dir_).reshape(-1, 3)); N.append(dir_.reshape(-1, 3))
+        tour = max(1, round(2 * math.pi * float(r.mean()) / 0.45)); U.append(np.stack(np.broadcast_arrays((a / (2 * math.pi) * tour)[None], (s / 0.9)[:, None]), -1).reshape(-1, 2))
+        i, j = np.meshgrid(np.arange(n - 1), np.arange(cotes), indexing="ij"); q = lambda x, y: k0 + x * (cotes + 1) + y  # noqa: E731
+        T.append(np.stack([q(i, j), q(i + 1, j), q(i + 1, j + 1), q(i, j), q(i + 1, j + 1), q(i, j + 1)], -1).reshape(-1, 3)); k0 += n * (cotes + 1)
+
+    if d["genre"] == "Cepee":
+        a0 = rng.uniform(0, 2 * math.pi)
+        for i in range(d["tiges"]):
+            a = a0 + 2 * math.pi * (i + rng.uniform(-0.2, 0.2)) / d["tiges"]; y = np.linspace(-0.25, L, 8); e = 0.10 + (0.12 + 0.05 * rng.uniform()) * np.maximum(y, 0) + 0.02 * np.maximum(y, 0) ** 2 * rng.uniform(-1, 1)
+            c = np.cumsum(rng.normal(0, 0.025, (8, 2)), 0); c -= c[1]; tige(np.column_stack([e * math.cos(a) + c[:, 0], y, e * math.sin(a) + c[:, 1]]), rng.uniform(0.045, 0.085) * np.interp(y, [-0.25, 0.1, L], [1.5, 1.15, 0.6]), 7)
+    else:
+        n = {2.0: 5, 3.6: 7, 6.5: 9, 11.0: 12}[L]; y = np.append(np.linspace(0, L, n), [L + 0.18, L + 0.5]); c = np.cumsum(rng.normal(0, 0.028, (n, 2)) * math.sqrt(L / n), 0); c -= c[-1]; c -= np.linspace(1, 0, n)[:, None] * c[0]       # droit aux deux bouts
+        c = np.vstack([c, [[0, 0], [0, 0]]]); r = RAYON_FUT * np.append(np.interp(np.linspace(0, L, n), [0, L], [1.0 + 0.035 * L, 1.0]), [0.80, 0.30]); tige(np.column_stack([c[:, 0], y, c[:, 1]]), r, 9)
+    V, N, U, T = np.vstack(V), np.vstack(N), np.vstack(U), np.vstack(T).astype(np.int64); v = V[T]; f = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); neg = (f * N[T[:, 0]]).sum(1) < 0; T[neg] = T[neg][:, [0, 2, 1]]
+    return V, N, U, T

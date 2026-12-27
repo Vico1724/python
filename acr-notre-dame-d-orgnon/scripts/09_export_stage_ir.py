@@ -356,6 +356,11 @@ def troncs_proches():
     shapely.prepare(ruban)
     with open(f, encoding="utf-8") as h:
         a = list(csv.DictReader(h))
+    # NDO : vraies plantes du couloir (10b_vegetation_reelle.py) : tronc à sa place mesurée, sans tri ni réduction
+    reels = [r for r in a if r.get("maillage")]
+    if reels:
+        return [(float(r["x_l93"]), float(r["y_l93"]), float(r["z_sol_m"]), min(max(float(r["tronc_diam_m"]), 0.10), 0.70))
+                for r in reels if float(r["bord_m"]) <= TRONCS["distance_max_m"] and float(r["tronc_diam_m"]) >= 0.16]          # plus fin : il plie
     x = np.array([float(r["x_l93"]) for r in a]); y = np.array([float(r["y_l93"]) for r in a])
     z = np.array([float(r["z_sol_m"]) for r in a]); ht = np.array([float(r["hauteur_m"]) for r in a])
     diam = np.array([float(r.get("diametre_houppier_m") or 0) for r in a])

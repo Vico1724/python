@@ -1551,9 +1551,17 @@ def arbres_lointains(ref):
         haut = np.clip(mnh * rng.uniform(0.7, 1.2, len(X)), *ARBRES_LOIN["hauteur_m"])
         larg = rng.uniform(0.45, 1.0, len(X))            # largeur du houppier rapportée à la hauteur
         pin = rng.random(len(X)) < ARBRES_LOIN["part_pin"]
+        # NDO : essence lue sur la carte des photos aériennes (essences_du_paysage.py) au lieu d'un tirage à part fixe
+        import essences_du_paysage
+        parts = essences_du_paysage.parts(X, Y) if len(X) else None
+        genre = None if parts is None else (rng.random(len(X))[:, None] > np.cumsum(parts, 1)).sum(1).clip(0, 2)
+        if genre is not None:
+            pin = genre == 0
         n_pins += int(pin.sum())
         for i in range(len(X)):
             fam, elt, ess = ARBRES_LOIN["pin" if pin[i] else "feuillu"]
+            if genre is not None and genre[i] == 2:
+                fam, elt, ess = "Foliage/Trees/BlackmapleMonteCarlo", "SM_BlackmapleMonteCarlo02", "chêne pubescent"
             rows.append({"x_l93": f"{X[i]:.2f}", "y_l93": f"{Y[i]:.2f}", "z_sol_m": f"{alt[i]:.2f}", "hauteur_m": f"{haut[i]:.1f}",
                          "diametre_houppier_m": f"{larg[i] * haut[i]:.1f}", "essence": ess, "famille_jeu": fam, "element_jeu_propose": elt,
                          "regle_essence": "versant lointain", "dist_axe_m": f"{d[i]:.1f}", "pk_m": "", "cote": "", "detection": "tirage"})
@@ -1598,6 +1606,7 @@ SOUS_BOIS = {"de_m": 1.7, "a_m": 9.0, "pas_m": 1.1, "par_pas": 3, "mnh_min_m": 1
 # du fourré et des lacets suivent le nombre de places retenues : une place de plus écartée au départ décalait tout le
 # tirage qui suit, sur toute la spéciale (builds 19 et 20).
 _REGLES_BUILD_18 = False
+_VRAIES_PLANTES = False                                  # NDO : vrai quand 10b_vegetation_reelle.py a rempli le couloir
 
 
 def hors_du_bati(x, y, ok, quoi, murs, bavard=True):
@@ -1634,7 +1643,8 @@ def vegetation_de_bord(ref, semis, sous_bois, regles_build_18):
                               np.ones(len(arbres), bool), "arbres du semis", murs="depart")
             arbres = [r for r, k in zip(arbres, k_) if k]
         if sous_bois:
-            arbres += sous_bois_de_bord(ref, arbres)
+            if not _VRAIES_PLANTES:                      # NDO : le couloir porte les plantes mesurées au laser, pas un tirage
+                arbres += sous_bois_de_bord(ref, arbres)
             arbres += fourre_des_versants(arbres)
         return arbres
     finally:
@@ -1943,6 +1953,14 @@ def instances(P, ref, sol, ruban, pkf, args):
 
     with open(OUT / "arbres.csv", encoding="utf-8") as f:
         semis = list(csv.DictReader(f))
+    # NDO : les vraies plantes du couloir (10b_vegetation_reelle.py : elles portent un « maillage ») sont posées à part, telles
+    # quelles (paquet_vegetation.py) ; les tirages du sous-bois et du fourré ne servent plus qu'au-delà de 62 m de l'axe
+    global _VRAIES_PLANTES
+    reelles = [r for r in semis if r.get("maillage")]
+    semis = [r for r in semis if not r.get("maillage")]
+    _VRAIES_PLANTES = bool(reelles)
+    if reelles:
+        FOURRE["de_m"] = 62.0
     sous_bois = bool(args.sous_bois and not P.echantillon and args.pk_min is None)
     zone = regles_arbres.ZONE_DEPART_ARBRES_PK_MAX_M
     print(f"  végétation de bord, règles du build 18 (gardée au-delà du PK {zone:+.0f}) :")
@@ -1988,6 +2006,11 @@ def instances(P, ref, sol, ruban, pkf, args):
                   reglages=lambda chemin: {"distances_de_disparition_cm": ARBRES_LOIN["buissons"]["disparition_cm"], "ombre_dynamique": False})
     with gzip.open(OUT / "arbustes.csv.gz", "rt", encoding="utf-8") as f:
         arbustes = list(csv.DictReader(f))
+    if reelles and not P.echantillon and args.pk_min is None:
+        import sys
+        import paquet_vegetation
+        bilan.update(paquet_vegetation.poser(P, sys.modules[__name__], ref, sol, pkf, reelles, [r for r in arbustes if r.get("maillage")]))
+    arbustes = [r for r in arbustes if not r.get("maillage")]
     buissons_jeu = args.buissons == "jeu" and not P.echantillon
     if buissons_jeu:
         # arbustes de moins de 0,55 m : le script 10 leur donne une plante rampante (BroomCreeper), rendue en touffes

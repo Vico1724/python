@@ -1,0 +1,169 @@
+"""Étape 10b : dans le couloir de la route, les vraies plantes remplacent le semis de l'étape 10 (27/12/2026).
+
+    python scripts/10b_vegetation_reelle.py      (après 10 ; relançable : ses propres lignes sont d'abord retirées)
+
+Entrées : data/reference/vegetation_reelle.csv.gz (plantes mesurées au laser, essences et troncs lus sur les photos 360°),
+          data/reference/releve_bords/*.json (accotement, densité et espèces des buissons, tous les 10 à 15 m, septembre 2025),
+          data/reference/essences_5m.png (essences au-delà), chaussee_precise.csv, mnt_lidarhd_50cm.tif, arbres.csv, arbustes.csv.gz.
+Sorties : arbres.csv et arbustes.csv.gz réécrits. Colonnes ajoutées, lues par 16 et 09 : maillage, echelle, rehausse_m, lacet_deg,
+          tangage_deg, tronc, tronc_echelle, tronc_base_m, tronc_diam_m, bord_m. Une ligne qui a un `maillage` est posée telle quelle.
+Règles :
+  - rien n'est rapetissé ni retiré pour dégager la route : le modèle est choisi, posé plus haut ou penché (plantes_du_bord.py) ;
+  - le laser date de juin 2021, les photos de septembre 2025 : l'accotement (`larg`) est vidé de ses buissons, et la part du bord
+    cachée par des buissons est ramenée, par fenêtres de 10 m, à celle lue sur les photos (retraits et ajouts) ;
+  - un pied que ni le laser ni les photos ne montrent n'est jamais à moins de 1,2 m de l'enrobé.
+"""
+from __future__ import annotations
+
+import collections
+import csv
+import gzip
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import essences_du_paysage  # noqa: E402
+import pk_releve  # noqa: E402
+import plantes_du_bord as pb  # noqa: E402
+from acr_geo import OUT, ROOT  # noqa: E402
+
+REF = ROOT / "data" / "reference"
+COULOIR_M = 58.0
+PLUS = ["maillage", "echelle", "rehausse_m", "lacet_deg", "tangage_deg", "tronc", "tronc_echelle", "tronc_base_m", "tronc_diam_m", "bord_m"]
+MARQUE = "relevé laser et photos"
+GROUPE = {"chene_vert": "persistant", "filaire": "persistant", "buis": "persistant", "genevrier": "genevrier", "chene_kermes": "persistant", "lentisque": "persistant", "arbousier": "persistant",
+          "olivier": "persistant", "genet": "genet", "romarin": "garrigue", "thym": "garrigue", "ciste": "garrigue", "ronces": "ronces", "lierre": "ronces", "salsepareille": "ronces", "chene_blanc": "caduc",
+          "frene": "caduc", "erable": "caduc", "pin_alep": "persistant"}
+
+
+def sol(xy):
+    import rasterio
+    with rasterio.open(ROOT / "data" / "raw" / "mnt_lidarhd_50cm.tif") as s:
+        z = np.array([v[0] for v in s.sample(xy)], float)
+    return np.where(z < -1000, np.nan, z)
+
+
+def bords_lus():
+    """Relevé des photos par côté, au PK final : pk, accotement, part cachée par des buissons (0-1), leur hauteur, part d'herbe haute, espèces."""
+    P, vus = [], set()
+    for f in sorted((REF / "releve_bords").glob("bords_*.json")):
+        P += json.loads(f.read_text(encoding="utf-8"))
+    P = [e for e in sorted(P, key=lambda e: e["pk"]) if not (e["photo"] in vus or vus.add(e["photo"]))]; pk = pk_releve.convertir([e["pk"] for e in P]); o = np.argsort(pk); out = {}
+    for c in "gd":
+        L = []
+        for k in o:
+            e = P[k][c]; b = e.get("buis") or {}; esp = b.get("esp") or []; poids = {q: 1.0 / (i + 1) for i, q in enumerate(esp)}; tot = sum(poids.values()) or 1; r = collections.Counter()
+            for q, v in poids.items():
+                if q in GROUPE:
+                    r[GROUPE[q]] += v
+            herbe = poids.get("herbe_haute", 0) / tot; lar = float(e.get("larg") or 0)
+            L.append((float(pk[k]), min(lar, 8.0), float(b.get("dens") or 0) / 100, float(b.get("h") or 1.0), herbe, dict(r) or {"garrigue": 1.0}, e.get("apres") or "", e.get("sol") or ""))
+        out[c] = L
+    return out
+
+
+def lire_table():
+    with gzip.open(REF / "vegetation_reelle.csv.gz", "rt", encoding="utf-8") as f:
+        L = list(csv.DictReader(f))
+    num = lambda k: np.array([float(r[k] or "nan") for r in L])  # noqa: E731
+    return {"xy": np.column_stack([num("x_l93"), num("y_l93")]), "c": np.column_stack([num("x_houppier"), num("y_houppier")]), "H": num("hauteur_m"), "base": num("base_m"), "R": num("rayon_m"), "diam": num("diametre_m"),
+            "etage": num("etage").astype(int), "ess": np.array([r["essence"] for r in L], dtype=object), "photo": np.array([r["source"] != "laser" for r in L])}
+
+
+def garder(V, k):
+    return {a: v[k] for a, v in V.items()}
+
+
+def accorder_aux_photos(V, B, lus, rng):
+    """Buissons : retire ceux de l'accotement, puis ramène la part du bord cachée à celle lue sur les photos."""
+    pk, t, b, _ = pb.au_bord(V["xy"], B); buis = np.array([e.startswith("buisson") for e in V["ess"]]) | (V["H"] < 2.5); oter = np.zeros(len(pk), bool); ajouts = []; n_acc = n_dens = 0
+    for c, sg in (("g", -1), ("d", 1)):
+        L = lus[c]; s = np.array([e[0] for e in L]); lar, dens, hb, herbe = (np.array([e[k] for e in L]) for k in (1, 2, 3, 4)); cote = (t < 0) == (sg < 0); ici = cote & (pk > -160) & (pk < 6270)
+        acc = ici & buis & ~V["photo"] & (b < np.interp(pk, s, lar) - 0.35); oter |= acc; n_acc += int(acc.sum())
+        # bande vue de la route : du bout de l'accotement à 4 m plus loin
+        larg = np.interp(pk, s, lar); bande = ici & ~oter & (b < larg + 4.0) & (V["base"] < 1.3) & (V["H"] > 0.5)
+        for p0 in np.arange(-155.0, 6265.0, 10.0):
+            i = int(np.argmin(np.abs(s - (p0 + 5)))); d = float(np.interp(p0 + 5, s, dens)) * (1 - 0.7 * float(np.interp(p0 + 5, s, herbe))); q = np.arange(p0, p0 + 10, 0.25); k = np.flatnonzero(bande & (pk > p0 - 4) & (pk < p0 + 14)); vu = np.zeros(len(q), bool)
+            for j in k:
+                vu |= np.abs(q - pk[j]) < V["R"][j]
+            if vu.mean() > 1.25 * d + 0.12:                              # débroussaillé depuis 2021
+                for j in sorted((j for j in k if buis[j] and not V["photo"][j] and p0 <= pk[j] < p0 + 10), key=lambda j: b[j]):
+                    if vu.mean() <= 1.1 * d + 0.05:
+                        break
+                    oter[j] = True; n_dens += 1; vu = np.zeros(len(q), bool)
+                    for m in k:
+                        if not oter[m]:
+                            vu |= np.abs(q - pk[m]) < V["R"][m]
+            e = L[i]; noms, poids = list(e[5]), np.array(list(e[5].values())); poids = poids / poids.sum(); h0 = float(np.interp(p0 + 5, s, hb)); la = float(np.interp(p0 + 5, s, lar)); essais = 0
+            while vu.mean() < d - 0.03 and essais < 40 and e[6] not in ("parapet", "aire", "chemin", "mur"):
+                essais += 1; libre = np.flatnonzero(~vu); p = q[rng.choice(libre)] + rng.uniform(-0.2, 0.2); g = noms[rng.choice(len(noms), p=poids)]; h = float(np.clip(h0 * rng.uniform(0.5, 1.15) * (0.6 if g == "garrigue" else 1.0), 0.35, 2.6)); r = h * rng.uniform(0.45, 0.65)
+                ajouts.append((p, sg, la + 0.55 * r + 1.6 * rng.uniform() ** 1.5, h, r, f"buisson_{g}")); vu |= np.abs(q - p) < r
+    V = garder(V, ~oter); P, L_ = B; m = len(ajouts)
+    if m:
+        p, sg, bo, h, r = (np.array([a[k] for a in ajouts]) for k in range(5)); E = np.where((sg < 0)[:, None], *(np.column_stack([np.interp(p, P, L_[k][:, j]) for j in (0, 1)]) for k in ("gauche", "droite"))); xy = E + pb.vers_l_exterieur(p, sg) * bo[:, None]
+        neuf = {"xy": xy, "c": xy, "H": h, "base": np.zeros(m), "R": r, "diam": np.full(m, np.nan), "etage": np.full(m, 3), "ess": np.array([a[5] for a in ajouts], dtype=object), "photo": np.zeros(m, bool)}
+        V = {k: np.concatenate([V[k], neuf[k]]) for k in V}
+    return V, {"buissons_otes_de_l_accotement": n_acc, "buissons_otes_debroussailles": n_dens, "buissons_ajoutes_d_apres_photos": m}
+
+
+def main():
+    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); V, bilan = accorder_aux_photos(V, B, lus, rng); n = len(V["H"]); buis = np.array([e.startswith("buisson") for e in V["ess"]])
+    # pied : jamais sur la route ; un pied non vu reste à 1,2 m au moins
+    pk, t, b, zr = pb.au_bord(V["xy"], B); vu = V["photo"] | (np.hypot(*(V["xy"] - V["c"]).T) > 0.01); mini = np.where(buis, 0.55 * V["R"], np.where(V["photo"], 0.25, np.where(vu, 0.5, 1.2 + 1.1 * rng.random(n)))); court = np.maximum(mini - b, 0)
+    V["xy"] = V["xy"] + pb.vers_l_exterieur(pk, t) * court[:, None]; deplaces = int(((court > 0) & ~buis).sum()); loin_ = court > 4.5; pk, t, b, zr = pb.au_bord(V["xy"], B); _, _, bc, _ = pb.au_bord(V["c"], B); ext = pb.vers_l_exterieur(pk, t)
+    z = sol(V["xy"]); z = np.where(np.isfinite(z), z, zr); dz = z - zr
+    # penché : du pied vers la vraie cime
+    d = V["c"] - V["xy"]; dist = np.hypot(*d.T); ang = np.where(~buis & (dist > 0.25), np.minimum(np.degrees(np.arctan2(dist, 0.62 * V["H"])), pb.PENCHE_MAX), 0.0); u = d / np.maximum(dist, 1e-6)[:, None]
+    k10 = (np.arange(10) + 0.5) / 10; vers = -(u * ext).sum(1) * np.sin(np.radians(ang)); cote = vers[:, None] * k10[None] * V["H"][:, None]; sur = np.maximum(V["R"] - bc, 0)
+    R = {k: np.zeros(n, dtype=(object if k in ("maillage",) else float)) for k in ("maillage", "echelle", "rehausse", "debord_bas", "rayon", "haut_modele", "cout")}; nom = np.empty(n, dtype=object)
+    for e in sorted(set(V["ess"])):
+        k = np.flatnonzero(V["ess"] == e); arbre = not e.startswith("buisson"); table = pb.MODELES if arbre else pb.BUISSONS; ess = e if e in table else "chene_blanc"; nom[k] = table[ess][0]
+        for m in np.array_split(k, max(1, len(k) // 6000)):
+            r = pb.habiller(ess, V["H"][m], V["base"][m], V["R"][m], b[m], dz[m], sur[m], cote[m], rng, arbre)
+            for a in R:
+                R[a][m] = r[a]
+    garde = ~loin_ & ~((R["debord_bas"] > 0.6) & ~V["photo"] & ~buis); lacet = rng.uniform(-180, 180, n); lacet = np.where(ang > 0, np.degrees(np.arctan2(-u[:, 1], u[:, 0])), lacet); tang = np.where(ang > 0, -ang, np.where(buis, 0.0, rng.uniform(-2.5, 2.5, n)))
+    alea = rng.random(n); axe = B[1]["axe"][:, :2]
+    from scipy.spatial import cKDTree
+    da = cKDTree(axe).query(V["xy"])[0]; arbres, arbustes = [], []; troncs = collections.Counter()
+    for i in np.flatnonzero(garde):
+        H = R["rehausse"][i] + R["haut_modele"][i]; T = None if buis[i] else pb.tronc(R["maillage"][i], R["echelle"][i], R["rehausse"][i], R["haut_modele"][i], V["H"][i], V["ess"][i], V["diam"][i], alea[i], ang[i]); diam = V["diam"][i] if np.isfinite(V["diam"][i]) else 0.025 * V["H"][i] + 0.04
+        q = {"x_l93": f"{V['xy'][i, 0]:.2f}", "y_l93": f"{V['xy'][i, 1]:.2f}", "z_sol_m": f"{z[i]:.2f}", "hauteur_m": f"{H:.2f}", "dist_axe_m": f"{da[i]:.1f}", "pk_m": f"{pk[i]:.1f}", "cote": "gauche" if t[i] < 0 else "droite",
+             "famille_jeu": R["maillage"][i][len("/Game/"):].rsplit("/", 1)[0], "element_jeu_propose": R["maillage"][i].rsplit("/", 1)[1], "maillage": R["maillage"][i], "echelle": f"{R['echelle'][i]:.3f}", "rehausse_m": f"{R['rehausse'][i]:.2f}",
+             "lacet_deg": f"{lacet[i]:.1f}", "tangage_deg": f"{tang[i]:.1f}", "bord_m": f"{b[i]:.2f}"}
+        if buis[i]:
+            arbustes.append(q | {"diametre_m": f"{2 * R['rayon'][i]:.2f}"})
+        else:
+            if T:
+                q |= {"tronc": T[0], "tronc_echelle": f"{T[1]:.3f}", "tronc_base_m": f"{T[2]:.2f}"}; troncs[T[0]] += 1
+            arbres.append(q | {"diametre_houppier_m": f"{2 * R['rayon'][i]:.1f}", "essence": nom[i], "regle_essence": MARQUE, "detection": "photo" if V["photo"][i] else "laser", "tronc_diam_m": f"{diam:.2f}"})
+    # au-delà du couloir : le semis de l'étape 10, avec l'essence de la carte
+    fa, fb = OUT / "arbres.csv", OUT / "arbustes.csv.gz"; r = list(csv.DictReader(open(fa, encoding="utf-8"))); champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if q.get("regle_essence") != MARQUE]
+    xy = np.array([[float(q["x_l93"]), float(q["y_l93"])] for q in r]); loin = pb.au_bord(xy, B)[2] >= COULOIR_M; P = essences_du_paysage.parts(xy[:, 0], xy[:, 1]); hors = []
+    CHOIX = [("pin d'Alep", "Foliage/Trees/AleppoPine", "SM_AleppoPine04"), ("chêne vert", "Foliage/Trees/Boxthorn", "SM_Boxthorn02"), ("chêne pubescent", "Foliage/Trees/BlackmapleMonteCarlo", "SM_BlackmapleMonteCarlo02")]
+    for i in np.flatnonzero(loin):
+        q = r[i]
+        if P is not None and q["essence"] in ("pin d'Alep", "chêne vert", "chêne pubescent"):
+            k = int((rng.random() > np.cumsum(P[i])).sum().clip(0, 2)); q["essence"], q["famille_jeu"], q["element_jeu_propose"] = CHOIX[k]; q["regle_essence"] = "carte des essences (photos aériennes)"
+        hors.append(q)
+    with open(fa, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, champs + PLUS, lineterminator="\n", restval=""); w.writeheader(); w.writerows(arbres + hors)
+    with gzip.open(fb, "rt", encoding="utf-8") as f:
+        r = list(csv.DictReader(f))
+    champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if not q.get("maillage")]; xy = np.array([[float(q["x_l93"]), float(q["y_l93"])] for q in r]); loin = pb.au_bord(xy, B)[2] >= COULOIR_M; hors_b = [q for q, k in zip(r, loin) if k]
+    with gzip.GzipFile(fb, "wb", mtime=0) as brut:
+        import io
+        f = io.TextIOWrapper(brut, encoding="utf-8", newline=""); w = csv.DictWriter(f, champs + PLUS, lineterminator="\n", restval=""); w.writeheader(); w.writerows(arbustes + hors_b); f.flush()
+    h_vrai, h_mis = V["H"][garde & ~buis], (R["rehausse"] + R["haut_modele"])[garde & ~buis]; pres = garde & ~buis & (b < 10); re = R["rehausse"][pres]
+    bilan |= {"arbres_reels": len(arbres), "buissons_reels": len(arbustes), "arbres_au_dela": len(hors), "arbustes_au_dela": len(hors_b), "pieds_ecartes_de_la_route": deplaces, "retires": int((~garde).sum()), "dont_photographies": int((~garde & V["photo"]).sum()),
+              "ecart_de_hauteur_max_m": round(float(np.abs(h_vrai - h_mis).max()), 2), "a_moins_de_10_m": {"arbres": int(pres.sum()), "poses_plus_haut": int((re > 0.1).sum()), "rehausse_mediane_m": round(float(np.median(re[re > 0.1])), 2), "penches": int((ang[pres] > 3).sum()),
+              "branche_basse_sur_l_enrobe": int((R["debord_bas"][pres] > 0.1).sum())}, "echelles_5_50_95": [round(float(v), 2) for v in np.percentile(R["echelle"][garde & ~buis], [5, 50, 95])], "troncs": dict(sorted(troncs.items())),
+              "modeles": dict(collections.Counter(q["element_jeu_propose"] for q in arbres).most_common())}
+    (OUT / "vegetation_reelle_bilan.json").write_text(json.dumps(bilan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print(json.dumps(bilan, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

@@ -43,6 +43,7 @@ ETAPES = [
     (11, "11_route_ouvrages.py", "route texturée, marquage, tabliers et parapets", False),
     (12, "12_carrefours_annexes.py", "carrefours : voies fermées, îlot, balisage", False),
     (10, "10_semis_arbres.py", "semis des arbres et arbustes", False),
+    (100, "10b_vegetation_reelle.py", "vraies plantes du couloir : laser et photos (NDO)", False),
     (9, "09_export_stage_ir.py", "export « Stage IR » (ACR Extra Stages)", False),
     (13, "13_paysage_lointain.py", "paysage lointain jusqu'à l'horizon", False),
     (14, "14_textures_sol.py", "images de sol par dalle et relief fin", False),

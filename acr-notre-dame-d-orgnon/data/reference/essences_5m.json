@@ -1,0 +1,19 @@
+{
+ "x0": 919500.0,
+ "y1": 6257000.0,
+ "pas_m": 5.0,
+ "canaux": [
+  "pin_alep",
+  "chene_vert",
+  "chene_blanc"
+ ],
+ "exemples": 6999,
+ "exemples_lus_sur_photo": 703,
+ "juste_tronçons_mis_de_cote": 0.767,
+ "juste_sur_les_arbres_photographies": 0.711,
+ "part_moyenne": [
+  0.364,
+  0.259,
+  0.37
+ ]
+}
