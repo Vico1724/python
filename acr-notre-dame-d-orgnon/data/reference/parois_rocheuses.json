@@ -1,9 +1,8 @@
 {
-  "note": "SQUELETTE créé par creer_speciale.py le 27/12/2026 pour Notre-Dame d'Orgnon : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Parois et talus rocheux du bord de route, RELUS le 13/11/2026 sur des planches de la vidéo de reconnaissance (une vue tous les 6 m, scripts/24_planches_parois.py ; relevé brut dans data/reference/releve_parois_v2/). Chaque emprise est lue au PK où la roche arrive à hauteur de la voiture, puis ramenée au PK réel par scripts/calage_reco.py. Pourquoi cette relecture : en jeu (quatrième version), des parois étaient décalées de 20 à 40 m, deux fois trop hautes, ou posées là où il n'y a qu'un talus de terre ou de rocaille. L'ancienne liste est gardée sous parois_avant_la_relecture. decalage_m = distance du bord de chaussée au pied ; hauteur_m = au-dessus de la chaussée.",
-  "genres": {
-    "lite": "roche en place, front continu et raide : maillage de roche (16_paquet_unreal.py)",
-    "eboulis": "rocaille : talus incliné de pierres, de roche brisée et de terre ; pas de maillage, le sol y est peint en pierraille (15b_sols_du_jeu.py) et semé de pierres calcaires (16_paquet_unreal.py)"
-  },
-  "parois": [],
-  "parois_avant_la_relecture": []
+ "note": "Relevé du 27/12/2026 : la liste « parois » est vide, volontairement. À Notre-Dame d'Orgnon, les parois et les murets ne sont pas décrits par des emprises : leur relief vient du nuage LiDAR HD brut (scripts/roche_lidar.py, data/reference/roche_lidar.npz : 390 parois, environ 9 100 m²) et leur aspect des photos 360° (scripts/roche_photos.py) ; elles sont posées par scripts/paquet_roche.py à l'étape 16. Ne rien ajouter ici : la roche serait faite deux fois. Demande du directeur : nos propres parois et textures, ni roches ni matières du jeu, aucun relief retouché.",
+ "genres": {
+  "lite": "roche en place, front continu et raide : maillage de roche (16_paquet_unreal.py)",
+  "eboulis": "rocaille : talus incliné de pierres, de roche brisée et de terre ; pas de maillage, le sol y est peint en pierraille (15b_sols_du_jeu.py) et semé de pierres calcaires (16_paquet_unreal.py)"
+ },
+ "parois": []
 }

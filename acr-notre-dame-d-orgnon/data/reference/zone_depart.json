@@ -1,15 +1,525 @@
 {
-  "note": "SQUELETTE créé par creer_speciale.py le 27/12/2026 pour Notre-Dame d'Orgnon : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Inventaire fait le 14/11/2026 sur 24 captures Street View (oct. 2025) fournies par le directeur, lues en copies réduites. La position et le cap de chaque vue sont tirés de l'adresse Google visible en haut de chaque capture (latitude, longitude, cap, champ vertical), convertis en Lambert-93 et projetés sur chaussee_precise.csv (prolongé en ligne droite avant le PK -170). Les objets sont placés en croisant la direction de visée (champ horizontal déduit du champ vertical et du format de l'image), la distance au sol (caméra ≈ 2,5 m) et une vue de dessus fabriquée pour l'occasion (orthophoto IGN 20 cm, MNS − MNT LiDAR 50 cm, BD TOPO), à plat et dépliée le long de l'axe. Contrôle : la direction du cabanon tagué sur la capture 3 tombe à 0,5 m de son emprise BD TOPO. Limites : PK à ±3-5 m pour les objets vus sur deux vues, ±5-10 m sur une seule vue ; décalages latéraux à ±2-3 m ; hauteurs estimées d'après les voitures (1,5 m), les portes et portails (2 m) et la largeur de chaussée ; murs minces mal rendus par le LiDAR. Pour les murs et la lisse, emprise_l93 est une polyligne ; pour les points isolés, un seul point. Rien n'est modélisé ici ; aucune donnée existante n'a été modifiée. Côtés dans le sens de la course.",
-  "sens_des_captures": "Les numéros suivent le sens de la marche vers le départ : (3) au PK -162 juste après le carrefour avec la D3, (4) PK -143, (5) PK -111, (6) PK -90, (7) PK -70, (8) PK -60, puis plusieurs vues par panorama : (9)-(11) PK -40, (12)-(15) PK -30, (16)-(18) PK -19, (19)-(22) PK -9, (23)-(26) PK +2, au départ. Vérifié par les coordonnées de chaque vue, dont le PK croît strictement d'un panorama au suivant ; les vues d'un même panorama regardent dans plusieurs directions.",
-  "captures": [],
-  "objets": [],
-  "sol": [],
-  "chaussee": {
-    "largeur_m": 6.4,
-    "marquage": "Lignes de rive blanches continues des deux côtés, interrompues aux accès (bouche du parking PK -68…-52, aires de droite PK -32…-12 et -3…+12) ; ligne axiale continue du carrefour jusqu'au virage du parking (PK ≈ -65), puis discontinue à tirets longs ; flèche de rabattement dans la voie de droite vers le PK -55 ; petit repère jaune-vert peint au bout de la rive droite au PK ≈ 0 (départ). Le « D3D » posé sur la chaussée dans les captures est une étiquette de Google, pas une peinture.",
-    "remarques": "Largeur lue dans chaussee_precise.csv : 5,8-6,5 m du PK -170 au PK -80 (5,3 m au PK -120, valeur douteuse du tracé à la main), élargissement à 7,3-8,4 m dans le virage du parking (PK -70…-55), 6,4-6,9 m du PK -40 au départ. Enrobé gris clair usé, quelques reprises ; départ de la D3D en Y avec îlot et bretelle sur la D3 (PK -170…-145). Les positions de la caméra Google tombent à ≈ 2 m à gauche de l'axe dessiné du PK -40 au départ : soit la voiture roulait près de la rive gauche, soit l'axe de la zone d'approche est décalé ; les décalages latéraux de l'inventaire sont à ±2-3 m."
+ "note": "Zone de départ de Notre-Dame d'Orgnon (PK -120 à 45), relevée le 27/12/2026 sur les photos 360° Panoramax du 12/09/2025 (décor fixe) et sur les vidéos de course de 2026 (objets du rallye). Les objets sont ceux que posent les scripts : cette liste est un inventaire, relu dans mobilier_bord_de_route.json ; elle ne pose rien. PK de l'axe final, mètres au-delà du bord de l'enrobé. La vraie ligne de départ est vers le PK 2.",
+ "sens_des_captures": "Photos prises en descendant : le centre de chaque photo 360° regarde vers la descente ; le sens de la course est à 180°. PK de relevé.",
+ "captures": [
+  {
+   "photo": "69e0605c-97c2-49cd-a4c6-3d00e9d5f112",
+   "pk_releve_m": -122.7,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
   },
-  "a_verifier": [],
-  "constructions": [],
-  "constructions_note": "Volumes qui ne suivent pas la route, construits par scripts/12_carrefours_annexes.py (section « constructions de la zone de départ ») dans modele/annexes.glb (décor) et annexes_collision.glb (physique). Coordonnées Lambert-93. Types : batiment (polygone extrudé du pied au toit ; hauteur_m = faîtage au-dessus du terrain, calculée sur le MNS - MNT LiDAR quand elle vaut null), mur (polyligne extrudée, hauteur depuis le pied le plus bas), portail, bloc (pilier, monolithe), rampe (dalle drapée sur le terrain, sans collision), barriere. Les murs le long de la route sont dans ouvrages_parapets.json, la lisse et les petits objets dans mobilier_bord_de_route.json, les aires dans aires_et_pistes.json. Bâtiments BD TOPO écartés : batiment.21721022 (PK -188.7, 36.7 m) : hors des PK -170 à +20 (en projection sur l'axe prolongé); batiment.30852864 (PK -133.8, 24.9 m) : MNS - MNT nul sur l'emprise : pas de volume bâti dans le relevé LiDAR; batiment.48031274 (PK -183.5, 32.5 m) : hors des PK -170 à +20 (en projection sur l'axe prolongé)"
+  {
+   "photo": "ab54107f-ed37-4281-88dc-d54f1abb9528",
+   "pk_releve_m": -117.6,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "90517b0b-0c6b-4eaf-a1d2-b3b42d4f54cf",
+   "pk_releve_m": -112.6,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "71382ca5-967b-41bf-9b4a-56ec7f787834",
+   "pk_releve_m": -107.5,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "07b58133-30d3-462b-894f-970c313544ae",
+   "pk_releve_m": -102.4,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "13daa538-49ad-420d-b41a-878d703ccfb9",
+   "pk_releve_m": -97.2,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "bbb15bcd-c2ef-4efc-865e-1b93c8ff8acf",
+   "pk_releve_m": -92.1,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "ff7b26a3-1fa5-4450-b2ee-e3467bb48d7d",
+   "pk_releve_m": -86.9,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "6d082eeb-e79b-4fe2-806c-b59c1d632166",
+   "pk_releve_m": -81.7,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "26e66fd1-f6de-4324-9e3d-ab1de79c33af",
+   "pk_releve_m": -76.6,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "09c17c43-2d9f-4130-bd92-d8c4d73e821b",
+   "pk_releve_m": -71.4,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "56199035-678f-47f1-99a5-4dc2e838fcf5",
+   "pk_releve_m": -66.3,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "600dcfec-d4c0-4586-ade8-b7370949fad8",
+   "pk_releve_m": -61.3,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "8a4d2e62-c8ec-4e19-af10-037cb4e3bb63",
+   "pk_releve_m": -56.3,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "fd41c8b9-07fa-4097-b2b4-3cf61e70a908",
+   "pk_releve_m": -51.4,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "a20e3839-224c-43fa-858c-6a2bcd7f0cb7",
+   "pk_releve_m": -46.4,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "b3890dea-97f3-46fe-bf5e-6438db23b820",
+   "pk_releve_m": -41.5,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "53bef84e-6cf7-4597-83c6-4cb8aef65df9",
+   "pk_releve_m": -36.6,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "1ee692ba-526d-493e-b089-f36d6d9506b1",
+   "pk_releve_m": -31.4,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "027bee29-b17a-4f42-8726-1f5688630a87",
+   "pk_releve_m": -26.4,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "6384299e-bceb-414e-8645-3dd996730b20",
+   "pk_releve_m": -21.1,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "ff466f6d-0b4c-4c45-8eb3-2e5d700ede1c",
+   "pk_releve_m": -15.9,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "6ee7ca1c-7a3c-4f18-a57e-78d2073c9f6c",
+   "pk_releve_m": -10.9,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "fe9c38f2-97ce-4d14-8427-f8160334efd5",
+   "pk_releve_m": -5.8,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "b5082a74-9381-41de-a271-88cde748ab65",
+   "pk_releve_m": -0.7,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "fbeaa652-a42f-42ff-af5e-7adebf64b90c",
+   "pk_releve_m": 4.4,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "6a68a42d-b43d-4b7d-a0a0-8a0f395cafe6",
+   "pk_releve_m": 9.5,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "44a3bbe7-0fa3-46fd-a600-a1da9b2d29b0",
+   "pk_releve_m": 14.6,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "f5e4b408-29e2-4223-a35b-5033197321f2",
+   "pk_releve_m": 19.6,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "8bc6e3f5-0b7b-4e5a-a556-6aeea9a582d5",
+   "pk_releve_m": 24.8,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "6ef19af4-f045-471a-8bc9-c9b757a8220a",
+   "pk_releve_m": 29.8,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "9c5e9352-ca33-4200-ab9b-2add24aceece",
+   "pk_releve_m": 34.9,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  },
+  {
+   "photo": "c76787a2-8f43-42b9-9918-75de67b1be1e",
+   "pk_releve_m": 40.1,
+   "source": "Région Sud, Panoramax, Etalab 2.0"
+  }
+ ],
+ "objets": [
+  {
+   "genre": "aire_de_gravier",
+   "description": "aire plate de gravier clair au bord gauche de la ligne de départ : 8 m de profondeur au PK -3, 7 m au PK 2, 5 m au PK 5, 2 m au PK 8 ; pin isolé au fond, puis ravin",
+   "cote": "gauche",
+   "pk_debut_m": -4,
+   "pk_fin_m": 9,
+   "source": "photos 360°"
+  },
+  {
+   "genre": "talus_rocheux",
+   "description": "talus rocheux de 1,2 à 1,5 m, gros pins en haut",
+   "cote": "gauche",
+   "pk_debut_m": -40,
+   "pk_fin_m": -5,
+   "source": "photos 360° et laser"
+  },
+  {
+   "genre": "terrasse",
+   "description": "terrasse à rochers bas, blocs jusqu'à 1,4 m",
+   "cote": "droite",
+   "pk_debut_m": 5,
+   "pk_fin_m": 44,
+   "source": "photos 360°"
+  },
+  {
+   "genre": "projet_PoteauBois",
+   "description": "poteau de bois gris-brun de 7,2 m, plaque bleue (ligne téléphonique) (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": -118.9,
+   "l93": [
+    919943.83,
+    6256333.88
+   ],
+   "source": "relevé (photos 360°, laser)"
+  },
+  {
+   "genre": "projet_PoteauGris",
+   "description": "poteau métallique gris de 7,2 m (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": -108.8,
+   "l93": [
+    919937.97,
+    6256325.44
+   ],
+   "source": "relevé (photos 360°, laser)"
+  },
+  {
+   "genre": "projet_PoteauBois",
+   "description": "poteau de bois gris-brun de 7,2 m, plaque bleue (ligne téléphonique) (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": -75.5,
+   "l93": [
+    919922.75,
+    6256296.53
+   ],
+   "source": "relevé (photos 360°, laser)"
+  },
+  {
+   "genre": "projet_PoteauBois",
+   "description": "poteau de bois gris-brun de 7,2 m, plaque bleue (ligne téléphonique) (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": -61.3,
+   "l93": [
+    919921.85,
+    6256283.62
+   ],
+   "source": "relevé (photos 360°, laser)"
+  },
+  {
+   "genre": "projet_PoteauBois",
+   "description": "poteau de bois gris-brun de 7,2 m, plaque bleue (ligne téléphonique) (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": -29.3,
+   "l93": [
+    919926.22,
+    6256252.26
+   ],
+   "source": "relevé (photos 360°, laser)"
+  },
+  {
+   "genre": "projet_PoteauBois",
+   "description": "poteau de bois gris-brun de 7,2 m, plaque bleue (ligne téléphonique) (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": 7.9,
+   "l93": [
+    919932.89,
+    6256215.27
+   ],
+   "source": "relevé (photos 360°, laser)"
+  },
+  {
+   "genre": "projet_PoteauBois",
+   "description": "poteau de bois gris-brun de 7,2 m, plaque bleue (ligne téléphonique) (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": 30.7,
+   "l93": [
+    919931.78,
+    6256192.31
+   ],
+   "source": "relevé (photos 360°, laser)"
+  },
+  {
+   "genre": "projet_DangerEffaceCarre",
+   "description": "triangle de danger décoloré et petit panonceau (scripts/objets_du_projet.py)",
+   "cote": "droite",
+   "pk_m": 1.9,
+   "l93": [
+    919924.46,
+    6256220.63
+   ],
+   "source": "pan0075 : panneau de danger triangulaire (environ 0,7 m de côté) et panonceau carré (environ 0,4 m) sur un poteau métall"
+  },
+  {
+   "genre": "projet_JambeDeForceLongue",
+   "description": "jambe de force d'un poteau de bois, pied écarté (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": -75.7,
+   "l93": [
+    919923.86,
+    6256296.38
+   ],
+   "source": "jambe de force relevée"
+  },
+  {
+   "genre": "projet_JambeDeForce",
+   "description": "jambe de force d'un poteau de bois (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": -61.1,
+   "l93": [
+    919922.46,
+    6256283.44
+   ],
+   "source": "jambe de force relevée"
+  },
+  {
+   "genre": "projet_PanneauDES",
+   "description": "panneau de départ « D.E.S. PK00,000 » (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": 3.0,
+   "l93": [
+    919931.31,
+    6256220.11
+   ],
+   "source": "vidéo de course, depart : zv 3 s, g1 0 s"
+  },
+  {
+   "genre": "projet_PanneauCellule",
+   "description": "panneau « ATTENTION CELLULE PASSAGE INTERDIT » (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": 4.2,
+   "l93": [
+    919930.68,
+    6256218.86
+   ],
+   "source": "vidéo de course, depart : zv 3 s, g1 0 s"
+  },
+  {
+   "genre": "projet_PanneauCellule",
+   "description": "panneau « ATTENTION CELLULE PASSAGE INTERDIT » (scripts/objets_du_projet.py)",
+   "cote": "droite",
+   "pk_m": 1.8,
+   "l93": [
+    919925.31,
+    6256220.81
+   ],
+   "source": "vidéo de course, depart : zv 3 s et 12,8 s"
+  },
+  {
+   "genre": "projet_Cellule",
+   "description": "cellule de chronométrage sur petit trépied (scripts/objets_du_projet.py)",
+   "cote": "droite",
+   "pk_m": 2.3,
+   "l93": [
+    919925.15,
+    6256220.29
+   ],
+   "source": "vidéo de course, depart : zv 3 s et 13 s"
+  },
+  {
+   "genre": "projet_Cellule",
+   "description": "cellule de chronométrage sur petit trépied (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": 2.3,
+   "l93": [
+    919930.3,
+    6256220.73
+   ],
+   "source": "vidéo de course, depart : supposée : une cellule a toujours son vis-à-vis"
+  },
+  {
+   "genre": "horloge_de_depart",
+   "description": "horloge de départ sur trépied",
+   "cote": "gauche",
+   "pk_m": 7.5,
+   "l93": [
+    919930.98,
+    6256215.54
+   ],
+   "source": "vidéo de course, depart : zv 3 s, g1 1 s et 17,8 s (vue au ras du bord, reculée de 0,3 m)"
+  },
+  {
+   "genre": "projet_Batterie",
+   "description": "batterie au pied de l'horloge (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": 7.7,
+   "l93": [
+    919931.25,
+    6256215.36
+   ],
+   "source": "vidéo de course, depart : zv 3 s, g1 0 s"
+  },
+  {
+   "genre": "table_pliante",
+   "description": "petite table pliante (1,2 x 0,6 x 0,73 m) du parc d'assistance ; sans collision",
+   "cote": "gauche",
+   "pk_m": 4.2,
+   "l93": [
+    919932.97,
+    6256219.06
+   ],
+   "source": "vidéo de course, depart : zv 3 s"
+  },
+  {
+   "genre": "chaise_pliante",
+   "description": "chaise pliante de camping (0,6 x 0,9 x 1,1 m) ; sans collision",
+   "cote": "gauche",
+   "pk_m": 5.4,
+   "l93": [
+    919932.39,
+    6256217.8
+   ],
+   "source": "vidéo de course, depart : zv 3 s, g1 0 s"
+  },
+  {
+   "genre": "extincteur",
+   "description": "extincteur rouge posé au sol (0,42 m), vu aux postes 2658 et 3206 de la vidéo de course ; sans collision",
+   "cote": "gauche",
+   "pk_m": 4.6,
+   "l93": [
+    919931.25,
+    6256218.51
+   ],
+   "source": "vidéo de course, depart : zv 3 s"
+  },
+  {
+   "genre": "projet_Balai",
+   "description": "balai à manche jaune (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": 4.8,
+   "l93": [
+    919931.68,
+    6256218.34
+   ],
+   "source": "vidéo de course, depart : zv 3 s"
+  },
+  {
+   "genre": "projet_Glaciere",
+   "description": "glacière (scripts/objets_du_projet.py)",
+   "cote": "gauche",
+   "pk_m": 6.0,
+   "l93": [
+    919933.29,
+    6256217.28
+   ],
+   "source": "vidéo de course, depart : g1 23,4 s (caisse à couvercle bleu)"
+  },
+  {
+   "genre": "projet_Balise",
+   "description": "balise blanche à bandes rouges (scripts/objets_du_projet.py)",
+   "cote": "droite",
+   "pk_m": 30.2,
+   "l93": [
+    919925.63,
+    6256192.6
+   ],
+   "source": "vidéo de course, depart : zv 16,4 s, g1 26 s (panneau rayé)"
+  },
+  {
+   "genre": "voiture_garee_monospace",
+   "description": "voiture gris garée dans n'importe quel sens (parking, aire) : même maillage que les types voiture_*, collision en cylindre de 2,4 m (indépendante de l'orientation, plus étroite que la voiture). véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
+   "cote": "gauche",
+   "pk_m": 8.8,
+   "l93": [
+    919932.75,
+    6256214.31
+   ],
+   "source": "vidéo de course, depart : g1 0 s et 24,2 s, zv 14,2 s"
+  },
+  {
+   "genre": "voiture_garee_fourgon",
+   "description": "fourgon du jeu, garé dans n'importe quel sens (collision en cylindre, indépendante de l'orientation)",
+   "cote": "gauche",
+   "pk_m": 1.6,
+   "l93": [
+    919935.79,
+    6256221.86
+   ],
+   "source": "vidéo de course, depart : g1 0 s, zv 3 s (fourgon blanc, avant vers le bois ; avancé de 2,5 m : celui du jeu est plus long et dépasserait du replat)"
+  },
+  {
+   "genre": "voiture_garee_fourgon",
+   "description": "fourgon du jeu, garé dans n'importe quel sens (collision en cylindre, indépendante de l'orientation)",
+   "cote": "droite",
+   "pk_m": 26.0,
+   "l93": [
+    919924.21,
+    6256196.81
+   ],
+   "source": "vidéo de course, depart : g1 0 s (dépanneuse à plateau : le jeu n'en a pas, fourgon à la place)"
+  }
+ ],
+ "sol": [
+  {
+   "pk_debut_m": -40,
+   "pk_fin_m": 0,
+   "cote": "droite",
+   "nature": "1 à 2 m d'aiguilles de pin, puis descente boisée",
+   "largeur_m": 1.5
+  },
+  {
+   "pk_debut_m": -40,
+   "pk_fin_m": -5,
+   "cote": "gauche",
+   "nature": "aiguilles de pin au pied du talus rocheux",
+   "largeur_m": 1.0
+  },
+  {
+   "pk_debut_m": -4,
+   "pk_fin_m": 9,
+   "cote": "gauche",
+   "nature": "gravier calcaire clair",
+   "largeur_m": 6.0
+  },
+  {
+   "pk_debut_m": 0,
+   "pk_fin_m": 45,
+   "cote": "droite",
+   "nature": "aiguilles, terre et pierres basses",
+   "largeur_m": 2.0
+  }
+ ],
+ "chaussee": {
+  "largeur_m": 4.9,
+  "marquage": "aucun ; seule peinture : un petit rectangle jaune à droite vers le PK 2",
+  "etat": "enduit gravillonné gris, sain"
+ },
+ "a_verifier": [
+  "Cellule de gauche au départ : supposée (seule celle de droite se voit).",
+  "Dépanneuse de l'organisation : remplacée par un fourgon, le jeu n'en a pas.",
+  "Public vu au départ, à droite (PK 17, 42, 103, 112, 297) : non posé, le jeu n'a que dix personnages."
+ ],
+ "constructions": [],
+ "constructions_note": "Aucune construction dans la zone de départ. Les constructions de la spéciale (portail d'Orgnon, oratoires, maisons, hangars, glissière de bois) sont dans constructions.json, dessinées par scripts/constructions.py et ajoutées par les étapes 12 et 16."
 }

@@ -1,10 +1,10 @@
 {
-  "note": "SQUELETTE créé par creer_speciale.py le 27/12/2026 pour Notre-Dame d'Orgnon : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Nature du bord de route, là où le relevé laser ne suffit pas à la dire : le laser mesure le dessus de la végétation, pas ce qu'il y a dessous, et il est plus ancien que la reconnaissance. Lu par scripts/regles_arbres.py (bords_vegetation), utilisé par 16_paquet_unreal.py (sous-bois, haies, arbres du décor) et par 09_export_stage_ir.py (troncs de la physique). Hors de ces zones, règle générale tirée du même relevé : une bande d'herbe de 2 à 3 m, puis un fourré dense. PK à ±20 m (une paire tous les 40 m).",
-  "genres": {
-    "haie_au_ras": "haie dense et irrégulière de 3 à 5 m à moins d'un mètre de la chaussée (effet de couloir)",
-    "ouvert": "plateau ou pré ouvert : pas de sous-bois au bord, un arbre sur quatre gardé à moins de 16 m du bord",
-    "clair": "sous-bois clair ou accotement dégagé : pas de buissons au bord, les arbres restent",
-    "pinede_claire": "pinède à hauts troncs nus : très peu de sous-bois"
-  },
-  "zones": []
+ "note": "Relevé du 27/12/2026 : la liste « zones » est vide, volontairement. La nature du bord est lue tous les 10 à 15 m et des deux côtés sur les photos 360° (data/reference/releve_bords/, 18 lots) et appliquée directement : plantes mesurées au laser et essences lues sur les photos (data/reference/vegetation_reelle.csv.gz, scripts/10b_vegetation_reelle.py), sol du bord (scripts/bords_lus.py). Les règles par zone du Grand Caunet (haie au ras, bord ouvert, pinède claire) retireraient de vrais arbres : elles ne servent pas ici.",
+ "genres": {
+  "haie_au_ras": "haie dense et irrégulière de 3 à 5 m à moins d'un mètre de la chaussée (effet de couloir)",
+  "ouvert": "plateau ou pré ouvert : pas de sous-bois au bord, un arbre sur quatre gardé à moins de 16 m du bord",
+  "clair": "sous-bois clair ou accotement dégagé : pas de buissons au bord, les arbres restent",
+  "pinede_claire": "pinède à hauts troncs nus : très peu de sous-bois"
+ },
+ "zones": []
 }

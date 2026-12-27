@@ -1,0 +1,83 @@
+"""Carte de couleur du sol corrigée d'après les photos 360° (27/12/2026). Utilisée par l'étape 16 (terrain_jeu).
+
+Le terrain du jeu multiplie ses matières par une carte de couleur de 1,6 m par pixel, tirée jusqu'ici de la photo aérienne. Sous les
+arbres, cette photo ne montre que les cimes : le sol des sous-bois prenait le vert sombre des feuillages, alors qu'il est couvert de
+feuilles mortes et d'aiguilles brunes. Deux corrections :
+  1. sous un couvert de plus de 2 m (laser), une teinte neutre : la couleur vient de la matière peinte (litière), pas des cimes ;
+  2. à moins de 12 m de la route, l'écart local mesuré sur les photos (teinte_du_bord.py) : le rapport du sol du bord à l'enrobé, divisé
+     par le rapport habituel de la même sorte de sol. Une terre plus rouge ou un gravier plus clair ressortent donc à leur vraie place.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pk_releve  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+REFERENCE = np.array([125.0, 118.0, 105.0])            # sRVB : teinte moyenne de la carte sous laquelle les matières du jeu ont été réglées (Grand Caunet)
+# Rapport sol / enrobé médian par sorte de sol (lumière linéaire), mesuré sur les 1 239 photos : (0,12 à 0,6 m), (0,6 à 1,4), (1,4 à 2,6), (2,6 à 4,4)
+HABITUEL = {"herbe_seche": ((0.77, 0.60, 0.40), (0.73, 0.60, 0.37), (0.72, 0.59, 0.37), (0.64, 0.53, 0.32)), "feuilles_mortes": ((0.95, 0.70, 0.49), (0.73, 0.58, 0.37), (0.52, 0.44, 0.26), (0.42, 0.37, 0.23)),
+            "gravier_clair": ((0.99, 0.81, 0.68), (0.96, 0.78, 0.62), (0.77, 0.61, 0.45), (0.78, 0.64, 0.42)), "aiguilles": ((0.96, 0.72, 0.56), (0.92, 0.75, 0.55), (0.96, 0.80, 0.45), (0.95, 0.75, 0.46)),
+            "terre_rouge": ((0.80, 0.64, 0.46), (0.75, 0.60, 0.42), (0.75, 0.60, 0.40), (0.70, 0.56, 0.37)), "terre_brune": ((0.80, 0.64, 0.46), (0.75, 0.60, 0.42), (0.65, 0.53, 0.35), (0.62, 0.51, 0.33))}
+TOUTES = ((0.88, 0.69, 0.50), (0.80, 0.65, 0.44), (0.68, 0.55, 0.36), (0.62, 0.52, 0.32))
+PRES_M = (6.0, 12.0)
+FORCE_CLARTE, FORCE_TEINTE = 0.5, 0.85                 # la clarté d'une photo garde un reste d'ombre et de soleil ; la teinte est plus sûre
+CLARTE, TEINTE = (0.72, 1.35), (0.78, 1.28)
+
+
+def _lin(c):
+    c = np.asarray(c, float) / 255.0; return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def _srvb(c):
+    c = np.clip(c, 0, 1); return 255.0 * np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - 0.055)
+
+
+def couvert(x, y, pas=1.5):
+    """Part (0-1) couverte par de la végétation de plus de 2 m aux points Lambert-93, d'après le laser."""
+    import rasterio
+    from rasterio.enums import Resampling
+    from scipy import ndimage as ndi
+    a = {}
+    for k in ("mns", "mnt"):
+        with rasterio.open(ROOT / "data" / "raw" / f"{k}_lidarhd_50cm.tif") as s:
+            f = max(1, int(round(pas / s.transform.a))); a[k] = s.read(1, out_shape=(s.height // f, s.width // f), resampling=Resampling.average).astype(np.float32); T = s.transform; f0, f1 = s.width / (s.width // f), s.height / (s.height // f)
+    h = np.nan_to_num(np.where((a["mns"] < -100) | (a["mnt"] < -100), 0, a["mns"] - a["mnt"])); c = ndi.gaussian_filter(np.clip((h - 1.2) / 1.6, 0, 1), 0.8)
+    return ndi.map_coordinates(c, [(T.f - np.asarray(y)) / (-T.e * f1) - 0.5, (np.asarray(x) - T.c) / (T.a * f0) - 0.5], order=1, mode="nearest")
+
+
+def ecart_local(pk, t, dist):
+    """Écart (n, 3) entre la teinte mesurée au bord et la teinte habituelle du même sol, en rapport linéaire."""
+    import bords_lus
+    import teinte_du_bord
+    L = teinte_du_bord.lire(); B = bords_lus.Bords(); milieux = np.array([np.mean(b) for b in teinte_du_bord.BANDES[1:]]); out = np.ones((len(pk), 3)); u = np.interp(dist, milieux, np.arange(len(milieux))); i0 = np.clip(u.astype(int), 0, len(milieux) - 2); f = (u - i0)[:, None]
+    for c, k, m in (("gauche", "g", t < 0), ("droite", "d", t >= 0)):
+        p, R = L[c]; j = np.clip(np.searchsorted(p, pk[m]), 1, len(p) - 1); a = np.clip((pk[m] - p[j - 1]) / np.maximum(p[j] - p[j - 1], 1e-6), 0, 1)[:, None]; r = np.arange(m.sum())
+        val = [np.log(R[j - 1, 1 + q]) * (1 - a) + np.log(R[j, 1 + q]) * a for q in range(len(milieux))]; V = np.stack(val, 1); mes = V[r, i0[m]] * (1 - f[m]) + V[r, i0[m] + 1] * f[m]
+        s = B.t[k]["sol"][B.rang(pk[m])]; H = np.log(np.array([HABITUEL.get(q, TOUTES) for q in s])); hab = H[r, i0[m]] * (1 - f[m]) + H[r, i0[m] + 1] * f[m]; out[m] = np.exp(mes - hab)
+    return out
+
+
+def corriger(carte, x93, y93, bilan=None):
+    """carte (n, m, 3), sRVB 0-255 à sa clarté finale ; x93, y93 (n, m). Renvoie la carte corrigée."""
+    from scipy.spatial import cKDTree
+    rng = np.random.default_rng(27); f = np.asarray(carte, np.float32).copy(); c = couvert(x93, y93)[..., None]; from scipy import ndimage as ndi
+    g = ndi.gaussian_filter(rng.normal(size=x93.shape), 2.5); g /= g.std(); neutre = REFERENCE * (1 + 0.05 * np.clip(g, -2, 2))[..., None]; f = f * (1 - 0.85 * c) + neutre * 0.85 * c
+    axe = pk_releve._axe("final"); xy = np.column_stack([x93.ravel(), y93.ravel()]); boite = (xy[:, 0] > axe["P"][:, 0].min() - 20) & (xy[:, 0] < axe["P"][:, 0].max() + 20) & (xy[:, 1] > axe["P"][:, 1].min() - 20) & (xy[:, 1] < axe["P"][:, 1].max() + 20)
+    k = np.flatnonzero(boite); k = k[np.isfinite(cKDTree(axe["P"][::3, :2]).query(xy[k], distance_upper_bound=PRES_M[1] + 5.0)[0])]
+    import plantes_du_bord as pb
+    pk, t, d, _ = pb.au_bord(xy[k], pb.bords()); e = ecart_local(pk, t, np.maximum(d, 0.0)); L = np.array([0.2126, 0.7152, 0.0722]); cl = e @ L; te = e / cl[:, None]
+    cl = np.clip(cl ** FORCE_CLARTE, *CLARTE); te = np.clip(te ** FORCE_TEINTE, *TEINTE); w = 1 - np.clip((d - PRES_M[0]) / (PRES_M[1] - PRES_M[0]), 0, 1); w = (w * w * (3 - 2 * w))[:, None]
+    r = f.reshape(-1, 3); r[k] = r[k] * (1 - w) + _srvb(_lin(REFERENCE) * te * cl[:, None]) * w
+    if bilan is not None:
+        bilan.update({"part_sous_couvert": round(float(c.mean()), 3), "pixels_pres_de_la_route": int(len(k)), "clarte_5_50_95": np.percentile(cl, [5, 50, 95]).round(2).tolist(), "rouge_sur_bleu_5_50_95": np.percentile(te[:, 0] / te[:, 2], [5, 50, 95]).round(2).tolist()})
+    return np.clip(f, 0, 255)
+
+
+if __name__ == "__main__":
+    import cv2
+    X, Y = np.meshgrid(np.arange(919700, 922300, 1.6), np.arange(6256500, 6253300, -1.6)); b = {}; m = corriger(np.tile(REFERENCE * 0.9, X.shape + (1,)), X, Y, b); print(b); cv2.imwrite(sys.argv[1], m[..., ::-1].astype(np.uint8))

@@ -345,6 +345,24 @@ def voiture(nom, lo, hi, coul, fourgon):
     me = bpy.data.meshes.new(nom); me.from_pydata(V, [], F); me.materials.append(matiere_simple("caisse_" + nom, coul)); me.materials.append(matiere_simple("vitres", (0.05, 0.055, 0.06))); me.polygons.foreach_set("material_index", I); me.update(); return me
 
 
+def piquet(nom, haut):
+    """Piquet de rubalise du jeu : fût mince sur un pied rond (l'emprise du modèle est celle du pied, pas du fût)."""
+    P, T = _tubes([(np.array([[0, 0, 0.05], [0, 0, haut]]), np.array([0.02, 0.02])), (np.array([[0, 0, 0.0], [0, 0, 0.05], [0, 0, 0.055]]), np.array([0.2, 0.19, 0.02]))], 10)
+    return maillage(nom, P, T, None, matiere_simple("piquet", (0.80, 0.80, 0.78)))
+
+
+def personne(k, role):
+    """Silhouette d'un personnage du jeu (les vrais ne sont pas dans le cloud) : place, taille et couleur seulement."""
+    v = np.linspace; corps = [(np.array([[0, s * 0.10, 0.0], [0, s * 0.10, 0.45], [0, s * 0.09, 0.88]]), np.array([0.06, 0.065, 0.085])) for s in (-1, 1)]
+    buste = [(np.array([[0, 0, z] for z in v(0.86, 1.48, 5)]), np.array([0.15, 0.17, 0.18, 0.19, 0.10]))] + [(np.array([[0, s * 0.21, 1.40], [0.03, s * 0.27, 1.12], [0.12, s * 0.24, 0.90]]), np.array([0.06, 0.05, 0.04])) for s in (-1, 1)]
+    tete = [(np.array([[0, 0, z] for z in v(1.50, 1.76, 5)]), np.array([0.05, 0.09, 0.105, 0.095, 0.03]))]; V, T, I, d = [], [], [], 0
+    for m, L in enumerate((corps, buste, tete)):
+        P, t = _tubes(L, 9); V.append(P); T.append(t + d); I += [m] * len(t); d += len(P)
+    haut = (0.85, 0.42, 0.10) if any(w in role.lower() for w in ("commissaire", "officiel", "marshal")) else [(0.16, 0.20, 0.30), (0.33, 0.35, 0.30), (0.45, 0.16, 0.14), (0.22, 0.22, 0.23)][k % 4]
+    me = maillage(f"personne_{k}", np.vstack(V), np.vstack(T), None, matiere_simple("pantalon", (0.17, 0.18, 0.22))); me.materials.append(matiere_simple(f"veste_{haut}", haut)); me.materials.append(matiere_simple("peau", (0.72, 0.55, 0.45)))
+    me.polygons.foreach_set("material_index", np.array(I, np.int32)); me.update(); return me
+
+
 class Scene:
     def __init__(self, cams, exclure=()):
         self.m = json.loads((PAQUET / "manifeste.json").read_text(encoding="utf-8")); self.ref = json.loads((ROOT / "modele" / "repere.json").read_text(encoding="utf-8"))
@@ -432,7 +450,9 @@ class Scene:
             me = touffe(nom, dim["haut_cm"] / 100, dim["largeur_cm"] / 100, self.feuille)
         else:
             t = self.props.get(nom, {}); b = t.get("bornes_cm") or {"min": [-20, -20, 0], "max": [20, 20, 100 * t.get("hauteur_native_m", 1.0)]}; lo, hi = np.array(b["min"]) / 100, np.array(b["max"]) / 100; k = t.get("type", "")
-            if k.startswith("voiture"):
+            if k == "piquet_rubalise":
+                me = piquet(nom, hi[2])
+            elif k.startswith("voiture"):
                 me = voiture(nom, lo, hi, COULEURS_JEU.get(k, (0.55, 0.56, 0.58)), "fourgon" in k)
             else:
                 P = np.array([[x, -y, z] for z in (lo[2], hi[2]) for x, y in ((lo[0], hi[1]), (hi[0], hi[1]), (hi[0], lo[1]), (lo[0], lo[1]))]); F = np.array([[0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7], [4, 5, 6], [4, 6, 7]])
@@ -464,6 +484,13 @@ class Scene:
             A = np.array(L); semer("lot_" + k.rsplit("/", 1)[-1], self.sc, self.modele(k), A[:, :3], A[:, 3:6], np.repeat(A[:, 6:], 3, 1)); n += len(A)
         return n
 
+    def personnages(self, f):
+        """Silhouettes aux places des personnages (liste écrite par comparaison_photos.py, d'après mobilier.personnages())."""
+        for k, p in enumerate(json.loads(f.read_text(encoding="utf-8")) if f.exists() else []):
+            q = self.local((p["x"], p["y"], p["z"]))
+            if self.dist(q)[0] < 200:
+                o = bpy.data.objects.new(p["actor"], personne(k, p["role"])); o.location = q; o.rotation_euler = (0, 0, math.radians(90 - p["cap_deg"])); self.sc.collection.objects.link(o)
+
     def ciel(self, az, el):
         w = self.sc.world or bpy.data.worlds.new("ciel"); self.sc.world = w; w.use_nodes = True; T = w.node_tree; T.nodes.clear()
         s = T.nodes.new("ShaderNodeTexSky"); s.sky_type = "MULTIPLE_SCATTERING"; s.sun_disc = True; s.sun_elevation = math.radians(el); s.sun_rotation = math.radians(az); s.altitude = 400; s.air_density = 1.0; s.aerosol_density = 1.6; s.ozone_density = 1.0
@@ -488,7 +515,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cameras"); ap.add_argument("sortie"); ap.add_argument("--ech", type=int, default=24); ap.add_argument("--fils", type=int, default=4)
     ap.add_argument("--exclure", default=""); a = ap.parse_args(sys.argv[1:])
     cams = json.loads(Path(a.cameras).read_text(encoding="utf-8")); D = Path(a.sortie); D.mkdir(parents=True, exist_ok=True); t = time.time()
-    S = Scene(cams, [x for x in a.exclure.split(",") if x]); nt = S.maillages(); t1 = time.time(); ni = S.instances(); print(f"scène : {nt} triangles en {t1 - t:.0f} s, {ni} plantes et objets en {time.time() - t1:.0f} s", flush=True); soleil = None
+    S = Scene(cams, [x for x in a.exclure.split(",") if x]); nt = S.maillages(); t1 = time.time(); ni = S.instances(); S.personnages(Path(a.cameras).parent / "personnages.json"); print(f"scène : {nt} triangles en {t1 - t:.0f} s, {ni} plantes et objets en {time.time() - t1:.0f} s", flush=True); soleil = None
     for c in cams:
         s = tuple(c.get("soleil", (243.0, 31.0)))
         if s != soleil:

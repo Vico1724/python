@@ -856,6 +856,11 @@ def terrain_jeu(P, ref, args, ch, ruban):
     gain = 1.0
     moy = carte[dedans].mean(0)
     carte = carte * (SOL_CARTE_CIBLE["moyenne"] / m_lum)
+    # NDO (27/12/2026) : sous les arbres, la photo aérienne ne montre que les cimes ; près de la route, teintes lues sur les photos 360°
+    import carte_du_sol
+    corr = {}
+    carte = carte_du_sol.corriger(carte, x93, y93, corr)
+    print(f"  carte de couleur corrigée d'après les photos : {corr}")
     carte = np.clip(carte, 0, 255).astype(np.uint8)
     P.texture("T_Sol_Carte", "terrain_jeu", tex_dest, Image.fromarray(carte, "RGB"), essais, adressage="Wrap", qualite=92)
     scal = {"UVDivideWP": float(diviseur), "U_Add": S * 50.0 - centre[0] * 100.0, "V_Add": S * 50.0 - centre[1] * 100.0}

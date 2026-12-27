@@ -1,26 +1,2603 @@
 {
-  "note": "SQUELETTE créé par creer_speciale.py le 27/12/2026 pour Notre-Dame d'Orgnon : rubriques du Grand Caunet, listes vidées, à remplir par les relevés (skill, étape 5). Note d'origine : Aspect de la chaussée relevé sur la vidéo de reconnaissances (data/reference/releve_reco/, rubrique chaussee) : pièces d'enrobé plus sombres, fissures pontées au bitume, raccords. Lu par scripts/11_route_ouvrages.py, qui les pose en bandes minces au-dessus de l'enrobé, sous le marquage. Aspect seulement : la physique n'en sait rien. Le PK et la voie viennent du relevé ; la taille exacte de chaque pièce et le dessin de chaque fissure sont inventés dans l'esprit de ce qui est vu. Le faïençage est rendu par deux ou trois fissures proches.",
-  "geometrie": {
-    "hauteur_piece_m": 0.008,
-    "hauteur_fissure_m": 0.011,
-    "largeur_fissure_m": 0.045,
-    "ondulation_m": 0.22,
-    "part_de_voie_d_une_piece": 0.78,
-    "marge_au_bord_m": 0.2,
-    "couleur_piece_rgb": [
-      0.2,
-      0.2,
-      0.205
-    ],
-    "couleur_fissure_rgb": [
-      0.012,
-      0.012,
-      0.013
-    ],
-    "pieces_rendues": false,
-    "note_du_13_11": "Vu en jeu le 13/11/2026 : les pièces d'enrobé apparaissaient en grands rectangles gris clair et unis, les fissures en faisceaux de lignes grises courbes et le joint d'axe en ligne continue qui serpente : rien de tel dans la réalité. Cause : des bandes de couleur unie posées sur l'enrobé ne peuvent pas passer pour de l'enrobé ou du bitume (la couleur donnée était de plus linéaire, donc bien plus claire à l'écran que prévu). Plus rien de ce fichier n'est rendu ; il reste comme relevé. Piste pour plus tard : le matériau d'asphalte du jeu sait dessiner lui-même des pièces et des fissures (Patches_Enabled, BaseVariation_Enabled) ; deux variantes du jeu les ont activées (AlsaceS2Munster/AsphaltMaterial/MI_MunsterAsphalt1patches, MonteCarloS1Bollene/AsphaltMaterial/MI_BolleneAsphalt1Track1412).",
-    "fissures_rendues": false
+ "note": "Relevé du 27/12/2026 sur les vues de dessus des photos 360° (2 cm par pixel, data/reference/releve_surface.json, PK de relevé convertis en PK final). Enduit gravillonné gris sain ; reprises plus sombres surtout le long des bords après le PK 1200. Les bandes de couleur unie de l'étape 11 ont été refusées en jeu le 13/11/2026 (pieces_rendues et fissures_rendues restent faux). Les reprises, taches et traces sont rendues autrement : par les décalques du jeu qui foncent l'enrobé, aux vraies places (étape 16). Les fissures, larges de 1 à 3 cm, ne sont pas rendues. Genres non repris ici : peinture (17), tache (15), gravillons (15), autre (9), bord_effrite (9), terre (8), traces_pneus (6), aiguilles (4), grille (2).",
+ "geometrie": {
+  "hauteur_piece_m": 0.008,
+  "hauteur_fissure_m": 0.011,
+  "largeur_fissure_m": 0.045,
+  "ondulation_m": 0.22,
+  "part_de_voie_d_une_piece": 0.78,
+  "marge_au_bord_m": 0.2,
+  "couleur_piece_rgb": [
+   0.2,
+   0.2,
+   0.205
+  ],
+  "couleur_fissure_rgb": [
+   0.012,
+   0.012,
+   0.013
+  ],
+  "pieces_rendues": false,
+  "note_du_13_11": "Vu en jeu le 13/11/2026 : les pièces d'enrobé apparaissaient en grands rectangles gris clair et unis, les fissures en faisceaux de lignes grises courbes et le joint d'axe en ligne continue qui serpente : rien de tel dans la réalité. Cause : des bandes de couleur unie posées sur l'enrobé ne peuvent pas passer pour de l'enrobé ou du bitume (la couleur donnée était de plus linéaire, donc bien plus claire à l'écran que prévu). Plus rien de ce fichier n'est rendu ; il reste comme relevé. Piste pour plus tard : le matériau d'asphalte du jeu sait dessiner lui-même des pièces et des fissures (Patches_Enabled, BaseVariation_Enabled) ; deux variantes du jeu les ont activées (AlsaceS2Munster/AsphaltMaterial/MI_MunsterAsphalt1patches, MonteCarloS1Bollene/AsphaltMaterial/MI_BolleneAsphalt1Track1412).",
+  "fissures_rendues": false
+ },
+ "non_rendu": [],
+ "elements": [
+  {
+   "genre": "piece",
+   "pk": [
+    295.8,
+    299.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    2.0,
+    2.5
+   ],
+   "releve": "reprise : bande plus sombre au bord droit, à bords assez droits, avec petites taches",
+   "confiance": "faible",
+   "largeur_m": 0.5
   },
-  "non_rendu": [],
-  "elements": []
+  {
+   "genre": "piece",
+   "pk": [
+    461.2,
+    464.1
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.7,
+    1.0
+   ],
+   "releve": "reprise : petites plaques plus lisses, gris bleuté, au milieu",
+   "confiance": "faible",
+   "largeur_m": 1.7
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    562.8,
+    565.6
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.1,
+    1.9
+   ],
+   "releve": "reprise : petites pièces sombres et lisses, bords droits, côté droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.8
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    617.2,
+    622.7
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.5,
+    2.8
+   ],
+   "releve": "reprise : zones plus sombres au bord droit, à contour anguleux",
+   "confiance": "faible",
+   "largeur_m": 1.3
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    638.2,
+    648.7
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    2.0,
+    3.0
+   ],
+   "releve": "reprise : bandes plus sombres et lisses au bord droit",
+   "confiance": "faible",
+   "largeur_m": 1.0
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    689.0,
+    697.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.0,
+    1.5
+   ],
+   "releve": "reprise : petites pièces allongées, lisses, côté droit",
+   "confiance": "faible",
+   "largeur_m": 0.5
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    733.4,
+    745.3
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.4,
+    -1.0
+   ],
+   "releve": "joint_long : bord droit d'une bande d'enrobé le long du côté gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    734.9,
+    742.8
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.0,
+    1.8
+   ],
+   "releve": "reprise : petites pièces plus claires ou plus lisses, côté droit",
+   "confiance": "faible",
+   "largeur_m": 0.8
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1000.9,
+    1003.3
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.3,
+    -0.3
+   ],
+   "releve": "reprise : rectangle plus sombre aux bords flous",
+   "confiance": "moyenne",
+   "largeur_m": 1.0
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1095.5,
+    1120.7
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -0.65,
+    -0.45
+   ],
+   "releve": "joint_long : trait sombre fin et droit le long de la route",
+   "confiance": "faible"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1196.1,
+    1202.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.05,
+    1.7
+   ],
+   "releve": "reprise : bande rectangulaire d'enrobé noir et lisse, bords droits",
+   "confiance": "elevee",
+   "largeur_m": 0.65
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1218.3,
+    1220.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.5,
+    2.2
+   ],
+   "releve": "reprise : début d'une bande noire au bord droit",
+   "confiance": "elevee",
+   "largeur_m": 0.7
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1220.9,
+    1228.8
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.45,
+    2.2
+   ],
+   "releve": "reprise : suite et fin de la bande noire au bord droit",
+   "confiance": "elevee",
+   "largeur_m": 0.75
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1255.0,
+    1263.0
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.8,
+    2.2
+   ],
+   "releve": "reprise : bande plus sombre près du bord droit",
+   "confiance": "faible",
+   "largeur_m": 0.4
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1271.6,
+    1283.9
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.0,
+    -1.35
+   ],
+   "releve": "reprise : longue bande noire le long du bord gauche, fin nette",
+   "confiance": "elevee",
+   "largeur_m": 0.65
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1298.9,
+    1303.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.0,
+    -1.4
+   ],
+   "releve": "reprise : bande sombre le long du bord gauche",
+   "confiance": "moyenne",
+   "largeur_m": 0.6
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1304.4,
+    1306.0
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.55,
+    2.35
+   ],
+   "releve": "reprise : pièce noire ovale au bord droit",
+   "confiance": "elevee",
+   "largeur_m": 0.8
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1338.3,
+    1341.5
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.65,
+    -1.35
+   ],
+   "releve": "reprise : deux petites taches noires, petites pièces au bord gauche",
+   "confiance": "moyenne",
+   "largeur_m": 0.3
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1344.6,
+    1345.6
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.1,
+    0.8
+   ],
+   "releve": "reprise : pièce noire en biais, bords nets",
+   "confiance": "elevee",
+   "largeur_m": 0.9
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1344.6,
+    1345.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    2.15,
+    2.7
+   ],
+   "releve": "reprise : pièce noire au bord droit",
+   "confiance": "elevee",
+   "largeur_m": 0.55
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1345.9,
+    1361.8
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.9,
+    -1.1
+   ],
+   "releve": "reprise : longue bande sombre et lisse côté gauche",
+   "confiance": "elevee",
+   "largeur_m": 0.8
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1345.9,
+    1348.6
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    2.2,
+    2.8
+   ],
+   "releve": "reprise : rectangle noir au bord droit",
+   "confiance": "elevee",
+   "largeur_m": 0.6
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1360.5,
+    1370.7
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    2.55,
+    3.1
+   ],
+   "releve": "reprise : longue bande noire au bord droit",
+   "confiance": "elevee",
+   "largeur_m": 0.55
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1370.7,
+    1373.2
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    2.1,
+    2.9
+   ],
+   "releve": "reprise : pièce sombre au bord droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.8
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1388.3,
+    1390.2
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.0,
+    -1.1
+   ],
+   "releve": "reprise : pièce noire arrondie au bord gauche",
+   "confiance": "elevee",
+   "largeur_m": 0.9
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1410.3,
+    1416.5
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.4,
+    1.1
+   ],
+   "releve": "reprise : pièces plus claires et lisses, bords droits, côté droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.7
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1425.5,
+    1443.6
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.0,
+    -1.1
+   ],
+   "releve": "reprise : longue bande sombre et lisse le long du bord gauche",
+   "confiance": "elevee",
+   "largeur_m": 0.9
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1435.6,
+    1438.6
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.0,
+    1.35
+   ],
+   "releve": "reprise : petite bande plus sombre côté droit",
+   "confiance": "faible",
+   "largeur_m": 0.35
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1459.6,
+    1461.6
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.0,
+    -1.45
+   ],
+   "releve": "reprise : pièce sombre au bord gauche",
+   "confiance": "moyenne",
+   "largeur_m": 0.55
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1514.5,
+    1516.7
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.65,
+    -1.2
+   ],
+   "releve": "reprise : pièce sombre au bord gauche",
+   "confiance": "faible",
+   "largeur_m": 0.45
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1542.0,
+    1544.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.3,
+    1.9
+   ],
+   "releve": "fissure_longitudinale : trait sombre le long du bord droit",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1546.9,
+    1569.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.4,
+    1.1
+   ],
+   "releve": "fissure_longitudinale : longue fissure sombre, ondulée, continue",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1555.1,
+    1560.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.9,
+    1.7
+   ],
+   "releve": "faiencage : surface cassée et rugueuse sous la fissure",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1560.3,
+    1560.9
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.4,
+    -1.6
+   ],
+   "releve": "fissure_transversale : courte fissure en biais",
+   "confiance": "faible"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1585.5,
+    1593.7
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.85,
+    -0.65
+   ],
+   "releve": "reprise : grand rectangle d'enrobé plus lisse, bords droits",
+   "confiance": "elevee",
+   "largeur_m": 1.2
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1640.5,
+    1643.7
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -0.5,
+    -0.3
+   ],
+   "releve": "fissure_longitudinale : fissure fine et droite",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1645.0,
+    1655.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -0.75,
+    -0.5
+   ],
+   "releve": "fissure_longitudinale : fissure fine le long de la route",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1647.1,
+    1659.2
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.8,
+    2.5
+   ],
+   "releve": "reprise : bande plus sombre à contour irrégulier au bord droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.7
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1683.7,
+    1685.8
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.9,
+    -1.1
+   ],
+   "releve": "reprise : pièce sombre au bord gauche",
+   "confiance": "faible",
+   "largeur_m": 0.8
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1702.0,
+    1704.0
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.6,
+    -1.0
+   ],
+   "releve": "reprise : pièce sombre au bord gauche",
+   "confiance": "faible",
+   "largeur_m": 0.6
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1745.1,
+    1750.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.5,
+    2.1
+   ],
+   "releve": "reprise : bande noire au bord droit, fin nette",
+   "confiance": "elevee",
+   "largeur_m": 0.6
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1754.1,
+    1761.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.95,
+    -1.25
+   ],
+   "releve": "reprise : bande noire au bord gauche, bords nets",
+   "confiance": "elevee",
+   "largeur_m": 0.7
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1772.1,
+    1780.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.25,
+    -1.75
+   ],
+   "releve": "reprise : bande sombre au bord gauche",
+   "confiance": "moyenne",
+   "largeur_m": 0.5
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1787.1,
+    1795.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.0,
+    -1.25
+   ],
+   "releve": "reprise : bande sombre au bord gauche",
+   "confiance": "moyenne",
+   "largeur_m": 0.75
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1795.7,
+    1800.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.85,
+    -1.3
+   ],
+   "releve": "reprise : bande sombre au bord gauche",
+   "confiance": "moyenne",
+   "largeur_m": 0.55
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1816.1,
+    1825.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.9,
+    -1.3
+   ],
+   "releve": "reprise : bande sombre au bord gauche",
+   "confiance": "moyenne",
+   "largeur_m": 0.6
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1829.1,
+    1838.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.5,
+    -1.5
+   ],
+   "releve": "reprise : zone sombre et lisse au bord gauche",
+   "confiance": "moyenne",
+   "largeur_m": 1.0
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1832.7,
+    1835.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.2,
+    1.8
+   ],
+   "releve": "reprise : pièce noire au bord droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.6
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1845.2,
+    1856.2
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.3,
+    1.8
+   ],
+   "releve": "reprise : longue bande sombre côté droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.5
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1878.9,
+    1883.3
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.05,
+    -1.45
+   ],
+   "releve": "reprise : pièce noire au bord gauche",
+   "confiance": "moyenne",
+   "largeur_m": 0.6
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1889.1,
+    1891.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.5,
+    2.0
+   ],
+   "releve": "reprise : petite pièce noire au bord droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.5
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1922.8,
+    1927.2
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.9,
+    -1.55
+   ],
+   "releve": "fissure_longitudinale : fissure fine irrégulière côté gauche",
+   "confiance": "faible"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1938.7,
+    1942.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.65,
+    1.1
+   ],
+   "releve": "reprise : rectangle sombre et lisse côté droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.45
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1947.9,
+    1952.8
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.6,
+    0.85
+   ],
+   "releve": "fissure_longitudinale : fissure fine côté droit",
+   "confiance": "faible"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1952.6,
+    1957.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.65,
+    1.3
+   ],
+   "releve": "reprise : rectangle sombre côté droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.65
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1958.9,
+    1961.7
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.65,
+    1.3
+   ],
+   "releve": "reprise : rectangle sombre côté droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.65
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1963.6,
+    1966.7
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.6,
+    1.3
+   ],
+   "releve": "reprise : rectangle sombre côté droit",
+   "confiance": "moyenne",
+   "largeur_m": 0.7
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    1971.9,
+    1978.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.0,
+    1.55
+   ],
+   "releve": "reprise : bande sombre à bords droits côté droit",
+   "confiance": "elevee",
+   "largeur_m": 0.55
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1981.9,
+    1993.8
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.1,
+    -1.85
+   ],
+   "releve": "fissure_longitudinale : trait sombre droit le long du côté gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    1995.0,
+    1997.5
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.0,
+    -1.7
+   ],
+   "releve": "fissure_longitudinale : trait sombre très fin près du bord gauche",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    2030.9,
+    2031.3
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.8,
+    1.8
+   ],
+   "releve": "fissure_transversale : fin trait sombre en travers, droit ; possible couture de photo",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    2302.5,
+    2310.6
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.3,
+    0.6
+   ],
+   "releve": "fissure_longitudinale : trait sombre fin et discontinu le long de la route",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    2424.0,
+    2431.0
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.4,
+    -0.2
+   ],
+   "releve": "fissure_longitudinale : trait fin près de l'axe",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    2442.9,
+    2466.7
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.2,
+    0.4
+   ],
+   "releve": "fissure_longitudinale : fissure fine, légèrement ondulée, près de l'axe",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    2467.7,
+    2489.8
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.3,
+    0.8
+   ],
+   "releve": "fissure_longitudinale : longue fissure fine et continue à droite de l'axe",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    2492.8,
+    2500.8
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -0.5,
+    -0.3
+   ],
+   "releve": "fissure_longitudinale : trait sombre fin le long de la route",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    2497.8,
+    2505.8
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.4,
+    0.7
+   ],
+   "releve": "fissure_longitudinale : trait sombre fin à droite de l'axe",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    2609.2,
+    2616.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.4,
+    0.8
+   ],
+   "releve": "fissure_longitudinale : trait sombre fin, légèrement oblique, à droite de l'axe",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    2816.9,
+    2825.2
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    0.1,
+    0.5
+   ],
+   "releve": "fissure_longitudinale : fissure fine ondulée près de l'axe",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    2822.7,
+    2828.2
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.4,
+    1.3
+   ],
+   "releve": "reprise : bande d'enrobé plus lisse, bords peu marqués",
+   "confiance": "faible",
+   "largeur_m": 0.9
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    2837.7,
+    2840.7
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.5,
+    2.4
+   ],
+   "releve": "reprise : rectangle d'enrobé plus sombre et lisse, bords droits",
+   "confiance": "moyenne",
+   "largeur_m": 0.9
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    2838.7,
+    2848.2
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.3,
+    0.8
+   ],
+   "releve": "joint_long : bande étroite et lisse le long de la route, avec bords droits",
+   "confiance": "faible"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    3094.1,
+    3096.8
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.2,
+    1.2
+   ],
+   "releve": "reprise : pièce rectangulaire un peu plus sombre",
+   "confiance": "faible",
+   "largeur_m": 2.4
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3098.0,
+    3099.3
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.4,
+    2.0
+   ],
+   "releve": "fissure_transversale : deux traits sombres en biais (possible ombre portée)",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3126.2,
+    3128.2
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.9,
+    1.0
+   ],
+   "releve": "fissure_longitudinale : traits sombres ramifiés au milieu de la chaussée",
+   "confiance": "faible"
+  },
+  {
+   "genre": "raccord",
+   "pk": [
+    3149.6,
+    3149.9
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.6,
+    1.2
+   ],
+   "releve": "raccord : joint droit en travers de la route (près d'un ouvrage)",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3214.7,
+    3218.8
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.8,
+    1.1
+   ],
+   "releve": "fissure_longitudinale : fissure fine à droite de l'axe",
+   "confiance": "faible"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    3225.4,
+    3227.7
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.6,
+    2.0
+   ],
+   "releve": "reprise : pièce un peu plus sombre, bord droit visible côté amont",
+   "confiance": "faible",
+   "largeur_m": 1.4
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3227.7,
+    3235.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.0,
+    0.8
+   ],
+   "releve": "fissure_longitudinale : fissure fine légèrement oblique",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3238.5,
+    3248.0
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.4,
+    0.7
+   ],
+   "releve": "fissure_longitudinale : fissure fine le long de la route, à droite de l'axe",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3388.7,
+    3389.5
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.4,
+    0.9
+   ],
+   "releve": "fissure_longitudinale : courte fissure en biais",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3390.9,
+    3393.4
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.0,
+    -0.5
+   ],
+   "releve": "fissure_longitudinale : fissure nette en biais dans la moitié gauche",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3435.9,
+    3459.6
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.9,
+    1.6
+   ],
+   "releve": "fissure_longitudinale : fissures fines discontinues le long de la moitié droite",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    3443.3,
+    3445.6
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.9,
+    3.0
+   ],
+   "releve": "reprise : pièce plus sombre au bord droit élargi",
+   "confiance": "faible",
+   "largeur_m": 1.1
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3460.6,
+    3480.4
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.4,
+    1.8
+   ],
+   "releve": "fissure_longitudinale : fissure fine le long de la route",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3470.5,
+    3470.9
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.6,
+    0.6
+   ],
+   "releve": "fissure_transversale : fine fissure en travers",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3480.4,
+    3480.8
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    -0.6,
+    1.6
+   ],
+   "releve": "fissure_transversale : fine fissure en travers",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3486.4,
+    3509.4
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.9,
+    1.5
+   ],
+   "releve": "fissure_longitudinale : longue fissure fine et ondulée, avec une branche vers 3514",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3519.4,
+    3522.4
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.7,
+    1.5
+   ],
+   "releve": "faiencage : petit réseau de fissures fines",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3523.4,
+    3532.4
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.4,
+    1.7
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3535.4,
+    3541.4
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.1,
+    1.7
+   ],
+   "releve": "fissure_longitudinale : fissures fines discontinues",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3551.4,
+    3560.4
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.4,
+    1.8
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3585.8,
+    3591.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.5,
+    0.9
+   ],
+   "releve": "fissure_longitudinale : fissure fine ondulée",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3594.3,
+    3607.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.4,
+    1.2
+   ],
+   "releve": "fissure_longitudinale : fissure fine légèrement oblique",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3617.3,
+    3622.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.3,
+    1.7
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3633.8,
+    3634.5
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.4,
+    1.6
+   ],
+   "releve": "fissure_transversale : fissure fine sinueuse en travers",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3635.3,
+    3642.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.3,
+    1.7
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3663.3,
+    3680.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.2,
+    1.6
+   ],
+   "releve": "fissure_longitudinale : longue fissure fine le long de la moitié droite",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3688.3,
+    3709.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.4,
+    1.8
+   ],
+   "releve": "fissure_longitudinale : longue fissure fine dans la moitié droite",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3693.0,
+    3693.4
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.5,
+    1.5
+   ],
+   "releve": "fissure_transversale : fissure fine en travers",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3699.3,
+    3699.7
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.7,
+    0.3
+   ],
+   "releve": "fissure_transversale : courte fissure en travers",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3711.3,
+    3715.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.4,
+    1.8
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3714.5,
+    3715.0
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.3,
+    0.0
+   ],
+   "releve": "fissure_transversale : fissure nette et sinueuse en travers, moitié gauche",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3717.1,
+    3717.8
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.9,
+    1.5
+   ],
+   "releve": "fissure_transversale : fissure nette sinueuse sur presque toute la largeur",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3724.3,
+    3734.3
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.0,
+    -0.6
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3740.2,
+    3759.2
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.2,
+    -0.6
+   ],
+   "releve": "fissure_longitudinale : longue fissure continue dans la moitié gauche",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3760.2,
+    3763.2
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -0.7,
+    -0.5
+   ],
+   "releve": "fissure_longitudinale : suite ténue de la fissure",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3788.2,
+    3807.2
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.9,
+    1.2
+   ],
+   "releve": "joint_long : trait droit et fin le long de la moitié droite (joint ou trace)",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3825.7,
+    3827.2
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.3,
+    1.4
+   ],
+   "releve": "fissure_longitudinale : fissure sinueuse et ramifiée en biais, moitié droite",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3850.1,
+    3857.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.4,
+    -1.1
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3930.8,
+    3934.8
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.3,
+    1.8
+   ],
+   "releve": "fissure_longitudinale : fissures fines ramifiées",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3934.8,
+    3942.8
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.6,
+    2.0
+   ],
+   "releve": "fissure_longitudinale : fissure fine près du bord droit",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3940.8,
+    3958.7
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.4,
+    -1.0
+   ],
+   "releve": "fissure_longitudinale : longue fissure fine près du bord gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    3960.7,
+    3965.7
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.4,
+    -1.2
+   ],
+   "releve": "fissure_longitudinale : trait fin près du bord gauche",
+   "confiance": "faible"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    4043.2,
+    4046.7
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.3,
+    2.0
+   ],
+   "releve": "reprise : petite zone plus lisse et plus sombre au bord droit",
+   "confiance": "faible",
+   "largeur_m": 0.7
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4172.8,
+    4173.1
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.3,
+    0.7
+   ],
+   "releve": "fissure_transversale : courte fissure fine en travers, dans l'ombre",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4189.4,
+    4191.4
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.5,
+    1.8
+   ],
+   "releve": "fissure_longitudinale : fissure fine près du bord droit",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4202.4,
+    4204.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.3,
+    0.5
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4212.4,
+    4233.3
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.5,
+    -1.1
+   ],
+   "releve": "fissure_longitudinale : fissure fine discontinue le long du bord gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4234.3,
+    4249.4
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    2.7,
+    3.1
+   ],
+   "releve": "fissure_longitudinale : trait fissuré le long du bord droit, dans l'ombre",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4346.1,
+    4347.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.3,
+    0.8
+   ],
+   "releve": "fissure_longitudinale : courte fissure en biais",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4354.2,
+    4357.2
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.7,
+    -1.5
+   ],
+   "releve": "fissure_longitudinale : fissure fine côté gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4360.7,
+    4368.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.6,
+    -0.8
+   ],
+   "releve": "fissure_longitudinale : fissure nette, sinueuse, côté gauche, qui glisse vers l'axe",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4415.3,
+    4416.8
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -3.4,
+    -2.8
+   ],
+   "releve": "fissure_longitudinale : fissure courbe et ouverte au bord gauche",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4417.8,
+    4432.9
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.9,
+    -2.6
+   ],
+   "releve": "fissure_longitudinale : fissure le long du bord gauche",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4433.9,
+    4437.9
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    0.0,
+    0.4
+   ],
+   "releve": "fissure_longitudinale : fissure fine près de l'axe",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4444.9,
+    4459.2
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.6,
+    0.1
+   ],
+   "releve": "fissure_longitudinale : fissure fine et longue qui remonte doucement vers la gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4459.2,
+    4464.4
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.3,
+    -1.1
+   ],
+   "releve": "fissure_longitudinale : fissure fine côté gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4466.9,
+    4473.9
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.6,
+    0.8
+   ],
+   "releve": "faiencage : réseau de fissures fines",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4471.7,
+    4472.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -3.0,
+    -1.5
+   ],
+   "releve": "fissure_transversale : fissure en travers de la moitié gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4494.0,
+    4495.5
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.6,
+    0.8
+   ],
+   "releve": "fissure_longitudinale : courte fissure ondulée",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4501.0,
+    4504.0
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.6,
+    0.8
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4544.1,
+    4548.1
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.2,
+    0.0
+   ],
+   "releve": "fissure_longitudinale : fissure fine près de l'axe",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4551.1,
+    4556.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.3,
+    0.7
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4579.1,
+    4584.1
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.4,
+    1.1
+   ],
+   "releve": "faiencage : fissures fines croisées, côté droit",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4594.8,
+    4595.4
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.4,
+    -0.2
+   ],
+   "releve": "fissure_transversale : fissure fine en biais",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4617.1,
+    4620.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.0,
+    1.3
+   ],
+   "releve": "fissure_longitudinale : fissure fine côté droit",
+   "confiance": "faible"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    4651.8,
+    4653.8
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.4,
+    0.1
+   ],
+   "releve": "reprise : carré un peu plus sombre (peut-être une ombre)",
+   "confiance": "faible",
+   "largeur_m": 1.5
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4657.6,
+    4658.1
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.0,
+    1.7
+   ],
+   "releve": "fissure_transversale : joint ou fissure partant de la grille en travers de la route",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4815.7,
+    4816.4
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.9,
+    1.4
+   ],
+   "releve": "fissure_longitudinale : petite fissure isolée",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4820.9,
+    4821.3
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.5,
+    -0.7
+   ],
+   "releve": "fissure_transversale : courte fissure près du bord gauche",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4846.8,
+    4857.8
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    2.4,
+    3.1
+   ],
+   "releve": "fissure_longitudinale : fissure fine et discontinue côté droit",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4861.0,
+    4866.3
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -0.9,
+    -0.6
+   ],
+   "releve": "fissure_longitudinale : fissure nette et sinueuse côté gauche",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4923.1,
+    4924.3
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    2.3,
+    3.0
+   ],
+   "releve": "fissure_longitudinale : courte fissure en biais côté droit",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4925.1,
+    4928.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.3,
+    0.5
+   ],
+   "releve": "fissure_longitudinale : fissure très fine",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4978.4,
+    4983.9
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.3,
+    -1.1
+   ],
+   "releve": "fissure_longitudinale : fissure le long du bord gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    4995.9,
+    4998.9
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.0,
+    -0.6
+   ],
+   "releve": "fissure_longitudinale : fissure fine côté gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5037.4,
+    5045.3
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.1,
+    -1.3
+   ],
+   "releve": "fissure_longitudinale : longue fissure ou joint le long du bord gauche, gravier au-delà",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5113.2,
+    5119.7
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.1,
+    -0.5
+   ],
+   "releve": "fissure_longitudinale : fissure côté gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5127.1,
+    5132.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -0.6,
+    -0.3
+   ],
+   "releve": "fissure_longitudinale : fissure fine près de l'axe",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5135.1,
+    5141.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.2,
+    -1.9
+   ],
+   "releve": "fissure_longitudinale : fissure le long du bord gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5135.1,
+    5149.0
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.3,
+    0.6
+   ],
+   "releve": "fissure_longitudinale : longue fissure fine côté droit",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5175.6,
+    5177.0
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.0,
+    1.2
+   ],
+   "releve": "fissure_longitudinale : fissure en biais",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5229.4,
+    5238.3
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.3,
+    0.5
+   ],
+   "releve": "faiencage : revêtement fissuré avec écailles claires",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5238.3,
+    5245.7
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.8,
+    1.5
+   ],
+   "releve": "joint_long : joint ou grande fissure en biais, suite de la zone abîmée",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "raccord",
+   "pk": [
+    5251.4,
+    5251.7
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    -1.8,
+    2.6
+   ],
+   "releve": "raccord : trait droit en travers de toute la route, sans changement net de teinte",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "raccord",
+   "pk": [
+    5281.5,
+    5281.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    -1.7,
+    2.9
+   ],
+   "releve": "raccord : trait droit en travers de la route",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "piece",
+   "pk": [
+    5282.1,
+    5283.8
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.5,
+    0.0
+   ],
+   "releve": "reprise : pièce claire aux contours irréguliers",
+   "confiance": "faible",
+   "largeur_m": 1.5
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5374.1,
+    5376.1
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.9,
+    1.2
+   ],
+   "releve": "fissure_longitudinale : courte fissure dans l'ombre",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5432.1,
+    5436.1
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.5,
+    -1.2
+   ],
+   "releve": "fissure_longitudinale : fissure qui prolonge la cassure du bord gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5448.7,
+    5456.2
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.6,
+    1.6
+   ],
+   "releve": "faiencage : réseau de fissures sur presque toute la largeur",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5487.9,
+    5489.4
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.3,
+    0.5
+   ],
+   "releve": "fissure_longitudinale : fissure en biais",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5494.4,
+    5498.3
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.1,
+    -1.7
+   ],
+   "releve": "fissure_longitudinale : fissure le long du bord gauche",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5516.7,
+    5521.4
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.3,
+    1.6
+   ],
+   "releve": "faiencage : fissures fines en réseau",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5526.0,
+    5526.7
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.2,
+    1.9
+   ],
+   "releve": "fissure_transversale : fissure nette en travers de la moitié droite",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5527.0,
+    5530.0
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.7,
+    -0.7
+   ],
+   "releve": "faiencage : fissures croisées côté gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5535.3,
+    5535.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.2,
+    1.8
+   ],
+   "releve": "fissure_transversale : fissure en travers côté droit",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5706.0,
+    5709.9
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.2,
+    1.4
+   ],
+   "releve": "faiencage : fissures fines en réseau",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "raccord",
+   "pk": [
+    5715.7,
+    5716.0
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -1.6,
+    1.8
+   ],
+   "releve": "raccord : trait fin en travers, peut-être un joint",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5739.8,
+    5747.9
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -2.0,
+    -1.5
+   ],
+   "releve": "fissure_longitudinale : fissure le long du bord gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5754.6,
+    5758.4
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    1.5,
+    2.6
+   ],
+   "releve": "fissure_longitudinale : fissures fines côté droit",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5769.2,
+    5770.6
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.2,
+    0.0
+   ],
+   "releve": "fissure_longitudinale : courte fissure en biais",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5785.0,
+    5787.0
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -3.0,
+    -2.7
+   ],
+   "releve": "fissure_longitudinale : courte fissure près du bord gauche",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5789.0,
+    5798.9
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.2,
+    0.0
+   ],
+   "releve": "fissure_longitudinale : longue fissure fine près de l'axe",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5805.9,
+    5810.0
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.2,
+    -1.0
+   ],
+   "releve": "fissure_longitudinale : fissure fine côté gauche",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5814.0,
+    5822.0
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.3,
+    -1.0
+   ],
+   "releve": "fissure_longitudinale : fissure fine peu marquée",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5824.0,
+    5831.0
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.2,
+    -0.6
+   ],
+   "releve": "fissure_longitudinale : fissure nette côté gauche",
+   "confiance": "elevee"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5860.3,
+    5863.9
+   ],
+   "voie": "axe",
+   "ecart_m": [
+    -0.5,
+    -0.2
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "moyenne"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5876.9,
+    5880.9
+   ],
+   "voie": "gauche",
+   "ecart_m": [
+    -1.1,
+    -0.9
+   ],
+   "releve": "fissure_longitudinale : fissure fine",
+   "confiance": "faible"
+  },
+  {
+   "genre": "fissure",
+   "pk": [
+    5989.1,
+    5992.2
+   ],
+   "voie": "droite",
+   "ecart_m": [
+    0.5,
+    0.7
+   ],
+   "releve": "fissure_longitudinale : fissure très fine",
+   "confiance": "faible"
+  }
+ ]
 }

@@ -52,7 +52,9 @@ def cameras(demandes, taille=(960, 600), fov=85.0):
 
 def rendre(cams, D, ech, lots, fils, extra=()):
     """Un Blender par lot de caméras voisines, en parallèle."""
-    D.mkdir(parents=True, exist_ok=True); cams = sorted(cams, key=lambda c: c["pk_final"]); parts = [p for p in np.array_split(np.arange(len(cams)), lots) if len(p)]; P = []
+    import mobilier
+    D.mkdir(parents=True, exist_ok=True); (D / "personnages.json").write_text(json.dumps([{"actor": p["actor"], "role": p["role"], "x": p["x"], "y": p["y"], "z": p["z_sol"], "cap_deg": p["cap_deg"]} for p in mobilier.personnages()], ensure_ascii=False), encoding="utf-8")
+    cams = sorted(cams, key=lambda c: c["pk_final"]); parts = [p for p in np.array_split(np.arange(len(cams)), lots) if len(p)]; P = []
     for n, p in enumerate(parts):
         f = D / f"cameras_{n}.json"; f.write_text(json.dumps([cams[i] for i in p], ensure_ascii=False, indent=1), encoding="utf-8")
         P.append(subprocess.Popen([str(BPY), str(ROOT / "scripts" / "scene_blender.py"), str(f), str(D / "rendus"), "--ech", str(ech), "--fils", str(fils), *extra], stdout=open(D / f"blender_{n}.log", "w"), stderr=subprocess.STDOUT))

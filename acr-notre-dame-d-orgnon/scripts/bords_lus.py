@@ -35,7 +35,7 @@ class Bords:
             self.t[c] = {"premier": np.array([PREMIER.get(e.get("sol"), PREMIER["herbe_seche"]) for e in L]), "second": np.array([PREMIER.get(e.get("sol2") or e.get("sol"), PREMIER["herbe_seche"]) for e in L]),
                          "sol": np.array([e.get("sol") or "" for e in L]), "sol2": np.array([e.get("sol2") or "" for e in L]), "larg": np.array([min(n(e.get("larg")), 8.0) for e in L]), "apres": np.array([e.get("apres") or "" for e in L]),
                          "roche": np.array([n(e.get("roche")) / 100 for e in L]), "hroche": np.array([n(e.get("hroche")) for e in L]), "couvert": np.array([n((e.get("arbres") or {}).get("couvert")) / 100 for e in L]),
-                         "buis": np.array([n((e.get("buis") or {}).get("dens")) / 100 for e in L]), "au_dela": np.array([self.au_dela(e) for e in L])}
+                         "buis": np.array([n((e.get("buis") or {}).get("dens")) / 100 for e in L]), "pins": np.array([sum(float(v or 0) for q, v in ((e.get("arbres") or {}).get("esp") or {}).items() if "pin" in q) / 100 for e in L]), "au_dela": np.array([self.au_dela(e) for e in L])}
 
     @staticmethod
     def au_dela(e):

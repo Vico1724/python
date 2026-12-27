@@ -1,0 +1,191 @@
+{
+ "titre": "Relevé vidéo, Notre-Dame d'Orgnon",
+ "date": "2026-12-27",
+ "sources": {
+  "v2": "g1sBVDSArls : ES 2 de 2026, 208 Rally4, de jour (crépuscule), 1080p",
+  "nuit": "zv1U7iVholg : 2026, de nuit, spéciale entière, 1080p",
+  "nuit2": "RPraW-7U8OI : 2026, de nuit, spéciale entière",
+  "nuit3": "yfkLwm9ykSs : ES 5 de 2026, de nuit, 2 min, début seulement",
+  "reco": "xFnG6aFva48 : reconnaissance à moto au printemps, 1080p, départ à 70 s"
+ },
+ "conventions": {
+  "pk": "PK de l'axe final (chaussee_precise.csv), 0 = ligne de départ",
+  "temps": "secondes depuis le début du fichier",
+  "cotes": "gauche et droite dans le sens de la course",
+  "images": "aucune image de vidéo dans le dépôt (il est public)"
+ },
+ "table_temps_pk": {
+  "v2": {
+   "video": "g1sBVDSArls",
+   "methode": "Repères communs à la vidéo et aux photos 360° (arbres, rochers, ponts, panneaux), reconnus à l'image. Le calage automatique du lacet (19_calage_video.py) échoue ici : 27° d'écart médian.",
+   "depart": {
+    "t_s": 23.1,
+    "pk_m": -1.0,
+    "constat": "voiture arrêtée devant la ligne, démarre"
+   },
+   "arrivee": {
+    "t_s": 282.1,
+    "pk_m": 5858.2,
+    "constat": "deux cellules face à face, panneau rouge à droite juste avant"
+   },
+   "reperes": [
+    {
+     "t_s": 26.0,
+     "pk_m": 18,
+     "repere": "début de la terrasse à rochers"
+    },
+    {
+     "t_s": 28.5,
+     "pk_m": 63,
+     "repere": "front rocheux de droite"
+    },
+    {
+     "t_s": 30.8,
+     "pk_m": 104,
+     "repere": "avant le pont d'Orgnon"
+    },
+    {
+     "t_s": 33.0,
+     "pk_m": 133,
+     "repere": "pont d'Orgnon"
+    },
+    {
+     "t_s": 36.8,
+     "pk_m": 222,
+     "repere": "virage"
+    },
+    {
+     "t_s": 37.9,
+     "pk_m": 250,
+     "repere": "virage"
+    },
+    {
+     "t_s": 67.5,
+     "pk_m": 862,
+     "repere": "sortie de l'épingle"
+    },
+    {
+     "t_s": 68.5,
+     "pk_m": 880,
+     "repere": "avant le panneau jaune du poste 1"
+    },
+    {
+     "t_s": 69.0,
+     "pk_m": 889,
+     "repere": "panneau jaune du poste 1"
+    },
+    {
+     "t_s": 71.9,
+     "pk_m": 990,
+     "repere": "point radio du poste 1, chapelle d'Orgnon"
+    },
+    {
+     "t_s": 110.0,
+     "pk_m": 1905,
+     "repere": "pont d'Angèle, poste 2"
+    },
+    {
+     "t_s": 168.0,
+     "pk_m": 3125,
+     "repere": "énorme rocher gris avant le troisième pont, poste 3"
+    },
+    {
+     "t_s": 214.5,
+     "pk_m": 4393,
+     "repere": "talus marneux"
+    },
+    {
+     "t_s": 215.0,
+     "pk_m": 4403,
+     "repere": "fourgon à droite"
+    },
+    {
+     "t_s": 224.0,
+     "pk_m": 4650,
+     "repere": "avant l'annonce du poste 4"
+    },
+    {
+     "t_s": 228.0,
+     "pk_m": 4745,
+     "repere": "poste 4"
+    },
+    {
+     "t_s": 229.25,
+     "pk_m": 4771,
+     "repere": "monospace du poste 4"
+    },
+    {
+     "t_s": 263.0,
+     "pk_m": 5486.4,
+     "repere": "ouverture sur la prairie"
+    },
+    {
+     "t_s": 271.0,
+     "pk_m": 5651.8,
+     "repere": "grand arbre mort couvert de lierre"
+    },
+    {
+     "t_s": 275.4,
+     "pk_m": 5737.3,
+     "repere": "dernière épingle, public à gauche"
+    },
+    {
+     "t_s": 279.0,
+     "pk_m": 5786.0,
+     "repere": "panneau jaune d'annonce de l'arrivée"
+    }
+   ],
+   "controle": "deux secondes après la ligne : 286 s au PK 5952, fin de la vidéo à 290 s vers le PK 5996, sans atteindre le stop"
+  },
+  "nuit": {
+   "video": "zv1U7iVholg",
+   "methode": "mêmes repères, lus aux phares",
+   "depart": {
+    "t_s": 12.6,
+    "pk_m": 0.0,
+    "constat": "feu vert de l'horloge"
+   },
+   "arrivee": {
+    "t_s": 316.0,
+    "pk_m": 5858.2,
+    "constat": "ligne d'arrivée"
+   },
+   "reperes": [
+    {
+     "t_s": 16.4,
+     "pk_m": 26,
+     "repere": "fourgon à droite"
+    },
+    {
+     "t_s": 20.0,
+     "pk_m": 90,
+     "repere": "front rocheux de droite"
+    },
+    {
+     "t_s": 23.8,
+     "pk_m": 137,
+     "repere": "fin du pont d'Orgnon"
+    },
+    {
+     "t_s": 28.25,
+     "pk_m": 224,
+     "repere": "virage"
+    },
+    {
+     "t_s": 29.7,
+     "pk_m": 250,
+     "repere": "virage"
+    }
+   ]
+  }
+ },
+ "inventaire": "Les objets et les personnes lus sur les vidéos sont dans releve_course.json (départ, parcours, arrivée, stop, personnages, rubalises).",
+ "lumiere": {
+  "v2": "crépuscule de novembre (17 h 34), phares allumés, ciel couvert, sans ombres portées ; enrobé clair et sec, sous-bois très sombre, herbe vert vif, feuillages jaunes et orange par taches"
+ },
+ "non_verifiable": [
+  "Le stop (PK 6157) n'est visible sur aucune vidéo.",
+  "Le temps de référence de Delecour (3 min 46,3 s) n'est pas confirmé par une vidéo : la voiture de la vidéo de jour met 4 min 19 s.",
+  "Les annonces des copilotes n'ont pas été relevées."
+ ]
+}
