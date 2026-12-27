@@ -1,0 +1,99 @@
+"""Boucle photo / rendu : la photo 360° et notre décor, vus par la même caméra, côte à côte (27/12/2026).
+
+    python scripts/comparaison_photos.py <dossier> <pk>[:regards] ... [--ech 24] [--taille 960x600] [--fov 85] [--lots 2]
+    python scripts/comparaison_photos.py <dossier> tour [--ech ...]      # le tour complet (tous les 100 m + points clés)
+
+PK : échelle finale (celle du jeu). regards : a (avant), g (gauche), d (droite), r (arrière) ; « ag » = les deux.
+Écrit dans <dossier> (hors du dépôt) : cameras_N.json, rendus/, et une planche JPEG par vue (photo en haut, rendu en bas).
+Le rendu vient de scripts/scene_blender.py (Blender en module Python, environnement /home/user/outils/venv_bpy).
+Photos : Région Sud, Panoramax, Etalab 2.0. Soleil des photos : 12/09/2025 vers 14 h 45 UTC (azimut 243°, hauteur 31°),
+mesuré sur l'ombre du véhicule ; l'heure écrite dans les photos est en retard de deux heures.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"
+import cv2
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pk_releve as pr  # noqa: E402
+import vues_photos as v  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+BPY = Path("/home/user/outils/venv_bpy/bin/python")
+REGARD = {"a": "avant", "g": "gauche", "d": "droite", "r": "arriere"}
+SOLEIL = (243.0, 31.0)
+# Points clés (PK final) : départ, ponts, poste 1, épingles, virages serrés, arrivée, ralentisseur, stop
+CLES = {"ponts": [112, 122, 132, 1905, 1915, 3140, 3148], "epingles": [805, 818, 832, 845, 5215, 5228, 5240, 5700, 5735, 5752, 5768],
+        "depart": [-25, -5, 5], "arrivee": [5790, 5840, 5856], "stop": [6020, 6140, 6155], "lieux": [990, 1003, 4740]}
+
+
+def tour():
+    pk = sorted(set(range(0, 6160, 100)) | {k for L in CLES.values() for k in L}); return [(float(k), "agd") for k in pk]
+
+
+def cameras(demandes, taille=(960, 600), fov=85.0):
+    L, vus = [], set()
+    for k, regards in demandes:
+        i = v.pres(float(pr.convertir(np.array([k]), "final", "releve")[0]))
+        for q in regards:
+            if (i, q) in vus:
+                continue
+            vus.add((i, q)); c = v.camera(i, REGARD[q], fov, *taille, elevation=-3.0 if q in "ar" else -2.0); c["pk_final"] = round(float(pr.reperer(np.array([c["position"][:2]]))[0][0]), 1)
+            c["nom"] = f"{int(round(c['pk_final'])):05d}_{REGARD[q]}"; c["soleil"] = SOLEIL; c["rang"] = i; L.append(c)
+    return L
+
+
+def rendre(cams, D, ech, lots, fils, extra=()):
+    """Un Blender par lot de caméras voisines, en parallèle."""
+    D.mkdir(parents=True, exist_ok=True); cams = sorted(cams, key=lambda c: c["pk_final"]); parts = [p for p in np.array_split(np.arange(len(cams)), lots) if len(p)]; P = []
+    for n, p in enumerate(parts):
+        f = D / f"cameras_{n}.json"; f.write_text(json.dumps([cams[i] for i in p], ensure_ascii=False, indent=1), encoding="utf-8")
+        P.append(subprocess.Popen([str(BPY), str(ROOT / "scripts" / "scene_blender.py"), str(f), str(D / "rendus"), "--ech", str(ech), "--fils", str(fils), *extra], stdout=open(D / f"blender_{n}.log", "w"), stderr=subprocess.STDOUT))
+    return [p.wait() for p in P]
+
+
+def developper(hdr, photo):
+    """Rendu linéaire -> image : même clarté moyenne que la photo (l'appareil, comme le jeu, règle son exposition), hautes
+    lumières adoucies. On compare donc les teintes et les contrastes, pas la clarté d'ensemble."""
+    lin = lambda x: np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)                     # noqa: E731
+    h = photo.shape[0]; zone = slice(int(0.30 * h), int(0.80 * h)); L = np.array([0.0722, 0.7152, 0.2126]); hdr = np.nan_to_num(np.maximum(hdr, 0))
+    but = float(np.exp(np.log(lin(photo[zone] / 255.0) @ L + 0.01).mean())); k = but / float(np.exp(np.log(hdr[zone] @ L + 1e-3).mean()))
+    for _ in range(4):                                             # l'adoucissement assombrit : quelques tours pour retomber juste
+        x = hdr * k; y = x * (1 + x / 6.0) / (1 + x * 0.75); k *= but / float(np.exp(np.log(y[zone] @ L + 0.01).mean()))
+    x = hdr * k; y = np.clip(x * (1 + x / 6.0) / (1 + x * 0.75), 0, 1); s = np.where(y <= 0.0031308, 12.92 * y, 1.055 * y ** (1 / 2.4) - 0.055)
+    return (np.clip(s, 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+def planche(c, D):
+    f = D / "rendus" / f"{c['nom']}.exr"
+    if not f.exists():
+        return None
+    ph = v.image(c, c["rang"]); rd = developper(cv2.imread(str(f), cv2.IMREAD_UNCHANGED)[..., :3].astype(np.float64), ph); t = f"PK {c['pk_final']:.0f} {c['regard']}"
+    for im, s in ((ph, t + " - PHOTO 09/2025"), (rd, t + " - RENDU")):
+        cv2.rectangle(im, (0, 0), (12 + 13 * len(s), 30), (0, 0, 0), -1); cv2.putText(im, s, (8, 22), 0, 0.65, (0, 255, 255), 2, cv2.LINE_AA)
+    cv2.putText(ph, "Region Sud, Panoramax, Etalab 2.0", (ph.shape[1] - 300, ph.shape[0] - 8), 0, 0.48, (255, 255, 255), 1, cv2.LINE_AA)
+    p = D / f"{c['nom']}.jpg"; cv2.imwrite(str(p), np.vstack([ph, np.full((6, ph.shape[1], 3), 255, np.uint8), rd]), [cv2.IMWRITE_JPEG_QUALITY, 86])
+    return p
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("dossier"); ap.add_argument("quoi", nargs="+"); ap.add_argument("--ech", type=int, default=24); ap.add_argument("--taille", default="960x600")
+    ap.add_argument("--fov", type=float, default=85.0); ap.add_argument("--lots", type=int, default=2); ap.add_argument("--fils", type=int, default=2); ap.add_argument("--exclure", default="")
+    a = ap.parse_args(); D = Path(a.dossier); t = time.time()
+    dem = tour() if a.quoi == ["tour"] else [(float(q.split(":")[0]), q.split(":")[1] if ":" in q else "agd") for q in a.quoi]
+    cams = cameras(dem, tuple(int(x) for x in a.taille.split("x")), a.fov); extra = (["--exclure", a.exclure] if a.exclure else [])
+    r = rendre(cams, D, a.ech, a.lots, a.fils, extra); n = sum(planche(c, D) is not None for c in cams)
+    print(f"{n} planches sur {len(cams)} dans {D} en {time.time() - t:.0f} s ; codes Blender {r}")
+
+
+if __name__ == "__main__":
+    main()

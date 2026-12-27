@@ -1,0 +1,456 @@
+"""Rendu de contrôle du décor, avec Blender (Cycles sur processeur), depuis le paquet destiné à Unreal (27/12/2026).
+
+    /home/user/outils/venv_bpy/bin/python scripts/scene_blender.py cameras.json <dossier de sortie> [--ech 24] [--fils 4]
+
+Lit paquet_unreal/ (manifeste.json, maillages, masques de sol, instances, décalques) : ce qui est rendu est donc
+exactement ce que le PC construira, à trois réserves près, à garder en tête quand on compare à une photo :
+  - les modèles du jeu (arbres, buissons, herbes, objets) ne sont pas ici : ils sont remplacés par des formes à leurs
+    vraies dimensions (profil du feuillage par dixième de hauteur, pc/etape2_unreal/releves/profils_arbres.json) ;
+  - les matières du jeu (sol, enrobé, murs) sont remplacées par des matières de même teinte supposée ;
+  - la lumière est un ciel physique réglé sur l'heure de la photo.
+On juge la place, la taille, la densité et la teinte ; pas le détail du feuillage.
+
+Caméras : liste d'objets {nom, position (Lambert 93, altitude), cap_deg, elevation_deg, fov_deg, largeur, hauteur, soleil}
+écrite par scripts/comparaison_photos.py. Repère Blender : x = Est - x0, y = Nord - y0, z = altitude - z0.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import sys
+import time
+import zlib
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+PAQUET = ROOT / "paquet_unreal"
+KIT = ROOT / "pc" / "etape2_unreal"
+sys.path.insert(0, str(KIT / "scripts_editeur"))
+import attribution  # noqa: E402
+
+import bpy  # noqa: E402
+
+# Portée de chargement autour des caméras, en mètres
+PORTEE = {"terrain_jeu": 700.0, "lointain": 1e9, "falaises": 2500.0, "route": 500.0, "ouvrages": 400.0, "autre": 400.0,
+          "arbres": 450.0, "versants": 2200.0, "garrigue": 260.0, "arbustes": 260.0, "herbes": 70.0}
+# Couleurs (sRVB, 0 à 1) supposées des six couches du sol telles que le jeu les montre au soleil
+SOL = {"paillis": (0.62, 0.57, 0.48), "aiguilles": (0.46, 0.35, 0.24), "herbe_verte": (0.36, 0.42, 0.19),
+       "herbe_seche": (0.60, 0.53, 0.36), "terre": (0.57, 0.45, 0.33), "roche": (0.70, 0.67, 0.60)}
+MATIERES = {"MI_GC_Enrobe": (0.50, 0.49, 0.47), "MI_GC_Beton": (0.66, 0.64, 0.59), "MI_GC_Dalle": (0.45, 0.45, 0.45), "MI_GC_Roche": (0.72, 0.69, 0.63),
+            "MI_GC_Pont_enduit": (0.47, 0.43, 0.37), "MI_GC_Pont_dessus": (0.55, 0.50, 0.43), "MI_GC_Pont_pierre": (0.44, 0.41, 0.36),
+            "MI_GC_Pont_dessus_clair": (0.70, 0.66, 0.59), "MI_GC_Pont_beton": (0.64, 0.61, 0.56), "MI_GC_Pont_lisse": (0.55, 0.64, 0.56),
+            "MI_GC_Pont_trou": (0.03, 0.03, 0.03)}
+FEUILLAGE = {  # essence du jeu -> (feuille sRVB, écorce sRVB, taille de feuille m, feuilles, genre)
+    "AleppoPine": ((0.45, 0.49, 0.27), (0.46, 0.38, 0.32), 0.105, 15000, "pin"), "BlackpineMonteCarlo": ((0.30, 0.36, 0.20), (0.40, 0.33, 0.28), 0.105, 15000, "pin"),
+    "Boxthorn": ((0.35, 0.40, 0.21), (0.38, 0.32, 0.26), 0.055, 16000, "buisson"), "Blackmaple": ((0.58, 0.52, 0.24), (0.45, 0.41, 0.35), 0.10, 16000, "feuillu"),
+    "BlackmapleMonteCarlo": ((0.58, 0.52, 0.24), (0.45, 0.41, 0.35), 0.10, 16000, "feuillu"), "Cypress": ((0.22, 0.29, 0.16), (0.38, 0.31, 0.25), 0.06, 9000, "buisson"),
+    "CypressWildMonteCarlo": ((0.24, 0.31, 0.17), (0.38, 0.31, 0.25), 0.08, 9000, "buisson"), "CypressHedge": ((0.24, 0.31, 0.17), (0.38, 0.31, 0.25), 0.05, 5000, "buisson"),
+    "Olivetree": ((0.48, 0.52, 0.40), (0.46, 0.42, 0.37), 0.06, 14000, "feuillu"), "Willow": ((0.42, 0.45, 0.28), (0.38, 0.32, 0.26), 0.035, 3500, "buisson"),
+    "WillowFlower": ((0.48, 0.48, 0.28), (0.36, 0.30, 0.24), 0.03, 2500, "buisson"), "Fig": ((0.38, 0.46, 0.23), (0.45, 0.42, 0.38), 0.12, 9000, "feuillu"),
+    "Smoketree": ((0.42, 0.32, 0.28), (0.40, 0.35, 0.30), 0.08, 9000, "feuillu")}
+HERBE = {"Greengrass03": ((0.33, 0.41, 0.16), 260), "GreengrassLong02": ((0.36, 0.43, 0.18), 200), "Drygrass05": ((0.62, 0.55, 0.36), 240), "Drygrass06": ((0.60, 0.53, 0.34), 220),
+         "WildGrass": ((0.50, 0.49, 0.29), 160)}
+
+
+def lin(c):
+    c = np.asarray(c, float)
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+# --- lecture ------------------------------------------------------------------------------------------------
+def lire_glb(path):
+    b = Path(path).read_bytes(); n = int(np.frombuffer(b, "<u4", 1, 12)[0]); g = json.loads(b[20:20 + n]); o0 = 28 + n
+    p = g["meshes"][0]["primitives"][0]
+
+    def acc(i):
+        a = g["accessors"][i]; v = g["bufferViews"][a["bufferView"]]; k = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}[a["type"]]
+        return np.frombuffer(b, {5126: "<f4", 5125: "<u4", 5123: "<u2", 5121: "u1"}[a["componentType"]], a["count"] * k, o0 + v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, k)
+    A = p["attributes"]
+    return acc(A["POSITION"]), acc(A["NORMAL"]), acc(A["TEXCOORD_0"]) if "TEXCOORD_0" in A else None, acc(p["indices"]).reshape(-1, 3).astype(np.int32)
+
+
+def table(fichier):
+    """CSV d'instances -> dictionnaire de colonnes ; copie binaire gardée à côté tant que le CSV n'a pas changé."""
+    f = PAQUET / fichier; c = f.with_suffix(".npz"); s = f.stat()
+    if c.exists():
+        d = dict(np.load(c, allow_pickle=False))
+        if tuple(d.pop("_cle")) == (s.st_size, int(s.st_mtime)):
+            return d
+    with open(f, encoding="utf-8") as h:
+        L = list(csv.reader(h))
+    noms, L = L[0], L[1:]; d = {}
+    for k, n in enumerate(noms):
+        v = [r[k] for r in L]
+        try:
+            d[n] = np.array([float(x) if x else np.nan for x in v])
+        except ValueError:
+            d[n] = np.array(v)
+    np.savez(c, _cle=np.array([s.st_size, int(s.st_mtime)]), **d)
+    return d
+
+
+# --- objets Blender ------------------------------------------------------------------------------------------
+def maillage(nom, pos, tri, uv=None, mat=None, nrm=None, attributs=None):
+    me = bpy.data.meshes.new(nom); n, t = len(pos), len(tri)
+    me.vertices.add(n); me.vertices.foreach_set("co", np.asarray(pos, np.float32).ravel())
+    me.loops.add(3 * t); me.loops.foreach_set("vertex_index", np.asarray(tri, np.int32).ravel())
+    me.polygons.add(t); me.polygons.foreach_set("loop_start", np.arange(0, 3 * t, 3, dtype=np.int32))
+    if uv is not None:
+        me.uv_layers.new(name="UV").uv.foreach_set("vector", np.asarray(uv, np.float32)[np.asarray(tri).ravel()].ravel())
+    for k, (v, genre) in (attributs or {}).items():
+        a = me.attributes.new(k, genre, "POINT"); a.data.foreach_set("vector" if genre == "FLOAT_VECTOR" else "color" if genre == "FLOAT_COLOR" else "value", np.asarray(v, np.float32).ravel())
+    me.update(calc_edges=True)
+    if nrm is not None:
+        me.shade_smooth(); me.normals_split_custom_set_from_vertices(np.asarray(nrm, np.float32))
+    if mat is not None:
+        me.materials.append(mat)
+    return me
+
+
+def poser(me, scene, place=(0, 0, 0)):
+    o = bpy.data.objects.new(me.name, me); o.location = place; scene.collection.objects.link(o)
+    return o
+
+
+def _semer():
+    """Groupe de nœuds : pose l'objet donné sur chaque sommet, avec les attributs « rot » (Euler) et « ech »."""
+    g = bpy.data.node_groups.get("semer")
+    if g:
+        return g
+    g = bpy.data.node_groups.new("semer", "GeometryNodeTree"); I = g.interface
+    I.new_socket("Points", in_out="INPUT", socket_type="NodeSocketGeometry"); ob = I.new_socket("Objet", in_out="INPUT", socket_type="NodeSocketObject")
+    I.new_socket("Sortie", in_out="OUTPUT", socket_type="NodeSocketGeometry"); N, L = g.nodes, g.links
+    e, s = N.new("NodeGroupInput"), N.new("NodeGroupOutput"); m, p, info = N.new("GeometryNodeMeshToPoints"), N.new("GeometryNodeInstanceOnPoints"), N.new("GeometryNodeObjectInfo")
+    r, k = N.new("GeometryNodeInputNamedAttribute"), N.new("GeometryNodeInputNamedAttribute"); r.data_type = k.data_type = "FLOAT_VECTOR"; r.inputs["Name"].default_value = "rot"; k.inputs["Name"].default_value = "ech"
+    info.inputs["As Instance"].default_value = True
+    L.new(e.outputs["Points"], m.inputs["Mesh"]); L.new(e.outputs["Objet"], info.inputs["Object"]); L.new(m.outputs["Points"], p.inputs["Points"])
+    L.new(info.outputs["Geometry"], p.inputs["Instance"]); L.new(r.outputs["Attribute"], p.inputs["Rotation"]); L.new(k.outputs["Attribute"], p.inputs["Scale"]); L.new(p.outputs["Instances"], s.inputs["Sortie"])
+    g["objet"] = ob.identifier
+    return g
+
+
+def semer(nom, scene, modele, P, rot, ech):
+    me = bpy.data.meshes.new(nom); me.vertices.add(len(P)); me.vertices.foreach_set("co", np.asarray(P, np.float32).ravel())
+    for k, v in (("rot", rot), ("ech", ech)):
+        me.attributes.new(k, "FLOAT_VECTOR", "POINT").data.foreach_set("vector", np.asarray(v, np.float32).ravel())
+    o = poser(me, scene); g = _semer(); m = o.modifiers.new("semer", "NODES"); m.node_group = g; getattr(m.properties.inputs, g["objet"]).value = modele
+    return o
+
+
+# --- matières -------------------------------------------------------------------------------------------------
+class Noeuds:
+    def __init__(self, nom, rugosite=0.9):
+        self.m = bpy.data.materials.new(nom); self.m.use_nodes = True; self.t = self.m.node_tree; self.b = next(n for n in self.t.nodes if n.type == "BSDF_PRINCIPLED")
+        self.b.inputs["Roughness"].default_value = rugosite; self.b.inputs["Specular IOR Level"].default_value = 0.25
+
+    def n(self, genre, entrees=None, **props):
+        x = self.t.nodes.new(genre)
+        for k, v in props.items():
+            setattr(x, k, v)
+        for k, v in (entrees or {}).items():
+            self.lie(v, x.inputs[k])
+        return x
+
+    def lie(self, v, entree):
+        if hasattr(v, "is_output"):
+            self.t.links.new(v, entree)
+        else:
+            entree.default_value = v
+
+    def melange(self, f, a, b, mode="MIX"):
+        x = self.n("ShaderNodeMix", data_type="RGBA", blend_type=mode); E = [i for i in x.inputs if i.enabled]
+        for v, e in zip((f, a, b), E):
+            self.lie(v, e)
+        return next(o for o in x.outputs if o.enabled)
+
+    def bruit(self, v, echelle, detail=5.0, bas=0.0, haut=1.0):
+        x = self.n("ShaderNodeTexNoise", {"Vector": v, "Scale": echelle, "Detail": detail, "Roughness": 0.6})
+        return self.n("ShaderNodeMapRange", {"Value": x.outputs[0], "From Min": 0.3, "From Max": 0.7, "To Min": bas, "To Max": haut}).outputs[0]
+
+    def grain(self, coul, v, couches):
+        """Couleur variée par plusieurs bruits : [(échelle, bas, haut), ...]."""
+        for e, a, b in couches:
+            g = self.bruit(v, e, 4.0, a, b); coul = self.melange(1.0, coul, self.n("ShaderNodeCombineColor", {0: g, 1: g, 2: g}).outputs[0], "MULTIPLY")
+        return coul
+
+    def relief(self, v, echelle, force, distance=0.02):
+        h = self.n("ShaderNodeTexNoise", {"Vector": v, "Scale": echelle, "Detail": 6.0}).outputs[0]
+        self.t.links.new(self.n("ShaderNodeBump", {"Height": h, "Strength": force, "Distance": distance}).outputs[0], self.b.inputs["Normal"])
+
+    def fini(self, coul):
+        self.lie(coul, self.b.inputs["Base Color"])
+        return self.m
+
+
+def rvba(c):
+    return tuple(float(v) for v in lin(c)) + (1.0,)
+
+
+def image(f, lineaire=False):
+    im = bpy.data.images.load(str(f), check_existing=True)
+    if lineaire:
+        im.colorspace_settings.name = "Non-Color"
+    return im
+
+
+def matiere_simple(nom, coul):
+    N = Noeuds(nom); P = N.n("ShaderNodeNewGeometry").outputs["Position"]
+    if nom == "MI_GC_Enrobe":                                       # enduit gravillonné : gros grain, plages claires
+        N.relief(P, 90.0, 0.35, 0.006); return N.fini(N.grain(rvba(coul), P, [(160.0, 0.55, 1.45), (1.3, 0.90, 1.10), (0.12, 0.93, 1.07)]))
+    if "Lisse" in nom or "Trou" in nom:
+        return N.fini(rvba(coul))
+    N.relief(P, 14.0 if "Roche" in nom else 25.0, 0.6, 0.05 if "Roche" in nom else 0.015)
+    return N.fini(N.grain(rvba(coul), P, [(30.0, 0.75, 1.25), (2.5, 0.78, 1.18), (0.5, 0.88, 1.12)]))
+
+
+def matiere_image(nom, f):
+    N = Noeuds(nom, 1.0); N.b.inputs["Specular IOR Level"].default_value = 0.0
+    return N.fini(N.n("ShaderNodeTexImage", {"Vector": N.n("ShaderNodeUVMap", uv_map="UV").outputs[0]}, image=image(f), extension="EXTEND").outputs["Color"])
+
+
+def matiere_sol(nom, m1, m2, carte, clarte):
+    """Les six couches du sol, dosées par les masques du paquet, teintées par la carte de couleur."""
+    N = Noeuds(nom, 0.95); P = N.n("ShaderNodeNewGeometry").outputs["Position"]; uv = N.n("ShaderNodeUVMap", uv_map="UV").outputs[0]
+    A = N.n("ShaderNodeTexImage", {"Vector": uv}, image=image(m1, True), extension="EXTEND"); B = N.n("ShaderNodeTexImage", {"Vector": uv}, image=image(m2, True), extension="EXTEND")
+    a, b = N.n("ShaderNodeSeparateColor", {0: A.outputs["Color"]}), N.n("ShaderNodeSeparateColor", {0: B.outputs["Color"]})
+    c = N.grain(rvba(SOL["paillis"]), P, [(55.0, 0.55, 1.45), (9.0, 0.78, 1.22)])
+    for cle, masque, g in (("aiguilles", a.outputs[0], [(70.0, 0.55, 1.45), (7.0, 0.75, 1.25)]), ("herbe_verte", a.outputs[1], [(80.0, 0.5, 1.5), (4.0, 0.8, 1.2)]),
+                           ("herbe_seche", a.outputs[2], [(80.0, 0.55, 1.45), (4.0, 0.8, 1.2)]), ("terre", A.outputs["Alpha"], [(35.0, 0.7, 1.3), (3.0, 0.85, 1.15)]),
+                           ("roche", b.outputs[0], [(25.0, 0.6, 1.4), (4.0, 0.75, 1.25)])):
+        c = N.melange(masque, c, N.grain(rvba(SOL[cle]), P, g))
+    if carte is not None:                                          # carte de couleur : teinte relative à sa clarté moyenne, à moitié force
+        t = N.n("ShaderNodeTexImage", {"Vector": N.n("ShaderNodeUVMap", uv_map="CARTE").outputs[0]}, image=image(carte)); k = 1.0 / float(lin(clarte))
+        c = N.melange(0.5, c, N.melange(1.0, c, N.melange(1.0, t.outputs["Color"], (k, k, k, 1.0), "MULTIPLY"), "MULTIPLY"))
+    N.relief(P, 30.0, 0.7, 0.03)
+    return N.fini(c)
+
+
+def matiere_feuille(nom, coul, translucide=0.35, variation=0.22):
+    N = Noeuds(nom, 0.7); r = N.n("ShaderNodeObjectInfo").outputs["Random"]; v = N.n("ShaderNodeAttribute", attribute_name="nuance").outputs["Fac"]
+    g = N.n("ShaderNodeMath", {0: N.n("ShaderNodeMapRange", {"Value": r, "To Min": 1 - variation, "To Max": 1 + variation}).outputs[0], 1: v}, operation="MULTIPLY").outputs[0]
+    c = N.melange(1.0, rvba(coul), N.n("ShaderNodeCombineColor", {0: g, 1: g, 2: g}).outputs[0], "MULTIPLY"); N.fini(c)
+    T = N.n("ShaderNodeBsdfTranslucent", {"Color": c}); S = N.n("ShaderNodeMixShader", {0: translucide, 1: N.b.outputs[0], 2: T.outputs[0]})
+    N.t.links.new(S.outputs[0], next(n for n in N.t.nodes if n.type == "OUTPUT_MATERIAL").inputs["Surface"])
+    return N.m
+
+
+# --- plantes --------------------------------------------------------------------------------------------------
+def _cartes(C, taille, rng, allonge=1.0, vers=None):
+    """Petits quadrilatères orientés au hasard, centrés en C (n, 3)."""
+    n = len(C); u = rng.normal(size=(n, 3)); u = u if vers is None else u * 0.5 + vers; u /= np.linalg.norm(u, axis=1)[:, None]
+    w = np.cross(u, rng.normal(size=(n, 3))); w /= np.linalg.norm(w, axis=1)[:, None]; t = (np.asarray(taille) * rng.uniform(0.6, 1.4, n))[:, None] / 2
+    P = np.stack([C - u * t * allonge - w * t, C + u * t * allonge - w * t, C + u * t * allonge + w * t, C - u * t * allonge + w * t], 1).reshape(-1, 3)
+    k = 4 * np.arange(n)[:, None]
+    return P, np.vstack([k + [0, 1, 2], k + [0, 2, 3]]).astype(np.int32)
+
+
+def _tubes(chemins, cotes=6):
+    """Branches : liste de (points (n, 3), rayons (n))."""
+    V, T, d = [], [], 0; a = np.arange(cotes) * 2 * math.pi / cotes
+    for p, r in chemins:
+        t = np.gradient(p, axis=0); t /= np.maximum(np.linalg.norm(t, axis=1), 1e-9)[:, None]; e = np.where(np.abs(t[:, 2:]) > 0.9, [[1.0, 0, 0]], [[0, 0, 1.0]])
+        u = np.cross(t, e); u /= np.linalg.norm(u, axis=1)[:, None]; w = np.cross(t, u); n = len(p)
+        V.append((p[:, None] + r[:, None, None] * (np.cos(a)[None, :, None] * u[:, None] + np.sin(a)[None, :, None] * w[:, None])).reshape(-1, 3))
+        i, j = np.meshgrid(np.arange(n - 1), np.arange(cotes), indexing="ij"); j2 = (j + 1) % cotes; q = lambda x, y: d + x * cotes + y  # noqa: E731
+        T.append(np.stack([q(i, j), q(i, j2), q(i + 1, j2), q(i, j), q(i + 1, j2), q(i + 1, j)], -1).reshape(-1, 3)); d += n * cotes
+    return np.vstack(V), np.vstack(T).astype(np.int32)
+
+
+def plante(essence, nom, haut, large, profil, mats):
+    """Forme d'une plante du jeu à ses vraies dimensions : tronc, branches, et feuillage groupé en touffes dans l'enveloppe mesurée."""
+    coul, ecorce, taille, n, genre = FEUILLAGE[essence]; rng = np.random.default_rng(zlib.crc32(nom.encode()))
+    if profil:
+        r = np.array(profil["rayons_m"]) * haut / profil["haut_m"]
+    else:
+        r = np.interp((np.arange(10) + 0.5) / 10, [0, 0.15, 0.4, 0.8, 1], [0.55, 0.9, 1.0, 0.75, 0.3]) * large / 2
+    z = (np.arange(10) + 0.5) / 10 * haut; nu = 0.0
+    if genre != "buisson":                                                   # bas du feuillage : premier dixième au-dessus de 45 % du plus grand rayon
+        k = int(np.argmax(r > 0.45 * r.max())); nu = 0.0 if k == 0 else z[k] - 0.05 * haut
+    dens = np.where(z >= nu, np.maximum(r, 0.05) ** 2, 0.0); dens /= dens.sum(); nt = {"pin": 190, "feuillu": 210, "buisson": 150}[genre] if haut > 1.5 else 40
+    dz = rng.choice(10, nt, p=dens); zt = z[dz] + rng.uniform(-0.05, 0.05, nt) * haut; rm = np.interp(zt, z, r)
+    q = np.sqrt(rng.uniform(0.12, 1.0, nt)) if genre != "buisson" else np.sqrt(rng.uniform(0.2, 1.0, nt)); a = rng.uniform(0, 2 * math.pi, nt)
+    rt = np.clip({"pin": 0.17, "feuillu": 0.19, "buisson": 0.24}[genre] * r.max() * rng.uniform(0.7, 1.35, nt), 0.05, 1.6); rr = np.maximum(rm - rt * 0.8, 0.0) * q
+    T = np.column_stack([rr * np.cos(a), rr * np.sin(a), np.clip(zt, rt * 0.5, haut - rt * 0.45)])
+    n = int(n * min(1.0, (haut / 4.0) ** 0.7 + 0.25)); i = rng.choice(nt, n, p=rt ** 2 / (rt ** 2).sum()); d = rng.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
+    ap = np.array([1.0, 1.0, 0.55 if genre == "pin" else 0.75]); C = T[i] + d * (rt[i] * rng.uniform(0.55, 1.0, n) ** 0.5)[:, None] * ap; C[:, 2] = np.clip(C[:, 2], 0.02, haut)
+    P, F = _cartes(C, taille * min(1.0, 0.4 + haut / 8.0), rng, 2.2 if genre == "pin" else 1.0); nu_ = np.repeat(np.clip(0.75 + 0.35 * (C[:, 2] - T[i][:, 2]) / rt[i] + rng.normal(0, 0.14, n), 0.35, 1.5), 4)
+    ch = []; ep = {"pin": 0.018, "feuillu": 0.02, "buisson": 0.010}[genre] * haut
+    if haut > 1.2:
+        top = haut * (0.9 if genre == "pin" else 0.7); zz = np.linspace(-0.3, top, 9); c = np.cumsum(rng.normal(0, 0.012 * haut, (9, 2)), 0) * (genre != "buisson"); axe = np.column_stack([c - c[0], zz])
+        ch.append((axe, ep * np.linspace(1.15, 0.3, 9)))
+        for j in range(0, nt, 3):
+            b = max(min(T[j, 2] - 0.45 * np.hypot(*T[j, :2]), top * 0.97), 0.1); p0 = np.array([np.interp(b, zz, axe[:, 0]), np.interp(b, zz, axe[:, 1]), b]); m = (p0 + T[j]) / 2 + [0, 0, 0.08 * np.linalg.norm(T[j] - p0)]
+            ch.append((np.array([p0, m, T[j]]), ep * np.array([0.30, 0.18, 0.06])))
+    if ch:
+        Pb, Fb = _tubes(ch); P2 = np.vstack([P, Pb]); F2 = np.vstack([F, Fb + len(P)]); nua = np.concatenate([nu_, np.ones(len(Pb))])
+    else:
+        P2, F2, nua = P, F, nu_
+    me = maillage(nom, P2, F2, attributs={"nuance": (nua, "FLOAT")}); me.materials.append(mats(essence, coul)); me.materials.append(mats("ecorce_" + essence, ecorce))
+    idx = np.zeros(len(F2), np.int32); idx[len(F):] = 1; me.polygons.foreach_set("material_index", idx)
+    return me
+
+
+def touffe(nom, haut, large, mats):
+    coul, n = next(v for k, v in HERBE.items() if k.lower() in nom.lower()); rng = np.random.default_rng(zlib.crc32(nom.encode()))
+    a, q = rng.uniform(0, 2 * math.pi, n), np.sqrt(rng.uniform(0, 1, n)) * large / 2; B = np.column_stack([q * np.cos(a), q * np.sin(a), np.full(n, -0.02)]); h = haut * rng.uniform(0.35, 1.0, n)
+    d = rng.normal(0, 0.45, (n, 2)) * h[:, None]; S = B + np.column_stack([d, h]); w = np.column_stack([-np.sin(a), np.cos(a), np.zeros(n)]) * (0.006 + 0.012 * large)
+    M = (B + S) / 2 + np.column_stack([-d * 0.15, 0.1 * h]); P = np.stack([B - w, B + w, M + w * 0.7, M - w * 0.7, S], 1).reshape(-1, 3); k = 5 * np.arange(n)[:, None]
+    F = np.vstack([k + [0, 1, 2], k + [0, 2, 3], k + [3, 2, 4]]).astype(np.int32)
+    me = maillage(nom, P, F, attributs={"nuance": (np.repeat(rng.uniform(0.7, 1.25, n), 5), "FLOAT")}); me.materials.append(mats(nom, coul))
+    return me
+
+
+# --- scène ----------------------------------------------------------------------------------------------------
+class Scene:
+    def __init__(self, cams, exclure=()):
+        self.m = json.loads((PAQUET / "manifeste.json").read_text(encoding="utf-8")); self.ref = json.loads((ROOT / "modele" / "repere.json").read_text(encoding="utf-8"))
+        self.C = np.array([self.local(c["position"]) for c in cams]); self.exclure = set(exclure)
+        bpy.ops.wm.read_factory_settings(use_empty=True); self.sc = bpy.context.scene; self.mats, self.modeles = {}, {}
+        self.reserve = bpy.data.scenes.new("reserve")
+        self.veg = attribution.charger(str(KIT)); self.profils = {k: v for f in json.loads((KIT / "releves" / "profils_arbres.json").read_text(encoding="utf-8"))["familles"].values() for k, v in f.items()}
+        self.textures = {e["nom"]: PAQUET / e["fichier"] for e in self.m["elements"] if e["type"] == "Texture2D"}; self.mi = {e["nom"]: e for e in self.m["elements"] if e["type"] == "MaterialInstance"}
+        self.props = self._props()
+
+    def local(self, p):
+        return np.array([p[0] - self.ref["x0"], p[1] - self.ref["y0"], p[2] - self.ref["z0"]])
+
+    def dist(self, P):
+        """Distance en plan à la caméra la plus proche."""
+        P = np.atleast_2d(P)[:, :2]; d = np.full(len(P), np.inf)
+        for c in self.C:
+            d = np.minimum(d, np.hypot(P[:, 0] - c[0], P[:, 1] - c[1]))
+        return d
+
+    def _props(self):
+        f = ROOT / "data" / "reference" / "mobilier_bord_de_route.json"
+        t = json.loads(f.read_text(encoding="utf-8")).get("types", {}) if f.exists() else {}
+        return {v["maillage"].rsplit("/", 1)[-1]: v for v in t.values() if isinstance(v, dict) and "maillage" in v}
+
+    def feuille(self, nom, coul):
+        if nom not in self.mats:
+            self.mats[nom] = matiere_simple(nom, coul) if nom.startswith("ecorce") else matiere_feuille(nom, coul)
+        return self.mats[nom]
+
+    def matiere(self, nom):
+        if nom in self.mats:
+            return self.mats[nom]
+        p = self.mi.get(nom, {}).get("parametres_texture", {})
+        if nom.startswith("MI_Sol_"):
+            c = self.m["sol"]["carte"]; m = matiere_sol(nom, self.textures[p["MasksA (T2d)"]], self.textures[p["MasksB (T2d)"]], self.textures.get("T_Sol_Carte"), 118.0 / 255); self.carte = c
+        elif nom in MATIERES:
+            m = matiere_simple(nom, MATIERES[nom])
+        elif "Simple_BaseColor_Texture" in p:
+            m = matiere_image(nom, self.textures[p["Simple_BaseColor_Texture"]])
+        else:
+            m = matiere_simple(nom, (0.6, 0.57, 0.5))
+        self.mats[nom] = m
+        return m
+
+    def monde(self, x, y):
+        """Repère Blender -> monde du jeu (m), par le placement du paquet : sert à lire la carte de couleur."""
+        o = json.loads((ROOT / "export" / "stage_ir" / "notre_dame_d_orgnon" / "stage.json").read_text(encoding="utf-8"))["coordinates"]["origin"]; p = self.m["sol"]["placement"]
+        ix, iz = x + self.ref["x0"] - o["lambert93_x_m"], -y - (self.ref["y0"] - o["lambert93_y_m"]); t = math.radians(p["theta_deg"]); c, s = math.cos(t), math.sin(t); dx, dz = ix - p["cx"], iz - p["cz"]
+        return c * dx + s * dz + p["tx"], -s * dx + c * dz + p["tz"]
+
+    def maillages(self):
+        n = 0
+        for e in self.m["elements"]:
+            if e["type"] != "StaticMesh" or not e.get("acteur"):
+                continue
+            fam = e["fichier"].split("/")[1]; a = np.array(e["acteur"]["position_cm"]) / 100; lo, hi = (np.array(e["bornes_locales_cm"][k]) / 100 for k in ("min", "max"))
+            if fam in self.exclure:
+                continue
+            boite = np.array([a[0] + lo[0], -(a[1] + hi[1]), a[0] + hi[0], -(a[1] + lo[1])]); q = np.maximum(np.maximum(boite[:2] - self.C[:, :2], self.C[:, :2] - boite[2:]), 0)
+            if np.hypot(q[:, 0], q[:, 1]).min() > PORTEE.get(fam, PORTEE["autre"]):
+                continue
+            g, nr, uv, tri = lire_glb(PAQUET / e["fichier"]); P = np.column_stack([g[:, 0], -g[:, 2], g[:, 1]]); N = np.column_stack([nr[:, 0], -nr[:, 2], nr[:, 1]])
+            v = P[tri[:4000]]; f = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); t = tri if (f * N[tri[:4000, 0]]).sum() > 0 else tri[:, [0, 2, 1]]
+            if uv is not None:                                      # Blender : v vers le haut ; glTF : v vers le bas
+                uv = np.column_stack([uv[:, 0], 1 - uv[:, 1]])
+            me = maillage(e["nom"], P, t, uv, self.matiere(e["materiau"]), N)
+            if fam == "terrain_jeu":
+                X, Y = self.monde(P[:, 0] + a[0], P[:, 1] - a[1]); c = self.m["sol"]["carte"]; S = c["cote_m"]; u0, v0 = (X + c["U_Add"] / 100) / S, (Y + c["V_Add"] / 100) / S
+                me.uv_layers.new(name="CARTE").uv.foreach_set("vector", np.column_stack([v0, u0])[t.ravel()].astype(np.float32).ravel())
+            o = poser(me, self.sc, (a[0], -a[1], a[2])); o.visible_shadow = bool(e["acteur"].get("ombre_portee", True)); n += len(t)
+        return n
+
+    def modele(self, chemin):
+        """Forme de remplacement d'un modèle du jeu (ou maillage à nous du paquet), hors de la scène rendue."""
+        if chemin in self.modeles:
+            return self.modeles[chemin]
+        nom = chemin.rsplit("/", 1)[-1]; dossier = chemin.rsplit("/", 1)[0]; ess = dossier.rsplit("/", 1)[-1]; e = next((x for x in self.m["elements"] if x["nom"] == nom and x["type"] == "StaticMesh"), None)
+        dim = {x["nom"]: x for x in (self.veg or {}).get(dossier, [])}.get(nom)
+        if e is not None:
+            g, nr, uv, tri = lire_glb(PAQUET / e["fichier"]); P = np.column_stack([g[:, 0], -g[:, 2], g[:, 1]]); me = maillage(nom, P, tri[:, [0, 2, 1]], None, self.matiere(e["materiau"]))
+        elif ess in FEUILLAGE and dim:
+            p = self.profils.get(nom); me = plante(ess, nom, p["haut_m"] if p else dim["haut_cm"] / 100, dim["largeur_cm"] / 100, p, self.feuille)
+        elif dim and any(k.lower() in nom.lower() for k in HERBE):
+            me = touffe(nom, dim["haut_cm"] / 100, dim["largeur_cm"] / 100, self.feuille)
+        else:
+            t = self.props.get(nom, {}); d = t.get("dimensions_m") or [0.4, 0.4, t.get("hauteur_native_m", 1.0)]; x, y, z = d[0] / 2, d[1] / 2, d[2]
+            P = np.array([[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0], [-x, -y, z], [x, -y, z], [x, y, z], [-x, y, z]]); F = np.array([[0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7], [4, 5, 6], [4, 6, 7]])
+            me = maillage(nom, P, F, None, self.matiere("objet_du_jeu"))
+        o = bpy.data.objects.new(nom, me); self.reserve.collection.objects.link(o); self.modeles[chemin] = o
+        return o
+
+    def instances(self):
+        n = 0; lots = {}
+        for g in self.m["elements"]:
+            if g["type"] != "InstanceGroup":
+                continue
+            fam = g["fichier"].split("/")[1]
+            if fam in self.exclure:
+                continue
+            d = table(g["fichier"]); P = np.column_stack([d["x_cm"], -d["y_cm"], d["z_cm"]]) / 100; i = np.flatnonzero(self.dist(P) < PORTEE.get(fam, PORTEE["autre"]))
+            if not len(i):
+                continue
+            ech = d.get("echelle"); dossier = g["maillage_jeu"].rsplit("/", 1)[0]; nom = g["maillage_jeu"].rsplit("/", 1)[1]; diam = d.get("diametre_houppier_m", d.get("diametre_m")); ty = d.get("tangage_deg"); ro = d.get("roulis_deg"); ids = d["id"].astype(int) if "id" in d else np.arange(len(P))
+            for j in i:
+                if ech is not None and np.isfinite(ech[j]):
+                    c, s = nom, float(ech[j])
+                elif self.veg and dossier in self.veg:
+                    c, s = attribution.choisir(self.veg[dossier], float(d["hauteur_voulue_m"][j]), float(diam[j]) if diam is not None and np.isfinite(diam[j]) else None, f"{g['nom']}:{ids[j]}")
+                else:
+                    c, s = nom, 1.0
+                lots.setdefault(f"{dossier}/{c}", []).append((*P[j], math.radians(ro[j]) if ro is not None else 0.0, -math.radians(ty[j]) if ty is not None else 0.0, -math.radians(d["lacet_deg"][j]), s))
+        for k, L in lots.items():
+            A = np.array(L); semer("lot_" + k.rsplit("/", 1)[-1], self.sc, self.modele(k), A[:, :3], A[:, 3:6], np.repeat(A[:, 6:], 3, 1)); n += len(A)
+        return n
+
+    def ciel(self, az, el):
+        w = self.sc.world or bpy.data.worlds.new("ciel"); self.sc.world = w; w.use_nodes = True; T = w.node_tree; T.nodes.clear()
+        s = T.nodes.new("ShaderNodeTexSky"); s.sky_type = "MULTIPLE_SCATTERING"; s.sun_disc = True; s.sun_elevation = math.radians(el); s.sun_rotation = math.radians(az); s.altitude = 400; s.air_density = 1.0; s.aerosol_density = 1.6; s.ozone_density = 1.0
+        b, o = T.nodes.new("ShaderNodeBackground"), T.nodes.new("ShaderNodeOutputWorld"); b.inputs[1].default_value = 1.0; q = T.nodes.new("ShaderNodeMix"); q.data_type, q.blend_type = "RGBA", "MULTIPLY"; E = [i for i in q.inputs if i.enabled]; E[0].default_value = 1.0; E[2].default_value = (1.0, 0.94, 0.82, 1.0)   # ombres neutres, comme sur les photos
+        T.links.new(s.outputs[0], E[1]); T.links.new(next(x for x in q.outputs if x.enabled), b.inputs[0]); T.links.new(b.outputs[0], o.inputs[0])
+
+    def rendre(self, cam, sortie, ech, fils):
+        sc = self.sc; r = sc.render; r.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"; cy.samples = ech; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.use_denoising = True
+        cy.max_bounces, cy.diffuse_bounces, cy.transmission_bounces, cy.glossy_bounces, cy.transparent_max_bounces = 3, 2, 2, 1, 2; cy.use_fast_gi = True; cy.fast_gi_method = "REPLACE"; cy.ao_bounces_render = 1; sc.world.light_settings.ao_factor = 0.55; sc.world.light_settings.distance = 6.0; cy.sample_clamp_indirect = 6; r.use_persistent_data = True; r.threads_mode = "FIXED"; r.threads = fils
+        r.resolution_x, r.resolution_y, r.resolution_percentage = cam["largeur"], cam["hauteur"], 100; r.film_transparent = False
+        r.image_settings.file_format = "OPEN_EXR"; r.image_settings.color_depth = "16"; r.image_settings.color_mode = "RGB"
+        o = sc.camera
+        if o is None:
+            o = bpy.data.objects.new("camera", bpy.data.cameras.new("camera")); sc.collection.objects.link(o); sc.camera = o
+        c = o.data; c.sensor_fit = "HORIZONTAL"; c.angle = math.radians(cam["fov_deg"]); c.clip_start, c.clip_end = 0.1, 60000
+        o.location = self.local(cam["position"]); o.rotation_euler = (math.radians(90 + cam["elevation_deg"]), 0, -math.radians(cam["cap_deg"]))
+        r.filepath = str(sortie); bpy.ops.render.render(write_still=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("cameras"); ap.add_argument("sortie"); ap.add_argument("--ech", type=int, default=24); ap.add_argument("--fils", type=int, default=4)
+    ap.add_argument("--exclure", default=""); a = ap.parse_args(sys.argv[1:])
+    cams = json.loads(Path(a.cameras).read_text(encoding="utf-8")); D = Path(a.sortie); D.mkdir(parents=True, exist_ok=True); t = time.time()
+    S = Scene(cams, [x for x in a.exclure.split(",") if x]); nt = S.maillages(); t1 = time.time(); ni = S.instances(); print(f"scène : {nt} triangles en {t1 - t:.0f} s, {ni} plantes et objets en {time.time() - t1:.0f} s", flush=True); soleil = None
+    for c in cams:
+        s = tuple(c.get("soleil", (243.0, 31.0)))
+        if s != soleil:
+            S.ciel(*s); soleil = s
+        t = time.time(); S.rendre(c, D / f"{c['nom']}.exr", a.ech, a.fils); print(f"{c['nom']} : {time.time() - t:.0f} s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

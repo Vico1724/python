@@ -181,6 +181,9 @@ MURS_DU_JEU = {"pierre": {"uv": 2.0 / 5.0, "couleur": (0, 0, 0, 255)},
                "enduit_clair": {"uv": 2.0 / 3.144, "couleur": None}, "enduit_ocre": {"uv": 2.0 / 3.144, "couleur": None},
                "enduit_maison": {"uv": 2.0 / 3.144, "couleur": None}, "enduit_blanc": {"uv": 2.0 / 3.144, "couleur": None},
                "pierre_ocre": {"uv": 2.0 / 2.5, "couleur": (90, 0, 255, 255)}}
+# Matières de murs propres à la spéciale (ponts de Notre-Dame d'Orgnon) : matieres_du_jeu.json, rubrique murs_du_jeu.
+MURS_DU_JEU.update({k: {"uv": v["uv"], "couleur": tuple(v["couleur"]) if v["couleur"] else None}
+                    for k, v in MATIERES.get("murs_du_jeu", {}).items() if isinstance(v, dict)})
 # Câbles électriques entre les poteaux (maillage à nous) : trois par portée, accrochés à la traverse du poteau du jeu
 # (bouts à ±1 m, milieu), à 8,6 m du sol ; flèche de 0,8 m pour 60 m de portée.
 # Rayon : 2 cm jusqu'au 13/11/2026 ; relevés des quatrième et sixième essais (PK 3000) : « faisceau de gros câbles noirs très
