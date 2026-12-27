@@ -117,29 +117,41 @@ def main():
     z = sol(V["xy"]); z = np.where(np.isfinite(z), z, zr); dz = z - zr
     # penché : du pied vers la vraie cime
     d = V["c"] - V["xy"]; dist = np.hypot(*d.T); ang = np.where(~buis & (dist > 0.25), np.minimum(np.degrees(np.arctan2(dist, 0.62 * V["H"])), pb.PENCHE_MAX), 0.0); u = d / np.maximum(dist, 1e-6)[:, None]
-    k10 = (np.arange(10) + 0.5) / 10; vers = -(u * ext).sum(1) * np.sin(np.radians(ang)); cote = vers[:, None] * k10[None] * V["H"][:, None]; sur = np.maximum(V["R"] - bc, 0)
-    R = {k: np.zeros(n, dtype=(object if k in ("maillage",) else float)) for k in ("maillage", "echelle", "rehausse", "debord_bas", "rayon", "haut_modele", "cout")}; nom = np.empty(n, dtype=object)
+    vers = -(u * ext).sum(1) * np.sin(np.radians(ang)); sur = np.maximum(V["R"] - bc, 0); alea = rng.random(n)
+    # buissons : un modèle choisi d'après la hauteur et la largeur ; arbres : feuillage étagé (jusqu'à quatre modèles près de la route, un seul au loin)
+    B_ = {k: np.zeros(n, dtype=(object if k == "maillage" else float)) for k in ("maillage", "echelle", "rayon", "haut_modele")}; feuillage = [None] * n; nom = np.empty(n, dtype=object)
     for e in sorted(set(V["ess"])):
-        k = np.flatnonzero(V["ess"] == e); arbre = not e.startswith("buisson"); table = pb.MODELES if arbre else pb.BUISSONS; ess = e if e in table else "chene_blanc"; nom[k] = table[ess][0]
-        for m in np.array_split(k, max(1, len(k) // 6000)):
-            r = pb.habiller(ess, V["H"][m], V["base"][m], V["R"][m], b[m], dz[m], sur[m], cote[m], rng, arbre)
-            for a in R:
-                R[a][m] = r[a]
-    garde = ~loin_ & ~((R["debord_bas"] > 0.6) & ~V["photo"] & ~buis); lacet = rng.uniform(-180, 180, n); lacet = np.where(ang > 0, np.degrees(np.arctan2(-u[:, 1], u[:, 0])), lacet); tang = np.where(ang > 0, -ang, np.where(buis, 0.0, rng.uniform(-2.5, 2.5, n)))
-    alea = rng.random(n); axe = B[1]["axe"][:, :2]
+        k = np.flatnonzero(V["ess"] == e)
+        if e.startswith("buisson"):
+            nom[k] = pb.BUISSONS[e][0]
+            for m in np.array_split(k, max(1, len(k) // 6000)):
+                r = pb.habiller(e, V["H"][m], V["base"][m], V["R"][m], b[m], dz[m], sur[m], np.zeros((len(m), 10)), rng, False)
+                for a in B_:
+                    B_[a][m] = r[a]
+            continue
+        ess = e if e in pb.MODELES else "chene_blanc"; nom[k] = pb.MODELES[ess][0]
+        for i in k:
+            feuillage[i] = pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(V["R"][i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2 if b[i] < 24 else 1, rng)
+    garde = ~loin_; lacet = rng.uniform(-180, 180, n); lacet = np.where(ang > 0, np.degrees(np.arctan2(-u[:, 1], u[:, 0])), lacet); tang = np.where(ang > 0, -ang, np.where(buis, 0.0, rng.uniform(-2.5, 2.5, n)))
+    axe = B[1]["axe"][:, :2]; F = pb.formes()
     from scipy.spatial import cKDTree
-    da = cKDTree(axe).query(V["xy"])[0]; arbres, arbustes = [], []; troncs = collections.Counter()
+    da = cKDTree(axe).query(V["xy"])[0]; arbres, arbustes = [], []; troncs = collections.Counter(); reduits = []
     for i in np.flatnonzero(garde):
-        H = R["rehausse"][i] + R["haut_modele"][i]; T = None if buis[i] else pb.tronc(R["maillage"][i], R["echelle"][i], R["rehausse"][i], R["haut_modele"][i], V["H"][i], V["ess"][i], V["diam"][i], alea[i], ang[i]); diam = V["diam"][i] if np.isfinite(V["diam"][i]) else 0.025 * V["H"][i] + 0.04
-        q = {"x_l93": f"{V['xy'][i, 0]:.2f}", "y_l93": f"{V['xy'][i, 1]:.2f}", "z_sol_m": f"{z[i]:.2f}", "hauteur_m": f"{H:.2f}", "dist_axe_m": f"{da[i]:.1f}", "pk_m": f"{pk[i]:.1f}", "cote": "gauche" if t[i] < 0 else "droite",
-             "famille_jeu": R["maillage"][i][len("/Game/"):].rsplit("/", 1)[0], "element_jeu_propose": R["maillage"][i].rsplit("/", 1)[1], "maillage": R["maillage"][i], "echelle": f"{R['echelle'][i]:.3f}", "rehausse_m": f"{R['rehausse'][i]:.2f}",
-             "lacet_deg": f"{lacet[i]:.1f}", "tangage_deg": f"{tang[i]:.1f}", "bord_m": f"{b[i]:.2f}"}
+        def ligne(chemin, s, pied, x, y, haut, lac):
+            return {"x_l93": f"{x:.2f}", "y_l93": f"{y:.2f}", "z_sol_m": f"{z[i]:.2f}", "hauteur_m": f"{haut:.2f}", "dist_axe_m": f"{da[i]:.1f}", "pk_m": f"{pk[i]:.1f}", "cote": "gauche" if t[i] < 0 else "droite",
+                    "famille_jeu": chemin[len("/Game/"):].rsplit("/", 1)[0], "element_jeu_propose": chemin.rsplit("/", 1)[1], "maillage": chemin, "echelle": f"{s:.3f}", "rehausse_m": f"{pied:.2f}",
+                    "lacet_deg": f"{lac:.1f}", "tangage_deg": f"{tang[i]:.1f}", "bord_m": f"{b[i]:.2f}"}
         if buis[i]:
-            arbustes.append(q | {"diametre_m": f"{2 * R['rayon'][i]:.2f}"})
-        else:
-            if T:
+            arbustes.append(ligne(B_["maillage"][i], B_["echelle"][i], 0.0, *V["xy"][i], B_["haut_modele"][i], lacet[i]) | {"diametre_m": f"{2 * B_['rayon'][i]:.2f}"}); continue
+        T = pb.tronc(feuillage[i], V["H"][i], V["ess"][i], V["diam"][i], alea[i], ang[i]); diam = V["diam"][i] if np.isfinite(V["diam"][i]) else float(pb.diametre(V["ess"][i], V["H"][i]))
+        for e, (chemin, s, pied, recul) in enumerate(feuillage[i]):
+            m = chemin.rsplit("/", 1)[1]; x, y = V["xy"][i] + ext[i] * recul * (e > 0 or pied < 0.1); lac = lacet[i] if ang[i] > 0 else (lacet[i] + 137.0 * e + 180) % 360 - 180
+            q = ligne(chemin, s, pied, x, y, pied + F[m][1] * s, lac) | {"diametre_houppier_m": f"{2 * F[m][2].max() * s:.1f}", "essence": nom[i], "regle_essence": MARQUE, "detection": "étage de feuillage" if e else "photo" if V["photo"][i] else "laser", "tronc_diam_m": "0.00" if e else f"{diam:.2f}"}
+            if T and not e:
                 q |= {"tronc": T[0], "tronc_echelle": f"{T[1]:.3f}", "tronc_base_m": f"{T[2]:.2f}"}; troncs[T[0]] += 1
-            arbres.append(q | {"diametre_houppier_m": f"{2 * R['rayon'][i]:.1f}", "essence": nom[i], "regle_essence": MARQUE, "detection": "photo" if V["photo"][i] else "laser", "tronc_diam_m": f"{diam:.2f}"})
+            arbres.append(q)
+        if abs(max(p + F[c.rsplit("/", 1)[1]][1] * s for c, s, p, _ in feuillage[i]) - V["H"][i]) > 0.5:
+            reduits.append(i)
     # au-delà du couloir : le semis de l'étape 10, avec l'essence de la carte
     fa, fb = OUT / "arbres.csv", OUT / "arbustes.csv.gz"; r = list(csv.DictReader(open(fa, encoding="utf-8"))); champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if q.get("regle_essence") != MARQUE]
     xy = np.array([[float(q["x_l93"]), float(q["y_l93"])] for q in r]); loin = pb.au_bord(xy, B)[2] >= COULOIR_M; P = essences_du_paysage.parts(xy[:, 0], xy[:, 1]); hors = []
@@ -157,10 +169,11 @@ def main():
     with gzip.GzipFile(fb, "wb", mtime=0) as brut:
         import io
         f = io.TextIOWrapper(brut, encoding="utf-8", newline=""); w = csv.DictWriter(f, champs + PLUS, lineterminator="\n", restval=""); w.writeheader(); w.writerows(arbustes + hors_b); f.flush()
-    h_vrai, h_mis = V["H"][garde & ~buis], (R["rehausse"] + R["haut_modele"])[garde & ~buis]; pres = garde & ~buis & (b < 10); re = R["rehausse"][pres]
-    bilan |= {"arbres_reels": len(arbres), "buissons_reels": len(arbustes), "arbres_au_dela": len(hors), "arbustes_au_dela": len(hors_b), "pieds_ecartes_de_la_route": deplaces, "retires": int((~garde).sum()), "dont_photographies": int((~garde & V["photo"]).sum()),
-              "ecart_de_hauteur_max_m": round(float(np.abs(h_vrai - h_mis).max()), 2), "a_moins_de_10_m": {"arbres": int(pres.sum()), "poses_plus_haut": int((re > 0.1).sum()), "rehausse_mediane_m": round(float(np.median(re[re > 0.1])), 2), "penches": int((ang[pres] > 3).sum()),
-              "branche_basse_sur_l_enrobe": int((R["debord_bas"][pres] > 0.1).sum())}, "echelles_5_50_95": [round(float(v), 2) for v in np.percentile(R["echelle"][garde & ~buis], [5, 50, 95])], "troncs": dict(sorted(troncs.items())),
+    pres = garde & ~buis & (b < 10); ne = np.array([len(f) if f else 0 for f in feuillage]); bas = np.array([min(e[2] for e in f) if f else 0.0 for f in feuillage])
+    bilan |= {"arbres_reels": int((garde & ~buis).sum()), "modeles_de_feuillage": len(arbres), "buissons_reels": len(arbustes), "arbres_au_dela": len(hors), "arbustes_au_dela": len(hors_b), "pieds_ecartes_de_la_route": deplaces,
+              "retires_trop_loin_de_leur_place": int((~garde).sum()), "dont_photographies": int((~garde & V["photo"]).sum()), "hauteur_changee_de_plus_de_50_cm": len(reduits), "dont_a_moins_de_10_m": int(sum(b[i] < 10 for i in reduits)),
+              "a_moins_de_10_m": {"arbres": int(pres.sum()), "etages_moyens": round(float(ne[pres].mean()), 2), "feuillage_au_sol": int((bas[pres] < 0.3).sum()), "bas_du_feuillage_median_m": round(float(np.median(bas[pres])), 2), "penches": int((ang[pres] > 3).sum())},
+              "echelles_5_50_95": [round(float(v), 2) for v in np.percentile([float(q["echelle"]) for q in arbres], [5, 50, 95])], "troncs": dict(sorted(troncs.items())),
               "modeles": dict(collections.Counter(q["element_jeu_propose"] for q in arbres).most_common())}
     (OUT / "vegetation_reelle_bilan.json").write_text(json.dumps(bilan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print(json.dumps(bilan, ensure_ascii=False))
 

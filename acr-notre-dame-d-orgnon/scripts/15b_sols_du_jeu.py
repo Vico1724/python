@@ -154,6 +154,13 @@ def main():
     # reconnaissances, surtout à gauche) sont des pentes raides ; elles reçoivent la matière « cailloux »
     gy, gx = np.gradient(np.where(np.isfinite(mnt), mnt, 0.0), tr.a)
     raide = ndi.gaussian_filter(marche(np.degrees(np.arctan(np.hypot(gx, gy))), PENTE_ROCHE[0], PENTE_ROCHE[1]), 1.0)
+    # NDO : 9 % seulement des pentes de plus de 42° sont de la roche nue ; la roche ne se peint que là où la photo infrarouge,
+    # la photo couleur et la pente la montrent (scripts/outils/roche_nue.py) ; ailleurs, une pente raide reste boisée ou terreuse
+    f_nue = RACINE / "data" / "processed" / "roche_nue_50cm.tif"
+    if f_nue.exists():
+        with rasterio.open(f_nue) as d:
+            nue = d.read(1, out_shape=forme).astype(np.float32)
+        nue = ndi.gaussian_filter(nue / max(float(nue.max()), 1.0), 0.8); raide = np.maximum(raide * 0.12, nue)
     del mnt, gx, gy
     mnh[~np.isfinite(mnh)] = 0.0
     irc, _ = lire("ortho_irc_20cm.tif", forme, [1, 2])                      # proche infrarouge, rouge
@@ -247,6 +254,18 @@ def main():
     for k in COUCHES:
         p[k] *= (1.0 - accot)                   # sous la chaussée et dans le liseré : le fond pierreux seul
     p["herbe_haute"] += herbe * 0.95
+
+    # NDO : à moins d'une douzaine de mètres de l'enrobé, les matières lues sur les photos 360° (accotement, talus, roche, litière)
+    # remplacent le liseré et la bande d'herbe types ; elles commencent sous le bord de l'enrobé (1 m), pour un raccord net
+    import bords_lus
+    if (bords_lus.REF / "releve_bords").exists():
+        pres = (d_ext := np.where(sur_route, 0.0, ndi.distance_transform_edt(~sur_route) * tr.a)) < 20.0
+        pres &= ~(sur_route & (ndi.distance_transform_edt(sur_route) * tr.a > 1.0))
+        ll, cc = np.nonzero(pres); XX, YY = tr * (cc + 0.5, ll + 0.5); de = d_ext[ll, cc].copy(); pr_ = np.zeros(forme, np.float32); pr_[ys, xs] = np.where(dedans, 0.0, d_bord); ici = pr_[ll, cc] > 0
+        de[ici] = pr_[ll, cc][ici]; rg = np.random.default_rng(GRAINE + 27); champs = [bruit(forme, m, rg)[ll, cc] for m in (3, 8, 24)]
+        poids_lu = bords_lus.peindre(p, XX, YY, ll, cc, de, champs)
+        print(f"sol près de la route : {len(ll)} points de 50 cm peints d'après les photos 360°, poids moyen {poids_lu.mean():.2f}", flush=True)
+        del pres, d_ext, pr_, champs
 
     # aires de terre et débouchés de pistes (data/reference/aires_et_pistes.json) : terre claire, ou le fond pierreux seul
     import regles_arbres

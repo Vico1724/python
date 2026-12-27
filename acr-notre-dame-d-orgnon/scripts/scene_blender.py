@@ -36,7 +36,7 @@ import bpy  # noqa: E402
 
 # Portée de chargement autour des caméras, en mètres
 PORTEE = {"terrain_jeu": 700.0, "lointain": 1e9, "falaises": 2500.0, "route": 500.0, "ouvrages": 400.0, "autre": 400.0,
-          "arbres": 450.0, "versants": 2200.0, "garrigue": 260.0, "arbustes": 260.0, "herbes": 70.0}
+          "arbres": 450.0, "reelles": 450.0, "broussailles": 240.0, "troncs": 220.0, "versants": 2200.0, "garrigue": 260.0, "arbustes": 260.0, "herbes": 70.0}
 # Couleurs (sRVB, 0 à 1) supposées des six couches du sol telles que le jeu les montre au soleil
 SOL = {"paillis": (0.62, 0.57, 0.48), "aiguilles": (0.46, 0.35, 0.24), "herbe_verte": (0.36, 0.42, 0.19),
        "herbe_seche": (0.60, 0.53, 0.36), "terre": (0.57, 0.45, 0.33), "roche": (0.70, 0.67, 0.60)}
@@ -207,9 +207,13 @@ def matiere_simple(nom, coul):
     return N.fini(N.grain(rvba(coul), P, [(30.0, 0.75, 1.25), (2.5, 0.78, 1.18), (0.5, 0.88, 1.12)]))
 
 
-def matiere_image(nom, f):
-    N = Noeuds(nom, 1.0); N.b.inputs["Specular IOR Level"].default_value = 0.0
-    return N.fini(N.n("ShaderNodeTexImage", {"Vector": N.n("ShaderNodeUVMap", uv_map="UV").outputs[0]}, image=image(f), extension="EXTEND").outputs["Color"])
+def matiere_image(nom, f, relief=None, repete=True):
+    N = Noeuds(nom, 1.0); N.b.inputs["Specular IOR Level"].default_value = 0.0; uv = N.n("ShaderNodeUVMap", uv_map="UV").outputs[0]
+    if relief is not None:                                          # carte de relief du paquet : convention DirectX (vert retourné)
+        s = N.n("ShaderNodeSeparateColor", {0: N.n("ShaderNodeTexImage", {"Vector": uv}, image=image(relief, True)).outputs["Color"]})
+        c = N.n("ShaderNodeCombineColor", {0: s.outputs[0], 1: N.n("ShaderNodeMath", {0: 1.0, 1: s.outputs[1]}, operation="SUBTRACT").outputs[0], 2: s.outputs[2]})
+        N.t.links.new(N.n("ShaderNodeNormalMap", {"Color": c.outputs[0], "Strength": 1.0}, uv_map="UV").outputs[0], N.b.inputs["Normal"])
+    return N.fini(N.n("ShaderNodeTexImage", {"Vector": uv}, image=image(f), extension="REPEAT" if repete else "EXTEND").outputs["Color"])
 
 
 def matiere_sol(nom, m1, m2, carte, clarte):
@@ -344,7 +348,7 @@ class Scene:
         elif nom in MATIERES:
             m = matiere_simple(nom, MATIERES[nom])
         elif "Simple_BaseColor_Texture" in p:
-            m = matiere_image(nom, self.textures[p["Simple_BaseColor_Texture"]])
+            rel = self.textures.get(p.get("Simple_Normal_Texture")); m = matiere_image(nom, self.textures[p["Simple_BaseColor_Texture"]], rel, "ointain" not in nom)
         else:
             m = matiere_simple(nom, (0.6, 0.57, 0.5))
         self.mats[nom] = m
@@ -385,7 +389,7 @@ class Scene:
         nom = chemin.rsplit("/", 1)[-1]; dossier = chemin.rsplit("/", 1)[0]; ess = dossier.rsplit("/", 1)[-1]; e = next((x for x in self.m["elements"] if x["nom"] == nom and x["type"] == "StaticMesh"), None)
         dim = {x["nom"]: x for x in (self.veg or {}).get(dossier, [])}.get(nom)
         if e is not None:
-            g, nr, uv, tri = lire_glb(PAQUET / e["fichier"]); P = np.column_stack([g[:, 0], -g[:, 2], g[:, 1]]); me = maillage(nom, P, tri[:, [0, 2, 1]], None, self.matiere(e["materiau"]))
+            g, nr, uv, tri = lire_glb(PAQUET / e["fichier"]); P = np.column_stack([g[:, 0], -g[:, 2], g[:, 1]]); me = maillage(nom, P, tri[:, [0, 2, 1]], np.column_stack([uv[:, 0], 1 - uv[:, 1]]) if uv is not None else None, self.matiere(e["materiau"]))
         elif ess in FEUILLAGE and dim:
             p = self.profils.get(nom); me = plante(ess, nom, p["haut_m"] if p else dim["haut_cm"] / 100, dim["largeur_cm"] / 100, p, self.feuille)
         elif dim and any(k.lower() in nom.lower() for k in HERBE):
@@ -431,7 +435,7 @@ class Scene:
         sc = self.sc; r = sc.render; r.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"; cy.samples = ech; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.use_denoising = True
         cy.max_bounces, cy.diffuse_bounces, cy.transmission_bounces, cy.glossy_bounces, cy.transparent_max_bounces = 3, 2, 2, 1, 2; cy.use_fast_gi = True; cy.fast_gi_method = "REPLACE"; cy.ao_bounces_render = 1; sc.world.light_settings.ao_factor = 0.55; sc.world.light_settings.distance = 6.0; cy.sample_clamp_indirect = 6; r.use_persistent_data = True; r.threads_mode = "FIXED"; r.threads = fils
         r.resolution_x, r.resolution_y, r.resolution_percentage = cam["largeur"], cam["hauteur"], 100; r.film_transparent = False
-        r.image_settings.file_format = "OPEN_EXR"; r.image_settings.color_depth = "16"; r.image_settings.color_mode = "RGB"
+        r.image_settings.file_format = "HDR"; r.image_settings.color_mode = "RGB"
         o = sc.camera
         if o is None:
             o = bpy.data.objects.new("camera", bpy.data.cameras.new("camera")); sc.collection.objects.link(o); sc.camera = o
@@ -449,7 +453,7 @@ def main():
         s = tuple(c.get("soleil", (243.0, 31.0)))
         if s != soleil:
             S.ciel(*s); soleil = s
-        t = time.time(); S.rendre(c, D / f"{c['nom']}.exr", a.ech, a.fils); print(f"{c['nom']} : {time.time() - t:.0f} s", flush=True)
+        t = time.time(); S.rendre(c, D / f"{c['nom']}.hdr", a.ech, a.fils); print(f"{c['nom']} : {time.time() - t:.0f} s", flush=True)
 
 
 if __name__ == "__main__":

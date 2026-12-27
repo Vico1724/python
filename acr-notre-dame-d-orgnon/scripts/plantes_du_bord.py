@@ -57,7 +57,7 @@ FEUILLU_AU_SOL = {"SM_Boxthorn01", "SM_Boxthorn02", "SM_Boxthorn03", "SM_AleppoP
 # Troncs du projet : à l'échelle 1, 15 cm de rayon à la jonction. Fûts : la jonction (haut du fût visible) est à `long` au-dessus
 # de la base, plus un cône de 0,5 m qui entre dans le modèle. Cépées (chênes en touffe) : base au sol, tiges de `long` m.
 RAYON_FUT = 0.15
-MODELES_DE_TRONC = {f"{g}{n}{v}": {"genre": g, "long": l, "graine": 100 * k + 10 * n + ord(v)} for k, g in enumerate(("FutPin", "FutChene")) for n, l in ((1, 2.0), (2, 3.6), (3, 6.5), (4, 11.0)) for v in "AB"}
+MODELES_DE_TRONC = {f"{g}{n}{v}": {"genre": g, "long": l, "graine": 100 * k + 10 * n + ord(v)} for k, g in enumerate(("FutPin", "FutChene")) for n, l in ((1, 2.0), (2, 3.6), (3, 6.5), (4, 11.0), (5, 18.0)) for v in "AB"}
 MODELES_DE_TRONC |= {f"Cepee{v}": {"genre": "Cepee", "long": 3.0, "graine": 900 + ord(v), "tiges": t} for v, t in (("A", 2), ("B", 3), ("C", 4))}
 
 
@@ -137,21 +137,68 @@ def habiller(essence, H, base, R, bord, dz, surplomb, cote, rng, arbre=True):
     return sortie
 
 
-def tronc(maillage, echelle, rehausse, haut_modele, H, essence, diam, alea, penche):
-    """(modèle de tronc, échelle, hauteur de sa base au-dessus du pied) sous un arbre posé à `rehausse` ; None s'il n'en faut pas."""
-    if rehausse < 0.10:
+# Bas du feuillage : le laser vient d'en haut et voit mal le dessous des chênes ; sur les photos, prises de la route, leur
+# feuillage descend bien plus bas que les « premières branches » mesurées, surtout celui des chênes verts.
+DESCENTE = {"chene_vert": 0.35, "genevrier": 0.2, "olivier": 0.6, "pin_alep": 1.0, "pin_sylvestre": 1.0, "cypres": 0.0, "autre:cedre": 0.6}          # part gardée ; 0,6 pour les autres feuillus
+ELANCE = {"pin_alep": 0.12, "pin_sylvestre": 0.12, "cypres": 0.06}                                                                 # rayon / hauteur au moins ; 0,15 pour les autres
+
+
+def diametre(essence, H):
+    """Diamètre courant d'un tronc que les photos ne donnent pas : taillis serré, donc fûts minces."""
+    return np.where(np.asarray(H) > 0, (0.019 if "pin" in essence else 0.016) * np.asarray(H, float) + 0.03, 0.05)
+
+
+def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng):
+    """Feuillage d'UN arbre : de un à `etages` modèles du jeu empilés le long du tronc, du haut vers le bas. Les arbres de ces bois serrés
+    sont hauts et étroits, les modèles du jeu larges : posé à la bonne largeur, un seul modèle ne ferait qu'un plumet en haut d'un mât.
+    vers : décalage de l'axe vers la route, en m par m de hauteur (arbre penché).
+    Renvoie [(chemin du modèle, échelle, hauteur du pied du modèle, décalage vers l'extérieur)], du plus haut au plus bas."""
+    F = formes(); table = MODELES[essence][1]; H = max(H, 0.6); bt = DESCENTE.get(essence, 0.6) * min(base, 0.8 * H); k10 = (np.arange(10) + 0.5) / 10
+    bt = 0.0 if H < 4.0 and "pin" not in essence or bt < 0.45 else bt; Rw = min(max(1.12 * R, ELANCE.get(essence, 0.15) * H), 0.45 * H + 0.3); haut, L = H, []
+
+    def limite(z):
+        """Rayon permis vers la route, à la hauteur z au-dessus du pied."""
+        return bord - vers * z + np.where(z + dz < DEGAGE_M, ENTRE_M, max(surplomb, 0.0) + SURPLOMB_M)
+    while True:
+        mieux = None; reste = haut - bt
+        for chemin, malus in table:
+            _, hm, prof, nu, r0 = F[chemin.rsplit("/", 1)[1]]; rm = prof.max(); plein = min(reste / ((1 - nu) * hm), haut / hm)                     # `plein` : tout le feuillage qui reste, en un modèle
+            s = plein if plein * rm <= 1.35 * Rw else min(plein, Rw / rm * rng.uniform(0.92, 1.12)); s = min(max(s, 0.10), 1.7); recul = 0.0
+            for _ in range(4):                                                                                                                  # rien sur l'enrobé sous DEGAGE_M : reculer un peu, puis réduire cet étage
+                z = haut - hm * s + k10 * hm * s; dep = prof * s - limite(np.maximum(z, 0)); pire = float(dep.max())
+                if pire <= recul:
+                    break
+                if L or H < 5.0 or bt == 0:
+                    recul = min(pire, 1.3 if L else 0.7)
+                if pire > recul:
+                    k = int(dep.argmax()); s *= max((prof[k] * s - (pire - recul)) / max(prof[k] * s, 1e-6), 0.55)
+            pied = max(haut - hm * s, 0.0); fait = (1 - nu) * hm * s; manque = max(reste - fait, 0.0) / max(H, 1.0)
+            c = malus + rng.uniform(0, 0.22) + 0.8 * abs(math.log(s * rm / Rw)) + 0.9 * manque + 0.8 * max(-math.log(s) - 1.5, 0) + 0.10 * recul
+            if pied > 0.3 and r0 * s > 0.6 and chemin.rsplit("/", 1)[1] not in FEUILLU_AU_SOL:                                              # pied du modèle trop épais pour être posé en l'air
+                c += 0.4
+            if mieux is None or c < mieux[0]:
+                mieux = (c, chemin, s, pied, recul, nu, hm)
+        _, chemin, s, pied, recul, nu, hm = mieux; L.append((f"/Game/{ARBRES}{chemin}", s, pied, recul)); bas = pied + nu * hm * s; suite = bas + 0.32 * (1 - nu) * hm * s
+        if len(L) >= etages or bas - bt < max(0.12 * H, 0.5) or suite < 0.9 or suite >= haut - 0.15:
+            return L
+        haut = suite
+
+
+def tronc(L, H, essence, diam, alea, penche):
+    """(modèle de tronc, échelle, hauteur de sa base au-dessus du pied) sous le feuillage étagé L ; None s'il n'en faut pas."""
+    F = formes(); m, s0, pied, _ = L[0]; m = m.rsplit("/", 1)[1]; bas = min(e[2] for e in L)
+    if pied < 0.10:
         return None
-    m = maillage.rsplit("/", 1)[1]; F = formes()[m]; d = diam if diam and np.isfinite(diam) else 0.025 * H + 0.04; r = min(max(0.5 * d, 0.035), 0.42)
-    if m in FEUILLU_AU_SOL and "pin" not in essence:
-        haut = rehausse + 0.35 * haut_modele                                      # le tronc monte dans le feuillage
-        if alea < 0.55 and H < 9.5 and not (diam and np.isfinite(diam) and diam > 0.24):
-            v = "ABC"[int(alea / 0.55 * 3) % 3]; return f"Cepee{v}", haut / MODELES_DE_TRONC[f"Cepee{v}"]["long"], 0.0
-        jonction = haut
+    hm, r0 = F[m][1], F[m][4]; d = diam if diam and np.isfinite(diam) else float(diametre(essence, H)); r = min(max(0.5 * d, 0.03), 0.42); penche = max(math.cos(math.radians(penche)), 0.8)
+    if len(L) == 1 and "pin" not in essence and pied < 3.2 and alea < 0.5 and H < 9.5 and not (diam and np.isfinite(diam) and diam > 0.24):
+        haut = pied + 0.35 * hm * s0; v = "ABC"[int(alea / 0.5 * 3) % 3]; return f"Cepee{v}", haut / MODELES_DE_TRONC[f"Cepee{v}"]["long"], 0.0
+    if m in FEUILLU_AU_SOL or len(L) > 1:
+        jonction = pied + 0.30 * hm * s0                                          # le tronc monte dans le feuillage
     else:
-        r = max(r, min(0.95 * F[4] * echelle, 0.34)); jonction = rehausse + 0.01 * haut_modele
-    g = "FutPin" if "pin" in essence or "cedre" in essence else "FutChene"; s = r / RAYON_FUT; besoin = jonction / max(math.cos(math.radians(penche)), 0.8) + 0.35; v = "AB"[int(alea * 97) % 2]
-    n = next((k for k in (1, 2, 3, 4) if MODELES_DE_TRONC[f"{g}{k}{v}"]["long"] * s >= besoin), 4); L = MODELES_DE_TRONC[f"{g}{n}{v}"]["long"]; s = max(s, besoin / L)
-    return f"{g}{n}{v}", s, jonction - L * s
+        r = max(r, min(0.95 * r0 * s0, 0.30)); jonction = pied + 0.01 * hm * s0
+    g = "FutPin" if "pin" in essence or "cedre" in essence else "FutChene"; s = r / RAYON_FUT; besoin = jonction / penche + 0.35; v = "AB"[int(alea * 97) % 2]
+    n = next((k for k in (1, 2, 3, 4, 5) if MODELES_DE_TRONC[f"{g}{k}{v}"]["long"] * s >= besoin), 5); long = MODELES_DE_TRONC[f"{g}{n}{v}"]["long"]; s = max(s, besoin / long)
+    return f"{g}{n}{v}", s, jonction - long * s
 
 
 def forme_de_tronc(m):
@@ -174,7 +221,7 @@ def forme_de_tronc(m):
             a = a0 + 2 * math.pi * (i + rng.uniform(-0.2, 0.2)) / d["tiges"]; y = np.linspace(-0.25, L, 8); e = 0.10 + (0.12 + 0.05 * rng.uniform()) * np.maximum(y, 0) + 0.02 * np.maximum(y, 0) ** 2 * rng.uniform(-1, 1)
             c = np.cumsum(rng.normal(0, 0.025, (8, 2)), 0); c -= c[1]; tige(np.column_stack([e * math.cos(a) + c[:, 0], y, e * math.sin(a) + c[:, 1]]), rng.uniform(0.045, 0.085) * np.interp(y, [-0.25, 0.1, L], [1.5, 1.15, 0.6]), 7)
     else:
-        n = {2.0: 5, 3.6: 7, 6.5: 9, 11.0: 12}[L]; y = np.append(np.linspace(0, L, n), [L + 0.18, L + 0.5]); c = np.cumsum(rng.normal(0, 0.028, (n, 2)) * math.sqrt(L / n), 0); c -= c[-1]; c -= np.linspace(1, 0, n)[:, None] * c[0]       # droit aux deux bouts
+        n = {2.0: 5, 3.6: 7, 6.5: 9, 11.0: 12, 18.0: 16}[L]; y = np.append(np.linspace(0, L, n), [L + 0.18, L + 0.5]); c = np.cumsum(rng.normal(0, 0.028, (n, 2)) * math.sqrt(L / n), 0); c -= c[-1]; c -= np.linspace(1, 0, n)[:, None] * c[0]       # droit aux deux bouts
         c = np.vstack([c, [[0, 0], [0, 0]]]); r = RAYON_FUT * np.append(np.interp(np.linspace(0, L, n), [0, L], [1.0 + 0.035 * L, 1.0]), [0.80, 0.30]); tige(np.column_stack([c[:, 0], y, c[:, 1]]), r, 9)
     V, N, U, T = np.vstack(V), np.vstack(N), np.vstack(U), np.vstack(T).astype(np.int64); v = V[T]; f = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); neg = (f * N[T[:, 0]]).sum(1) < 0; T[neg] = T[neg][:, [0, 2, 1]]
     return V, N, U, T

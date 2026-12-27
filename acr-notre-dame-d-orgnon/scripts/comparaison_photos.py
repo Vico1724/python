@@ -13,13 +13,11 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"
 import cv2
 import numpy as np
 
@@ -61,6 +59,20 @@ def rendre(cams, D, ech, lots, fils, extra=()):
     return [p.wait() for p in P]
 
 
+BALANCE = {}                                                       # rang de la photo -> gains bleu, vert, rouge
+
+
+def balance(hdr, photo, c):
+    """L'appareil corrige la dominante du ciel ; notre rendu, non. Réglage sur la route, grise dans les deux : mêmes proportions de couleur au bas
+    de la vue avant ; les vues de côté du même endroit reprennent ce réglage."""
+    if c["regard"] in ("avant", "arriere"):
+        h, w = photo.shape[:2]; z = (slice(int(0.80 * h), int(0.97 * h)), slice(int(0.38 * w), int(0.62 * w))); lin = lambda x: np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)     # noqa: E731
+        p, q = np.median(lin(photo[z] / 255.0), (0, 1)) + 1e-4, np.median(hdr[z], (0, 1)) + 1e-5; g = (p / p.mean()) / (q / q.mean()); BALANCE[c["rang"]] = np.clip(g / g[1], 0.5, 2.0)
+    if c["rang"] in BALANCE:
+        return BALANCE[c["rang"]]
+    return BALANCE[min(BALANCE, key=lambda k: abs(k - c["rang"]))] if BALANCE else np.ones(3)
+
+
 def developper(hdr, photo):
     """Rendu linéaire -> image : même clarté moyenne que la photo (l'appareil, comme le jeu, règle son exposition), hautes
     lumières adoucies. On compare donc les teintes et les contrastes, pas la clarté d'ensemble."""
@@ -74,10 +86,10 @@ def developper(hdr, photo):
 
 
 def planche(c, D):
-    f = D / "rendus" / f"{c['nom']}.exr"
+    f = D / "rendus" / f"{c['nom']}.hdr"
     if not f.exists():
         return None
-    ph = v.image(c, c["rang"]); rd = developper(cv2.imread(str(f), cv2.IMREAD_UNCHANGED)[..., :3].astype(np.float64), ph); t = f"PK {c['pk_final']:.0f} {c['regard']}"
+    ph = v.image(c, c["rang"]); hdr = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)[..., :3].astype(np.float64); rd = developper(hdr * balance(hdr, ph, c), ph); t = f"PK {c['pk_final']:.0f} {c['regard']}"
     for im, s in ((ph, t + " - PHOTO 09/2025"), (rd, t + " - RENDU")):
         cv2.rectangle(im, (0, 0), (12 + 13 * len(s), 30), (0, 0, 0), -1); cv2.putText(im, s, (8, 22), 0, 0.65, (0, 255, 255), 2, cv2.LINE_AA)
     cv2.putText(ph, "Region Sud, Panoramax, Etalab 2.0", (ph.shape[1] - 300, ph.shape[0] - 8), 0, 0.48, (255, 255, 255), 1, cv2.LINE_AA)
@@ -91,7 +103,7 @@ def main():
     a = ap.parse_args(); D = Path(a.dossier); t = time.time()
     dem = tour() if a.quoi == ["tour"] else [(float(q.split(":")[0]), q.split(":")[1] if ":" in q else "agd") for q in a.quoi]
     cams = cameras(dem, tuple(int(x) for x in a.taille.split("x")), a.fov); extra = (["--exclure", a.exclure] if a.exclure else [])
-    r = rendre(cams, D, a.ech, a.lots, a.fils, extra); n = sum(planche(c, D) is not None for c in cams)
+    r = rendre(cams, D, a.ech, a.lots, a.fils, extra); n = sum(planche(c, D) is not None for c in sorted(cams, key=lambda c: c["regard"] != "avant"))
     print(f"{n} planches sur {len(cams)} dans {D} en {time.time() - t:.0f} s ; codes Blender {r}")
 
 

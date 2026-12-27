@@ -19,7 +19,7 @@ from acr_geo import ROOT, get  # noqa: E402
 
 SORTIE = ROOT / "data" / "reference" / "textures_projet"
 # nom : (ressource Poly Haven, teinte moyenne visée sRVB, part de l'image gardée (carré de 1 m), contraste)
-ECORCES = {"pin": ("pine_bark", (112, 92, 77), 0.5, 0.95), "chene": ("jolcham_oak_bark_01", (117, 109, 96), 1.0, 0.85)}
+ECORCES = {"pin": ("pine_bark", (98, 80, 67), 0.5, 0.95), "chene": ("jolcham_oak_bark_01", (82, 75, 65), 1.0, 0.85)}
 
 
 def main():
@@ -31,7 +31,8 @@ def main():
             if cle == "Diffuse":
                 m = a.mean((0, 1)); a = np.clip((a - m) * contraste * (np.mean(teinte) / m.mean()) + np.array(teinte), 0, 255); Image.fromarray(a.astype(np.uint8)).save(SORTIE / f"ecorce_{nom}_{sortie}", quality=88)
             else:
-                a[:, :, 1] = 255 - a[:, :, 1]; Image.fromarray(a.astype(np.uint8)).quantize(256).convert("RGB").save(SORTIE / f"ecorce_{nom}_{sortie}", optimize=True)      # convention DirectX
+                n = a / 127.5 - 1; n[:, :, 2] = np.maximum(n[:, :, 2], 0.05); n /= np.linalg.norm(n, axis=2, keepdims=True); n[:, :, 1] *= -1                       # normales remises à 1 ; convention DirectX
+                Image.fromarray(np.clip((n * 0.5 + 0.5) * 255 + 0.5, 0, 255).astype(np.uint8)).save(SORTIE / f"ecorce_{nom}_{sortie}", optimize=True)
         prov["textures_projet"][ident] = {"role": f"écorce des troncs ({nom})", "nom": info["name"], "auteurs": list(info["authors"]), "licence": "CC0 1.0 (domaine public), Poly Haven", "page": f"https://polyhaven.com/a/{ident}", "fichiers": urls}
     fp.write_text(json.dumps(prov, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print({p.name: p.stat().st_size // 1024 for p in sorted(SORTIE.iterdir())})
 
