@@ -1,0 +1,9 @@
+{
+ "description": "mailles de roche nue du bord de route (25 cm), altitude du nuage LiDAR brut ; scripts/roche_lidar.py",
+ "mailles": 107698,
+ "surface_en_plan_m2": 6731,
+ "surface_de_paroi_m2": 9694,
+ "pente_mediane_deg": 40.5,
+ "gauche": 79020,
+ "droite": 28678
+}

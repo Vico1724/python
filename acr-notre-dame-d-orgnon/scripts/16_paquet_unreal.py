@@ -2139,8 +2139,11 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     coord = [(e[3] - xy[:, 1]) / pas - 0.5, (xy[:, 0] - e[0]) / pas - 0.5]
     c = {k: ndi.map_coordinates(prop[k], coord, order=1, mode="nearest").astype(np.float32) / 255.0 for k in meta["couches"]}
     paillis = np.clip(1.0 - sum(c.values()), 0.0, 1.0)
-    w = (0.75 * c["herbe_seche"] + c["herbe_haute"] + 0.10 * c["cailloux"] + 0.25 * c["terre"] + 0.20 * c["aiguilles_de_pin"]
-         + 0.30 * paillis)
+    # NDO (27/12/2026) : le sol près de la route est lu sur les photos 360° (scripts/bords_lus.py). Les touffes ne poussent que là où elles
+    # montrent de l'herbe : presque rien sur la litière de feuilles et d'aiguilles, quelques brins et des cailloux sur le gravier et la terre
+    # (les poids de la v26, 0,20 à 0,30 sur la litière et le gravier, donnaient deux bandes d'herbe continues sous les arbres).
+    w = (0.80 * c["herbe_seche"] + 1.0 * c["herbe_haute"] + 0.06 * c["cailloux"] + 0.10 * c["terre"] + 0.035 * c["aiguilles_de_pin"]
+         + 0.10 * paillis)
     garde = rng.random(len(xy)) < w
     # hors chaussée et hors routes annexes revêtues
     interdit = [ruban]
@@ -2156,7 +2159,9 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     dist = shapely.distance(zone, shapely.points(xy[:, 0], xy[:, 1]))
     # maillage et échelle : tirage pondéré, puis dégagement (une touffe ne doit pas déborder sur la chaussée)
     noms = list(HERBES["maillages"])
-    vert = c["herbe_haute"] > 0.3                       # sur la bande d'herbe verte : le mélange vert ; ailleurs : le sec
+    # le mélange vert sur l'herbe verte ; ailleurs le sec. NDO : tirage selon la part de chaque herbe, et non un seuil : sur les photos les
+    # deux sont mêlées, et la course se court en novembre, herbe reverdie
+    vert = rng.random(len(xy)) < c["herbe_haute"] / np.maximum(c["herbe_haute"] + 0.8 * c["herbe_seche"] + 0.25 * (c["terre"] + paillis + c["cailloux"]), 1e-6)
     choix = np.zeros(len(xy), np.int64)
     for cle, sel in (("vert", vert), ("sec", ~vert)):
         poids = np.array([HERBES["maillages"][n][cle] for n in noms], float)
