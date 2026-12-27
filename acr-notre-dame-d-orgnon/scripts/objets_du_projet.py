@@ -51,6 +51,23 @@ def _texte(d, xy, t, taille, c, large=None, **k):
     d.text(xy, t, fill=c, font=f, anchor="mm")
 
 
+def _tasse(im, xy, t, larg, haut, c, serif=True):
+    """Texte ajusté à une largeur et une hauteur données (lettres étroites des panneaux du rallye)."""
+    from PIL import Image, ImageDraw
+    f = _police(200, serif=serif); x0, y0, x1, y1 = ImageDraw.Draw(im).textbbox((0, 0), t, font=f); m = Image.new("L", (x1 - x0, y1 - y0), 0); ImageDraw.Draw(m).text((-x0, -y0), t, fill=255, font=f); m = m.resize((larg, haut), Image.LANCZOS); im.paste(Image.new("RGB", m.size, c), (int(xy[0] - larg / 2), int(xy[1] - haut / 2)), m)
+
+
+def _eclair(d, cx, cy, s, c, w):
+    """Éclair en Z des panneaux de point radio."""
+    d.line([(cx + 0.55 * s, cy - 0.62 * s), (cx - 0.50 * s, cy - 0.10 * s), (cx + 0.50 * s, cy + 0.12 * s), (cx - 0.42 * s, cy + 0.66 * s)], fill=c, width=w, joint="curve"); d.polygon([(cx - 0.60 * s, cy + 0.80 * s), (cx - 0.12 * s, cy + 0.66 * s), (cx - 0.50 * s, cy + 0.36 * s)], fill=c)
+
+
+def _glissante(d, c=NOIR):
+    d.polygon([(330, 330), (424, 306), (470, 340), (480, 392), (338, 428), (300, 392)], fill=c)
+    for x0, y0 in ((318, 452), (424, 424)):
+        d.line([(x0 + 14 * math.sin(a / 2), y0 + a * 12) for a in range(12)], fill=c, width=16)
+
+
 def _triangle(dessin):
     """Face d'un triangle de danger dans une image 768 x 680 (sommet en haut) ; le maillage découpe les bords."""
     im, d = _toile(768, 680, BLANC); d.polygon([(384, 14), (754, 664), (14, 664)], fill=ROUGE); d.polygon([(384, 118), (664, 612), (104, 612)], fill=BLANC); dessin(d); return im
@@ -78,12 +95,15 @@ def _exclamation(d):
 def _faces():
     F = {}
     F["mouton"], F["pierres"], F["danger"] = _triangle(_mouton), _triangle(_pierres), _triangle(_exclamation)
-    im, d = _toile(768, 680, (206, 200, 184)); d.polygon([(384, 14), (754, 664), (14, 664)], fill=(196, 180, 164)); d.polygon([(384, 118), (664, 612), (104, 612)], fill=(212, 207, 192)); F["efface"] = im        # panneaux décolorés, devenus unis (vus sur les photos)
+    im, d = _toile(768, 680, (212, 207, 194)); d.polygon([(384, 14), (754, 664), (14, 664)], fill=(204, 156, 142)); d.polygon([(384, 118), (664, 612), (104, 612)], fill=(216, 212, 198)); _glissante(d, (150, 146, 140)); F["efface"] = im        # « chaussée glissante », rouge et noir passés (photos ; lisible aux phares sur la vidéo)
     im, d = _toile(512, 160, BLANC); d.rectangle([6, 6, 505, 153], outline=NOIR, width=6); _texte(d, (256, 82), "1300 m", 88, NOIR)
     for s in (-1, 1):
         x = 256 + s * 200; d.line([(x, 34), (x, 126)], fill=NOIR, width=9); d.polygon([(x - 18, 56), (x + 18, 56), (x, 24)], fill=NOIR)
     F["p_1300"] = im
-    im, d = _toile(320, 200, (208, 202, 186)); d.line([(70, 96), (130, 84), (176, 100), (240, 92)], fill=(44, 44, 48), width=15); F["p_efface"] = im
+    im, d = _toile(320, 200, (212, 207, 194)); d.rectangle([5, 5, 314, 194], outline=(168, 162, 152), width=4); _texte(d, (160, 66), "VERGLAS", 54, (146, 142, 136), large=270); _texte(d, (160, 134), "FRÉQUENT", 54, (146, 142, 136), large=270); F["p_efface"] = im
+    for n, fond, disque, trait in (("radio_jaune", BLANC, (244, 200, 20), NOIR), ("radio_bleu", BLANC, (34, 92, 186), (20, 26, 40))):
+        im, d = _toile(512, 512, fond); d.ellipse([44, 44, 468, 468], fill=disque); _eclair(d, 256, 250, 150, trait, 30); F[n] = im
+    im, d = _toile(512, 512, BLANC); d.ellipse([44, 44, 468, 468], fill=(196, 28, 34)); d.ellipse([84, 84, 428, 428], fill=(228, 226, 220)); _eclair(d, 256, 250, 110, (70, 70, 74), 24); F["radio_fin"] = im
     im, d = _toile(512, 512, (30, 78, 150)); d.ellipse([4, 4, 507, 507], fill=ROUGE); d.ellipse([62, 62, 449, 449], fill=(30, 78, 150)); d.line([(118, 118), (394, 394)], fill=ROUGE, width=48); d.line([(394, 118), (118, 394)], fill=ROUGE, width=48); F["arret"] = im
     im, d = _toile(512, 512, BLANC); d.ellipse([4, 4, 507, 507], fill=ROUGE); d.ellipse([84, 84, 427, 427], fill=BLANC); F["interdit"] = im
     for n, fond in (("dfci", ROUGE), ("dfci_orange", (214, 66, 34))):
@@ -112,8 +132,8 @@ def _faces():
     im, d = _toile(512, 420, (226, 224, 214)); d.polygon([(16, 18), (496, 14), (498, 232), (330, 246), (150, 236), (14, 244)], fill=(28, 28, 30)); d.line([(70, 320), (180, 300), (300, 322), (420, 304)], fill=(28, 28, 30), width=26); F["noirci"] = im
     for n in range(2, 8):                           # bornes : tête jaune « D480 », corps blanc, flèche et numéro (vu sur la borne 4)
         im, d = _toile(384, 700, (238, 234, 232)); d.rectangle([0, 0, 384, 190], fill=JAUNE); _texte(d, (192, 118), "D480", 116, NOIR, gras=False, large=330); d.polygon([(158, 330), (236, 366), (158, 402)], fill=(90, 88, 92)); _texte(d, (196, 500), str(n), 150, (56, 54, 60), gras=False); F[f"borne{n}"] = im
-    im, d = _toile(900, 640, (238, 238, 234)); d.ellipse([290, 14, 610, 334], fill=(196, 24, 32)); _texte(d, (450, 174), "D.E.S.", 104, BLANC); _texte(d, (450, 486), "PK00,000", 176, NOIR, large=820); F["des"] = im
-    im, d = _toile(900, 640, (238, 238, 234)); _texte(d, (450, 130), "ATTENTION", 140, (196, 24, 32), large=820); _texte(d, (450, 320), "CELLULE", 160, NOIR, large=820); _texte(d, (450, 520), "PASSAGE INTERDIT", 116, NOIR, large=850); F["cellule"] = im
+    im, d = _toile(720, 720, (238, 238, 234)); d.ellipse([70, 80, 650, 660], fill=(190, 22, 30), outline=(40, 30, 32), width=8); d.rectangle([190, 40, 470, 250], fill=(236, 238, 242)); _texte(d, (330, 92), "D.E.S.", 78, (40, 46, 96), gras=False); _texte(d, (330, 188), "PK00,000", 62, (40, 46, 96), gras=False, large=268); F["des"] = im      # panneau de départ à disque rouge, étiquette blanche (vidéo de nuit, 3 s)
+    im, d = _toile(720, 720, (240, 240, 238)); [_tasse(im, (360, y), s, w, h, (182, 22, 40)) for s, y, w, h in (("ATTENTION", 150, 540, 128), ("CELLULE", 345, 400, 134), ("PASSAGE INTERDIT", 545, 640, 122))]; F["cellule"] = im
     for n, s in (("chevron_d", 1), ("chevron_g", -1)):
         im, d = _toile(640, 640, (240, 240, 238))
         for x in (120, 360):
@@ -130,7 +150,7 @@ def _faces():
         n = gaussian_filter(rng.normal(size=(h, w)), 0.8); n /= n.std(); f = gaussian_filter(rng.normal(size=(h, w)), (60, 1.2)); f /= f.std(); t = gaussian_filter(rng.normal(size=(h, w)), 26); t /= t.std(); return Image.fromarray(np.clip(np.array(c, float) * (1 + grain * n + fil * f + taches * t)[..., None], 0, 255).astype(np.uint8))
     F["m_bois"], F["m_bois_brun"], F["m_galva"], F["m_vert"] = matiere(256, 1024, (122, 108, 90), 0.05, 0.13, 0.06), matiere(256, 512, (108, 66, 42), 0.05, 0.12, 0.05), matiere(256, 512, (158, 163, 166), 0.02, 0.02, 0.05), matiere(256, 512, VERT, 0.03, 0.02, 0.09)
     F["m_rouille"], F["m_dos"], F["m_blanc"], F["m_noir"], F["m_brun"] = matiere(256, 512, (118, 66, 42), 0.06, 0.03, 0.14), matiere(512, 512, (156, 158, 158), 0.015, 0.0, 0.04), matiere(256, 256, (226, 226, 222), 0.015, 0.0, 0.03), matiere(256, 256, (34, 34, 36), 0.05, 0.0, 0.06), matiere(256, 512, BRUN, 0.03, 0.02, 0.06)
-    F["m_rouge"], F["m_beton"] = matiere(256, 256, (190, 30, 36), 0.02, 0.0, 0.03), matiere(256, 512, (168, 160, 146), 0.05, 0.0, 0.07)
+    F["m_rouge"], F["m_beton"], F["m_jaune"], F["m_bleu"] = matiere(256, 256, (190, 30, 36), 0.02, 0.0, 0.03), matiere(256, 512, (172, 164, 150), 0.05, 0.0, 0.07), matiere(256, 256, (232, 178, 30), 0.02, 0.0, 0.03), matiere(256, 256, (46, 96, 158), 0.02, 0.0, 0.06)
     im = matiere(1400, 700, (52, 62, 54), 0.03, 0.02, 0.12); from PIL import ImageDraw; d = ImageDraw.Draw(im)
     for x, y, c, t in ((220, 300, (190, 200, 206), "SKAE"), (620, 420, (150, 60, 50), "RZO"), (1010, 260, (196, 200, 204), "NEK"), (1240, 460, (120, 150, 190), "OTIS"), (420, 540, (180, 60, 48), "KA2")):
         f = _police(150, italique=True); d.text((x, y), t, font=f, anchor="mm", fill=None, stroke_width=0) if False else d.text((x, y), t, font=f, anchor="mm", fill=(40, 48, 44), stroke_width=7, stroke_fill=c)
@@ -143,13 +163,22 @@ def planche():
     """(image, {nom: (u0, v0, u1, v1)}) : rangement par étagères, vieilli d'un voile de poussière."""
     from PIL import Image
     from scipy.ndimage import gaussian_filter
-    F = {n: im.resize((max(8, round(im.size[0] * REDUC)), max(8, round(im.size[1] * REDUC))), Image.LANCZOS) for n, im in _faces().items()}; B = 4; I = Image.new("RGB", (TAILLE, TAILLE), (120, 120, 118)); R = {}
-    ciel = np.zeros(TAILLE, int)                    # ligne d'horizon : chaque face va à la place libre la plus basse
-    for n, im in sorted(F.items(), key=lambda a: (-a[1].size[1], a[0])):
-        w, h = im.size[0] + 2 * B, im.size[1] + 2 * B; c = np.lib.stride_tricks.sliding_window_view(ciel, w).max(1); x = int(c.argmin()); y = int(c[x])
-        if y + h > TAILLE:
-            raise SystemExit("planche des objets pleine")
-        ciel[x:x + w] = y + h; a = np.pad(np.asarray(im), ((B, B), (B, B), (0, 0)), mode="edge"); I.paste(Image.fromarray(a), (x, y)); R[n] = ((x + B) / TAILLE, (y + B) / TAILLE, (x + w - B) / TAILLE, (y + h - B) / TAILLE)
+    B, G = 4, 8; faces = _faces()                    # rangement : ligne d'horizon, au pas de 8 px, la place la plus basse puis la moins gaspillée
+    for reduc in (REDUC, 0.47, 0.44, 0.41, 0.38):
+        F = {n: im.resize((max(8, round(im.size[0] * reduc)), max(8, round(im.size[1] * reduc))), Image.LANCZOS) for n, im in faces.items()}; ciel = np.zeros(TAILLE // G, int); R, C = {}, []
+        for n, im in sorted(F.items(), key=lambda a: (-a[1].size[1], -a[1].size[0], a[0])):
+            w, h = im.size[0] + 2 * B, im.size[1] + 2 * B; k = -(-w // G); V = np.lib.stride_tricks.sliding_window_view(ciel, k); c = V.max(1); perte = c * k - V.sum(1); i = int(np.lexsort((perte, c + perte / k))[0]); x, y = i * G, int(c[i])
+            if y + h > TAILLE:
+                break
+            ciel[i:i + k] = y + h; C.append((n, x, y, w, h)); R[n] = ((x + B) / TAILLE, (y + B) / TAILLE, (x + w - B) / TAILLE, (y + h - B) / TAILLE)
+        else:
+            break
+    else:
+        raise SystemExit("planche des objets pleine")
+    I = Image.new("RGB", (TAILLE, TAILLE), (120, 120, 118))
+    for n, x, y, w, h in C:
+        I.paste(Image.fromarray(np.pad(np.asarray(F[n]), ((B, B), (B, B), (0, 0)), mode="edge")), (x, y))
+    planche.reduc = reduc
     bas = int(ciel.max()); A = np.asarray(I)[:bas].astype(np.float32); r = np.random.default_rng(5); s = gaussian_filter(r.normal(size=(bas // 4 + 1, TAILLE // 4)), 7); s = np.kron(s / s.std(), np.ones((4, 4)))[:bas]
     p = np.clip(0.10 + 0.05 * s, 0.02, 0.28)[..., None]; A = A * (1 - p) + np.array([150, 138, 118], np.float32) * p; J = np.asarray(I).copy(); J[:bas] = np.clip(A, 0, 255); return Image.fromarray(J), R
 
@@ -315,6 +344,59 @@ def _cellule(boite="m_noir"):
     q.boite((-0.05, 0.50, -0.09), (0.05, 0.64, 0.09), boite); return q
 
 
+def _batterie():
+    q = Piece(); q.boite((-0.16, 0.0, -0.10), (0.16, 0.17, 0.10), "m_noir"); q.boite((-0.16, 0.17, -0.10), (0.16, 0.21, 0.10), "m_jaune"); return q
+
+
+def _balai():
+    q = Piece(); q.tube((0.0, 0.06, 0.0), (0.30, 1.42, 0.0), 0.013, 0.013, "m_jaune", 6); q.boite((-0.17, 0.0, -0.035), (0.15, 0.09, 0.035), "m_bois_brun"); return q
+
+
+def _groupe():
+    q = Piece(); q.boite((-0.30, 0.08, -0.20), (0.30, 0.44, 0.20), "m_rouge"); q.boite((-0.27, 0.0, -0.17), (0.27, 0.08, 0.17), "m_noir"); q.tube((-0.28, 0.48, 0.0), (0.28, 0.48, 0.0), 0.018, 0.018, "m_noir", 6); return q
+
+
+def _tente(l=3.0, h0=2.0, h1=2.9, toit="m_bleu"):
+    """Tente pliante à toit bleu : quatre pieds, bandeau et toit à quatre pans (vus dessus et dessous)."""
+    q = Piece(); a = l / 2
+    for x in (-a, a):
+        for z in (-a, a):
+            q.boite((x - 0.02, -0.2, z - 0.02), (x + 0.02, h0, z + 0.02), "m_galva")
+    C = [(-a, a), (a, a), (a, -a), (-a, -a)]
+    for (x0, z0), (x1, z1) in zip(C, C[1:] + C[:1]):
+        b0, b1, t0, t1 = [x0, h0 - 0.22, z0], [x1, h0 - 0.22, z1], [x0, h0, z0], [x1, h0, z1]; q.quad([b0, b1, t1, t0], toit); q.quad([b1, b0, t0, t1], toit); q.quad([t0, t1, [0, h1, 0], [0, h1, 0]], toit); q.quad([t1, t0, [0, h1, 0], [0, h1, 0]], toit)
+    return q
+
+
+def _glaciere():
+    q = Piece(); q.boite((-0.28, 0.0, -0.18), (0.28, 0.32, 0.18), "m_bleu"); q.boite((-0.29, 0.32, -0.19), (0.29, 0.40, 0.19), "m_blanc"); return q
+
+
+def _poteau_a_trous(h=9.0):
+    """Poteau électrique en béton ajouré (deux membrures reliées par des traverses), coffret gris au pied."""
+    q = Piece(); w0, w1, e0, e1 = 0.40, 0.20, 0.13, 0.09; L = lambda y: (w0 + (w1 - w0) * y / h) / 2; E = lambda y: (e0 + (e1 - e0) * y / h) / 2; N = 15  # noqa: E731
+    Y = np.linspace(-0.4, h, N + 1)
+    for y0, y1 in zip(Y[:-1], Y[1:]):
+        for s in (-1, 1):
+            xa, xb = sorted((s * L(y0), s * (L(y0) - 0.075))); q.boite((xa, y0, -E(y0)), (xb, y1, E(y0)), "m_beton")
+        c = 0.30 if y0 > 0.3 else 0.62; q.boite((-L(y0) + 0.07, y0, -E(y0) * 0.8), (L(y0) - 0.07, y0 + c * (y1 - y0), E(y0) * 0.8), "m_beton")
+    q.boite((-0.16, 1.45, e0 / 2), (0.16, 1.95, e0 / 2 + 0.20), "m_dos"); q.boite((-0.55, h - 0.35, -0.04), (0.55, h - 0.27, 0.04), "m_galva"); return q
+
+
+def _portail_de_champ():
+    """Portail de l'oliveraie : deux hauts poteaux rouillés, cadre à une diagonale, petit disque rouge."""
+    q = Piece(); l = 1.7
+    for x in (-l, l):
+        q.tube((x, -0.3, 0), (x, 1.95, 0), 0.045, 0.045, "m_rouille", 8)
+    for y in (0.28, 1.28):
+        q.tube((-l, y, 0), (l, y, 0), 0.026, 0.026, "m_rouille", 6, bouts=False)
+    q.tube((-l, 0.28, 0), (l, 1.28, 0), 0.022, 0.022, "m_rouille", 6, bouts=False); a = np.linspace(0, 2 * np.pi, 17)[:-1]; q.plaque([(0.12 * math.cos(t), 1.10 + 0.12 * math.sin(t)) for t in a], "interdit", 0.24, 0.24, 0.98, z=0.045); q.plaque([(-1.15, 0.72), (-0.85, 0.72), (-0.85, 1.14), (-1.15, 1.14)], "m_blanc", 2.4, 0.42, 0.72, z=0.045); return q
+
+
+def _radio_sur_mat(face, bas=0.90, w=0.60):
+    q = Piece(); q.rect(face, w, w, bas, z=0.03, ep=0.008, dos="m_blanc"); q.tube((0, -0.3, 0), (0, bas + w * 0.9, 0), 0.018, 0.018, "m_bois", 6); return q
+
+
 def _feu():
     q = Piece(); q.boite((-0.16, 0.0, -0.16), (0.16, 0.07, 0.16), "m_blanc"); q.tube((0, 0.0, 0), (0, 0.86, 0), 0.025, 0.025, "m_rouge", 8); q.tube((0, 0.95, -0.05), (0, 0.95, 0.05), 0.10, 0.10, "m_noir", 14); a = np.linspace(0, 2 * np.pi, 17)[:-1]; q.poly([(0.085 * math.cos(t), 0.95 + 0.085 * math.sin(t)) for t in a], 0.053, "feu", 0.17, 0.17, 0.865); q.poly([(0.085 * math.cos(t), 0.95 + 0.085 * math.sin(t)) for t in a], -0.053, "feu", 0.17, 0.17, 0.865, False); return q
 
@@ -325,10 +407,10 @@ def _balise():
 
 def _rando():
     q = Piece(); q.boite((-0.05, -0.3, -0.05), (0.05, 1.95, 0.05), "m_bois"); q.boite((-0.052, 1.85, -0.052), (0.052, 1.97, 0.052), "m_blanc")
-    q.rect("rando", 0.55, 0.20, 1.50, z=0.07, ep=0.02, dos="m_bois"); return q
+    q.rect("rando", 0.55, 0.20, 1.55, z=0.07, ep=0.02, dos="m_bois"); g = Piece(); g.rect("rando", 0.50, 0.18, 1.33, z=0.07, ep=0.02, dos="m_bois"); q.p += [[-a[0], a[1], -a[2]] for a in g.p]; q.n += [[-a[0], a[1], -a[2]] for a in g.n]; q.uv += g.uv; return q
 
 
-def _jambe(h=6.2, portee=2.4):
+def _jambe(h=6.2, portee=1.25):
     """Jambe de force d'un poteau d'angle : même bois, inclinée vers X."""
     q = Piece(); q.tube((portee, -0.4, 0.0), (0.06, h, 0.0), 0.11, 0.08, "m_bois", 10); return q
 
@@ -344,14 +426,21 @@ MODELES = {
     "ForetDomaniale": (_domaniale, "panneau de bois « Forêt Domaniale de la Sainte Baume »", None), "PasDePeyruis": (_peyruis, "double panneau d'information « Le Pas de Peyruis »", None), "Reglement": (lambda: _rect_sur_mat("texte", 0.50, 0.41, 1.05), "panneau blanc de règlement forestier", None),
     "ReglementHaut": (lambda: _rect_sur_mat("texte", 0.60, 0.49, 1.95), "panneau d'interdiction (risque d'incendie) sur mât", None), "PanneauJaune": (lambda: _rect_sur_mat("texte_jaune", 0.60, 0.40, 1.75), "panneau jaune rectangulaire sur mât", None), "PanneauNoirci": (lambda: _rect_sur_mat("noirci", 0.50, 0.41, 1.25), "panneau blanc couvert de peinture noire", None),
     "Interdit": (_interdit, "disque « circulation interdite » sur piquet de bois", None), "Randonnee": (_rando, "poteau de randonnée à flèche jaune", None), **{f"Borne{n}": ((lambda n=n: _borne(n)), f"borne kilométrique D480 n° {n}", None) for n in range(2, 8)},
-    "PoteauBois": (_poteau, "poteau de bois gris-brun de 7,2 m, plaque bleue (ligne téléphonique)", _rond(0.25, 3.5, "PM_WallWoodPole")), "PoteauGris": (lambda: _poteau(7.2, 0.105, 0.075, "m_galva"), "poteau métallique gris de 7,2 m", _rond(0.21, 3.5)), "JambeDeForce": (_jambe, "jambe de force d'un poteau de bois", None),
+    "PoteauBois": (_poteau, "poteau de bois gris-brun de 7,2 m, plaque bleue (ligne téléphonique)", _rond(0.25, 3.5, "PM_WallWoodPole")), "PoteauGris": (lambda: _poteau(7.2, 0.105, 0.075, "m_galva"), "poteau métallique gris de 7,2 m", _rond(0.21, 3.5)), "JambeDeForce": (_jambe, "jambe de force d'un poteau de bois", None), "JambeDeForceLongue": (lambda: _jambe(6.2, 2.25), "jambe de force d'un poteau de bois, pied écarté", None),
+    "PoteauAjoure": (_poteau_a_trous, "poteau électrique en béton ajouré, coffret gris", _rond(0.40, 3.5, "PM_WallConcrete")), "PortailDeChamp": (_portail_de_champ, "portail de fer rouillé de l'oliveraie", _pave(3.5, 0.15, 1.4, "PM_WallMetalBigObject")),
+    "PiquetBois": (lambda: _poteau(2.0, 0.07, 0.06), "piquet de bois rond de 2 m", None),
+    "PanneauVert": (lambda: _rect_sur_mat("m_vert", 0.9, 0.6, 1.3), "panneau d'information", None),
+    "RadioAnnonce": (lambda: _panneau_au_sol("radio_jaune", 0.60, 0.60, 0.08), "panneau d'annonce de point radio (disque jaune, éclair)", None), "RadioAnnonceMat": (lambda: _radio_sur_mat("radio_jaune"), "panneau d'annonce de point radio sur piquet", None),
+    "RadioPoint": (lambda: _panneau_au_sol("radio_bleu", 0.60, 0.60, 0.08), "panneau de point radio (disque bleu, éclair)", None), "RadioFin": (lambda: _panneau_au_sol("radio_fin", 0.60, 0.60, 0.08), "panneau de fin de zone radio (cercle rouge, éclair)", None),
+    "Batterie": (_batterie, "batterie au pied de l'horloge", None), "Balai": (_balai, "balai à manche jaune", None), "GroupeElectrogene": (_groupe, "groupe électrogène rouge", None), "TenteBleue": (_tente, "tente pliante à toit bleu, 3 x 3 m", None), "Glaciere": (_glaciere, "glacière", None),
+    "CelluleClaire": (lambda: _cellule("m_blanc"), "petit appareil blanc sur trépied", None),
     "BarriereForestiere": (_barriere, "barrière forestière verte", _pave(4.2, 0.15, 1.1, "PM_WallMetalBigObject")), "BarriereInterdite": (lambda: _barriere(disque="interdit"), "barrière forestière verte, disque « circulation interdite »", _pave(4.2, 0.15, 1.1, "PM_WallMetalBigObject")),
     "BarriereDFCI": (lambda: _barriere(disque="arret"), "barrière DFCI verte, disque « arrêt interdit »", _pave(4.2, 0.15, 1.1, "PM_WallMetalBigObject")), "BarriereRouillee": (lambda: _barriere(4.2, "m_rouille"), "barrière de fer rouillé", _pave(4.2, 0.15, 1.1, "PM_WallMetalBigObject")),
-    "Citerne": (_citerne, "cuve incendie verte couchée, taguée", _pave(6.2, 2.3, 2.4, "PM_WallMetalBigObject")), "PanneauDES": (lambda: _panneau_au_sol("des", 0.90, 0.64), "panneau de départ « D.E.S. PK00,000 »", None), "PanneauCellule": (lambda: _panneau_au_sol("cellule", 0.90, 0.64), "panneau « ATTENTION CELLULE PASSAGE INTERDIT »", None),
-    "Cellule": (_cellule, "cellule de chronométrage sur petit trépied", None), "ChevaletDroite": (lambda: _chevalet("chevron_d"), "chevalet de chicane, chevrons vers la droite", _pave(0.7, 0.3, 0.7, "PM_WallPlasticBarrier")), "ChevaletGauche": (lambda: _chevalet("chevron_g"), "chevalet de chicane, chevrons vers la gauche", _pave(0.7, 0.3, 0.7, "PM_WallPlasticBarrier")),
+    "Citerne": (_citerne, "cuve incendie verte couchée, taguée", _pave(6.2, 2.3, 2.4, "PM_WallMetalBigObject")), "PanneauDES": (lambda: _panneau_au_sol("des", 0.72, 0.72, 0.10), "panneau de départ « D.E.S. PK00,000 »", None), "PanneauCellule": (lambda: _panneau_au_sol("cellule", 0.72, 0.72, 0.10), "panneau « ATTENTION CELLULE PASSAGE INTERDIT »", None),
+    "Cellule": (_cellule, "cellule de chronométrage sur petit trépied", None), "ChevaletDroite": (lambda: _chevalet("chevron_d"), "chevalet de chicane, chevrons vers la droite", _pave(0.3, 0.7, 0.75, "PM_WallPlasticBarrier")), "ChevaletGauche": (lambda: _chevalet("chevron_g"), "chevalet de chicane, chevrons vers la gauche", _pave(0.3, 0.7, 0.75, "PM_WallPlasticBarrier")),
     "FeuOrange": (_feu, "feu orange sur piquet rouge à pied blanc", None), "Balise": (_balise, "balise blanche à bandes rouges", None),
 }
-CABLE = {"PoteauBois": {"hauteur_m": 6.82, "ecarts_m": [-0.10, 0.0, 0.10]}, "PoteauGris": {"hauteur_m": 6.82, "ecarts_m": [-0.10, 0.0, 0.10]}}
+CABLE = {"PoteauAjoure": {"hauteur_m": 8.72, "ecarts_m": [-0.45, 0.0, 0.45]}, "PoteauBois": {"hauteur_m": 6.82, "ecarts_m": [-0.10, 0.0, 0.10]}, "PoteauGris": {"hauteur_m": 6.82, "ecarts_m": [-0.10, 0.0, 0.10]}}
 
 
 def nom_ue(n):
@@ -367,8 +456,9 @@ def types():
     """Entrées « types » de mobilier_bord_de_route.json, une par modèle (clé « projet_<nom> »)."""
     T = {}
     for n, (_, desc, col) in MODELES.items():
-        p = maillage(n)[0]; b = {"min": [int(round(100 * v)) for v in (p[:, 0].min(), p[:, 2].min(), p[:, 1].min())], "max": [int(round(100 * v)) for v in (p[:, 0].max(), p[:, 2].max(), p[:, 1].max())]}
-        c = _rond(0.10, 2.2) if col is True else col; T[f"projet_{n}"] = {"maillage_jeu": f"{UE_DOSSIER}/{nom_ue(n)}", "maillage_du_projet": True, "description": desc + " (scripts/objets_du_projet.py)", "lacet_relatif_deg": 90, "enfoncement_m": 0.0, "bornes_cm": b, **({"collision": c} if c else {}), **({"cable": CABLE[n]} if n in CABLE else {})}
+        p = maillage(n)[0]; lo, hi = p.min(0), p.max(0); m = (lo + hi) / 2; f = lambda v: int(round(100 * v)); c = _rond(0.10, 2.2) if col is True else col  # noqa: E731
+        T[f"projet_{n}"] = {"maillage_jeu": f"{UE_DOSSIER}/{nom_ue(n)}", "maillage_du_projet": True, "description": desc + " (scripts/objets_du_projet.py)", "lacet_relatif_deg": 90, "enfoncement_m": round(max(0.0, -float(lo[1])), 2),
+                            "bornes_cm": {"min": [f(lo[0] - m[0]), f(lo[2] - m[2]), 0], "max": [f(hi[0] - m[0]), f(hi[2] - m[2]), f(hi[1] - lo[1])]}, **({"collision": c} if c else {}), **({"cable": CABLE[n]} if n in CABLE else {})}
     return T
 
 

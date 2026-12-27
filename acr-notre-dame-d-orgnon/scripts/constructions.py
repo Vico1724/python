@@ -1,0 +1,313 @@
+"""Constructions du bord de route modelées d'après les photos 360° et le nuage LiDAR brut (27/12/2026).
+
+    python scripts/constructions.py batiments    # refait la rubrique « batiments » de data/reference/constructions.json (BD TOPO)
+    python scripts/constructions.py textures     # refait les images (photos et textures CC0 hors dépôt)
+
+Entrée de Notre-Dame d'Orgnon (mur, arche, portail, porte), oratoires, mur de l'oliveraie, glissière en rondins : 16 les pose par
+poser(), avec nos matières (couleur et relief) ; 12 ajoute leurs volumes de choc par chocs() et élève les maisons sur leur emprise.
+Repère d'une façade : s le long du mur, r vers la route, h au-dessus du sol. Mesures dans data/reference/constructions.json.
+"""
+from __future__ import annotations
+
+import functools
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import shapely
+from shapely.geometry import LineString, Polygon
+
+ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI))
+RACINE = ICI.parent
+REF, TEX = RACINE / "data" / "reference", RACINE / "data" / "reference" / "textures_projet"
+FICHIER = REF / "constructions.json"
+# matière : (image, côté de l'image en mètres, rugosité, note)
+MATIERES = {
+    "enduit_beige": ("construction_enduit_beige", 3.0, 235, "enduit beige rosé de l'entrée de Notre-Dame d'Orgnon"),
+    "enduit_gris": ("construction_enduit_gris", 1.5, 240, "pierre et enduit gris des oratoires"),
+    "pierre_seche": ("construction_pierre_seche", 2.0, 240, "mur de pierres sèches de l'oliveraie"),
+    "rondin": ("construction_rondin", 0.6, 225, "rondins gris de la glissière en bois"),
+    "teintes": ("construction_teintes", 1.0, 170, "portail, conteneur, bas-relief (photo Région Sud, Panoramax, Etalab 2.0)"),
+}
+# cases de l'image « teintes » (512 px, huit cases de côté 1/8 sur la rangée du bas ; bas-relief dans le carré du haut à gauche)
+CASES = {"vert": (84, 97, 87), "gris": (70, 74, 77), "couvercle": (38, 88, 64), "blanc": (222, 216, 204), "ombre": (44, 38, 34), "bleu": (52, 104, 158), "boite": (46, 92, 66), "fer": (92, 74, 62)}
+
+
+def charge():
+    return json.loads(FICHIER.read_text(encoding="utf-8"))
+
+
+@functools.lru_cache(maxsize=1)
+def _sol():
+    import mobilier
+    return mobilier.Route()
+
+
+def z_sol(x, y, defaut):
+    return float(_sol().z_terrain(float(x), float(y), float(defaut)))
+
+
+class Pieces:
+    """Faces planes et tubes par matière : positions Lambert-93, normales, UV en mètres, triangles."""
+
+    def __init__(self):
+        self.m = {}
+
+    def ajoute(self, mat, P, N, UV, T):
+        L = self.m.setdefault(mat, [[], [], [], [], 0]); P, T = np.asarray(P, float), np.asarray(T, int); N = np.broadcast_to(np.asarray(N, float), P.shape)
+        fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); env = (fn * N[T].sum(1)).sum(1) < 0; T = np.where(env[:, None], T[:, [0, 2, 1]], T)
+        L[0].append(P); L[1].append(N); L[2].append(np.asarray(UV, float)); L[3].append(T + L[4]); L[4] += len(P)
+
+    def lots(self):
+        return {k: (np.vstack(v[0]), np.vstack(v[1]), np.vstack(v[2]), np.vstack(v[3])) for k, v in self.m.items()}
+
+
+class Facade:
+    """Repère d'une façade : origine (x, y), direction s, r vers la route (à droite de s si sens = 1), altitude de h = 0."""
+
+    def __init__(self, O, u, z, sens=1):
+        self.o, self.z = np.asarray(O, float), float(z); u = np.asarray(u, float); self.u = u / np.linalg.norm(u); self.w = sens * np.array([self.u[1], -self.u[0]])
+
+    def p(self, s, r, h):
+        s, r, h = np.broadcast_arrays(np.asarray(s, float), np.asarray(r, float), np.asarray(h, float)); xy = self.o + s[..., None] * self.u + r[..., None] * self.w; return np.concatenate([xy, (self.z + h)[..., None]], -1)
+
+    def n(self, s, r, h):
+        v = np.concatenate([s * self.u + r * self.w, [h]]); return v / np.linalg.norm(v)
+
+    def mur(self, M, mat, poly, r0, r1):
+        """Contour (s, h), trous compris, épaissi de r0 (dos) à r1 (devant)."""
+        for g in getattr(shapely.orient_polygons(poly), "geoms", [shapely.orient_polygons(poly)]):
+            t = np.array([np.asarray(q.exterior.coords)[:3] for q in shapely.get_parts(shapely.constrained_delaunay_triangles(g))]).reshape(-1, 2); T = np.arange(len(t)).reshape(-1, 3)
+            for r, s in ((r1, 1.0), (r0, -1.0)):
+                M.ajoute(mat, self.p(t[:, 0], r, t[:, 1]), self.n(0, s, 0), t * [s, 1.0], T)
+            for an in [g.exterior, *g.interiors]:
+                A = np.asarray(an.coords)[:, :2]; cum = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=1))]
+                for k in range(len(A) - 1):
+                    a, b = A[k], A[k + 1]; L = np.linalg.norm(b - a)
+                    if L < 1e-4:
+                        continue
+                    d = (b - a) / L; q = self.p([a[0], b[0], b[0], a[0]], [r1, r1, r0, r0], [a[1], b[1], b[1], a[1]]); M.ajoute(mat, q, self.n(d[1], 0, -d[0]), [[cum[k], 0], [cum[k + 1], 0], [cum[k + 1], r1 - r0], [cum[k], r1 - r0]], [[0, 1, 2], [0, 2, 3]])
+
+    def boite(self, M, mat, s0, s1, r0, r1, h0, h1, uv=None):
+        S, R, H = (s0, s1), (r0, r1), (h0, h1)
+        F = [((0, 1, 0), [(0, 1, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1)]), ((0, -1, 0), [(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)]), ((1, 0, 0), [(1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)]),
+             ((-1, 0, 0), [(0, 0, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1)]), ((0, 0, 1), [(0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]), ((0, 0, -1), [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)])]
+        for n, c in F:
+            V = np.array([[S[a], R[b], H[d]] for a, b, d in c]); q = V[:, [k for k in range(3) if n[k] == 0]]
+            M.ajoute(mat, self.p(V[:, 0], V[:, 1], V[:, 2]), self.n(*map(float, n)), q if uv is None else np.tile(uv, (4, 1)), [[0, 1, 2], [0, 2, 3]])
+
+
+def case(nom):
+    """Centre (u, v) en mètres d'une case de l'image « teintes » (côté de l'image : 1 m)."""
+    k = list(CASES).index(nom); return np.array([(k + 0.5) / 8, 1 - 0.5 / 8])
+
+
+def tube(M, mat, A, B, r0, r1=None, n=10, bouts=True, l0=0.0):
+    """Cylindre (ou tronc de cône) de A à B, normales lisses, UV : u autour, v le long."""
+    A, B = np.asarray(A, float), np.asarray(B, float); r1 = r0 if r1 is None else r1; d = B - A; L = np.linalg.norm(d); d /= L; a = np.cross(d, [0, 0, 1.0]) if abs(d[2]) < 0.9 else np.array([1.0, 0, 0]); a /= np.linalg.norm(a); b = np.cross(d, a)
+    t = np.linspace(0, 2 * np.pi, n + 1); e = np.cos(t)[:, None] * a + np.sin(t)[:, None] * b; P = np.vstack([A + r0 * e, B + r1 * e]); uv = np.column_stack([np.tile(t * (r0 + r1) / 2, 2), np.repeat([l0, l0 + L], n + 1)]); k = np.arange(n)
+    M.ajoute(mat, P, np.vstack([e, e]), uv, np.vstack([np.column_stack([k, k + n + 1, k + n + 2]), np.column_stack([k, k + n + 2, k + 1])]))
+    if bouts:
+        for C, r, s in ((A, r0, -1.0), (B, r1, 1.0)):
+            P = np.vstack([C + r * e[:-1], C]); M.ajoute(mat, P, s * d, np.column_stack([P @ a, P @ b]) - [C @ a, C @ b], np.column_stack([k, (k + 1) % n, np.full(n, n)]))
+
+
+def _arc(s0, s1, h0, h1, n=16):
+    """Arc de cercle de (s0, h0) à (s1, h0) passant par le sommet (milieu, h1)."""
+    c, f = (s1 - s0) / 2, h1 - h0; R = (c * c + f * f) / (2 * f); a = math.asin(min(c / R, 1.0)); t = np.linspace(-a, a, n + 1); return np.column_stack([(s0 + s1) / 2 + R * np.sin(t), h1 - R + R * np.cos(t)])
+
+
+def _portail(e):
+    F = Facade(e["origine_l93"], e["direction"], e["z_sol"]); M = Pieces(); A, D, X = e["arche"], e["porte"], e["arche_exterieure"]; s = np.linspace(X["de"], X["a"], 18)[1:]
+    haut = e["dessus"] + [[float(a), float(X["sommet"][1] - X["chute"] * (a - X["sommet"][0]) ** 2)] for a in s] + e["dessus_apres"]; bas = -0.6
+    corps = Polygon([(haut[0][0], bas), (haut[-1][0], bas)] + haut[::-1])
+    for o in (A, D):
+        corps = corps.difference(Polygon([(o["de"], bas - 1), (o["a"], bas - 1)] + _arc(o["de"], o["a"], o["naissance_m"], o["sommet_m"])[::-1].tolist()))
+    F.mur(M, "enduit_beige", corps, -e["epaisseur_m"], 0.0); v = case("vert"); V = e["vantaux"]; r = -0.24
+    # portail : deux vantaux à bas plein, barreaux et dessus cintré ; petite porte de même facture
+    m = (A["de"] + A["a"]) / 2; dessus = lambda q: V["haut_milieu_m"] - (V["haut_milieu_m"] - V["haut_bord_m"]) * ((q - m) / (m - A["de"])) ** 2  # noqa: E731
+    F.boite(M, "teintes", A["de"] - 0.02, A["a"] + 0.02, r - 0.03, r + 0.03, 0.05, V["bas_plein_m"], v)
+    for a, b in ((A["de"] + 0.02, A["de"] + 0.07), (m - 0.10, m - 0.03), (m + 0.03, m + 0.10), (A["a"] - 0.07, A["a"] - 0.02)):
+        F.boite(M, "teintes", a, b, r - 0.035, r + 0.035, 0.04, float(dessus((a + b) / 2)) + 0.03, v)
+    for h in (V["bas_plein_m"] + 0.02, V["bas_plein_m"] + 0.17):
+        F.boite(M, "teintes", A["de"], A["a"], r - 0.03, r + 0.03, h - 0.02, h + 0.02, v)
+    q = np.linspace(A["de"] + 0.05, A["a"] - 0.05, 25); H = dessus(q)
+    for a, b, h0, h1 in zip(q[:-1], q[1:], H[:-1], H[1:]):
+        tube(M, "teintes", F.p(a, r, h0), F.p(b, r, h1), 0.022, n=6, bouts=False)
+    for a in np.arange(A["de"] + 0.12, A["a"] - 0.08, V["pas_barreaux_m"]):
+        if abs(a - m) > 0.11:
+            tube(M, "teintes", F.p(a, r, V["bas_plein_m"]), F.p(a, r, float(dessus(a))), 0.009, n=5, bouts=False)
+    F.boite(M, "teintes", D["de"] - 0.02, D["a"] + 0.02, r - 0.025, r + 0.025, 0.0, 0.92, v); arc = _arc(D["de"], D["a"], D["naissance_m"] - 0.05, D["sommet_m"] - 0.06, 8)
+    for a, b in zip(arc[:-1], arc[1:]):
+        tube(M, "teintes", F.p(a[0], r, a[1]), F.p(b[0], r, b[1]), 0.022, n=6, bouts=False)
+    for a in np.arange(D["de"] + 0.10, D["a"] - 0.05, 0.12):
+        tube(M, "teintes", F.p(a, r, 0.9), F.p(a, r, float(np.interp(a, arc[:, 0], arc[:, 1]))), 0.009, n=5, bouts=False)
+    for a in (D["de"] + 0.02, D["a"] - 0.02):
+        F.boite(M, "teintes", a - 0.03, a + 0.03, r - 0.03, r + 0.03, 0.0, D["naissance_m"] - 0.04, v)
+    b = e["bas_relief"]                                                           # plaque photographiée, dans son cadre
+    F.boite(M, "teintes", b["de"], b["a"], 0.0, 0.035, b["bas_m"], b["haut_m"], case("fer")); q = np.array([[b["de"], b["bas_m"]], [b["a"], b["bas_m"]], [b["a"], b["haut_m"]], [b["de"], b["haut_m"]]])
+    M.ajoute("teintes", F.p(q[:, 0], 0.037, q[:, 1]), F.n(0, 1, 0), [[0.0, 0.75], [0.75, 0.75], [0.75, 0.0], [0.0, 0.0]], [[0, 1, 2], [0, 2, 3]])
+    c = e["conteneur"]; a0, a1, r0, r1 = c["s"] - c["longueur_m"] / 2, c["s"] + c["longueur_m"] / 2, c["recul"] - c["profondeur_m"] / 2, c["recul"] + c["profondeur_m"] / 2; hs = z_sol(*F.p(c["s"], c["recul"], 0)[:2], e["z_sol"]) - e["z_sol"]
+    F.boite(M, "teintes", a0 + 0.06, a1 - 0.06, r0 + 0.05, r1 - 0.05, hs + 0.14, hs + 0.62, case("gris")); F.boite(M, "teintes", a0, a1, r0, r1, hs + 0.62, hs + c["hauteur_m"] - 0.10, case("gris")); F.boite(M, "teintes", a0 - 0.02, a1 + 0.02, r0 - 0.02, r1 + 0.04, hs + c["hauteur_m"] - 0.10, hs + c["hauteur_m"], case("couvercle"))
+    for a in (a0 + 0.12, a1 - 0.12):
+        for d in (r0 + 0.1, r1 - 0.1):
+            F.boite(M, "teintes", a - 0.03, a + 0.03, d - 0.09, d + 0.09, hs, hs + 0.17, case("ombre"))
+    g = e["mur_blanc"]; P0, P1 = (F.p(*g[k], 0)[:2] for k in ("de", "a")); z = min(z_sol(*P0, e["z_sol"]), z_sol(*P1, e["z_sol"])); G = Facade(P0, P1 - P0, z); L = float(np.linalg.norm(P1 - P0))
+    G.boite(M, "teintes", 0, L, -0.2, 0.0, -0.4, g["hauteur_m"], case("blanc")); G.boite(M, "teintes", L - 0.75, L - 0.12, 0.0, 0.16, 0.72, 1.32, case("boite")); G.boite(M, "teintes", -1.25, -0.25, -0.35, -0.31, 0.55, 1.15, case("bleu")); G.boite(M, "teintes", -1.18, -0.32, -0.31, -0.305, 0.60, 0.80, case("blanc"))
+    for a in (-1.2, -0.3):
+        G.boite(M, "teintes", a - 0.03, a + 0.03, -0.41, -0.35, -0.3, 1.2, case("fer"))
+    return M, F
+
+
+def _oratoire(e):
+    c = np.asarray(e["centre_l93"], float); az = e["azimut_face_deg"]
+    if az is None:
+        A = _sol().A[:, :2]; d = A[np.argmin(np.linalg.norm(A - c, axis=1))] - c; az = math.degrees(math.atan2(d[0], d[1]))
+    w = np.array([math.sin(math.radians(az)), math.cos(math.radians(az))]); u = np.array([-w[1], w[0]]); F = Facade(c, u, z_sol(*c, 0.0)); M = Pieces(); a, H = e["cote_m"] / 2, e["hauteur_m"]; g = "enduit_gris"
+    b = lambda k, h0, h1: F.boite(M, g, -k * a, k * a, -k * a, k * a, h0 * H, h1 * H)  # noqa: E731
+    b(1.0, -0.12, 0.14); b(0.86, 0.14, 0.47); b(0.94, 0.47, 0.51); b(1.02, 0.80, 0.835)
+    k = 0.84 * a; n0, n1, nh = 0.42 * k, 0.56 * H, 0.71 * H; f = Polygon([(-k, 0.51 * H), (k, 0.51 * H), (k, 0.80 * H), (-k, 0.80 * H)]).difference(Polygon([(-n0, n1), (n0, n1)] + _arc(-n0, n0, nh, nh + n0 * 0.95, 10)[::-1].tolist()))
+    F.mur(M, g, f, 0.35 * k, k); F.boite(M, g, -k, k, -k, 0.35 * k, 0.51 * H, 0.80 * H); F.boite(M, "teintes", -n0, n0, 0.35 * k, 0.40 * k, n1, nh + n0 * 0.95, case("ombre"))
+    cadre = Polygon([(-1.35 * n0, n1 - 0.03), (1.35 * n0, n1 - 0.03)] + _arc(-1.35 * n0, 1.35 * n0, nh, nh + n0 * 1.35, 10)[::-1].tolist()).difference(Polygon([(-n0, n1 - 1), (n0, n1 - 1)] + _arc(-n0, n0, nh, nh + n0 * 0.95, 10)[::-1].tolist())); F.mur(M, g, cadre, k, k + 0.03)
+    F.mur(M, g, Polygon([(-0.96 * a, 0.835 * H), (0.96 * a, 0.835 * H), (0, 0.965 * H)]), -0.9 * a, 0.92 * a)       # fronton
+    for s in (-1, 1):                                                              # deux dalles de toit
+        P = np.array([[s * 1.08 * a, 0.835 * H], [0, 0.985 * H], [0, H], [s * 1.08 * a, 0.862 * H]]); F.mur(M, g, Polygon(P), -1.0 * a, 1.06 * a)
+    return M, F, az
+
+
+def _mur_de_pierres(e):
+    R = _sol(); cote = {"g": "gauche", "d": "droite"}[e["cote"]]; M = Pieces(); Q = []
+    for pk, d in e["points_pk_decalage"]:
+        x, y, zb, _ = R.point(pk, cote, d); xb, yb, *_ = R.point(pk, cote, d - 0.5); xh, yh, *_ = R.point(pk, cote, d + 0.8); z0, z1 = R.z_terrain(xb, yb, zb), R.z_terrain(xh, yh, zb); Q.append([x, y, z0 - 0.3, max(z1 + 0.12, z0 + 0.7), xh, yh])
+    Q = np.array(Q); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q[:, :2], axis=0), axis=1))]; t = np.arange(0, s[-1], 0.5); Q = np.column_stack([np.interp(t, s, Q[:, k]) for k in range(6)]); rng = np.random.default_rng(3); Q[:, 3] += rng.normal(0, 0.05, len(Q)); n = len(Q); T = np.gradient(Q[:, :2], axis=0); T /= np.linalg.norm(T, axis=1)[:, None]
+    f = R.point(e["points_pk_decalage"][0][0], cote, 0)[:2] - Q[0, :2]; N = np.column_stack([T[:, 1], -T[:, 0]]); N *= np.sign(N[0] @ f); fr = 0.12                                    # fruit : le haut recule
+    B, H = np.column_stack([Q[:, :2] + N * fr, Q[:, 2]]), np.column_stack([Q[:, :2] - N * fr, Q[:, 3]]); D = np.column_stack([H[:, :2] - N * 0.55, Q[:, 3] - 0.03]); i = np.arange(n - 1); T2 = np.vstack([np.column_stack([i, i + 1, i + 1 + n]), np.column_stack([i, i + 1 + n, i + n])])
+    h = np.linalg.norm(H - B, axis=1); M.ajoute("pierre_seche", np.vstack([B, H]), np.vstack([np.column_stack([N, np.full(n, 0.12)])] * 2), np.vstack([np.column_stack([t, np.zeros(n)]), np.column_stack([t, h])]), T2); M.ajoute("pierre_seche", np.vstack([H, D]), [0, 0, 1.0], np.vstack([np.column_stack([t, np.zeros(n)]), np.column_stack([t, np.full(n, 0.55)])]), T2)
+    return M, Q
+
+
+def _rondins(e):
+    """Rondins posés devant des poteaux ronds, aux deux bouts couchés au sol ; renvoie aussi l'axe des rondins."""
+    R = _sol(); cote = {"g": "gauche", "d": "droite"}[e["cote"]]; p0, p1 = e["pk_debut_m"], e["pk_fin_m"]; pk = np.linspace(p0, p1, max(int(round((p1 - p0) / e["poteaux_tous_les_m"])), 2) + 1); M = Pieces(); P = []
+    for p in pk:
+        x, y, zb, _ = R.point(p, cote, e["decalage_m"]); P.append([x, y, R.z_terrain(x, y, zb)])
+    P = np.array(P); A = P.copy(); A[1:-1, 2] += e["hauteur_axe_m"]; A[[0, -1], 2] += 0.03; k = np.arange(len(A)); r = e["diametre_m"] / 2; T = np.gradient(P[:, :2], axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; dehors = np.column_stack([-T[:, 1], T[:, 0]]) * (1 if e["cote"] == "g" else -1)
+    for i in k[:-1]:
+        d = (A[i + 1] - A[i]) / np.linalg.norm(A[i + 1] - A[i]); tube(M, "rondin", A[i] - 0.02 * d, A[i + 1] + 0.02 * d, r, r * 0.97, n=14, l0=float(i) * 0.37)
+    for i in k[1:-1]:
+        q = np.array([*(P[i, :2] + dehors[i] * (r + e["diametre_poteau_m"] / 2 - 0.02)), P[i, 2]]); h = e["hauteur_poteau_m"]; rp = e["diametre_poteau_m"] / 2; tube(M, "rondin", q - [0, 0, 0.4], q + [0, 0, h - 0.05], rp, n=12, bouts=False, l0=float(i) * 0.21); tube(M, "rondin", q + [0, 0, h - 0.05], q + [0, 0, h], rp, rp * 0.55, n=12)
+    return M, A, pk
+
+
+def ensembles():
+    """Liste de (nom de maillage, pièces, PK de début, PK de fin)."""
+    c = charge(); R = _sol(); out = [("NotreDameGate", _portail(c["portail_orgnon"])[0], 997.0, 1013.0)]; ax = R.A[:, :2]
+    for k, e in enumerate(c["oratoires"]):
+        pk = float(R.pk[np.argmin(np.linalg.norm(ax - np.asarray(e["centre_l93"]), axis=1))]); out.append((f"Oratory_{k + 1:02d}", _oratoire(e)[0], pk - 2, pk + 2))
+    for k, e in enumerate(c["murs_de_pierres"]):
+        q = [p for p, _ in e["points_pk_decalage"]]; out.append((f"DryStoneWall_{k + 1:02d}", _mur_de_pierres(e)[0], min(q), max(q)))
+    for k, e in enumerate(c["glissieres_en_rondins"]):
+        out.append((f"LogRail_{k + 1:02d}", _rondins(e)[0], e["pk_debut_m"], e["pk_fin_m"]))
+    return out
+
+
+def poser(P, m16, ref):
+    """Images, matières et maillages (16_paquet_unreal.py)."""
+    from PIL import Image
+    T, D, essais = f"{m16.UE}/Shared/Textures", f"{m16.UE}/Buildings/Meshes", ["complet"]; E = ensembles(); n = 0
+    for mat in sorted({k for _, M, _, _ in E for k in M.m}):
+        f, _, rug, note = MATIERES[mat]; nom = "T_GC_" + "".join(x.capitalize() for x in f.split("_")); orm = f"T_GC_ORM_R{rug:03d}M000"
+        P.texture(nom, "constructions", T, Image.open(TEX / f"{f}.jpg").convert("RGB"), essais, qualite=92); d = {"couleur": nom, "orm": orm}
+        if (TEX / f"{f}_relief.png").exists():
+            P.texture(nom + "_N", "constructions", T, Image.open(TEX / f"{f}_relief.png").convert("RGB"), essais, relief=True); d["relief"] = nom + "_N"
+        if orm not in P.vus:
+            P.texture(orm, "commun", T, m16.image_unie((255, rug, 0)), essais)
+        P.materiau("MI" + nom[1:], f"{m16.UE}/Shared/Materials", d, essais, note=note)
+    for nom, M, a, b in E:
+        for mat, (p, nr, uv, tri) in M.lots().items():
+            f, cote, *_ = MATIERES[mat]; g = m16.m08.to_gltf(p, ref).astype(float); q = np.column_stack([nr[:, 0], nr[:, 2], -nr[:, 1]]); q /= np.linalg.norm(q, axis=1)[:, None]
+            P.maillage(f"SM_{m16.NOM}{nom}_{mat.title().replace('_', '')}", "constructions", D, g, q, uv / cote, tri.astype(np.uint32), "MI_GC_" + "".join(x.capitalize() for x in f.split("_")), essais, pk=(a, b)); n += len(tri)
+    print(f"  constructions du projet : {len(E)} ensembles, {n} triangles"); return {"ensembles": len(E), "triangles": n}
+
+
+def chocs(m12, ref):
+    """Volumes de choc pour annexes_collision.glb : liste de ([pavés], matière), un pavé par mètre et par assise de 1,25 m."""
+    c = charge(); e = c["portail_orgnon"]; F = Facade(e["origine_l93"], e["direction"], e["z_sol"]); out, ep = [], e["epaisseur_m"]; h = np.array([[a, b] for a, b in e["dessus"]] + [[2.05, 2.6], [6.87, 2.6]] + e["dessus_apres"]); B = []
+
+    def paves(p, q, large, z0, z1):
+        p, q = np.asarray(p, float), np.asarray(q, float); L = np.linalg.norm(q - p); k = max(int(math.ceil(L / 1.0)), 1); t = (q - p) / L; a = max(int(math.ceil((z1 - z0) / 1.25)), 1); d = (z1 - z0) / a
+        return [m12._bloc(p + t * L * (i + 0.5) / k, t, L / k, large, z0 + d * j, z0 + d * (j + 1), z0 + d * (j + 1), ref) for i in range(k) for j in range(a)]
+    s = np.arange(h[0, 0], h[-1, 0], 1.0)
+    for a in s:
+        b = min(a + 1.0, h[-1, 0]); p, q = F.p([a, b], -ep / 2, 0)[:, :2]; z = min(z_sol(*p, e["z_sol"]), z_sol(*q, e["z_sol"])); B += paves(p, q, ep, z - 0.3, e["z_sol"] + float(np.interp((a + b) / 2, h[:, 0], h[:, 1])))
+    k = e["conteneur"]; p, q = F.p([k["s"] - k["longueur_m"] / 2, k["s"] + k["longueur_m"] / 2], k["recul"], 0)[:, :2]; z = z_sol(*((p + q) / 2), e["z_sol"]); B += paves(p, q, k["profondeur_m"], z, z + 1.2); out.append((B, "beton")); B = []
+    for o in c["oratoires"]:
+        _, G, _ = _oratoire(o); a = 0.9 * o["cote_m"] / 2; p, q = G.p([-a, a], 0, 0)[:, :2]; B += paves(p, q, 2 * a, G.z - 0.2, G.z + 0.8 * o["hauteur_m"])
+    out.append((B, "pierre"))
+    for g in c["glissieres_en_rondins"]:
+        _, A, _ = _rondins(g); B = []
+        for p, q in zip(A[:-1], A[1:]):
+            L = np.linalg.norm(q[:2] - p[:2]); m = max(int(round(L)), 1); t = (q[:2] - p[:2]) / L
+            for i in range(m):
+                z = p + (q - p) * (i + 0.5) / m; B.append(m12._bloc(z[:2], t, L / m, 0.28, z[2] - 0.45, z[2] + 0.12, z[2] + 0.12, ref))
+        out.append((B, "metal_glissiere"))
+    return out
+
+
+# --- maisons ---------------------------------------------------------------------------------------------------
+TOLE = {5974, 5998, 6148}                         # hangars à toit de tôle vus sur les photos (PK du centre)
+
+
+def batiments(rayon=170.0):
+    """Emprises BD TOPO à moins de « rayon » de la route : écrites dans constructions.json, élevées par l'étape 12 (hauteur du laser)."""
+    import pyproj
+    j = json.loads((RACINE / "data" / "raw" / "batiment.geojson").read_text(encoding="utf-8")); T = pyproj.Transformer.from_crs(4326, 2154, always_xy=True); R = _sol(); L = LineString(R.A[:, :2]); S = np.r_[0, np.cumsum(np.linalg.norm(np.diff(R.A[:, :2], axis=0), axis=1))]; out = []
+    for g in j["features"]:
+        for P in getattr(shapely.geometry.shape(g["geometry"]), "geoms", [shapely.geometry.shape(g["geometry"])]):
+            x, y = T.transform(*np.asarray(P.exterior.coords)[:, :2].T); Q = Polygon(np.column_stack([x, y])).simplify(0.15); d = Q.distance(L)
+            if d < rayon and Q.area > 8:
+                pk = float(np.interp(L.project(Q.centroid), S, R.pk)); a = g["properties"]; grand = Q.area > 250 or a.get("nature") == "Industriel, agricole ou commercial"
+                out.append({"type": "batiment", "nom": f"bâtiment {a['cleabs'][-8:]}, PK {pk:.0f}, à {d:.0f} m", "polygone_l93": [[round(float(u), 2), round(float(v), 2)] for u, v in np.asarray(Q.exterior.coords)[:-1]], "hauteur_bd_topo_m": a.get("hauteur"), "toit": "deux_pans", "pente_toit": 0.16 if grand else 0.30, "materiau_murs": "enduit_maison", "materiau_toit": "tole_claire" if any(abs(pk - t) < 6 for t in TOLE) else "tuile", "materiau_collision": "beton"})
+    c = charge(); c["batiments"] = sorted(out, key=lambda e: float(e["nom"].split("PK ")[1].split(",")[0])); t = json.dumps({k: v for k, v in c.items() if k != "batiments"}, ensure_ascii=False, indent=1)[:-2]
+    FICHIER.write_text(t + ',\n "batiments": [\n  ' + ",\n  ".join(json.dumps(e, ensure_ascii=False) for e in c["batiments"]) + "\n ]\n}\n", encoding="utf-8", newline="\n"); print(len(out), "bâtiments")
+
+
+# --- images ------------------------------------------------------------------------------------------------------
+def textures(cc0=Path("/home/user/donnees/cc0/murs")):
+    """Textures CC0 (Poly Haven) ramenées aux teintes lues sur les photos ; bas-relief redressé depuis la photo du PK 1006."""
+    import cv2
+    lin = lambda x: np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4); srgb = lambda c: np.where(c <= .0031308, 12.92 * c, 1.055 * np.maximum(c, 0) ** (1 / 2.4) - .055)  # noqa: E731
+    def ecrire(sortie, source, cible, px, contraste=1.0, garde=0.25, sale=0.0):
+        A = lin(cv2.imread(str(cc0 / f"{source}_Diffuse.jpg"))[..., ::-1].astype(np.float32) / 255); N = cv2.imread(str(cc0 / f"{source}_nor_gl.jpg"))[..., ::-1].astype(np.float32); A, N = (cv2.resize(v, (px, px), interpolation=cv2.INTER_AREA) for v in (A, N))
+        Y = A @ np.array([.2126, .7152, .0722], np.float32); t = A / np.maximum(Y[..., None], 1e-4); t = 1 + garde * (t / t.mean((0, 1)) - 1); c = lin(np.array(cible, float) / 255); f = (np.maximum(Y, 1e-4) / np.exp(np.log(np.maximum(Y, 1e-4)).mean())) ** contraste
+        if sale:                                                                    # nuances larges, sans raccord visible
+            r = np.random.default_rng(7).normal(size=(px, px)).astype(np.float32); g = sum(cv2.GaussianBlur(np.tile(r, (3, 3)), (0, 0), s)[px:2 * px, px:2 * px] * s for s in (px / 40, px / 14)); f = f * np.exp(sale * g / g.std())
+        I = np.clip(srgb(c * t * f[..., None]) * 255 + .5, 0, 255).astype(np.uint8); cv2.imwrite(str(TEX / f"{sortie}.jpg"), I[..., ::-1], [1, 90]); N = N / 127.5 - 1; N[..., 1] *= -1; N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-6); cv2.imwrite(str(TEX / f"{sortie}_relief.png"), np.clip(N * 127.5 + 128, 0, 255).astype(np.uint8)[..., ::-1])
+    ecrire("construction_enduit_beige", "beige_wall_002", (206, 187, 168), 1024, 1.6, sale=0.05); ecrire("construction_enduit_gris", "beige_wall_002", (158, 152, 137), 512, 2.2, sale=0.12)
+    ecrire("construction_pierre_seche", "stacked_stone_wall", (186, 171, 146), 1024, 0.75, 0.3); ecrire("construction_rondin", "rough_wood", (139, 126, 110), 512, 0.8, 0.5)
+    I = np.zeros((512, 512, 3), np.uint8)
+    for k, c in enumerate(CASES.values()):
+        I[448:, 64 * k:64 * k + 64] = c
+    e = charge()["portail_orgnon"]; b = e["bas_relief"]; F = Facade(e["origine_l93"], e["direction"], e["z_sol"]); u, v = np.meshgrid((np.arange(384) + .5) / 384, (np.arange(384) + .5) / 384); P = F.p(b["de"] + (b["a"] - b["de"]) * u, 0.03, b["haut_m"] - (b["haut_m"] - b["bas_m"]) * v)
+    import chaussee_photos as cp
+    import photos360 as p3
+    import pk_releve
+    ids, q, C, sp = cp.poses(); i = int(np.abs(sp - pk_releve.convertir(1006.0, "final", "releve")).argmin()); im = cv2.imread(str(p3.PHOTOS / "hd" / f"{ids[i]}.jpg")); az, el, _ = cp.projeter(P.reshape(-1, 3), q[i], C[i]); h, w = im.shape[:2]
+    I[:384, :384] = cv2.remap(im, ((az / 360 + .5) * w - .5).reshape(384, 384).astype(np.float32), ((.5 - el / 180) * h - .5).reshape(384, 384).astype(np.float32), cv2.INTER_LINEAR)[..., ::-1]; cv2.imwrite(str(TEX / "construction_teintes.jpg"), I[..., ::-1], [1, 92, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
+    f = REF / "ressources_cc0.json"; J = json.loads(f.read_text(encoding="utf-8")); T = J.setdefault("textures_projet", {}); a = json.loads((cc0 / "assets.json").read_text(encoding="utf-8"))
+    for n, role in (("beige_wall_002", "enduits des constructions"), ("stacked_stone_wall", "mur de l'oliveraie"), ("rough_wood", "rondins de la glissière")):
+        T[n] = {"role": role, "nom": a[n]["name"], "auteurs": list(a[n]["authors"]), "licence": "CC0 1.0 (domaine public), Poly Haven", "page": f"https://polyhaven.com/a/{n}", "fichiers": {k: f"https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/{n}/{n}_{s}_1k.jpg" for k, s in (("diff", "diff"), ("nor_gl", "nor_gl"))}}
+    f.write_text(json.dumps(J, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    if "batiments" in sys.argv[1:]:
+        batiments()
+    if "textures" in sys.argv[1:]:
+        textures()
+    for n, M, a, b in ensembles():
+        for k, (p, _, _, t) in M.lots().items():
+            print(f"{n:18s} {k:13s} {len(t):6d} triangles  {np.ptp(p, 0).round(2)}  z {p[:, 2].min():.2f} à {p[:, 2].max():.2f}")

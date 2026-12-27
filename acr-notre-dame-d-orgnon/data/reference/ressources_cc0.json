@@ -144,6 +144,46 @@
    "licence": "CC0",
    "cote_m": 1.8,
    "traitement": "teinte moyenne des parois mesurée sur les photos 360°"
+  },
+  "beige_wall_002": {
+   "role": "enduits des constructions",
+   "nom": "Beige Wall 002",
+   "auteurs": [
+    "Dimitrios Savva",
+    "Rico Cilliers"
+   ],
+   "licence": "CC0 1.0 (domaine public), Poly Haven",
+   "page": "https://polyhaven.com/a/beige_wall_002",
+   "fichiers": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_002/beige_wall_002_diff_1k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/beige_wall_002/beige_wall_002_nor_gl_1k.jpg"
+   }
+  },
+  "stacked_stone_wall": {
+   "role": "mur de l'oliveraie",
+   "nom": "Stacked Stone Wall",
+   "auteurs": [
+    "Dimitrios Savva"
+   ],
+   "licence": "CC0 1.0 (domaine public), Poly Haven",
+   "page": "https://polyhaven.com/a/stacked_stone_wall",
+   "fichiers": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stacked_stone_wall/stacked_stone_wall_diff_1k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/stacked_stone_wall/stacked_stone_wall_nor_gl_1k.jpg"
+   }
+  },
+  "rough_wood": {
+   "role": "rondins de la glissière",
+   "nom": "Rough Wood",
+   "auteurs": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0 (domaine public), Poly Haven",
+   "page": "https://polyhaven.com/a/rough_wood",
+   "fichiers": {
+    "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_diff_1k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_nor_gl_1k.jpg"
+   }
   }
  }
 }

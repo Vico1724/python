@@ -44,6 +44,7 @@ import io
 import json
 import math
 import shutil
+import sys
 import time
 import zlib
 from pathlib import Path
@@ -2847,6 +2848,8 @@ def mobilier_du_bord(P, ref, pkf, sol, args):
         return {}
     vehicules = (mobilier.charger() or {}).get("vehicules_du_jeu", {}).get("maillages", {})
     pierres_du_projet(P)                                 # blocs calcaires du projet (types « rocher_* »)
+    import objets_du_projet                              # panneaux, bornes, poteaux, barrières dessinés d'après les photos et les vidéos
+    objets_du_projet.declarer(P, sys.modules[__name__], [o["type"][7:] for o in objets if o["type"].startswith("projet_")])
     cat = catalogue_du_jeu()
     bilan, par_maillage = {}, {}
     for o in objets:
@@ -2866,10 +2869,11 @@ def mobilier_du_bord(P, ref, pkf, sol, args):
         out.parent.mkdir(parents=True, exist_ok=True)
         with open(out, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh, lineterminator="\n")
-            w.writerow(["id", "x_cm", "y_cm", "z_cm", "lacet_deg", "hauteur_voulue_m", "pk_m", "echelle", "type"])
+            w.writerow(["id", "x_cm", "y_cm", "z_cm", "lacet_deg", "hauteur_voulue_m", "pk_m", "echelle", "type", "tangage_deg", "roulis_deg"])
             for i, (g, lacet, o) in enumerate(lot):
                 w.writerow([i, f"{ue[i, 0]:.1f}", f"{ue[i, 1]:.1f}", f"{ue[i, 2] - 100.0 * o.get('enfoncement_m', 0.03):.1f}",
-                            f"{(lacet + 180) % 360 - 180:.2f}", "1.00", f"{pk[i]:.0f}", f"{o.get('echelle', 1.0):.3f}", o["type"]])
+                            f"{(lacet + 180) % 360 - 180:.2f}", "1.00", f"{pk[i]:.0f}", f"{o.get('echelle', 1.0):.3f}", o["type"],
+                            f"{o.get('tangage_deg', 0.0):.1f}", f"{o.get('roulis_deg', 0.0):.1f}"])
         # Véhicules du jeu (Props/NonDrivableVehicles) : un acteur par véhicule, jamais d'instances. Essai de la treizième
         # version (14/11/2026) : voitures et fourgons « noir mat, sans couleur ni détail ». Lu dans le jeu : leurs
         # matériaux (maîtres M_NonDriveableVehicleMain et M_NonDriveableVehicleGlass) n'ont pas l'usage « instanced static

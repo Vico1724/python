@@ -1,0 +1,255 @@
+{
+ "note": "Constructions du bord de route relevées sur les photos 360° (Région Sud, Panoramax, 12/09/2025) et vérifiées sur le nuage LiDAR brut (juin 2021), 27/12/2026. PK final. Modelées par scripts/constructions.py ; les maisons (rubrique « batiments », écrite par « python scripts/constructions.py batiments ») sont élevées par 12_carrefours_annexes.py sur leur emprise BD TOPO.",
+ "portail_orgnon": {
+  "nom": "entrée de Notre-Dame d'Orgnon, poste 1 (PK 999 à 1012, à gauche)",
+  "source": "photos aux PK 994, 1002 et 1006 ; le laser donne le haut de l'arche entre 3,57 et 3,69 m et le mur dans le même plan à 5 cm près",
+  "origine_l93": [
+   920628.491,
+   6255932.981
+  ],
+  "direction": [
+   0.92454689,
+   -0.3810683
+  ],
+  "z_sol": 362.084,
+  "epaisseur_m": 0.38,
+  "dessus": [
+   [
+    -0.8,
+    2.62
+   ],
+   [
+    -0.35,
+    2.7
+   ],
+   [
+    0.6,
+    2.72
+   ],
+   [
+    1.45,
+    2.8
+   ],
+   [
+    1.9,
+    2.95
+   ]
+  ],
+  "arche_exterieure": {
+   "de": 1.9,
+   "a": 6.85,
+   "sommet": [
+    4.45,
+    3.62
+   ],
+   "chute": 0.11
+  },
+  "dessus_apres": [
+   [
+    7.2,
+    2.35
+   ],
+   [
+    7.55,
+    2.02
+   ],
+   [
+    8.7,
+    1.81
+   ],
+   [
+    10.25,
+    1.58
+   ],
+   [
+    11.5,
+    1.44
+   ],
+   [
+    12.4,
+    1.35
+   ],
+   [
+    13.3,
+    1.27
+   ],
+   [
+    14.4,
+    1.18
+   ]
+  ],
+  "arche": {
+   "de": 2.05,
+   "a": 6.87,
+   "naissance_m": 2.13,
+   "sommet_m": 3.13
+  },
+  "porte": {
+   "de": 0.0,
+   "a": 1.3,
+   "naissance_m": 1.95,
+   "sommet_m": 2.32
+  },
+  "vantaux": {
+   "bas_plein_m": 0.93,
+   "haut_bord_m": 1.98,
+   "haut_milieu_m": 2.61,
+   "pas_barreaux_m": 0.115
+  },
+  "bas_relief": {
+   "de": 8.19,
+   "a": 8.65,
+   "bas_m": 1.1,
+   "haut_m": 1.55
+  },
+  "conteneur": {
+   "s": 9.62,
+   "recul": 0.55,
+   "longueur_m": 1.2,
+   "profondeur_m": 0.78,
+   "hauteur_m": 1.22
+  },
+  "mur_blanc": {
+   "de": [
+    -1.69,
+    -3.31
+   ],
+   "a": [
+    -0.66,
+    -1.84
+   ],
+   "hauteur_m": 1.45
+  }
+ },
+ "oratoires": [
+  {
+   "nom": "oratoire du poste 1 (PK 1012, à droite)",
+   "centre_l93": [
+    920641.55,
+    6255916.79
+   ],
+   "azimut_face_deg": 342.3,
+   "hauteur_m": 3.2,
+   "cote_m": 1.06,
+   "source": "photo au PK 1008 et 49 points laser"
+  },
+  {
+   "nom": "petit oratoire au bout du sentier (PK 3218, à droite)",
+   "centre_l93": [
+    921778.15,
+    6254668.71
+   ],
+   "azimut_face_deg": null,
+   "hauteur_m": 2.25,
+   "cote_m": 0.74,
+   "source": "photo au PK 3224 et 28 points laser ; face supposée tournée vers la route"
+  }
+ ],
+ "murs_de_pierres": [
+  {
+   "nom": "mur de grosses pierres au fond de l'oliveraie",
+   "cote": "d",
+   "points_pk_decalage": [
+    [
+     5979.5,
+     15.3
+    ],
+    [
+     5982,
+     14.9
+    ],
+    [
+     5984,
+     14.9
+    ],
+    [
+     5986,
+     15.1
+    ],
+    [
+     5988,
+     15.4
+    ],
+    [
+     5990,
+     16.0
+    ],
+    [
+     5992,
+     17.6
+    ],
+    [
+     5994,
+     19.4
+    ],
+    [
+     5996,
+     20.6
+    ],
+    [
+     5998,
+     21.5
+    ],
+    [
+     6000,
+     23.1
+    ],
+    [
+     6002,
+     24.1
+    ],
+    [
+     6004,
+     25.5
+    ],
+    [
+     6006,
+     26.7
+    ],
+    [
+     6008,
+     27.7
+    ]
+   ],
+   "source": "photo au PK 5984 ; marche de 1 à 2 m lue sur le laser"
+  }
+ ],
+ "glissieres_en_rondins": [
+  {
+   "nom": "glissière en rondins de bois gris",
+   "cote": "g",
+   "pk_debut_m": 5163.1,
+   "pk_fin_m": 5224.2,
+   "decalage_m": 0.9,
+   "hauteur_axe_m": 0.56,
+   "diametre_m": 0.19,
+   "poteaux_tous_les_m": 4.0,
+   "diametre_poteau_m": 0.17,
+   "hauteur_poteau_m": 0.74,
+   "bouts_au_sol_m": 3.5,
+   "source": "photos aux PK 5170 et 5205"
+  }
+ ],
+ "batiments": [
+  {"type": "batiment", "nom": "bâtiment 25999636, PK 983, à 142 m", "polygone_l93": [[920514.0, 6256046.0], [920533.0, 6256047.6], [920533.4, 6256037.9], [920514.9, 6256036.2]], "hauteur_bd_topo_m": 9.7, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 25999639, PK 1018, à 85 m", "polygone_l93": [[920662.0, 6256012.6], [920660.5, 6256007.8], [920654.5, 6256009.7], [920656.2, 6256014.5]], "hauteur_bd_topo_m": 1.9, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 25999634, PK 1026, à 121 m", "polygone_l93": [[920679.1, 6256046.6], [920680.7, 6256042.7], [920677.5, 6256041.7], [920675.9, 6256045.2]], "hauteur_bd_topo_m": 3.7, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 25999571, PK 1028, à 80 m", "polygone_l93": [[920673.3, 6256008.6], [920681.7, 6256004.1], [920679.2, 6255999.1], [920671.0, 6256003.3]], "hauteur_bd_topo_m": 5.4, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 25999632, PK 1032, à 125 m", "polygone_l93": [[920717.6, 6256057.2], [920708.8, 6256050.6], [920709.0, 6256050.2], [920698.7, 6256043.0], [920696.7, 6256045.9], [920691.8, 6256042.5], [920687.7, 6256048.5], [920692.9, 6256051.9], [920692.1, 6256053.2], [920702.3, 6256060.3], [920705.6, 6256055.4], [920713.9, 6256062.0]], "hauteur_bd_topo_m": 5, "toit": "deux_pans", "pente_toit": 0.16, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 25999633, PK 1032, à 121 m", "polygone_l93": [[920710.1, 6256048.6], [920694.9, 6256038.0], [920691.8, 6256042.5], [920696.7, 6256045.9], [920698.7, 6256043.0], [920709.0, 6256050.2]], "hauteur_bd_topo_m": 4.6, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 25999631, PK 1037, à 142 m", "polygone_l93": [[920713.9, 6256062.0], [920715.1, 6256063.0], [920723.4, 6256058.0], [920719.5, 6256051.2], [920714.0, 6256054.5], [920717.6, 6256057.2]], "hauteur_bd_topo_m": 3.4, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838196, PK 5974, à 32 m", "polygone_l93": [[921111.7, 6253020.1], [921094.1, 6253008.9], [921081.2, 6253029.6], [921123.8, 6253057.7], [921134.2, 6253042.1], [921108.7, 6253025.2]], "hauteur_bd_topo_m": 5.8, "toit": "deux_pans", "pente_toit": 0.16, "materiau_murs": "enduit_maison", "materiau_toit": "tole_claire", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 89231356, PK 5998, à 29 m", "polygone_l93": [[921170.5, 6253087.4], [921144.7, 6253071.0], [921155.7, 6253054.0], [921181.4, 6253070.4]], "hauteur_bd_topo_m": 6.4, "toit": "deux_pans", "pente_toit": 0.16, "materiau_murs": "enduit_maison", "materiau_toit": "tole_claire", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838188, PK 6104, à 35 m", "polygone_l93": [[921195.1, 6253144.0], [921204.3, 6253146.8], [921204.9, 6253145.5], [921208.6, 6253146.8], [921210.1, 6253142.4], [921206.5, 6253141.2], [921207.8, 6253136.3], [921204.5, 6253134.9], [921203.3, 6253138.6], [921197.4, 6253136.7]], "hauteur_bd_topo_m": 7.2, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838186, PK 6112, à 42 m", "polygone_l93": [[921204.5, 6253134.9], [921207.8, 6253136.3], [921206.5, 6253141.2], [921210.1, 6253142.4], [921213.0, 6253133.7], [921205.6, 6253131.1]], "hauteur_bd_topo_m": 5.9, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838189, PK 6115, à 35 m", "polygone_l93": [[921212.7, 6253148.3], [921204.9, 6253145.5], [921204.3, 6253146.8], [921212.4, 6253149.4]], "hauteur_bd_topo_m": 4.9, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838185, PK 6119, à 57 m", "polygone_l93": [[921216.4, 6253125.7], [921210.2, 6253123.9], [921211.8, 6253120.2], [921228.5, 6253125.2], [921227.4, 6253127.6], [921226.1, 6253127.1], [921225.6, 6253128.2], [921220.7, 6253126.8], [921219.7, 6253129.4], [921215.5, 6253128.1]], "hauteur_bd_topo_m": 4.8, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838190, PK 6120, à 35 m", "polygone_l93": [[921214.1, 6253143.8], [921212.4, 6253149.4], [921213.8, 6253149.8], [921215.6, 6253144.3]], "hauteur_bd_topo_m": 8.7, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838187, PK 6121, à 34 m", "polygone_l93": [[921214.1, 6253143.8], [921215.6, 6253144.3], [921213.5, 6253150.8], [921217.8, 6253152.2], [921223.1, 6253137.3], [921213.0, 6253133.7], [921208.6, 6253146.8], [921212.7, 6253148.3]], "hauteur_bd_topo_m": 7.4, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838191, PK 6131, à 30 m", "polygone_l93": [[921217.8, 6253152.2], [921216.8, 6253155.7], [921225.9, 6253158.7], [921228.3, 6253155.5]], "hauteur_bd_topo_m": 8.1, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838192, PK 6131, à 33 m", "polygone_l93": [[921217.8, 6253152.2], [921228.3, 6253155.5], [921229.0, 6253153.5], [921224.5, 6253152.2], [921226.8, 6253144.9], [921229.4, 6253145.7], [921231.5, 6253140.2], [921223.1, 6253137.3]], "hauteur_bd_topo_m": 8.9, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838193, PK 6145, à 16 m", "polygone_l93": [[921228.3, 6253155.5], [921221.6, 6253164.5], [921241.5, 6253178.2], [921251.0, 6253164.8], [921246.8, 6253162.9], [921246.0, 6253164.6], [921235.6, 6253160.7], [921236.1, 6253159.1]], "hauteur_bd_topo_m": 5.9, "toit": "deux_pans", "pente_toit": 0.16, "materiau_murs": "enduit_maison", "materiau_toit": "tole_claire", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838195, PK 6148, à 30 m", "polygone_l93": [[921235.6, 6253160.7], [921246.0, 6253164.6], [921248.0, 6253160.1], [921237.2, 6253155.8]], "hauteur_bd_topo_m": 5.6, "toit": "deux_pans", "pente_toit": 0.16, "materiau_murs": "enduit_maison", "materiau_toit": "tole_claire", "materiau_collision": "beton"},
+  {"type": "batiment", "nom": "bâtiment 03838194, PK 6155, à 32 m", "polygone_l93": [[921252.9, 6253162.1], [921248.0, 6253160.1], [921246.8, 6253162.9], [921251.0, 6253164.8]], "hauteur_bd_topo_m": 3.7, "toit": "deux_pans", "pente_toit": 0.3, "materiau_murs": "enduit_maison", "materiau_toit": "tuile", "materiau_collision": "beton"}
+ ]
+}
