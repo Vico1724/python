@@ -1,0 +1,30 @@
+{
+ "plantes": 78946,
+ "arbres_photo": 1115,
+ "arbres_photo_retrouves_au_laser": 1014,
+ "arbres_photo_ajoutes": 80,
+ "exemples_pour_l_essence": 971,
+ "essence_juste_en_controle_croise": 0.83,
+ "par_essence": {
+  "chene_blanc": 25454,
+  "pin_alep": 16986,
+  "buisson_persistant": 15382,
+  "chene_vert": 14781,
+  "buisson_caduc": 2687,
+  "buisson_genevrier": 1674,
+  "buisson_genet": 1314,
+  "buisson_garrigue": 489,
+  "buisson_ronces": 136,
+  "olivier": 11,
+  "autre:cedre": 7,
+  "autre:amandier": 7,
+  "autre:poirier": 5,
+  "genevrier": 4,
+  "pin_sylvestre": 2,
+  "frene": 2,
+  "cypres": 2,
+  "erable": 2,
+  "figuier": 1
+ },
+ "a_moins_de_15_m_du_bord": 22868
+}

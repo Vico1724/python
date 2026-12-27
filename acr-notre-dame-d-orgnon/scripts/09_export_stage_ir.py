@@ -50,6 +50,7 @@ from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from acr_geo import OUT, ROOT, TO_L93, wgs  # noqa: E402
+import ponts  # noqa: E402
 import shapely  # noqa: E402
 from shapely.geometry import shape as geo_shape  # noqa: E402
 
@@ -255,6 +256,10 @@ def sol_physique(ch, ref, rapport):
     acc = d <= ACCOTEMENT
     out = {"TSD+": [(rp, rt)] + ann["TSD+"], "DBK+": [compact(tp, tt[acc])] + ann["DBK+"],
            "GRS+": [compact(tp, tt[~acc])]}
+    # NDO : sol continu sous les murs des ponts modélisés (scripts/ponts.py), où le terrain est ouvert
+    murs = ponts.sous_les_murs(ch)
+    out["DBK+"] += [(vers_ir(pos, ref), tri) for pos, tri in murs]
+    info["sol_sous_les_murs_de_pont"] = f"{len(murs)} bandes, {sum(len(q[1]) for q in murs)} triangles"
     return {c: concat(v) for c, v in out.items()}
 
 

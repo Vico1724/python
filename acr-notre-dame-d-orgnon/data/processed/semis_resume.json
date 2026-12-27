@@ -16,20 +16,20 @@
   "vegetation_basse_0.4_2m_ha": 6.0
  },
  "arbres": {
-  "nombre": 43472,
+  "nombre": 43471,
   "rejets": {
    "apex_passe_1": 27370,
-   "apex_passes_2_3_couvert_restant": 25914,
+   "apex_passes_2_3_couvert_restant": 25913,
    "houppier_trop_petit_1m2_ou_3m2_en_passes_2_3": 8579,
    "mineral_ndvi_moyen_inf_-0.05_et_moins_de_15pct_pixels_verts": 1233,
    "apex_au_dessus_de_la_chaussee_tronc_reporte_au_bord": 59
   },
   "par_passe": {
    "apex (passe 1)": 26193,
-   "couvert restant (passes 2-3)": 17279
+   "couvert restant (passes 2-3)": 17278
   },
-  "a_moins_de_40m": 11284,
-  "a_moins_de_15m": 3462,
+  "a_moins_de_40m": 11283,
+  "a_moins_de_15m": 3461,
   "densite_moyenne_par_ha": 272,
   "hauteur_m": {
    "mediane": 6.8,
@@ -39,7 +39,7 @@
    "histogramme": {
     "2-4": 6633,
     "4-6": 10681,
-    "6-8": 9934,
+    "6-8": 9933,
     "8-10": 5948,
     "10-12": 3231,
     "12-14": 2071,
@@ -58,18 +58,18 @@
   },
   "par_essence": {
    "pin d'Alep": {
-    "nombre": 21760,
+    "nombre": 21759,
     "pct": 50.1,
     "hauteur_mediane_m": 8.2
    },
    "chêne vert": {
-    "nombre": 16754,
+    "nombre": 16741,
     "pct": 38.5,
     "hauteur_mediane_m": 5.7
    },
    "chêne pubescent": {
-    "nombre": 4757,
-    "pct": 10.9,
+    "nombre": 4769,
+    "pct": 11.0,
     "hauteur_mediane_m": 5.8
    },
    "cyprès": {
@@ -83,28 +83,28 @@
     "hauteur_mediane_m": 7.9
    },
    "olivier": {
-    "nombre": 31,
+    "nombre": 32,
     "pct": 0.1,
-    "hauteur_mediane_m": 3.8
+    "hauteur_mediane_m": 3.7
    }
   },
   "par_famille_jeu": {
-   "Foliage/Trees/AleppoPine": 21760,
-   "Foliage/Trees/Smoketree": 9175,
-   "Foliage/Trees/BlackmapleMonteCarlo": 7579,
-   "Foliage/Trees/Blackmaple": 4757,
+   "Foliage/Trees/AleppoPine": 21759,
+   "Foliage/Trees/Smoketree": 9159,
+   "Foliage/Trees/BlackmapleMonteCarlo": 7582,
+   "Foliage/Trees/Blackmaple": 4769,
    "Foliage/Trees/Cypress": 137,
    "Foliage/Trees/BlackpineMonteCarlo": 33,
-   "Foliage/Trees/Olivetree": 31
+   "Foliage/Trees/Olivetree": 32
   }
  },
  "arbustes": {
-  "nombre": 24794,
+  "nombre": 24787,
   "par_famille_jeu": {
-   "Foliage/Trees/Boxthorn": 19329,
-   "Foliage/GroundCover/BroomCreeper": 5465
+   "Foliage/Trees/Boxthorn": 19286,
+   "Foliage/GroundCover/BroomCreeper": 5501
   },
-  "densite_par_ha_de_vegetation_basse": 4151
+  "densite_par_ha_de_vegetation_basse": 4150
  },
  "par_type_de_formation": {
   "Forêt fermée de pin d'Alep pur": {
@@ -148,7 +148,7 @@
   },
   "Forêt fermée à mélange de conifères prépondérants et feuillus": {
    "surface_ha": 53.8,
-   "arbres": 17131,
+   "arbres": 17130,
    "arbres_par_ha": 318,
    "couvert_sup_2m_pct": 86.4,
    "part_couvert_dans_houppiers_pct": 87.5,
@@ -192,9 +192,9 @@
    "part_couvert_dans_houppiers_pct": 78.2,
    "hauteur_mediane_m": 6.6,
    "essences_tirees_pct": {
-    "chêne vert": 47,
+    "chêne vert": 46,
     "pin d'Alep": 39,
-    "chêne pubescent": 14
+    "chêne pubescent": 15
    }
   },
   "Lande": {
@@ -231,9 +231,9 @@
    "part_couvert_dans_houppiers_pct": 73.6,
    "hauteur_mediane_m": 4.3,
    "essences_tirees_pct": {
-    "olivier": 31,
+    "olivier": 32,
     "pin d'Alep": 28,
-    "chêne vert": 22,
+    "chêne vert": 21,
     "cyprès": 19
    }
   },
@@ -512,8 +512,8 @@
   },
   {
    "titre": "Lande / garrigue",
-   "x_l93": 921765.8,
-   "y_l93": 6254577.8
+   "x_l93": 921764.8,
+   "y_l93": 6254578.2
   },
   {
    "titre": "Bord de route en virage (épingle, PK 831)",
@@ -533,7 +533,7 @@
  ],
  "apercu_3d": {
   "fichier": "modele/apercu/arbres.glb",
-  "arbres": 11284,
+  "arbres": 11283,
   "rayon_m": 40.0,
   "taille_mo": 6.23
  }

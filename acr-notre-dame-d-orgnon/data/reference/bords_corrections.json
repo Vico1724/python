@@ -1,0 +1,1086 @@
+{
+ "source": "Photos 360° Panoramax (Région Sud, Etalab 2.0), bords relus un par un aux endroits douteux le 27/12/2026 (docs/releve/consigne_controle_bords.md)",
+ "lecture": "Vrai bord visible de l'enrobé. pk_m et ecart_lu_m sont donnés sur l'axe du 27/12/2026 à 04 h UTC, seulement pour mémoire : la position qui compte est en Lambert-93. ecart_avant_m : ancien bord (20 cm de recouvrement compris).",
+ "corrections": [
+  {
+   "cote": "gauche",
+   "pk_debut_m": 110.0,
+   "pk_fin_m": 130.0,
+   "cause": "ligne dans le parapet du pont, au-delà de l'enrobé (vu aussi en vue arrière)",
+   "conf": 0.6,
+   "photos_pk": [
+    111
+   ],
+   "points": [
+    {
+     "pk_m": 110.0,
+     "ecart_lu_m": -2.0,
+     "ecart_avant_m": -1.97,
+     "x_l93": 919944.27,
+     "y_l93": 6256116.11
+    },
+    {
+     "pk_m": 115.0,
+     "ecart_lu_m": -1.7,
+     "ecart_avant_m": -2.29,
+     "x_l93": 919947.18,
+     "y_l93": 6256112.67
+    },
+    {
+     "pk_m": 120.0,
+     "ecart_lu_m": -1.75,
+     "ecart_avant_m": -2.07,
+     "x_l93": 919951.11,
+     "y_l93": 6256110.24
+    },
+    {
+     "pk_m": 125.0,
+     "ecart_lu_m": -1.9,
+     "ecart_avant_m": -2.32,
+     "x_l93": 919955.52,
+     "y_l93": 6256108.83
+    },
+    {
+     "pk_m": 130.0,
+     "ecart_lu_m": -2.0,
+     "ecart_avant_m": -2.32,
+     "x_l93": 919960.31,
+     "y_l93": 6256107.99
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 140.0,
+   "pk_fin_m": 150.0,
+   "cause": "gravier clair compté comme enrobé",
+   "conf": 0.45,
+   "photos_pk": [
+    141
+   ],
+   "points": [
+    {
+     "pk_m": 140.0,
+     "ecart_lu_m": -1.9,
+     "ecart_avant_m": -1.86,
+     "x_l93": 919970.08,
+     "y_l93": 6256106.15
+    },
+    {
+     "pk_m": 145.0,
+     "ecart_lu_m": -1.55,
+     "ecart_avant_m": -1.99,
+     "x_l93": 919975.0,
+     "y_l93": 6256104.99
+    },
+    {
+     "pk_m": 150.0,
+     "ecart_lu_m": -1.9,
+     "ecart_avant_m": -1.78,
+     "x_l93": 919980.03,
+     "y_l93": 6256104.19
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 650.0,
+   "pk_fin_m": 670.0,
+   "cause": "gravier compté comme enrobé",
+   "conf": 0.55,
+   "photos_pk": [
+    654
+   ],
+   "points": [
+    {
+     "pk_m": 650.0,
+     "ecart_lu_m": -2.25,
+     "ecart_avant_m": -2.42,
+     "x_l93": 920395.48,
+     "y_l93": 6255859.81
+    },
+    {
+     "pk_m": 655.0,
+     "ecart_lu_m": -2.1,
+     "ecart_avant_m": -2.35,
+     "x_l93": 920400.12,
+     "y_l93": 6255861.05
+    },
+    {
+     "pk_m": 660.0,
+     "ecart_lu_m": -2.15,
+     "ecart_avant_m": -2.67,
+     "x_l93": 920404.73,
+     "y_l93": 6255862.9
+    },
+    {
+     "pk_m": 665.0,
+     "ecart_lu_m": -2.2,
+     "ecart_avant_m": -2.42,
+     "x_l93": 920409.56,
+     "y_l93": 6255864.63
+    },
+    {
+     "pk_m": 670.0,
+     "ecart_lu_m": -2.25,
+     "ecart_avant_m": -2.18,
+     "x_l93": 920414.72,
+     "y_l93": 6255865.85
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 715.0,
+   "pk_fin_m": 755.0,
+   "cause": "bord d'enrobé déchiqueté, gravier compté comme enrobé",
+   "conf": 0.75,
+   "photos_pk": [
+    719,
+    735
+   ],
+   "points": [
+    {
+     "pk_m": 715.0,
+     "ecart_lu_m": -2.0,
+     "ecart_avant_m": -2.2,
+     "x_l93": 920459.85,
+     "y_l93": 6255860.53
+    },
+    {
+     "pk_m": 720.0,
+     "ecart_lu_m": -1.8,
+     "ecart_avant_m": -2.22,
+     "x_l93": 920464.77,
+     "y_l93": 6255859.57
+    },
+    {
+     "pk_m": 725.0,
+     "ecart_lu_m": -1.6,
+     "ecart_avant_m": -2.28,
+     "x_l93": 920469.76,
+     "y_l93": 6255858.42
+    },
+    {
+     "pk_m": 730.0,
+     "ecart_lu_m": -1.2,
+     "ecart_avant_m": -2.29,
+     "x_l93": 920474.56,
+     "y_l93": 6255856.84
+    },
+    {
+     "pk_m": 735.0,
+     "ecart_lu_m": -1.6,
+     "ecart_avant_m": -2.21,
+     "x_l93": 920479.56,
+     "y_l93": 6255855.75
+    },
+    {
+     "pk_m": 740.0,
+     "ecart_lu_m": -1.4,
+     "ecart_avant_m": -1.96,
+     "x_l93": 920484.26,
+     "y_l93": 6255853.75
+    },
+    {
+     "pk_m": 745.0,
+     "ecart_lu_m": -1.5,
+     "ecart_avant_m": -2.09,
+     "x_l93": 920488.93,
+     "y_l93": 6255851.48
+    },
+    {
+     "pk_m": 750.0,
+     "ecart_lu_m": -2.1,
+     "ecart_avant_m": -2.17,
+     "x_l93": 920493.5,
+     "y_l93": 6255848.84
+    },
+    {
+     "pk_m": 755.0,
+     "ecart_lu_m": -2.2,
+     "ecart_avant_m": -2.05,
+     "x_l93": 920497.35,
+     "y_l93": 6255845.3
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 765.0,
+   "pk_fin_m": 790.0,
+   "cause": "terre et pierres de l'accotement comptées comme enrobé",
+   "conf": 0.55,
+   "photos_pk": [
+    765
+   ],
+   "points": [
+    {
+     "pk_m": 765.0,
+     "ecart_lu_m": -2.1,
+     "ecart_avant_m": -2.17,
+     "x_l93": 920503.95,
+     "y_l93": 6255837.62
+    },
+    {
+     "pk_m": 770.0,
+     "ecart_lu_m": -1.9,
+     "ecart_avant_m": -2.43,
+     "x_l93": 920507.04,
+     "y_l93": 6255833.76
+    },
+    {
+     "pk_m": 775.0,
+     "ecart_lu_m": -2.0,
+     "ecart_avant_m": -2.48,
+     "x_l93": 920510.39,
+     "y_l93": 6255830.11
+    },
+    {
+     "pk_m": 780.0,
+     "ecart_lu_m": -2.1,
+     "ecart_avant_m": -2.35,
+     "x_l93": 920513.95,
+     "y_l93": 6255826.54
+    },
+    {
+     "pk_m": 785.0,
+     "ecart_lu_m": -2.1,
+     "ecart_avant_m": -2.16,
+     "x_l93": 920517.15,
+     "y_l93": 6255822.68
+    },
+    {
+     "pk_m": 790.0,
+     "ecart_lu_m": -2.2,
+     "ecart_avant_m": -1.97,
+     "x_l93": 920520.52,
+     "y_l93": 6255819.09
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 810.0,
+   "pk_fin_m": 845.0,
+   "cause": "gravier à la corde compté comme enrobé",
+   "conf": 0.75,
+   "photos_pk": [
+    812,
+    823,
+    833
+   ],
+   "points": [
+    {
+     "pk_m": 810.0,
+     "ecart_lu_m": -2.2,
+     "ecart_avant_m": -2.21,
+     "x_l93": 920531.32,
+     "y_l93": 6255801.51
+    },
+    {
+     "pk_m": 815.0,
+     "ecart_lu_m": -2.2,
+     "ecart_avant_m": -2.55,
+     "x_l93": 920532.94,
+     "y_l93": 6255797.07
+    },
+    {
+     "pk_m": 820.0,
+     "ecart_lu_m": -2.15,
+     "ecart_avant_m": -2.82,
+     "x_l93": 920535.4,
+     "y_l93": 6255793.72
+    },
+    {
+     "pk_m": 825.0,
+     "ecart_lu_m": -3.25,
+     "ecart_avant_m": -2.9,
+     "x_l93": 920538.18,
+     "y_l93": 6255793.9
+    },
+    {
+     "pk_m": 830.0,
+     "ecart_lu_m": -2.35,
+     "ecart_avant_m": -2.72,
+     "x_l93": 920540.75,
+     "y_l93": 6255794.54
+    },
+    {
+     "pk_m": 835.0,
+     "ecart_lu_m": -2.06,
+     "ecart_avant_m": -2.45,
+     "x_l93": 920543.03,
+     "y_l93": 6255798.26
+    },
+    {
+     "pk_m": 840.0,
+     "ecart_lu_m": -2.07,
+     "ecart_avant_m": -2.24,
+     "x_l93": 920544.33,
+     "y_l93": 6255802.91
+    },
+    {
+     "pk_m": 845.0,
+     "ecart_lu_m": -2.05,
+     "ecart_avant_m": -2.13,
+     "x_l93": 920545.6,
+     "y_l93": 6255807.67
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 1345.0,
+   "pk_fin_m": 1365.0,
+   "cause": "aire de gravier en partie comptée comme enrobé",
+   "conf": 0.5,
+   "photos_pk": [
+    1344
+   ],
+   "points": [
+    {
+     "pk_m": 1345.0,
+     "ecart_lu_m": -2.4,
+     "ecart_avant_m": -2.71,
+     "x_l93": 920922.28,
+     "y_l93": 6255789.8
+    },
+    {
+     "pk_m": 1350.0,
+     "ecart_lu_m": -2.3,
+     "ecart_avant_m": -2.57,
+     "x_l93": 920927.22,
+     "y_l93": 6255789.22
+    },
+    {
+     "pk_m": 1355.0,
+     "ecart_lu_m": -2.5,
+     "ecart_avant_m": -3.03,
+     "x_l93": 920932.3,
+     "y_l93": 6255789.25
+    },
+    {
+     "pk_m": 1360.0,
+     "ecart_lu_m": -2.4,
+     "ecart_avant_m": -2.92,
+     "x_l93": 920937.47,
+     "y_l93": 6255788.33
+    },
+    {
+     "pk_m": 1365.0,
+     "ecart_lu_m": -2.5,
+     "ecart_avant_m": -2.63,
+     "x_l93": 920942.54,
+     "y_l93": 6255786.85
+    }
+   ]
+  },
+  {
+   "cote": "droite",
+   "pk_debut_m": 2130.0,
+   "pk_fin_m": 2150.0,
+   "cause": "accotement de terre et feuilles compté comme enrobé",
+   "conf": 0.75,
+   "photos_pk": [
+    2129
+   ],
+   "points": [
+    {
+     "pk_m": 2130.0,
+     "ecart_lu_m": 2.2,
+     "ecart_avant_m": 2.31,
+     "x_l93": 921493.33,
+     "y_l93": 6255434.48
+    },
+    {
+     "pk_m": 2135.0,
+     "ecart_lu_m": 1.9,
+     "ecart_avant_m": 2.44,
+     "x_l93": 921493.59,
+     "y_l93": 6255430.0
+    },
+    {
+     "pk_m": 2140.0,
+     "ecart_lu_m": 1.7,
+     "ecart_avant_m": 2.79,
+     "x_l93": 921492.89,
+     "y_l93": 6255425.16
+    },
+    {
+     "pk_m": 2145.0,
+     "ecart_lu_m": 1.9,
+     "ecart_avant_m": 2.22,
+     "x_l93": 921491.94,
+     "y_l93": 6255420.37
+    },
+    {
+     "pk_m": 2150.0,
+     "ecart_lu_m": 2.2,
+     "ecart_avant_m": 2.23,
+     "x_l93": 921490.32,
+     "y_l93": 6255415.95
+    }
+   ]
+  },
+  {
+   "cote": "droite",
+   "pk_debut_m": 2992.0,
+   "pk_fin_m": 3015.0,
+   "cause": "bande de béton claire (caniveau/accotement) comptée comme enrobé ; à garder si le béton est considéré roulant",
+   "conf": 0.45,
+   "photos_pk": [
+    2982,
+    2992
+   ],
+   "points": [
+    {
+     "pk_m": 2992.0,
+     "ecart_lu_m": 2.0,
+     "ecart_avant_m": 2.34,
+     "x_l93": 921786.63,
+     "y_l93": 6254861.83
+    },
+    {
+     "pk_m": 2995.0,
+     "ecart_lu_m": 1.7,
+     "ecart_avant_m": 2.32,
+     "x_l93": 921787.4,
+     "y_l93": 6254858.97
+    },
+    {
+     "pk_m": 3000.0,
+     "ecart_lu_m": 1.7,
+     "ecart_avant_m": 2.29,
+     "x_l93": 921788.04,
+     "y_l93": 6254854.06
+    },
+    {
+     "pk_m": 3005.0,
+     "ecart_lu_m": 1.7,
+     "ecart_avant_m": 2.25,
+     "x_l93": 921788.64,
+     "y_l93": 6254849.07
+    },
+    {
+     "pk_m": 3010.0,
+     "ecart_lu_m": 1.8,
+     "ecart_avant_m": 2.2,
+     "x_l93": 921789.36,
+     "y_l93": 6254844.04
+    },
+    {
+     "pk_m": 3015.0,
+     "ecart_lu_m": 2.0,
+     "ecart_avant_m": 2.17,
+     "x_l93": 921790.33,
+     "y_l93": 6254838.93
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 3085.0,
+   "pk_fin_m": 3110.0,
+   "cause": "gravier du parking compté comme enrobé",
+   "conf": 0.6,
+   "photos_pk": [
+    3078,
+    3094
+   ],
+   "points": [
+    {
+     "pk_m": 3085.0,
+     "ecart_lu_m": -2.1,
+     "ecart_avant_m": -2.02,
+     "x_l93": 921830.79,
+     "y_l93": 6254781.06
+    },
+    {
+     "pk_m": 3090.0,
+     "ecart_lu_m": -2.1,
+     "ecart_avant_m": -2.46,
+     "x_l93": 921832.53,
+     "y_l93": 6254776.07
+    },
+    {
+     "pk_m": 3095.0,
+     "ecart_lu_m": -2.0,
+     "ecart_avant_m": -2.66,
+     "x_l93": 921833.48,
+     "y_l93": 6254770.91
+    },
+    {
+     "pk_m": 3100.0,
+     "ecart_lu_m": -1.9,
+     "ecart_avant_m": -2.42,
+     "x_l93": 921833.87,
+     "y_l93": 6254765.79
+    },
+    {
+     "pk_m": 3105.0,
+     "ecart_lu_m": -1.9,
+     "ecart_avant_m": -2.57,
+     "x_l93": 921834.33,
+     "y_l93": 6254760.79
+    },
+    {
+     "pk_m": 3110.0,
+     "ecart_lu_m": -2.0,
+     "ecart_avant_m": -2.83,
+     "x_l93": 921834.6,
+     "y_l93": 6254755.73
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 3150.0,
+   "pk_fin_m": 3165.0,
+   "cause": "bande de terre et végétation au-delà du bord d'enrobé",
+   "conf": 0.45,
+   "photos_pk": [
+    3153
+   ],
+   "points": [
+    {
+     "pk_m": 3150.0,
+     "ecart_lu_m": -1.9,
+     "ecart_avant_m": -2.32,
+     "x_l93": 921821.33,
+     "y_l93": 6254719.51
+    },
+    {
+     "pk_m": 3155.0,
+     "ecart_lu_m": -1.9,
+     "ecart_avant_m": -2.32,
+     "x_l93": 921816.87,
+     "y_l93": 6254717.39
+    },
+    {
+     "pk_m": 3160.0,
+     "ecart_lu_m": -1.9,
+     "ecart_avant_m": -2.39,
+     "x_l93": 921812.75,
+     "y_l93": 6254715.0
+    },
+    {
+     "pk_m": 3165.0,
+     "ecart_lu_m": -2.1,
+     "ecart_avant_m": -2.43,
+     "x_l93": 921809.35,
+     "y_l93": 6254711.99
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 3185.0,
+   "pk_fin_m": 3215.0,
+   "cause": "accotement de gravier compté comme enrobé",
+   "conf": 0.75,
+   "photos_pk": [
+    3184,
+    3194
+   ],
+   "points": [
+    {
+     "pk_m": 3185.0,
+     "ecart_lu_m": -2.2,
+     "ecart_avant_m": -2.24,
+     "x_l93": 921803.69,
+     "y_l93": 6254694.83
+    },
+    {
+     "pk_m": 3190.0,
+     "ecart_lu_m": -2.0,
+     "ecart_avant_m": -2.22,
+     "x_l93": 921803.54,
+     "y_l93": 6254689.89
+    },
+    {
+     "pk_m": 3195.0,
+     "ecart_lu_m": -1.85,
+     "ecart_avant_m": -2.43,
+     "x_l93": 921803.18,
+     "y_l93": 6254684.79
+    },
+    {
+     "pk_m": 3200.0,
+     "ecart_lu_m": -1.7,
+     "ecart_avant_m": -3.03,
+     "x_l93": 921802.39,
+     "y_l93": 6254679.58
+    },
+    {
+     "pk_m": 3205.0,
+     "ecart_lu_m": -1.8,
+     "ecart_avant_m": -2.7,
+     "x_l93": 921800.74,
+     "y_l93": 6254674.57
+    },
+    {
+     "pk_m": 3210.0,
+     "ecart_lu_m": -1.9,
+     "ecart_avant_m": -2.27,
+     "x_l93": 921798.5,
+     "y_l93": 6254670.01
+    },
+    {
+     "pk_m": 3215.0,
+     "ecart_lu_m": -2.0,
+     "ecart_avant_m": -2.22,
+     "x_l93": 921796.69,
+     "y_l93": 6254665.59
+    }
+   ]
+  },
+  {
+   "cote": "droite",
+   "pk_debut_m": 3315.0,
+   "pk_fin_m": 3345.0,
+   "cause": "aire de gravier comptée comme enrobé",
+   "conf": 0.8,
+   "photos_pk": [
+    3316,
+    3326
+   ],
+   "points": [
+    {
+     "pk_m": 3315.0,
+     "ecart_lu_m": 2.4,
+     "ecart_avant_m": 2.63,
+     "x_l93": 921811.13,
+     "y_l93": 6254571.3
+    },
+    {
+     "pk_m": 3320.0,
+     "ecart_lu_m": 1.7,
+     "ecart_avant_m": 2.63,
+     "x_l93": 921809.41,
+     "y_l93": 6254567.04
+    },
+    {
+     "pk_m": 3325.0,
+     "ecart_lu_m": 1.65,
+     "ecart_avant_m": 2.97,
+     "x_l93": 921806.34,
+     "y_l93": 6254563.22
+    },
+    {
+     "pk_m": 3330.0,
+     "ecart_lu_m": 1.65,
+     "ecart_avant_m": 2.9,
+     "x_l93": 921803.19,
+     "y_l93": 6254559.33
+    },
+    {
+     "pk_m": 3335.0,
+     "ecart_lu_m": 1.95,
+     "ecart_avant_m": 2.37,
+     "x_l93": 921799.9,
+     "y_l93": 6254555.6
+    },
+    {
+     "pk_m": 3340.0,
+     "ecart_lu_m": 2.1,
+     "ecart_avant_m": 2.15,
+     "x_l93": 921796.62,
+     "y_l93": 6254551.91
+    },
+    {
+     "pk_m": 3345.0,
+     "ecart_lu_m": 2.2,
+     "ecart_avant_m": 2.09,
+     "x_l93": 921793.35,
+     "y_l93": 6254548.07
+    }
+   ]
+  },
+  {
+   "cote": "droite",
+   "pk_debut_m": 3365.0,
+   "pk_fin_m": 3380.0,
+   "cause": "aire de gravier comptée comme enrobé",
+   "conf": 0.5,
+   "photos_pk": [
+    3361
+   ],
+   "points": [
+    {
+     "pk_m": 3365.0,
+     "ecart_lu_m": 2.0,
+     "ecart_avant_m": 2.08,
+     "x_l93": 921782.61,
+     "y_l93": 6254530.66
+    },
+    {
+     "pk_m": 3370.0,
+     "ecart_lu_m": 1.8,
+     "ecart_avant_m": 2.39,
+     "x_l93": 921780.77,
+     "y_l93": 6254525.89
+    },
+    {
+     "pk_m": 3375.0,
+     "ecart_lu_m": 1.85,
+     "ecart_avant_m": 2.56,
+     "x_l93": 921779.1,
+     "y_l93": 6254520.94
+    },
+    {
+     "pk_m": 3380.0,
+     "ecart_lu_m": 2.5,
+     "ecart_avant_m": 2.29,
+     "x_l93": 921777.68,
+     "y_l93": 6254515.81
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 3395.0,
+   "pk_fin_m": 3410.0,
+   "cause": "accotement de gravier compté comme enrobé",
+   "conf": 0.45,
+   "photos_pk": [
+    3396
+   ],
+   "points": [
+    {
+     "pk_m": 3395.0,
+     "ecart_lu_m": -1.7,
+     "ecart_avant_m": -1.91,
+     "x_l93": 921782.53,
+     "y_l93": 6254501.0
+    },
+    {
+     "pk_m": 3400.0,
+     "ecart_lu_m": -1.45,
+     "ecart_avant_m": -1.83,
+     "x_l93": 921783.48,
+     "y_l93": 6254496.22
+    },
+    {
+     "pk_m": 3405.0,
+     "ecart_lu_m": -1.5,
+     "ecart_avant_m": -1.81,
+     "x_l93": 921785.01,
+     "y_l93": 6254491.53
+    },
+    {
+     "pk_m": 3410.0,
+     "ecart_lu_m": -1.7,
+     "ecart_avant_m": -1.84,
+     "x_l93": 921786.89,
+     "y_l93": 6254486.97
+    }
+   ]
+  },
+  {
+   "cote": "droite",
+   "pk_debut_m": 4225.0,
+   "pk_fin_m": 4265.0,
+   "cause": "accotement sableux/gravier compté comme enrobé",
+   "conf": 0.75,
+   "photos_pk": [
+    4224,
+    4234,
+    4245,
+    4255
+   ],
+   "points": [
+    {
+     "pk_m": 4225.0,
+     "ecart_lu_m": 2.1,
+     "ecart_avant_m": 2.34,
+     "x_l93": 921328.69,
+     "y_l93": 6253891.75
+    },
+    {
+     "pk_m": 4230.0,
+     "ecart_lu_m": 1.75,
+     "ecart_avant_m": 2.7,
+     "x_l93": 921326.74,
+     "y_l93": 6253887.09
+    },
+    {
+     "pk_m": 4235.0,
+     "ecart_lu_m": 1.85,
+     "ecart_avant_m": 3.01,
+     "x_l93": 921324.47,
+     "y_l93": 6253882.52
+    },
+    {
+     "pk_m": 4240.0,
+     "ecart_lu_m": 1.95,
+     "ecart_avant_m": 2.95,
+     "x_l93": 921322.4,
+     "y_l93": 6253877.88
+    },
+    {
+     "pk_m": 4245.0,
+     "ecart_lu_m": 2.0,
+     "ecart_avant_m": 2.99,
+     "x_l93": 921320.55,
+     "y_l93": 6253873.3
+    },
+    {
+     "pk_m": 4250.0,
+     "ecart_lu_m": 2.25,
+     "ecart_avant_m": 2.84,
+     "x_l93": 921318.49,
+     "y_l93": 6253868.74
+    },
+    {
+     "pk_m": 4255.0,
+     "ecart_lu_m": 2.25,
+     "ecart_avant_m": 2.65,
+     "x_l93": 921316.64,
+     "y_l93": 6253864.15
+    },
+    {
+     "pk_m": 4260.0,
+     "ecart_lu_m": 2.1,
+     "ecart_avant_m": 2.59,
+     "x_l93": 921314.87,
+     "y_l93": 6253859.51
+    },
+    {
+     "pk_m": 4265.0,
+     "ecart_lu_m": 2.45,
+     "ecart_avant_m": 2.67,
+     "x_l93": 921312.59,
+     "y_l93": 6253855.03
+    }
+   ]
+  },
+  {
+   "cote": "droite",
+   "pk_debut_m": 4400.0,
+   "pk_fin_m": 4420.0,
+   "cause": "bord de l'aire de gravier compté comme enrobé",
+   "conf": 0.55,
+   "photos_pk": [
+    4402
+   ],
+   "points": [
+    {
+     "pk_m": 4400.0,
+     "ecart_lu_m": 2.4,
+     "ecart_avant_m": 2.58,
+     "x_l93": 921231.69,
+     "y_l93": 6253753.59
+    },
+    {
+     "pk_m": 4405.0,
+     "ecart_lu_m": 2.2,
+     "ecart_avant_m": 2.62,
+     "x_l93": 921227.21,
+     "y_l93": 6253751.35
+    },
+    {
+     "pk_m": 4410.0,
+     "ecart_lu_m": 2.15,
+     "ecart_avant_m": 2.58,
+     "x_l93": 921222.65,
+     "y_l93": 6253749.11
+    },
+    {
+     "pk_m": 4415.0,
+     "ecart_lu_m": 2.1,
+     "ecart_avant_m": 2.46,
+     "x_l93": 921218.18,
+     "y_l93": 6253746.82
+    },
+    {
+     "pk_m": 4420.0,
+     "ecart_lu_m": 2.4,
+     "ecart_avant_m": 2.37,
+     "x_l93": 921213.62,
+     "y_l93": 6253744.84
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 4965.0,
+   "pk_fin_m": 4995.0,
+   "cause": "bande de terre/aiguilles ou gravier compté comme enrobé",
+   "conf": 0.7,
+   "photos_pk": [
+    4958,
+    4968,
+    4983
+   ],
+   "points": [
+    {
+     "pk_m": 4965.0,
+     "ecart_lu_m": -1.8,
+     "ecart_avant_m": -2.33,
+     "x_l93": 921051.62,
+     "y_l93": 6253552.79
+    },
+    {
+     "pk_m": 4970.0,
+     "ecart_lu_m": -1.75,
+     "ecart_avant_m": -2.32,
+     "x_l93": 921056.39,
+     "y_l93": 6253552.04
+    },
+    {
+     "pk_m": 4975.0,
+     "ecart_lu_m": -1.95,
+     "ecart_avant_m": -2.3,
+     "x_l93": 921061.17,
+     "y_l93": 6253551.93
+    },
+    {
+     "pk_m": 4980.0,
+     "ecart_lu_m": -1.85,
+     "ecart_avant_m": -2.29,
+     "x_l93": 921065.89,
+     "y_l93": 6253552.24
+    },
+    {
+     "pk_m": 4985.0,
+     "ecart_lu_m": -1.75,
+     "ecart_avant_m": -2.28,
+     "x_l93": 921070.66,
+     "y_l93": 6253553.14
+    },
+    {
+     "pk_m": 4990.0,
+     "ecart_lu_m": -1.85,
+     "ecart_avant_m": -2.27,
+     "x_l93": 921075.41,
+     "y_l93": 6253554.44
+    },
+    {
+     "pk_m": 4995.0,
+     "ecart_lu_m": -2.0,
+     "ecart_avant_m": -2.21,
+     "x_l93": 921080.03,
+     "y_l93": 6253556.01
+    }
+   ]
+  },
+  {
+   "cote": "gauche",
+   "pk_debut_m": 5025.0,
+   "pk_fin_m": 5060.0,
+   "cause": "aire de gravier comptée comme enrobé",
+   "conf": 0.85,
+   "photos_pk": [
+    5014,
+    5024,
+    5040
+   ],
+   "points": [
+    {
+     "pk_m": 5025.0,
+     "ecart_lu_m": -2.45,
+     "ecart_avant_m": -3.11,
+     "x_l93": 921110.71,
+     "y_l93": 6253554.95
+    },
+    {
+     "pk_m": 5030.0,
+     "ecart_lu_m": -2.6,
+     "ecart_avant_m": -3.19,
+     "x_l93": 921114.45,
+     "y_l93": 6253551.02
+    },
+    {
+     "pk_m": 5035.0,
+     "ecart_lu_m": -2.6,
+     "ecart_avant_m": -3.59,
+     "x_l93": 921117.32,
+     "y_l93": 6253546.14
+    },
+    {
+     "pk_m": 5040.0,
+     "ecart_lu_m": -1.75,
+     "ecart_avant_m": -3.79,
+     "x_l93": 921118.15,
+     "y_l93": 6253540.59
+    },
+    {
+     "pk_m": 5045.0,
+     "ecart_lu_m": -1.5,
+     "ecart_avant_m": -3.03,
+     "x_l93": 921117.86,
+     "y_l93": 6253535.34
+    },
+    {
+     "pk_m": 5050.0,
+     "ecart_lu_m": -1.6,
+     "ecart_avant_m": -2.36,
+     "x_l93": 921117.94,
+     "y_l93": 6253530.42
+    },
+    {
+     "pk_m": 5055.0,
+     "ecart_lu_m": -1.7,
+     "ecart_avant_m": -2.17,
+     "x_l93": 921118.29,
+     "y_l93": 6253525.53
+    },
+    {
+     "pk_m": 5060.0,
+     "ecart_lu_m": -1.85,
+     "ecart_avant_m": -2.25,
+     "x_l93": 921118.82,
+     "y_l93": 6253520.57
+    }
+   ]
+  },
+  {
+   "cote": "droite",
+   "pk_debut_m": 5025.0,
+   "pk_fin_m": 5035.0,
+   "cause": "cailloux et accotement comptés comme enrobé",
+   "conf": 0.7,
+   "photos_pk": [
+    5024
+   ],
+   "points": [
+    {
+     "pk_m": 5025.0,
+     "ecart_lu_m": 3.1,
+     "ecart_avant_m": 3.13,
+     "x_l93": 921107.02,
+     "y_l93": 6253550.8
+    },
+    {
+     "pk_m": 5028.0,
+     "ecart_lu_m": 3.1,
+     "ecart_avant_m": 3.35,
+     "x_l93": 921108.85,
+     "y_l93": 6253549.0
+    },
+    {
+     "pk_m": 5030.0,
+     "ecart_lu_m": 3.05,
+     "ecart_avant_m": 3.48,
+     "x_l93": 921109.94,
+     "y_l93": 6253547.62
+    },
+    {
+     "pk_m": 5033.0,
+     "ecart_lu_m": 3.2,
+     "ecart_avant_m": 3.6,
+     "x_l93": 921111.22,
+     "y_l93": 6253545.27
+    },
+    {
+     "pk_m": 5035.0,
+     "ecart_lu_m": 3.4,
+     "ecart_avant_m": 3.64,
+     "x_l93": 921111.86,
+     "y_l93": 6253543.66
+    }
+   ]
+  }
+ ]
+}

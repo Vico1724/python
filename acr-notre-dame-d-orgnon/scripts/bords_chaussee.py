@@ -261,10 +261,24 @@ def parapets():
     return out
 
 
+def corriger(s, V):
+    """Bords relus un par un sur les photos (data/reference/bords_corrections.json) : là où du gravier ou de la terre avait été
+    pris pour de l'enrobé. Points en Lambert-93, reliés par une courbe, fondus sur 2 m à chaque bout."""
+    from scipy.interpolate import PchipInterpolator
+    f = REF / "bords_corrections.json"; n = 0
+    if not f.exists():
+        return V, 0
+    for z in json.loads(f.read_text(encoding="utf-8"))["corrections"]:
+        c = 0 if z["cote"] == "gauche" else 1; k, t = lb.repere_route(np.array([[q["x_l93"], q["y_l93"]] for q in z["points"]])); o = np.argsort(k); k, t = k[o], t[o]
+        m = (s >= k[0]) & (s <= k[-1]); w = np.clip(np.minimum(s[m] - k[0], k[-1] - s[m]) / 2.0, 0, 1); V[m, c] = (1 - w) * V[m, c] + w * PchipInterpolator(k, t)(s[m]); n += int(m.sum())
+    return V, n
+
+
 def ecrire():
     """data/reference/bords_mesures.csv : bords de l'enrobé au mètre (lus par l'étape 07), et bande recouverte de chaque côté."""
     S, _ = grille(); E = np.load(CACHE / "fusion.npz")["E"]; pk, _, _, _, _ = cp.axe()
     s = np.arange(np.ceil(S[0]), S[-1]); V = np.column_stack([np.interp(s, S, E[:, c]) for c in (0, 1)])       # bord visible
+    V, relus = corriger(s.astype(float), V)
     B = V + np.array([-RECOUVERT, RECOUVERT])
     manque = np.clip(LARGEUR_MIN - (B[:, 1] - B[:, 0]), 0, None); B += np.column_stack([-manque / 2, manque / 2])
     B[:, 0] = np.minimum(B[:, 0], V[:, 0]); B[:, 1] = np.maximum(B[:, 1], V[:, 1])
@@ -275,7 +289,7 @@ def ecrire():
         for i in range(len(s)):
             w.writerow([int(s[i]), *np.round(G[i], 3), *np.round(D[i], 3), round(V[i, 0] - B[i, 0], 2), round(B[i, 1] - V[i, 1], 2), int(sur[i])])
     l = B[:, 1] - B[:, 0]; es = (s >= 0) & (s <= 5862)
-    print(f"bords_mesures.csv : {len(s)} m ; largeur d'enrobé médiane {np.median(l[es]):.2f} m, moyenne {l[es].mean():.2f}, 5-95 % {np.percentile(l[es], 5):.2f}-{np.percentile(l[es], 95):.2f}, "
+    print(f"bords_mesures.csv : {len(s)} m, dont {relus} m de bord relus sur photo ; largeur d'enrobé médiane {np.median(l[es]):.2f} m, moyenne {l[es].mean():.2f}, 5-95 % {np.percentile(l[es], 5):.2f}-{np.percentile(l[es], 95):.2f}, "
           f"extrêmes {l[es].min():.2f}-{l[es].max():.2f} ; visible : moyenne {(V[es, 1] - V[es, 0]).mean():.2f} m")
 
 

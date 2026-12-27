@@ -15,13 +15,13 @@
   "longueur_competitive": {
     "length_m": 5867.57,
     "distance_finish_moins_start": 5867.56,
-    "polyligne_portes_3d_m": 5864.59,
+    "polyligne_portes_3d_m": 5864.61,
     "pk_arrivee_plan_m": 5858.8
   },
   "gauche_droite": {
-    "portes": 797,
-    "droite_du_cote_cross_f_Y": 797,
-    "gauche_du_cote_oppose": 797,
+    "portes": 799,
+    "droite_du_cote_cross_f_Y": 799,
+    "gauche_du_cote_oppose": 799,
     "demi_largeur_droite_min_m": 1.75,
     "demi_largeur_gauche_min_m": 1.75,
     "width_coherente": true
@@ -31,12 +31,12 @@
     "coherents": 72
   },
   "sol_sous_portes": {
-    "portes": 797,
+    "portes": 799,
     "sans_sol": 0,
     "max_abs_dy_m": 0.0,
     "moyenne_abs_dy_m": 0.0,
     "hors_ponts": {
-      "portes": 794,
+      "portes": 799,
       "max_abs_dy_m": 0.0
     }
   },
@@ -46,46 +46,47 @@
     "max_abs_dy_a_la_corde_m": 0.076
   },
   "sol_aux_bords_95pct": {
-    "points": 1594,
+    "points": 1598,
     "sans_sol": 0,
     "max_abs_dy_m": 0.0,
     "p99_abs_dy_m": 0.0
   },
   "sol_5m_au_dela_des_bords": {
-    "points": 1594,
+    "points": 1598,
     "sans_sol": 0
   },
   "sol_30cm_au_dela_des_bords": {
-    "points": 1594,
+    "points": 1598,
     "sans_sol": 0
   },
   "collision": {
-    "triangles": 643224,
+    "triangles": 643927,
     "par_code": {
       "TSD+": 25112,
-      "DBK+": 75191,
-      "GRS+": 542921
+      "DBK+": 75918,
+      "GRS+": 542897
     },
     "ccw_vu_du_dessus": 1.0,
-    "triangles_annonces_dans_stage_json": 643224
+    "triangles_annonces_dans_stage_json": 643927
   },
   "obstacles": {
-    "instances": 1311,
-    "gabarits": 2,
+    "instances": 1374,
+    "gabarits": 3,
     "formes": {
-      "box": 50,
+      "box": 113,
       "cylinder": 1261
     },
     "parois": {
-      "PM_WallConcrete": 50,
+      "PM_WallRock": 93,
+      "PM_WallConcrete": 20,
       "PM_WallWoodTreeTrunks": 1261
     },
     "parois_absentes_du_catalogue": [],
-    "penetration_max_dans_la_chaussee_m": 0.166,
+    "penetration_max_dans_la_chaussee_m": 0.306,
     "intrusions_plus_de_30_cm": 0,
     "sommets_source_hors_paves_max_m": 0.001,
     "retires_sur_la_chaussee": 0,
-    "objects_collision_triangles": 35908
+    "objects_collision_triangles": 36664
   },
   "annexes": {
     "points_testes": 0,
@@ -116,8 +117,8 @@
     "avance_lecture_m": 80.0
   },
   "fichiers_mo": {
-    "collision.glb": 11.92,
-    "objects_collision.glb": 0.68,
-    "stage.json": 0.83
+    "collision.glb": 11.94,
+    "objects_collision.glb": 0.69,
+    "stage.json": 0.86
   }
 }

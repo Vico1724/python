@@ -235,6 +235,27 @@ def bords_terrain(ch):
     return {"trous": trous, "ouvertures": ouvertures, "sommets": np.vstack(V), "oter": oter}
 
 
+def sous_les_murs(ch):
+    """Sol physique sous chaque mur de pont (étape 9), en Lambert-93 : [(sommets, triangles)], normales vers le haut.
+    Le terrain est ouvert sous les murs ; sans cette bande, le sol physique aurait un trou de 40 cm au pied du parapet."""
+    d = charge()
+    if d is None:
+        return []
+    pk = ch["pk"]; out = []
+    for m in d["murs"]:
+        p, n = m["p"], m["n"]; s = _pk_final(ch, m); E = ch["G" if m["cote"] == "gauche" else "D"]
+        Ei = np.column_stack([np.interp(s, pk, E[:, k]) for k in range(3)]); ext = np.column_stack([p["x_ext"], p["y_ext"]]) + 0.10 * n
+        z = Ei[:, 2] - 0.02; a, b = np.column_stack([Ei[:, :2] - 0.25 * n, z]), np.column_stack([ext, z])
+        for q in (0, -1):                                    # 40 cm de plus à chaque bout : le terrain s'arrête au ras du mur
+            u = b[q] - b[q + 1 if q == 0 else q - 1]; u = 0.4 * u / max(np.linalg.norm(u[:2]), 1e-6)
+            a, b = (np.vstack([a[:1] + u, a]), np.vstack([b[:1] + u, b])) if q == 0 else (np.vstack([a, a[-1:] + u]), np.vstack([b, b[-1:] + u]))
+        k = len(a); pos = np.vstack([a, b]); i = np.arange(k - 1)
+        tri = np.concatenate([np.column_stack([i, k + i, k + i + 1]), np.column_stack([i, k + i + 1, i + 1])])
+        haut = np.cross(pos[tri[:, 1]] - pos[tri[:, 0]], pos[tri[:, 2]] - pos[tri[:, 0]])[:, 2] < 0; tri[haut] = tri[haut][:, [0, 2, 1]]
+        out.append((pos, tri))
+    return out
+
+
 # --- maillages ----------------------------------------------------------------------------
 def _bruit1d(s, graine, periode):
     r = np.random.default_rng(graine); k0 = np.floor(s.min() / periode) - 1; n = int((s.max() / periode) - k0) + 4
