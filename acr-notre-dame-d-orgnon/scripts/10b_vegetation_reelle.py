@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import couvert_bas  # noqa: E402
 import essences_du_paysage  # noqa: E402
 import pk_releve  # noqa: E402
 import plantes_du_bord as pb  # noqa: E402
@@ -158,7 +159,7 @@ def degager_les_objets(V, buis):
 
 
 def main():
-    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); V, bilan = accorder_aux_photos(V, B, lus, rng); buis = np.array([e.startswith("buisson") for e in V["ess"]])
+    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); V, bilan = accorder_aux_photos(V, B, lus, rng); V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; buis = np.array([e.startswith("buisson") for e in V["ess"]])
     aire = aires_degagees(V, buis); oter = aire & (buis | (V["base"] < 2.5)); V = garder(V, ~oter); aire = aire[~oter]; buis = buis[~oter]; n = len(V["H"]); bilan["plantes_otees_des_aires"] = int(oter.sum())
     libre, compte = degager_les_objets(V, buis); V = garder(V, libre); aire = aire[libre]; buis = buis[libre]; n = len(V["H"]); bilan |= compte
     bout = morceaux(V, buis) | (aire & ~buis)                          # feuillage seul, sans tronc

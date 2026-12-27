@@ -48,7 +48,9 @@ class Bords:
             lit = 0.28 + 0.58 * ombre; h = (1 - lit) * 0.72; p = np.array([lit, 0.66 * h, 0.34 * h, 0.10, 0.0])
             if a == "talus_terre":
                 p = 0.62 * p + np.array([0.0, 0.0, 0.0, 0.36, 0.0])
-            r = max(r, 0.75 if a == "paroi" else 0.35 if a == "talus_roche" else 0.0); p = p * (1 - 0.85 * r); p[4] += 0.85 * r
+            # la roche elle-même est un maillage à part (paquet_roche.py), à la part lue sur les photos ; entre les parois, le sol n'est que
+            # semé de pierraille : le peindre en roche donnait de grandes plaques claires que les photos ne montrent pas
+            r = max(r, 0.75 if a == "paroi" else 0.35 if a == "talus_roche" else 0.0); p = p * (1 - 0.22 * r); p[4] += 0.10 * r; p[3] += 0.12 * r
         if s in ("terre_rouge", "terre_brune"):
             p = 0.75 * p + np.array([0.0, 0.0, 0.0, 0.22, 0.0])
         return p

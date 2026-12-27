@@ -135,11 +135,13 @@ A_CONFIRMER = ("noms de paramètres confirmés dans le jeu ; M_Simple nommé ici
 # (vidéo de reconnaissances, novembre) montre une herbe rase verte de 5 à 30 cm, des feuilles mortes et de la pierraille.
 # Deux mélanges : « vert » sur la bande d'herbe des accotements, « sec » ailleurs (garrigue, sous-bois clair), où les
 # touffes sèches restent, mais basses. Tailles natives lues dans le jeu (largeur, hauteur) ; l'échelle donne la hauteur.
-HERBES = {"dossier": "/Game/Foliage/GroundCover", "bande_m": 14.0, "debut_m": 0.35, "portee_m": 4.5,
-          "candidats_par_metre": 44, "disparition_cm": [9000, 14000], "petit": "GreenGrassLong02/SM_GreengrassLong02",
+# NDO (27/12/2026) : v26 : 44 candidats par mètre, portée 4,5 m, disparition 90 à 140 m. Les photos montrent des bas-côtés et des talus
+# couverts d'herbe et de petites plantes là où le rendu était nu : trois fois plus de touffes, effacées plus près pour garder la fluidité.
+HERBES = {"dossier": "/Game/Foliage/GroundCover", "bande_m": 16.0, "debut_m": 0.35, "portee_m": 6.5,
+          "candidats_par_metre": 120, "disparition_cm": [7500, 11500], "petit": "GreenGrassLong02/SM_GreengrassLong02",
           # pente : au-dessus de pente_min_deg la touffe est couchée sur le terrain (jusqu'à pente_max_deg) ; entre les deux
           # premières valeurs de pente_rare_deg, la part gardée tombe de 1 à la troisième
-          "pente_min_deg": 6.0, "pente_max_deg": 55.0, "pente_rare_deg": (28.0, 48.0, 0.35),
+          "pente_min_deg": 6.0, "pente_max_deg": 55.0, "pente_rare_deg": (34.0, 56.0, 0.5),
           "maillages": {"GreenGrass03/SM_Greengrass03": {"vert": 0.62, "sec": 0.12, "echelle": [0.8, 1.5], "largeur_m": 1.49},       # 14 à 27 cm
                         "GreenGrassLong02/SM_GreengrassLong02": {"vert": 0.36, "sec": 0.08, "echelle": [0.6, 1.1], "largeur_m": 0.93},  # 17 à 32 cm
                         # Plantain (SM_Ribwort_01) et herbe sauvage (SM_WildGrass01) retirés le 14/11/2026. Vus en jeu le
@@ -2148,8 +2150,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     # NDO (27/12/2026) : le sol près de la route est lu sur les photos 360° (scripts/bords_lus.py). Les touffes ne poussent que là où elles
     # montrent de l'herbe : presque rien sur la litière de feuilles et d'aiguilles, quelques brins et des cailloux sur le gravier et la terre
     # (les poids de la v26, 0,20 à 0,30 sur la litière et le gravier, donnaient deux bandes d'herbe continues sous les arbres).
-    w = (0.80 * c["herbe_seche"] + 1.0 * c["herbe_haute"] + 0.06 * c["cailloux"] + 0.10 * c["terre"] + 0.035 * c["aiguilles_de_pin"]
-         + 0.10 * paillis)
+    w = (0.80 * c["herbe_seche"] + 1.0 * c["herbe_haute"] + 0.10 * c["cailloux"] + 0.16 * c["terre"] + 0.055 * c["aiguilles_de_pin"]
+         + 0.09 * paillis)
     garde = rng.random(len(xy)) < w
     # hors chaussée et hors routes annexes revêtues
     interdit = [ruban]
@@ -2187,6 +2189,10 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     rayon[trop_pres] = 0.4 * mp["largeur_m"] * ech[trop_pres]
     garde &= dist >= 0.3 + rayon
     xy, choix, ech = xy[garde], choix[garde], ech[garde]
+    import couvert_bas                                  # NDO : herbe haute mesurée au laser, là où les photos lisent de l'herbe
+    xh, hh = couvert_bas.herbes(rng)
+    if len(xh):
+        xy, choix, ech = np.vstack([xy, xh]), np.concatenate([choix, np.full(len(xh), noms.index("DryGrass06/SM_Drygrass06"))]), np.concatenate([ech, np.clip(hh / 0.82, 0.6, 1.5)])
     g = m08.to_gltf(np.column_stack([xy, np.zeros(len(xy))]), ref).astype(float)
     zs = sol(g[:, 0], g[:, 2])
     ok = np.isfinite(zs)

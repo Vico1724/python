@@ -108,6 +108,12 @@ def nettoyer(M):
     t, n = label(G); T = np.bincount(t.ravel()); T[0] = 0; G &= T[t] * PAS * PAS > 0.9; t, n = label(~G); T = np.bincount(t.ravel()); return G | ((~G) & (T[t] * PAS * PAS < 0.4))
 
 
+def autour(M, devant=5, colonnes=5):
+    """Sol voisin de la roche, sur le ruban : du bord de l'enrobé jusqu'à un peu plus d'un mètre au-delà du dernier rang de roche."""
+    from scipy.ndimage import maximum_filter1d
+    k = np.where(M.any(1), RANGS - np.argmax(M[:, ::-1], 1) + devant, 0); k = maximum_filter1d(k, 2 * colonnes + 1); return (np.arange(RANGS)[None] < k[:, None]) & ~M
+
+
 def relief():
     V = rubans(); s = V["s"]; A = np.arange(np.floor(s[0] / LOT) * LOT, s[-1], LOT); P = {c: np.zeros((len(s), RANGS, 3)) for c in "gd"}; M = {c: np.zeros((len(s), RANGS), bool) for c in "gd"}
     with ProcessPoolExecutor(3) as ex:
@@ -236,10 +242,22 @@ def charger():
     return out, float(d["pk0"])
 
 
+def sol_voisin():
+    """{côté: (positions, masque)} du sol voisin des parois, au relief du nuage brut (vide si le relevé est ancien)."""
+    d = np.load(FICHIER); out = {}; n = int(d["colonnes"])
+    for c in "gd":
+        P, M = np.zeros((n, RANGS, 3)), np.zeros((n, RANGS), bool)
+        if f"{c}s_col" in d.files:
+            i, k = d[f"{c}s_col"], d[f"{c}s_rang"]; P[i, k] = d["origine"] + d[f"{c}s_xyz_cm"] / 100.0; M[i, k] = True
+        out[c] = (P, M)
+    return out
+
+
 def main():
     t0 = time.time(); s, P, M = relief(); D = {}; o = np.floor(P["g"][:, 0].min(0)) - 40
     for c in "gd":
         i, k = np.nonzero(M[c]); D |= {f"{c}_col": i.astype(np.uint16), f"{c}_rang": k.astype(np.uint8), f"{c}_xyz_cm": np.rint((P[c][i, k] - o) * 100).astype(np.int32)}
+        i, k = np.nonzero(autour(M[c]) & (P[c][..., 2] != 0)); D |= {f"{c}s_col": i.astype(np.uint16), f"{c}s_rang": k.astype(np.uint8), f"{c}s_xyz_cm": np.rint((P[c][i, k] - o) * 100).astype(np.int32)}
     J = {"description": "roche nue du bord de route : ruban de mailles de 25 cm (le long du bord, puis de la pente), relief du nuage LiDAR brut ; scripts/roche_lidar.py", "surface_m2": {c: round(float(M[c].sum()) * PAS * PAS) for c in "gd"},
          "part_des_bords": {c: round(float(M[c].any(1).mean()), 3) for c in "gd"}, "hauteur_max_m": round(max(float((P[c][..., 2] - P[c][:, :1, 2])[M[c]].max()) for c in "gd"), 1)}
     print(f"relief : {time.time() - t0:.0f} s", J["surface_m2"], J["part_des_bords"], J["hauteur_max_m"], flush=True)

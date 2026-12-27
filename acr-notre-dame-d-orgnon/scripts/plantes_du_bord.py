@@ -51,6 +51,7 @@ BUISSONS = {
     "buisson_genet": ("genêt", [("Willow/SM_Willow_04a", 0), ("Willow/SM_Willow_03a", 0.05)]),
     "buisson_garrigue": ("garrigue (romarin, ciste, thym)", [("Willow/SM_Willow_01", 0), ("Willow/SM_Willow_03a", 0), ("Willow/SM_Willow_03b", 0), ("WillowFlower/SM_WillowFlower_02", 0.05)]),
     "buisson_ronces": ("ronces", [("Willow/SM_Willow_04a", 0), ("Boxthorn/SM_Boxthorn03", 0), ("Willow/SM_Willow_03a", 0)]),
+    "buisson_caduc_bas": ("jeune chêne blanc, prunellier ou cornouiller", [("Willow/SM_Willow_04a", 0.05), ("Willow/SM_Willow_03a", 0)]),
     "buisson_caduc": ("buisson de chêne blanc", [("BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo03", 0), ("BlackmapleMonteCarlo/SM_BlackmapleMonteCarlo02", 0)]),
 }
 FEUILLU_AU_SOL = {"SM_Boxthorn01", "SM_Boxthorn02", "SM_Boxthorn03", "SM_AleppoPine06", "SM_BlackmapleMonteCarlo03"}    # le tronc rajouté se perd dans le feuillage

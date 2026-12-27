@@ -83,6 +83,7 @@ PAS_PK = 10.0
 # plafonnée par rapport à la chaussée (un talus qui monte porte la caméra, sans la rehausser encore de 8 m).
 DECALAGES = np.arange(3.0, 10.0, 1.5)       # au-delà du bord de chaussée
 HAUTEURS = np.array([1.8, 2.5, 3.5, 4.5])   # au-dessus du sol
+DECALAGES_SERRES, PART_FAIBLE = (2.0, 2.5), 0.4     # NDO : seulement si aucune place plus reculée ne voit 40 % de la portion
 HAUTEUR_ROUTE_MAX = 5.5                     # m au-dessus du bord de chaussée le plus proche
 # zoom : focale proportionnelle à la distance caméra-voiture, pour que la voiture (4,2 m) occupe environ le quart
 # de la largeur de l'image (capteur de 23,76 mm : 115 mm donnent 11,8° dans la cellule de Hafren)
@@ -385,33 +386,40 @@ def main():
 
         v_av, c_av = note(act)
         # candidats
-        pks = np.unique(np.append(np.arange(deb, fin + 1e-6, PAS_PK), np.clip(pk_act, deb, fin)))
-        cand = []
-        for pk in pks:
-            for cote in ("gauche", "droite"):
-                for dec in DECALAGES:
-                    x, y, z_bord, _ = route.point(pk, cote, dec)
-                    cand.append((pk, cote, dec, x, y, z_bord))
-        zb = np.array([c[5] for c in cand])
-        cx, cy = np.array([c[3] for c in cand]), np.array([c[4] for c in cand])
-        zs = terrain.z(cx, cy)
-        zs = np.where(np.isfinite(zs), zs, [c[5] for c in cand])
-        garde = hors_route(cx, cy)
-        meilleurs = []
-        for j in np.flatnonzero(garde):
-            pk, cote, dec, x, y, _ = cand[j]
-            zz = zs[j] + HAUTEURS
-            zz = zz[zz - zb[j] <= HAUTEUR_ROUTE_MAX]
-            if not len(zz):
-                continue
-            ok = libre(np.full(len(zz), x), np.full(len(zz), y), zz)
-            for h, z, o in zip(zz - zs[j], zz, ok):
-                if not o:
+        def chercher(decalages):
+            pks = np.unique(np.append(np.arange(deb, fin + 1e-6, PAS_PK), np.clip(pk_act, deb, fin)))
+            cand = []
+            for pk in pks:
+                for cote in ("gauche", "droite"):
+                    for dec in decalages:
+                        x, y, z_bord, _ = route.point(pk, cote, dec)
+                        cand.append((pk, cote, dec, x, y, z_bord))
+            zb = np.array([c[5] for c in cand])
+            cx, cy = np.array([c[3] for c in cand]), np.array([c[4] for c in cand])
+            zs = terrain.z(cx, cy)
+            zs = np.where(np.isfinite(zs), zs, [c[5] for c in cand])
+            garde = hors_route(cx, cy)
+            meilleurs = []
+            for j in np.flatnonzero(garde):
+                pk, cote, dec, x, y, _ = cand[j]
+                zz = zs[j] + HAUTEURS
+                zz = zz[zz - zb[j] <= HAUTEUR_ROUTE_MAX]
+                if not len(zz):
                     continue
-                v, c = note(np.array([x, y, z]))
-                meilleurs.append({"pk": float(pk), "cote": cote, "dec": float(dec), "h": float(h),
-                                  "p": np.array([x, y, z]), "v": v, "c": c,
-                                  "dist": float(math.hypot(x - act[0], y - act[1]))})
+                ok = libre(np.full(len(zz), x), np.full(len(zz), y), zz)
+                for h, z, o in zip(zz - zs[j], zz, ok):
+                    if not o:
+                        continue
+                    v, c = note(np.array([x, y, z]))
+                    meilleurs.append({"pk": float(pk), "cote": cote, "dec": float(dec), "h": float(h),
+                                      "p": np.array([x, y, z]), "v": v, "c": c,
+                                      "dist": float(math.hypot(x - act[0], y - act[1]))})
+            return meilleurs
+
+        meilleurs = chercher(DECALAGES)
+        if max((m["v"] for m in meilleurs), default=0) < PART_FAIBLE * len(pk_c):      # NDO : sous-bois serré, on accepte une caméra plus près de la route
+            v0 = max((m["v"] for m in meilleurs), default=0)
+            meilleurs += [m for m in chercher(DECALAGES_SERRES) if m["v"] >= v0 + 3]
         nom = cam["name"]
         if not meilleurs:
             print(f"{nom:<11} aucun candidat libre ; place actuelle gardée")

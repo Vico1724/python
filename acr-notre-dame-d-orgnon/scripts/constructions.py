@@ -33,7 +33,7 @@ MATIERES = {
     "teintes": ("construction_teintes", 1.0, 170, "portail, conteneur, bas-relief (photo Région Sud, Panoramax, Etalab 2.0)"),
 }
 # cases de l'image « teintes » (512 px, huit cases de côté 1/8 sur la rangée du bas ; bas-relief dans le carré du haut à gauche)
-CASES = {"vert": (84, 97, 87), "gris": (70, 74, 77), "couvercle": (38, 88, 64), "blanc": (222, 216, 204), "ombre": (44, 38, 34), "bleu": (52, 104, 158), "boite": (46, 92, 66), "fer": (92, 74, 62)}
+CASES = {"vert": (58, 78, 68), "gris": (70, 74, 77), "couvercle": (38, 88, 64), "blanc": (222, 216, 204), "ombre": (44, 38, 34), "bleu": (52, 104, 158), "boite": (46, 92, 66), "fer": (92, 74, 62)}
 
 
 def charge():
@@ -105,10 +105,12 @@ def case(nom):
     k = list(CASES).index(nom); return np.array([(k + 0.5) / 8, 1 - 0.5 / 8])
 
 
-def tube(M, mat, A, B, r0, r1=None, n=10, bouts=True, l0=0.0):
-    """Cylindre (ou tronc de cône) de A à B, normales lisses, UV : u autour, v le long."""
+def tube(M, mat, A, B, r0, r1=None, n=10, bouts=True, l0=0.0, uv0=None):
+    """Cylindre (ou tronc de cône) de A à B, normales lisses, UV : u autour, v le long (ou un seul point uv0 de l'image : couleur unie)."""
     A, B = np.asarray(A, float), np.asarray(B, float); r1 = r0 if r1 is None else r1; d = B - A; L = np.linalg.norm(d); d /= L; a = np.cross(d, [0, 0, 1.0]) if abs(d[2]) < 0.9 else np.array([1.0, 0, 0]); a /= np.linalg.norm(a); b = np.cross(d, a)
     t = np.linspace(0, 2 * np.pi, n + 1); e = np.cos(t)[:, None] * a + np.sin(t)[:, None] * b; P = np.vstack([A + r0 * e, B + r1 * e]); uv = np.column_stack([np.tile(t * (r0 + r1) / 2, 2), np.repeat([l0, l0 + L], n + 1)]); k = np.arange(n)
+    if uv0 is not None:
+        uv = np.tile(uv0, (len(uv), 1))
     M.ajoute(mat, P, np.vstack([e, e]), uv, np.vstack([np.column_stack([k, k + n + 1, k + n + 2]), np.column_stack([k, k + n + 2, k + 1])]))
     if bouts:
         for C, r, s in ((A, r0, -1.0), (B, r1, 1.0)):
@@ -136,15 +138,15 @@ def _portail(e):
         F.boite(M, "teintes", A["de"], A["a"], r - 0.03, r + 0.03, h - 0.02, h + 0.02, v)
     q = np.linspace(A["de"] + 0.05, A["a"] - 0.05, 25); H = dessus(q)
     for a, b, h0, h1 in zip(q[:-1], q[1:], H[:-1], H[1:]):
-        tube(M, "teintes", F.p(a, r, h0), F.p(b, r, h1), 0.022, n=6, bouts=False)
+        tube(M, "teintes", F.p(a, r, h0), F.p(b, r, h1), 0.022, n=6, bouts=False, uv0=v)
     for a in np.arange(A["de"] + 0.12, A["a"] - 0.08, V["pas_barreaux_m"]):
         if abs(a - m) > 0.11:
-            tube(M, "teintes", F.p(a, r, V["bas_plein_m"]), F.p(a, r, float(dessus(a))), 0.009, n=5, bouts=False)
+            tube(M, "teintes", F.p(a, r, V["bas_plein_m"]), F.p(a, r, float(dessus(a))), 0.009, n=5, bouts=False, uv0=v)
     F.boite(M, "teintes", D["de"] - 0.02, D["a"] + 0.02, r - 0.025, r + 0.025, 0.0, 0.92, v); arc = _arc(D["de"], D["a"], D["naissance_m"] - 0.05, D["sommet_m"] - 0.06, 8)
     for a, b in zip(arc[:-1], arc[1:]):
-        tube(M, "teintes", F.p(a[0], r, a[1]), F.p(b[0], r, b[1]), 0.022, n=6, bouts=False)
+        tube(M, "teintes", F.p(a[0], r, a[1]), F.p(b[0], r, b[1]), 0.022, n=6, bouts=False, uv0=v)
     for a in np.arange(D["de"] + 0.10, D["a"] - 0.05, 0.12):
-        tube(M, "teintes", F.p(a, r, 0.9), F.p(a, r, float(np.interp(a, arc[:, 0], arc[:, 1]))), 0.009, n=5, bouts=False)
+        tube(M, "teintes", F.p(a, r, 0.9), F.p(a, r, float(np.interp(a, arc[:, 0], arc[:, 1]))), 0.009, n=5, bouts=False, uv0=v)
     for a in (D["de"] + 0.02, D["a"] - 0.02):
         F.boite(M, "teintes", a - 0.03, a + 0.03, r - 0.03, r + 0.03, 0.0, D["naissance_m"] - 0.04, v)
     b = e["bas_relief"]                                                           # plaque photographiée, dans son cadre

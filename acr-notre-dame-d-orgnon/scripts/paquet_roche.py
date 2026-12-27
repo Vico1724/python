@@ -44,13 +44,42 @@ def mailles(P, M):
 
 
 def sommets_du_terrain():
-    """Sommets à donner au terrain (08) : un sur deux dans chaque sens, 8 cm derrière la roche visible."""
+    """Sommets à donner au terrain (08) : un sur deux dans chaque sens, 8 cm derrière la roche visible, puis le sol voisin (nuage brut).
+    Renvoie (points, souple) ; souple = sommet que l'on peut descendre pour qu'il reste derrière la roche."""
+    if not rl.FICHIER.exists():
+        return np.zeros((0, 3)), np.zeros(0, bool)
+    R, _ = rl.charger(); V = rl.sol_voisin(); S, F = [], []
+    for c in "gd":
+        P, M, _ = R[c]; N = normales(P, M); k = M.copy(); k[1::2] = False; k[:, 1::2] = False; S.append(P[k] - RETRAIT * N[k]); F.append(np.ones(k.sum(), bool))
+        Q, G = V[c]; k = G.copy(); k[1::2] = False; k[:, 1::2] = False; S.append(Q[k]); F.append(np.zeros(k.sum(), bool))
+        haut = np.where(M.any(1), M.shape[1] - 1 - np.argmax(M[:, ::-1], 1), -1); F[-1] = (np.nonzero(k)[1] > haut[np.nonzero(k)[0]]) & (haut[np.nonzero(k)[0]] >= 0)      # au-delà de la crête : souple aussi
+    return np.vstack(S), np.concatenate(F)
+
+
+def limites():
+    """Points que le terrain ne doit pas dépasser : la surface de roche tous les 12,5 cm, reculée de 5 cm."""
     if not rl.FICHIER.exists():
         return np.zeros((0, 3))
-    R, _ = rl.charger(); S = []
+    R, _ = rl.charger(); L = []
     for c in "gd":
-        P, M, _ = R[c]; N = normales(P, M); k = M.copy(); k[1::2] = False; k[:, 1::2] = False; S.append(P[k] - RETRAIT * N[k])
-    return np.vstack(S)
+        P, M, _ = R[c]; Y = P - 0.05 * normales(P, M); q = mailles(P, M); a, b = np.nonzero(q); A, B, C, D = Y[a, b], Y[a + 1, b], Y[a, b + 1], Y[a + 1, b + 1]
+        for u in (0.0, 0.5):
+            for v in (0.0, 0.5):
+                L.append((1 - u) * (1 - v) * A + u * (1 - v) * B + (1 - u) * v * C + u * v * D)
+    return np.vstack(L)
+
+
+def passer_derriere(T, Z, souple, X, tours=80, jeu=0.004):
+    """Descend les sommets souples d'une triangulation (en plan) jusqu'à ce que la surface passe sous tous les points X. Renvoie (Z, bilan)."""
+    s = T.find_simplex(X[:, :2]); ok = s >= 0; s, X = s[ok], X[ok]; tri = T.simplices[s]; W = T.transform[s]; b = np.einsum("ijk,ik->ij", W[:, :2], X[:, :2] - W[:, 2]); b = np.column_stack([b, 1 - b.sum(1)])
+    lib = b * souple[tri]; n2 = (lib ** 2).sum(1); Z = Z.copy(); depart = Z.copy(); v0 = None
+    for t in range(tours):
+        v = (Z[tri] * b).sum(1) - X[:, 2]; v0 = v if v0 is None else v0; k = (v > jeu) & (n2 > 0.02)
+        if not k.any():
+            break
+        dz = lib[k] * np.minimum(v[k] / n2[k], 3.0)[:, None]; D = np.zeros(len(Z)); np.maximum.at(D, tri[k].ravel(), dz.ravel()); Z -= D
+    v = (Z[tri] * b).sum(1) - X[:, 2]; e = depart - Z
+    return Z, {"points": int(len(X)), "devant_avant": int((v0 > 0.03).sum()), "devant_apres": int((v > 0.03).sum()), "pire_avant_m": round(float(v0.max()), 2), "pire_apres_m": round(float(v.max()), 2), "sommets_descendus": int((e > 0.01).sum()), "descente_p95_m": round(float(np.percentile(e[e > 0.01], 95)) if (e > 0.01).any() else 0.0, 2), "tours": t}
 
 
 def carte_de_roche(tr, forme):
@@ -61,7 +90,7 @@ def carte_de_roche(tr, forme):
         R, _ = rl.charger()
         for c in "gd":
             P, M, _ = R[c]; X = P[M]; col, lig = ~tr * (X[:, 0], X[:, 1]); ok = (lig >= 0) & (col >= 0) & (lig < forme[0]) & (col < forme[1]); A[lig[ok].astype(int), col[ok].astype(int)] = 1.0
-    return np.clip(gaussian_filter(A, 0.9) * 1.5, 0, 1)
+    return np.clip(gaussian_filter(A, 0.7) * 1.1 - 0.15, 0, 1)
 
 
 def morceaux(R):
