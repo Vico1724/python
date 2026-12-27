@@ -1,0 +1,60 @@
+Fichier : scripts/mobilier.py
+Pourquoi : Un objet peut être d'un côté ou de l'autre pour chacun de ses poteaux ; échelle, collision et assiette sur la pente ; dix personnages contrôlés
+(jamais là où une voiture qui tire tout droit arriverait).
+Vérifier : python scripts/mobilier.py finit sans erreur et liste 10 personnages.
+
+diff --git a/scripts/mobilier.py b/scripts/mobilier.py
+index bc5b09f..4927f25 100644
+--- a/scripts/mobilier.py
++++ b/scripts/mobilier.py
+@@ -70,6 +70,16 @@ class Route:
+         import aplanissements
+         return float(aplanissements.aplanir(x, y, z))
+ 
++    def assiette(self, x, y, defaut, d, lacet_relatif, longueur=3.6, largeur=1.6):
++        """(tangage, roulis) Unreal, en degrés, d'un objet large posé sur le sol : plan moyen du terrain sous ses appuis.
++        d : sens de la course ; tangage > 0 = avant relevé, roulis > 0 = côté droit baissé. Bornés à 14 degrés."""
++        a = math.atan2(-d[1], d[0]) + math.radians(lacet_relatif); av, dr = (math.cos(a), -math.sin(a)), (-math.sin(a), -math.cos(a)); L = []
++        for u in (-0.5, 0.0, 0.5):
++            for v in (-0.5, 0.0, 0.5):
++                p, q = u * longueur, v * largeur; L.append((p, q, 1.0, self.z_terrain(x + p * av[0] + q * dr[0], y + p * av[1] + q * dr[1], defaut)))
++        L = np.array(L); s = np.linalg.lstsq(L[:, :3], L[:, 3], rcond=None)[0]; t = math.atan(s[0]); r = -math.atan(s[1] * math.cos(t)); b = lambda v: max(-14.0, min(14.0, math.degrees(v)))  # noqa: E731
++        return round(b(t), 1), round(b(r), 1)
++
+ 
+ def charger():
+     return json.loads(FICHIER.read_text(encoding="utf-8")) if FICHIER.exists() else None
+@@ -144,6 +154,8 @@ def objets(route=None):
+              "pk": float(pk), "cote": cote, "dir": [float(d[0]), float(d[1])], "lacet_relatif_deg": lacet,
+              "echelle": float(t.get("echelle", 1.0)) * echelle, "enfoncement_m": float(t.get("enfoncement_m", 0.03)),
+              "collision": t.get("collision"), "cable": t.get("cable"), "source": source}
++        if t.get("suit_le_sol"):                                  # véhicule garé : penché comme le sol, pas suspendu en l'air
++            o["tangage_deg"], o["roulis_deg"] = route.assiette(x, y, zb, d, lacet)
+         out.append(o)
+         return o
+ 
+@@ -160,18 +172,20 @@ def objets(route=None):
+         poteaux, dernier = [], -1e9
+         for p in l["poteaux"]:
+             dec = p.get("decalage_m", l.get("decalage_m", 2.5))
+-            typ = p.get("type", "poteau_beton")
++            typ, cote = p.get("type", "poteau_beton"), p.get("cote", l["cote"])      # une ligne peut changer de côté
+             if l.get("releve"):                                  # poteau relevé sur la vidéo : posé où il a été vu
+                 pk = p["pk_m"]
+             else:
+-                pk = pk_hors_ravin(p["pk_m"], l["cote"], dec)
++                pk = pk_hors_ravin(p["pk_m"], cote, dec)
+                 if pk - dernier < PORTEE_MIN_M:                  # deux poteaux décalés l'un vers l'autre : un seul
+                     continue
+-            poteaux.append(ajoute(typ, pk, l["cote"], dec, p.get("statut") or l.get("source", "")))
++            poteaux.append(ajoute(typ, pk, cote, dec, p.get("statut") or l.get("source", "")))
+             dernier = pk
+         lignes.append({"nom": l["nom"], "cables": bool(l.get("cables")), "poteaux": poteaux})
+     for o in cfg.get("objets", []):
+-        a = ajoute(o["type"], o["pk_m"], o["cote"], o["decalage_m"], o.get("source", ""), lacet_en_plus=float(o.get("lacet_en_plus_deg", 0)))
++        a = ajoute(o["type"], o["pk_m"], o["cote"], o["decalage_m"], o.get("source", ""), echelle=float(o.get("echelle", 1.0)), lacet_en_plus=float(o.get("lacet_en_plus_deg", 0)))
++        if "collision" in o:                                     # collision propre à l'objet (rochers relevés un par un)
++            a["collision"] = o["collision"]
+         if "enfoncement_m" in o:                                 # objet large sur un sol en pente : réglé à la main
+             a["enfoncement_m"] = float(o["enfoncement_m"])
+     # Rochers : un tronçon de bord de route donne une rangée de blocs du jeu, de taille et d'orientation variées.

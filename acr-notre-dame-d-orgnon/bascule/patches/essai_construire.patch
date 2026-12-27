@@ -1,0 +1,68 @@
+Fichier : pc/etape2_unreal/outils/essai_construire.py
+Pourquoi : L'essai de montage hors d'Unreal était en retard sur les scripts : nos propres modèles d'instances, les matières sans image à nous et les
+buissons bas y passaient pour des défauts.
+Vérifier : python pc/etape2_unreal/outils/essai_construire.py paquet_unreal/manifeste.json : ESSAI RÉUSSI.
+
+diff --git a/pc/etape2_unreal/outils/essai_construire.py b/pc/etape2_unreal/outils/essai_construire.py
+index c2f99bb..1e91b18 100644
+--- a/pc/etape2_unreal/outils/essai_construire.py
++++ b/pc/etape2_unreal/outils/essai_construire.py
+@@ -23,8 +23,9 @@ def lancer(manifeste, args, axes="X,Z,Y"):
+     importlib.reload(unreal)
+     # simule creer_factices.py : les maillages du jeu existent dans le projet (cubes), ainsi que M_Simple et la
+     # variante modèle du jeu qui sert de parent à nos variantes (factices.json)
+-    for e in json.load(open(manifeste, encoding="utf-8"))["elements"]:
+-        if e["type"] == "InstanceGroup":
++    man = json.load(open(manifeste, encoding="utf-8"))
++    for e in man["elements"]:
++        if e["type"] == "InstanceGroup" and not e["maillage_jeu"].startswith(man["chemins"]["racine"]):       # nos propres modèles sont importés du paquet
+             unreal.ASSETS[e["maillage_jeu"]] = unreal.StaticMesh(e["maillage_jeu"], [-50] * 3, [50] * 3, "cube")
+     for x in json.load(open(os.path.join(KIT, "factices.json"), encoding="utf-8"))["factices"]:
+         if x["type"] == "StaticMesh":
+@@ -46,6 +47,7 @@ def verifier(manifeste, etendue):
+     man = json.load(open(manifeste, encoding="utf-8"))
+     el = [e for e in man["elements"] if etendue in e["essais"] or etendue == "complet"]
+     mesh = [e for e in el if e["type"] == "StaticMesh" and e.get("acteur")]
++    tous = [e for e in el if e["type"] == "StaticMesh" and "/Mire/" not in e["chemin_ue"]]             # avec les modèles d'instances du projet (troncs, litière, objets), sans acteur
+     r, u = lancer(manifeste, ["--etendue", etendue, "--mire"])
+     pk = man["essais"][etendue].get("pk_m")
+     n_inst = 0
+@@ -70,12 +72,12 @@ def verifier(manifeste, etendue):
+     if n_dec and (len(poses) != n_dec or any(a.props["decal"].props.get("materiau") is None
+                                              or a.props["decal"].props.get("decal_size") is None for a in poses)):
+         erreurs.append(f"{len(poses)} DecalActor posés pour {n_dec}, ou sans matériau ou sans taille")
+-    if r["maillages"] != len(mesh) + 3:
+-        erreurs.append(f"maillages {r['maillages']} != {len(mesh)} + 3 (mire)")
++    if r["maillages"] != len(tous) + 3:
++        erreurs.append(f"maillages {r['maillages']} != {len(tous)} + 3 (mire)")
+     if r["acteurs"] != len(mesh):
+         erreurs.append(f"acteurs {r['acteurs']} != {len(mesh)}")
+-    if r["verdicts_bornes"]["conformes"] != len(mesh) or r["verdicts_bornes"]["differents"]:
+-        erreurs.append(f"bornes : {r['verdicts_bornes']['conformes']} conformes sur {len(mesh)}")
++    if r["verdicts_bornes"]["conformes"] != len(tous) or r["verdicts_bornes"]["differents"]:
++        erreurs.append(f"bornes : {r['verdicts_bornes']['conformes']} conformes sur {len(tous)}")
+     if r["instances"] != n_inst:
+         erreurs.append(f"instances {r['instances']} != {n_inst}")
+     # véhicules du jeu : un acteur par ligne, la variante « feux éteints » du jeu sur l'emplacement des feux
+@@ -105,8 +107,10 @@ def verifier(manifeste, etendue):
+     parasites = [c for c in u.ASSETS if "parasite" in c]
+     if parasites:
+         erreurs.append(f"matériaux parasites restés : {parasites[:3]}")
++    herite = {e["chemin_ue"] for e in el if e["type"] == "MaterialInstance" and e.get("parent_du_jeu")
++              and not (e.get("parametres_texture") and e.get("parametres_secours"))}      # images du jeu, ou parent de secours sans image (mode par défaut)
+     sans_tex = [c for c, o in u.ASSETS.items() if o.get_class().get_name() == "MaterialInstanceConstant"
+-                and c.startswith(man["chemins"]["racine"]) and not o.props.get("textures")]     # nos variantes, pas les factices
++                and c.startswith(man["chemins"]["racine"]) and not o.props.get("textures") and c not in herite]     # nos variantes, pas les factices
+     if sans_tex:
+         erreurs.append(f"variantes sans texture : {sans_tex[:3]}")
+     sans_mat = [c for c, o in u.ASSETS.items() if o.get_class().get_name() == "StaticMesh" and "/Mire/" not in c and c.startswith(man["chemins"]["racine"])
+@@ -161,7 +165,8 @@ def verifier_releves(manifeste):
+                 continue
+             vus += 1
+             dossier = chemin.rsplit("/", 1)[0]
+-            if dossier not in plaques and hauts[chemin] < 150:
++            buisson = any(a.get_actor_label().startswith(p) for p in ("GC_Garrigue", "GC_Arbustes", "GC_Broussailles", "GC_Herbes"))     # basses par nature
++            if dossier not in plaques and hauts[chemin] < 150 and not buisson:
+                 erreurs.append(f"{a.get_actor_label()} désigne une souche ({hauts[chemin]} cm)")
+             ech = [t.scale.x for t in comp.props.get("instances", [])]
+             if ech and max(ech) > 6:

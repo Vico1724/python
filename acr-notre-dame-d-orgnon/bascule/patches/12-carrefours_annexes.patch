@@ -1,0 +1,34 @@
+Fichier : scripts/12_carrefours_annexes.py
+Pourquoi : Ajoute les murs et bâtiments vus de la route (portail et oratoires d'Orgnon, mur de pierres sèches, glissière en rondins, maisons) :
+scripts/constructions.py.
+Vérifier : le bilan compte les blocs de choc des constructions ; aucune construction à moins de 0,3 m de la chaussée.
+
+diff --git a/scripts/12_carrefours_annexes.py b/scripts/12_carrefours_annexes.py
+index 14a2ea0..79eac08 100644
+--- a/scripts/12_carrefours_annexes.py
++++ b/scripts/12_carrefours_annexes.py
+@@ -678,6 +678,7 @@ def zd_matieres(px):
+         "beton_rampe": {"jpeg": tex_enduit_vieilli(n, (0.56, 0.54, 0.49), 29, nuances=0.08, sale=0.18, mousse=0.08),
+                         "rough": 0.95},
+         "tuile": {"jpeg": tex_tuiles(n), "rough": 0.85},                                  # tuiles canal
++        "tole_claire": {"jpeg": tex_tole(n // 2, (0.74, 0.74, 0.71), seed=59, lames=0.25), "rough": 0.7},   # NDO : hangars
+         "portail_blanc": {"jpeg": tex_tole(n, (0.87, 0.86, 0.82), lames=0.25), "rough": 0.75},   # portail laqué
+         "pierre_ocre": {"jpeg": tex_pierre_ocre(n), "rough": 0.95},                       # monolithe
+         "pierre_sombre": {"jpeg": tex_pierre_ocre(n, seed=53, teinte=(0.36, 0.35, 0.32)), "rough": 0.95},   # pilier (aperçus)
+@@ -1001,6 +1002,8 @@ def constructions_depart(ch, mnt, ref):
+     if not f.exists():
+         return [], [], {}, []
+     cfg = json.loads(f.read_text(encoding="utf-8")).get("constructions", [])
++    import constructions                                    # NDO : maisons du bord de route et chocs des constructions modelées
++    cfg = cfg + constructions.charge()["batiments"]
+     if not cfg:
+         return [], [], {}, []
+ 
+@@ -1107,6 +1110,7 @@ def constructions_depart(ch, mnt, ref):
+     trop_pres = [b["nom"] for b in bilan.values() if b.get("distance_min_a_la_chaussee_m", np.inf) <= 0.3]
+     if trop_pres:
+         raise SystemExit(f"constructions de la zone de départ à moins de 0,3 m de la chaussée : {trop_pres}")
++    coll += constructions.chocs(sys.modules[__name__], ref)    # NDO : portail, oratoires, glissière en rondins
+     # collision : un maillage par matière de choc
+     par_mat = {}
+     for vs, mat in coll:

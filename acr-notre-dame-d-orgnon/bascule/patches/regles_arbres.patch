@@ -1,0 +1,18 @@
+Fichier : scripts/regles_arbres.py
+Pourquoi : Les aires de gravier relevées ont un vrai contour (polygone_l93) au lieu d'un rectangle le long de la route.
+Vérifier : aucun arbre posé dans une aire (10b : « plantes_otees_des_aires »).
+
+diff --git a/scripts/regles_arbres.py b/scripts/regles_arbres.py
+index 293d050..6197b22 100644
+--- a/scripts/regles_arbres.py
++++ b/scripts/regles_arbres.py
+@@ -194,6 +194,9 @@ def emprises_degagees(racine):
+              "droite": np.array([[float(x["x_droite"]), float(x["y_droite"])] for x in r])}
+     out = []
+     for e in json.loads(f.read_text(encoding="utf-8"))["emprises"]:
++        if e.get("polygone_l93"):                                   # NDO : contour lu sur l'orthophoto (scripts/aires_releve.py)
++            out.append((shapely.Polygon(e["polygone_l93"]).buffer(0), e["matiere"]))
++            continue
+         s = np.arange(e["pk_debut_m"], e["pk_fin_m"] + 0.5, 1.0)
+         B = np.column_stack([np.interp(s, pk, bords[e["cote"]][:, k]) for k in (0, 1)])
+         C = np.column_stack([np.interp(s, pk, A[:, k]) for k in (0, 1)])

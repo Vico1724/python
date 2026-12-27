@@ -176,17 +176,17 @@ def poser(P, m16, ref, sol, qualite=88):
         P.texture("T_GC_ORM_R230M000", "commun", T, m16.image_unie((255, 230, 0)), essais)
     fl = lambda A, s: cv2.GaussianBlur(A, (0, 0), s, borderType=cv2.BORDER_REPLICATE)  # noqa: E731
     for pg in range(pages):
-        I = [i for i in range(len(L)) if place[i][0] == pg]; blocs = {}; G, B = np.ones((PAGE, PAGE), np.float32), np.zeros((PAGE // 2, PAGE // 2, 3), np.float32); B[..., 2] = 1.0; F = _image(f"roche_photo_{pg:02d}.jpg"); H = np.zeros((PAGE // 2, PAGE // 2), np.float32)
+        I = [i for i in range(len(L)) if place[i][0] == pg]; blocs = {}; G, B = np.ones((PAGE, PAGE), np.float32), np.zeros((PAGE // 2, PAGE // 2, 3), np.float32); B[..., 2] = 1.0; A = _image(f"roche_photo_{pg:02d}.webp"); fin = A.shape[0] == PAGE; F = cv2.resize(A, (PAGE // 2, PAGE // 2), interpolation=cv2.INTER_AREA) if fin else A; H = np.zeros((PAGE // 2, PAGE // 2), np.float32)
         for i in I:
             c, i0, i1, k0, k1, g = L[i]; _, x0, y0 = place[i]; w, h = (i1 - i0) * px + 2 * MARGE, (k1 - k0) * px + 2 * MARGE
 
             def grille(n):
                 return np.meshgrid(i0 + ((np.arange(w // n) + 0.5) * n - MARGE) / px, k0 + (h - (np.arange(h // n) + 0.5) * n - MARGE) / px)
-            d = np.log(np.clip(detail(W[c], c, *grille(1), 1), 0.25, 2.0)); G[y0:y0 + h, x0:x0 + w] = np.exp(0.75 * np.clip(d - fl(d, 4.0), -0.7, 0.5))[:PAGE - y0, :PAGE - x0]                                      # grain fin (moins de 5 cm)
+            d = np.log(np.clip(detail(W[c], c, *grille(1), 1), 0.25, 2.0)); G[y0:y0 + h, x0:x0 + w] = np.exp((0.35 if fin else 0.75) * np.clip(d - fl(d, 4.0), -0.7, 0.5))[:PAGE - y0, :PAGE - x0]                                      # grain fin (moins de 5 cm)
             s = np.s_[y0 // 2:(y0 + h) // 2, x0 // 2:(x0 + w) // 2]; z = np.log(np.maximum(F[s].astype(np.float32).mean(2) / 255, 0.05)) * 2.2; H = 0.022 * np.clip(z - fl(z, 5.0), -1.2, 0.5) + 0.030 * np.clip(fl(z, 3.0) - fl(z, 14.0), -0.8, 0.5)          # creux sombres, bosses claires (m)
             n = detail(W[c], c, *grille(2), 2, True); gy, gx = np.gradient(H, 2 * RES); B[s] = np.dstack([n[..., 0] / np.maximum(n[..., 2], 0.2) * 0.45 - np.clip(gx, -0.9, 0.9), n[..., 1] / np.maximum(n[..., 2], 0.2) * 0.45 + np.clip(-gy, -0.9, 0.9), np.ones_like(gx)])
             blocs.setdefault(int(i0 * rl.PAS // 100), []).append(i); bilan["surface_m2"] += float(g.sum()) * rl.PAS ** 2
-        A = cv2.resize(F, (PAGE, PAGE), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255; A = np.where(A <= 0.04045, A / 12.92, ((A + 0.055) / 1.055) ** 2.4) * G[..., None]
+        A = (A if fin else cv2.resize(F, (PAGE, PAGE), interpolation=cv2.INTER_CUBIC)).astype(np.float32) / 255; A = np.where(A <= 0.04045, A / 12.92, ((A + 0.055) / 1.055) ** 2.4) * G[..., None]
         A = np.where(A <= 0.0031308, 12.92 * A, 1.055 * np.maximum(A, 0) ** (1 / 2.4) - 0.055); B /= np.maximum(np.linalg.norm(B, axis=2, keepdims=True), 1e-6); nom = f"T_GC_Calcaire_{pg:02d}"
         P.texture(nom, "roche", T, Image.fromarray((np.clip(A, 0, 1) * 255 + 0.5).astype(np.uint8)), essais, qualite=qualite); P.texture(nom + "_N", "roche", T, Image.fromarray(np.clip((B * 0.5 + 0.5) * 255 + 0.5, 0, 255).astype(np.uint8)), essais, relief=True)
         P.materiau(f"MI_GC_Calcaire_{pg:02d}", f"{m16.UE}/Shared/Materials", {"couleur": nom, "orm": "T_GC_ORM_R230M000", "relief": nom + "_N"}, essais, note="paroi du projet : couleur et fissures lues sur les photos 360° (Région Sud, Panoramax, Etalab 2.0), grain de scans Poly Haven (CC0)")

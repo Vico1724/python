@@ -1,0 +1,87 @@
+Fichier : scripts/11_route_ouvrages.py
+Pourquoi : Ponts modélisés à part (scripts/ponts.py) au lieu des parapets génériques ; aucune ligne peinte (la vraie route n'en a pas) ;
+réparations, inscriptions et grilles relevées sur les photos, posées sur la chaussée (scripts/usure_reelle.py).
+Vérifier : le bilan donne 3 ponts modélisés, 37 réparations, 16 inscriptions ou peintures, 0 mètre de ligne.
+
+diff --git a/scripts/11_route_ouvrages.py b/scripts/11_route_ouvrages.py
+index af26992..52219b8 100644
+--- a/scripts/11_route_ouvrages.py
++++ b/scripts/11_route_ouvrages.py
+@@ -36,6 +36,8 @@ from PIL import Image
+ from scipy.spatial import cKDTree
+ from shapely.geometry import LineString, Polygon
+ 
++import ponts
++import usure_reelle  # noqa: E402  (NDO : réparations, peintures et grilles vues sur les photos)
+ from acr_geo import FIG, OUT, REF, ROOT, l93
+ 
+ _spec = importlib.util.spec_from_file_location("modele_3d", Path(__file__).with_name("08_modele_3d.py"))
+@@ -450,7 +452,7 @@ def marquage(ch, ref, rg, cfg, decks, ruban):
+             bande_libre(Sd - zh["bande_m"] / 2, o, Sd + zh["bande_m"] / 2, o)
+             n_bandes += 1
+         stats[f"zone hachurée : {zh['nom']}"] = {"bandes": n_bandes, "longueur_m": round(s1 - s0, 1)}
+-    return fusion(parts, "marquage", "marquage"), stats
++    return (fusion(parts, "marquage", "marquage") if parts else None), stats      # None : route sans aucune ligne peinte
+ 
+ 
+ # --- aspect de la chaussée -----------------------------------------------------------------
+@@ -773,6 +775,8 @@ def controle(dossier, ch, ref):
+             fn = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
+             r[f]["chaussee_normales_vers_le_haut_pct"] = round(float((fn[:, 1] > 0).mean() * 100), 2)
+             # marquage : à l'intérieur de la chaussée, distance au bord, hauteur au-dessus
++            if "marquage" not in ch_m:                  # route sans ligne peinte
++                continue
+             mp = ch_m["marquage"][1].astype(np.float64)
+             xy = np.column_stack([mp[:, 0] + ref["x0"], ref["y0"] - mp[:, 2]])
+             pts = shapely.points(xy)
+@@ -903,6 +907,9 @@ def main():
+     route = chaussee_texturee(ch, ref, rg)
+     marq, stats_m = marquage(ch, ref, rg, cfg_m, decks, route)
+     aspect, stats_a = aspect_chaussee(ch, ref, rg, route)
++    # NDO (27/12/2026) : réparations, inscriptions peintes et grilles relevées sur les photos 360° (usure_reelle.py)
++    usure, stats_u = usure_reelle.ajouter(sys.modules[__name__], ch, ref, rg, route)
++    aspect = [*aspect, *usure]
+     blanc = cfg_m["geometrie"]["couleur_rgb"]["valeur"]
+ 
+     # --- ouvrages
+@@ -956,6 +963,10 @@ def main():
+             pcs, cb, _ = parapet(rg, ref, cote, s0, s1, p, mnt=mnt)
+             corps = CORPS_LISSES.get(p["type"], "pierre")
+             coll["beton" if p["type"] in CORPS_LISSES else "pierre"].append(cb)
++            if p.get("rendu") == "pont":             # mur d'un pont modélisé : forme et choc viennent de scripts/ponts.py
++                hors.append(f"{s0:.0f}-{s1:.0f} {cote} mur de pont (scripts/ponts.py)")
++                coll["beton" if p["type"] in CORPS_LISSES else "pierre"].pop()
++                continue
+             if p.get("rendu") == "roche":            # paroi rocheuse : la collision reste, la forme vient de 16_paquet_unreal.py
+                 hors.append(f"{s0:.0f}-{s1:.0f} {cote} paroi rocheuse (collision seule)")
+                 continue
+@@ -969,6 +980,7 @@ def main():
+             if "chaperon" in pcs:
+                 meshes_ouv.append(fusion(pcs["chaperon"], f"parapet_hors_tablier_{nom}_{cote}_chaperon", "chaperon"))
+             hors.append(f"{s0:.0f}-{s1:.0f} {cote} {p['type']} {p['hauteur_m']} m ({p.get('statut', '')})")
++    bilan_ponts = ponts.ajouter(sys.modules[__name__], ref, meshes_ouv, coll)      # les vrais ponts (scripts/ponts.py)
+     gl, gl_coll, gl_bilan = glissieres(rg, ref, mnt, ch)
+     for k, v in gl.items():
+         if v:
+@@ -980,8 +992,8 @@ def main():
+         coll["pierre"] += vm
+     print(f"murs de soutènement BD TOPO à moins de {MUR_DIST_MAX:.0f} m de l'axe : {len(info_murs)} {info_murs}")
+ 
+-    rapport = {"tabliers": tableau, "parapets_hors_tablier": hors, "glissieres": gl_bilan, "marquage": stats_m,
+-               "aspect_chaussee": stats_a}
++    rapport = {"ponts_modelises": bilan_ponts, "tabliers": tableau, "parapets_hors_tablier": hors, "glissieres": gl_bilan, "marquage": stats_m,
++               "aspect_chaussee": stats_a, "usure_reelle": stats_u}
+     for version, px in VERSIONS.items():
+         dossier = MOD if version == "complet" else MOD / "apercu"
+         mats = {"enrobe": {"jpeg": tex_enrobe(px), "rough": 0.92}, "marquage": {"color": blanc, "rough": 0.6},
+@@ -992,7 +1004,9 @@ def main():
+                 "enduit_clair": {"jpeg": tex_enduit(px // 2), "rough": 0.95},   # même image que dans 12 (même nom de matière)
+                 "blanc": {"color": [0.60, 0.585, 0.55], "rough": 0.85}, "chaperon": {"color": [0.62, 0.61, 0.58], "rough": 0.9},
+                 "glissiere_lisse": {"color": [0.72, 0.74, 0.76], "rough": 0.45}, "glissiere_poteau": {"color": [0.55, 0.56, 0.58], "rough": 0.5}}
+-        ecrire_glb(dossier / "route_habillee.glb", [route, marq, *aspect], mats)
++        mats.update(ponts.matieres(px))
++        mats.update(usure_reelle.matieres(sys.modules[__name__], px))
++        ecrire_glb(dossier / "route_habillee.glb", [route, *([marq] if marq else []), *aspect], mats)
+         ecrire_glb(dossier / "ouvrages.glb", meshes_ouv, mats)
+         if version == "complet":
+             mc = {"pierre": {"color": [0.6, 0.58, 0.54]}, "beton": {"color": [0.7, 0.7, 0.68]},

@@ -1,0 +1,45 @@
+Fichier : pc/etape2_unreal/outils/liste_factices.py
+Pourquoi : Trois décalques de fissures du jeu ajoutés à la liste (sans eux, le montage ignorait les 107 fissures) ; matières héritées d'un mur du jeu
+rangées avec leur parent.
+Vérifier : 173 factices ; aucune alerte « factice absent » au montage.
+
+diff --git a/pc/etape2_unreal/outils/liste_factices.py b/pc/etape2_unreal/outils/liste_factices.py
+index d943b64..42a0ba6 100644
+--- a/pc/etape2_unreal/outils/liste_factices.py
++++ b/pc/etape2_unreal/outils/liste_factices.py
+@@ -104,6 +104,10 @@ DECALQUES_DU_JEU = [  # (variante du jeu, parent dans le jeu)
+     (f"{_DEC}/MI_DirtDecal_MontecarloDirtTracks01", f"{_DEC}/MI_DirtDecal_DirtTracks"),
+     (f"{_DEC}/MI_AsphaltDecal_LightRubber", MAITRES_DECALQUES[0]),
+     (f"{_DEC}/MI_AsphaltTiresMarksDecal", MAITRES_DECALQUES[1]),
++    # fissures de la chaussée relevées sur les photos (Notre-Dame d'Orgnon, 27/12/2026) ; parent supposé, sans effet : le jeu charge les siennes
++    (f"{_DEC}/MI_AsphaltDecalCracks_01", MAITRES_DECALQUES[1]),
++    (f"{_DEC}/MI_AsphaltDecalCracks_02", MAITRES_DECALQUES[1]),
++    (f"{_DEC}/MI_AsphaltDecalCracksLong_01", MAITRES_DECALQUES[1]),
+ ]
+ AUTRES_MATERIAUX = ["/Game/Environments/RallyShared/Materials/M_TerrainMaster_light",
+                     "/Game/Environments/RallyShared/Materials/M_RoadSurface_Layered",
+@@ -179,6 +183,13 @@ def matieres_du_jeu():
+     return parents, m.get("parametres_des_maitres", {}), sorted(textures)
+ 
+ 
++def herites():
++    """(notre variante, matériau du jeu) des matières héritées sans image à nous (matieres_du_jeu.json, clé herite_de)."""
++    f = RACINE / "data" / "reference" / "matieres_du_jeu.json"
++    m = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
++    return [(nom, v["herite_de"]) for nom, v in m.get("materiaux", {}).items() if v.get("herite_de")]
++
++
+ def main():
+     cat = {l.strip() for l in gzip.open(CATALOGUE, "rt", encoding="utf-8")}
+     maitres = (releve("materiaux_maitres.json") or {}).get("maitres")
+@@ -220,6 +231,10 @@ def main():
+     en_plus, params_maitres, textures_jeu = matieres_du_jeu()
+     repris = {n for p in en_plus for n in p["pour"]}
+     parents = [dict(p, pour=[n for n in p["pour"] if n not in repris]) for p in PARENTS_DU_JEU] + en_plus
++    for nom, objet in herites():                                       # matières héritées telles quelles d'un mur du jeu
++        p = next((p for p in parents if p["objet"] == objet), None)
++        if p is not None and nom not in p["pour"]:
++            p["pour"].append(nom)
+     # parents sans relevé : matériau factice portant les paramètres que nos variantes y règlent (ou vide)
+     connus = {x["objet"] for x in liste if not x.get("a_completer")}
+     for parent in sorted({p["parent"] for p in parents} - connus):

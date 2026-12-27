@@ -1,0 +1,29 @@
+Fichier : pc/etape2_unreal/scripts_editeur/construire_niveau.py
+Pourquoi : Les véhicules du jeu posés sur un bas-côté en pente suivent la pente (tangage et roulis lus dans la table).
+Vérifier : dans le niveau, les quatre roues des véhicules touchent le sol.
+
+diff --git a/pc/etape2_unreal/scripts_editeur/construire_niveau.py b/pc/etape2_unreal/scripts_editeur/construire_niveau.py
+index b7e7bc8..1551d3f 100644
+--- a/pc/etape2_unreal/scripts_editeur/construire_niveau.py
++++ b/pc/etape2_unreal/scripts_editeur/construire_niveau.py
+@@ -270,9 +270,9 @@ def v_acteurs_du_niveau():
+     return list(unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors())
+ 
+ 
+-def v_poser_maillage(sm, pos, lacet, label, dossier_outliner, ombre=True):
++def v_poser_maillage(sm, pos, lacet, label, dossier_outliner, ombre=True, tangage=0.0, roulis=0.0):
+     eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+-    a = eas.spawn_actor_from_object(sm, unreal.Vector(*pos), unreal.Rotator(roll=0.0, pitch=0.0, yaw=lacet))
++    a = eas.spawn_actor_from_object(sm, unreal.Vector(*pos), unreal.Rotator(roll=roulis, pitch=tangage, yaw=lacet))
+     a.set_actor_label(label)
+     a.set_folder_path(dossier_outliner)
+     c = a.get_editor_property("static_mesh_component")
+@@ -793,7 +793,7 @@ class Construction:
+                         if label in deja:
+                             continue
+                         p, lacet = self.position((float(r["x_cm"]), float(r["y_cm"]), float(r["z_cm"])), float(r["lacet_deg"]))
+-                        a = v_poser_maillage(sm, p, lacet, label, "NotreDameDOrgnon/Mobilier")
++                        a = v_poser_maillage(sm, p, lacet, label, "NotreDameDOrgnon/Mobilier", tangage=float(r.get("tangage_deg") or 0.0), roulis=float(r.get("roulis_deg") or 0.0))
+                         for i, mi in remplace:
+                             v_remplacer_materiau(a, i, mi)
+                         s = float(r.get("echelle") or 1.0)

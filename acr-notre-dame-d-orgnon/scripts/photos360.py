@@ -27,7 +27,7 @@ COLLECTION = "1f695b19-d3b9-4a3b-89ef-726f016c76cd"
 MENTION = "Région Sud, Panoramax, Etalab 2.0"
 PHOTOS = Path(os.environ.get("PHOTOS360", "/home/user/donnees/panoramax"))
 LISTE = REF / "photos_rue_panoramax.csv"
-HAUTEUR_CAMERA_M = 2.5            # au-dessus de la chaussée (toit du véhicule), affinée par calage_photos si présent
+HAUTEUR_CAMERA_M = 1.965                          # mesurée au laser sur 1 239 photos (orientation_photos360.py) ; 2,5 m supposés au début
 
 
 # --- axe ---------------------------------------------------------------------------------------------------------

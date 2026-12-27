@@ -1,0 +1,50 @@
+Fichier : scripts/10_semis_arbres.py
+Pourquoi : choisir_extraits cherchait deux extraits de route avec tous les genres d'arbres et s'arrêtait s'il n'en trouvait pas : il prend maintenant
+les meilleurs extraits disponibles, sans arrêt.
+Vérifier : 10 se termine et écrit arbres.csv.
+
+diff --git a/scripts/10_semis_arbres.py b/scripts/10_semis_arbres.py
+index 29475ea..4c9e135 100644
+--- a/scripts/10_semis_arbres.py
++++ b/scripts/10_semis_arbres.py
+@@ -450,13 +450,16 @@ def choisir_extraits(T, S, ch):
+ 
+     def best(sel, score):
+         i = np.flatnonzero(sel)
+-        return i[np.argmax(score[i])]
++        return i[np.argmax(score[i])] if len(i) else None     # formation absente du couloir (autre épreuve)
+ 
+     near = (T["dist"] > 25) & (T["dist"] < 60)
+-    i = best(near & (T["regle"] == "Forêt fermée de pin d'Alep pur"), dens)
+-    out.append(("Pinède dense (pin d'Alep pur)", T["x"][i], T["y"][i]))
+-    i = best(near & (T["regle"] == "Forêt fermée de chênes sempervirents purs"), dens)
+-    out.append(("Chênaie verte (chênes sempervirents)", T["x"][i], T["y"][i]))
++    # Les deux formations les plus présentes le long de la route (repris d'acr-montee-ceyreste : une formation absente
++    # faisait planter l'étape après le placement des arbres).
++    regles, eff = np.unique(T["regle"][near], return_counts=True)
++    for regle in regles[np.argsort(-eff)][:2]:
++        i = best(near & (T["regle"] == regle), dens)
++        if i is not None:
++            out.append((str(regle), T["x"][i], T["y"][i]))
+     sx, sy = S
+     st = cKDTree(np.column_stack([sx, sy]))
+     li = np.flatnonzero(near & (T["regle"] == "Lande"))
+@@ -468,15 +471,15 @@ def choisir_extraits(T, S, ch):
+     k = float(v[0]["pk_corde_m"]) if v else 2215
+     j = int(np.argmin(np.abs(ch["pk"] - k)))
+     out.append((f"Bord de route en virage (épingle, PK {k:.0f})", *ch["A"][j]))
+-    # zone ouverte de la D1 : PK 3700-6700, minimum de couvert à moins de 30 m
+-    kk = np.arange(3700, 6700, 20)
++    # zone ouverte : minimum de couvert à moins de 30 m de l'axe, entre le départ et l'arrivée
++    kk = np.arange(20, float(ch["pk"][-1]) - 60, 20)
+     cnt = []
+     for k2 in kk:
+         j = int(np.argmin(np.abs(ch["pk"] - k2)))
+         cnt.append(len(tree.query_ball_point(ch["A"][j], 30)))
+     k2 = kk[int(np.argmin(cnt))]
+     j = int(np.argmin(np.abs(ch["pk"] - k2)))
+-    out.append((f"Zone ouverte de la D1 (PK {k2:.0f})", *ch["A"][j]))
++    out.append((f"Zone la plus ouverte (PK {k2:.0f})", *ch["A"][j]))
+     with open(OUT / "ouvrages_es.csv", encoding="utf-8") as f:
+         b = max((r for r in csv.DictReader(f) if r["dans_es"] == "True"), key=lambda r: float(r["longueur_bdtopo_m"]))
+     bx, by = l93(float(b["lon"]), float(b["lat"]))
