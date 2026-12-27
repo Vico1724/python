@@ -2,10 +2,14 @@
 
 Le terrain du jeu multiplie ses matières par une carte de couleur de 1,6 m par pixel, tirée jusqu'ici de la photo aérienne. Sous les
 arbres, cette photo ne montre que les cimes : le sol des sous-bois prenait le vert sombre des feuillages, alors qu'il est couvert de
-feuilles mortes et d'aiguilles brunes. Deux corrections :
+feuilles mortes et d'aiguilles brunes. Trois corrections :
   1. sous un couvert de plus de 2 m (laser), une teinte neutre : la couleur vient de la matière peinte (litière), pas des cimes ;
   2. à moins de 12 m de la route, l'écart local mesuré sur les photos (teinte_du_bord.py) : le rapport du sol du bord à l'enrobé, divisé
-     par le rapport habituel de la même sorte de sol. Une terre plus rouge ou un gravier plus clair ressortent donc à leur vraie place.
+     par le rapport habituel de la même sorte de sol. Une terre plus rouge ou un gravier plus clair ressortent donc à leur vraie place ;
+  3. sur les aires de gravier à ciel ouvert, blanches et souvent éblouies sur les photos 360°, la clarté vient de la photo aérienne de l'IGN :
+     rapport de l'aire à la route voisine, écrit dans aires_et_pistes.json (rapport_a_la_route).
+
+    python scripts/carte_du_sol.py aires          # refait rapport_a_la_route (photo aérienne de data/raw nécessaire)
 """
 from __future__ import annotations
 
@@ -62,6 +66,45 @@ def ecart_local(pk, t, dist):
     return out
 
 
+AIRES = ROOT / "data" / "reference" / "aires_et_pistes.json"
+FOND = _lin((0.50 * 255, 0.445 * 255, 0.38 * 255)) / _lin((0.50 * 255, 0.49 * 255, 0.47 * 255))          # fond pierreux / enrobé, sous la carte neutre
+
+
+def mesurer_aires():
+    """Rapport (lumière linéaire) de chaque aire à la route voisine, sur la photo aérienne, là où rien ne la cache."""
+    import json
+    import rasterio
+    from matplotlib.path import Path as Contour
+    d = json.loads(AIRES.read_text(encoding="utf-8")); s = rasterio.open(ROOT / "data" / "raw" / "ortho_20cm.tif"); I = s.read()[:3]; T = s.transform; axe = pk_releve._axe("final"); R = axe["P"][::40, :2]; rng = np.random.default_rng(3)
+    lire = lambda q: _lin(I[:, np.round((T.f - q[:, 1]) / 0.2).astype(int), np.round((q[:, 0] - T.c) / 0.2).astype(int)].T); L = np.array([0.2126, 0.7152, 0.0722])  # noqa: E731
+    clair = lambda c: (lambda l: np.median(c[(l >= np.percentile(l, 50)) & (l <= np.percentile(l, 88))], 0))(c @ L)          # la moitié éclairée, sans les points brûlés  # noqa: E731
+    libre = R[couvert(R[:, 0], R[:, 1]) < 0.2]; n = 0
+    for e in d["emprises"]:
+        P = np.array(e["polygone_l93"], float); q = rng.uniform(P.min(0), P.max(0), (6000, 2)); q = q[Contour(P).contains_points(q)]; q = q[couvert(q[:, 0], q[:, 1]) < 0.3]; e.pop("rapport_a_la_route", None)
+        k = np.argsort(((libre - P.mean(0)) ** 2).sum(1))[:16]; route = np.vstack([libre[k] + j * np.array([0.4, 0.3]) for j in (-1, 0, 1)])
+        if len(q) >= 100:
+            r = clair(lire(q)) / np.maximum(clair(lire(route)), 0.20); r = r if r @ L > 0.55 else None
+            if r is not None:
+                e["rapport_a_la_route"] = r.round(3).tolist(); n += 1
+    d["note_rapport"] = "rapport_a_la_route : clarté de l'aire divisée par celle de la route voisine (rouge, vert, bleu, lumière linéaire), sur la photo aérienne IGN (carte_du_sol.py aires) ; absent sous les arbres."
+    AIRES.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8"); print(f"{n} aires mesurées sur {len(d['emprises'])} :", [(round(e["pk_debut_m"]), e["cote"][0], e["matiere"], [round(v, 2) for v in e["rapport_a_la_route"]]) for e in d["emprises"] if "rapport_a_la_route" in e])
+
+
+def eclaircir_aires(f, xy):
+    """Clarté des aires de gravier à ciel ouvert : le fond pierreux du jeu, teinté pour donner le rapport mesuré. f (n, 3) modifié sur place."""
+    import json
+    from matplotlib.path import Path as Contour
+    L = np.array([0.2126, 0.7152, 0.0722]); faites = 0
+    for e in json.loads(AIRES.read_text(encoding="utf-8"))["emprises"] if AIRES.exists() else []:
+        r = e.get("rapport_a_la_route")
+        if r is None or e["matiere"] != "pierre":
+            continue
+        r = np.array(r); r = r / (r @ L) * np.clip(r @ L, 0.9, 1.5); k = np.clip(2 * r / FOND - 1, 0.7, 3.2); l = k @ L; k = np.clip(k / l, 0.84, 1.20) * np.clip(l, 0.9, 2.5)          # la carte n'agit qu'à moitié
+        P = np.array(e["polygone_l93"], float); b = np.flatnonzero((xy >= P.min(0) - 1).all(1) & (xy <= P.max(0) + 1).all(1)); b = b[Contour(P).contains_points(xy[b], radius=0.0)]
+        f[b] = _srvb(_lin(REFERENCE) * k); faites += 1
+    return faites
+
+
 def corriger(carte, x93, y93, bilan=None):
     """carte (n, m, 3), sRVB 0-255 à sa clarté finale ; x93, y93 (n, m). Renvoie la carte corrigée."""
     from scipy.spatial import cKDTree
@@ -73,11 +116,14 @@ def corriger(carte, x93, y93, bilan=None):
     pk, t, d, _ = pb.au_bord(xy[k], pb.bords()); e = ecart_local(pk, t, np.maximum(d, 0.0)); L = np.array([0.2126, 0.7152, 0.0722]); cl = e @ L; te = e / cl[:, None]
     cl = np.clip(cl ** FORCE_CLARTE, *CLARTE); te = np.clip(te ** FORCE_TEINTE, *TEINTE); w = 1 - np.clip((d - PRES_M[0]) / (PRES_M[1] - PRES_M[0]), 0, 1); w = (w * w * (3 - 2 * w))[:, None]
     r = f.reshape(-1, 3); r[k] = r[k] * (1 - w) + _srvb(_lin(REFERENCE) * te * cl[:, None]) * w
+    aires = eclaircir_aires(r, xy)
     if bilan is not None:
-        bilan.update({"part_sous_couvert": round(float(c.mean()), 3), "pixels_pres_de_la_route": int(len(k)), "clarte_5_50_95": np.percentile(cl, [5, 50, 95]).round(2).tolist(), "rouge_sur_bleu_5_50_95": np.percentile(te[:, 0] / te[:, 2], [5, 50, 95]).round(2).tolist()})
+        bilan.update({"aires_eclaircies": aires, "part_sous_couvert": round(float(c.mean()), 3), "pixels_pres_de_la_route": int(len(k)), "clarte_5_50_95": np.percentile(cl, [5, 50, 95]).round(2).tolist(), "rouge_sur_bleu_5_50_95": np.percentile(te[:, 0] / te[:, 2], [5, 50, 95]).round(2).tolist()})
     return np.clip(f, 0, 255)
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["aires"]:
+        mesurer_aires(); sys.exit()
     import cv2
     X, Y = np.meshgrid(np.arange(919700, 922300, 1.6), np.arange(6256500, 6253300, -1.6)); b = {}; m = corriger(np.tile(REFERENCE * 0.9, X.shape + (1,)), X, Y, b); print(b); cv2.imwrite(sys.argv[1], m[..., ::-1].astype(np.uint8))

@@ -46,7 +46,7 @@ haut et 6 m du bord, avec le zoom avant la ligne.""", "37 caméras ; la voiture 
 (jamais là où une voiture qui tire tout droit arriverait).""", "python scripts/mobilier.py finit sans erreur et liste 10 personnages."),
     "scripts/regles_arbres.py": ("regles_arbres", "Les aires de gravier relevées ont un vrai contour (polygone_l93) au lieu d'un rectangle le long de la route.",
         "aucun arbre posé dans une aire (10b : « plantes_otees_des_aires »)."),
-    "scripts/tout_lancer.py": ("tout_lancer", "Deux étapes de plus : 07c (71, altitudes au laser) et 10b (100, vraie végétation).", "python scripts/tout_lancer.py --aide les montre."),
+    "scripts/tout_lancer.py": ("tout_lancer", "Deux étapes de plus : 07c (71, altitudes au laser) et 10b (100, vraie végétation).", "python scripts/tout_lancer.py --liste les montre."),
     "scripts/photos360.py": None,                   # venu de Ceyreste, absent des projets créés par le skill : copié entier par reporter.py
     "pc/etape2_unreal/scripts_editeur/construire_niveau.py": ("construire_niveau", "Les véhicules du jeu posés sur un bas-côté en pente suivent la pente (tangage et roulis lus dans la table).",
         "dans le niveau, les quatre roues des véhicules touchent le sol."),

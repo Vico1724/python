@@ -3,7 +3,8 @@
     python scripts/comparaison_photos.py <dossier> <pk>[:regards] ... [--ech 24] [--taille 960x600] [--fov 85] [--lots 2]
     python scripts/comparaison_photos.py <dossier> tour [--ech ...]      # le tour complet (tous les 100 m + points clés)
 
-PK : échelle finale (celle du jeu). regards : a (avant), g (gauche), d (droite), r (arrière) ; « ag » = les deux.
+PK : échelle finale (celle du jeu). regards : a (avant), g (gauche), d (droite), r (arrière) ; « ag » = les deux ; p = panorama de 270°
+(gauche, avant et droite sur une seule image) ; le tour complet n'utilise que p.
 Écrit dans <dossier> (hors du dépôt) : cameras_N.json, rendus/, et une planche JPEG par vue (photo en haut, rendu en bas).
 Le rendu vient de scripts/scene_blender.py (Blender en module Python, environnement /home/user/outils/venv_bpy).
 Photos : Région Sud, Panoramax, Etalab 2.0. Soleil des photos : 12/09/2025 vers 14 h 45 UTC (azimut 243°, hauteur 31°),
@@ -34,8 +35,25 @@ CLES = {"ponts": [112, 122, 132, 1905, 1915, 3140, 3148], "epingles": [805, 818,
         "depart": [-25, -5, 5], "arrivee": [5790, 5840, 5856], "stop": [6020, 6140, 6155], "lieux": [990, 1003, 4740]}
 
 
+PANO = {"az": (-135.0, 135.0), "el": (-35.0, 31.0), "taille": (1560, 382)}
+
+
 def tour():
-    pk = sorted(set(range(0, 6160, 100)) | {k for L in CLES.values() for k in L}); return [(float(k), "agd") for k in pk]
+    pk = sorted(set(range(0, 6160, 100)) | {k for L in CLES.values() for k in L}); return [(float(k), "p") for k in pk]
+
+
+def _pano(i):
+    """Caméra du panorama : même place que la photo, axe horizontal dans le sens de la course."""
+    c = v.camera(i, "avant", 90.0, *PANO["taille"], elevation=0.0); c.update({"regard": "tour", "az": PANO["az"], "el": PANO["el"]}); return c
+
+
+def photo_pano(c):
+    import chaussee_photos as cp
+    ids, q, _, _ = cp.poses(); i = c["rang"]; im = v._pano(ids[i], 4); hh, ww = im.shape[:2]; w, h = c["largeur"], c["hauteur"]
+    az = np.radians(c["cap_deg"] + c["az"][0] + (np.arange(w) + 0.5) / w * (c["az"][1] - c["az"][0])); el = np.radians(c["el"][1] - (np.arange(h) + 0.5) / h * (c["el"][1] - c["el"][0]))
+    d = np.stack([np.sin(az)[None] * np.cos(el)[:, None], np.cos(az)[None] * np.cos(el)[:, None], np.repeat(np.sin(el)[:, None], w, 1)], -1).reshape(-1, 3) @ cp.ori.matrices(q[i][None])[0].T
+    x = ((np.arctan2(d[:, 0], d[:, 1]) / (2 * np.pi) + 0.5) * ww - 0.5).reshape(h, w).astype(np.float32); y = ((0.5 - np.arcsin(np.clip(d[:, 2], -1, 1)) / np.pi) * hh - 0.5).reshape(h, w).astype(np.float32)
+    return cv2.remap(im, x, y, cv2.INTER_AREA, borderMode=cv2.BORDER_WRAP)
 
 
 def cameras(demandes, taille=(960, 600), fov=85.0):
@@ -45,18 +63,20 @@ def cameras(demandes, taille=(960, 600), fov=85.0):
         for q in regards:
             if (i, q) in vus:
                 continue
-            vus.add((i, q)); c = v.camera(i, REGARD[q], fov, *taille, elevation=-3.0 if q in "ar" else -2.0); c["pk_final"] = round(float(pr.reperer(np.array([c["position"][:2]]))[0][0]), 1)
-            c["nom"] = f"{int(round(c['pk_final'])):05d}_{REGARD[q]}"; c["soleil"] = SOLEIL; c["rang"] = i; L.append(c)
+            vus.add((i, q)); c = _pano(i) if q == "p" else v.camera(i, REGARD[q], fov, *taille, elevation=-3.0 if q in "ar" else -2.0); c["pk_final"] = round(float(pr.reperer(np.array([c["position"][:2]]))[0][0]), 1)
+            c["nom"] = f"{int(round(c['pk_final'])):05d}_{REGARD.get(q, 'tour')}"; c["soleil"] = SOLEIL; c["rang"] = i; L.append(c)
     return L
 
 
-def rendre(cams, D, ech, lots, fils, extra=()):
-    """Un Blender par lot de caméras voisines, en parallèle."""
+def rendre(cams, D, ech, lots, fils, extra=(), ensemble=2):
+    """Un Blender par lot de caméras voisines ; `ensemble` à la fois (4 Go de mémoire chacun)."""
     import mobilier
     D.mkdir(parents=True, exist_ok=True); (D / "personnages.json").write_text(json.dumps([{"actor": p["actor"], "role": p["role"], "x": p["x"], "y": p["y"], "z": p["z_sol"], "cap_deg": p["cap_deg"]} for p in mobilier.personnages()], ensure_ascii=False), encoding="utf-8")
     cams = sorted(cams, key=lambda c: c["pk_final"]); parts = [p for p in np.array_split(np.arange(len(cams)), lots) if len(p)]; P = []
     for n, p in enumerate(parts):
         f = D / f"cameras_{n}.json"; f.write_text(json.dumps([cams[i] for i in p], ensure_ascii=False, indent=1), encoding="utf-8")
+        while sum(p.poll() is None for p in P) >= ensemble:
+            time.sleep(1.0)
         P.append(subprocess.Popen([str(BPY), str(ROOT / "scripts" / "scene_blender.py"), str(f), str(D / "rendus"), "--ech", str(ech), "--fils", str(fils), *extra], stdout=open(D / f"blender_{n}.log", "w"), stderr=subprocess.STDOUT))
     return [p.wait() for p in P]
 
@@ -87,11 +107,25 @@ def developper(hdr, photo):
     return (np.clip(s, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
+def developper_pano(hdr, photo):
+    """Même réglage que l'appareil : une seule exposition pour toute la photo, prise pour moitié sur la route devant, pour moitié sur l'ensemble."""
+    lin = lambda x: np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4); h, w = photo.shape[:2]; L = np.array([0.0722, 0.7152, 0.2126]); hdr = np.nan_to_num(np.maximum(hdr, 0)); P = lin(photo / 255.0)     # noqa: E731
+    a, e = (lambda v: int((v - PANO["az"][0]) / (PANO["az"][1] - PANO["az"][0]) * w)), (lambda v: int((PANO["el"][1] - v) / (PANO["el"][1] - PANO["el"][0]) * h)); z = (slice(e(-8), e(-22)), slice(a(-9), a(9)))
+    p, q = P[z].reshape(-1, 3), hdr[z].reshape(-1, 3); route = np.log(np.exp(np.log(p @ L + 0.01).mean()) / np.exp(np.log(q @ L + 1e-3).mean())); g = np.median(p, 0) / np.maximum(np.median(q, 0), 1e-6); g = np.clip(g / g[1], 0.6, 1.6) ** 0.5; hdr = hdr * g
+    zone = slice(int(0.30 * h), int(0.85 * h)); tout = np.log(np.exp(np.log(P[zone] @ L + 0.01).mean()) / np.exp(np.log(hdr[zone] @ L + 1e-3).mean())); k = float(np.exp(tout + 0.6 * np.clip(route - tout, -0.9, 0.9)))
+    x = hdr * k * 1.12; y = np.clip(x * (1 + x / 6.0) / (1 + x * 0.75), 0, 1); s = np.where(y <= 0.0031308, 12.92 * y, 1.055 * y ** (1 / 2.4) - 0.055)
+    return (np.clip(s, 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
 def planche(c, D):
     f = D / "rendus" / f"{c['nom']}.hdr"
     if not f.exists():
         return None
-    ph = v.image(c, c["rang"]); hdr = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)[..., :3].astype(np.float64); rd = developper(hdr * balance(hdr, ph, c), ph); t = f"PK {c['pk_final']:.0f} {c['regard']}"
+    pano = c["regard"] == "tour"; ph = photo_pano(c) if pano else v.image(c, c["rang"]); hdr = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)[..., :3].astype(np.float64); rd = developper_pano(hdr, ph) if pano else developper(hdr * balance(hdr, ph, c), ph); t = f"PK {c['pk_final']:.0f} {c['regard']}"
+    if pano:
+        for im in (ph, rd):                                                 # repères : gauche, avant, droite
+            for a, s in ((-90, "GAUCHE"), (0, "AVANT"), (90, "DROITE")):
+                x = int((a - c["az"][0]) / (c["az"][1] - c["az"][0]) * c["largeur"]); cv2.putText(im, s, (x - 32, c["hauteur"] - 8), 0, 0.5, (0, 0, 0), 3, cv2.LINE_AA); cv2.putText(im, s, (x - 32, c["hauteur"] - 8), 0, 0.5, (0, 255, 255), 1, cv2.LINE_AA)
     for im, s in ((ph, t + " - PHOTO 09/2025"), (rd, t + " - RENDU")):
         cv2.rectangle(im, (0, 0), (12 + 13 * len(s), 30), (0, 0, 0), -1); cv2.putText(im, s, (8, 22), 0, 0.65, (0, 255, 255), 2, cv2.LINE_AA)
     cv2.putText(ph, "Region Sud, Panoramax, Etalab 2.0", (ph.shape[1] - 300, ph.shape[0] - 8), 0, 0.48, (255, 255, 255), 1, cv2.LINE_AA)
@@ -101,11 +135,13 @@ def planche(c, D):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("dossier"); ap.add_argument("quoi", nargs="+"); ap.add_argument("--ech", type=int, default=24); ap.add_argument("--taille", default="960x600")
-    ap.add_argument("--fov", type=float, default=85.0); ap.add_argument("--lots", type=int, default=2); ap.add_argument("--fils", type=int, default=2); ap.add_argument("--exclure", default="")
+    ap.add_argument("--fov", type=float, default=85.0); ap.add_argument("--lots", type=int, default=2); ap.add_argument("--fils", type=int, default=2); ap.add_argument("--exclure", default=""); ap.add_argument("--ensemble", type=int, default=2)
     a = ap.parse_args(); D = Path(a.dossier); t = time.time()
     dem = tour() if a.quoi == ["tour"] else [(float(q.split(":")[0]), q.split(":")[1] if ":" in q else "agd") for q in a.quoi]
     cams = cameras(dem, tuple(int(x) for x in a.taille.split("x")), a.fov); extra = (["--exclure", a.exclure] if a.exclure else [])
-    r = rendre(cams, D, a.ech, a.lots, a.fils, extra); n = sum(planche(c, D) is not None for c in sorted(cams, key=lambda c: c["regard"] != "avant"))
+    if a.quoi == ["tour"] and a.lots == 2:
+        a.lots = max(2, round(len(cams) / 7))                             # 700 m de décor par Blender
+    r = rendre(cams, D, a.ech, a.lots, a.fils, extra, a.ensemble); n = sum(planche(c, D) is not None for c in sorted(cams, key=lambda c: c["regard"] != "avant"))
     print(f"{n} planches sur {len(cams)} dans {D} en {time.time() - t:.0f} s ; codes Blender {r}")
 
 

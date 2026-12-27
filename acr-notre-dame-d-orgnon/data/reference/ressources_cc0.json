@@ -184,6 +184,36 @@
     "diff": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_diff_1k.jpg",
     "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_nor_gl_1k.jpg"
    }
+  },
+  "forest_leaves_04": {
+   "role": "feuilles mortes et aiguilles du bord de l'enrobé (litiere.py)",
+   "nom": "Forest Leaves 04",
+   "auteurs": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0 (domaine public), Poly Haven",
+   "page": "https://polyhaven.com/a/forest_leaves_04",
+   "utilisation": "planche du liseré, ramenée aux teintes lues sur les photos"
+  },
+  "gravel_ground_01": {
+   "role": "gravier du bord de l'enrobé (litiere.py)",
+   "nom": "Gravel Ground 01",
+   "auteurs": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0 (domaine public), Poly Haven",
+   "page": "https://polyhaven.com/a/gravel_ground_01",
+   "utilisation": "planche du liseré, ramenée aux teintes lues sur les photos"
+  },
+  "forrest_ground_03": {
+   "role": "terre du bord de l'enrobé (litiere.py)",
+   "nom": "Forest Ground 03",
+   "auteurs": [
+    "Rob Tuytel"
+   ],
+   "licence": "CC0 1.0 (domaine public), Poly Haven",
+   "page": "https://polyhaven.com/a/forrest_ground_03",
+   "utilisation": "planche du liseré, ramenée aux teintes lues sur les photos"
   }
  }
 }

@@ -284,8 +284,26 @@ def _pieces(m11, ref, nappes):
     return out
 
 
-def _mur(m, k):
-    """Nappes d'un mur, par matière. `k` : graine."""
+def photo():
+    """Places des murs dans l'image déroulée des photos (ponts_photos.py), ou None."""
+    f = REF / "ponts_photo.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() and (REF / "textures_projet" / "ponts_photo.webp").exists() else None
+
+
+def _bande_photo(b, F, s, profil):
+    """Nappes habillées par la photo déroulée, pour la bande `b`. `profil` : [(points (n,3) le long du mur, chemin a (m) depuis le bord
+    extérieur du dessus)], du dehors vers la route puis vers le bas ; coupe aux bouts de la bande."""
+    c = np.unique(np.concatenate([[b["s0"], b["s1"]], s[(s > b["s0"]) & (s < b["s1"])]])); X, Y = F["taille"]; t = F["texel_m"]; amax = (F["hauteur_px"] - 3) * t
+    I = lambda V: np.column_stack([np.interp(c, s, V[:, j]) for j in range(3)])  # noqa: E731
+    u = (b["x"] + 0.5 + (c - b["s0"]) / t * (np.ceil((b["s1"] - b["s0"]) / t) - 1) / max((b["s1"] - b["s0"]) / t, 1)) / X; out = []
+    for (P, a), (Q, a2), vers in profil:
+        w = lambda v: np.broadcast_to((b["y"] + 0.5 + np.minimum(v, amax) / t) / Y, len(c))  # noqa: E731
+        pos, tri, _ = _nappe(I(P), I(Q), c, 0.0, 0.0, I(vers)); out.append((pos, tri, np.column_stack([np.concatenate([u, u]), np.concatenate([w(a), w(a2)])])))
+    return out
+
+
+def _mur(m, k, F=None):
+    """Nappes d'un mur, par matière. `k` : graine ; `F` : image déroulée des photos (dessus et face côté route)."""
     p, n = m["p"], m["n"]; s = p["pk"]; e = m["epaisseur_m"] / 2; us = m["usure_m"]; N3 = np.column_stack([n, np.zeros(len(n))]); up = np.tile([0, 0, 1.0], (len(s), 1))
     C = np.column_stack([p["x"], p["y"]]); neuf = s <= m.get("neuf_jusqu_au_pk", -1e9)
     amp = np.where(neuf, 0.15 * us, us)
@@ -295,16 +313,26 @@ def _mur(m, k):
     def L(o, z):
         return np.column_stack([C + np.broadcast_to(o, len(s))[:, None] * n, z])
     ii, ee = -e + bi, e + be
-    prof = {"dessus": [], "corps": []}
-    prof["corps"].append(_nappe(L(ii, zb), L(ii, zt - ch - cop), s, 0.0, zt - ch - cop - zb, -N3))
+    prof = {"dessus": [], "corps": [], "photo": []}
+    bandes = [b for b in F["bandes"] if b["k"] == k - 1] if F else []
+    if bandes:                                                         # vraie matière lue sur les photos : un seul profil, chaperon compris
+        deb = 0.02 if cop else 0.0; E = 2 * e; bas_p = zt - (F["bas_m"] - 0.01); S = [(L(ee + deb, zt - ch - cop), 0.0), (L(ee + deb, zt - ch), 0.0), (L(ee - ch, zt), ch), (L(ii + ch, zt), E - ch), (L(ii - deb, zt - ch), E + ch)]
+        S += [(L(ii - deb, zt - ch - cop), E + ch + cop), (L(ii, zt - ch - cop), E + ch + cop + 0.01)] if cop else []
+        S += [(L(ii, bas_p), E + F["bas_m"] - 0.01)]; V = [N3, up + N3, up, up - N3, -N3] + ([-up, -N3] if cop else [])
+        for b in bandes:
+            prof["photo"] += _bande_photo(b, F, s, [(S[j], S[j + 1], V[j]) for j in range(len(S) - 1)])
+        prof["corps"].append(_nappe(L(ii, zb), L(ii, bas_p), s, 0.0, bas_p - zb, -N3))
+    else:
+        prof["corps"].append(_nappe(L(ii, zb), L(ii, zt - ch - cop), s, 0.0, zt - ch - cop - zb, -N3))
     deb = 0.02 if cop else 0.0                                               # le chaperon dépasse de 2 cm
-    if cop:
+    if cop and not bandes:
         prof["dessus"].append(_nappe(L(ii, zt - ch - cop), L(ii - deb, zt - ch - cop), s, 0.0, deb, -up))
         prof["dessus"].append(_nappe(L(ii - deb, zt - ch - cop), L(ii - deb, zt - ch), s, 0.0, cop, -N3))
         prof["dessus"].append(_nappe(L(ee + deb, zt - ch - cop), L(ee + deb, zt - ch), s, 0.0, cop, N3))
-    prof["dessus"].append(_nappe(L(ii - deb, zt - ch), L(ii + ch, zt), s, 0.0, ch * 1.4, up - N3))
-    prof["dessus"].append(_nappe(L(ii + ch, zt), L(ee - ch, zt), s, 0.0, 2 * e, up))
-    prof["dessus"].append(_nappe(L(ee - ch, zt), L(ee + deb, zt - ch), s, 0.0, ch * 1.4, up + N3))
+    if not bandes:
+        prof["dessus"].append(_nappe(L(ii - deb, zt - ch), L(ii + ch, zt), s, 0.0, ch * 1.4, up - N3))
+        prof["dessus"].append(_nappe(L(ii + ch, zt), L(ee - ch, zt), s, 0.0, 2 * e, up))
+        prof["dessus"].append(_nappe(L(ee - ch, zt), L(ee + deb, zt - ch), s, 0.0, ch * 1.4, up + N3))
     # face extérieure : du dessus au pied, avec l'ouverture de l'arche
     bas = p["z_pied_ext"] - 0.45; a = m["arche"]
     haut = zt - ch - cop
@@ -374,13 +402,16 @@ def ajouter(m11, ref, meshes, coll):
     d = charge()
     if d is None:
         return []
-    bilan = []
+    bilan = []; F = photo()
     for k, m in enumerate(d["murs"]):
-        base = f"pont_{m['pont'].lower().replace('è', 'e')}_{m['cote']}"; q = _mur(m, k + 1); p = m["p"]
+        base = f"pont_{m['pont'].lower().replace('è', 'e')}_{m['cote']}"; q = _mur(m, k + 1, F); p = m["p"]
         meshes.append(m11.fusion([_pieces(m11, ref, q["corps"])], f"{base}_corps", m["matiere"]))
         neuf = m.get("neuf_jusqu_au_pk")
-        meshes.append(m11.fusion([_pieces(m11, ref, q["dessus"])], f"{base}_dessus", m["dessus"]))
-        if "barbacanes_pk" in m:                                               # trous d'eau au pied : rectangles sombres de 25 x 12 cm
+        if q["dessus"]:
+            meshes.append(m11.fusion([_pieces(m11, ref, q["dessus"])], f"{base}_dessus", m["dessus"]))
+        if q["photo"]:                                                         # dessus et face côté route : image des photos 360°
+            meshes.append(m11.fusion([_pieces(m11, ref, q["photo"])], f"{base}_photo", "pont_photo"))
+        if "barbacanes_pk" in m and not q["photo"]:                                               # trous d'eau au pied : rectangles sombres de 25 x 12 cm
             sg = []; zr = p["z_dessus"] - 0.44
             for b in m["barbacanes_pk"]:
                 ss = np.array([b - 0.125, b + 0.125]); o = -m["epaisseur_m"] / 2 - 0.013
@@ -433,8 +464,12 @@ def _tex(n, graine, teinte, taches, clair, joints=0.0):
 
 def matieres(px):
     """Matières propres à ces ponts (couleurs en sRVB lues sur les photos ; en jeu, voir data/reference/matieres_du_jeu.json)."""
-    n = px // 2
-    return {"pont_enduit": {"jpeg": _tex(n, 5, (0.45, 0.41, 0.36), 0.12, 0.25), "rough": 0.95}, "pont_dessus": {"jpeg": _tex(n, 6, (0.50, 0.44, 0.37), 0.16, 0.12), "rough": 0.97},
+    n = px // 2; P = {}
+    if photo():
+        import io
+        from PIL import Image
+        s = io.BytesIO(); Image.open(REF / "textures_projet" / "ponts_photo.webp").convert("RGB").save(s, "JPEG", quality=90); P = {"pont_photo": {"jpeg": s.getvalue(), "rough": 0.93}}
+    return {**P, "pont_enduit": {"jpeg": _tex(n, 5, (0.45, 0.41, 0.36), 0.12, 0.25), "rough": 0.95}, "pont_dessus": {"jpeg": _tex(n, 6, (0.50, 0.44, 0.37), 0.16, 0.12), "rough": 0.97},
             "pont_pierre": {"jpeg": _tex(n, 7, (0.52, 0.49, 0.44), 0.14, 0.2, joints=0.8), "rough": 0.95}, "pont_dessus_clair": {"jpeg": _tex(n, 8, (0.66, 0.62, 0.55), 0.10, 0.2), "rough": 0.95},
             "pont_beton": {"jpeg": _tex(n, 9, (0.62, 0.60, 0.55), 0.08, 0.1), "rough": 0.9}, "pont_lisse": {"color": [0.55, 0.64, 0.56], "rough": 0.55},
             "pont_trou": {"color": [0.02, 0.018, 0.015], "rough": 1.0}}

@@ -1,0 +1,108 @@
+{
+ "note": "Murs des ponts déroulés (ponts_photos.py), extraits de Région Sud, Panoramax, Etalab 2.0. s0, s1 : PK de relevé ; x, y : pixel du coin haut gauche ; rang 0 = bord extérieur du dessus.",
+ "texel_m": 0.005,
+ "bas_m": 0.62,
+ "taille": [
+  4096,
+  2048
+ ],
+ "hauteur_px": 224,
+ "bandes": [
+  {
+   "k": 0,
+   "mur": "Orgnon gauche",
+   "s0": 109.6,
+   "s1": 130.07999999999998,
+   "x": 0,
+   "y": 0,
+   "photos": [
+    "36242d90-e653-481d-ab95-6c5670bdf412",
+    "404623cb-b72e-4d35-94e5-d41d396bced8",
+    "7006598f-f380-4096-9441-2bfb6d48cdc8",
+    "85071b98-9341-4ffc-aeb4-70c52f7516e3",
+    "cdf2fc72-dacd-400d-9c7b-937ce367e733",
+    "e545c47c-3a96-42c6-a91a-989f68cef99e",
+    "ee627374-44ac-424b-8957-f327c83a060e"
+   ]
+  },
+  {
+   "k": 0,
+   "mur": "Orgnon gauche",
+   "s0": 130.07999999999998,
+   "s1": 140.3,
+   "x": 0,
+   "y": 240,
+   "photos": [
+    "36242d90-e653-481d-ab95-6c5670bdf412",
+    "404623cb-b72e-4d35-94e5-d41d396bced8",
+    "7006598f-f380-4096-9441-2bfb6d48cdc8",
+    "85071b98-9341-4ffc-aeb4-70c52f7516e3",
+    "cdf2fc72-dacd-400d-9c7b-937ce367e733",
+    "e545c47c-3a96-42c6-a91a-989f68cef99e",
+    "ee627374-44ac-424b-8957-f327c83a060e"
+   ]
+  },
+  {
+   "k": 1,
+   "mur": "Orgnon droite",
+   "s0": 116.6,
+   "s1": 137.07999999999998,
+   "x": 0,
+   "y": 480,
+   "photos": [
+    "36242d90-e653-481d-ab95-6c5670bdf412",
+    "404623cb-b72e-4d35-94e5-d41d396bced8",
+    "63094410-dbc0-4772-8a17-8ef875e76df5",
+    "7006598f-f380-4096-9441-2bfb6d48cdc8",
+    "85071b98-9341-4ffc-aeb4-70c52f7516e3",
+    "e545c47c-3a96-42c6-a91a-989f68cef99e",
+    "ee627374-44ac-424b-8957-f327c83a060e"
+   ]
+  },
+  {
+   "k": 1,
+   "mur": "Orgnon droite",
+   "s0": 137.07999999999998,
+   "s1": 144.3,
+   "x": 0,
+   "y": 720,
+   "photos": [
+    "36242d90-e653-481d-ab95-6c5670bdf412",
+    "404623cb-b72e-4d35-94e5-d41d396bced8",
+    "63094410-dbc0-4772-8a17-8ef875e76df5",
+    "7006598f-f380-4096-9441-2bfb6d48cdc8",
+    "85071b98-9341-4ffc-aeb4-70c52f7516e3",
+    "e545c47c-3a96-42c6-a91a-989f68cef99e",
+    "ee627374-44ac-424b-8957-f327c83a060e"
+   ]
+  },
+  {
+   "k": 2,
+   "mur": "Angèle gauche",
+   "s0": 1908.2,
+   "s1": 1925.6,
+   "x": 0,
+   "y": 960,
+   "photos": [
+    "23908426-3605-4f14-bcec-0b224851f6db",
+    "26ef23bd-b648-46ed-825c-a4a1774e434f",
+    "2b600ca8-a19e-48dc-b938-7fbe3203d7bd",
+    "a05be556-83b7-4839-81b4-3d70c2f17ebe"
+   ]
+  },
+  {
+   "k": 3,
+   "mur": "Angèle droite",
+   "s0": 1910.2,
+   "s1": 1926.2,
+   "x": 0,
+   "y": 1200,
+   "photos": [
+    "23908426-3605-4f14-bcec-0b224851f6db",
+    "26ef23bd-b648-46ed-825c-a4a1774e434f",
+    "2b600ca8-a19e-48dc-b938-7fbe3203d7bd",
+    "a05be556-83b7-4839-81b4-3d70c2f17ebe"
+   ]
+  }
+ ]
+}

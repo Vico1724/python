@@ -507,7 +507,12 @@ class Scene:
         o = sc.camera
         if o is None:
             o = bpy.data.objects.new("camera", bpy.data.cameras.new("camera")); sc.collection.objects.link(o); sc.camera = o
-        c = o.data; c.sensor_fit = "HORIZONTAL"; c.angle = math.radians(cam["fov_deg"]); c.clip_start, c.clip_end = 0.1, 60000
+        c = o.data; c.sensor_fit = "HORIZONTAL"; c.clip_start, c.clip_end = 0.1, 60000
+        if "az" in cam:                                            # panorama : azimut et élévation réguliers, comme la photo 360°
+            c.type = "PANO"; q = c if hasattr(c, "latitude_min") else c.cycles; q.panorama_type = "EQUIRECTANGULAR"
+            q.longitude_min, q.longitude_max = (math.radians(v) for v in cam["az"]); q.latitude_min, q.latitude_max = (math.radians(v) for v in cam["el"])
+        else:
+            c.type = "PERSP"; c.angle = math.radians(cam["fov_deg"])
         o.location = self.local(cam["position"]); o.rotation_euler = (math.radians(90 + cam["elevation_deg"]), 0, -math.radians(cam["cap_deg"]))
         r.filepath = str(sortie); bpy.ops.render.render(write_still=True)
 
