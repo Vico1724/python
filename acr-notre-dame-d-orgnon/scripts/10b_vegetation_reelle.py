@@ -77,7 +77,25 @@ def lire_table():
     num = lambda k: np.array([float(r[k] or "nan") for r in L])  # noqa: E731
     V = {"xy": np.column_stack([num("x_l93"), num("y_l93")]), "c": np.column_stack([num("x_houppier"), num("y_houppier")]), "H": num("hauteur_m"), "base": num("base_m"), "R": num("rayon_m"), "diam": num("diametre_m"),
             "etage": num("etage").astype(int), "ess": np.array([r["essence"] for r in L], dtype=object), "photo": np.array([r["source"] != "laser" for r in L])}
-    V["forme"] = formes_lues(V); return V
+    corriger(V, L); V["forme"] = formes_lues(V); return V
+
+
+def corriger(V, L):
+    """Vergers et plantes relues à la main (data/reference/plantes_corrigees.json) : sur place, sans changer le nombre ni l'ordre des lignes."""
+    f = REF / "plantes_corrigees.json"
+    if not f.exists():
+        return
+    J = json.loads(f.read_text(encoding="utf-8")); n = 0
+    for e in J["vergers"]:
+        g = shapely.contains_xy(shapely.Polygon(e["contour"]), V["c"][:, 0], V["c"][:, 1]) & (V["H"] >= 1.5) & (V["H"] <= 9.0) & ~V["photo"]; V["ess"][g] = e["essence"]; n += int(g.sum())
+    B = pb.bords()
+    for e in J["plantes"]:
+        q = np.array([[np.interp(e["pk_m"], B[0], B[1][e["cote"]][:, k]) for k in (0, 1)]]); u = pb.vers_l_exterieur(np.array([e["pk_m"]]), np.array([-1.0 if e["cote"] == "gauche" else 1.0])); q = (q + e["bord_m"] * np.asarray(u).reshape(1, 2))[0]
+        d = np.hypot(*(V["c"] - q).T); i = int(d.argmin())
+        if d[i] > 2.0:
+            print(f"plante corrigée du PK {e['pk_m']} : aucune plante de la table à moins de 2 m ({d[i]:.1f} m)"); continue
+        V["ess"][i], V["H"][i], V["R"][i], V["base"][i], V["etage"][i] = e["essence"], e["hauteur_m"], e["rayon_m"], 0.1 * e["hauteur_m"], 1; V["c"][i] = V["xy"][i] = q; n += 1
+    print(f"plantes corrigées à la main : {n}")
 
 
 FORMES = (("B4", ("quatre troncs",)), ("B3", ("trois troncs", "plusieurs troncs", "plusieurs gros troncs", "cépée", "bouquet")), ("B2", ("deux troncs", "double tronc", "tronc double", "troncs en v ", "jumeau", "jumel")),

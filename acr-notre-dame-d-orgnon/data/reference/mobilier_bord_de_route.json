@@ -3319,14 +3319,14 @@
    "source": "vidéo de course, depart : g1 0 s (dépanneuse à plateau : le jeu n'en a pas, fourgon à la place)"
   },
   {
-   "type": "voiture_garee_organisation",
-   "pk_m": 142.0,
+   "type": "voiture_garee_break",
+   "pk_m": 141.6,
    "cote": "gauche",
-   "decalage_m": 4.0,
-   "lacet_en_plus_deg": -85,
+   "decalage_m": 4.6,
+   "lacet_en_plus_deg": -104,
    "nature": "rallye",
    "vu": true,
-   "source": "vidéo de course, depart : g1 32,6 s"
+   "source": "vidéo de course, depart : g1 32,4 à 33,2 s : break bleu nuit garé dans l'entrée du petit chemin, juste derrière le poteau et le bout du parapet"
   },
   {
    "type": "projet_RadioAnnonceMat",
@@ -4006,6 +4006,40 @@
   },
   {
    "type": "rocher_c",
+   "pk_m": 139.7,
+   "cote": "gauche",
+   "decalage_m": 1.18,
+   "echelle": 0.82,
+   "enfoncement_m": 0.2,
+   "nature": "permanent",
+   "source": "roc2001 : bloc calcaire gris, environ 0,9 m de large, juste derrière le bout du parapet",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.56,
+    "hauteur_m": 0.85,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_b",
+   "pk_m": 144.1,
+   "cote": "droite",
+   "decalage_m": 0.5,
+   "echelle": 0.8,
+   "enfoncement_m": 0.1,
+   "nature": "permanent",
+   "source": "roc2002 : bloc calcaire moussu, environ 0,8 m de large, juste après le bout du parapet",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.55,
+    "hauteur_m": 0.7,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_c",
    "pk_m": 149.9,
    "cote": "droite",
    "decalage_m": 1.28,
@@ -4608,18 +4642,18 @@
   },
   {
    "type": "rocher_c",
-   "pk_m": 989.0,
+   "pk_m": 989.4,
    "cote": "gauche",
-   "decalage_m": 3.79,
-   "echelle": 1.33,
-   "enfoncement_m": 0.32,
+   "decalage_m": 2.27,
+   "echelle": 0.99,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
-   "source": "roc0405 : pierres brun rose dressées au pied d'un figuier, dans l'herbe sèche à l'angle du",
+   "source": "roc0405 : deux pierres brun rose dressées, 0,5 m de large, devant un arbuste vert clair, d",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.9,
-    "hauteur_m": 1.2,
+    "diametre_m": 0.67,
+    "hauteur_m": 1.1,
     "enfoui_m": 0.3
    }
   },

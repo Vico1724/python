@@ -35,24 +35,27 @@ S_PAROI = 2.0             # m par répétition de texture (comme 11_route_ouvrag
 MURS = [
     {"pont": "Orgnon", "cote": "gauche", "epaisseur_m": 0.50, "matiere": "pont_enduit", "dessus": "pont_dessus", "usure_m": 0.012,
      "photos": "PK 106, 112, 118, 125, 131",
-     "s": [109.6, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 140.3],
+     "s": [109.6, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 122, 124, 126, 128, 130, 132, 134, 136, 138, 139.35],      # bout relu sur quatre photos (28/12) : au-delà, c'est un gros bloc et le poteau
      "t": [-3.25, -3.02, -2.95, -2.89, -2.80, -2.70, -2.62, -2.56, -2.49, -2.45, -2.43, -2.44, -2.50, -2.50, -2.54, -2.48, -2.44, -2.48, -2.54, -2.52, -2.55],
      "h": [.25, .28, .31, .36, .40, .41, .42, .45, .46, .48, .50, .53, .53, .52, .53, .54, .53, .50, .49, .49, .46]},
     {"pont": "Orgnon", "cote": "droite", "epaisseur_m": 0.50, "matiere": "pont_enduit", "dessus": "pont_dessus", "usure_m": 0.012,
      "photos": "PK 111, 112, 120, 136", "barbacanes_pk": [119.2, 122.4, 125.6, 128.8, 132.0, 135.2, 138.4, 141.6],
-     "s": [116.6, 117.1, 117.5, 117.9, 118.3, 119, 120, 121, 122, 123, 124, 125, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144.3],
-     "t": [3.36, 3.23, 3.14, 3.05, 2.99, 2.92, 2.85, 2.77, 2.71, 2.64, 2.58, 2.54, 2.52, 2.51, 2.46, 2.39, 2.32, 2.25, 2.23, 2.24, 2.21, 2.13],
-     "h": [.04, .09, .20, .34, .41, .43, .44, .45, .46, .48, .49, .50, .51, .50, .50, .50, .50, .50, .50, .50, .45, .41]},
+     "s": [116.6, 117.1, 117.5, 117.9, 118.3, 119, 120, 121, 122, 123, 124, 125, 126, 128, 130, 132, 134, 136, 138, 140, 142, 143.5],      # bout relu sur quatre photos (28/12) : au-delà, un bloc moussu
+     "t": [3.36, 3.23, 3.14, 3.05, 2.99, 2.92, 2.85, 2.77, 2.71, 2.64, 2.58, 2.54, 2.52, 2.51, 2.46, 2.39, 2.32, 2.25, 2.23, 2.24, 2.21, 2.15],
+     "h": [.04, .09, .20, .34, .41, .43, .44, .45, .46, .48, .49, .50, .51, .50, .50, .50, .50, .50, .50, .50, .45, .42]},
     {"pont": "Angèle", "cote": "gauche", "epaisseur_m": 0.50, "matiere": "pont_pierre", "dessus": "pont_dessus_clair", "usure_m": 0.015,
      "photos": "PK 1903, 1909, 1916, 1918", "neuf_jusqu_au_pk": 1912.6,
-     "s": [1908.2, 1909, 1910.2, 1911, 1912, 1913, 1914, 1915, 1916, 1917, 1918, 1919, 1920, 1921, 1922, 1923, 1924, 1925, 1925.6],
-     "t": [-2.62, -2.50, -2.38, -2.38, -2.41, -2.46, -2.53, -2.59, -2.64, -2.70, -2.73, -2.77, -2.81, -2.84, -2.89, -2.99, -3.12, -3.28, -3.40],
-     "h": [.15, .25, .41, .46, .47, .49, .50, .52, .52, .52, .53, .52, .48, .45, .44, .42, .39, .31, .24]},
+     # bout refait en béton : une dalle en pente de 1,75 m puis une dalle plate, plus étroites que le vieux mur (coins recoupés sur trois
+     # photos à 3 cm près, 28/12 ; le nuage laser donne la même pente)
+     "s": [1908.75, 1909.6, 1910.5, 1911.5, 1912.55, 1912.65, 1914, 1915, 1916, 1917, 1918, 1919, 1920, 1921, 1922, 1923, 1923.8, 1924.3, 1924.85],
+     "t": [-2.53, -2.47, -2.415, -2.41, -2.42, -2.43, -2.53, -2.59, -2.64, -2.70, -2.73, -2.77, -2.81, -2.84, -2.89, -2.99, -3.09, -3.17, -3.26],
+     "h": [.09, .28, .48, .48, .49, .50, .50, .52, .52, .52, .53, .52, .48, .45, .44, .42, .38, .31, .22],
+     "epaisseurs": [[1908.75, 0.36], [1910.5, 0.39], [1912.55, 0.40], [1912.65, 0.50], [1924.85, 0.50]]},
     {"pont": "Angèle", "cote": "droite", "epaisseur_m": 0.50, "matiere": "pont_pierre", "dessus": "pont_dessus_clair", "usure_m": 0.015,
      "photos": "PK 1905, 1912, 1918",
-     "s": [1910.2, 1911, 1912, 1913, 1914, 1915, 1916, 1917, 1918, 1919, 1920, 1921, 1922, 1923, 1924, 1925, 1926.2],
-     "t": [2.72, 2.58, 2.44, 2.35, 2.30, 2.28, 2.27, 2.22, 2.12, 2.03, 1.98, 1.93, 1.88, 1.88, 1.95, 2.05, 2.30],
-     "h": [.53, .53, .50, .49, .50, .52, .52, .54, .54, .53, .51, .48, .45, .44, .42, .39, .36]},
+     "s": [1910.2, 1911, 1912, 1913, 1914, 1915, 1916, 1917, 1918, 1919, 1920, 1921, 1922, 1923, 1923.6, 1924.0, 1924.6, 1925.15],
+     "t": [2.72, 2.58, 2.44, 2.35, 2.30, 2.28, 2.27, 2.22, 2.12, 2.03, 1.98, 1.93, 1.88, 1.88, 1.92, 1.95, 2.00, 2.06],
+     "h": [.53, .53, .50, .49, .50, .52, .52, .54, .54, .53, .51, .49, .47, .47, .46, .41, .37, .33]},
     # troisième pont : bordure de béton de 25 cm de large et 12 cm de haut, poteaux et lisses au-dessus
     {"pont": "Peyruis", "cote": "gauche", "epaisseur_m": 0.26, "matiere": "pont_beton", "dessus": "pont_beton", "usure_m": 0.006,
      "photos": "PK 3150, 3155, 3166",
@@ -85,7 +88,8 @@ def releve():
         s = np.unique(np.round(np.append(np.arange(S[0], S[-1], PAS), S[-1]), 3))
         t, h = PchipInterpolator(S, m["t"])(s), PchipInterpolator(S, m["h"])(s)
         sg = -1.0 if m["cote"] == "gauche" else 1.0
-        ext = sg * t + m["epaisseur_m"] / 2
+        E_ = np.array(m.get("epaisseurs", [[S[0], m["epaisseur_m"]]]), float); demi = np.interp(s, E_[:, 0], E_[:, 1]) / 2
+        ext = sg * t + demi
         D = lb.troncon(S[0] - 3, S[-1] + 3); P = D["xyz"]; ps, pt = lb.repere_route(P[:, :2])
         z0 = zroute(ps); dh = P[:, 2] - z0; q = sg * pt - np.interp(ps, s, ext)
         pied = np.full(len(s), np.nan)
@@ -100,7 +104,7 @@ def releve():
         ok = np.isfinite(pied)
         pied = np.interp(s, s[ok], pied[ok])
         pied = np.minimum(gaussian_filter1d(median_filter(pied, 5, mode="nearest"), 1.2, mode="nearest"), -0.03)
-        x, y = cp.sur_axe(s, t); xi, yi = cp.sur_axe(s, t - sg * m["epaisseur_m"] / 2); xe, ye = cp.sur_axe(s, t + sg * m["epaisseur_m"] / 2)
+        x, y = cp.sur_axe(s, t); xi, yi = cp.sur_axe(s, t - sg * demi); xe, ye = cp.sur_axe(s, t + sg * demi)
         za = zroute(s)
         r = {k: m[k] for k in ("pont", "cote", "epaisseur_m", "matiere", "dessus", "usure_m", "photos") if k in m}
         for k in ("barbacanes_pk", "neuf_jusqu_au_pk"):
@@ -109,6 +113,8 @@ def releve():
         r["points"] = {"pk": s.round(2).tolist(), "t_milieu": t.round(3).tolist(), "x": np.round(x, 3).tolist(), "y": np.round(y, 3).tolist(),
                        "x_int": np.round(xi, 3).tolist(), "y_int": np.round(yi, 3).tolist(), "x_ext": np.round(xe, 3).tolist(), "y_ext": np.round(ye, 3).tolist(),
                        "z_dessus": np.round(za + h, 3).tolist(), "z_pied_ext": np.round(za + pied, 3).tolist()}
+        if "epaisseurs" in m:
+            r["points"]["demi"] = np.round(demi, 3).tolist()
         if "poteaux" in m:
             r["poteaux"] = []
             for k, tt, hh in m["poteaux"]:
@@ -139,6 +145,7 @@ def charge():
         p = m["p"] = {k: np.array(v, float) for k, v in m["points"].items()}
         n = np.column_stack([p["x_ext"] - p["x_int"], p["y_ext"] - p["y_int"]]); m["n"] = n / np.linalg.norm(n, axis=1, keepdims=True)   # vers l'extérieur
         m["arche"] = next((a for a in d["arches"] if a["pont"] == m["pont"]), None)
+        p.setdefault("demi", np.full(len(p["pk"]), m["epaisseur_m"] / 2))                  # demi-épaisseur, point par point
     return d
 
 
@@ -151,7 +158,7 @@ def caler_bords(s, B):
     for m in (d or {"murs": []})["murs"]:
         c, sg = (0, -1.0) if m["cote"] == "gauche" else (1, 1.0)
         p = m["p"]; dans = (s >= p["pk"][0] - 1.5) & (s <= p["pk"][-1] + 1.5)
-        f = sg * np.interp(s, p["pk"], p["t_milieu"]) - m["epaisseur_m"] / 2
+        f = sg * np.interp(s, p["pk"], p["t_milieu"]) - np.interp(s, p["pk"], p["demi"])
         ecart = f - sg * B[:, c]
         w = np.clip((0.60 - ecart) / 0.30, 0, 1); bout = np.clip(np.minimum(s - p["pk"][0] + 1.5, p["pk"][-1] + 1.5 - s) / 1.5, 0, 1)
         B[:, c] = np.where(dans, B[:, c] + sg * w * bout * (ecart + DANS_LE_MUR), B[:, c]); sur |= dans
@@ -304,7 +311,7 @@ def _bande_photo(b, F, s, profil):
 
 def _mur(m, k, F=None):
     """Nappes d'un mur, par matière. `k` : graine ; `F` : image déroulée des photos (dessus et face côté route)."""
-    p, n = m["p"], m["n"]; s = p["pk"]; e = m["epaisseur_m"] / 2; us = m["usure_m"]; N3 = np.column_stack([n, np.zeros(len(n))]); up = np.tile([0, 0, 1.0], (len(s), 1))
+    p, n = m["p"], m["n"]; s = p["pk"]; e = p["demi"]; us = m["usure_m"]; N3 = np.column_stack([n, np.zeros(len(n))]); up = np.tile([0, 0, 1.0], (len(s), 1))
     C = np.column_stack([p["x"], p["y"]]); neuf = s <= m.get("neuf_jusqu_au_pk", -1e9)
     amp = np.where(neuf, 0.15 * us, us)
     bi, be = (_bruit1d(s, k * 10 + j, 0.9) * amp for j in (1, 2)); bz = (_bruit1d(s, k * 10 + 3, 0.7) * 0.6 + _bruit1d(s, k * 10 + 4, 2.7)) * amp
@@ -316,7 +323,7 @@ def _mur(m, k, F=None):
     prof = {"dessus": [], "corps": [], "photo": []}
     bandes = [b for b in F["bandes"] if b["k"] == k - 1] if F else []
     if bandes:                                                         # vraie matière lue sur les photos : un seul profil, chaperon compris
-        deb = 0.02 if cop else 0.0; E = 2 * e; bas_p = zt - (F["bas_m"] - 0.01); S = [(L(ee + deb, zt - ch - cop), 0.0), (L(ee + deb, zt - ch), 0.0), (L(ee - ch, zt), ch), (L(ii + ch, zt), E - ch), (L(ii - deb, zt - ch), E + ch)]
+        deb = 0.02 if cop else 0.0; E = m["epaisseur_m"]; bas_p = zt - (F["bas_m"] - 0.01); S = [(L(ee + deb, zt - ch - cop), 0.0), (L(ee + deb, zt - ch), 0.0), (L(ee - ch, zt), ch), (L(ii + ch, zt), E - ch), (L(ii - deb, zt - ch), E + ch)]
         S += [(L(ii - deb, zt - ch - cop), E + ch + cop), (L(ii, zt - ch - cop), E + ch + cop + 0.01)] if cop else []
         S += [(L(ii, bas_p), E + F["bas_m"] - 0.01)]; V = [N3, up + N3, up, up - N3, -N3] + ([-up, -N3] if cop else [])
         for b in bandes:

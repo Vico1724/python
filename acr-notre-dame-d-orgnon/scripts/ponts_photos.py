@@ -23,6 +23,7 @@ TEXEL = 0.005                     # m par pixel
 BAS = 0.62                        # m : la face côté route est lue de 62 cm sous le dessus jusqu'en haut
 COTE_X, COTE_Y = 4096, 2048
 PONTS = ("Orgnon", "Angèle")      # les bordures du troisième pont sont cachées par l'herbe : elles gardent un béton général
+SANS_CALAGE = ("Angèle",)         # à découvert, la position publiée est juste à 5 cm près (coins recoupés sur trois photos) ; le calage s'y trompait
 CLAIR_FACE = 1.5                  # une face verticale reçoit moins de ciel que la chaussée, qui sert de repère de lumière
 # Haut de la voiture du relevé dans l'image : élévation (degrés) tous les 15° d'azimut, de 0 à 180 (mesuré sur 30 photos)
 VOITURE = (-27.4, -27.5, -34.5, -38.5, -43.8, -46.6, -47.8, -46.5, -42.4, -38.0, -32.0, -30.0, -29.8)
@@ -48,13 +49,13 @@ def places():
 def grille(m, s, H):
     """Points (h, l, 3) et normales de la bande déroulée d'un mur aux abscisses `s` : rang 0 = bord extérieur du dessus, dernier rang = pied."""
     p, n = m["p"], m["n"]; e = m["epaisseur_m"]; I = lambda v: np.interp(s, p["pk"], v)  # noqa: E731
-    C = np.column_stack([I(p["x"]), I(p["y"])]); nn = np.column_stack([I(n[:, 0]), I(n[:, 1])]); nn /= np.linalg.norm(nn, axis=1, keepdims=True); z = I(p["z_dessus"])
+    dm = I(p["demi"])[:, None]; C = np.column_stack([I(p["x"]), I(p["y"])]); nn = np.column_stack([I(n[:, 0]), I(n[:, 1])]); nn /= np.linalg.norm(nn, axis=1, keepdims=True); z = I(p["z_dessus"])
     v = (np.arange(H) + 0.5) * TEXEL; P, N = np.zeros((H, len(s), 3)), np.zeros((H, len(s), 3))
     for i, a in enumerate(v):
         if a < e:                                                     # dessus, de l'extérieur vers la route
-            P[i, :, :2], P[i, :, 2], N[i] = C + (e / 2 - a) * nn, z, (0, 0, 1)
+            P[i, :, :2], P[i, :, 2], N[i] = C + dm * (1 - 2 * a / e) * nn, z, (0, 0, 1)
         else:                                                         # face côté route, vers le bas
-            P[i, :, :2], P[i, :, 2] = C - e / 2 * nn, z - (a - e); N[i, :, :2] = -nn
+            P[i, :, :2], P[i, :, 2] = C - dm * nn, z - (a - e); N[i, :, :2] = -nn
     return P, N
 
 
@@ -63,10 +64,10 @@ def aretes(d, s0):
     out = []
     for m in d["murs"]:
         p = m["p"]; s = np.arange(max(p["pk"][0] + 0.3, s0 - 3.2), min(p["pk"][-1] - 0.3, s0 + 3.2), 0.08)
-        if len(s) < 12 or m["pont"] not in PONTS:
+        if len(s) < 12 or m["pont"] not in PONTS or m["pont"] in SANS_CALAGE:
             continue
         I = lambda v: np.interp(s, p["pk"], v)  # noqa: E731
-        c = np.column_stack([I(p["x"]), I(p["y"])]); n = np.column_stack([I(m["n"][:, 0]), I(m["n"][:, 1])]); z = I(p["z_dessus"]); e = m["epaisseur_m"] / 2; f = lambda o, dz: np.column_stack([c + o * n, z + dz])  # noqa: E731
+        c = np.column_stack([I(p["x"]), I(p["y"])]); n = np.column_stack([I(m["n"][:, 0]), I(m["n"][:, 1])]); z = I(p["z_dessus"]); e = I(p["demi"]); f = lambda o, dz: np.column_stack([c + o[:, None] * n, z + dz])  # noqa: E731
         out.append(([f(-e + 0.05, 0), f(-e + 0.10, 0)], [f(-e, -0.06), f(-e, -0.12)])); out.append(([f(e - 0.06, 0), f(e - 0.12, 0)], [f(e + 0.06, 0.0), f(e + 0.14, 0.0)]))
     return out
 
