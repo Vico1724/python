@@ -1,10 +1,10 @@
 Fichier : scripts/15b_sols_du_jeu.py
-Pourquoi : Le sol suit ce qui est lu sur les photos au bord de la route (scripts/bords_lus.py) et la vraie roche nue
+Pourquoi : Le sol suit ce qui est lu sur les photos au bord de la route (scripts/bords_lus.py, puis tous les 25 cm scripts/sol_des_photos.py) et la vraie roche nue
 (scripts/outils/roche_nue.py et les parois du laser), au lieu de couvrir de roche toute pente raide.
 Vérifier : part de roche faible hors des parois ; ouvrir modele/sols_jeu/apercu_matieres.jpg.
 
 diff --git a/scripts/15b_sols_du_jeu.py b/scripts/15b_sols_du_jeu.py
-index 71f3042..79c96b1 100644
+index 71f3042..26b87df 100644
 --- a/scripts/15b_sols_du_jeu.py
 +++ b/scripts/15b_sols_du_jeu.py
 @@ -154,6 +154,13 @@ def main():
@@ -21,7 +21,7 @@ index 71f3042..79c96b1 100644
      del mnt, gx, gy
      mnh[~np.isfinite(mnh)] = 0.0
      irc, _ = lire("ortho_irc_20cm.tif", forme, [1, 2])                      # proche infrarouge, rouge
-@@ -248,6 +255,23 @@ def main():
+@@ -248,6 +255,25 @@ def main():
          p[k] *= (1.0 - accot)                   # sous la chaussée et dans le liseré : le fond pierreux seul
      p["herbe_haute"] += herbe * 0.95
  
@@ -34,6 +34,8 @@ index 71f3042..79c96b1 100644
 +        ll, cc = np.nonzero(pres); XX, YY = tr * (cc + 0.5, ll + 0.5); de = d_ext[ll, cc].copy(); pr_ = np.zeros(forme, np.float32); pr_[ys, xs] = np.where(dedans, 0.0, d_bord); ici = pr_[ll, cc] > 0
 +        de[ici] = pr_[ll, cc][ici]; rg = np.random.default_rng(GRAINE + 27); champs = [bruit(forme, m, rg)[ll, cc] for m in (3, 8, 24)]
 +        poids_lu = bords_lus.peindre(p, XX, YY, ll, cc, de, champs)
++        import sol_des_photos                                # puis l'herbe, la litière et la pierre à leur vraie place, à 25 cm près
++        vu = sol_des_photos.peindre(p, XX, YY, ll, cc, de); print(f"  dont {float((vu > 0.5).sum()) * tr.a ** 2:.0f} m2 d'après la carte des photos (scripts/sol_des_photos.py)", flush=True)
 +        import paquet_roche                                  # sol peint en roche sous les parois du projet et juste autour d'elles
 +        m_par = paquet_roche.carte_de_roche(tr, forme); m_par[sur_route] = 0.0
 +        for k in COUCHES:

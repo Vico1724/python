@@ -31,6 +31,7 @@ TOUTES = ((0.88, 0.69, 0.50), (0.80, 0.65, 0.44), (0.68, 0.55, 0.36), (0.62, 0.5
 PRES_M = (6.0, 12.0)
 FORCE_CLARTE, FORCE_TEINTE = 0.5, 0.85                 # la clarté d'une photo garde un reste d'ombre et de soleil ; la teinte est plus sûre
 CLARTE, TEINTE = (0.72, 1.35), (0.78, 1.28)
+SOUS_BOIS = {"route_m": (12.0, 22.0), "taux": 0.75, "teinte": (0.62, 0.68, 0.48)}          # sous les arbres, loin de la route : sous-bois sombre, réglé en jeu à La Sainte Baume (SOUS_VEG, « couloir »)
 
 
 def _lin(c):
@@ -116,6 +117,7 @@ def corriger(carte, x93, y93, bilan=None):
     pk, t, d, _ = pb.au_bord(xy[k], pb.bords()); e = ecart_local(pk, t, np.maximum(d, 0.0)); L = np.array([0.2126, 0.7152, 0.0722]); cl = e @ L; te = e / cl[:, None]
     cl = np.clip(cl ** FORCE_CLARTE, *CLARTE); te = np.clip(te ** FORCE_TEINTE, *TEINTE); w = 1 - np.clip((d - PRES_M[0]) / (PRES_M[1] - PRES_M[0]), 0, 1); w = (w * w * (3 - 2 * w))[:, None]
     r = f.reshape(-1, 3); r[k] = r[k] * (1 - w) + _srvb(_lin(REFERENCE) * te * cl[:, None]) * w
+    loin = cKDTree(axe["P"][::3, :2]).query(xy, distance_upper_bound=60.0)[0].reshape(x93.shape); a_, b_ = SOUS_BOIS["route_m"]; u = np.clip((np.where(np.isfinite(loin), loin, 60.0) - a_) / (b_ - a_), 0, 1); sb = (SOUS_BOIS["taux"] * u * u * (3 - 2 * u))[..., None] * c; f *= 1 - sb + sb * np.array(SOUS_BOIS["teinte"], np.float32)
     aires = eclaircir_aires(r, xy)
     if bilan is not None:
         bilan.update({"aires_eclaircies": aires, "part_sous_couvert": round(float(c.mean()), 3), "pixels_pres_de_la_route": int(len(k)), "clarte_5_50_95": np.percentile(cl, [5, 50, 95]).round(2).tolist(), "rouge_sur_bleu_5_50_95": np.percentile(te[:, 0] / te[:, 2], [5, 50, 95]).round(2).tolist()})

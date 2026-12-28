@@ -1,6 +1,6 @@
 Fichier : scripts/tout_lancer.py
 Pourquoi : Deux étapes de plus : 07c (71, altitudes au laser) et 10b (100, vraie végétation).
-Vérifier : python scripts/tout_lancer.py --aide les montre.
+Vérifier : python scripts/tout_lancer.py --liste les montre.
 
 diff --git a/scripts/tout_lancer.py b/scripts/tout_lancer.py
 index 4ec3ba4..dd3e1ef 100644

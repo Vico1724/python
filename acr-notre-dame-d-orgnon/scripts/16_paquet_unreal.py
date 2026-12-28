@@ -1291,6 +1291,7 @@ def lointain(P, ref, args, pkf):
     centre_e4 = None
     n = 0
     pentes = Pentes() if not P.echantillon and args.falaises else None
+    hv_sous, sous_bois = None, []
     teintees = []
     n_falaises = [0, 0, 0]
     for m in ms:
@@ -1316,6 +1317,9 @@ def lointain(P, ref, args, pkf):
             # sont très sombres sur la photo (66 sur 255 pour le massif au sud), et bleu ardoise une fois dans le jeu
             a = np.asarray(im, np.float32) / 255.0
             im = Image.fromarray(np.clip(255.0 * LOIN_GAIN * a ** LOIN_GAMMA + 0.5, 0, 255).astype(np.uint8), "RGB")
+        if not P.echantillon and args.lointain_rasant:                               # NDO : sol sous les bois des versants (SOUS_VEG de La Sainte Baume)
+            import sous_vegetation
+            hv_sous = hv_sous or sous_vegetation.Hauteur(); im, p_ = sous_vegetation.teinter(im, m["uv"], g, ref, hv_sous, pkf.t); sous_bois.append(p_)
         if pentes is not None:
             im, part = teinte_falaises(im, m, ref, pentes, origine=im0)
             if part > 0:
@@ -1399,6 +1403,8 @@ def lointain(P, ref, args, pkf):
     if n_falaises[0]:
         print(f"  falaises des versants : {n_falaises[1]} faces raides habillées de roche, en {n_falaises[0]} maillages, "
               f"{n_falaises[2]} triangles rendus")
+    if any(sous_bois):
+        print(f"  sous-bois des versants : {sum(q > 0 for q in sous_bois)} images lointaines reteintées (scripts/sous_vegetation.py)")
     if teintees:
         print(f"  falaises : {len(teintees)} images lointaines teintées ; les plus rocheuses : "
               + ", ".join(f"{t} {100 * p:.0f} %" for p, t in sorted(teintees, reverse=True)[:4]))

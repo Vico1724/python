@@ -1,11 +1,12 @@
 Fichier : scripts/08_modele_3d.py
-Pourquoi : Trois ajouts : le vrai dessus des ponts (scripts/ponts.py), des points de terrain au pied des parois relevées au laser, et un terrain
+Pourquoi : Cinq ajouts : le vrai dessus des ponts (scripts/ponts.py), des points de terrain au pied des parois relevées au laser, et un terrain
 toujours forcé de passer DERRIÈRE la roche visible (paquet_roche.sommets_du_terrain et passer_derriere) : sans cela, des pointes de terre
-sortaient devant les parois.
-Vérifier : 08 finit sans erreur en 80 s environ ; la ligne « terrain derrière la roche » donne moins de 0,5 % de points encore cachés.
+sortaient devant les parois. Triangulation calculée autour d'un point proche : en Lambert-93 brut, elle perdait 120 000 sommets sur 448 000
+(la v26 a sans doute le même défaut, sans effet visible connu). Les deux bouts de la route sont fermés par des points tous les 50 cm.
+Vérifier : 08 finit sans erreur en 50 s environ ; la ligne « terrain derrière la roche » donne une douzaine de points encore cachés sur 590 000 ; bords partagés à 100 %.
 
 diff --git a/scripts/08_modele_3d.py b/scripts/08_modele_3d.py
-index b5dae75..cc8af86 100644
+index b5dae75..9f6b5eb 100644
 --- a/scripts/08_modele_3d.py
 +++ b/scripts/08_modele_3d.py
 @@ -41,6 +41,7 @@ from shapely.geometry import LineString, Point, Polygon
@@ -26,7 +27,7 @@ index b5dae75..cc8af86 100644
  
  
  def runs(mask):
-@@ -253,23 +255,39 @@ def terrain(ch, ref, deck, mnt, bands, tex_px, quality, ortho):
+@@ -253,23 +255,41 @@ def terrain(ch, ref, deck, mnt, bands, tex_px, quality, ortho):
          if b - a >= 1:
              ring = np.vstack([ch["G"][a:b + 1, :2], ch["D"][a:b + 1, :2][::-1]])
              holes.append(shapely.make_valid(Polygon(ring)))
@@ -47,30 +48,42 @@ index b5dae75..cc8af86 100644
  
      # sommets de bord (exactement ceux de la route) et recalage du MNT sur 2 m
 -    E = np.vstack([ch["G"][~deck], ch["D"][~deck]])
-+    E = np.vstack([ch["G"][~deck & ~pts["oter"]["gauche"]], ch["D"][~deck & ~pts["oter"]["droite"]], pts["sommets"]])
++    # NDO : les deux bouts de la chaussée aussi, tous les 50 cm : sans eux il restait un trou de 50 cm au bout du ruban
++    f = np.linspace(0, 1, 6)[1:, None]; bouts = np.vstack([np.vstack([ch["G"][i] + (ch["A"][i] - ch["G"][i]) * f, ch["A"][i] + (ch["D"][i] - ch["A"][i]) * f[:-1]]) for i in (0, -1)])
++    E = np.vstack([ch["G"][~deck & ~pts["oter"]["gauche"]], ch["D"][~deck & ~pts["oter"]["droite"]], pts["sommets"], bouts])
      dz = E[:, 2] - mnt.z(E[:, 0], E[:, 1])
      d, k = cKDTree(E[:, :2]).query(np.column_stack([gx, gy]))
      w = np.clip(1 - d / BLEND, 0, 1)
      gz = gz + w * dz[k]
 +    # NDO : sous les parois et talus de roche, le terrain prend le relief du nuage LiDAR brut (le MNT à 50 cm rabote les parois) ; un sommet
-+    # tous les 50 cm, 8 cm derrière la roche visible (scripts/paquet_roche.py) ; les nœuds de la grille voisins s'effacent
++    # tous les 50 cm, 5 à 30 cm derrière la roche visible, au niveau du sol au pied (scripts/paquet_roche.py) ; les nœuds de la grille voisins s'effacent
 +    import paquet_roche
-+    R, souple = paquet_roche.sommets_du_terrain(); mou = np.zeros(len(gx), bool)
++    R, souple = paquet_roche.sommets_du_terrain(); mou = np.zeros(len(gx))
 +    if len(R):
 +        k = ~shapely.contains_xy(near, R[:, 0], R[:, 1]) & (cKDTree(E[:, :2]).query(R[:, :2])[0] > 0.30); R, souple = R[k], souple[k]
-+        dr, kr = cKDTree(R[:, :2]).query(np.column_stack([gx, gy])); libre = dr > 0.45; mou = (dr < 2.5) & souple[kr]
++        dr, kr = cKDTree(R[:, :2]).query(np.column_stack([gx, gy])); libre = dr > 0.45; mou = np.where(dr < 2.5, np.minimum(souple[kr], 0.60), 0.0)
 +        gx, gy, gz, mou = np.concatenate([gx[libre], R[:, 0]]), np.concatenate([gy[libre], R[:, 1]]), np.concatenate([gz[libre], R[:, 2]]), np.concatenate([mou[libre], souple])
      P = np.vstack([E, np.column_stack([gx, gy, gz])])
  
 -    tri = Delaunay(P[:, :2]).simplices
-+    T = Delaunay(P[:, :2]); tri = T.simplices
++    o = np.floor(P[:, :2].mean(0)); T = Delaunay(P[:, :2] - o); tri = T.simplices          # NDO : centré ; en Lambert-93 brut, qhull perdait 120 000 sommets sur 448 000
 +    if len(R):                                                # NDO : aucune pointe de terrain ne doit passer devant la roche
-+        P[:, 2], bilan_roche = paquet_roche.passer_derriere(T, P[:, 2], np.concatenate([np.zeros(len(E), bool), mou]), paquet_roche.limites())
++        P[:, 2], bilan_roche = paquet_roche.passer_derriere(T, P[:, 2], np.concatenate([np.zeros(len(E)), mou]), paquet_roche.limites() - np.append(o, 0.0))
 +        print("  terrain derrière la roche :", bilan_roche)
      cx, cy = P[tri, 0].mean(1), P[tri, 1].mean(1)
      ed = np.max([np.hypot(*(P[tri[:, a], :2] - P[tri[:, b], :2]).T) for a, b in ((0, 1), (1, 2), (2, 0))], axis=0)
      dc = dist[np.clip(np.rint(cy - y0).astype(int), 0, H - 1), np.clip(np.rint(cx - x0).astype(int), 0, W - 1)]
-@@ -439,7 +457,7 @@ def main():
+@@ -328,7 +348,8 @@ def controle(dossier, ch, ref, deck):
+         else:
+             tpos = pos
+     # écart vertical aux bords : altitude du terrain (sommet le plus proche en plan) - bord de route
+-    E = to_gltf(np.vstack([ch["G"][~deck], ch["D"][~deck]]), ref)
++    sol = ~deck & ~ponts.rangs_de_pont(ch)                          # NDO : sur les ponts modélisés, le terrain s'arrête au mur : rien à comparer
++    E = to_gltf(np.vstack([ch["G"][sol], ch["D"][sol]]), ref)
+     d, k = cKDTree(tpos[:, [0, 2]]).query(E[:, [0, 2]])
+     shared = d < 0.01
+     # bords non partagés : altitude du terrain interpolée linéairement autour du point
+@@ -439,7 +460,7 @@ def main():
      # vues : ensemble oblique (aperçu) et rapprochée sur le plus long pont (complet)
      A = to_gltf(ch["A"], ref)
      c = (A.min(0) + A.max(0)) / 2
