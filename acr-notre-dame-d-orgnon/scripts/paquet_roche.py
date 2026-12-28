@@ -5,7 +5,7 @@ data/reference/roche_lidar.npz et de textures_projet/roche_* (scripts/roche_lida
 
 Rien du jeu ici, à la demande du directeur : ni ses roches sculptées, ni leurs matières. Chaque paroi porte sa propre image :
 la couleur lue sur les photos 360° tous les 12,5 cm (gris clair, terre rouge, coulures), affinée au centimètre par le grain et les
-fissures de scans libres. Le terrain passe 8 cm derrière la roche visible : le sol physique suit donc le même relief brut.
+fissures de scans libres. Le terrain passe juste derrière la roche visible (5 à 30 cm) et garde le niveau du sol à son pied : le sol physique suit le même relief brut.
 """
 from __future__ import annotations
 
@@ -21,8 +21,9 @@ import roche_lidar as rl  # noqa: E402
 TEX = rl.REF / "textures_projet"
 RES, PAGE, MARGE = 0.0125, 4096, 6                 # m par pixel, côté d'une planche de texture, marge autour d'une paroi (pixels)
 LONGUEUR = 150                                     # colonnes de 25 cm au plus par morceau de paroi
-RETRAIT, ENFOUI, AVANT = 0.08, 0.16, 0.015         # m : terrain derrière la roche ; bord de la paroi rentré dans le sol ; paroi devant
+ENFOUI, AVANT = 0.16, 0.015                        # m : bord de la paroi rentré dans le sol ; paroi devant
 GENRES = {"massif": 20.0, "casse": 8.14, "marne": 3.0}
+TRANCHE, PAS_U, JEU_U, JUPE = 0.05, 0.15, 0.03, 0.45     # m : tranche de lecture en travers, pas du terrain sous la roche, recul en plus ; jupe sous les bords de la paroi
 
 
 def lisse(x, a, b):
@@ -43,16 +44,33 @@ def mailles(P, M):
     return q & (l1 > 0.06) & (l2 > 0.06) & (l1 < 0.9) & (l2 < 0.9) & (n > 0.008) & ((a * c).sum(2) > 0)
 
 
+def cache(c, R, B, demi=None):
+    """Roche visible la plus basse autour de chaque point du sol, vue en plan : (colonnes de 25 cm, tranches de 5 cm depuis le bord de l'enrobé),
+    dans une fenêtre de deux colonnes et d'un pas de terrain de chaque côté ; inf s'il n'y a pas de roche. Un terrain qui reste sous cette
+    surface, avec un sommet par pas, ne peut pas dépasser devant la paroi ; et il garde le niveau du sol au pied, sans fossé."""
+    from scipy.ndimage import minimum_filter
+    P, M, _ = R[c]; E, N = B[c]; q = mailles(P, M); a, b = np.nonzero(q); A, G, C, D = P[a, b], P[a + 1, b], P[a, b + 1], P[a + 1, b + 1]; Z = np.full((len(E), round((rl.PORTEE + 3) / TRANCHE)), np.inf)
+    for u in (0.0, 0.5):
+        e, n = (1 - u) * E[a, :2] + u * E[a + 1, :2], (1 - u) * N[a] + u * N[a + 1]
+        for v in (0.0, 0.5):
+            X = (1 - u) * (1 - v) * A + u * (1 - v) * G + (1 - u) * v * C + u * v * D; t = np.clip((((X[:, :2] - e) * n).sum(1) / TRANCHE).astype(int), 0, Z.shape[1] - 1)
+            for d in ((0,) if u == 0 else (0, 1)):
+                np.minimum.at(Z, (a + d, t), X[:, 2])
+    k = round((PAS_U + JEU_U) / TRANCHE + 0.49); return minimum_filter(Z, size=(5, 2 * k + 1), mode="constant", cval=np.inf), np.isfinite(minimum_filter(Z, size=(3, 5), mode="constant", cval=np.inf)), np.isfinite(Z)
+
+
 def sommets_du_terrain():
-    """Sommets à donner au terrain (08) : un sur deux dans chaque sens, 8 cm derrière la roche visible, puis le sol voisin (nuage brut).
-    Renvoie (points, souple) ; souple = sommet que l'on peut descendre pour qu'il reste derrière la roche."""
+    """Sommets à donner au terrain (08) : sous et derrière la roche visible, un tous les 50 cm le long de la route et tous les 15 cm en travers ;
+    puis le sol voisin (nuage brut). Renvoie (points, souple) ; souple = de combien de mètres on peut encore descendre le sommet : presque rien au pied
+    de la paroi (pas de fossé), jusqu'à 1,2 m quand la roche le cache."""
+    from scipy.ndimage import maximum_filter1d
     if not rl.FICHIER.exists():
-        return np.zeros((0, 3)), np.zeros(0, bool)
-    R, _ = rl.charger(); V = rl.sol_voisin(); S, F = [], []
+        return np.zeros((0, 3)), np.zeros(0)
+    R, _ = rl.charger(); V = rl.sol_voisin(); B = rl.rubans(); S, F = [], []
     for c in "gd":
-        P, M, _ = R[c]; N = normales(P, M); k = M.copy(); k[1::2] = False; k[:, 1::2] = False; S.append(P[k] - RETRAIT * N[k]); F.append(np.ones(k.sum(), bool))
-        Q, G = V[c]; k = G.copy(); k[1::2] = False; k[:, 1::2] = False; S.append(Q[k]); F.append(np.zeros(k.sum(), bool))
-        haut = np.where(M.any(1), M.shape[1] - 1 - np.argmax(M[:, ::-1], 1), -1); F[-1] = (np.nonzero(k)[1] > haut[np.nonzero(k)[0]]) & (haut[np.nonzero(k)[0]] >= 0)      # au-delà de la crête : souple aussi
+        E, N = B[c]; bas, roche, vue = cache(c, R, B); pied = maximum_filter1d(np.where(vue.any(1), np.argmax(vue, 1), 0), 5) * TRANCHE; pas = round(PAS_U / TRANCHE); i, j = np.nonzero(roche[::2, ::pas]); i, t = 2 * i, pas * j; u = (t + 0.5) * TRANCHE; z = bas[i, t] - 0.02
+        S.append(np.column_stack([E[i, :2] + N[i] * u[:, None], z])); F.append(np.clip(2 * (u - pied[i] - 0.15), 0.04, 1.20)); Q, G = V[c]; k = G.copy(); k[1::2] = False; k[:, 1::2] = False; i, r = np.nonzero(k); X = Q[i, r].copy()
+        t = np.clip((((X[:, :2] - E[i, :2]) * N[i]).sum(1) / TRANCHE).astype(int), 0, bas.shape[1] - 1); X[:, 2] = np.minimum(X[:, 2], bas[i, t] - 0.02); ok = ~roche[i, t]; S.append(X[ok]); F.append(np.where(t[ok] * TRANCHE > pied[i[ok]] + 0.3, 0.60, 0.0) * (pied[i[ok]] > 0))
     return np.vstack(S), np.concatenate(F)
 
 
@@ -70,14 +88,15 @@ def limites():
 
 
 def passer_derriere(T, Z, souple, X, tours=80, jeu=0.004):
-    """Descend les sommets souples d'une triangulation (en plan) jusqu'à ce que la surface passe sous tous les points X. Renvoie (Z, bilan)."""
+    """Descend les sommets d'une triangulation (en plan), chacun de `souple` mètres au plus, pour que la surface passe sous les points X.
+    La borne évite les fossés : le 28/12/2026, sans elle, le sol tombait de 25 à 50 cm au pied de presque toutes les parois. Renvoie (Z, bilan)."""
     s = T.find_simplex(X[:, :2]); ok = s >= 0; s, X = s[ok], X[ok]; tri = T.simplices[s]; W = T.transform[s]; b = np.einsum("ijk,ik->ij", W[:, :2], X[:, :2] - W[:, 2]); b = np.column_stack([b, 1 - b.sum(1)])
-    lib = b * souple[tri]; n2 = (lib ** 2).sum(1); Z = Z.copy(); depart = Z.copy(); v0 = None
+    lib = b * (souple[tri] > 0); n2 = (lib ** 2).sum(1); Z = Z.copy(); depart = Z.copy(); v0 = None
     for t in range(tours):
         v = (Z[tri] * b).sum(1) - X[:, 2]; v0 = v if v0 is None else v0; k = (v > jeu) & (n2 > 0.02)
         if not k.any():
             break
-        dz = lib[k] * np.minimum(v[k] / n2[k], 3.0)[:, None]; D = np.zeros(len(Z)); np.maximum.at(D, tri[k].ravel(), dz.ravel()); Z -= D
+        dz = lib[k] * np.minimum(v[k] / n2[k], 3.0)[:, None]; D = np.zeros(len(Z)); np.maximum.at(D, tri[k].ravel(), dz.ravel()); Z = np.maximum(Z - D, depart - souple)
     v = (Z[tri] * b).sum(1) - X[:, 2]; e = depart - Z
     return Z, {"points": int(len(X)), "devant_avant": int((v0 > 0.03).sum()), "devant_apres": int((v > 0.03).sum()), "pire_avant_m": round(float(v0.max()), 2), "pire_apres_m": round(float(v.max()), 2), "sommets_descendus": int((e > 0.01).sum()), "descente_p95_m": round(float(np.percentile(e[e > 0.01], 95)) if (e > 0.01).any() else 0.0, 2), "tours": t}
 
@@ -163,6 +182,20 @@ def detail(W, c, col, rang, pas, relief=False):
     return S if relief else S[..., 0]
 
 
+def jupe(g, pris, Y, NN):
+    """Bande de 45 cm qui descend sous les bords libres d'une paroi : ferme le jour entre la roche et le sol. g : carreaux du morceau ; pris :
+    carreaux de tout le côté, élargis d'un rang. Renvoie (positions, normales, décalage en pixels de texture, colonne, rang, triangles)."""
+    X, V, D, I, K, T = [], [], [], [], [], []; a, b = np.nonzero(g); n0 = 0
+    for da, db, (p, q) in ((0, -1, ((0, 0), (1, 0))), (0, 1, ((0, 1), (1, 1))), (-1, 0, ((0, 0), (0, 1))), (1, 0, ((1, 0), (1, 1)))):
+        k = ~pris[a + 1 + da, b + 1 + db]; i, j = a[k], b[k]
+        if not len(i):
+            continue
+        A, B = (i + p[0], j + p[1]), (i + q[0], j + q[1]); n = len(i); bas = np.array([0, 0, -JUPE]); s = np.stack([Y[A], Y[B], Y[B] + bas, Y[A] + bas], 1); dehors = (Y[A] + Y[B]) / 2 - (Y[i, j] + Y[i + 1, j + 1]) / 2
+        f = np.cross(s[:, 1] - s[:, 0], s[:, 2] - s[:, 0]); inv = (f[:, :2] * dehors[:, :2]).sum(1) < 0; m = n0 + 4 * np.arange(n)[:, None]; T.append(np.where(inv[:, None], m + [0, 2, 1, 0, 3, 2], m + [0, 1, 2, 0, 2, 3]).reshape(-1, 3)); n0 += 4 * n
+        X.append(s.reshape(-1, 3)); V.append(np.stack([NN[A], NN[B], NN[B], NN[A]], 1).reshape(-1, 3)); D.append(np.tile([[0, 0], [0, 0], [da, db], [da, db]], (n, 1)) * (MARGE - 1)); I.append(np.stack([A[0], B[0], B[0], A[0]], 1).ravel()); K.append(np.stack([A[1], B[1], B[1], A[1]], 1).ravel())
+    return tuple(np.concatenate(v) for v in (X, V, D, I, K, T)) if X else None
+
+
 def poser(P, m16, ref, sol, qualite=88):
     """Textures, matières et maillages des parois ; renvoie un petit bilan."""
     import cv2
@@ -199,6 +232,8 @@ def poser(P, m16, ref, sol, qualite=88):
                 Y = X + NN * np.where(tous, AVANT, -ENFOUI)[..., None]; num = -np.ones((ni, nk), int); num[un] = np.arange(un.sum()); a, bb = np.nonzero(g); q = np.column_stack([num[a, bb], num[a + 1, bb], num[a + 1, bb + 1], num[a, bb + 1]]); court = np.linalg.norm(Y[a, bb] - Y[a + 1, bb + 1], axis=1) <= np.linalg.norm(Y[a + 1, bb] - Y[a, bb + 1], axis=1)
                 f = np.where(court[:, None], q[:, [0, 1, 2, 0, 2, 3]], q[:, [0, 1, 3, 1, 2, 3]]).reshape(-1, 3); f = f if c == "g" else f[:, [0, 2, 1]]; ii, kk = np.nonzero(un)
                 pos.append(m16.m08.to_gltf(Y[un], ref).astype(float)); e = NN[un]; nrm.append(np.column_stack([e[:, 0], e[:, 2], -e[:, 1]])); uv.append(np.column_stack([(x0 + MARGE + ii * px) / PAGE, (y0 + MARGE + (nk - 1 - kk) * px) / PAGE])); tri.append(f + n0); n0 += int(un.sum())
+                if (bj := jupe(g, qp, Y, NN)) is not None:
+                    Xj, e, dj, ii, kk, f = bj; pos.append(m16.m08.to_gltf(Xj, ref).astype(float)); nrm.append(np.column_stack([e[:, 0], e[:, 2], -e[:, 1]])); uv.append(np.column_stack([(x0 + MARGE + ii * px + dj[:, 0]) / PAGE, (y0 + MARGE + (nk - 1 - kk) * px - dj[:, 1]) / PAGE])); tri.append(f + n0); n0 += len(Xj)
             tri = np.vstack(tri).astype(np.uint32); s0 = pk0 + min(L[i][1] for i in J) * rl.PAS; s1 = pk0 + max(L[i][2] for i in J) * rl.PAS
             P.maillage(f"SM_{m16.NOM}Wall_{pg:02d}_{b:03d}", "roche", D, np.vstack(pos), np.vstack(nrm), np.vstack(uv), tri, f"MI_GC_Calcaire_{pg:02d}", essais, pk=(s0, s1)); bilan["maillages"] += 1; bilan["triangles"] += len(tri)
     bilan["surface_m2"] = round(bilan["surface_m2"]); print(f"  parois du projet : {bilan['parois']} parois, {bilan['surface_m2']} m2, {bilan['maillages']} maillages, {bilan['triangles']} triangles, {pages} planches de couleur"); return bilan

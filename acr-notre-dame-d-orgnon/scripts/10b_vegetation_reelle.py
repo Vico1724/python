@@ -34,6 +34,7 @@ from acr_geo import OUT, ROOT  # noqa: E402
 
 REF = ROOT / "data" / "reference"
 COULOIR_M = 58.0
+VERT_MINI = 0.20                                    # part verte sous laquelle une plante basse du laser n'existe plus
 LOIN_ENTIER_M = 24.0                                # au-delà : un modèle entier par arbre, à sa vraie hauteur
 PLUS = ["maillage", "echelle", "rehausse_m", "lacet_deg", "tangage_deg", "tronc", "tronc_echelle", "tronc_base_m", "tronc_diam_m", "bord_m"]
 MARQUE = "relevé laser et photos"
@@ -82,7 +83,8 @@ def garder(V, k):
 
 def accorder_aux_photos(V, B, lus, rng):
     """Buissons : retire ceux de l'accotement, puis ramène la part du bord cachée à celle lue sur les photos."""
-    pk, t, b, _ = pb.au_bord(V["xy"], B); buis = np.array([e.startswith("buisson") for e in V["ess"]]) | (V["H"] < 2.5); oter = np.zeros(len(pk), bool); ajouts = []; n_acc = n_dens = 0
+    import vert_des_photos
+    vert = vert_des_photos.lire(); pk, t, b, _ = pb.au_bord(V["xy"], B); buis = np.array([e.startswith("buisson") for e in V["ess"]]) | (V["H"] < 2.5); oter = np.zeros(len(pk), bool); ajouts = []; n_acc = n_dens = 0
     for c, sg in (("g", -1), ("d", 1)):
         L = lus[c]; s = np.array([e[0] for e in L]); lar, dens, hb, herbe = (np.array([e[k] for e in L]) for k in (1, 2, 3, 4)); cote = (t < 0) == (sg < 0); ici = cote & (pk > -160) & (pk < 6270)
         acc = ici & buis & ~V["photo"] & (b < np.interp(pk, s, lar) - 0.35); oter |= acc; n_acc += int(acc.sum())
@@ -101,15 +103,43 @@ def accorder_aux_photos(V, B, lus, rng):
                         if not oter[m]:
                             vu |= np.abs(q - pk[m]) < V["R"][m]
             e = L[i]; noms, poids = list(e[5]), np.array(list(e[5].values())); poids = poids / poids.sum(); h0 = float(np.interp(p0 + 5, s, hb)); la = float(np.interp(p0 + 5, s, lar)); essais = 0
-            while vu.mean() < d - 0.03 and essais < 40 and e[6] not in ("parapet", "aire", "chemin", "mur"):
-                essais += 1; libre = np.flatnonzero(~vu); p = q[rng.choice(libre)] + rng.uniform(-0.2, 0.2); g = noms[rng.choice(len(noms), p=poids)]; h = float(np.clip(h0 * rng.uniform(0.5, 1.15) * (0.6 if g == "garrigue" else 1.0), 0.35, 2.6)); r = h * rng.uniform(0.45, 0.65)
-                ajouts.append((p, sg, la + 0.55 * r + 1.6 * rng.uniform() ** 1.5, h, r, f"buisson_{g}")); vu |= np.abs(q - p) < r
+            while vu.mean() < d - 0.03 and essais < 80 and e[6] not in ("parapet", "aire", "chemin", "mur"):
+                essais += 1; libre = np.flatnonzero(~vu); p = q[rng.choice(libre)] + rng.uniform(-0.2, 0.2); g = noms[rng.choice(len(noms), p=poids)]; h = float(np.clip(h0 * rng.uniform(0.5, 1.15) * (0.6 if g == "garrigue" else 1.0), 0.35, 2.6)); r = h * rng.uniform(0.45, 0.65); bo = la + 0.55 * r + 1.6 * rng.uniform() ** 1.5
+                if vert is not None and vert_des_photos.part_verte(vert, p, c, bo, 0.75 * r) < VERT_MINI + 0.1:                                        # rien de vert à cet endroit sur la photo
+                    continue
+                ajouts.append((p, sg, bo, h, r, f"buisson_{g}")); vu |= np.abs(q - p) < r
     V = garder(V, ~oter); P, L_ = B; m = len(ajouts)
     if m:
         p, sg, bo, h, r = (np.array([a[k] for a in ajouts]) for k in range(5)); E = np.where((sg < 0)[:, None], *(np.column_stack([np.interp(p, P, L_[k][:, j]) for j in (0, 1)]) for k in ("gauche", "droite"))); xy = E + pb.vers_l_exterieur(p, sg) * bo[:, None]
         neuf = {"xy": xy, "c": xy, "H": h, "base": np.zeros(m), "R": r, "diam": np.full(m, np.nan), "etage": np.full(m, 3), "ess": np.array([a[5] for a in ajouts], dtype=object), "photo": np.zeros(m, bool)}
         V = {k: np.concatenate([V[k], neuf[k]]) for k in V}
     return V, {"buissons_otes_de_l_accotement": n_acc, "buissons_otes_debroussailles": n_dens, "buissons_ajoutes_d_apres_photos": m}
+
+
+def sans_feuillage_sur_photo(V, buis):
+    """Buissons et jeunes plants du laser (2021) que les photos de septembre 2025 ne montrent pas : coupés depuis, ou bosse de rocher prise pour
+    une plante. Vrai là où moins de VERT_MINI du sol et de la paroi, vus à la place de la plante, est vert (vert_des_photos.py)."""
+    import vert_des_photos
+    L = vert_des_photos.lire(); out = np.zeros(len(V["H"]), bool); vert = np.full(len(out), np.nan)
+    if L is None:
+        return out, vert
+    pk, t, b, _ = pb.au_bord(V["c"], pb.bords())
+    for i in np.flatnonzero((buis | (V["H"] < 5.0)) & (V["base"] < 1.3) & (b > 0.0) & (b < 8.0)):
+        vert[i] = vert_des_photos.part_verte(L, pk[i], "g" if t[i] < 0 else "d", b[i], 0.75 * V["R"][i])
+    return (vert < VERT_MINI) & ~V["photo"], vert
+
+
+def remarquables(V):
+    """Arbres de arbres_remarquables.json : (V sans les plantes qu'ils remplacent, lignes à écrire dans arbres.csv)."""
+    f = REF / "arbres_remarquables.json"; L = json.loads(f.read_text(encoding="utf-8"))["arbres"] if f.exists() else []; lignes = []; oter = np.zeros(len(V["H"]), bool)
+    for e in L:
+        xy = np.array([[e["x_l93"], e["y_l93"]]]); oter |= np.hypot(*(V["c"] - xy).T) < e["vide_m"]; pk, t, b, zr = (v[0] for v in pb.au_bord(xy, pb.bords())); z = float(sol(xy)[0]); a = math.radians(e.get("vers_azimut_deg", 0.0)); ang = e.get("penche_deg", 0.0)
+        lac = math.degrees(math.atan2(-math.cos(a), math.sin(a))) if ang else (e["pk_m"] * 137.5) % 360 - 180; F = pb.formes(); nom, ech, base = e["tronc"]
+        q = {"x_l93": f"{xy[0, 0]:.2f}", "y_l93": f"{xy[0, 1]:.2f}", "z_sol_m": f"{z if np.isfinite(z) else zr:.2f}", "dist_axe_m": f"{abs(t):.1f}", "pk_m": f"{pk:.1f}", "cote": "gauche" if t < 0 else "droite", "tangage_deg": f"{-ang:.1f}", "bord_m": f"{b:.2f}", "essence": pb.MODELES[e["essence"]][0], "regle_essence": MARQUE, "detection": "arbre remarquable"}
+        for k, (m, s, pied) in enumerate(e["feuillage"] or [("aucun", 1.0, 0.0)]):
+            m_ = m.rsplit("/", 1)[-1]; vrai = m != "aucun"; lignes.append(q | {"hauteur_m": f"{pied + F[m_][1] * s if vrai else e['hauteur_m']:.2f}", "famille_jeu": (pb.ARBRES + m).rsplit("/", 1)[0] if vrai else "", "element_jeu_propose": m_ if vrai else "", "maillage": f"/Game/{pb.ARBRES}{m}" if vrai else "aucun", "echelle": f"{s:.3f}", "rehausse_m": f"{pied:.2f}",
+                           "lacet_deg": f"{(lac + 137.0 * k + 180) % 360 - 180:.1f}", "diametre_houppier_m": f"{2 * F[m_][2].max() * s if vrai else e['diametre_houppier_m']:.1f}", "tronc_diam_m": "0.00" if k else f"{e['tronc_diam_m']:.2f}"} | ({} if k else {"tronc": nom, "tronc_echelle": f"{ech:.3f}", "tronc_base_m": f"{base:.2f}"}))
+    return garder(V, ~oter), lignes, int(oter.sum())
 
 
 def morceaux(V, buis):
@@ -159,7 +189,8 @@ def degager_les_objets(V, buis):
 
 
 def main():
-    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); V, bilan = accorder_aux_photos(V, B, lus, rng); V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; buis = np.array([e.startswith("buisson") for e in V["ess"]])
+    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
+    faux, vert = sans_feuillage_sur_photo(V, buis); bilan["buissons_absents_des_photos"] = int(faux.sum()); V = garder(V, ~faux); buis = buis[~faux]
     aire = aires_degagees(V, buis); oter = aire & (buis | (V["base"] < 2.5)); V = garder(V, ~oter); aire = aire[~oter]; buis = buis[~oter]; n = len(V["H"]); bilan["plantes_otees_des_aires"] = int(oter.sum())
     libre, compte = degager_les_objets(V, buis); V = garder(V, libre); aire = aire[libre]; buis = buis[libre]; n = len(V["H"]); bilan |= compte
     bout = morceaux(V, buis) | (aire & ~buis)                          # feuillage seul, sans tronc
@@ -217,7 +248,7 @@ def main():
             k = int((rng.random() > np.cumsum(P[i])).sum().clip(0, 2)); q["essence"], q["famille_jeu"], q["element_jeu_propose"] = CHOIX[k]; q["regle_essence"] = "carte des essences (photos aériennes)"
         hors.append(q)
     with open(fa, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, champs + PLUS, lineterminator="\n", restval=""); w.writeheader(); w.writerows(arbres + hors)
+        w = csv.DictWriter(f, champs + PLUS, lineterminator="\n", restval=""); w.writeheader(); w.writerows(a_part + arbres + hors)
     with gzip.open(fb, "rt", encoding="utf-8") as f:
         r = list(csv.DictReader(f))
     champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if not q.get("maillage")]; xy = np.array([[float(q["x_l93"]), float(q["y_l93"])] for q in r]); loin = pb.au_bord(xy, B)[2] >= COULOIR_M; hors_b = [q for q, k in zip(r, loin) if k]

@@ -58,8 +58,11 @@ FEUILLU_AU_SOL = {"SM_Boxthorn01", "SM_Boxthorn02", "SM_Boxthorn03", "SM_AleppoP
 # Troncs du projet : à l'échelle 1, 15 cm de rayon à la jonction. Fûts : la jonction (haut du fût visible) est à `long` au-dessus
 # de la base, plus un cône de 0,5 m qui entre dans le modèle. Cépées (chênes en touffe) : base au sol, tiges de `long` m.
 RAYON_FUT = 0.15
-MODELES_DE_TRONC = {f"{g}{n}{v}": {"genre": g, "long": l, "graine": 100 * k + 10 * n + ord(v)} for k, g in enumerate(("FutPin", "FutChene")) for n, l in ((1, 2.0), (2, 3.6), (3, 6.5), (4, 11.0), (5, 18.0)) for v in "AB"}
+MODELES_DE_TRONC = {f"{g}{n}{v}": {"genre": g, "long": l, "fuite": f, "graine": 100 * k + 10 * n + ord(v)} for k, g in enumerate(("FutPin", "FutChene")) for n, l, f in ((1, 2.0, 0.035), (2, 3.6, 0.030), (3, 6.5, 0.022), (4, 11.0, 0.016), (5, 18.0, 0.012), (6, 32.0, 0.010)) for v in "AB"}      # fuite : épaississement vers le bas, par mètre
 MODELES_DE_TRONC |= {f"Cepee{v}": {"genre": "Cepee", "long": 3.0, "graine": 900 + ord(v), "tiges": t} for v, t in (("A", 2), ("B", 3), ("C", 4))}
+# arbres remarquables (data/reference/arbres_remarquables.json) : plusieurs gros troncs partant du même pied ; grand pin mort, sans feuillage. Vraie taille à l'échelle 1.
+MODELES_DE_TRONC |= {"BouquetChene4": {"genre": "Bouquet", "long": 3.4, "graine": 951, "tiges": 4, "rayon": 0.135, "ouverture": 0.24}, "BouquetChene2": {"genre": "Bouquet", "long": 4.2, "graine": 952, "tiges": 2, "rayon": 0.24, "ouverture": 0.20},
+                     "BouquetPin2": {"genre": "Bouquet", "long": 8.0, "graine": 953, "tiges": 2, "rayon": 0.19, "ouverture": 0.13}, "PinMort": {"genre": "PinMort", "long": 11.0, "graine": 954}}
 
 
 def nom_de_tronc(m):
@@ -206,10 +209,15 @@ def tronc(L, H, essence, diam, alea, penche):
         haut = pied + 0.35 * hm * s0; v = "ABC"[int(alea / 0.5 * 3) % 3]; return f"Cepee{v}", haut / MODELES_DE_TRONC[f"Cepee{v}"]["long"], 0.0
     if m in FEUILLU_AU_SOL or len(L) > 1:
         jonction = pied + 0.30 * hm * s0                                          # le tronc monte dans le feuillage
+        raccord = 0.0
     else:
-        r = min(max(r, 0.95 * r0 * s0), 1.25 * r); jonction = pied + 0.01 * hm * s0           # jamais plus de 1,25 fois le vrai rayon
-    g = "FutPin" if "pin" in essence or "cedre" in essence else "FutChene"; s = r / RAYON_FUT; besoin = jonction / penche + 0.35; v = "AB"[int(alea * 97) % 2]
-    n = next((k for k in (1, 2, 3, 4, 5) if MODELES_DE_TRONC[f"{g}{k}{v}"]["long"] * s >= besoin), 5); long = MODELES_DE_TRONC[f"{g}{n}{v}"]["long"]; s = max(s, besoin / long)
+        jonction = pied + 0.01 * hm * s0; raccord = 0.95 * r0 * s0                             # le fût rejoint le tronc du modèle
+    g = "FutPin" if "pin" in essence or "cedre" in essence else "FutChene"; besoin = jonction / penche + 0.35; v = "AB"[int(alea * 97) % 2]
+    for n in (1, 2, 3, 4, 5, 6):                                                               # le vrai rayon se retrouve à 1 m du sol, jamais plus de 1,1 fois
+        d = MODELES_DE_TRONC[f"{g}{n}{v}"]; long = d["long"]; s = min(max(r / 1.03 - RAYON_FUT * d["fuite"] * max(jonction - 1.0, 0.0), 0.6 * r, raccord), 1.10 * r) / RAYON_FUT
+        if long * s >= besoin:
+            break
+    s = max(s, besoin / long)
     return f"{g}{n}{v}", s, jonction - long * s
 
 
@@ -232,8 +240,20 @@ def forme_de_tronc(m):
         for i in range(d["tiges"]):
             a = a0 + 2 * math.pi * (i + rng.uniform(-0.2, 0.2)) / d["tiges"]; y = np.linspace(-0.25, L, 8); e = 0.10 + (0.12 + 0.05 * rng.uniform()) * np.maximum(y, 0) + 0.02 * np.maximum(y, 0) ** 2 * rng.uniform(-1, 1)
             c = np.cumsum(rng.normal(0, 0.025, (8, 2)), 0); c -= c[1]; tige(np.column_stack([e * math.cos(a) + c[:, 0], y, e * math.sin(a) + c[:, 1]]), rng.uniform(0.045, 0.085) * np.interp(y, [-0.25, 0.1, L], [1.5, 1.15, 0.6]), 7)
+    elif d["genre"] == "Bouquet":                                # troncs qui s'écartent dès le pied, puis se redressent
+        a0 = rng.uniform(0, 2 * math.pi)
+        for i in range(d["tiges"]):
+            a = a0 + 2 * math.pi * (i + rng.uniform(-0.12, 0.12)) / d["tiges"]; y = np.linspace(-0.30, L, 12); h = np.maximum(y, 0); o = d["ouverture"] * rng.uniform(0.7, 1.35); e = 0.95 * d["rayon"] + o * h * (1.15 - 0.25 * h / L)
+            c = np.cumsum(rng.normal(0, 0.022, (12, 2)), 0); c -= c[1]; tige(np.column_stack([e * math.cos(a) + c[:, 0], y, e * math.sin(a) + c[:, 1]]), d["rayon"] * rng.uniform(0.82, 1.1) * np.interp(y, [-0.30, 0.15, 0.8, L], [1.5, 1.22, 1.0, 0.72]), 10)
+    elif d["genre"] == "PinMort":                                # fût de 11 m, fourche, branches mortes nues ; il penche par son tangage
+        def branche(p0, dir_, long, r0, r1, chute, m=7):
+            u = np.linspace(0, 1, m)[:, None]; dir_ = np.asarray(dir_, float) / np.linalg.norm(dir_); tige(p0 + dir_ * long * u + np.array([0, -chute, 0]) * u ** 2 + np.cumsum(rng.normal(0, 0.012 * long, (m, 3)), 0) * u, np.linspace(r0, r1, m), 6 if r0 < 0.06 else 9)
+        y = np.linspace(-0.4, L, 14); c = np.column_stack([0.10 * np.sin(y / 3.1), 0.08 * np.sin(y / 2.3 + 1)]); F = np.column_stack([c[:, 0] - c[0, 0], y, c[:, 1] - c[0, 1]]); tige(F, np.interp(y, [-0.4, 0.3, L], [0.26, 0.20, 0.135]), 11); f0 = F[-1] - [0, 0.12, 0]
+        branche(f0, (0.10, 1.0, 0.05), 7.0, 0.115, 0.030, 0.3, 9); branche(f0, (-0.50, 1.0, 0.18), 6.0, 0.100, 0.025, 0.5, 9)
+        for i in range(13):
+            h = rng.uniform(6.5, 16.0); a = rng.uniform(0, 2 * math.pi); q = np.array([np.interp(min(h, L), y, F[:, 0]) + max(h - L, 0) * 0.10, h, np.interp(min(h, L), y, F[:, 2]) + max(h - L, 0) * 0.05]); branche(q, (math.cos(a), rng.uniform(0.1, 0.7), math.sin(a)), rng.uniform(1.3, 3.2), rng.uniform(0.022, 0.040), 0.007, rng.uniform(0.2, 0.9))
     else:
-        n = {2.0: 5, 3.6: 7, 6.5: 9, 11.0: 12, 18.0: 16}[L]; y = np.append(np.linspace(0, L, n), [L + 0.18, L + 0.5]); c = np.cumsum(rng.normal(0, 0.028, (n, 2)) * math.sqrt(L / n), 0); c -= c[-1]; c -= np.linspace(1, 0, n)[:, None] * c[0]       # droit aux deux bouts
-        c = np.vstack([c, [[0, 0], [0, 0]]]); r = RAYON_FUT * np.append(np.interp(np.linspace(0, L, n), [0, L], [1.0 + 0.035 * L, 1.0]), [0.80, 0.30]); tige(np.column_stack([c[:, 0], y, c[:, 1]]), r, 9)
+        n = {2.0: 5, 3.6: 7, 6.5: 9, 11.0: 12, 18.0: 16, 32.0: 24}[L]; y = np.append(np.linspace(0, L, n), [L + 0.18, L + 0.5]); c = np.cumsum(rng.normal(0, 0.028, (n, 2)) * math.sqrt(L / n), 0); c -= c[-1]; c -= np.linspace(1, 0, n)[:, None] * c[0]       # droit aux deux bouts
+        c = np.vstack([c, [[0, 0], [0, 0]]]); r = RAYON_FUT * np.append(np.interp(np.linspace(0, L, n), [0, L], [1.0 + d["fuite"] * L, 1.0]), [0.80, 0.30]); tige(np.column_stack([c[:, 0], y, c[:, 1]]), r, 9)
     V, N, U, T = np.vstack(V), np.vstack(N), np.vstack(U), np.vstack(T).astype(np.int64); v = V[T]; f = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); neg = (f * N[T[:, 0]]).sum(1) < 0; T[neg] = T[neg][:, [0, 2, 1]]
     return V, N, U, T

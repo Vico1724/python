@@ -499,7 +499,7 @@ class Scene:
         h = T.nodes.new("ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value = 0.55; T.links.new(s.outputs[0], h.inputs["Color"])          # écart de couleur soleil / ombre adouci, comme par l'appareil
         T.links.new(h.outputs[0], E[1]); T.links.new(next(x for x in q.outputs if x.enabled), b.inputs[0]); T.links.new(b.outputs[0], o.inputs[0])
 
-    def rendre(self, cam, sortie, ech, fils):
+    def rendre(self, cam, sortie, ech, fils, passes=False):
         sc = self.sc; r = sc.render; r.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"; cy.samples = ech; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.use_denoising = True
         cy.max_bounces, cy.diffuse_bounces, cy.transmission_bounces, cy.glossy_bounces, cy.transparent_max_bounces = 3, 2, 2, 1, 2; cy.use_fast_gi = True; cy.fast_gi_method = "REPLACE"; cy.ao_bounces_render = 1; sc.world.light_settings.ao_factor = 0.55; sc.world.light_settings.distance = 6.0; cy.sample_clamp_indirect = 6; r.use_persistent_data = True; r.threads_mode = "FIXED"; r.threads = fils
         r.resolution_x, r.resolution_y, r.resolution_percentage = cam["largeur"], cam["hauteur"], 100; r.film_transparent = False
@@ -514,19 +514,28 @@ class Scene:
         else:
             c.type = "PERSP"; c.angle = math.radians(cam["fov_deg"])
         o.location = self.local(cam["position"]); o.rotation_euler = (math.radians(90 + cam["elevation_deg"]), 0, -math.radians(cam["cap_deg"]))
+        if passes:                                                # matière et distance vues en chaque pixel : pour mesurer les écarts de teinte par matière (outils/teintes_des_vues.py)
+            v = sc.view_layers[0]; v.use_pass_material_index = True; v.use_pass_z = True
+            for i, m in enumerate(bpy.data.materials, 1):
+                m.pass_index = i
         r.filepath = str(sortie); bpy.ops.render.render(write_still=True)
+        if passes:
+            s = r.image_settings; s.media_type = "MULTI_LAYER_IMAGE" if hasattr(s, "media_type") else None; s.file_format = "OPEN_EXR_MULTILAYER"; s.color_depth = "16"; bpy.data.images["Render Result"].save_render(str(Path(sortie).with_suffix(".exr")), scene=sc)
+            if hasattr(s, "media_type"):
+                s.media_type = "IMAGE"
+            Path(sortie).with_suffix(".json").write_text(json.dumps({m.pass_index: m.name for m in bpy.data.materials}, ensure_ascii=False), encoding="utf-8")
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cameras"); ap.add_argument("sortie"); ap.add_argument("--ech", type=int, default=24); ap.add_argument("--fils", type=int, default=4)
-    ap.add_argument("--exclure", default=""); a = ap.parse_args(sys.argv[1:])
+    ap.add_argument("--exclure", default=""); ap.add_argument("--passes", action="store_true"); a = ap.parse_args(sys.argv[1:])
     cams = json.loads(Path(a.cameras).read_text(encoding="utf-8")); D = Path(a.sortie); D.mkdir(parents=True, exist_ok=True); t = time.time()
     S = Scene(cams, [x for x in a.exclure.split(",") if x]); nt = S.maillages(); t1 = time.time(); ni = S.instances(); S.personnages(Path(a.cameras).parent / "personnages.json"); print(f"scène : {nt} triangles en {t1 - t:.0f} s, {ni} plantes et objets en {time.time() - t1:.0f} s", flush=True); soleil = None
     for c in cams:
         s = tuple(c.get("soleil", (243.0, 31.0)))
         if s != soleil:
             S.ciel(*s); soleil = s
-        t = time.time(); S.rendre(c, D / f"{c['nom']}.hdr", a.ech, a.fils); print(f"{c['nom']} : {time.time() - t:.0f} s", flush=True)
+        t = time.time(); S.rendre(c, D / f"{c['nom']}.hdr", a.ech, a.fils, a.passes); print(f"{c['nom']} : {time.time() - t:.0f} s", flush=True)
 
 
 if __name__ == "__main__":

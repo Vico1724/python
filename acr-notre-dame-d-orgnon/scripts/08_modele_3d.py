@@ -275,18 +275,18 @@ def terrain(ch, ref, deck, mnt, bands, tex_px, quality, ortho):
     w = np.clip(1 - d / BLEND, 0, 1)
     gz = gz + w * dz[k]
     # NDO : sous les parois et talus de roche, le terrain prend le relief du nuage LiDAR brut (le MNT à 50 cm rabote les parois) ; un sommet
-    # tous les 50 cm, 8 cm derrière la roche visible (scripts/paquet_roche.py) ; les nœuds de la grille voisins s'effacent
+    # tous les 50 cm, 5 à 30 cm derrière la roche visible, au niveau du sol au pied (scripts/paquet_roche.py) ; les nœuds de la grille voisins s'effacent
     import paquet_roche
-    R, souple = paquet_roche.sommets_du_terrain(); mou = np.zeros(len(gx), bool)
+    R, souple = paquet_roche.sommets_du_terrain(); mou = np.zeros(len(gx))
     if len(R):
         k = ~shapely.contains_xy(near, R[:, 0], R[:, 1]) & (cKDTree(E[:, :2]).query(R[:, :2])[0] > 0.30); R, souple = R[k], souple[k]
-        dr, kr = cKDTree(R[:, :2]).query(np.column_stack([gx, gy])); libre = dr > 0.45; mou = (dr < 2.5) & souple[kr]
+        dr, kr = cKDTree(R[:, :2]).query(np.column_stack([gx, gy])); libre = dr > 0.45; mou = np.where(dr < 2.5, np.minimum(souple[kr], 0.60), 0.0)
         gx, gy, gz, mou = np.concatenate([gx[libre], R[:, 0]]), np.concatenate([gy[libre], R[:, 1]]), np.concatenate([gz[libre], R[:, 2]]), np.concatenate([mou[libre], souple])
     P = np.vstack([E, np.column_stack([gx, gy, gz])])
 
     T = Delaunay(P[:, :2]); tri = T.simplices
     if len(R):                                                # NDO : aucune pointe de terrain ne doit passer devant la roche
-        P[:, 2], bilan_roche = paquet_roche.passer_derriere(T, P[:, 2], np.concatenate([np.zeros(len(E), bool), mou]), paquet_roche.limites())
+        P[:, 2], bilan_roche = paquet_roche.passer_derriere(T, P[:, 2], np.concatenate([np.zeros(len(E)), mou]), paquet_roche.limites())
         print("  terrain derrière la roche :", bilan_roche)
     cx, cy = P[tri, 0].mean(1), P[tri, 1].mean(1)
     ed = np.max([np.hypot(*(P[tri[:, a], :2] - P[tri[:, b], :2]).T) for a, b in ((0, 1), (1, 2), (2, 0))], axis=0)

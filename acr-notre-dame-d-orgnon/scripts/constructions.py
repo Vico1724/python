@@ -30,6 +30,7 @@ MATIERES = {
     "enduit_gris": ("construction_enduit_gris", 1.5, 240, "pierre et enduit gris des oratoires"),
     "pierre_seche": ("construction_pierre_seche", 2.0, 240, "mur de pierres sèches de l'oliveraie"),
     "rondin": ("construction_rondin", 0.6, 225, "rondins gris de la glissière en bois"),
+    "beton": ("construction_beton", 3.0, 215, "cunette en béton usé du bord gauche (PK 4660 à 4890)"),
     "teintes": ("construction_teintes", 1.0, 170, "portail, conteneur, bas-relief (photo Région Sud, Panoramax, Etalab 2.0)"),
 }
 # cases de l'image « teintes » (512 px, huit cases de côté 1/8 sur la rangée du bas ; bas-relief dans le carré du haut à gauche)
@@ -204,7 +205,26 @@ def _rondins(e):
     return M, A, pk
 
 
-def ensembles():
+def _cunette(e, sol=None):
+    """Dalle de béton en creux léger, du bord de l'enrobé au pied du talus. Largeurs : [[PK, m], …], lues sur les photos vues de dessus.
+    sol : hauteur du terrain du paquet (16) ; la dalle reste toujours au-dessus."""
+    R = _sol(); cote = {"g": "gauche", "d": "droite"}[e["cote"]]; W = np.array(e["largeurs"], float); pk = np.arange(W[0, 0], W[-1, 0] + 1e-6, 0.5); n = len(pk); rng = np.random.default_rng(11); br = np.convolve(rng.normal(size=n + 8), np.ones(5) / 5, "valid")[:n]
+    larg = np.maximum(np.interp(pk, W[:, 0], W[:, 1]) * (1 + 0.10 * br), 0.15); PROFIL = ((-0.03, -0.020, 0), (0.0, -0.012, 0), (0.30, -0.030, 1), (0.60, -0.035, 1), (0.88, -0.005, 1), (1.0, 0.012, 1), (1.0, -0.25, 1)); m = len(PROFIL); P = np.zeros((n, m, 3)); UV = np.zeros((n, m, 2)); s = np.r_[0.0, np.cumsum(np.diff(pk))]
+    for i in range(n):
+        for j, (a, h, rel) in enumerate(PROFIL):
+            d = a * larg[i] if rel else a; x, y, zb, _ = R.point(pk[i], cote, d); P[i, j] = x, y, zb + h; UV[i, j] = s[i], a * larg[i] if rel else a
+    if sol is not None:
+        z = sol(P[..., 0].ravel(), P[..., 1].ravel()).reshape(n, m); k = np.isfinite(z) & (np.arange(m) < m - 1)[None] & (np.arange(m) > 1)[None]; P[..., 2] = np.where(k, np.maximum(P[..., 2], z + 0.012), P[..., 2])
+    P[:, -1, 2] = P[:, -2, 2] - 0.25; UV[:, -1, 1] += 0.25; du, dv = np.gradient(P, axis=0), np.gradient(P, axis=1); N = np.cross(du, dv); N *= np.sign(N[..., 2:]) + (N[..., 2:] == 0); N[:, -1] = N[:, -2]; N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
+    a, b = np.meshgrid(np.arange(n - 1), np.arange(m - 1), indexing="ij"); q = lambda i, j: (i * m + j).ravel(); T = np.vstack([np.column_stack([q(a, b), q(a + 1, b), q(a + 1, b + 1)]), np.column_stack([q(a, b), q(a + 1, b + 1), q(a, b + 1)])]); M = Pieces(); M.ajoute("beton", P.reshape(-1, 3), N.reshape(-1, 3), UV.reshape(-1, 2), T); return M      # noqa: E731
+
+
+def cunettes():
+    """[(côté, PK de début, PK de fin)] : pas de liseré de feuilles ni d'herbe rase sur le béton (litiere.py, 16)."""
+    return [(e["cote"], e["largeurs"][0][0], e["largeurs"][-1][0], e) for e in charge().get("cunettes", [])]
+
+
+def ensembles(sol=None):
     """Liste de (nom de maillage, pièces, PK de début, PK de fin)."""
     c = charge(); R = _sol(); out = [("NotreDameGate", _portail(c["portail_orgnon"])[0], 997.0, 1013.0)]; ax = R.A[:, :2]
     for k, e in enumerate(c["oratoires"]):
@@ -213,6 +233,10 @@ def ensembles():
         q = [p for p, _ in e["points_pk_decalage"]]; out.append((f"DryStoneWall_{k + 1:02d}", _mur_de_pierres(e)[0], min(q), max(q)))
     for k, e in enumerate(c["glissieres_en_rondins"]):
         out.append((f"LogRail_{k + 1:02d}", _rondins(e)[0], e["pk_debut_m"], e["pk_fin_m"]))
+    for k, e in enumerate(c.get("cunettes", [])):
+        L = np.array(e["largeurs"], float); coupes = np.linspace(L[0, 0], L[-1, 0], max(1, round((L[-1, 0] - L[0, 0]) / 60)) + 1)                          # morceaux de 60 m : le jeu cesse de dessiner ceux que l'on ne voit pas
+        for i, (a, b) in enumerate(zip(coupes[:-1], coupes[1:])):
+            p = np.unique(np.r_[a, L[(L[:, 0] > a) & (L[:, 0] < b), 0], b]); out.append((f"Gutter_{k + 1:02d}_{i + 1:02d}", _cunette(e | {"largeurs": np.column_stack([p, np.interp(p, L[:, 0], L[:, 1])]).tolist()}, sol), a, b))
     return out
 
 
@@ -226,10 +250,10 @@ def relief_propre(im, z_mini=0.22):
     return Image.fromarray(np.clip((n + 1) * 127.5 + 0.5, 0, 255).astype(np.uint8))
 
 
-def poser(P, m16, ref):
+def poser(P, m16, ref, sol=None):
     """Images, matières et maillages (16_paquet_unreal.py)."""
     from PIL import Image
-    T, D, essais = f"{m16.UE}/Shared/Textures", f"{m16.UE}/Buildings/Meshes", ["complet"]; E = ensembles(); n = 0
+    T, D, essais = f"{m16.UE}/Shared/Textures", f"{m16.UE}/Buildings/Meshes", ["complet"]; E = ensembles(None if sol is None else lambda x, y: np.asarray(sol(x - ref["x0"], ref["y0"] - y)) + ref["z0"]); n = 0
     for mat in sorted({k for _, M, _, _ in E for k in M.m}):
         f, _, rug, note = MATIERES[mat]; nom = "T_GC_" + "".join(x.capitalize() for x in f.split("_")); orm = f"T_GC_ORM_R{rug:03d}M000"
         P.texture(nom, "constructions", T, Image.open(TEX / f"{f}.jpg").convert("RGB"), essais, qualite=92); d = {"couleur": nom, "orm": orm}
@@ -315,7 +339,23 @@ def textures(cc0=Path("/home/user/donnees/cc0/murs")):
     f.write_text(json.dumps(J, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
+def beton(cc0=Path("/home/user/donnees/cc0/murs")):
+    """Béton usé de la cunette : grain d'un enduit libre (Poly Haven), joints tous les 3 m, taches de terre, fissures ; teinte mesurée par rapport à l'enrobé."""
+    import cv2
+    import roche_lidar as rl
+    lin = lambda x: np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4); n = 1024; A = lin(cv2.resize(cv2.imread(str(cc0 / "beige_wall_002_Diffuse.jpg")), (n // 2, n // 2), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255); Y = np.tile(np.log(np.maximum(A @ np.array([.2126, .7152, .0722]), 1e-4)), (2, 2)); Y -= Y.mean()      # noqa: E731
+    rng = np.random.default_rng(5); fl = lambda s: (lambda g: g / g.std())(cv2.GaussianBlur(np.tile(rng.normal(size=(n, n)).astype(np.float32), (3, 3)), (0, 0), s)[n:2 * n, n:2 * n]); grain = 0.9 * fl(1.2) + 0.7 * fl(3.0); tache, large = fl(26), fl(90); h = 0.004 * grain + 0.006 * fl(8)      # noqa: E731
+    ombre = np.zeros((n, n), np.float32); yy = np.arange(n); x0 = n // 2 + 2.5 * np.cumsum(rng.normal(size=n)) * 0.12; x0 -= np.linspace(0, x0[-1] - x0[0], n); xx = np.arange(n)[None]; ombre = np.maximum(ombre, np.exp(-((xx - x0[:, None]) / 2.2) ** 2))                                              # joint de coulée
+    for k in range(3):                                                                                                                                                       # fissures en long et en biais, qui se referment aux bords de l'image
+        a = rng.uniform(0, n); y = a + 26 * np.sin(2 * np.pi * (np.arange(n) / n + rng.random())) + 9 * np.sin(2 * np.pi * (3 * np.arange(n) / n + rng.random())) + 3 * np.sin(2 * np.pi * (11 * np.arange(n) / n + rng.random())); d = np.abs((yy[:, None] - y[None] + n / 2) % n - n / 2); part = np.clip(fl(60)[int(a) % n] + 0.4, 0, 1)[None]; ombre = np.maximum(ombre, np.exp(-(d / 1.3) ** 2) * part)
+    f = np.exp(0.55 * Y + 0.055 * grain + 0.07 * tache + 0.05 * large - 0.95 * ombre)[..., None]; terre = np.clip(0.35 * np.maximum(large, 0) + 0.25 * np.maximum(tache, 0), 0, 0.6)[..., None]; c = np.asarray(rl.ENROBE) * np.array([2.10, 1.85, 1.80]); I = c * f * (1 - terre) + c * np.array([0.92, 0.76, 0.58]) * f * terre
+    cv2.imwrite(str(TEX / "construction_beton.jpg"), (np.clip(rl.srgb(I), 0, 1) * 255 + .5).astype(np.uint8)[..., ::-1], [1, 90]); h = h - 0.012 * ombre + 0.004 * Y; g = 9.0; gx, gy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * g, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * g; N = np.dstack([-gx, -gy, np.ones_like(gx)]); N /= np.linalg.norm(N, axis=2, keepdims=True)
+    cv2.imwrite(str(TEX / "construction_beton_relief.png"), np.clip(N * 127.5 + 128, 0, 255).astype(np.uint8)[..., ::-1]); print("béton : moyenne sRVB", (rl.srgb(I).mean((0, 1)) * 255).round())
+
+
 if __name__ == "__main__":
+    if "beton" in sys.argv[1:]:
+        beton()
     if "batiments" in sys.argv[1:]:
         batiments()
     if "textures" in sys.argv[1:]:

@@ -12,6 +12,7 @@ les photos (teinte_du_bord.py) ; aiguilles dessinées ici.
 from __future__ import annotations
 
 import csv
+import json
 import math
 import sys
 from functools import lru_cache
@@ -20,6 +21,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pk_releve  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / "data" / "reference" / "textures_projet"
 BRUTES = Path("/home/user/donnees/cc0/sols")
@@ -113,13 +116,43 @@ def forme(nom):
 
 
 # --- pose --------------------------------------------------------------------------------------------------------
+def au_pied_des_murs():
+    """[(côté, PK de début, PK de fin)] des murs des ponts : 30 à 60 cm d'aiguilles et de feuilles s'y accumulent (photos aux PK 112 à 131 et 1905)."""
+    J = json.loads((ROOT / "data" / "reference" / "ponts.json").read_text(encoding="utf-8")); out = []
+    for e in J["murs"]:
+        if e["pont"] != "Peyruis":                                                  # troisième pont : garde-corps à claire-voie, rien ne s'y arrête
+            pk = pk_releve.convertir(np.array([e["points"]["pk"][0], e["points"]["pk"][-1]], float), "releve", "final"); out.append((e["cote"][0], float(pk[0]), float(pk[1])))
+    return out
+
+
+def sans_plaque(s, c):
+    """Vrai là où le bord reste net : devant une aire de gravier clair (l'enrobé y finit par une bande sombre) et devant la cunette en béton."""
+    import constructions
+    import plantes_du_bord as pb
+    import regles_arbres
+    import shapely
+    pk, L = pb.bords(); B = L["gauche" if c == "g" else "droite"]; sg = np.full(len(s), -1.0 if c == "g" else 1.0); xy = np.column_stack([np.interp(s, pk, B[:, j]) for j in (0, 1)]) + 0.8 * pb.vers_l_exterieur(s, sg)
+    U = shapely.union_all([p for p, _ in regles_arbres.emprises_degagees(ROOT)]); shapely.prepare(U); r = shapely.contains_xy(U, xy[:, 0], xy[:, 1])
+    for cote, a, b, _ in constructions.cunettes():
+        r |= (cote == c) & (s > a) & (s < b)
+    return r
+
+
 def places(pk0, pk1):
     """[(modèle, pk, côté, échelle, angle)] le long des deux bords, tirés au sort (graine fixe) selon le relevé des photos."""
     import bords_lus
     B = bords_lus.Bords(); rng = np.random.default_rng(1307); noms = {g: [m for m, (h, _) in MODELES.items() if h == g] for g in QUART}; L = []
     for c, cote in (("g", "gauche"), ("d", "droite")):
-        s = np.arange(pk0 + 1.0, pk1 - 1.0, PAS_M); s = s + rng.uniform(-0.18, 0.18, len(s)); i = B.rang(s + rng.normal(0, 3.0, len(s))); sol, couvert, pins = (B.t[c][k][i] for k in ("sol", "couvert", "pins")); u = rng.random((len(s), 4))
+        s = np.arange(pk0 + 1.0, pk1 - 1.0, PAS_M); s = s + rng.uniform(-0.18, 0.18, len(s)); i = B.rang(s + rng.normal(0, 3.0, len(s))); sol, couvert, pins = (B.t[c][k][i] for k in ("sol", "couvert", "pins")); u = rng.random((len(s), 4)); net = sans_plaque(s, c); mur = np.zeros(len(s), bool)
+        for cc, a, b in au_pied_des_murs():
+            mur |= (cc == c) & (s > a) & (s < b)
         for k in range(len(s)):
+            if net[k]:
+                continue
+            if mur[k]:                                                              # plaques deux fois plus larges, qui se chevauchent
+                for _ in range(2):
+                    g = "aiguilles" if rng.random() < 0.55 else "feuilles"; L.append((noms[g][int(rng.integers(len(noms[g])))], float(s[k] + rng.uniform(-0.5, 0.5)), cote, float(rng.uniform(1.5, 2.6)), float(rng.uniform(-4.0, 4.0))))
+                continue
             g, p, q = SELON_LE_SOL.get(sol[k], ("litiere", 0.2, 0.4))
             if u[k, 0] > p + q * couvert[k]:
                 if u[k, 1] > 0.30 * couvert[k]:

@@ -138,7 +138,7 @@ def main():
     ap.add_argument("--fov", type=float, default=85.0); ap.add_argument("--lots", type=int, default=2); ap.add_argument("--fils", type=int, default=2); ap.add_argument("--exclure", default=""); ap.add_argument("--ensemble", type=int, default=2)
     a = ap.parse_args(); D = Path(a.dossier); t = time.time()
     dem = tour() if a.quoi == ["tour"] else [(float(q.split(":")[0]), q.split(":")[1] if ":" in q else "agd") for q in a.quoi]
-    cams = cameras(dem, tuple(int(x) for x in a.taille.split("x")), a.fov); extra = (["--exclure", a.exclure] if a.exclure else [])
+    cams = cameras(dem, tuple(int(x) for x in a.taille.split("x")), a.fov); extra = ["--passes"] + (["--exclure", a.exclure] if a.exclure else [])
     if a.quoi == ["tour"] and a.lots == 2:
         a.lots = max(2, round(len(cams) / 7))                             # 700 m de décor par Blender
     r = rendre(cams, D, a.ech, a.lots, a.fils, extra, a.ensemble); n = sum(planche(c, D) is not None for c in sorted(cams, key=lambda c: c["regard"] != "avant"))

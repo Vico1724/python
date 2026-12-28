@@ -3731,7 +3731,7 @@ def main():
         import paquet_roche                                  # NDO : parois au relief du nuage brut et à la couleur des photos
         bilan_roche = paquet_roche.poser(P, sys.modules[__name__], ref, None)
         import constructions                                 # NDO : portail d'Orgnon, oratoires, mur de l'oliveraie, glissière en rondins
-        constructions.poser(P, sys.modules[__name__], ref)
+        constructions.poser(P, sys.modules[__name__], ref, Sol())
         import litiere                                       # NDO : liseré d'aiguilles, de feuilles, de gravier et de terre au bord de l'enrobé
         bilan_inst.update(litiere.poser(P, sys.modules[__name__], ref, ch))
         bilan_inst.update(pierraille_des_talus(P, ref, Sol(), pkf, ruban))

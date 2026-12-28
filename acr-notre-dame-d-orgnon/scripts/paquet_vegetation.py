@@ -41,7 +41,7 @@ def troncs_du_projet(P, m16, noms):
     """Déclare les modèles de tronc utilisés ; renvoie {modèle : (chemin Unreal, origine du modèle dans le maillage recentré, cm)}."""
     out = {}
     for m in sorted(noms):
-        V, N, U, T = pb.forme_de_tronc(m); mat = _ecorce(P, m16, "pin" if m.startswith("FutPin") else "chene"); ue = m16.Axes.ue(V); lo, hi = ue.min(0), ue.max(0)
+        V, N, U, T = pb.forme_de_tronc(m); mat = _ecorce(P, m16, "pin" if "Pin" in m else "chene"); ue = m16.Axes.ue(V); lo, hi = ue.min(0), ue.max(0)
         e = P.maillage(pb.nom_de_tronc(m), "troncs", f"{m16.UE}/Props/Trunks", V, N, U, T, mat, ["complet"], extra={"modele_d_instances": True}); e["acteur"] = None
         out[m] = (e["chemin_ue"], np.round(np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]])))
     return out
@@ -67,6 +67,8 @@ def poser(P, m16, ref, sol, pkf, arbres, buissons):
             continue
         ue, pk, lac, tan, haut = lieux(rows, 0.05); s, re, H = (np.array([float(r[k]) for r in rows]) for k in ("echelle", "rehausse_m", "hauteur_m")); p = ue + haut * (100 * re)[:, None]; p[:, 2] -= 100 * (0.05 * H if famille == "broussailles" else 0); G = {}
         for i, r in enumerate(rows):
+            if r["maillage"] == "aucun":                                      # arbre mort : un tronc, pas de feuillage
+                continue
             G.setdefault(r["maillage"], []).append([i, f"{p[i, 0]:.1f}", f"{p[i, 1]:.1f}", f"{p[i, 2]:.1f}", r["lacet_deg"], r["hauteur_m"], f"{pk[i]:.0f}", r.get("essence", ""), r.get("diametre_houppier_m") or r.get("diametre_m"), f"{s[i]:.3f}", r["tangage_deg"]])
         for chemin, L in sorted(G.items()):
             groupe(famille, chemin, L, {"distances_de_disparition_cm": DISPARITION["arbustes"], "ombre_dynamique": chemin.split("/")[-2] not in SANS_OMBRE} if famille == "broussailles" else {})
