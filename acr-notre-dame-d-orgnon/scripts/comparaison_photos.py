@@ -2,6 +2,7 @@
 
     python scripts/comparaison_photos.py <dossier> <pk>[:regards] ... [--ech 24] [--taille 960x600] [--fov 85] [--lots 2]
     python scripts/comparaison_photos.py <dossier> tour [--ech ...]      # le tour complet (tous les 100 m + points clés)
+    python scripts/comparaison_photos.py <dossier> batiments             # les bâtiments visibles (outils/visibilite_batiments.py)
 
 PK : échelle finale (celle du jeu). regards : a (avant), g (gauche), d (droite), r (arrière) ; « ag » = les deux ; p = panorama de 270°
 (gauche, avant et droite sur une seule image) ; le tour complet n'utilise que p.
@@ -65,6 +66,16 @@ def cameras(demandes, taille=(960, 600), fov=85.0):
                 continue
             vus.add((i, q)); c = _pano(i) if q == "p" else v.camera(i, REGARD[q], fov, *taille, elevation=-3.0 if q in "ar" else -2.0); c["pk_final"] = round(float(pr.reperer(np.array([c["position"][:2]]))[0][0]), 1)
             c["nom"] = f"{int(round(c['pk_final'])):05d}_{REGARD.get(q, 'tour')}"; c["soleil"] = SOLEIL; c["rang"] = i; L.append(c)
+    return L
+
+
+def batiments(taille):
+    """Une vue braquée sur chaque bâtiment que le pilote peut voir, depuis la photo d'où on le voit le mieux."""
+    L = []
+    for e in json.loads((ROOT / "data" / "processed" / "visibilite_batiments.json").read_text(encoding="utf-8")):
+        if e["vu_sur_m"]:
+            i = v.pres(float(pr.convertir(np.array([e["meilleur_pk"]]), "final", "releve")[0])); c = v.camera(i, "avant", 45.0, *taille); d = np.array([*e["centre_l93"], e["sol_m"] + 0.6 * e["hauteur_m"]]) - np.array(c["position"]); h = np.hypot(d[0], d[1])
+            c.update({"cap_deg": round(float(np.degrees(np.arctan2(d[0], d[1]))) % 360, 3), "elevation_deg": round(float(np.degrees(np.arctan2(d[2], h))), 3), "fov_deg": round(float(np.clip(2 * np.degrees(np.arctan(16.0 / h)), 24, 75)), 1), "regard": "bati", "pk_final": float(e["meilleur_pk"]), "nom": f"bati_{e['nom'].split()[1].rstrip(',')}", "soleil": SOLEIL, "rang": i}); L.append(c)
     return L
 
 
@@ -142,8 +153,8 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("dossier"); ap.add_argument("quoi", nargs="+"); ap.add_argument("--ech", type=int, default=24); ap.add_argument("--taille", default="960x600")
     ap.add_argument("--fov", type=float, default=85.0); ap.add_argument("--lots", type=int, default=2); ap.add_argument("--fils", type=int, default=2); ap.add_argument("--exclure", default=""); ap.add_argument("--ensemble", type=int, default=2)
     a = ap.parse_args(); D = Path(a.dossier); t = time.time()
-    dem = tour() if a.quoi == ["tour"] else [(float(q.split(":")[0]), q.split(":")[1] if ":" in q else "agd") for q in a.quoi]
-    cams = cameras(dem, tuple(int(x) for x in a.taille.split("x")), a.fov); extra = ["--passes"] + (["--exclure", a.exclure] if a.exclure else [])
+    dem = [] if a.quoi == ["batiments"] else tour() if a.quoi == ["tour"] else [(float(q.split(":")[0]), q.split(":")[1] if ":" in q else "agd") for q in a.quoi]
+    T = tuple(int(x) for x in a.taille.split("x")); cams = batiments(T) if a.quoi == ["batiments"] else cameras(dem, T, a.fov); extra = ["--passes"] + (["--exclure", a.exclure] if a.exclure else [])
     if a.quoi == ["tour"] and a.lots == 2:
         a.lots = max(2, round(len(cams) / 7))                             # 700 m de décor par Blender
     r = rendre(cams, D, a.ech, a.lots, a.fils, extra, a.ensemble); n = sum(planche(c, D) is not None for c in sorted(cams, key=lambda c: c["regard"] != "avant"))

@@ -32,7 +32,7 @@ python scripts/bords_chaussee.py lidar && python scripts/bords_chaussee.py photo
 python scripts/planches_releve.py planches                              # 508 planches de lecture
 ```
 
-## Où on en est (28/12/2026, 20 h 25 UTC)
+## Où on en est (28/12/2026, 21 h 20 UTC)
 
 - [x] Étapes 0 à 6 : projet, données officielles, tracé, relief, photos aériennes, photos 360°, LiDAR brut, vidéos.
 - [x] Étapes 07, 07b, 07c : bords au mètre, lissage accepté, altitudes à 0,8 cm du LiDAR ; 20 corrections de bords après relecture de 220 vues.
@@ -40,6 +40,7 @@ python scripts/planches_releve.py planches                              # 508 pl
 - [x] Trois ponts (murs habillés par les photos), sept murets, portail et oratoires d'Orgnon, glissière en rondins, cunette en béton, grillages, ligne électrique, panneaux.
 - [x] Parois : relief du nuage brut, texture lue sur les photos à 1,25 cm, clarté corrigée du soleil, pied sans fossé.
 - [x] Vraies plantes : 43 900 arbres tirés du laser, essences et formes de tronc des photos ; couvert bas lu dans le laser et vérifié sur les photos (`vert_des_photos.py`) ; arbres remarquables un par un.
+- [x] Branches et houppiers contrôlés contre le nuage laser (`outils/controle_feuillage.py`) : au bord, 81 à 91 % du vrai feuillage est couvert par nos arbres, et 86 à 93 % de nos feuilles sont là où le laser en voit.
 - [x] Chaîne 08 à 16 sans erreur ; sol physique sans trou.
 - [x] Menu : images et chiffres (`images_menu.py`, `menu.json`), temps officiels de la FFSA.
 - [x] Bascule PC : `bascule/` (guide, message à coller, patches, `reporter.py`), répétée sur un projet recréé à neuf.

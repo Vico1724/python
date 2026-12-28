@@ -15,13 +15,13 @@
   "longueur_competitive": {
     "length_m": 5867.57,
     "distance_finish_moins_start": 5867.56,
-    "polyligne_portes_3d_m": 5864.61,
+    "polyligne_portes_3d_m": 5864.6,
     "pk_arrivee_plan_m": 5858.8
   },
   "gauche_droite": {
-    "portes": 799,
-    "droite_du_cote_cross_f_Y": 799,
-    "gauche_du_cote_oppose": 799,
+    "portes": 798,
+    "droite_du_cote_cross_f_Y": 798,
+    "gauche_du_cote_oppose": 798,
     "demi_largeur_droite_min_m": 1.75,
     "demi_largeur_gauche_min_m": 1.75,
     "width_coherente": true
@@ -31,12 +31,12 @@
     "coherents": 72
   },
   "sol_sous_portes": {
-    "portes": 799,
+    "portes": 798,
     "sans_sol": 0,
     "max_abs_dy_m": 0.0,
     "moyenne_abs_dy_m": 0.0,
     "hors_ponts": {
-      "portes": 799,
+      "portes": 798,
       "max_abs_dy_m": 0.0
     }
   },
@@ -46,51 +46,51 @@
     "max_abs_dy_a_la_corde_m": 0.076
   },
   "sol_aux_bords_95pct": {
-    "points": 1598,
+    "points": 1596,
     "sans_sol": 0,
     "max_abs_dy_m": 0.0,
     "p99_abs_dy_m": 0.0
   },
   "sol_5m_au_dela_des_bords": {
-    "points": 1598,
+    "points": 1596,
     "sans_sol": 0
   },
   "sol_30cm_au_dela_des_bords": {
-    "points": 1598,
+    "points": 1596,
     "sans_sol": 0
   },
   "collision": {
-    "triangles": 852118,
+    "triangles": 852082,
     "par_code": {
       "TSD+": 25112,
-      "DBK+": 202625,
-      "GRS+": 624381
+      "DBK+": 202594,
+      "GRS+": 624376
     },
     "ccw_vu_du_dessus": 1.0,
-    "triangles_annonces_dans_stage_json": 852118
+    "triangles_annonces_dans_stage_json": 852082
   },
   "obstacles": {
-    "instances": 7207,
+    "instances": 7166,
     "gabarits": 32,
     "formes": {
-      "box": 5593,
-      "cylinder": 1614
+      "box": 5589,
+      "cylinder": 1577
     },
     "parois": {
-      "PM_WallRock": 230,
+      "PM_WallRock": 228,
       "PM_WallConcrete": 5425,
       "PM_WallMetalGuardrail": 63,
-      "PM_WallWoodTreeTrunks": 1406,
+      "PM_WallWoodTreeTrunks": 1367,
       "PM_WallWoodPole": 40,
       "PM_WallMetalPole": 22,
       "PM_WallMetalBigObject": 21
     },
     "parois_absentes_du_catalogue": [],
-    "penetration_max_dans_la_chaussee_m": 0.306,
+    "penetration_max_dans_la_chaussee_m": 0.374,
     "intrusions_plus_de_30_cm": 0,
     "sommets_source_hors_paves_max_m": 0.001,
     "retires_sur_la_chaussee": 3,
-    "objects_collision_triangles": 112308
+    "objects_collision_triangles": 111224
   },
   "annexes": {
     "points_testes": 0,
@@ -121,8 +121,8 @@
     "avance_lecture_m": 80.0
   },
   "fichiers_mo": {
-    "collision.glb": 15.74,
-    "objects_collision.glb": 2.2,
-    "stage.json": 3.1
+    "collision.glb": 15.73,
+    "objects_collision.glb": 2.18,
+    "stage.json": 3.09
   }
 }

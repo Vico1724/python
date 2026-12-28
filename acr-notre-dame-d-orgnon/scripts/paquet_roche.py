@@ -4,8 +4,8 @@ Appelé par 16_paquet_unreal.py (poser), par 08_modele_3d.py (sommets_du_terrain
 data/reference/roche_lidar.npz et de textures_projet/roche_* (scripts/roche_lidar.py et textures_roche.py, dans le cloud).
 
 Rien du jeu ici, à la demande du directeur : ni ses roches sculptées, ni leurs matières. Chaque paroi porte sa propre image :
-la couleur lue sur les photos 360° tous les 12,5 cm (gris clair, terre rouge, coulures), affinée au centimètre par le grain et les
-fissures de scans libres. Le terrain passe juste derrière la roche visible (5 à 30 cm) et garde le niveau du sol à son pied : le sol physique suit le même relief brut.
+la roche lue sur les photos 360° (roche_photos.py), à 6 mm par pixel dans les 3,5 premiers mètres depuis la route et à 12,5 mm au-delà, avec le grain fin de
+scans libres. Le terrain passe juste derrière la roche visible (5 à 30 cm) et garde le niveau du sol à son pied : le sol physique suit le même relief brut.
 """
 from __future__ import annotations
 
@@ -22,6 +22,7 @@ import roche_lidar as rl  # noqa: E402
 TEX = rl.REF / "textures_projet"
 RES, PAGE, MARGE = 0.0125, 4096, 6                 # m par pixel, côté d'une planche de texture, marge autour d'une paroi (pixels)
 LONGUEUR = 150                                     # colonnes de 25 cm au plus par morceau de paroi
+PRES, FIN, LONGUEUR_PRES = 14, 2, 50               # rangs de 25 cm comptés depuis la route où la texture est deux fois plus fine (6 mm par pixel) : la roche que l'on frôle ; longueur de ces morceaux
 ENFOUI, AVANT = 0.16, 0.015                        # m : bord de la paroi rentré dans le sol ; paroi devant
 GENRES = {"massif": 20.0, "casse": 8.14, "marne": 3.0, "litiere": 2.0}
 TRANCHE, PAS_U, JEU_U, JUPE, DOS = 0.05, 0.15, 0.03, 0.45, 0.5     # m : tranche de lecture en travers, pas du terrain sous la roche, recul en plus ; jupe au pied de la paroi ; épaisseur du dos
@@ -113,24 +114,30 @@ def carte_de_roche(tr, forme):
     return np.clip(gaussian_filter(A, 0.7) * 1.1 - 0.15, 0, 1)
 
 
+def finesse(m):
+    """Pixels de 1,25 cm -> pixels du morceau : 2 tout près de la route, 1 ailleurs."""
+    return FIN if m[4] <= PRES else 1
+
+
 def morceaux(R):
-    """Parois découpées : [(côté, i0, i1, k0, k1, carreaux)], rangées le long de la route."""
+    """Parois découpées : [(côté, i0, i1, k0, k1, carreaux)], rangées le long de la route ; coupées au rang PRES, où change la finesse."""
     from scipy.ndimage import find_objects, label
     out = []
     for c in "gd":
         q = mailles(*R[c][:2]); t, n = label(q)
         for m, (a, b) in enumerate(find_objects(t), 1):
-            for i0 in range(a.start, a.stop, LONGUEUR):
-                i1 = min(i0 + LONGUEUR, a.stop); g = t[i0:i1, b] == m
-                if g.sum() < 12:
-                    continue
-                kk = np.flatnonzero(g.any(0)); out.append((c, i0, i1, b.start + kk[0], b.start + kk[-1] + 1, g[:, kk[0]:kk[-1] + 1]))
+            for lo, hi, pas in ((b.start, min(b.stop, PRES), LONGUEUR_PRES), (max(b.start, PRES), b.stop, LONGUEUR)):
+                for i0 in range(a.start, a.stop, pas) if hi > lo else ():
+                    g = t[i0:min(i0 + pas, a.stop), lo:hi] == m
+                    if (t[max(i0 - 4, 0):i0 + pas + 4, b] == m).sum() < 12 or not g.any():
+                        continue
+                    ii, kk = np.flatnonzero(g.any(1)), np.flatnonzero(g.any(0)); out.append((c, i0 + int(ii[0]), i0 + int(ii[-1]) + 1, lo + int(kk[0]), lo + int(kk[-1]) + 1, g[ii[0]:ii[-1] + 1, kk[0]:kk[-1] + 1]))
     return sorted(out, key=lambda m: m[1])
 
 
 def ranger(L):
     """Planches de texture : parois voisines ensemble ; renvoie [(planche, x, y)] en pixels, dans l'ordre de L."""
-    px = round(rl.PAS / RES); T = [((m[2] - m[1]) * px + 2 * MARGE, (m[4] - m[3]) * px + 2 * MARGE) for m in L]; place = [None] * len(L)
+    px = round(rl.PAS / RES); T = [((m[2] - m[1]) * px * finesse(m) + 2 * MARGE, (m[4] - m[3]) * px * finesse(m) + 2 * MARGE) for m in L]; place = [None] * len(L)
 
     def essayer(I):
         x = y = haut = 0; pos = {}
@@ -153,6 +160,15 @@ def ranger(L):
     return place, page
 
 
+def flou(A, s):
+    """Flou gaussien ; au-delà de 8 pixels, calculé sur une image réduite (dix à cent fois plus vite, même résultat à 1 % près)."""
+    import cv2
+    r = max(1, int(s / 5)); h, w = A.shape[:2]; r = min(r, max(1, min(h, w) // 6))
+    if s <= 8 or r < 2:
+        return cv2.GaussianBlur(A, (0, 0), s, borderType=cv2.BORDER_REPLICATE)
+    p = cv2.resize(A, (max(1, round(w / r)), max(1, round(h / r))), interpolation=cv2.INTER_AREA); return cv2.resize(cv2.GaussianBlur(p, (0, 0), s / r, borderType=cv2.BORDER_REPLICATE), (w, h), interpolation=cv2.INTER_LINEAR)
+
+
 def _image(f, mode="RGB"):
     from PIL import Image
     return np.asarray(Image.open(TEX / f).convert(mode))
@@ -173,7 +189,7 @@ _LU = {}
 
 
 def detail(W, c, col, rang, pas, relief=False):
-    """Grain des scans libres au point (colonne, rang) : clarté relative (h, l) ou relief (h, l, 3) ; « pas » en pixels de 1,25 cm."""
+    """Grain des scans libres au point (colonne, rang) : clarté relative (h, l) ou relief (h, l, 3) ; « pas » en pixels de 1,25 cm (0,5 tout près de la route)."""
     import cv2
     S = 0; i0 = max(0, int(col.min()) - 2); w = cv2.remap(W[i0:int(col.max()) + 3], rang.astype(np.float32), (col - i0).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); u, v = col * rl.PAS + (7.3 if c == "d" else 0.0), rang * rl.PAS
     for q, (nom, cote) in enumerate(GENRES.items()):
@@ -237,17 +253,17 @@ def poser(P, m16, ref, sol, qualite=88):
     W, N = genres({c: R[c][0] for c in "gd"}, {c: R[c][1] for c in "gd"}); QM = {c: mailles(*R[c][:2]) for c in "gd"}; bilan = {"planches": pages, "parois": len(L), "maillages": 0, "triangles": 0, "surface_m2": 0}
     if "T_GC_ORM_R230M000" not in P.vus:
         P.texture("T_GC_ORM_R230M000", "commun", T, m16.image_unie((255, 230, 0)), essais)
-    fl = lambda A, s: cv2.GaussianBlur(A, (0, 0), s, borderType=cv2.BORDER_REPLICATE)  # noqa: E731
+    fl = flou
     for pg in range(pages):
         I = [i for i in range(len(L)) if place[i][0] == pg]; blocs = {}; G, B = np.ones((PAGE, PAGE), np.float32), np.zeros((PAGE // 2, PAGE // 2, 3), np.float32); B[..., 2] = 1.0; A = _image(f"roche_photo_{pg:02d}.webp"); fin = A.shape[0] == PAGE; F = cv2.resize(A, (PAGE // 2, PAGE // 2), interpolation=cv2.INTER_AREA) if fin else A; H = np.zeros((PAGE // 2, PAGE // 2), np.float32)
         for i in I:
-            c, i0, i1, k0, k1, g = L[i]; _, x0, y0 = place[i]; w, h = (i1 - i0) * px + 2 * MARGE, (k1 - k0) * px + 2 * MARGE
+            c, i0, i1, k0, k1, g = L[i]; _, x0, y0 = place[i]; f = finesse(L[i]); m = px * f; w, h = (i1 - i0) * m + 2 * MARGE, (k1 - k0) * m + 2 * MARGE
 
             def grille(n):
-                return np.meshgrid(i0 + ((np.arange(w // n) + 0.5) * n - MARGE) / px, k0 + (h - (np.arange(h // n) + 0.5) * n - MARGE) / px)
-            d = np.log(np.clip(detail(W[c], c, *grille(1), 1), 0.25, 2.0)); G[y0:y0 + h, x0:x0 + w] = np.exp((0.35 if fin else 0.75) * np.clip(d - fl(d, 4.0), -0.7, 0.5))[:PAGE - y0, :PAGE - x0]                                      # grain fin (moins de 5 cm)
-            s = np.s_[y0 // 2:(y0 + h) // 2, x0 // 2:(x0 + w) // 2]; z = np.log(np.maximum(F[s].astype(np.float32).mean(2) / 255, 0.05)) * 2.2; H = 0.022 * np.clip(z - fl(z, 5.0), -1.2, 0.5) + 0.030 * np.clip(fl(z, 3.0) - fl(z, 14.0), -0.8, 0.5)          # creux sombres, bosses claires (m)
-            n = detail(W[c], c, *grille(2), 2, True); gy, gx = np.gradient(H, 2 * RES); B[s] = np.dstack([n[..., 0] / np.maximum(n[..., 2], 0.2) * 0.45 - np.clip(gx, -0.9, 0.9), n[..., 1] / np.maximum(n[..., 2], 0.2) * 0.45 + np.clip(-gy, -0.9, 0.9), np.ones_like(gx)])
+                return np.meshgrid(i0 + ((np.arange(w // n) + 0.5) * n - MARGE) / m, k0 + (h - (np.arange(h // n) + 0.5) * n - MARGE) / m)
+            d = np.log(np.clip(detail(W[c], c, *grille(1), 1 / f), 0.25, 2.0)); G[y0:y0 + h, x0:x0 + w] = np.exp((0.35 if fin else 0.75) * np.clip(d - fl(d, 4.0 * f), -0.7, 0.5))[:PAGE - y0, :PAGE - x0]                                      # grain fin (moins de 5 cm)
+            s = np.s_[y0 // 2:(y0 + h) // 2, x0 // 2:(x0 + w) // 2]; z = np.log(np.maximum(F[s].astype(np.float32).mean(2) / 255, 0.05)) * 2.2; H = 0.022 / f ** 0.5 * np.clip(z - fl(z, 5.0 * f), -1.2, 0.5) + 0.030 * np.clip(fl(z, 3.0 * f) - fl(z, 14.0 * f), -0.8, 0.5)          # creux sombres, bosses claires (m)
+            n = detail(W[c], c, *grille(2), 2 / f, True); gy, gx = np.gradient(H, 2 * RES / f); B[s] = np.dstack([n[..., 0] / np.maximum(n[..., 2], 0.2) * 0.45 - np.clip(gx, -0.9, 0.9), n[..., 1] / np.maximum(n[..., 2], 0.2) * 0.45 + np.clip(-gy, -0.9, 0.9), np.ones_like(gx)])
             blocs.setdefault(int(i0 * rl.PAS // 100), []).append(i); bilan["surface_m2"] += float(g.sum()) * rl.PAS ** 2
         A = (A if fin else cv2.resize(F, (PAGE, PAGE), interpolation=cv2.INTER_CUBIC)).astype(np.float32) / 255; A = np.where(A <= 0.04045, A / 12.92, ((A + 0.055) / 1.055) ** 2.4) * G[..., None]
         A = np.where(A <= 0.0031308, 12.92 * A, 1.055 * np.maximum(A, 0) ** (1 / 2.4) - 0.055); B /= np.maximum(np.linalg.norm(B, axis=2, keepdims=True), 1e-6); nom = f"T_GC_Calcaire_{pg:02d}"
@@ -256,14 +272,14 @@ def poser(P, m16, ref, sol, qualite=88):
         for b, J in sorted(blocs.items()):
             pos, nrm, uv, tri = [], [], [], []; n0 = 0
             for i in J:
-                c, i0, i1, k0, k1, g = L[i]; _, x0, y0 = place[i]; X, NN = R[c][0][i0:i1 + 1, k0:k1 + 1], N[c][i0:i1 + 1, k0:k1 + 1]; ni, nk = X.shape[:2]; pl = np.pad(g, 1); tous = pl[:-1, :-1] & pl[1:, :-1] & pl[:-1, 1:] & pl[1:, 1:]; un = pl[:-1, :-1] | pl[1:, :-1] | pl[:-1, 1:] | pl[1:, 1:]
+                c, i0, i1, k0, k1, g = L[i]; _, x0, y0 = place[i]; m = px * finesse(L[i]); X, NN = R[c][0][i0:i1 + 1, k0:k1 + 1], N[c][i0:i1 + 1, k0:k1 + 1]; ni, nk = X.shape[:2]; pl = np.pad(g, 1); tous = pl[:-1, :-1] & pl[1:, :-1] & pl[:-1, 1:] & pl[1:, 1:]; un = pl[:-1, :-1] | pl[1:, :-1] | pl[:-1, 1:] | pl[1:, 1:]
                 # bords communs à deux morceaux d'une même paroi : ce ne sont pas des bords libres
                 qp = np.pad(QM[c], 1)[i0:i1 + 2, k0:k1 + 2]; tous = qp[:-1, :-1] & qp[1:, :-1] & qp[:-1, 1:] & qp[1:, 1:]
                 Y = X + NN * np.where(tous, AVANT, -ENFOUI)[..., None]; num = -np.ones((ni, nk), int); num[un] = np.arange(un.sum()); a, bb = np.nonzero(g); q = np.column_stack([num[a, bb], num[a + 1, bb], num[a + 1, bb + 1], num[a, bb + 1]]); court = np.linalg.norm(Y[a, bb] - Y[a + 1, bb + 1], axis=1) <= np.linalg.norm(Y[a + 1, bb] - Y[a, bb + 1], axis=1)
                 f = np.where(court[:, None], q[:, [0, 1, 2, 0, 2, 3]], q[:, [0, 1, 3, 1, 2, 3]]).reshape(-1, 3); f = f if c == "g" else f[:, [0, 2, 1]]; ii, kk = np.nonzero(un)
-                pos.append(m16.m08.to_gltf(Y[un], ref).astype(float)); e = NN[un]; nrm.append(np.column_stack([e[:, 0], e[:, 2], -e[:, 1]])); uv.append(np.column_stack([(x0 + MARGE + ii * px) / PAGE, (y0 + MARGE + (nk - 1 - kk) * px) / PAGE])); tri.append(f + n0); n0 += int(un.sum())
+                pos.append(m16.m08.to_gltf(Y[un], ref).astype(float)); e = NN[un]; nrm.append(np.column_stack([e[:, 0], e[:, 2], -e[:, 1]])); uv.append(np.column_stack([(x0 + MARGE + ii * m) / PAGE, (y0 + MARGE + (nk - 1 - kk) * m) / PAGE])); tri.append(f + n0); n0 += int(un.sum())
                 if (bj := jupe(g, qp, Y, NN, -BR[c][1][i0:i1 + 1])) is not None:
-                    Xj, e, dj, ii, kk, f = bj; pos.append(m16.m08.to_gltf(Xj, ref).astype(float)); nrm.append(np.column_stack([e[:, 0], e[:, 2], -e[:, 1]])); uv.append(np.column_stack([(x0 + MARGE + ii * px + dj[:, 0]) / PAGE, (y0 + MARGE + (nk - 1 - kk) * px - dj[:, 1]) / PAGE])); tri.append(f + n0); n0 += len(Xj)
+                    Xj, e, dj, ii, kk, f = bj; pos.append(m16.m08.to_gltf(Xj, ref).astype(float)); nrm.append(np.column_stack([e[:, 0], e[:, 2], -e[:, 1]])); uv.append(np.column_stack([(x0 + MARGE + ii * m + dj[:, 0]) / PAGE, (y0 + MARGE + (nk - 1 - kk) * m - dj[:, 1]) / PAGE])); tri.append(f + n0); n0 += len(Xj)
             tri = np.vstack(tri).astype(np.uint32); s0 = pk0 + min(L[i][1] for i in J) * rl.PAS; s1 = pk0 + max(L[i][2] for i in J) * rl.PAS
             P.maillage(f"SM_{m16.NOM}Wall_{pg:02d}_{b:03d}", "roche", D, np.vstack(pos), np.vstack(nrm), np.vstack(uv), tri, f"MI_GC_Calcaire_{pg:02d}", essais, pk=(s0, s1)); bilan["maillages"] += 1; bilan["triangles"] += len(tri)
     bilan["surface_m2"] = round(bilan["surface_m2"]); print(f"  parois du projet : {bilan['parois']} parois, {bilan['surface_m2']} m2, {bilan['maillages']} maillages, {bilan['triangles']} triangles, {pages} planches de couleur"); return bilan

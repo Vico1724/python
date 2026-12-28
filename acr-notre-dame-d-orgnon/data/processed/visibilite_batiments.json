@@ -1,0 +1,251 @@
+[
+ {
+  "nom": "bâtiment 25999636, PK 983, à 142 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 8.3,
+  "sol_m": 392.3,
+  "centre_l93": [
+   920523.8,
+   6256041.9
+  ]
+ },
+ {
+  "nom": "bâtiment 25999639, PK 1018, à 85 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 3.2,
+  "sol_m": 359.9,
+  "centre_l93": [
+   920658.3,
+   6256011.1
+  ]
+ },
+ {
+  "nom": "bâtiment 25999634, PK 1026, à 121 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 6.5,
+  "sol_m": 364.7,
+  "centre_l93": [
+   920678.3,
+   6256044.1
+  ]
+ },
+ {
+  "nom": "bâtiment 25999571, PK 1028, à 80 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 8.3,
+  "sol_m": 356.2,
+  "centre_l93": [
+   920676.3,
+   6256003.8
+  ]
+ },
+ {
+  "nom": "bâtiment 25999632, PK 1032, à 125 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 5.2,
+  "sol_m": 365.7,
+  "centre_l93": [
+   920701.8,
+   6256052.0
+  ]
+ },
+ {
+  "nom": "bâtiment 25999633, PK 1032, à 121 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 4.6,
+  "sol_m": 365.5,
+  "centre_l93": [
+   920699.5,
+   6256043.6
+  ]
+ },
+ {
+  "nom": "bâtiment 25999631, PK 1037, à 142 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 15.8,
+  "sol_m": 365.6,
+  "centre_l93": [
+   920718.5,
+   6256056.9
+  ]
+ },
+ {
+  "nom": "bâtiment 03838196, PK 5974, à 32 m",
+  "vu_sur_m": 20.0,
+  "pk_vus": [
+   5945,
+   5975
+  ],
+  "meilleur_pk": 5975,
+  "part_vue": 0.14,
+  "distance_m": 34,
+  "hauteur_m": 5.1,
+  "sol_m": 593.9,
+  "centre_l93": [
+   921106.9,
+   6253033.7
+  ]
+ },
+ {
+  "nom": "bâtiment 89231356, PK 5998, à 29 m",
+  "vu_sur_m": 90.0,
+  "pk_vus": [
+   5900,
+   6000
+  ],
+  "meilleur_pk": 5980,
+  "part_vue": 0.5,
+  "distance_m": 35,
+  "hauteur_m": 6.4,
+  "sol_m": 593.2,
+  "centre_l93": [
+   921163.1,
+   6253070.7
+  ]
+ },
+ {
+  "nom": "bâtiment 03838188, PK 6104, à 35 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 5.3,
+  "sol_m": 596.8,
+  "centre_l93": [
+   921202.7,
+   6253141.6
+  ]
+ },
+ {
+  "nom": "bâtiment 03838186, PK 6112, à 42 m",
+  "vu_sur_m": 5.0,
+  "pk_vus": [
+   5980,
+   5980
+  ],
+  "meilleur_pk": 5980,
+  "part_vue": 0.03,
+  "distance_m": 100,
+  "hauteur_m": 5.4,
+  "sol_m": 595.2,
+  "centre_l93": [
+   921208.8,
+   6253136.3
+  ]
+ },
+ {
+  "nom": "bâtiment 03838189, PK 6115, à 35 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 6.6,
+  "sol_m": 598.2,
+  "centre_l93": [
+   921208.4,
+   6253147.5
+  ]
+ },
+ {
+  "nom": "bâtiment 03838185, PK 6119, à 57 m",
+  "vu_sur_m": 10.0,
+  "pk_vus": [
+   5760,
+   5950
+  ],
+  "meilleur_pk": 5950,
+  "part_vue": 0.1,
+  "distance_m": 130,
+  "hauteur_m": 4.6,
+  "sol_m": 595.2,
+  "centre_l93": [
+   921218.9,
+   6253124.8
+  ]
+ },
+ {
+  "nom": "bâtiment 03838190, PK 6120, à 35 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 7.9,
+  "sol_m": 598.1,
+  "centre_l93": [
+   921214.0,
+   6253146.8
+  ]
+ },
+ {
+  "nom": "bâtiment 03838187, PK 6121, à 34 m",
+  "vu_sur_m": 55.0,
+  "pk_vus": [
+   5760,
+   5995
+  ],
+  "meilleur_pk": 5980,
+  "part_vue": 0.12,
+  "distance_m": 108,
+  "hauteur_m": 7.9,
+  "sol_m": 597.7,
+  "centre_l93": [
+   921215.9,
+   6253142.3
+  ]
+ },
+ {
+  "nom": "bâtiment 03838191, PK 6131, à 30 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 6.4,
+  "sol_m": 598.5,
+  "centre_l93": [
+   921222.3,
+   6253155.5
+  ]
+ },
+ {
+  "nom": "bâtiment 03838192, PK 6131, à 33 m",
+  "vu_sur_m": 40.0,
+  "pk_vus": [
+   5765,
+   6115
+  ],
+  "meilleur_pk": 6115,
+  "part_vue": 0.02,
+  "distance_m": 36,
+  "hauteur_m": 8.2,
+  "sol_m": 598.5,
+  "centre_l93": [
+   921224.4,
+   6253146.0
+  ]
+ },
+ {
+  "nom": "bâtiment 03838193, PK 6145, à 16 m",
+  "vu_sur_m": 25.0,
+  "pk_vus": [
+   6125,
+   6150
+  ],
+  "meilleur_pk": 6150,
+  "part_vue": 0.1,
+  "distance_m": 16,
+  "hauteur_m": 6.1,
+  "sol_m": 598.5,
+  "centre_l93": [
+   921236.0,
+   6253166.5
+  ]
+ },
+ {
+  "nom": "bâtiment 03838195, PK 6148, à 30 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 5.4,
+  "sol_m": 598.8,
+  "centre_l93": [
+   921241.7,
+   6253160.3
+  ]
+ },
+ {
+  "nom": "bâtiment 03838194, PK 6155, à 32 m",
+  "vu_sur_m": 0,
+  "hauteur_m": 4.0,
+  "sol_m": 599.4,
+  "centre_l93": [
+   921249.7,
+   6253162.5
+  ]
+ }
+]

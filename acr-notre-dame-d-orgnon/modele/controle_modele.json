@@ -40,10 +40,10 @@
     ],
     "texture_px_par_dalle": 2048,
     "terrain": {
-      "sommets": 420461,
-      "triangles": 826122,
+      "sommets": 420452,
+      "triangles": 826118,
       "dalles": 21,
-      "sommets_de_bord": 12816,
+      "sommets_de_bord": 12805,
       "recalage_bords_mnt_m": {
         "median_abs": 0.048,
         "p95_abs": 0.257,
@@ -72,8 +72,8 @@
       "terrain": {
         "taille_mo": 40.52,
         "maillages": 21,
-        "sommets": 422827,
-        "triangles": 826122,
+        "sommets": 422821,
+        "triangles": 826118,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -87,7 +87,7 @@
         ]
       },
       "ecart_bords_route_terrain_hors_ponts": {
-        "bords_testes": 12342,
+        "bords_testes": 12348,
         "sommets_partages_pct": 100.0,
         "ecart_vertical_max_m": 0.0,
         "ecart_vertical_p99_m": 0.0
@@ -111,10 +111,10 @@
     ],
     "texture_px_par_dalle": 512,
     "terrain": {
-      "sommets": 207681,
-      "triangles": 401533,
+      "sommets": 207671,
+      "triangles": 401527,
       "dalles": 20,
-      "sommets_de_bord": 12816,
+      "sommets_de_bord": 12805,
       "recalage_bords_mnt_m": {
         "median_abs": 0.048,
         "p95_abs": 0.257,
@@ -143,8 +143,8 @@
       "terrain": {
         "taille_mo": 13.16,
         "maillages": 20,
-        "sommets": 209063,
-        "triangles": 401533,
+        "sommets": 209056,
+        "triangles": 401527,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -158,7 +158,7 @@
         ]
       },
       "ecart_bords_route_terrain_hors_ponts": {
-        "bords_testes": 12342,
+        "bords_testes": 12348,
         "sommets_partages_pct": 100.0,
         "ecart_vertical_max_m": 0.0,
         "ecart_vertical_p99_m": 0.0
@@ -169,7 +169,7 @@
   "vues_rapprochees_pk": {
     "pont": [
       103,
-      152
+      151
     ],
     "virage": 5229
   }

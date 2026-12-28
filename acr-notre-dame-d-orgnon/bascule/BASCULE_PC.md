@@ -42,7 +42,7 @@ Environ 40 minutes, dont le téléchargement IGN (300 Mo). Les données tirées 
 | 07 largeur | 4,7 m en moyenne ; 90 % entre 4,0 et 5,8 m |
 | 08 terrain | aucune erreur ; moins de 0,5 % des points de roche cachés par le sol |
 | 09 route physique | `erreurs: []` ; 799 portes, 0 sans sol ; 72 virages sur 72 dans le bon sens ; longueur 5 868 m |
-| 10b végétation | environ 43 900 arbres réels, 53 500 feuillages, 60 400 buissons |
+| 10b végétation | environ 43 900 arbres réels, 56 500 feuillages, 60 000 buissons ; « plantes corrigées à la main : 171 » |
 | 16 paquet | code 0, `erreurs: []` ; environ 615 maillages, 416 textures, 351 matières, 560 000 instances |
 | `python pc\etape2_unreal\outils\essai_construire.py paquet_unreal\manifeste.json` | ESSAI RÉUSSI |
 
