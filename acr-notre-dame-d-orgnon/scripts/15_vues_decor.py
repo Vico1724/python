@@ -460,6 +460,13 @@ def temps_video(pk):
 def choix_vues(ch):
     """PK des six vues. Pinède : fenêtre de la D3D la plus dense en pins à moins de 20 m ;
     montée de la D1 : fenêtre la plus dégagée (le moins d'arbres à moins de 25 m) en montée."""
+    # NDO : les vues écrites ici étaient celles du Grand Caunet (Lion d'Or, D1...) ; on prend les points de contrôle de speciale.json
+    # (PK du directeur, convertis) : l'oeil recule de 25 m, sauf au départ. Deux vues lointaines : la crête de la Sainte-Baume et d'en haut.
+    spe = json.loads((ROOT / "speciale.json").read_text(encoding="utf-8")).get("controles", {}).get("pk_apercus")
+    if spe:
+        import pk_releve
+        fin = pk_releve.convertir(np.array(spe, float), "bdtopo", "final"); choisis = [k for k, q in enumerate(spe) if q in (0, 130, 832, 1917, 3160, 4753, 5530, 5862)] or range(0, len(spe), 2)
+        return {f"pk_{int(spe[k]):04d}": (float(max(fin[k] - 25, 2)), VISEE) for k in choisis} | {"controle_horizon": (5000.0, ("azimut", 160.0, 0.03)), "controle_raccord": (4000.0, ("survol", 230.0, 140.0))}
     with open(OUT / "arbres.csv", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     pk = np.array([float(r["pk_m"]) for r in rows])

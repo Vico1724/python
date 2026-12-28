@@ -11,7 +11,7 @@ cd /home/user/python && git fetch origin claude/notre-dame-d-orgnon && git check
 git fetch origin 28cb98f170c7497af57467bcb7a87c63f48ff3aa && git worktree add --detach ../v26 28cb98f170c7497af57467bcb7a87c63f48ff3aa
 git fetch origin claude/kind-hamilton-etx3df           # méthode et scripts de Ceyreste
 mkdir -p /home/user/outils /home/user/donnees/{panoramax,videos,lidar,docs,journaux}
-cd /home/user/outils && uv venv --python 3.13 venv && . venv/bin/activate && uv pip install numpy scipy rasterio shapely pyproj pillow matplotlib requests laspy lazrs opencv-python-headless trimesh pygltflib pandas scikit-image rtree mapbox-earcut pymupdf
+cd /home/user/outils && uv venv --python 3.13 venv && . venv/bin/activate && uv pip install numpy scipy rasterio shapely pyproj pillow matplotlib requests laspy lazrs opencv-python-headless trimesh pygltflib pandas scikit-image rtree mapbox-earcut pymupdf openexr embreex
 uv venv --python 3.13 venv_bpy && venv_bpy/bin/python -m ensurepip; VIRTUAL_ENV=venv_bpy uv pip install bpy==5.3.1 numpy pillow; apt-get install -y libxkbfile1
 # PowerShell : paquet .deb de packages.microsoft.com/ubuntu/24.04/prod/pool/main/p/powershell/, décompressé avec dpkg-deb -x
 cd /home/user/python/acr-notre-dame-d-orgnon && export PYTHONUTF8=1
@@ -32,7 +32,7 @@ python scripts/bords_chaussee.py lidar && python scripts/bords_chaussee.py photo
 python scripts/planches_releve.py planches                              # 508 planches de lecture
 ```
 
-## Où on en est (28/12/2026, 18 h 45 UTC)
+## Où on en est (28/12/2026, 19 h 40 UTC)
 
 - [x] Étapes 0 à 6 : projet, données officielles, tracé, relief, photos aériennes, photos 360°, LiDAR brut, vidéos.
 - [x] Étapes 07, 07b, 07c : bords au mètre, lissage accepté, altitudes à 0,8 cm du LiDAR ; 20 corrections de bords après relecture de 220 vues.
@@ -43,7 +43,9 @@ python scripts/planches_releve.py planches                              # 508 pl
 - [x] Chaîne 08 à 16 sans erreur ; sol physique sans trou.
 - [x] Menu : images et chiffres (`images_menu.py`, `menu.json`), temps officiels de la FFSA.
 - [x] Bascule PC : `bascule/` (guide, message à coller, patches, `reporter.py`), répétée sur un projet recréé à neuf.
-- [ ] Boucle photo / rendu : essais r1 à r5, puis premier tour complet (`python scripts/comparaison_photos.py <dossier> tour --ech 12` : panoramas de 270°, environ 45 minutes en arrière-plan). Il en faut deux au moins.
+- [x] Trous dans le décor : `scripts/outils/trous_visibles.py` lance 20 millions de rayons depuis la route ; il en restait quelques dizaines, tous corrigés (dos des rochers, arches, bouts de route). À relancer après chaque 16.
+- [ ] Sol des bords et petits buissons lus sur les photos tous les 25 cm (`sol_des_photos.py`, 45 min, puis `buissons_photos.py`) : lecture en cours, puis 15b → 10 → 10b → 09 → 16.
+- [ ] Boucle photo / rendu : essais r1 à r7, puis premier tour complet (`python scripts/comparaison_photos.py <dossier> tour --ech 12` : panoramas de 270°, environ 45 minutes en arrière-plan). Il en faut deux au moins.
 - [ ] À relancer après le dernier passage de 16 : essai de montage, caméras de replay (`scripts/26_cameras_replay.py`), étape 15, `bascule/refaire_patches.py`.
 - [ ] `RAPPORT.md` (premier jet écrit), contrôle sur clone neuf, suppression de la reprise horaire.
 
@@ -55,7 +57,7 @@ python scripts/planches_releve.py planches                              # 508 pl
 - **Placement provisoire** (`pc/etape2_unreal/releves/placement_etape1.json`) : angle 60°, centré sur la route. La première construction de la route sur le PC donnera le vrai ; il faut alors refaire 15b et 16 avant le décor.
 - **Scripts propres à cette spéciale** : `bords_chaussee`, `bords_lus`, `chaussee_photos`, `vues_photos`, `pk_releve`, `lidar_brut`, `ponts`, `constructions`, `roche_lidar`, `roche_photos`, `paquet_roche`, `vegetation_lidar`, `vegetation_reelle`, `plantes_du_bord`, `paquet_vegetation`, `ecorces`, `essences_du_paysage`, `aires_releve`, `mobilier_releve`, `objets_du_projet`, `teinte_du_bord`, `carte_du_sol`, `litiere`, `usure_reelle`, `scene_blender`, `comparaison_photos`, étapes 07c et 10b.
 - Ce qui vient des photos et du nuage (hors dépôt) est gardé en petit dans `data/reference/` : le PC refait tout sans les retélécharger.
-- Durées : 08 80 s, 11 11 s, 12 8 s, 14 5 min, 15b 2 min, 10 2 min, 10b 26 s, 09 25 s, 16 7 min, 13 10 min ; hors chaîne : `roche_lidar.py` 4 min, `roche_photos.py` 16 min, `ponts_photos.py` 40 s, essai de montage 20 s.
+- Durées : 08 45 s, 11 12 s, 12 7 s, 14 4 à 7 min, 15b 2 min, 10 2 min, 10b 26 s, 09 25 s, 16 7 min, 13 10 min ; hors chaîne : `roche_lidar.py` 4 min, `roche_photos.py` 16 min, `vert_des_photos.py` 7 min, `sol_des_photos.py` 45 min (la commande `ranger` seule : 15 s), `ponts_photos.py` 40 s, essai de montage 20 s, `trous_visibles.py` 20 s.
 - Après un changement de bascule ou de script existant : `python bascule/refaire_patches.py` (un patch commenté par script modifié).
 
 ## Commande suivante

@@ -1,6 +1,6 @@
 """Écarts de teinte entre photos et rendus, matière par matière (28/12/2026).
 
-    python scripts/outils/teintes_des_vues.py <dossier de comparaison> [--detail]
+    python scripts/outils/teintes_des_vues.py <dossier de comparaison> [--detail] [--fiche]     # --fiche écrit les couleurs de référence (docs et data/reference)
 
 Après comparaison_photos.py (panoramas) : chaque pixel du rendu sait quelle matière il montre (passes de Blender). On compare, dans la même
 direction, la photo et le rendu, chacun rapporté à la clarté de sa route. Deux mesures : « soleil » (le cinquième le plus clair de la matière,
@@ -84,8 +84,52 @@ def main():
         print(f"{CLASSES[q][0]:15s} {DIST[j][0]:3d}-{DIST[j][1]:<4d} {len(v):4d}   {f(med(1))}  {f(med(2))}  {f(med(1) / med(2))}  {f(med(3))}  {f(med(4))}  {f(med(3) / med(4))}")
         if "--detail" in sys.argv:
             print("      ", " ".join(f"{x[5]:.0f}:{np.exp((x[1] - x[2]) @ L):.2f}" for x in sorted(v, key=lambda x: x[5])))
+    if "--fiche" in sys.argv:
+        fiche(S)
     if inconnus:
         print("matières non classées :", sorted(inconnus.items(), key=lambda x: -x[1])[:12])
+
+
+def fiche(S, mini=5):
+    """Couleurs vraies de chaque matière à moins de 15 m, par rapport à l'enrobé : un tableau pour l'œil, un fichier pour couleur_capture.py."""
+    R = Path(__file__).resolve().parents[2]; au, om, lignes = {}, {}, []
+    for q, (nom, _) in enumerate(CLASSES[:-1]):
+        v = [x for j in (0, 1) for x in S.get((q, j), [])]
+        if len(v) < mini or nom == "enrobé":
+            continue
+        n = np.sqrt([x[0] for x in v]); s, o = ([round(float(np.exp(wmed(np.array([x[K][b] for x in v]), n))), 2) for b in (2, 1, 0)] for K in (1, 3)); au[nom], om[nom] = s, o; f = lambda x: " / ".join(f"{u:.2f}".replace(".", ",") for u in x)  # noqa: E731
+        lignes.append(f"| {nom} | {f(s)} | {f(o)} | {len({x[5] for x in v})} |")
+    (R / "data" / "reference" / "couleurs_de_reference.json").write_text(json.dumps({"note": "Couleur de chaque matière divisée par celle de l'enrobé éclairé de la même façon ; R, V, B en lumière linéaire ; photos 360° du 12/09/2025, Région Sud, Panoramax, Etalab 2.0", "au_soleil": au, "a_l_ombre": om}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (R / "docs" / "releve" / "couleurs_de_reference.md").write_text(FICHE.format(tableau="\n".join(lignes)), encoding="utf-8"); print(f"fiche écrite : {len(lignes)} matières")
+
+
+FICHE = """# Couleurs de référence, pour régler le jeu
+
+Dans le cloud, impossible de voir le vrai rendu du jeu. Voici donc les vraies couleurs, mesurées sur les photos 360° : elles servent à régler les
+matières dès les premières captures.
+
+Chaque nombre dit combien de fois la matière est plus claire que l'enrobé, éclairé de la même façon (rouge / vert / bleu, en lumière linéaire).
+Exemple : 0,70 / 0,55 / 0,36 = plus sombre que la route, et plus brun.
+
+| Matière | Au soleil | À l'ombre | Vues |
+|---|---|---|---|
+{tableau}
+
+## Comment s'en servir
+
+1. Faire une capture du jeu, de jour, au soleil, route et bas-côté bien visibles.
+2. Relever deux rectangles (en pixels) : un sur la route au soleil, un sur la matière au soleil.
+3. Lancer `python scripts/outils/couleur_capture.py capture.png route=x0,y0,x1,y1 sol=x0,y0,x1,y1`. La ligne « multiplier par » donne la correction.
+4. Reporter la correction, puis refaire l'étape 16 :
+   - sol : `sol.couches` dans `data/reference/matieres_du_jeu.json` (clarté, saturation, teinte) ;
+   - parois : `np.log(0.46)` dans `scripts/roche_photos.py`, ou les images `roche_photo_*` elles-mêmes ;
+   - litière du bord : `TEINTE` dans `scripts/litiere.py`.
+
+À savoir : les photos sont de septembre. En novembre, l'herbe est plus verte et les chênes blancs sont jaunis : ne pas les ramener à ces valeurs.
+Les feuillages et l'herbe gardent les couleurs du jeu ; leurs lignes servent seulement à repérer un écart énorme.
+
+Photos : Région Sud, Panoramax, Etalab 2.0.
+"""
 
 
 def wmed(x, w):

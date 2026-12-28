@@ -36,6 +36,9 @@ scripts/constructions.py.""", "le bilan compte les blocs de choc des constructio
     "scripts/15b_sols_du_jeu.py": ("15b-sols_du_jeu", """Le sol suit ce qui est lu sur les photos au bord de la route (scripts/bords_lus.py, puis tous les 25 cm scripts/sol_des_photos.py) et la vraie roche nue
 (scripts/outils/roche_nue.py et les parois du laser), au lieu de couvrir de roche toute pente raide.""",
         "part de roche faible hors des parois ; ouvrir modele/sols_jeu/apercu_matieres.jpg."),
+    "scripts/15_vues_decor.py": ("15-vues_decor", """Les vues de contrôle étaient écrites en dur pour le Grand Caunet (Lion d'Or, D1, arrivée au PK 6680) : elles sont prises maintenant aux
+points de contrôle de speciale.json (controles.pk_apercus), convertis dans l'échelle de la chaîne. Sans ces points, rien ne change.""",
+        "figures/phase5/ contient vue_pk_0000.png, vue_pk_0130.png, etc."),
     "scripts/16_paquet_unreal.py": ("16-paquet_unreal", """Rassemble les nouveautés : vraies plantes (10b), parois du projet (paquet_roche.py), objets du projet (objets_du_projet.py), constructions,
 litière au bord de l'enrobé, fissures, carte de couleur du sol corrigée par les photos, herbe posée là où les photos la montrent (talus rocheux compris), colonnes de tangage et de
 roulis, sols sans marquage. Les réglages du sol vus en jeu au Grand Caunet ne sont pas touchés.""",

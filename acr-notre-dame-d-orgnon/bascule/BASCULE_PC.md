@@ -65,6 +65,7 @@ Contrôles de fin : aucune ligne `FAIL` ; « RELECTURE CONFORME » ; décalage r
 À regarder de près, car jamais vu en jeu :
 - les trois décalques de fissures `MI_AsphaltDecalCracks_01`, `_02`, `CracksLong_01` : si l'un sort noir, vider sa ligne dans `scripts/usure_reelle.py` ;
 - la fluidité au milieu de la spéciale : il y a trois fois plus d'herbe qu'au Grand Caunet. Réglage : `HERBES["candidats_par_metre"]` (120) et `HERBES["disparition_cm"]` dans `scripts/16_paquet_unreal.py` ;
+- la couleur du sol et des feuillages : c'est le premier réglage à faire. `docs/releve/couleurs_de_reference.md` donne, pour chaque matière, sa clarté mesurée sur les photos par rapport à l'enrobé, et la façon de la comparer à une capture du jeu ;
 - la clarté des parois (textures `roche_photo_*`) : réglage `np.log(0.46)` dans `scripts/roche_photos.py` ; sans les photos, éclaircir ou assombrir les images elles-mêmes.
 
 ## 6. Menu

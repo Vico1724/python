@@ -1,13 +1,13 @@
 """De quoi est fait le sol des bords, vu sur les photos 360° ? Herbe sèche, feuillage, litière ou pierre, à 25 cm près (28/12/2026)
 
-    python scripts/sol_des_photos.py            # cloud seulement (il faut les photos), 10 min -> data/reference/sol_des_photos.npz
+    python scripts/sol_des_photos.py            # cloud seulement (il faut les photos), 45 min -> data/reference/sol_des_photos.npz
     python scripts/sol_des_photos.py ranger     # refait le rangement depuis la dernière lecture (15 s)
 
 Les relevés (bords_lus.py) décrivent le bord tous les 10 à 15 m ; ici, chaque point des bords (relief de roche_lidar.py, tous les 25 cm) est
 regardé sur les photos les plus proches (12/09/2025), et rangé par sa teinte, une fois retirée la couleur de la lumière (soleil ou ombre,
 jugée sur l'enrobé de la même photo) :
   vert : feuillage ; sec : herbe jaunie, debout ou couchée ; brun : feuilles mortes, aiguilles, terre ; le reste : gravier, roche, enrobé ;
-  clair : clarté propre de l'endroit (100 = blanc, enrobé = 20) : départage la marne ou le gravier (plus de 30) et la litière.
+  la marne et la terre claire ont la même teinte brune que la litière : elles en sont séparées par la couleur mesurée près de l'enrobé (_marne).
 Résultat rangé en plan : colonnes de 25 cm le long de la route, cases de 25 cm depuis le bord de l'enrobé (10 m) ; parts de 0 à 100 ;
 255 = caché ou vu trop en biais. Sur les parois, trop raides pour un plan, une seconde carte suit les rangs de 25 cm de la roche. Utilisé par 15b (matières du sol) et 16 (touffes d'herbe), qui n'ont pas besoin des photos.
 Photos : Région Sud, Panoramax, Etalab 2.0.
@@ -30,7 +30,7 @@ FICHIER = rl.REF / "sol_des_photos.npz"
 RANGS, AVANCE, CASES, CASE = 56, 6.0, 40, 0.25      # rangs de 25 cm lus ; m de route de part et d'autre d'une photo ; cases en plan
 RAPPORT = np.array([5.6, 4.5, 3.7])                  # enrobé au soleil / à l'ombre, mesuré sur toutes les photos (R, V, B)
 CLASSES = ("vert", "sec", "brun", "clair")
-MARNE = (0.26, 0.38)                                 # clarté à partir de laquelle un sol brun est de la marne ou de la terre claire, non de la litière
+MARNE = ((1.10, 1.60), (1.60, 1.25))                 # un sol brun est de la marne ou de la terre claire, non de la litière, s'il est plus clair que l'enrobé voisin, ou peu coloré (rouge / bleu)
 BRUT = Path("/home/user/donnees/journaux/sol_photos_brut.npz")                       # hors dépôt
 
 
@@ -39,7 +39,7 @@ def lire():
     """({côté: {classe: part 0-1 (colonnes de 25 cm, cases de 25 cm depuis le bord), nan = non vu}}, PK final de la première colonne) ; ou None."""
     if not FICHIER.exists():
         return None
-    d = np.load(FICHIER); return {c: {k: np.where(d[f"{c}_{k}"] == 255, np.nan, d[f"{c}_{k}"] / 100.0).astype(np.float32) for k in CLASSES} for c in "gd"}, float(d["pk0"])
+    d = np.load(FICHIER); return {c: {k: np.where(d[f"{c}_{k}"] == 255, np.nan, d[f"{c}_{k}"] / 100.0).astype(np.float32) for k in CLASSES[:3]} for c in "gd"}, float(d["pk0"])
 
 
 def _marche(x, a, b):
@@ -54,9 +54,16 @@ def cartes():
     if L is None:
         return None
     for c in "gd":
-        ok = np.isfinite(L[0][c]["vert"]).astype(np.float32); n = gaussian_filter(ok, (1.0, 0.7)); V, H, B, C = (gaussian_filter(np.nan_to_num(L[0][c][k]), (1.0, 0.7)) / np.maximum(n, 1e-3) for k in CLASSES)
-        sol = np.maximum(1.0 - V, 0.05); lit = B * (1.0 - _marche(C, *MARNE)); out[c] = tuple(v.astype(np.float32) for v in (_marche(n, 0.2, 0.7) * _marche(1.0 - V, 0.15, 0.5), _marche(H / sol, 0.10, 0.45), lit / np.maximum(lit + np.maximum(1.0 - V - H - lit, 0.0), 0.02)))
+        ok = np.isfinite(L[0][c]["vert"]).astype(np.float32); n = gaussian_filter(ok, (1.0, 0.7)); V, H, B = (gaussian_filter(np.nan_to_num(L[0][c][k]), (1.0, 0.7)) / np.maximum(n, 1e-3) for k in CLASSES[:3])
+        sol = np.maximum(1.0 - V, 0.05); lit = B * (1.0 - _marne(c, L[1], ok.shape)); out[c] = tuple(v.astype(np.float32) for v in (_marche(n, 0.2, 0.7) * _marche(1.0 - V, 0.15, 0.5), _marche(H / sol, 0.10, 0.45), lit / np.maximum(lit + np.maximum(1.0 - V - H - lit, 0.0), 0.02)))
     return out, L[1]
+
+
+def _marne(c, pk0, forme):
+    """Part de marne ou de terre claire dans ce qui paraît brun, d'après la teinte mesurée à côté de l'enrobé (teinte_du_bord.csv, même lumière)."""
+    import teinte_du_bord as tb
+    pk, R = tb.lire()["gauche" if c == "g" else "droite"]; R = R[:, 1:]; m = np.maximum(_marche(R @ rl.LUM, *MARNE[0]), 1.0 - _marche(R[..., 0] / np.maximum(R[..., 2], 0.02), *MARNE[1][::-1])); s = pk0 + CASE * np.arange(forme[0]); t = CASE * (np.arange(forme[1]) + 0.5); b = np.array([(a + z) / 2 for a, z in tb.BANDES[1:]])
+    A = np.column_stack([np.interp(s, pk, m[:, j]) for j in range(m.shape[1])]); k = np.clip(np.searchsorted(b, t) - 1, 0, len(b) - 2); f = np.clip((t - b[k]) / (b[k + 1] - b[k]), 0, 1); return (A[:, k] * (1 - f) + A[:, k + 1] * f).astype(np.float32)
 
 
 def au_point(pk, gauche, bord):
@@ -165,7 +172,7 @@ def ranger():
     for c in "gd":
         E, Nn = B[c]; P, V, D = Z[f"P{c}"], Z[f"V{c}"].astype(np.float32), Z[f"D{c}"]; u = ((P[..., :2] - E[:, None, :2]) * Nn[:, None]).sum(2); i, k = np.nonzero((D > 0) & (u >= 0) & (u < CASES * CASE)); q = (u[i, k] / CASE).astype(int); a, b = np.zeros((len(s), CASES, 4), np.float32), np.zeros((len(s), CASES), np.float32)
         np.add.at(a, (i, q), V[i, k] * D[i, k][:, None]); np.add.at(b, (i, q), D[i, k]); M = R[c][1]; m = np.zeros((len(s), RANGS), bool); n = min(RANGS, M.shape[1]); m[:, :n] = M[:len(s), :n]
-        for j, nom in enumerate(CLASSES):
+        for j, nom in enumerate(CLASSES[:3]):
             v = out[f"{c}_{nom}"] = oct_(a[..., j] / np.maximum(b, 1e-9), b > 0); k = v < 255; print(c, f"{nom:5s} vus {k.mean():.2f} ; par mètre depuis le bord :", [round(float(v[:, z:z + 4][k[:, z:z + 4]].mean()) / 100, 2) for z in range(0, CASES, 4)])
         for j, nom in ((0, "vert"), (1, "sec")):
             out[f"roche_{c}_{nom}"] = v = oct_(V[..., j], m & (D > 0)); print(c, "sur la roche,", nom, round(float(v[v < 255].mean()) / 100, 2))
