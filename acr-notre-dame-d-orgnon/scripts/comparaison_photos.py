@@ -95,6 +95,11 @@ def balance(hdr, photo, c):
     return BALANCE[min(BALANCE, key=lambda k: abs(k - c["rang"]))] if BALANCE else np.ones(3)
 
 
+def courbe(x):
+    """Hautes lumières adoucies comme par l'appareil photo ; la teinte est en grande partie gardée (canal par canal, la terre au soleil virait au jaune)."""
+    f = lambda v: np.minimum(v * (1 + v / 6.0) / (1 + v * 0.75), 1.0); m = x.max(-1, keepdims=True); return np.clip(0.65 * x * f(m) / np.maximum(m, 1e-6) + 0.35 * f(x), 0, 1)  # noqa: E731
+
+
 def developper(hdr, photo):
     """Rendu linéaire -> image : même clarté moyenne que la photo (l'appareil, comme le jeu, règle son exposition), hautes
     lumières adoucies. On compare donc les teintes et les contrastes, pas la clarté d'ensemble."""
@@ -103,7 +108,7 @@ def developper(hdr, photo):
     but = float(np.exp(np.log(lin(photo[zone] / 255.0) @ L + 0.01).mean())); k = but / float(np.exp(np.log(hdr[zone] @ L + 1e-3).mean()))
     for _ in range(4):                                             # l'adoucissement assombrit : quelques tours pour retomber juste
         x = hdr * k; y = x * (1 + x / 6.0) / (1 + x * 0.75); k *= but / float(np.exp(np.log(y[zone] @ L + 0.01).mean()))
-    x = hdr * k; y = np.clip(x * (1 + x / 6.0) / (1 + x * 0.75), 0, 1); s = np.where(y <= 0.0031308, 12.92 * y, 1.055 * y ** (1 / 2.4) - 0.055)
+    y = courbe(hdr * k); s = np.where(y <= 0.0031308, 12.92 * y, 1.055 * y ** (1 / 2.4) - 0.055)
     return (np.clip(s, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
@@ -113,7 +118,7 @@ def developper_pano(hdr, photo):
     a, e = (lambda v: int((v - PANO["az"][0]) / (PANO["az"][1] - PANO["az"][0]) * w)), (lambda v: int((PANO["el"][1] - v) / (PANO["el"][1] - PANO["el"][0]) * h)); z = (slice(e(-8), e(-22)), slice(a(-9), a(9)))
     p, q = P[z].reshape(-1, 3), hdr[z].reshape(-1, 3); route = np.log(np.exp(np.log(p @ L + 0.01).mean()) / np.exp(np.log(q @ L + 1e-3).mean())); g = np.median(p, 0) / np.maximum(np.median(q, 0), 1e-6); g = np.clip(g / g[1], 0.6, 1.6) ** 0.5; hdr = hdr * g
     zone = slice(int(0.30 * h), int(0.85 * h)); tout = np.log(np.exp(np.log(P[zone] @ L + 0.01).mean()) / np.exp(np.log(hdr[zone] @ L + 1e-3).mean())); k = float(np.exp(tout + 0.6 * np.clip(route - tout, -0.9, 0.9)))
-    x = hdr * k * 1.12; y = np.clip(x * (1 + x / 6.0) / (1 + x * 0.75), 0, 1); s = np.where(y <= 0.0031308, 12.92 * y, 1.055 * y ** (1 / 2.4) - 0.055)
+    y = courbe(hdr * k * 1.12); s = np.where(y <= 0.0031308, 12.92 * y, 1.055 * y ** (1 / 2.4) - 0.055)
     return (np.clip(s, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 

@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SORTIE = ROOT / "data" / "reference" / "textures_projet"
 CACHE = Path("/home/user/donnees/cc0/roche")
 # genre -> (scan Poly Haven, côté réel m, pixels de la couleur, pixels du relief)
-GENRES = {"massif": ("marble_cliff_05", 20.0, 2048, 1024), "casse": ("marble_cliff_06", 8.14, 1024, 512), "marne": ("rocks_ground_08", 3.0, 512, 256), "bloc": ("rock_boulder_dry", 1.8, 1024, 1024)}
+GENRES = {"massif": ("marble_cliff_05", 20.0, 2048, 1024), "casse": ("marble_cliff_06", 8.14, 1024, 512), "marne": ("rocks_ground_08", 3.0, 512, 256), "litiere": ("forest_leaves_04", 2.0, 1024, 512),
+          "bloc": ("rock_boulder_dry", 1.8, 1024, 1024)}
 
 
 def carte(nom, m, k="2k"):
@@ -36,6 +37,8 @@ def carte(nom, m, k="2k"):
 def main():
     info = json.loads((SORTIE.parent / "ressources_cc0.json").read_text(encoding="utf-8")); T = info.setdefault("textures_projet", {})
     for g, (nom, cote, px, pn) in GENRES.items():
+        if sys.argv[1:] and g not in sys.argv[1:]:
+            continue
         im = np.asarray(carte(nom, "Diffuse").resize((px, px), Image.LANCZOS), np.float32) / 255; lin = np.where(im <= 0.04045, im / 12.92, ((im + 0.055) / 1.055) ** 2.4); ao = np.asarray(carte(nom, "AO").resize((px, px), Image.LANCZOS).convert("L"), np.float32) / 255
         L = lin @ [0.2126, 0.7152, 0.0722] * (0.35 + 0.65 * ao); s = 0.30 / cote * px if g != "bloc" else 0.5 / cote * px; D = np.clip(L / np.maximum(gaussian_filter(L, s, mode="wrap"), 1e-4), 0.25, 2.0)
         if g == "bloc":                             # couleur complète : teinte moyenne des parois mesurée sur les photos

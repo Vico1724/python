@@ -29,6 +29,11 @@
      919929.9,
      6256220.2
     ]
+   ],
+   "rapport_photos": [
+    1.597,
+    1.295,
+    1.178
    ]
   },
   {
@@ -59,6 +64,11 @@
      919930.7,
      6256215.0
     ]
+   ],
+   "rapport_photos": [
+    1.599,
+    1.271,
+    1.011
    ]
   },
   {
@@ -132,6 +142,11 @@
      920139.6,
      6255988.9
     ]
+   ],
+   "rapport_photos": [
+    0.774,
+    0.648,
+    0.408
    ]
   },
   {
@@ -186,6 +201,11 @@
      920380.6,
      6255859.1
     ]
+   ],
+   "rapport_photos": [
+    1.505,
+    1.237,
+    0.985
    ]
   },
   {
@@ -236,6 +256,11 @@
      920534.1,
      6255795.9
     ]
+   ],
+   "rapport_photos": [
+    1.036,
+    0.765,
+    0.453
    ]
   },
   {
@@ -624,6 +649,11 @@
      920622.1,
      6255918.9
     ]
+   ],
+   "rapport_photos": [
+    0.876,
+    0.714,
+    0.545
    ]
   },
   {
@@ -662,6 +692,11 @@
      920933.4,
      6255789.8
     ]
+   ],
+   "rapport_photos": [
+    1.787,
+    1.359,
+    0.884
    ]
   },
   {
@@ -1294,6 +1329,11 @@
      921779.3,
      6254889.9
     ]
+   ],
+   "rapport_photos": [
+    1.339,
+    0.92,
+    0.635
    ]
   },
   {
@@ -2031,6 +2071,11 @@
      921467.8,
      6254236.2
     ]
+   ],
+   "rapport_photos": [
+    0.658,
+    0.417,
+    0.208
    ]
   },
   {
@@ -3050,6 +3095,11 @@
      921102.8,
      6253559.4
     ]
+   ],
+   "rapport_photos": [
+    1.563,
+    1.221,
+    0.905
    ]
   },
   {
@@ -3080,6 +3130,11 @@
      921122.6,
      6253492.7
     ]
+   ],
+   "rapport_photos": [
+    1.764,
+    1.415,
+    1.255
    ]
   },
   {
@@ -3118,6 +3173,11 @@
      921026.5,
      6253281.8
     ]
+   ],
+   "rapport_photos": [
+    1.257,
+    0.956,
+    0.742
    ]
   },
   {
@@ -3425,5 +3485,6 @@
    ]
   }
  ],
- "note_rapport": "rapport_a_la_route : clarté de l'aire divisée par celle de la route voisine (rouge, vert, bleu, lumière linéaire), sur la photo aérienne IGN (carte_du_sol.py aires) ; absent sous les arbres."
+ "note_rapport": "rapport_a_la_route : clarté de l'aire divisée par celle de la route voisine (rouge, vert, bleu, lumière linéaire), sur la photo aérienne IGN (carte_du_sol.py aires) ; absent sous les arbres.",
+ "note_photos": "rapport_photos : même rapport, lu sur les photos 360° (Région Sud, Panoramax, Etalab 2.0) pour les aires cachées sous les arbres sur la photo aérienne."
 }

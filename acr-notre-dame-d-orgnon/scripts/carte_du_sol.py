@@ -6,8 +6,8 @@ feuilles mortes et d'aiguilles brunes. Trois corrections :
   1. sous un couvert de plus de 2 m (laser), une teinte neutre : la couleur vient de la matière peinte (litière), pas des cimes ;
   2. à moins de 12 m de la route, l'écart local mesuré sur les photos (teinte_du_bord.py) : le rapport du sol du bord à l'enrobé, divisé
      par le rapport habituel de la même sorte de sol. Une terre plus rouge ou un gravier plus clair ressortent donc à leur vraie place ;
-  3. sur les aires de gravier à ciel ouvert, blanches et souvent éblouies sur les photos 360°, la clarté vient de la photo aérienne de l'IGN :
-     rapport de l'aire à la route voisine, écrit dans aires_et_pistes.json (rapport_a_la_route).
+  3. sur les aires de gravier ou de terre à ciel ouvert, blanches et souvent éblouies sur les photos 360°, la clarté vient de la photo aérienne
+     de l'IGN : rapport de l'aire à la route voisine, écrit dans aires_et_pistes.json (rapport_a_la_route) ; sous les arbres, des photos 360° (rapport_photos).
 
     python scripts/carte_du_sol.py aires          # refait rapport_a_la_route (photo aérienne de data/raw nécessaire)
 """
@@ -68,7 +68,8 @@ def ecart_local(pk, t, dist):
 
 
 AIRES = ROOT / "data" / "reference" / "aires_et_pistes.json"
-FOND = _lin((0.50 * 255, 0.445 * 255, 0.38 * 255)) / _lin((0.50 * 255, 0.49 * 255, 0.47 * 255))          # fond pierreux / enrobé, sous la carte neutre
+_FOND, _TERRE = (_lin(np.array(c) * 255) / _lin(np.array((0.50, 0.49, 0.47)) * 255) for c in ((0.50, 0.445, 0.38), (0.49, 0.41, 0.33)))          # sol / enrobé, sous la carte neutre
+SOUS_AIRE = {"pierre": (_FOND, (0.9, 1.8)), "terre": (0.78 * _TERRE + 0.22 * _FOND, (0.6, 1.6))}          # matière peinte par 15b ; clarté admise
 
 
 def mesurer_aires():
@@ -92,15 +93,16 @@ def mesurer_aires():
 
 
 def eclaircir_aires(f, xy):
-    """Clarté des aires de gravier à ciel ouvert : le fond pierreux du jeu, teinté pour donner le rapport mesuré. f (n, 3) modifié sur place."""
+    """Teinte des aires : la matière du jeu, teintée pour donner le rapport mesuré à la route. f (n, 3) modifié sur place."""
     import json
     from matplotlib.path import Path as Contour
     L = np.array([0.2126, 0.7152, 0.0722]); faites = 0
     for e in json.loads(AIRES.read_text(encoding="utf-8"))["emprises"] if AIRES.exists() else []:
-        r = e.get("rapport_a_la_route")
-        if r is None or e["matiere"] != "pierre":
+        r = e.get("rapport_a_la_route", e.get("rapport_photos"))
+        if r is None:
             continue
-        r = np.array(r); r = r / (r @ L) * np.clip(r @ L, 0.9, 1.5); k = np.clip(2 * r / FOND - 1, 0.7, 3.2); l = k @ L; k = np.clip(k / l, 0.84, 1.20) * np.clip(l, 0.9, 2.5)          # la carte n'agit qu'à moitié
+        fond, (l0, l1) = SOUS_AIRE["pierre" if e["matiere"] == "pierre" else "terre"]; r = np.array(r); r = r / (r @ L) * np.clip(r @ L, l0, l1)
+        k = np.clip(2 * r / fond - 1, 0.25, 4.6); l = k @ L; k = np.clip(k / l, 0.80, 1.40) * np.clip(l, 0.5, 3.4)          # la carte n'agit qu'à moitié
         P = np.array(e["polygone_l93"], float); b = np.flatnonzero((xy >= P.min(0) - 1).all(1) & (xy <= P.max(0) + 1).all(1)); b = b[Contour(P).contains_points(xy[b], radius=0.0)]
         f[b] = _srvb(_lin(REFERENCE) * k); faites += 1
     return faites

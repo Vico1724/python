@@ -102,6 +102,19 @@ def herbe_sur_roche():
     return out
 
 
+def litiere_de_paroi(c, pente):
+    """(litière, terre) : parts (0-1) par maille de 25 cm d'une paroi ou d'un talus, là où les photos ne montrent pas la roche nue, étendues à ce
+    que les buissons cachent. Les feuilles ne tiennent pas sur les pentes de plus de 70° : de la terre à cailloux. `pente` (n, rangs) en degrés."""
+    from scipy.ndimage import gaussian_filter
+    out = np.zeros(pente.shape, np.float32); d = np.load(FICHIER) if FICHIER.exists() else {}
+    if f"roche_{c}_brun" not in d:
+        return out, out
+    n, k = min(len(out), d[f"roche_{c}_brun"].shape[0]), min(out.shape[1], RANGS); B, V, H = (d[f"roche_{c}_{q}"][:n, :k] for q in ("brun", "vert", "sec")); ok = B < 255; nu = np.where(ok, 1.0 - V / 100.0, 0.0).astype(np.float32); b = np.where(ok, np.minimum(B + 0.7 * H, 100.0) / 100.0, 0.0).astype(np.float32); num = den = 0
+    for sig, poids in (((2.0, 1.5), 1.0), ((6.0, 4.0), 0.08), ((16.0, 10.0), 0.004)):          # la mesure la plus proche l'emporte
+        num = num + poids * gaussian_filter(b * nu, sig); den = den + poids * gaussian_filter(nu, sig)
+    out[:n, :k] = _marche(num / np.maximum(den, 1e-6), 0.38, 0.68) * (den > 1e-5); p = _marche(pente, 58.0, 72.0); return out * (1.0 - p), out * p
+
+
 # --- lecture des photos ---------------------------------------------------------------------------------------
 def lumiere(route):
     """Couleur de l'enrobé au soleil et à l'ombre d'une photo (linéaire), d'après 322 points de la chaussée."""
@@ -174,7 +187,7 @@ def ranger():
         np.add.at(a, (i, q), V[i, k] * D[i, k][:, None]); np.add.at(b, (i, q), D[i, k]); M = R[c][1]; m = np.zeros((len(s), RANGS), bool); n = min(RANGS, M.shape[1]); m[:, :n] = M[:len(s), :n]
         for j, nom in enumerate(CLASSES[:3]):
             v = out[f"{c}_{nom}"] = oct_(a[..., j] / np.maximum(b, 1e-9), b > 0); k = v < 255; print(c, f"{nom:5s} vus {k.mean():.2f} ; par mètre depuis le bord :", [round(float(v[:, z:z + 4][k[:, z:z + 4]].mean()) / 100, 2) for z in range(0, CASES, 4)])
-        for j, nom in ((0, "vert"), (1, "sec")):
+        for j, nom in ((0, "vert"), (1, "sec"), (2, "brun")):
             out[f"roche_{c}_{nom}"] = v = oct_(V[..., j], m & (D > 0)); print(c, "sur la roche,", nom, round(float(v[v < 255].mean()) / 100, 2))
     np.savez_compressed(FICHIER, pk0=s[0], **out); print(f"{FICHIER.name} : {FICHIER.stat().st_size / 1e3:.0f} ko")
 

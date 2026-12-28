@@ -49,7 +49,7 @@ Environ 40 minutes, dont le téléchargement IGN (300 Mo). Les données tirées 
 Un écart de quelques unités est normal. Un écart plus grand : chercher d'abord un patch oublié.
 
 ## 4. Points douteux à regarder dans Street View
-La clé Google est sur le PC. Les 14 points sont dans `docs/releve/points_a_verifier_street_view.md`, avec ce qu'il faut regarder. Corriger dans `data/reference/`, puis relancer à partir de l'étape indiquée.
+La clé Google est sur le PC. Les 14 points sont dans `docs/releve/points_a_verifier_street_view.md`, avec ce qu'il faut regarder. `scripts/outils/controle_parapets_sv.py` met côte à côte les captures Street View et nos relevés pour les ponts, les murets et ces points (mode d'emploi en tête du script). Corriger dans `data/reference/`, puis relancer à partir de l'étape indiquée.
 
 ## 5. Construire
 **Piège déjà vécu sur La Sainte Baume.** Le placement du décor écrit dans le cloud (`pc/etape2_unreal/releves/placement_etape1.json`) est PROVISOIRE. La route physique construite sur le PC en donne un autre. Il faut donc :
@@ -66,7 +66,7 @@ Contrôles de fin : aucune ligne `FAIL` ; « RELECTURE CONFORME » ; décalage r
 - les trois décalques de fissures `MI_AsphaltDecalCracks_01`, `_02`, `CracksLong_01` : si l'un sort noir, vider sa ligne dans `scripts/usure_reelle.py` ;
 - la fluidité au milieu de la spéciale : il y a trois fois plus d'herbe qu'au Grand Caunet. Réglage : `HERBES["candidats_par_metre"]` (120) et `HERBES["disparition_cm"]` dans `scripts/16_paquet_unreal.py` ;
 - la couleur du sol et des feuillages : c'est le premier réglage à faire. `docs/releve/couleurs_de_reference.md` donne, pour chaque matière, sa clarté mesurée sur les photos par rapport à l'enrobé, et la façon de la comparer à une capture du jeu ;
-- la clarté des parois (textures `roche_photo_*`) : réglage `np.log(0.46)` dans `scripts/roche_photos.py` ; sans les photos, éclaircir ou assombrir les images elles-mêmes.
+- la clarté des parois (textures `roche_photo_*`) : réglage `np.log(0.42)` (clarté la plus forte admise) dans `scripts/roche_photos.py` ; sans les photos, éclaircir ou assombrir les images elles-mêmes.
 
 ## 6. Menu
 Prêt dans `pc/etape2_unreal/ui/` et `data/reference/menu.json` :

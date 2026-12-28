@@ -32,7 +32,7 @@ python scripts/bords_chaussee.py lidar && python scripts/bords_chaussee.py photo
 python scripts/planches_releve.py planches                              # 508 planches de lecture
 ```
 
-## Où on en est (28/12/2026, 19 h 40 UTC)
+## Où on en est (28/12/2026, 20 h 25 UTC)
 
 - [x] Étapes 0 à 6 : projet, données officielles, tracé, relief, photos aériennes, photos 360°, LiDAR brut, vidéos.
 - [x] Étapes 07, 07b, 07c : bords au mètre, lissage accepté, altitudes à 0,8 cm du LiDAR ; 20 corrections de bords après relecture de 220 vues.
@@ -44,8 +44,9 @@ python scripts/planches_releve.py planches                              # 508 pl
 - [x] Menu : images et chiffres (`images_menu.py`, `menu.json`), temps officiels de la FFSA.
 - [x] Bascule PC : `bascule/` (guide, message à coller, patches, `reporter.py`), répétée sur un projet recréé à neuf.
 - [x] Trous dans le décor : `scripts/outils/trous_visibles.py` lance 20 millions de rayons depuis la route ; il en restait quelques dizaines, tous corrigés (dos des rochers, arches, bouts de route). À relancer après chaque 16.
-- [ ] Sol des bords et petits buissons lus sur les photos tous les 25 cm (`sol_des_photos.py`, 45 min, puis `buissons_photos.py`) : lecture en cours, puis 15b → 10 → 10b → 09 → 16.
-- [ ] Boucle photo / rendu : essais r1 à r7, puis premier tour complet (`python scripts/comparaison_photos.py <dossier> tour --ech 12` : panoramas de 270°, environ 45 minutes en arrière-plan). Il en faut deux au moins.
+- [x] Sol des bords et petits buissons lus sur les photos tous les 25 cm (`sol_des_photos.py`, 45 min, puis `buissons_photos.py`).
+- [x] Versants : teinte de sous-bois sous les arbres lointains (`sous_vegetation.py`, repris de La Sainte Baume) ; aires de gravier à leur vraie clarté.
+- [ ] Boucle photo / rendu : essais r1 à r8, puis premier tour complet (`python scripts/comparaison_photos.py <dossier> tour --ech 12` : panoramas de 270°, environ 40 minutes en arrière-plan), lu par des agents (consigne : `docs/releve/consigne_tour.md`), bilan par `scripts/outils/ecarts_du_tour.py`. Il en faut deux au moins.
 - [ ] À relancer après le dernier passage de 16 : essai de montage, caméras de replay (`scripts/26_cameras_replay.py`), étape 15, `bascule/refaire_patches.py`.
 - [ ] `RAPPORT.md` (premier jet écrit), contrôle sur clone neuf, suppression de la reprise horaire.
 

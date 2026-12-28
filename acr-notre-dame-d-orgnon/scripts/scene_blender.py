@@ -245,14 +245,14 @@ def matiere_sol(nom, m1, m2, carte, clarte):
                            ("roche", b.outputs[0], [(25.0, 0.6, 1.4), (4.0, 0.75, 1.25)])):
         c = N.melange(masque, c, couche(N, P, cle, SOL[cle], g))
     if carte is not None:                                          # carte de couleur : teinte relative à sa clarté moyenne, à moitié force
-        t = N.n("ShaderNodeTexImage", {"Vector": N.n("ShaderNodeUVMap", uv_map="CARTE").outputs[0]}, image=image(carte)); k = 1.0 / float(lin(clarte))
-        c = N.melange(0.5, c, N.melange(1.0, c, N.melange(1.0, t.outputs["Color"], (k, k, k, 1.0), "MULTIPLY"), "MULTIPLY"))
+        t = N.n("ShaderNodeTexImage", {"Vector": N.n("ShaderNodeUVMap", uv_map="CARTE").outputs[0]}, image=image(carte)); k = [1.0 / float(lin(v / 255.0)) for v in (125.0, 118.0, 105.0)]          # carte neutre (carte_du_sol.REFERENCE) : couleurs de SOL telles quelles
+        c = N.melange(0.5, c, N.melange(1.0, c, N.melange(1.0, t.outputs["Color"], (*k, 1.0), "MULTIPLY"), "MULTIPLY"))
     N.t.links.new(N.n("ShaderNodeBump", {"Height": N.n("ShaderNodeRGBToBW", {0: c}).outputs[0], "Strength": 0.6, "Distance": 0.03}).outputs[0], N.b.inputs["Normal"])
     return N.fini(c)
 
 
 # Lumière renvoyée de feuille en feuille, que l'aperçu ne calcule pas : part de la couleur ajoutée partout, réglée sur l'ombre des photos (teintes_des_vues.py)
-LUEUR = {"pin": 0.38, "Boxthorn": 0.5, "Olivetree": 0.4, "Cypress": 0.4, "Blackmaple": 0.15, "Willow": 0.4, "Fig": 0.25, "grass": 0.6}
+LUEUR = {"pin": 0.28, "Boxthorn": 0.16, "Olivetree": 0.2, "Cypress": 0.25, "Blackmaple": 0.06, "Willow": 0.22, "Fig": 0.15, "grass": 0.4}
 
 
 def matiere_feuille(nom, coul, translucide=0.5, variation=0.22):

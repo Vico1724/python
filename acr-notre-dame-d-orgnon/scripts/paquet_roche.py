@@ -23,7 +23,7 @@ TEX = rl.REF / "textures_projet"
 RES, PAGE, MARGE = 0.0125, 4096, 6                 # m par pixel, côté d'une planche de texture, marge autour d'une paroi (pixels)
 LONGUEUR = 150                                     # colonnes de 25 cm au plus par morceau de paroi
 ENFOUI, AVANT = 0.16, 0.015                        # m : bord de la paroi rentré dans le sol ; paroi devant
-GENRES = {"massif": 20.0, "casse": 8.14, "marne": 3.0}
+GENRES = {"massif": 20.0, "casse": 8.14, "marne": 3.0, "litiere": 2.0}
 TRANCHE, PAS_U, JEU_U, JUPE, DOS = 0.05, 0.15, 0.03, 0.45, 0.5     # m : tranche de lecture en travers, pas du terrain sous la roche, recul en plus ; jupe au pied de la paroi ; épaisseur du dos
 
 
@@ -159,12 +159,13 @@ def _image(f, mode="RGB"):
 
 
 def genres(P, M):
-    """Part des trois genres de roche (massif, cassé, marne) par maille de 25 cm, d'après la pente ; et normales du ruban."""
+    """Part des trois genres de roche (massif, cassé, marne), d'après la pente, et de litière (photos), par maille de 25 cm ; et normales du ruban."""
     from scipy.ndimage import gaussian_filter
+    from sol_des_photos import litiere_de_paroi
     W, N = {}, {}
     for c in "gd":
         N[c] = normales(P[c], M[c]); pente = np.degrees(np.arccos(np.clip(N[c][..., 2], 0, 1))); pente = gaussian_filter(np.where(M[c], pente, 0), 2.0) / (gaussian_filter(M[c].astype(np.float32), 2.0) + 1e-4)
-        w = np.stack([lisse(pente, 50, 66), np.zeros_like(pente), 1 - lisse(pente, 31, 43)], -1); w[..., 1] = np.clip(1 - w[..., 0] - w[..., 2], 0, 1); W[c] = (w / w.sum(2, keepdims=True)).astype(np.float32)
+        w = np.stack([lisse(pente, 50, 66), np.zeros_like(pente), 1 - lisse(pente, 31, 43)], -1); w[..., 1] = np.clip(1 - w[..., 0] - w[..., 2], 0, 1); w /= w.sum(2, keepdims=True); f, t = (v[..., None] * M[c][..., None] for v in litiere_de_paroi(c, pente)); w = w * (1 - f - 0.8 * t) + 0.8 * t * np.array([0.0, 0.0, 1.0]); W[c] = np.concatenate([w, f], -1).astype(np.float32)
     return W, N
 
 

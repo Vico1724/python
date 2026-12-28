@@ -30,7 +30,7 @@ PX, COTE_M = 1024, 1.5                                 # chaque quart de l'image
 QUART = {"feuilles": (0, 0), "aiguilles": (1, 0), "gravier": (0, 1), "terre": (1, 1)}
 # teintes voulues (lumière linéaire) : rapport sol / enrobé mesuré x enrobé gris moyen (0,214 ; 0,204 ; 0,187) ; éclaircies d'un sixième et moins orangées
 # le 28/12, avec plus de contraste, après mesure sur huit panoramas (photo / rendu, outils/teintes_des_vues.py : 1,4 à 1,8 fois trop sombres)
-TEINTE = {"feuilles": (0.245, 0.185, 0.127), "aiguilles": (0.235, 0.174, 0.118), "gravier": (0.270, 0.232, 0.185), "terre": (0.238, 0.174, 0.122)}
+TEINTE = {"feuilles": (0.288, 0.214, 0.150), "aiguilles": (0.276, 0.202, 0.139), "gravier": (0.318, 0.273, 0.220), "terre": (0.280, 0.202, 0.144)}          # encore un sixième plus clair après r8
 CONTRASTE = 1.35
 MODELES = {f"{n}{v}": (g, 100 * k + j) for k, (g, n, nb) in enumerate((("feuilles", "LisereFeuilles", 5), ("aiguilles", "LisereAiguilles", 5), ("gravier", "LisereGravier", 4), ("terre", "LisereTerre", 4))) for j, v in enumerate("ABCDE"[:nb])}
 LARGEUR = {"feuilles": (0.01, 0.20), "aiguilles": (0.01, 0.21), "gravier": (0.01, 0.24), "terre": (0.02, 0.26)}      # ce que la plaque couvre d'enrobé, m (le bord du modèle est déjà la limite visible sur les photos)
