@@ -1,0 +1,176 @@
+"""De quoi est fait le sol des bords, vu sur les photos 360° ? Herbe sèche, feuillage, litière ou pierre, à 25 cm près (28/12/2026)
+
+    python scripts/sol_des_photos.py            # cloud seulement (il faut les photos), 10 min -> data/reference/sol_des_photos.npz
+    python scripts/sol_des_photos.py ranger     # refait le rangement depuis la dernière lecture (15 s)
+
+Les relevés (bords_lus.py) décrivent le bord tous les 10 à 15 m ; ici, chaque point des bords (relief de roche_lidar.py, tous les 25 cm) est
+regardé sur les photos les plus proches (12/09/2025), et rangé par sa teinte, une fois retirée la couleur de la lumière (soleil ou ombre,
+jugée sur l'enrobé de la même photo) :
+  vert : feuillage ; sec : herbe jaunie, debout ou couchée ; brun : feuilles mortes, aiguilles, terre ; le reste : gravier, roche, enrobé ;
+  clair : clarté propre de l'endroit (100 = blanc, enrobé = 20) : départage la marne ou le gravier (plus de 30) et la litière.
+Résultat rangé en plan : colonnes de 25 cm le long de la route, cases de 25 cm depuis le bord de l'enrobé (10 m) ; parts de 0 à 100 ;
+255 = caché ou vu trop en biais. Sur les parois, trop raides pour un plan, une seconde carte suit les rangs de 25 cm de la roche. Utilisé par 15b (matières du sol) et 16 (touffes d'herbe), qui n'ont pas besoin des photos.
+Photos : Région Sud, Panoramax, Etalab 2.0.
+"""
+from __future__ import annotations
+
+import functools
+import multiprocessing
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parent / "outils"))
+import roche_lidar as rl  # noqa: E402
+
+FICHIER = rl.REF / "sol_des_photos.npz"
+RANGS, AVANCE, CASES, CASE = 56, 6.0, 40, 0.25      # rangs de 25 cm lus ; m de route de part et d'autre d'une photo ; cases en plan
+RAPPORT = np.array([5.6, 4.5, 3.7])                  # enrobé au soleil / à l'ombre, mesuré sur toutes les photos (R, V, B)
+CLASSES = ("vert", "sec", "brun", "clair")
+MARNE = (0.26, 0.38)                                 # clarté à partir de laquelle un sol brun est de la marne ou de la terre claire, non de la litière
+BRUT = Path("/home/user/donnees/journaux/sol_photos_brut.npz")                       # hors dépôt
+
+
+@functools.lru_cache(maxsize=1)
+def lire():
+    """({côté: {classe: part 0-1 (colonnes de 25 cm, cases de 25 cm depuis le bord), nan = non vu}}, PK final de la première colonne) ; ou None."""
+    if not FICHIER.exists():
+        return None
+    d = np.load(FICHIER); return {c: {k: np.where(d[f"{c}_{k}"] == 255, np.nan, d[f"{c}_{k}"] / 100.0).astype(np.float32) for k in CLASSES} for c in "gd"}, float(d["pk0"])
+
+
+def _marche(x, a, b):
+    t = np.clip((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t)
+
+
+@functools.lru_cache(maxsize=1)
+def cartes():
+    """{côté: (confiance, herbe, litière)} : ce que vaut la lecture (0 : caché par un feuillage), part d'herbe, et part de litière dans le reste."""
+    from scipy.ndimage import gaussian_filter
+    L = lire(); out = {}
+    if L is None:
+        return None
+    for c in "gd":
+        ok = np.isfinite(L[0][c]["vert"]).astype(np.float32); n = gaussian_filter(ok, (1.0, 0.7)); V, H, B, C = (gaussian_filter(np.nan_to_num(L[0][c][k]), (1.0, 0.7)) / np.maximum(n, 1e-3) for k in CLASSES)
+        sol = np.maximum(1.0 - V, 0.05); lit = B * (1.0 - _marche(C, *MARNE)); out[c] = tuple(v.astype(np.float32) for v in (_marche(n, 0.2, 0.7) * _marche(1.0 - V, 0.15, 0.5), _marche(H / sol, 0.10, 0.45), lit / np.maximum(lit + np.maximum(1.0 - V - H - lit, 0.0), 0.02)))
+    return out, L[1]
+
+
+def au_point(pk, gauche, bord):
+    """(confiance, herbe, litière) aux points donnés : PK final, côté gauche ou non, distance au bord de l'enrobé (m)."""
+    from scipy.ndimage import map_coordinates
+    K = cartes(); out = np.zeros((3, len(pk)), np.float32)
+    if K is None:
+        return out
+    for c, m in (("g", np.asarray(gauche)), ("d", ~np.asarray(gauche))):
+        x = np.stack([(np.asarray(pk)[m] - K[1]) / CASE, np.asarray(bord)[m] / CASE - 0.5])
+        for j in range(3):
+            out[j, m] = map_coordinates(K[0][c][j], x, order=1, mode="nearest")
+    out[0] *= 1.0 - _marche(np.asarray(bord), CASES * CASE - 2.5, CASES * CASE - 0.25); return out
+
+
+def peindre(p, X, Y, lig, col, dist):
+    """15b : remet à leur vraie place, sur les dix premiers mètres, l'herbe, la litière et la pierre des couches `p` (tableaux 2-D modifiés sur place).
+    Les parts de chaque famille (herbe verte ou sèche, aiguilles ou terre, cailloux ou gravier) restent celles des relevés (bords_lus.py)."""
+    import pk_releve
+    pk, t = pk_releve.reperer(np.column_stack([X, Y])); w, h, l = au_point(pk, t < 0, np.maximum(dist, 0.05)); q = {k: p[k][lig, col] for k in ("aiguilles_de_pin", "herbe_haute", "herbe_seche", "terre", "cailloux")}
+    fond = np.clip(1.0 - sum(q.values()), 0.0, 1.0); r = lambda a, b, d, n: (a + n * d) / (a + b + n)  # noqa: E731
+    v = r(q["herbe_haute"], q["herbe_seche"], 0.66, 0.15); a = r(q["aiguilles_de_pin"], q["terre"], 0.80, 0.20); c = r(q["cailloux"], fond, 0.25, 0.25); neuf = {"herbe_haute": 0.92 * h * v, "herbe_seche": 0.92 * h * (1 - v), "aiguilles_de_pin": (1 - h) * l * a + 0.05 * h, "terre": (1 - h) * l * (1 - a) + 0.03 * h, "cailloux": (1 - h) * (1 - l) * c}
+    for k in q:
+        p[k][lig, col] = (q[k] * (1 - w) + neuf[k] * w).astype(np.float32)
+    return w
+
+
+def herbe_sur_roche():
+    """16 : [(côté, colonnes, rangs, part d'herbe)] des mailles de 25 cm de paroi où les photos montrent de l'herbe."""
+    if not FICHIER.exists():
+        return []
+    from scipy.ndimage import gaussian_filter
+    d = np.load(FICHIER); out = []
+    for c in "gd":
+        A = d[f"roche_{c}_sec"]; ok = A < 255; n = gaussian_filter(ok.astype(np.float32), 0.7); s = gaussian_filter(np.where(ok, A / 100.0, 0.0), 0.7) / np.maximum(n, 1e-3); V = np.where(ok, d[f"roche_{c}_vert"] / 100.0, 0.0); h = _marche(s, 0.16, 0.50) * (1.0 - _marche(V, 0.5, 0.8)); i, k = np.nonzero(ok & (h > 0.03)); out.append((c, i, k, h[i, k]))
+    return out
+
+
+# --- lecture des photos ---------------------------------------------------------------------------------------
+def lumiere(route):
+    """Couleur de l'enrobé au soleil et à l'ombre d'une photo (linéaire), d'après 322 points de la chaussée."""
+    l = np.log(np.maximum(route @ rl.LUM, 1e-4)); o = np.argsort(l); l = l[o]; k = np.arange(8, len(l) - 8); m = [abs(l[j:].mean() - l[:j].mean()) - 0.9 * (l[j:].std() + l[:j].std()) for j in k]; j = int(k[int(np.argmax(m))])
+    if l[j:].mean() - l[:j].mean() > 0.75:
+        return np.median(route[o[j:]], 0), np.median(route[o[:j]], 0)
+    c = np.median(route, 0); return (c * RAPPORT, c) if c[2] / c[0] > 0.80 else (c, c / RAPPORT)
+
+
+def classes(lin, S, O, pas=1.0):
+    """(vert, sec, brun, clair), de 0 à 1, d'une image linéaire R, V, B ; `pas` : finesse de l'image (1 = 6 144 pixels de tour)."""
+    import cv2
+    from roche_photos import part_de_soleil
+    l = np.log(np.maximum(lin @ rl.LUM.astype(np.float32), 1e-4)); ls, lo = np.log(S @ rl.LUM), np.log(O @ rl.LUM); w = part_de_soleil(cv2.GaussianBlur(l, (0, 0), 14.0 * pas), ls, lo)
+    # couleurs telles quelles : à l'ombre, la lumière du ciel est plus bleue ; on y demande moins de saturation, et la litière y est moins rouge
+    r, g, b = lin[..., 0], lin[..., 1], lin[..., 2]; mx, mn = lin.max(-1), lin.min(-1); d = np.maximum(mx - mn, 1e-9); sat = d / np.maximum(mx, 1e-6); m = lambda s, o: w * s + (1 - w) * o  # noqa: E731
+    t = np.where(mx == r, (g - b) / d, np.where(mx == g, 2 + (b - r) / d, 4 + (r - g) / d)) * 60; c = lambda a, z0, z1: np.clip((a - z0) / (z1 - z0), 0, 1)  # noqa: E731
+    vert = c(sat, 0.30, 0.45) * c(t, 44, 54) * (t < 190) * (mx < 0.6); sec = c(sat, m(0.42, 0.28), m(0.54, 0.40)) * c(t, m(31, 33), m(35, 37)) * (1 - vert) * (t < 60)
+    brun = c(sat, m(0.34, 0.22), m(0.46, 0.34)) * c(-t, m(-33, -37), m(-28, -32)) * (t > -40) * (1 - vert) * (1 - sec); clair = np.clip(np.exp(l - w * ls - (1 - w) * lo) * float(rl.ENROBE @ rl.LUM), 0, 1)
+    return tuple(v.astype(np.float32) for v in (vert, sec, brun, clair))
+
+
+def image(id_):
+    import cv2
+    import photos360 as p3
+    im = cv2.imread(str(p3.PHOTOS / "hd" / f"{id_}.jpg"), cv2.IMREAD_REDUCED_COLOR_2)[..., ::-1]; H, L = im.shape[:2]; im = im[int(H * 0.30):int(H * 0.80)]; lin = cv2.GaussianBlur(im, (0, 0), 0.8).astype(np.float32) / 255; return np.where(lin < 0.04045, lin / 12.92, ((lin + 0.055) / 1.055) ** 2.4).astype(np.float32), H, L, int(H * 0.30)
+
+
+def _photo(a):
+    import cv2
+    import chaussee_photos as cp
+    cv2.setNumThreads(1); i, lots = a; ids, q, C, sp = cp.poses(); lin, H, L, y0 = image(ids[i])
+
+    def lire(im, az, el):
+        return cv2.remap(im, ((az / 360 + 0.5) * L - 0.5).astype(np.float32), ((0.5 - el / 180) * H - 0.5 - y0).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    ds, t = np.meshgrid(np.concatenate([np.arange(-16, -4.9, 0.5), np.arange(5, 16.1, 0.5)]), np.arange(-1.5, 1.6, 0.5)); ss = sp[i] + ds.ravel(); x, y = cp.sur_axe(ss, t.ravel()); az, el, _ = cp.projeter(np.column_stack([x, y, cp.altitude(ss, t.ravel(), x, y)]), q[i], C[i])
+    V = np.dstack(classes(lin, *lumiere(lire(lin, az[None], el[None])[0]))); V = [cv2.GaussianBlur(V, (0, 0), s) for s in (3.0, 6.0, 12.0)]; out = []
+    for c, j0, X in lots:
+        n, K = X.shape[:2]; az, el, D = cp.projeter(X.reshape(-1, 3), q[i], C[i]); az, el, D = (v.reshape(n, K) for v in (az, el, D)); d = X - C[i]; haut = np.degrees(np.arctan2(d[..., 2], np.hypot(d[..., 0], d[..., 1])))
+        avant = np.maximum.accumulate(np.concatenate([np.full((n, 1), -90.0), haut[:, :-1]], 1), axis=1); vu = np.isfinite(haut) & (haut > avant - 0.4) & (el > -53) & (el < 34); taille = np.degrees(np.gradient(np.radians(haut), axis=1)); vu &= np.abs(taille) > 0.12; k = np.where(D < 3.0, 2, np.where(D < 7.0, 1, 0)); v = np.zeros((n, K, 4), np.float32)
+        for z in range(3):
+            v = np.where((k == z)[..., None], lire(V[z], az, el), v)
+        out.append((c, j0, np.where(vu[..., None], v, 0), (vu / np.maximum(D, 1.0) ** 2).astype(np.float32)))
+    return out
+
+
+def main():
+    import chaussee_photos as cp
+    import pk_releve
+    t0 = time.time(); s, P, _ = rl.relief(); print(f"relief : {time.time() - t0:.0f} s", flush=True); sr = pk_releve.convertir(s, de="final", vers="releve"); _, _, _, sp = cp.poses(); J = []
+    for i in np.argsort(sp):
+        j = np.flatnonzero((sr >= sp[i] - AVANCE) & (sr <= sp[i] + AVANCE))
+        if len(j):
+            J.append((int(i), [(c, int(j[0]), P[c][j[0]:j[-1] + 1, :RANGS].astype(np.float64)) for c in "gd"]))
+    N = {c: np.zeros((len(s), RANGS, 4), np.float32) for c in "gd"}; D = {c: np.zeros((len(s), RANGS), np.float32) for c in "gd"}
+    with ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("spawn")) as ex:
+        for m, r in enumerate(ex.map(_photo, J, chunksize=8)):
+            for c, j0, v, w in r:
+                e = np.s_[j0:j0 + len(v)]; N[c][e] += v * w[..., None]; D[c][e] += w
+            if m % 200 == 199:
+                print(f"{m + 1} photos, {time.time() - t0:.0f} s", flush=True)
+    np.savez(BRUT, s=s, **{f"P{c}": P[c][:, :RANGS].astype(np.float64) for c in "gd"}, **{f"V{c}": (N[c] / np.maximum(D[c], 1e-9)[..., None]).astype(np.float16) for c in "gd"}, **{f"D{c}": D[c].astype(np.float32) for c in "gd"}); ranger(); print(f"{time.time() - t0:.0f} s")
+
+
+def ranger():
+    """Des points lus aux deux cartes du dépôt : en plan pour le sol, par rang pour la roche."""
+    Z = np.load(BRUT); s = Z["s"]; B = rl.rubans(); R, _ = rl.charger(); out = {}; oct_ = lambda v, ok: np.where(ok, np.clip(np.round(v * 25) * 4, 0, 100), 255).astype(np.uint8)  # noqa: E731
+    for c in "gd":
+        E, Nn = B[c]; P, V, D = Z[f"P{c}"], Z[f"V{c}"].astype(np.float32), Z[f"D{c}"]; u = ((P[..., :2] - E[:, None, :2]) * Nn[:, None]).sum(2); i, k = np.nonzero((D > 0) & (u >= 0) & (u < CASES * CASE)); q = (u[i, k] / CASE).astype(int); a, b = np.zeros((len(s), CASES, 4), np.float32), np.zeros((len(s), CASES), np.float32)
+        np.add.at(a, (i, q), V[i, k] * D[i, k][:, None]); np.add.at(b, (i, q), D[i, k]); M = R[c][1]; m = np.zeros((len(s), RANGS), bool); n = min(RANGS, M.shape[1]); m[:, :n] = M[:len(s), :n]
+        for j, nom in enumerate(CLASSES):
+            v = out[f"{c}_{nom}"] = oct_(a[..., j] / np.maximum(b, 1e-9), b > 0); k = v < 255; print(c, f"{nom:5s} vus {k.mean():.2f} ; par mètre depuis le bord :", [round(float(v[:, z:z + 4][k[:, z:z + 4]].mean()) / 100, 2) for z in range(0, CASES, 4)])
+        for j, nom in ((0, "vert"), (1, "sec")):
+            out[f"roche_{c}_{nom}"] = v = oct_(V[..., j], m & (D > 0)); print(c, "sur la roche,", nom, round(float(v[v < 255].mean()) / 100, 2))
+    np.savez_compressed(FICHIER, pk0=s[0], **out); print(f"{FICHIER.name} : {FICHIER.stat().st_size / 1e3:.0f} ko")
+
+
+if __name__ == "__main__":
+    ranger() if sys.argv[1:] == ["ranger"] else main()

@@ -269,7 +269,9 @@ def terrain(ch, ref, deck, mnt, bands, tex_px, quality, ortho):
     gz = mnt.z(gx, gy)
 
     # sommets de bord (exactement ceux de la route) et recalage du MNT sur 2 m
-    E = np.vstack([ch["G"][~deck & ~pts["oter"]["gauche"]], ch["D"][~deck & ~pts["oter"]["droite"]], pts["sommets"]])
+    # NDO : les deux bouts de la chaussée aussi, tous les 50 cm : sans eux il restait un trou de 50 cm au bout du ruban
+    f = np.linspace(0, 1, 6)[1:, None]; bouts = np.vstack([np.vstack([ch["G"][i] + (ch["A"][i] - ch["G"][i]) * f, ch["A"][i] + (ch["D"][i] - ch["A"][i]) * f[:-1]]) for i in (0, -1)])
+    E = np.vstack([ch["G"][~deck & ~pts["oter"]["gauche"]], ch["D"][~deck & ~pts["oter"]["droite"]], pts["sommets"], bouts])
     dz = E[:, 2] - mnt.z(E[:, 0], E[:, 1])
     d, k = cKDTree(E[:, :2]).query(np.column_stack([gx, gy]))
     w = np.clip(1 - d / BLEND, 0, 1)
@@ -284,9 +286,9 @@ def terrain(ch, ref, deck, mnt, bands, tex_px, quality, ortho):
         gx, gy, gz, mou = np.concatenate([gx[libre], R[:, 0]]), np.concatenate([gy[libre], R[:, 1]]), np.concatenate([gz[libre], R[:, 2]]), np.concatenate([mou[libre], souple])
     P = np.vstack([E, np.column_stack([gx, gy, gz])])
 
-    T = Delaunay(P[:, :2]); tri = T.simplices
+    o = np.floor(P[:, :2].mean(0)); T = Delaunay(P[:, :2] - o); tri = T.simplices          # NDO : centré ; en Lambert-93 brut, qhull perdait 120 000 sommets sur 448 000
     if len(R):                                                # NDO : aucune pointe de terrain ne doit passer devant la roche
-        P[:, 2], bilan_roche = paquet_roche.passer_derriere(T, P[:, 2], np.concatenate([np.zeros(len(E)), mou]), paquet_roche.limites())
+        P[:, 2], bilan_roche = paquet_roche.passer_derriere(T, P[:, 2], np.concatenate([np.zeros(len(E)), mou]), paquet_roche.limites() - np.append(o, 0.0))
         print("  terrain derrière la roche :", bilan_roche)
     cx, cy = P[tri, 0].mean(1), P[tri, 1].mean(1)
     ed = np.max([np.hypot(*(P[tri[:, a], :2] - P[tri[:, b], :2]).T) for a, b in ((0, 1), (1, 2), (2, 0))], axis=0)
@@ -346,7 +348,8 @@ def controle(dossier, ch, ref, deck):
         else:
             tpos = pos
     # écart vertical aux bords : altitude du terrain (sommet le plus proche en plan) - bord de route
-    E = to_gltf(np.vstack([ch["G"][~deck], ch["D"][~deck]]), ref)
+    sol = ~deck & ~ponts.rangs_de_pont(ch)                          # NDO : sur les ponts modélisés, le terrain s'arrête au mur : rien à comparer
+    E = to_gltf(np.vstack([ch["G"][sol], ch["D"][sol]]), ref)
     d, k = cKDTree(tpos[:, [0, 2]]).query(E[:, [0, 2]])
     shared = d < 0.01
     # bords non partagés : altitude du terrain interpolée linéairement autour du point

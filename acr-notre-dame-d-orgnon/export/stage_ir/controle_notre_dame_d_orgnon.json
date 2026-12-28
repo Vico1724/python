@@ -60,14 +60,14 @@
     "sans_sol": 0
   },
   "collision": {
-    "triangles": 663424,
+    "triangles": 852098,
     "par_code": {
       "TSD+": 25112,
-      "DBK+": 86027,
-      "GRS+": 552285
+      "DBK+": 202604,
+      "GRS+": 624382
     },
     "ccw_vu_du_dessus": 1.0,
-    "triangles_annonces_dans_stage_json": 663424
+    "triangles_annonces_dans_stage_json": 852098
   },
   "obstacles": {
     "instances": 7206,
@@ -121,7 +121,7 @@
     "avance_lecture_m": 80.0
   },
   "fichiers_mo": {
-    "collision.glb": 12.3,
+    "collision.glb": 15.74,
     "objects_collision.glb": 2.2,
     "stage.json": 3.1
   }

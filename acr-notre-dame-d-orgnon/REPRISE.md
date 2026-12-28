@@ -32,21 +32,20 @@ python scripts/bords_chaussee.py lidar && python scripts/bords_chaussee.py photo
 python scripts/planches_releve.py planches                              # 508 planches de lecture
 ```
 
-## Où on en est (27/12/2026, 15 h 20 UTC)
+## Où on en est (28/12/2026, 18 h 45 UTC)
 
 - [x] Étapes 0 à 6 : projet, données officielles, tracé, relief, photos aériennes, photos 360°, LiDAR brut, vidéos.
 - [x] Étapes 07, 07b, 07c : bords au mètre, lissage accepté, altitudes à 0,8 cm du LiDAR ; 20 corrections de bords après relecture de 220 vues.
 - [x] Relevé complet des deux côtés (508 planches), de la surface, des vidéos de course ; aucun fichier de relevé vide sans raison écrite.
-- [x] Trois ponts (murs habillés par les photos), sept murets, portail et oratoires d'Orgnon, glissière en rondins, grillages, ligne électrique, panneaux.
-- [x] Parois : relief du nuage brut, texture lue sur les photos à 1,25 cm (390 parois, 11 planches `roche_photo_*.webp`).
-- [x] Vraies plantes : 43 900 arbres tirés du laser, essences des photos ; couvert bas (60 400 buissons) lu dans le laser.
-- [x] Chaîne 08 à 16 sans erreur ; sol physique sans trou. Horizon (13) refait sur le dernier terrain.
-- [x] Essai de montage hors d'Unreal : ESSAI RÉUSSI sur le paquet complet.
+- [x] Trois ponts (murs habillés par les photos), sept murets, portail et oratoires d'Orgnon, glissière en rondins, cunette en béton, grillages, ligne électrique, panneaux.
+- [x] Parois : relief du nuage brut, texture lue sur les photos à 1,25 cm, clarté corrigée du soleil, pied sans fossé.
+- [x] Vraies plantes : 43 900 arbres tirés du laser, essences et formes de tronc des photos ; couvert bas lu dans le laser et vérifié sur les photos (`vert_des_photos.py`) ; arbres remarquables un par un.
+- [x] Chaîne 08 à 16 sans erreur ; sol physique sans trou.
 - [x] Menu : images et chiffres (`images_menu.py`, `menu.json`), temps officiels de la FFSA.
 - [x] Bascule PC : `bascule/` (guide, message à coller, patches, `reporter.py`), répétée sur un projet recréé à neuf.
-- [ ] Boucle photo / rendu : essais r1 à r3 seulement. Il faut au moins deux tours complets (`python scripts/comparaison_photos.py <dossier> tour --ech 12` : panoramas de 270°, environ 45 minutes en arrière-plan).
-- [ ] Caméras de replay à relancer après le dernier passage de 16 (`scripts/26_cameras_replay.py`), étape 15 à relancer.
-- [ ] `RAPPORT.md`, contrôle sur clone neuf, suppression de la reprise horaire.
+- [ ] Boucle photo / rendu : essais r1 à r5, puis premier tour complet (`python scripts/comparaison_photos.py <dossier> tour --ech 12` : panoramas de 270°, environ 45 minutes en arrière-plan). Il en faut deux au moins.
+- [ ] À relancer après le dernier passage de 16 : essai de montage, caméras de replay (`scripts/26_cameras_replay.py`), étape 15, `bascule/refaire_patches.py`.
+- [ ] `RAPPORT.md` (premier jet écrit), contrôle sur clone neuf, suppression de la reprise horaire.
 
 ## Ce qu'il faut savoir pour continuer
 
@@ -62,7 +61,8 @@ python scripts/planches_releve.py planches                              # 508 pl
 ## Commande suivante
 
 ```bash
-bash passe : 11, 12, 09, 16 puis python scripts/26_cameras_replay.py
-python scripts/comparaison_photos.py /home/user/donnees/comparaison/tour1 tour --ech 12
+python scripts/comparaison_photos.py /home/user/donnees/comparaison/tour1 tour --ech 12       # en arrière-plan
+python scripts/outils/teintes_des_vues.py /home/user/donnees/comparaison/tour1                 # écarts de teinte par matière
 ```
 Lire les panoramas (écart : PK, côté, catégorie, gravité 1 à 3), corriger par cause, puis deuxième tour.
+Après un changement de plantes seulement : `python scripts/10b_vegetation_reelle.py && python scripts/outils/maj_paquet.py vegetation` (30 s au lieu de 7 min).

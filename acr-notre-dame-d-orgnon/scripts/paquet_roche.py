@@ -9,6 +9,7 @@ fissures de scans libres. Le terrain passe juste derrière la roche visible (5 �
 """
 from __future__ import annotations
 
+import functools
 import json
 import sys
 from pathlib import Path
@@ -23,7 +24,7 @@ RES, PAGE, MARGE = 0.0125, 4096, 6                 # m par pixel, côté d'une p
 LONGUEUR = 150                                     # colonnes de 25 cm au plus par morceau de paroi
 ENFOUI, AVANT = 0.16, 0.015                        # m : bord de la paroi rentré dans le sol ; paroi devant
 GENRES = {"massif": 20.0, "casse": 8.14, "marne": 3.0}
-TRANCHE, PAS_U, JEU_U, JUPE = 0.05, 0.15, 0.03, 0.45     # m : tranche de lecture en travers, pas du terrain sous la roche, recul en plus ; jupe sous les bords de la paroi
+TRANCHE, PAS_U, JEU_U, JUPE, DOS = 0.05, 0.15, 0.03, 0.45, 0.5     # m : tranche de lecture en travers, pas du terrain sous la roche, recul en plus ; jupe au pied de la paroi ; épaisseur du dos
 
 
 def lisse(x, a, b):
@@ -60,15 +61,15 @@ def cache(c, R, B, demi=None):
 
 
 def sommets_du_terrain():
-    """Sommets à donner au terrain (08) : sous et derrière la roche visible, un tous les 50 cm le long de la route et tous les 15 cm en travers ;
-    puis le sol voisin (nuage brut). Renvoie (points, souple) ; souple = de combien de mètres on peut encore descendre le sommet : presque rien au pied
+    """Sommets à donner au terrain (08) : sous et derrière la roche visible, un tous les 50 cm le long de la route et tous les 15 cm en travers
+    (30 cm plus loin que 90 cm du pied) ; puis le sol voisin (nuage brut). Renvoie (points, souple) ; souple = de combien de mètres on peut encore descendre le sommet : presque rien au pied
     de la paroi (pas de fossé), jusqu'à 1,2 m quand la roche le cache."""
     from scipy.ndimage import maximum_filter1d
     if not rl.FICHIER.exists():
         return np.zeros((0, 3)), np.zeros(0)
     R, _ = rl.charger(); V = rl.sol_voisin(); B = rl.rubans(); S, F = [], []
     for c in "gd":
-        E, N = B[c]; bas, roche, vue = cache(c, R, B); pied = maximum_filter1d(np.where(vue.any(1), np.argmax(vue, 1), 0), 5) * TRANCHE; pas = round(PAS_U / TRANCHE); i, j = np.nonzero(roche[::2, ::pas]); i, t = 2 * i, pas * j; u = (t + 0.5) * TRANCHE; z = bas[i, t] - 0.02
+        E, N = B[c]; bas, roche, vue = cache(c, R, B); pied = maximum_filter1d(np.where(vue.any(1), np.argmax(vue, 1), 0), 5) * TRANCHE; pas = round(PAS_U / TRANCHE); i, j = np.nonzero(roche[::2, ::pas]); fin = ((pas * j + 0.5) * TRANCHE - pied[2 * i] < 0.9) | (j % 2 == 0); i, j = i[fin], j[fin]; i, t = 2 * i, pas * j; u = (t + 0.5) * TRANCHE; z = bas[i, t] - 0.02
         S.append(np.column_stack([E[i, :2] + N[i] * u[:, None], z])); F.append(np.clip(2 * (u - pied[i] - 0.15), 0.04, 1.20)); Q, G = V[c]; k = G.copy(); k[1::2] = False; k[:, 1::2] = False; i, r = np.nonzero(k); X = Q[i, r].copy()
         t = np.clip((((X[:, :2] - E[i, :2]) * N[i]).sum(1) / TRANCHE).astype(int), 0, bas.shape[1] - 1); X[:, 2] = np.minimum(X[:, 2], bas[i, t] - 0.02); ok = ~roche[i, t]; S.append(X[ok]); F.append(np.where(t[ok] * TRANCHE > pied[i[ok]] + 0.3, 0.60, 0.0) * (pied[i[ok]] > 0))
     return np.vstack(S), np.concatenate(F)
@@ -182,18 +183,46 @@ def detail(W, c, col, rang, pas, relief=False):
     return S if relief else S[..., 0]
 
 
-def jupe(g, pris, Y, NN):
-    """Bande de 45 cm qui descend sous les bords libres d'une paroi : ferme le jour entre la roche et le sol. g : carreaux du morceau ; pris :
-    carreaux de tout le côté, élargis d'un rang. Renvoie (positions, normales, décalage en pixels de texture, colonne, rang, triangles)."""
-    X, V, D, I, K, T = [], [], [], [], [], []; a, b = np.nonzero(g); n0 = 0
+@functools.lru_cache(maxsize=1)
+def _terrain():
+    """Hauteur du terrain modélisé (modele/terrain.glb, étape 8) autour des parois : fonction (n, 2) Lambert-93 -> altitude ; ou None."""
+    from scipy.interpolate import LinearNDInterpolator
+    from scipy.spatial import cKDTree
+    f = rl.REF.parents[1] / "modele" / "terrain.glb"
+    if not f.exists():
+        return None
+    ref = json.loads((f.parent / "repere.json").read_text(encoding="utf-8")); b = f.read_bytes(); n = int(np.frombuffer(b, "<u4", 1, 12)[0]); g = json.loads(b[20:20 + n]); V = []
+    for m in g["meshes"]:
+        for p in m["primitives"]:
+            a = g["accessors"][p["attributes"]["POSITION"]]; v = g["bufferViews"][a["bufferView"]]; V.append(np.frombuffer(b, "<f4", a["count"] * 3, 28 + n + v.get("byteOffset", 0) + a.get("byteOffset", 0)).reshape(-1, 3))
+    V = np.unique(np.vstack(V).astype(float), axis=0); V = np.column_stack([V[:, 0], -V[:, 2], V[:, 1]]); o = np.array([ref["x0"], ref["y0"]]); R, _ = rl.charger()
+    k = np.isfinite(cKDTree(np.vstack([R[c][0][R[c][1]][:, :2] for c in "gd"]) - o).query(V[:, :2], distance_upper_bound=4.0)[0]); c = V[k, :2].mean(0); f = LinearNDInterpolator(V[k, :2] - c, V[k, 2])
+    return lambda xy: f(np.asarray(xy) - o - c) + ref["z0"]
+
+
+def jupe(g, pris, Y, NN, route):
+    """Ferme le jour entre le bord libre d'une paroi et le terrain (28/12). g : carreaux du morceau ; pris : carreaux de tout le côté,
+    élargis d'un rang ; route : direction de la route, par colonne. Au pied : rideau vertical, tourné vers la route. En haut et sur les flancs : dos de la roche, une bande qui
+    recule de 50 cm dans la paroi et descend jusque sous le terrain (roche détachée, terrain plus bas derrière), tournée vers le dehors ; un simple
+    rideau vertical ne fermait pas un flanc droit, et l'on voyait le ciel derrière quelques rochers. La couleur de la bande est celle de la roche
+    voisine, en miroir. Renvoie (positions, normales, décalage en pixels de texture, colonne, rang, triangles)."""
+    X, V, I, K, T = [], [], [], [], []; a, b = np.nonzero(g); n0 = 0; sol = _terrain()
+
+    def sous_le_sol(W, mini, maxi):
+        z = sol(W[:, :2]) if sol else np.full(len(W), np.nan); W[:, 2] -= np.clip(np.nan_to_num(W[:, 2] - z + 0.10, nan=0.0), mini, maxi); return W
     for da, db, (p, q) in ((0, -1, ((0, 0), (1, 0))), (0, 1, ((0, 1), (1, 1))), (-1, 0, ((0, 0), (0, 1))), (1, 0, ((1, 0), (1, 1)))):
         k = ~pris[a + 1 + da, b + 1 + db]; i, j = a[k], b[k]
         if not len(i):
             continue
-        A, B = (i + p[0], j + p[1]), (i + q[0], j + q[1]); n = len(i); bas = np.array([0, 0, -JUPE]); s = np.stack([Y[A], Y[B], Y[B] + bas, Y[A] + bas], 1); dehors = (Y[A] + Y[B]) / 2 - (Y[i, j] + Y[i + 1, j + 1]) / 2
-        f = np.cross(s[:, 1] - s[:, 0], s[:, 2] - s[:, 0]); inv = (f[:, :2] * dehors[:, :2]).sum(1) < 0; m = n0 + 4 * np.arange(n)[:, None]; T.append(np.where(inv[:, None], m + [0, 2, 1, 0, 3, 2], m + [0, 1, 2, 0, 2, 3]).reshape(-1, 3)); n0 += 4 * n
-        X.append(s.reshape(-1, 3)); V.append(np.stack([NN[A], NN[B], NN[B], NN[A]], 1).reshape(-1, 3)); D.append(np.tile([[0, 0], [0, 0], [da, db], [da, db]], (n, 1)) * (MARGE - 1)); I.append(np.stack([A[0], B[0], B[0], A[0]], 1).ravel()); K.append(np.stack([A[1], B[1], B[1], A[1]], 1).ravel())
-    return tuple(np.concatenate(v) for v in (X, V, D, I, K, T)) if X else None
+        A, B = (i + p[0], j + p[1]), (i + q[0], j + q[1]); n = len(i); dehors = (Y[A] + Y[B]) / 2 - (Y[i, j] + Y[i + 1, j + 1]) / 2; pied = db == -1
+        Wa, Wb = (sous_le_sol(Y[E].copy(), JUPE, 3.0) if pied else sous_le_sol(Y[E] - DOS * NN[E], 0.0, 4.0) for E in (A, B)); s = np.stack([Y[A], Y[B], Wb, Wa], 1)
+        f = np.cross(s[:, 2] - s[:, 0], s[:, 3] - s[:, 1]); inv = ((f[:, :2] * route[i]).sum(1) if pied else (f * dehors).sum(1)) < 0; m = n0 + 4 * np.arange(n)[:, None]; n0 += 4 * n; f /= np.maximum(np.linalg.norm(f, axis=1), 1e-9)[:, None]; f[inv] *= -1
+        T.append(np.where(inv[:, None], m + [0, 2, 1, 0, 3, 2], m + [0, 1, 2, 0, 2, 3]).reshape(-1, 3)); X.append(s.reshape(-1, 3)); bord = 0.5 * NN[A] + 0.5 * f, 0.5 * NN[B] + 0.5 * f; V.append(np.stack([*bord, f, f], 1).reshape(-1, 3))
+        La, Lb = (np.linalg.norm(s[:, u] - s[:, v], axis=1) / rl.PAS for u, v in ((3, 0), (2, 1))); I.append(np.stack([A[0], B[0], B[0] - da * Lb, A[0] - da * La], 1).ravel()); K.append(np.stack([A[1], B[1], B[1] - db * Lb, A[1] - db * La], 1).ravel())
+    if not X:
+        return None
+    X, V, I, K, T = (np.concatenate(v) for v in (X, V, I, K, T)); V /= np.maximum(np.linalg.norm(V, axis=1), 1e-9)[:, None]
+    return X, V, np.zeros((len(X), 2)), np.clip(I, 0, g.shape[0]), np.clip(K, 0, g.shape[1]), T
 
 
 def poser(P, m16, ref, sol, qualite=88):
@@ -203,7 +232,7 @@ def poser(P, m16, ref, sol, qualite=88):
     from scipy.ndimage import gaussian_filter
     if not rl.FICHIER.exists():
         print("  parois du projet : aucune (roche_lidar.npz absent)"); return {}
-    R, pk0 = rl.charger(); L = morceaux(R); place, pages = ranger(L); px = round(rl.PAS / RES); D, T, essais = f"{m16.UE}/Bridges/Meshes", f"{m16.UE}/Shared/Textures", ["complet"]
+    R, pk0 = rl.charger(); BR = rl.rubans(); L = morceaux(R); place, pages = ranger(L); px = round(rl.PAS / RES); D, T, essais = f"{m16.UE}/Bridges/Meshes", f"{m16.UE}/Shared/Textures", ["complet"]
     W, N = genres({c: R[c][0] for c in "gd"}, {c: R[c][1] for c in "gd"}); QM = {c: mailles(*R[c][:2]) for c in "gd"}; bilan = {"planches": pages, "parois": len(L), "maillages": 0, "triangles": 0, "surface_m2": 0}
     if "T_GC_ORM_R230M000" not in P.vus:
         P.texture("T_GC_ORM_R230M000", "commun", T, m16.image_unie((255, 230, 0)), essais)
@@ -232,7 +261,7 @@ def poser(P, m16, ref, sol, qualite=88):
                 Y = X + NN * np.where(tous, AVANT, -ENFOUI)[..., None]; num = -np.ones((ni, nk), int); num[un] = np.arange(un.sum()); a, bb = np.nonzero(g); q = np.column_stack([num[a, bb], num[a + 1, bb], num[a + 1, bb + 1], num[a, bb + 1]]); court = np.linalg.norm(Y[a, bb] - Y[a + 1, bb + 1], axis=1) <= np.linalg.norm(Y[a + 1, bb] - Y[a, bb + 1], axis=1)
                 f = np.where(court[:, None], q[:, [0, 1, 2, 0, 2, 3]], q[:, [0, 1, 3, 1, 2, 3]]).reshape(-1, 3); f = f if c == "g" else f[:, [0, 2, 1]]; ii, kk = np.nonzero(un)
                 pos.append(m16.m08.to_gltf(Y[un], ref).astype(float)); e = NN[un]; nrm.append(np.column_stack([e[:, 0], e[:, 2], -e[:, 1]])); uv.append(np.column_stack([(x0 + MARGE + ii * px) / PAGE, (y0 + MARGE + (nk - 1 - kk) * px) / PAGE])); tri.append(f + n0); n0 += int(un.sum())
-                if (bj := jupe(g, qp, Y, NN)) is not None:
+                if (bj := jupe(g, qp, Y, NN, -BR[c][1][i0:i1 + 1])) is not None:
                     Xj, e, dj, ii, kk, f = bj; pos.append(m16.m08.to_gltf(Xj, ref).astype(float)); nrm.append(np.column_stack([e[:, 0], e[:, 2], -e[:, 1]])); uv.append(np.column_stack([(x0 + MARGE + ii * px + dj[:, 0]) / PAGE, (y0 + MARGE + (nk - 1 - kk) * px - dj[:, 1]) / PAGE])); tri.append(f + n0); n0 += len(Xj)
             tri = np.vstack(tri).astype(np.uint32); s0 = pk0 + min(L[i][1] for i in J) * rl.PAS; s1 = pk0 + max(L[i][2] for i in J) * rl.PAS
             P.maillage(f"SM_{m16.NOM}Wall_{pg:02d}_{b:03d}", "roche", D, np.vstack(pos), np.vstack(nrm), np.vstack(uv), tri, f"MI_GC_Calcaire_{pg:02d}", essais, pk=(s0, s1)); bilan["maillages"] += 1; bilan["triangles"] += len(tri)

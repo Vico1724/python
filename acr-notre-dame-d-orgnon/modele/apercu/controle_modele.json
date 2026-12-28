@@ -40,13 +40,13 @@
     ],
     "texture_px_par_dalle": 2048,
     "terrain": {
-      "sommets": 448191,
-      "triangles": 637986,
+      "sommets": 420461,
+      "triangles": 826122,
       "dalles": 21,
-      "sommets_de_bord": 12798,
+      "sommets_de_bord": 12816,
       "recalage_bords_mnt_m": {
         "median_abs": 0.048,
-        "p95_abs": 0.258,
+        "p95_abs": 0.257,
         "max_abs": 5.16
       }
     },
@@ -70,10 +70,10 @@
         "triangles_normale_vers_le_haut_pct": 100.0
       },
       "terrain": {
-        "taille_mo": 35.24,
+        "taille_mo": 40.52,
         "maillages": 21,
-        "sommets": 328527,
-        "triangles": 637986,
+        "sommets": 422827,
+        "triangles": 826122,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -87,9 +87,9 @@
         ]
       },
       "ecart_bords_route_terrain_hors_ponts": {
-        "bords_testes": 12558,
-        "sommets_partages_pct": 99.427,
-        "ecart_vertical_max_m": 8.823,
+        "bords_testes": 12342,
+        "sommets_partages_pct": 100.0,
+        "ecart_vertical_max_m": 0.0,
         "ecart_vertical_p99_m": 0.0
       }
     }
@@ -111,13 +111,13 @@
     ],
     "texture_px_par_dalle": 512,
     "terrain": {
-      "sommets": 235412,
-      "triangles": 214661,
+      "sommets": 207681,
+      "triangles": 401533,
       "dalles": 20,
-      "sommets_de_bord": 12798,
+      "sommets_de_bord": 12816,
       "recalage_bords_mnt_m": {
         "median_abs": 0.048,
-        "p95_abs": 0.258,
+        "p95_abs": 0.257,
         "max_abs": 5.16
       }
     },
@@ -141,10 +141,10 @@
         "triangles_normale_vers_le_haut_pct": 100.0
       },
       "terrain": {
-        "taille_mo": 7.92,
+        "taille_mo": 13.16,
         "maillages": 20,
-        "sommets": 115395,
-        "triangles": 214661,
+        "sommets": 209063,
+        "triangles": 401533,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -158,9 +158,9 @@
         ]
       },
       "ecart_bords_route_terrain_hors_ponts": {
-        "bords_testes": 12558,
-        "sommets_partages_pct": 99.331,
-        "ecart_vertical_max_m": 8.865,
+        "bords_testes": 12342,
+        "sommets_partages_pct": 100.0,
+        "ecart_vertical_max_m": 0.0,
         "ecart_vertical_p99_m": 0.0
       }
     }

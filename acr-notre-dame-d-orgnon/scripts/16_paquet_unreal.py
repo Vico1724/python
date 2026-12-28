@@ -138,7 +138,7 @@ A_CONFIRMER = ("noms de paramètres confirmés dans le jeu ; M_Simple nommé ici
 # NDO (27/12/2026) : v26 : 44 candidats par mètre, portée 4,5 m, disparition 90 à 140 m. Les photos montrent des bas-côtés et des talus
 # couverts d'herbe et de petites plantes là où le rendu était nu : trois fois plus de touffes, effacées plus près pour garder la fluidité.
 HERBES = {"dossier": "/Game/Foliage/GroundCover", "bande_m": 16.0, "debut_m": 0.35, "portee_m": 6.5,
-          "candidats_par_metre": 120, "disparition_cm": [7500, 11500], "petit": "GreenGrassLong02/SM_GreengrassLong02",
+          "candidats_par_metre": 120, "par_maille_de_roche": 0.18, "disparition_cm": [7500, 11500], "petit": "GreenGrassLong02/SM_GreengrassLong02",
           # pente : au-dessus de pente_min_deg la touffe est couchée sur le terrain (jusqu'à pente_max_deg) ; entre les deux
           # premières valeurs de pente_rare_deg, la part gardée tombe de 1 à la troisième
           "pente_min_deg": 6.0, "pente_max_deg": 55.0, "pente_rare_deg": (34.0, 56.0, 0.5),
@@ -153,6 +153,8 @@ HERBES = {"dossier": "/Game/Foliage/GroundCover", "bande_m": 16.0, "debut_m": 0.
                         "DryGrass05/SM_Drygrass05": {"vert": 0.0, "sec": 0.44, "echelle": [0.55, 0.95], "largeur_m": 1.47},          # 18 à 31 cm
                         "DryGrass06/SM_Drygrass06": {"vert": 0.0, "sec": 0.18, "echelle": [0.42, 0.72], "largeur_m": 1.53},           # 34 à 59 cm
                         "WildGrass/SM_WildGrass03": {"vert": 0.0, "sec": 0.14, "echelle": [1.5, 2.6], "largeur_m": 0.62},             # 21 à 36 cm
+                        # NDO : petits buissons des parois, posés un par un d'après les photos (buissons_photos.sur_la_roche), jamais au hasard
+                        "Willow/SM_Willow_01": {"vert": 0.0, "sec": 0.0, "echelle": [0.7, 1.4], "largeur_m": 0.89}, "Willow/SM_Willow_03b": {"vert": 0.0, "sec": 0.0, "echelle": [0.8, 1.3], "largeur_m": 0.51},
                         # Pierraille calcaire claire, omniprésente sur les accotements et les talus de la reconnaissance.
                         # Jusqu'au 13/11/2026 : trois pierres du jeu (Grèce) de 15 à 100 cm. Vues en jeu : blocs ronds
                         # gris-rosé, bien trop gros (« accotements d'herbe et de petite pierraille blanche, sans blocs »).
@@ -2124,6 +2126,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     chez eux ; ici une dizaine, sur HERBES["bande_m"] de part et d'autre. Les positions sont tirées au sort (graine
     fixe) : c'est un habillage, pas un relevé."""
     from scipy import ndimage as ndi
+
+    import constructions
     pierres_du_projet(P)                                 # la pierraille des accotements est faite de pierres du projet
     src = MOD / "sols_jeu"
     meta = json.loads((src / "sols_jeu.json").read_text(encoding="utf-8"))
@@ -2152,6 +2156,11 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     # (les poids de la v26, 0,20 à 0,30 sur la litière et le gravier, donnaient deux bandes d'herbe continues sous les arbres).
     w = (0.80 * c["herbe_seche"] + 1.0 * c["herbe_haute"] + 0.10 * c["cailloux"] + 0.16 * c["terre"] + 0.055 * c["aiguilles_de_pin"]
          + 0.09 * paillis)
+    # NDO (28/12/2026) : à moins de dix mètres, les touffes suivent la carte de l'herbe lue sur les photos, à 25 cm près
+    import plantes_du_bord
+    import sol_des_photos
+    pk_, t_, b_, _ = plantes_du_bord.au_bord(xy, plantes_du_bord.bords()); vu_, h_, _ = sol_des_photos.au_point(pk_, t_ < 0, b_)
+    w = (1.0 - vu_) * w + vu_ * (0.95 * h_ + 0.04)
     garde = rng.random(len(xy)) < w
     # hors chaussée et hors routes annexes revêtues
     interdit = [ruban]
@@ -2159,6 +2168,7 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     if f_ann.exists():
         interdit += annexes_l93()
     interdit += [g_ for g_, _ in regles_arbres.emprises_degagees(ROOT)]         # aires de terre : pas de touffes
+    interdit += [g_.buffer(0.10) for g_ in constructions.contours_cunettes()]   # NDO : rien ne pousse sur la cunette en béton
     # essai de la 17 (16/11/2026) : des touffes sur la rampe béton de la zone de départ ; ni sur les constructions de la
     # zone de départ (rampe, murs, portail, bâtiments), ni dans le parc d'assistance
     interdit += regles_arbres.constructions_zone_depart(ROOT) + regles_arbres.parc_assistance(ROOT)
@@ -2211,6 +2221,24 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     p0_, p1_, reste_ = HERBES["pente_rare_deg"]
     garde_p = rng.random(len(g)) < np.clip(1.0 - (1.0 - reste_) * (pente - p0_) / (p1_ - p0_), reste_, 1.0)
     g, choix, ech, gx, gz, pente = g[garde_p], choix[garde_p], ech[garde_p], gx[garde_p], gz[garde_p], pente[garde_p]
+    # NDO : herbe des talus rocheux (marne, corniches), posée sur la roche elle-même là où les photos la montrent
+    import paquet_roche
+    import roche_lidar
+    hr = sol_des_photos.herbe_sur_roche()
+    if hr:
+        R_, _pk0 = roche_lidar.charger(); X_, N_ = [], []
+        for c_, i_, k_, h_ in hr:
+            nr = paquet_roche.normales(R_[c_][0], R_[c_][1])[i_, k_]; raide = np.degrees(np.arccos(np.clip(nr[:, 2], 0, 1))); q = rng.random(len(i_)) < HERBES["par_maille_de_roche"] * h_ * np.clip((78.0 - raide) / 25.0, 0.0, 1.0)
+            X_.append(R_[c_][0][i_[q], k_[q]] + nr[q] * paquet_roche.AVANT); N_.append(nr[q])
+        X_, N_ = np.vstack(X_), np.vstack(N_); gr = m08.to_gltf(X_ - [0, 0, 0.03], ref).astype(float); nu_ = np.maximum(N_[:, 2], 0.2); gx = np.concatenate([gx, -N_[:, 0] / nu_]); gz = np.concatenate([gz, N_[:, 1] / nu_]); pente = np.degrees(np.arctan(np.hypot(gx, gz)))
+        rh = ("GreenGrass03/SM_Greengrass03", 0.32, 0.8, 1.3), ("GreenGrassLong02/SM_GreengrassLong02", 0.18, 0.7, 1.1), ("DryGrass05/SM_Drygrass05", 0.28, 0.55, 0.9), ("DryGrass06/SM_Drygrass06", 0.22, 0.42, 0.75); j_ = rng.choice(4, len(gr), p=[v[1] for v in rh])
+        g = np.vstack([g, gr]); choix = np.concatenate([choix, np.array([noms.index(v[0]) for v in rh])[j_]]); ech = np.concatenate([ech, rng.uniform(np.array([v[2] for v in rh])[j_], np.array([v[3] for v in rh])[j_])]); garde_p = np.concatenate([garde_p, np.ones(len(gr), bool)]); print(f"  herbes : {len(gr)} touffes sur les talus rocheux, d'après les photos")
+    # NDO : petites plantes accrochées aux parois, vues en vert sur les photos (scripts/buissons_photos.py) ; dressées, à peine penchées
+    import buissons_photos
+    X_, N_, r_ = buissons_photos.sur_la_roche(rng)
+    if len(X_):
+        gr = m08.to_gltf(X_ - 0.06 * N_ - [0, 0, 0.04], ref).astype(float); nu_ = np.maximum(N_[:, 2], 0.5); gx = np.concatenate([gx, -0.35 * N_[:, 0] / nu_]); gz = np.concatenate([gz, 0.35 * N_[:, 1] / nu_]); pente = np.degrees(np.arctan(np.hypot(gx, gz)))
+        gros = r_ > 0.32; choix = np.concatenate([choix, np.where(gros, noms.index("Willow/SM_Willow_01"), noms.index("Willow/SM_Willow_03b"))]); ech = np.concatenate([ech, np.where(gros, 2 * r_ / 0.89, 2 * r_ / 0.51)]); g = np.vstack([g, gr]); garde_p = np.concatenate([garde_p, np.ones(len(gr), bool)]); print(f"  herbes : {len(gr)} petites plantes sur les parois, d'après les photos")
     ue = Axes.ue(g)
     pk = pkf(g)
     lacet = rng.uniform(-180.0, 180.0, len(g))

@@ -18,10 +18,11 @@ P = {
 3310-3370, 5020-5140, 5765-5850, 5895-5925). Quand data/reference/bords_mesures.csv existe, les vrais bords lus sur les photos 360° et
 dans le nuage laser remplacent ceux du calcul (scripts/bords_chaussee.py).""",
         "après 07 : largeur moyenne 4,7 m, 5 % à 4,0 m, 95 % à 5,8 m ; aucun saut de largeur de plus de 0,5 m en 2 m ; puis 07b « tous passés »."),
-    "scripts/08_modele_3d.py": ("08-modele_3d", """Trois ajouts : le vrai dessus des ponts (scripts/ponts.py), des points de terrain au pied des parois relevées au laser, et un terrain
+    "scripts/08_modele_3d.py": ("08-modele_3d", """Cinq ajouts : le vrai dessus des ponts (scripts/ponts.py), des points de terrain au pied des parois relevées au laser, et un terrain
 toujours forcé de passer DERRIÈRE la roche visible (paquet_roche.sommets_du_terrain et passer_derriere) : sans cela, des pointes de terre
-sortaient devant les parois.""",
-        "08 finit sans erreur en 80 s environ ; la ligne « terrain derrière la roche » donne moins de 0,5 % de points encore cachés."),
+sortaient devant les parois. Triangulation calculée autour d'un point proche : en Lambert-93 brut, elle perdait 120 000 sommets sur 448 000
+(la v26 a sans doute le même défaut, sans effet visible connu). Les deux bouts de la route sont fermés par des points tous les 50 cm.""",
+        "08 finit sans erreur en 50 s environ ; la ligne « terrain derrière la roche » donne une douzaine de points encore cachés sur 590 000 ; bords partagés à 100 %."),
     "scripts/09_export_stage_ir.py": ("09-export_stage_ir", """Point stop avancé de 25 m (STOP_RECUL_M) pour que son contrôle passe ; sens des notes contrôlé avec des marges plus courtes dans les
 virages serrés ; sol physique prolongé sous les murs des ponts ; troncs réels du laser comme obstacles près de la route.""",
         "09 : « erreurs : [] », 799 portes dont 0 sans sol, 72 virages sur 72 dans le bon sens, longueur 5 868 m en 3D (5 879 officiels)."),
@@ -32,11 +33,11 @@ réparations, inscriptions et grilles relevées sur les photos, posées sur la c
         "le bilan donne 3 ponts modélisés, 37 réparations, 16 inscriptions ou peintures, 0 mètre de ligne."),
     "scripts/12_carrefours_annexes.py": ("12-carrefours_annexes", """Ajoute les murs et bâtiments vus de la route (portail et oratoires d'Orgnon, mur de pierres sèches, glissière en rondins, maisons) :
 scripts/constructions.py.""", "le bilan compte les blocs de choc des constructions ; aucune construction à moins de 0,3 m de la chaussée."),
-    "scripts/15b_sols_du_jeu.py": ("15b-sols_du_jeu", """Le sol suit ce qui est lu sur les photos au bord de la route (scripts/bords_lus.py) et la vraie roche nue
+    "scripts/15b_sols_du_jeu.py": ("15b-sols_du_jeu", """Le sol suit ce qui est lu sur les photos au bord de la route (scripts/bords_lus.py, puis tous les 25 cm scripts/sol_des_photos.py) et la vraie roche nue
 (scripts/outils/roche_nue.py et les parois du laser), au lieu de couvrir de roche toute pente raide.""",
         "part de roche faible hors des parois ; ouvrir modele/sols_jeu/apercu_matieres.jpg."),
     "scripts/16_paquet_unreal.py": ("16-paquet_unreal", """Rassemble les nouveautés : vraies plantes (10b), parois du projet (paquet_roche.py), objets du projet (objets_du_projet.py), constructions,
-litière au bord de l'enrobé, fissures, carte de couleur du sol corrigée par les photos, trois fois plus d'herbe, colonnes de tangage et de
+litière au bord de l'enrobé, fissures, carte de couleur du sol corrigée par les photos, herbe posée là où les photos la montrent (talus rocheux compris), colonnes de tangage et de
 roulis, sols sans marquage. Les réglages du sol vus en jeu au Grand Caunet ne sont pas touchés.""",
         "16 : code 0, « erreurs : [] » ; environ 615 maillages, 416 textures, 560 000 instances ; puis l'essai de montage dit ESSAI RÉUSSI."),
     "scripts/26_cameras_replay.py": ("26-cameras_replay", """Écrit pour le Grand Caunet, il lisait un rapport de construction absent ici : il part maintenant des places des caméras de l'hôte

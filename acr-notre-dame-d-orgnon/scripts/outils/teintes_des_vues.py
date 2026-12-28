@@ -3,8 +3,10 @@
     python scripts/outils/teintes_des_vues.py <dossier de comparaison> [--detail]
 
 Après comparaison_photos.py (panoramas) : chaque pixel du rendu sait quelle matière il montre (passes de Blender). On compare, dans la même
-direction, la photo et le rendu, chacun rapporté à la clarté de sa route. Médianes sur toutes les vues : le soleil et l'ombre s'équilibrent.
-Facteur > 1 : la vraie matière est plus claire que la nôtre. Colonnes R, V, B en lumière linéaire.
+direction, la photo et le rendu, chacun rapporté à la clarté de sa route. Deux mesures : « soleil » (le cinquième le plus clair de la matière,
+rapporté au cinquième le plus clair de la route) et « ombre » (le quart le plus sombre). Médianes sur toutes les vues.
+Facteur > 1 : la vraie matière est plus claire que la nôtre. Colonnes R, V, B en lumière linéaire. Les plantes ne sont comparées que là où
+la photo est verte (entre les branches, elle montre le ciel) ; les autres matières, là où elle ne l'est pas.
 """
 import json
 import sys
@@ -32,10 +34,9 @@ def classe(nom):
 def lire(f):
     """(indice de matière, distance) d'un rendu."""
     import OpenEXR
-    with OpenEXR.File(str(f), separate_channels=True) as e:
-        c = e.channels(); c = {k: v.pixels for k, v in c.items()}
-    m = next(v for k, v in c.items() if "aterial" in k); z = next(v for k, v in c.items() if k.rsplit(".", 1)[0].endswith(("Depth", "Z")) or k.endswith("Depth.V"))
-    return np.rint(np.asarray(m, float)).astype(int).squeeze(), np.asarray(z, float).squeeze()
+    with OpenEXR.File(str(f), separate_channels=True) as e:                    # une partie du fichier par passe
+        c = {k: v.pixels for p in e.parts for k, v in p.channels.items()}
+    return np.rint(np.asarray(c["ViewLayer.Material Index.X"], float)).astype(int).squeeze(), np.asarray(c["ViewLayer.Depth.Z"], float).squeeze()
 
 
 def vues(D):
@@ -48,8 +49,14 @@ def vues(D):
                 yield c, lin(cmp.photo_pano(c) / 255.0), np.nan_to_num(np.maximum(cv2.imread(str(r), cv2.IMREAD_UNCHANGED)[..., :3].astype(float), 0)), m, z, noms
 
 
+def bouts(X, k):
+    """Couleur moyenne (log) du cinquième le plus clair et du quart le plus sombre des pixels k."""
+    x = np.log(X[k] + 1e-4); l = x @ L; return x[l >= np.percentile(l, 80)].mean(0), x[l <= np.percentile(l, 25)].mean(0)
+
+
 def main():
-    D = Path(sys.argv[1]); S = {}; inconnus = {}
+    from vert_des_photos import feuillage
+    D = Path(sys.argv[1]); S = {}; inconnus = {}; plantes = {k for k, (n, _) in enumerate(CLASSES) if n in ("pins", "chêne vert", "chêne blanc", "buissons", "herbes")}
     for c, P, H, m, z, noms in vues(D):
         k = np.full(m.shape, -1); h, w = m.shape
         for i in np.unique(m):
@@ -59,19 +66,22 @@ def main():
             else:
                 k[m == i] = q
         el = c["el"][1] - (np.arange(h) + .5) / h * (c["el"][1] - c["el"][0]); az = np.abs((c["az"][0] + (np.arange(w) + .5) / w * (c["az"][1] - c["az"][0]) + 180) % 360 - 180); voiture = (el[:, None] < np.interp(az, [0, 45, 90, 135, 180], [-26, -30, -44, -34, -26])[None])          # la voiture du relevé
-        r = (k == 0) & (z < 15) & ~voiture
+        r = (k == 0) & (z < 25) & ~voiture; vert = feuillage(P[..., ::-1]); clair = P @ L > 0.75
         if r.sum() < 300:
             continue
-        a, b = (np.exp(np.log(X[r] @ L + 1e-4).mean()) for X in (P, H))
+        a, b = bouts(P, r), bouts(H, r)
         for q in range(len(CLASSES)):
             for j, (d0, d1) in enumerate(DIST):
                 s = (k == q) & ~voiture & (((z >= d0) & (z < d1)) if q != len(CLASSES) - 1 else (j == 3))
+                if q != len(CLASSES) - 1:
+                    s &= ~clair & ((vert > 0.4) if q in plantes else (vert < 0.3))
                 if s.sum() >= 150:
-                    x, y = np.log(P[s] / a + 1e-3), np.log(H[s] / b + 1e-3); S.setdefault((q, j), []).append((s.sum(), np.median(x, 0), np.median(y, 0), np.percentile(x @ L, 85) - np.percentile(x @ L, 15), np.percentile(y @ L, 85) - np.percentile(y @ L, 15), c["pk_final"]))
-    print(f"{'matière':16s} {'distance':>9s} {'vues':>5s}   photo / route (R V B)    rendu / route (R V B)    facteur (R V B)       contraste photo, rendu")
+                    x, y = bouts(P, s), bouts(H, s); S.setdefault((q, j), []).append((s.sum(), x[0] - a[0], y[0] - b[0], x[1] - a[1], y[1] - b[1], c["pk_final"]))
+    print("rapport à la route, R V B                 AU SOLEIL                                             A L'OMBRE")
+    print(f"{'matière':15s} {'distance':>8s} {'vues':>4s}    photo              rendu              facteur            photo              rendu              facteur")
     for (q, j), v in sorted(S.items()):
-        n = np.sqrt([x[0] for x in v]); med = lambda K: np.array([wmed(np.array([x[K][b] for x in v]), n) for b in (2, 1, 0)]) if np.ndim(v[0][K]) else wmed(np.array([x[K] for x in v]), n); p, r = np.exp(med(1)), np.exp(med(2))  # noqa: E731
-        print(f"{CLASSES[q][0]:16s} {DIST[j][0]:4d}-{DIST[j][1]:<4d} {len(v):5d}   {p[0]:5.2f} {p[1]:5.2f} {p[2]:5.2f}        {r[0]:5.2f} {r[1]:5.2f} {r[2]:5.2f}        {p[0] / r[0]:5.2f} {p[1] / r[1]:5.2f} {p[2] / r[2]:5.2f}        {med(3):.2f} {med(4):.2f}")
+        n = np.sqrt([x[0] for x in v]); med = lambda K: np.exp([wmed(np.array([x[K][b] for x in v]), n) for b in (2, 1, 0)]); f = lambda x: " ".join(f"{u:5.2f}" for u in x)  # noqa: E731
+        print(f"{CLASSES[q][0]:15s} {DIST[j][0]:3d}-{DIST[j][1]:<4d} {len(v):4d}   {f(med(1))}  {f(med(2))}  {f(med(1) / med(2))}  {f(med(3))}  {f(med(4))}  {f(med(3) / med(4))}")
         if "--detail" in sys.argv:
             print("      ", " ".join(f"{x[5]:.0f}:{np.exp((x[1] - x[2]) @ L):.2f}" for x in sorted(v, key=lambda x: x[5])))
     if inconnus:

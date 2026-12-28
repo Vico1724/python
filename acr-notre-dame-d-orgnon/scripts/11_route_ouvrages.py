@@ -980,7 +980,7 @@ def main():
             if "chaperon" in pcs:
                 meshes_ouv.append(fusion(pcs["chaperon"], f"parapet_hors_tablier_{nom}_{cote}_chaperon", "chaperon"))
             hors.append(f"{s0:.0f}-{s1:.0f} {cote} {p['type']} {p['hauteur_m']} m ({p.get('statut', '')})")
-    bilan_ponts = ponts.ajouter(sys.modules[__name__], ref, meshes_ouv, coll)      # les vrais ponts (scripts/ponts.py)
+    bilan_ponts = ponts.ajouter(sys.modules[__name__], ref, meshes_ouv, coll, ch)  # les vrais ponts (scripts/ponts.py)
     gl, gl_coll, gl_bilan = glissieres(rg, ref, mnt, ch)
     for k, v in gl.items():
         if v:

@@ -28,8 +28,10 @@ IMAGES = ROOT / "data" / "reference" / "textures_projet"
 BRUTES = Path("/home/user/donnees/cc0/sols")
 PX, COTE_M = 1024, 1.5                                 # chaque quart de l'image : 1 024 pixels pour 1,50 m
 QUART = {"feuilles": (0, 0), "aiguilles": (1, 0), "gravier": (0, 1), "terre": (1, 1)}
-# teintes voulues (lumière linéaire) : rapport sol / enrobé mesuré x enrobé gris moyen (0,214 ; 0,204 ; 0,187)
-TEINTE = {"feuilles": (0.215, 0.143, 0.088), "aiguilles": (0.205, 0.138, 0.085), "gravier": (0.240, 0.196, 0.146), "terre": (0.212, 0.142, 0.092)}
+# teintes voulues (lumière linéaire) : rapport sol / enrobé mesuré x enrobé gris moyen (0,214 ; 0,204 ; 0,187) ; éclaircies d'un sixième et moins orangées
+# le 28/12, avec plus de contraste, après mesure sur huit panoramas (photo / rendu, outils/teintes_des_vues.py : 1,4 à 1,8 fois trop sombres)
+TEINTE = {"feuilles": (0.245, 0.185, 0.127), "aiguilles": (0.235, 0.174, 0.118), "gravier": (0.270, 0.232, 0.185), "terre": (0.238, 0.174, 0.122)}
+CONTRASTE = 1.35
 MODELES = {f"{n}{v}": (g, 100 * k + j) for k, (g, n, nb) in enumerate((("feuilles", "LisereFeuilles", 5), ("aiguilles", "LisereAiguilles", 5), ("gravier", "LisereGravier", 4), ("terre", "LisereTerre", 4))) for j, v in enumerate("ABCDE"[:nb])}
 LARGEUR = {"feuilles": (0.01, 0.20), "aiguilles": (0.01, 0.21), "gravier": (0.01, 0.24), "terre": (0.02, 0.26)}      # ce que la plaque couvre d'enrobé, m (le bord du modèle est déjà la limite visible sur les photos)
 DEMI_LONG = 0.70
@@ -74,7 +76,7 @@ def planche():
         else:
             n = {"feuilles": "forest_leaves_04", "gravier": "gravel_ground_01", "terre": "forrest_ground_03"}[g]; c = cv2.imread(str(BRUTES / f"{n}_2k.jpg"))[..., ::-1] / 255.0; N = cv2.imread(str(BRUTES / f"{n}_nor_2k.jpg"))[..., ::-1] / 127.5 - 1.0; N[..., 1] *= -1          # OpenGL -> DirectX
             c, N = (cv2.resize(x, (PX, PX), interpolation=cv2.INTER_AREA) if g == "feuilles" else x[300:300 + PX, 300:300 + PX] for x in (c, N)); N = N / np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-6)
-        l = _lin(np.clip(c, 0, 1)); m = l.mean((0, 1)); v = np.array(TEINTE[g]); gris = l @ np.array([0.2126, 0.7152, 0.0722]); l = l * (v / m) * 0.8 + (gris / gris.mean())[..., None] * v * 0.2
+        l = _lin(np.clip(c, 0, 1)); m = l.mean((0, 1)); v = np.array(TEINTE[g]); gris = l @ np.array([0.2126, 0.7152, 0.0722]); l = l * (v / m) * 0.8 + (gris / gris.mean())[..., None] * v * 0.2; k = np.clip(l / v, 1e-3, None) ** CONTRASTE; l = v * k / k.mean((0, 1))
         C[j * PX:(j + 1) * PX, i * PX:(i + 1) * PX] = _srvb(np.clip(l, 0, 1)); R[j * PX:(j + 1) * PX, i * PX:(i + 1) * PX] = N
     return Image.fromarray((np.clip(C, 0, 1) * 255 + 0.5).astype(np.uint8)), Image.fromarray(np.clip((R * 0.5 + 0.5) * 255 + 0.5, 0, 255).astype(np.uint8))
 

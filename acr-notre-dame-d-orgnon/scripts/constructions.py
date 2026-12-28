@@ -224,6 +224,15 @@ def cunettes():
     return [(e["cote"], e["largeurs"][0][0], e["largeurs"][-1][0], e) for e in charge().get("cunettes", [])]
 
 
+def contours_cunettes():
+    """Emprise de chaque cunette (polygones Lambert-93) : ni herbe, ni plante, ni pierre dessus."""
+    import shapely
+    out = []; R = _sol()
+    for c, a, b, e in cunettes():
+        cote = {"g": "gauche", "d": "droite"}[c]; W = np.array(e["largeurs"], float); pk = np.arange(a, b + 0.01, 1.0); larg = np.interp(pk, W[:, 0], W[:, 1]); I, X = ([R.point(p, cote, d)[:2] for p, d in zip(pk, D)] for D in (np.zeros(len(pk)), larg)); out.append(shapely.Polygon(I + X[::-1]).buffer(0))
+    return out
+
+
 def ensembles(sol=None):
     """Liste de (nom de maillage, pièces, PK de début, PK de fin)."""
     c = charge(); R = _sol(); out = [("NotreDameGate", _portail(c["portail_orgnon"])[0], 997.0, 1013.0)]; ax = R.A[:, :2]

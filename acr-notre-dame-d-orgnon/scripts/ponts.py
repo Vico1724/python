@@ -235,7 +235,7 @@ def bords_terrain(ch):
     return {"trous": trous, "ouvertures": ouvertures, "sommets": np.vstack(V), "oter": oter}
 
 
-def sous_les_murs(ch):
+def sous_les_murs(ch, bout=0.4, dehors=0.10, creux=0.02):
     """Sol physique sous chaque mur de pont (étape 9), en Lambert-93 : [(sommets, triangles)], normales vers le haut.
     Le terrain est ouvert sous les murs ; sans cette bande, le sol physique aurait un trou de 40 cm au pied du parapet."""
     d = charge()
@@ -244,10 +244,10 @@ def sous_les_murs(ch):
     pk = ch["pk"]; out = []
     for m in d["murs"]:
         p, n = m["p"], m["n"]; s = _pk_final(ch, m); E = ch["G" if m["cote"] == "gauche" else "D"]
-        Ei = np.column_stack([np.interp(s, pk, E[:, k]) for k in range(3)]); ext = np.column_stack([p["x_ext"], p["y_ext"]]) + 0.10 * n
-        z = Ei[:, 2] - 0.02; a, b = np.column_stack([Ei[:, :2] - 0.25 * n, z]), np.column_stack([ext, z])
-        for q in (0, -1):                                    # 40 cm de plus à chaque bout : le terrain s'arrête au ras du mur
-            u = b[q] - b[q + 1 if q == 0 else q - 1]; u = 0.4 * u / max(np.linalg.norm(u[:2]), 1e-6)
+        Ei = np.column_stack([np.interp(s, pk, E[:, k]) for k in range(3)]); ext = np.column_stack([p["x_ext"], p["y_ext"]]) + dehors * n
+        z = Ei[:, 2] - creux; a, b = np.column_stack([Ei[:, :2] - 0.25 * n, z]), np.column_stack([ext, z])
+        for q in (0, -1):                                    # 40 cm de plus à chaque bout (`bout`) : le terrain s'arrête au ras du mur
+            u = b[q] - b[q + 1 if q == 0 else q - 1]; u = bout * u / max(np.linalg.norm(u[:2]), 1e-6)
             a, b = (np.vstack([a[:1] + u, a]), np.vstack([b[:1] + u, b])) if q == 0 else (np.vstack([a, a[-1:] + u]), np.vstack([b, b[-1:] + u]))
         k = len(a); pos = np.vstack([a, b]); i = np.arange(k - 1)
         tri = np.concatenate([np.column_stack([i, k + i, k + i + 1]), np.column_stack([i, k + i + 1, i + 1])])
@@ -345,7 +345,8 @@ def _mur(m, k, F=None):
     for masque, b in blocs:
         i = np.flatnonzero(masque)
         if a and len(i):                                                      # joindre les blocs au bord de l'ouverture
-            i = np.unique(np.concatenate([i, np.clip([i[0] - 1] if i[0] > 0 and masque is blocs[-1][0] else [], 0, None).astype(int)]))
+            # (28/12 : le premier bloc aussi ; il s'arrêtait un point trop tôt et laissait une fente de 25 cm, du pied jusqu'en haut)
+            i = np.unique(np.concatenate([i, [max(i[0] - 1, 0)] if masque is blocs[-1][0] else [], [min(i[-1] + 1, len(s) - 1)] if masque is blocs[0][0] else []]).astype(int))
         if len(i) < 2:
             continue
         P1, P2 = L(ee, b)[i], L(ee, haut)[i]
@@ -397,7 +398,7 @@ def _pave(x, y, dirx, cote, z0, z1):
     return out + [(T, tri, (T[:, :2] - [x, y]) / S_PAROI)]
 
 
-def ajouter(m11, ref, meshes, coll):
+def ajouter(m11, ref, meshes, coll, ch=None):
     """Ajoute les trois ponts aux maillages de l'étape 11 (`meshes`) et à ses volumes de choc (`coll`)."""
     d = charge()
     if d is None:
@@ -440,6 +441,8 @@ def ajouter(m11, ref, meshes, coll):
         g, dr = (next(m for m in d["murs"] if m["pont"] == a["pont"] and m["cote"] == c) for c in ("gauche", "droite"))
         nom = a["pont"].lower().replace("è", "e")
         meshes.append(m11.fusion([_pieces(m11, ref, _voute(g, dr, a))], f"pont_{nom}_voute", g["matiere"]))
+    if ch is not None:                                                         # assise 7 cm sous le bord : ferme le jour de 3 cm au bout des murs (28/12)
+        meshes.append(m11.fusion([_pieces(m11, ref, [(q, tri, (q[:, :2] - q[0, :2]) / S_PAROI) for q, tri in sous_les_murs(ch, 0.12, -0.02, 0.07)])], "pont_assise", "pont_pierre"))
     return bilan
 
 

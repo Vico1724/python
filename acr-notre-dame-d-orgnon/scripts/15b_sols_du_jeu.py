@@ -264,6 +264,8 @@ def main():
         ll, cc = np.nonzero(pres); XX, YY = tr * (cc + 0.5, ll + 0.5); de = d_ext[ll, cc].copy(); pr_ = np.zeros(forme, np.float32); pr_[ys, xs] = np.where(dedans, 0.0, d_bord); ici = pr_[ll, cc] > 0
         de[ici] = pr_[ll, cc][ici]; rg = np.random.default_rng(GRAINE + 27); champs = [bruit(forme, m, rg)[ll, cc] for m in (3, 8, 24)]
         poids_lu = bords_lus.peindre(p, XX, YY, ll, cc, de, champs)
+        import sol_des_photos                                # puis l'herbe, la litière et la pierre à leur vraie place, à 25 cm près
+        vu = sol_des_photos.peindre(p, XX, YY, ll, cc, de); print(f"  dont {float((vu > 0.5).sum()) * tr.a ** 2:.0f} m2 d'après la carte des photos (scripts/sol_des_photos.py)", flush=True)
         import paquet_roche                                  # sol peint en roche sous les parois du projet et juste autour d'elles
         m_par = paquet_roche.carte_de_roche(tr, forme); m_par[sur_route] = 0.0
         for k in COUCHES:

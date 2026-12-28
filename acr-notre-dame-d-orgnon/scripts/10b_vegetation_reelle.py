@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import buissons_photos  # noqa: E402
 import couvert_bas  # noqa: E402
 import essences_du_paysage  # noqa: E402
 import pk_releve  # noqa: E402
@@ -34,7 +35,7 @@ from acr_geo import OUT, ROOT  # noqa: E402
 
 REF = ROOT / "data" / "reference"
 COULOIR_M = 58.0
-VERT_MINI = 0.20                                    # part verte sous laquelle une plante basse du laser n'existe plus
+VERT_MINI, VERT_ROCHE = 0.15, 0.22                  # part verte du volume sous laquelle une plante basse du laser n'existe pas (sur la roche : plus sûr)
 LOIN_ENTIER_M = 24.0                                # au-delà : un modèle entier par arbre, à sa vraie hauteur
 PLUS = ["maillage", "echelle", "rehausse_m", "lacet_deg", "tangage_deg", "tronc", "tronc_echelle", "tronc_base_m", "tronc_diam_m", "bord_m"]
 MARQUE = "relevé laser et photos"
@@ -73,8 +74,29 @@ def lire_table():
     with gzip.open(REF / "vegetation_reelle.csv.gz", "rt", encoding="utf-8") as f:
         L = list(csv.DictReader(f))
     num = lambda k: np.array([float(r[k] or "nan") for r in L])  # noqa: E731
-    return {"xy": np.column_stack([num("x_l93"), num("y_l93")]), "c": np.column_stack([num("x_houppier"), num("y_houppier")]), "H": num("hauteur_m"), "base": num("base_m"), "R": num("rayon_m"), "diam": num("diametre_m"),
+    V = {"xy": np.column_stack([num("x_l93"), num("y_l93")]), "c": np.column_stack([num("x_houppier"), num("y_houppier")]), "H": num("hauteur_m"), "base": num("base_m"), "R": num("rayon_m"), "diam": num("diametre_m"),
             "etage": num("etage").astype(int), "ess": np.array([r["essence"] for r in L], dtype=object), "photo": np.array([r["source"] != "laser" for r in L])}
+    V["forme"] = formes_lues(V); return V
+
+
+FORMES = (("B4", ("quatre troncs",)), ("B3", ("trois troncs", "plusieurs troncs", "plusieurs gros troncs", "cépée", "bouquet")), ("B2", ("deux troncs", "double tronc", "tronc double", "troncs en v ", "jumeau", "jumel")),
+          ("S", (" en s ", "tortueux", "tordu", "coudé")))
+
+
+def formes_lues(V):
+    """Forme du tronc de chaque arbre : « B2 » à « B4 » = plusieurs gros troncs partant du pied, « S » = tronc tors, « » = droit. Lue dans la
+    description des arbres relevés sur les photos ; tirée au sort pour les autres, dans des proportions un peu plus faibles (on relève
+    d'abord les arbres remarquables)."""
+    from scipy.spatial import cKDTree
+    n = len(V["H"]); out = np.full(n, "", dtype=object); chene = np.array([e.startswith("chene") for e in V["ess"]]); pin = np.array(["pin" in e for e in V["ess"]]); a = np.random.default_rng(77).random(n)
+    out[chene & (a < 0.22)] = "S"; out[chene & (a > 0.90)] = "B2"; out[chene & (a > 0.96)] = "B3"; out[pin & (a < 0.12)] = "S"; out[pin & (a > 0.97)] = "B2"
+    with open(REF / "releve_objets.csv", encoding="utf-8") as f:
+        R = [r for r in csv.DictReader(f) if r["type"] == "arbre"]
+    d, k = cKDTree(V["xy"]).query(np.array([[float(r["x_l93"]), float(r["y_l93"])] for r in R]), distance_upper_bound=1.0)
+    for r, i, dd in zip(R, k, d):
+        if np.isfinite(dd) and V["photo"][i]:
+            t = " " + r["desc"].lower().replace(",", " ").replace(";", " ") + " "; out[i] = next((f for f, mots in FORMES if any(q in t for q in mots)), "")
+    return out
 
 
 def garder(V, k):
@@ -111,22 +133,20 @@ def accorder_aux_photos(V, B, lus, rng):
     V = garder(V, ~oter); P, L_ = B; m = len(ajouts)
     if m:
         p, sg, bo, h, r = (np.array([a[k] for a in ajouts]) for k in range(5)); E = np.where((sg < 0)[:, None], *(np.column_stack([np.interp(p, P, L_[k][:, j]) for j in (0, 1)]) for k in ("gauche", "droite"))); xy = E + pb.vers_l_exterieur(p, sg) * bo[:, None]
-        neuf = {"xy": xy, "c": xy, "H": h, "base": np.zeros(m), "R": r, "diam": np.full(m, np.nan), "etage": np.full(m, 3), "ess": np.array([a[5] for a in ajouts], dtype=object), "photo": np.zeros(m, bool)}
+        neuf = {"xy": xy, "c": xy, "H": h, "base": np.zeros(m), "R": r, "diam": np.full(m, np.nan), "etage": np.full(m, 3), "ess": np.array([a[5] for a in ajouts], dtype=object), "photo": np.zeros(m, bool), "forme": np.full(m, "", dtype=object)}
         V = {k: np.concatenate([V[k], neuf[k]]) for k in V}
     return V, {"buissons_otes_de_l_accotement": n_acc, "buissons_otes_debroussailles": n_dens, "buissons_ajoutes_d_apres_photos": m}
 
 
-def sans_feuillage_sur_photo(V, buis):
-    """Buissons et jeunes plants du laser (2021) que les photos de septembre 2025 ne montrent pas : coupés depuis, ou bosse de rocher prise pour
-    une plante. Vrai là où moins de VERT_MINI du sol et de la paroi, vus à la place de la plante, est vert (vert_des_photos.py)."""
+def sans_feuillage_sur_photo(V):
+    """Plantes basses du laser (2021) que les photos de septembre 2025 ne montrent pas : coupées depuis, ou bosse de rocher, tronc, parapet pris
+    pour une plante. Vrai si leur volume, vu des trois photos les plus proches, n'a presque rien de vert (vert_des_photos.py). Seuils réglés sur
+    vingt découpes de photos : sous 0,06 aucune vraie plante, autour de 0,20 une sur deux ; plus haut sur la roche, où le fond n'est jamais vert."""
+    import roche_lidar
     import vert_des_photos
-    L = vert_des_photos.lire(); out = np.zeros(len(V["H"]), bool); vert = np.full(len(out), np.nan)
-    if L is None:
-        return out, vert
-    pk, t, b, _ = pb.au_bord(V["c"], pb.bords())
-    for i in np.flatnonzero((buis | (V["H"] < 5.0)) & (V["base"] < 1.3) & (b > 0.0) & (b < 8.0)):
-        vert[i] = vert_des_photos.part_verte(L, pk[i], "g" if t[i] < 0 else "d", b[i], 0.75 * V["R"][i])
-    return (vert < VERT_MINI) & ~V["photo"], vert
+    from scipy.spatial import cKDTree
+    vert = vert_des_photos.lire_plantes(len(V["H"])); R, _ = roche_lidar.charger(); T = cKDTree(np.vstack([R[c][0][R[c][1]][:, :2] for c in "gd"])); roche = T.query(V["c"], distance_upper_bound=0.35)[0] < 0.35
+    return (vert < np.where(roche, VERT_ROCHE, VERT_MINI)) & ~V["photo"]
 
 
 def remarquables(V):
@@ -157,9 +177,10 @@ def morceaux(V, buis):
 
 def aires_degagees(V, buis):
     """Aires de gravier et entrées de chemins : rien n'y pousse. Vrai là où une plante non photographiée a son pied."""
+    import constructions
     import regles_arbres
     import shapely
-    U = shapely.union_all([p.buffer(0.3) for p, _ in regles_arbres.emprises_degagees(ROOT)]); shapely.prepare(U); return shapely.contains_xy(U, V["xy"][:, 0], V["xy"][:, 1]) & ~V["photo"]
+    U = shapely.union_all([p.buffer(0.3) for p, _ in regles_arbres.emprises_degagees(ROOT)] + [p.buffer(0.15) for p in constructions.contours_cunettes()]); shapely.prepare(U); return shapely.contains_xy(U, V["xy"][:, 0], V["xy"][:, 1]) & ~V["photo"]
 
 
 def degager_les_objets(V, buis):
@@ -189,8 +210,8 @@ def degager_les_objets(V, buis):
 
 
 def main():
-    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
-    faux, vert = sans_feuillage_sur_photo(V, buis); bilan["buissons_absents_des_photos"] = int(faux.sum()); V = garder(V, ~faux); buis = buis[~faux]
+    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V); V = garder(V, ~faux); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
+    bilan["plantes_absentes_des_photos"] = int(faux.sum())
     aire = aires_degagees(V, buis); oter = aire & (buis | (V["base"] < 2.5)); V = garder(V, ~oter); aire = aire[~oter]; buis = buis[~oter]; n = len(V["H"]); bilan["plantes_otees_des_aires"] = int(oter.sum())
     libre, compte = degager_les_objets(V, buis); V = garder(V, libre); aire = aire[libre]; buis = buis[libre]; n = len(V["H"]); bilan |= compte
     bout = morceaux(V, buis) | (aire & ~buis)                          # feuillage seul, sans tronc
@@ -229,7 +250,7 @@ def main():
                     "lacet_deg": f"{lac:.1f}", "tangage_deg": f"{tang[i]:.1f}", "bord_m": f"{b[i]:.2f}"}
         if buis[i]:
             arbustes.append(ligne(B_["maillage"][i], B_["echelle"][i], 0.0, *V["xy"][i], B_["haut_modele"][i], lacet[i]) | {"diametre_m": f"{2 * B_['rayon'][i]:.2f}"}); continue
-        T = None if bout[i] else pb.tronc(feuillage[i], V["H"][i], V["ess"][i], V["diam"][i], alea[i], ang[i]); diam = 0.0 if bout[i] else V["diam"][i] if np.isfinite(V["diam"][i]) else float(pb.diametre(V["ess"][i], V["H"][i]))
+        T = None if bout[i] else pb.tronc(feuillage[i], V["H"][i], V["ess"][i], V["diam"][i], alea[i], ang[i], V["forme"][i]); diam = 0.0 if bout[i] else V["diam"][i] if np.isfinite(V["diam"][i]) else float(pb.diametre(V["ess"][i], V["H"][i]))
         for e, (chemin, s, pied, recul) in enumerate(feuillage[i]):
             m = chemin.rsplit("/", 1)[1]; x, y = V["xy"][i] + ext[i] * recul * (e > 0 or pied < 0.1); lac = lacet[i] if ang[i] > 0 else (lacet[i] + 137.0 * e + 180) % 360 - 180
             q = ligne(chemin, s, pied, x, y, pied + F[m][1] * s, lac) | {"diametre_houppier_m": f"{2 * F[m][2].max() * s:.1f}", "essence": nom[i], "regle_essence": MARQUE, "detection": "étage de feuillage" if e else "photo" if V["photo"][i] else "laser", "tronc_diam_m": "0.00" if e else f"{diam:.2f}"}

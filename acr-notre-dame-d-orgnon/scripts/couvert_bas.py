@@ -68,6 +68,17 @@ def charger():
     d = np.load(FICHIER); return {c: (np.where(d[f"{c}_part"] == 255, np.nan, d[f"{c}_part"] / 100.0), d[f"{c}_haut_cm"] / 100.0) for c in "gd"}
 
 
+def _sans_vert(cote, s, t):
+    """Vrai là où les photos de septembre 2025 montrent le sol ou la roche sans rien de vert (vert_des_photos.py) : le laser date de 2021."""
+    import vert_des_photos
+    from scipy.ndimage import uniform_filter
+    L = vert_des_photos.lire()
+    if L is None:
+        return np.zeros(len(s), bool)
+    G, pk0 = L; A = G[cote]; vu = np.isfinite(A).astype(np.float32); n = uniform_filter(vu, (5, 3), mode="nearest"); v = np.where(n > 0.25, uniform_filter(np.nan_to_num(A), (5, 3), mode="nearest") / np.maximum(n, 1e-6), np.nan)
+    i, k = np.clip(np.round((s - pk0) / vert_des_photos.CASE).astype(int), 0, A.shape[0] - 1), (t / vert_des_photos.CASE).astype(int); return (k < A.shape[1]) & (v[i, np.minimum(k, A.shape[1] - 1)] < 0.12)
+
+
 def completer(V, lus, rng):
     """Buissons à ajouter aux plantes V de l'étape 10b (dict de tableaux : c, R, base, H…), d'après le couvert mesuré et les espèces lues
     sur les photos (`lus`, 10b.bords_lus()). Écrit les carreaux d'herbe haute (HERBE). Renvoie (V complété, bilan)."""
@@ -88,7 +99,7 @@ def completer(V, lus, rng):
                 w = bas[vois]; pris[q] = (np.hypot(*(V["c"][w] - P[q]).T) < 0.92 * V["R"][w]).any()
         bilan["deja_couverts_m2"] += float(pris.sum()) * PAS ** 2; aire = np.array([e[6] in ("aire", "chemin", "parapet", "mur") for e in L])[i0]; g_ = np.array([e[4] for e in L])[i0]
         plaque = gaussian_filter(rng.normal(size=M.shape), (3.0, 3.0)); plaque = plaque.argsort(axis=None).argsort().reshape(M.shape) / plaque.size                # herbe haute par plaques, selon la part lue
-        est_herbe = (plaque[ii, kk] < np.clip(1.25 * g_[ii], 0, 0.95)) & (haut[ii, kk] < 1.25); libre = ~pris & ~est_herbe & ~(aire[ii] & (kk * PAS < 3.0))
+        est_herbe = (plaque[ii, kk] < np.clip(1.25 * g_[ii], 0, 0.95)) & (haut[ii, kk] < 1.25); libre = ~pris & ~est_herbe & ~(aire[ii] & (kk * PAS < 3.0)); brun = _sans_vert(c, s[ii], t[kk]); bilan["rien_de_vert_m2"] = bilan.get("rien_de_vert_m2", 0.0) + float((libre & brun).sum()) * PAS ** 2; libre &= ~brun
         k = est_herbe & ~pris; herbe.append(np.column_stack([P[k], haut[ii, kk][k]])); bilan["herbe_haute_m2"] += float(k.sum()) * PAS ** 2
         large = PAS * distance_transform_edt(M)[ii, kk]; h = haut[ii, kk]; A = cKDTree(P); ordre = np.flatnonzero(libre); ordre = ordre[np.argsort(-(large[ordre] + 0.5 * h[ordre]) * (0.75 + 0.5 * rng.random(len(ordre))))]; couvert = ~libre
         for q in ordre:
@@ -103,7 +114,7 @@ def completer(V, lus, rng):
             noms = list(w); v = np.array([w[n] for n in noms]); g = noms[rng.choice(len(noms), p=v / v.sum())]; neuf.append((*(P[q] + rng.uniform(-0.18, 0.18, 2)), H, r, f"buisson_{g}" + ("_bas" if g == "caduc" else "")))
     m = len(neuf); bilan["buissons_ajoutes"] = m; bilan = {k: int(round(v)) for k, v in bilan.items()}; q = np.vstack(herbe) if herbe else np.zeros((0, 3)); np.savez_compressed(HERBE, xy=q[:, :2], h=q[:, 2].astype(np.float32))
     if m:
-        xy = np.array([a[:2] for a in neuf]); W = {"xy": xy, "c": xy.copy(), "H": np.array([a[2] for a in neuf]), "base": np.zeros(m), "R": np.array([a[3] for a in neuf]), "diam": np.full(m, np.nan), "etage": np.full(m, 3), "ess": np.array([a[4] for a in neuf], dtype=object), "photo": np.zeros(m, bool)}
+        xy = np.array([a[:2] for a in neuf]); W = {"xy": xy, "c": xy.copy(), "H": np.array([a[2] for a in neuf]), "base": np.zeros(m), "R": np.array([a[3] for a in neuf]), "diam": np.full(m, np.nan), "etage": np.full(m, 3), "ess": np.array([a[4] for a in neuf], dtype=object), "photo": np.zeros(m, bool), "forme": np.full(m, "", dtype=object)}
         V = {k: np.concatenate([V[k], W[k]]) for k in V}
     return V, bilan
 
