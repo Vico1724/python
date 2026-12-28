@@ -160,6 +160,20 @@ def ranger(L):
     return place, page
 
 
+def ordre(L, place):
+    """Liste des morceaux et de leur place dans les planches, telle que gardée à côté des images (roche_photo.json)."""
+    return [[c, int(i0), int(i1), int(k0), int(k1), *(int(v) for v in p)] for (c, i0, i1, k0, k1, _), p in zip(L, place)]
+
+
+def verifier_ordre(L, place):
+    """Les images de roche ne valent que pour le relief avec lequel elles ont été lues : sinon, chaque morceau en montrerait un autre."""
+    import json
+    f = TEX / "roche_photo.json"
+    if f.exists() and json.loads(f.read_text(encoding="utf-8"))["morceaux"] != ordre(L, place):
+        raise SystemExit("Les images de roche (roche_photo_*.webp) ne correspondent plus au relief (roche_lidar.npz) : relancer scripts/roche_photos.py "
+                         "(il faut les photos 360°), ou reprendre les deux ensemble depuis le dépôt.")
+
+
 def flou(A, s):
     """Flou gaussien ; au-delà de 8 pixels, calculé sur une image réduite (dix à cent fois plus vite, même résultat à 1 % près)."""
     import cv2
@@ -249,7 +263,7 @@ def poser(P, m16, ref, sol, qualite=88):
     from scipy.ndimage import gaussian_filter
     if not rl.FICHIER.exists():
         print("  parois du projet : aucune (roche_lidar.npz absent)"); return {}
-    R, pk0 = rl.charger(); BR = rl.rubans(); L = morceaux(R); place, pages = ranger(L); px = round(rl.PAS / RES); D, T, essais = f"{m16.UE}/Bridges/Meshes", f"{m16.UE}/Shared/Textures", ["complet"]
+    R, pk0 = rl.charger(); BR = rl.rubans(); L = morceaux(R); place, pages = ranger(L); verifier_ordre(L, place); px = round(rl.PAS / RES); D, T, essais = f"{m16.UE}/Bridges/Meshes", f"{m16.UE}/Shared/Textures", ["complet"]
     W, N = genres({c: R[c][0] for c in "gd"}, {c: R[c][1] for c in "gd"}); QM = {c: mailles(*R[c][:2]) for c in "gd"}; bilan = {"planches": pages, "parois": len(L), "maillages": 0, "triangles": 0, "surface_m2": 0}
     if "T_GC_ORM_R230M000" not in P.vus:
         P.texture("T_GC_ORM_R230M000", "commun", T, m16.image_unie((255, 230, 0)), essais)

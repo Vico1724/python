@@ -3,12 +3,17 @@
  "reparations": [
   {
    "pk": [
-    295.8,
-    299.3
+    295.95,
+    299.45
    ],
    "ecart_m": [
-    2.0,
-    2.5
+    1.35,
+    1.85
+   ],
+   "suivi_m": [
+    0.1,
+    -0.0,
+    -0.09
    ],
    "rapport": 1.04,
    "forme": "rectangle",
@@ -18,12 +23,12 @@
   },
   {
    "pk": [
-    461.2,
+    461.25,
     464.1
    ],
    "ecart_m": [
-    -0.7,
-    1.0
+    -0.94,
+    0.76
    ],
    "rapport": 1.02,
    "forme": "rectangle",
@@ -33,12 +38,12 @@
   },
   {
    "pk": [
-    562.8,
-    565.6
+    562.75,
+    565.65
    ],
    "ecart_m": [
-    1.1,
-    1.9
+    0.73,
+    1.53
    ],
    "rapport": 0.93,
    "forme": "rectangle",
@@ -48,12 +53,18 @@
   },
   {
    "pk": [
-    617.2,
-    622.7
+    617.35,
+    622.8
    ],
    "ecart_m": [
-    1.5,
-    2.8
+    0.05,
+    1.35
+   ],
+   "suivi_m": [
+    0.2,
+    0.04,
+    -0.07,
+    -0.16
    ],
    "rapport": 0.87,
    "forme": "rectangle",
@@ -63,12 +74,20 @@
   },
   {
    "pk": [
-    638.2,
-    648.7
+    638.05,
+    648.65
    ],
    "ecart_m": [
-    2.0,
-    3.0
+    0.87,
+    1.87
+   ],
+   "suivi_m": [
+    -0.15,
+    -0.11,
+    -0.07,
+    0.02,
+    0.13,
+    0.19
    ],
    "rapport": 1.19,
    "forme": "rectangle",
@@ -78,12 +97,20 @@
   },
   {
    "pk": [
-    689.0,
-    697.3
+    689.05,
+    697.35
    ],
    "ecart_m": [
-    1.0,
-    1.5
+    0.39,
+    0.89
+   ],
+   "suivi_m": [
+    0.16,
+    0.13,
+    0.06,
+    -0.02,
+    -0.12,
+    -0.22
    ],
    "rapport": 0.86,
    "forme": "rectangle",
@@ -93,12 +120,19 @@
   },
   {
    "pk": [
-    734.9,
-    742.8
+    734.7,
+    742.75
    ],
    "ecart_m": [
-    1.0,
-    1.8
+    0.59,
+    1.39
+   ],
+   "suivi_m": [
+    -0.07,
+    0.03,
+    0.04,
+    0.02,
+    -0.01
    ],
    "rapport": 0.88,
    "forme": "rectangle",
@@ -108,12 +142,12 @@
   },
   {
    "pk": [
-    1000.9,
-    1003.3
+    1002.2,
+    1004.6
    ],
    "ecart_m": [
-    -1.3,
-    -0.3
+    -0.65,
+    0.35
    ],
    "rapport": 0.82,
    "forme": "rectangle",
@@ -123,12 +157,18 @@
   },
   {
    "pk": [
-    1196.1,
-    1202.1
+    1197.45,
+    1203.45
    ],
    "ecart_m": [
-    1.05,
-    1.7
+    1.71,
+    2.36
+   ],
+   "suivi_m": [
+    0.08,
+    0.02,
+    -0.03,
+    -0.08
    ],
    "rapport": 0.63,
    "forme": "rectangle",
@@ -138,12 +178,17 @@
   },
   {
    "pk": [
-    1218.3,
-    1220.9
+    1219.65,
+    1222.3
    ],
    "ecart_m": [
-    1.5,
-    2.2
+    1.66,
+    2.36
+   ],
+   "suivi_m": [
+    0.08,
+    -0.0,
+    -0.08
    ],
    "rapport": 0.66,
    "forme": "rectangle",
@@ -153,12 +198,19 @@
   },
   {
    "pk": [
-    1220.9,
-    1228.8
+    1222.3,
+    1230.15
    ],
    "ecart_m": [
-    1.45,
-    2.2
+    1.43,
+    2.18
+   ],
+   "suivi_m": [
+    0.1,
+    0.01,
+    -0.02,
+    -0.03,
+    -0.05
    ],
    "rapport": 0.68,
    "forme": "rectangle",
@@ -168,12 +220,12 @@
   },
   {
    "pk": [
-    1255.0,
-    1263.0
+    1256.3,
+    1264.25
    ],
    "ecart_m": [
-    1.8,
-    2.2
+    1.63,
+    2.03
    ],
    "rapport": 0.91,
    "forme": "rectangle",
@@ -183,12 +235,22 @@
   },
   {
    "pk": [
-    1271.6,
-    1283.9
+    1272.85,
+    1285.2
    ],
    "ecart_m": [
-    -2.0,
-    -1.35
+    -2.13,
+    -1.48
+   ],
+   "suivi_m": [
+    -0.03,
+    -0.06,
+    -0.06,
+    -0.02,
+    0.02,
+    0.05,
+    0.06,
+    0.04
    ],
    "rapport": 0.6,
    "forme": "rectangle",
@@ -198,12 +260,12 @@
   },
   {
    "pk": [
-    1298.9,
-    1303.1
+    1300.25,
+    1304.5
    ],
    "ecart_m": [
-    -2.0,
-    -1.4
+    -2.19,
+    -1.59
    ],
    "rapport": 0.72,
    "forme": "rectangle",
@@ -213,12 +275,12 @@
   },
   {
    "pk": [
-    1304.4,
-    1306.0
+    1305.7,
+    1307.25
    ],
    "ecart_m": [
-    1.55,
-    2.35
+    1.45,
+    2.25
    ],
    "rapport": 0.56,
    "forme": "ovale",
@@ -228,12 +290,12 @@
   },
   {
    "pk": [
-    1338.3,
-    1341.5
+    1339.6,
+    1342.8
    ],
    "ecart_m": [
-    -1.65,
-    -1.35
+    -1.79,
+    -1.49
    ],
    "rapport": 0.78,
    "forme": "rectangle",
@@ -243,12 +305,12 @@
   },
   {
    "pk": [
-    1344.6,
-    1345.6
+    1345.95,
+    1346.95
    ],
    "ecart_m": [
-    -0.1,
-    0.8
+    -0.37,
+    0.53
    ],
    "rapport": 0.63,
    "forme": "ovale",
@@ -258,12 +320,12 @@
   },
   {
    "pk": [
-    1344.6,
-    1345.9
+    1346.05,
+    1347.35
    ],
    "ecart_m": [
-    2.15,
-    2.7
+    1.87,
+    2.42
    ],
    "rapport": 0.97,
    "forme": "rectangle",
@@ -273,12 +335,23 @@
   },
   {
    "pk": [
-    1345.9,
-    1361.8
+    1347.15,
+    1363.0
    ],
    "ecart_m": [
-    -1.9,
-    -1.1
+    -2.41,
+    -1.61
+   ],
+   "suivi_m": [
+    0.2,
+    0.08,
+    -0.01,
+    -0.04,
+    -0.02,
+    -0.01,
+    -0.02,
+    -0.06,
+    -0.12
    ],
    "rapport": 0.68,
    "forme": "rectangle",
@@ -288,12 +361,17 @@
   },
   {
    "pk": [
-    1345.9,
-    1348.6
+    1347.4,
+    1350.05
    ],
    "ecart_m": [
-    2.2,
-    2.8
+    1.8,
+    2.4
+   ],
+   "suivi_m": [
+    0.08,
+    -0.0,
+    -0.08
    ],
    "rapport": 0.64,
    "forme": "rectangle",
@@ -303,12 +381,21 @@
   },
   {
    "pk": [
-    1360.5,
-    1370.7
+    1361.75,
+    1371.85
    ],
    "ecart_m": [
-    2.55,
-    3.1
+    1.88,
+    2.43
+   ],
+   "suivi_m": [
+    0.08,
+    0.02,
+    -0.04,
+    -0.07,
+    -0.05,
+    0.01,
+    0.04
    ],
    "rapport": 1.0,
    "forme": "rectangle",
@@ -318,12 +405,12 @@
   },
   {
    "pk": [
-    1370.7,
-    1373.2
+    1371.85,
+    1374.5
    ],
    "ecart_m": [
-    2.1,
-    2.9
+    1.48,
+    2.28
    ],
    "rapport": 0.76,
    "forme": "rectangle",
@@ -333,12 +420,12 @@
   },
   {
    "pk": [
-    1388.3,
-    1390.2
+    1389.65,
+    1391.5
    ],
    "ecart_m": [
-    -2.0,
-    -1.1
+    -2.38,
+    -1.48
    ],
    "rapport": 0.78,
    "forme": "ovale",
@@ -348,12 +435,12 @@
   },
   {
    "pk": [
-    1410.3,
-    1416.5
+    1411.55,
+    1417.75
    ],
    "ecart_m": [
-    0.4,
-    1.1
+    0.21,
+    0.91
    ],
    "rapport": 1.01,
    "forme": "rectangle",
@@ -363,12 +450,24 @@
   },
   {
    "pk": [
-    1425.5,
-    1443.6
+    1426.7,
+    1444.9
    ],
    "ecart_m": [
-    -2.0,
-    -1.1
+    -2.28,
+    -1.38
+   ],
+   "suivi_m": [
+    0.18,
+    0.09,
+    -0.01,
+    -0.08,
+    -0.13,
+    -0.14,
+    -0.12,
+    -0.04,
+    0.07,
+    0.19
    ],
    "rapport": 0.71,
    "forme": "rectangle",
@@ -378,12 +477,12 @@
   },
   {
    "pk": [
-    1435.6,
-    1438.6
+    1436.8,
+    1439.8
    ],
    "ecart_m": [
-    1.0,
-    1.35
+    0.6,
+    0.95
    ],
    "rapport": 0.98,
    "forme": "rectangle",
@@ -393,12 +492,12 @@
   },
   {
    "pk": [
-    1459.6,
-    1461.6
+    1460.85,
+    1462.8
    ],
    "ecart_m": [
-    -2.0,
-    -1.45
+    -1.94,
+    -1.39
    ],
    "rapport": 0.59,
    "forme": "rectangle",
@@ -408,12 +507,12 @@
   },
   {
    "pk": [
-    1514.5,
-    1516.7
+    1515.7,
+    1517.9
    ],
    "ecart_m": [
-    -1.65,
-    -1.2
+    -1.96,
+    -1.51
    ],
    "rapport": 0.42,
    "forme": "rectangle",
@@ -423,12 +522,20 @@
   },
   {
    "pk": [
-    1585.5,
-    1593.7
+    1586.65,
+    1594.75
    ],
    "ecart_m": [
-    -1.85,
-    -0.65
+    -1.69,
+    -0.49
+   ],
+   "suivi_m": [
+    -0.16,
+    -0.07,
+    0.01,
+    0.07,
+    0.1,
+    0.06
    ],
    "rapport": 1.13,
    "forme": "rectangle",
@@ -438,12 +545,21 @@
   },
   {
    "pk": [
-    1647.1,
-    1659.2
+    1648.2,
+    1660.3
    ],
    "ecart_m": [
-    1.8,
-    2.5
+    1.33,
+    2.03
+   ],
+   "suivi_m": [
+    -0.07,
+    -0.02,
+    0.02,
+    0.02,
+    0.01,
+    0.02,
+    0.04
    ],
    "rapport": 0.97,
    "forme": "rectangle",
@@ -453,12 +569,12 @@
   },
   {
    "pk": [
-    1683.7,
-    1685.8
+    1684.9,
+    1686.9
    ],
    "ecart_m": [
-    -1.9,
-    -1.1
+    -1.78,
+    -0.98
    ],
    "rapport": 0.68,
    "forme": "rectangle",
@@ -468,12 +584,12 @@
   },
   {
    "pk": [
-    1702.0,
-    1704.0
+    1703.15,
+    1705.15
    ],
    "ecart_m": [
-    -1.6,
-    -1.0
+    -1.69,
+    -1.09
    ],
    "rapport": 0.71,
    "forme": "rectangle",
@@ -483,12 +599,12 @@
   },
   {
    "pk": [
-    1745.1,
-    1750.1
+    1746.3,
+    1751.3
    ],
    "ecart_m": [
-    1.5,
-    2.1
+    1.37,
+    1.97
    ],
    "rapport": 0.72,
    "forme": "rectangle",
@@ -498,12 +614,12 @@
   },
   {
    "pk": [
-    1754.1,
-    1761.1
+    1755.35,
+    1762.3
    ],
    "ecart_m": [
-    -1.95,
-    -1.25
+    -1.99,
+    -1.29
    ],
    "rapport": 0.69,
    "forme": "rectangle",
@@ -513,12 +629,19 @@
   },
   {
    "pk": [
-    1772.1,
-    1780.1
+    1773.4,
+    1781.3
    ],
    "ecart_m": [
-    -2.25,
-    -1.75
+    -2.03,
+    -1.53
+   ],
+   "suivi_m": [
+    -0.1,
+    -0.04,
+    0.01,
+    0.06,
+    0.07
    ],
    "rapport": 0.92,
    "forme": "rectangle",
@@ -528,12 +651,19 @@
   },
   {
    "pk": [
-    1787.1,
-    1795.1
+    1788.2,
+    1796.2
    ],
    "ecart_m": [
-    -2.0,
-    -1.25
+    -1.92,
+    -1.17
+   ],
+   "suivi_m": [
+    0.14,
+    0.08,
+    -0.0,
+    -0.08,
+    -0.14
    ],
    "rapport": 0.77,
    "forme": "rectangle",
@@ -543,12 +673,18 @@
   },
   {
    "pk": [
-    1795.7,
-    1800.1
+    1796.85,
+    1801.3
    ],
    "ecart_m": [
-    -1.85,
-    -1.3
+    -1.86,
+    -1.31
+   ],
+   "suivi_m": [
+    -0.05,
+    -0.04,
+    0.01,
+    0.08
    ],
    "rapport": 0.72,
    "forme": "rectangle",
@@ -558,8 +694,8 @@
   },
   {
    "pk": [
-    1816.1,
-    1825.1
+    1817.25,
+    1826.3
    ],
    "ecart_m": [
     -1.9,
@@ -573,12 +709,20 @@
   },
   {
    "pk": [
-    1829.1,
-    1838.1
+    1830.3,
+    1839.35
    ],
    "ecart_m": [
-    -2.5,
-    -1.5
+    -2.28,
+    -1.28
+   ],
+   "suivi_m": [
+    -0.05,
+    -0.04,
+    -0.04,
+    -0.02,
+    0.04,
+    0.11
    ],
    "rapport": 0.74,
    "forme": "rectangle",
@@ -588,12 +732,12 @@
   },
   {
    "pk": [
-    1832.7,
-    1835.9
+    1833.9,
+    1837.05
    ],
    "ecart_m": [
-    1.2,
-    1.8
+    1.4,
+    2.0
    ],
    "rapport": 0.71,
    "forme": "rectangle",
@@ -603,12 +747,21 @@
   },
   {
    "pk": [
-    1845.2,
-    1856.2
+    1846.45,
+    1857.4
    ],
    "ecart_m": [
-    1.3,
-    1.8
+    1.49,
+    1.99
+   ],
+   "suivi_m": [
+    0.13,
+    0.06,
+    0.02,
+    -0.01,
+    -0.03,
+    -0.06,
+    -0.1
    ],
    "rapport": 0.66,
    "forme": "rectangle",
@@ -618,12 +771,12 @@
   },
   {
    "pk": [
-    1878.9,
-    1883.3
+    1880.15,
+    1884.45
    ],
    "ecart_m": [
-    -2.05,
-    -1.45
+    -1.9,
+    -1.3
    ],
    "rapport": 0.73,
    "forme": "rectangle",
@@ -633,12 +786,16 @@
   },
   {
    "pk": [
-    1889.1,
-    1891.1
+    1890.35,
+    1892.35
    ],
    "ecart_m": [
-    1.5,
-    2.0
+    1.25,
+    1.75
+   ],
+   "suivi_m": [
+    0.06,
+    -0.06
    ],
    "rapport": 0.63,
    "forme": "rectangle",
@@ -648,12 +805,12 @@
   },
   {
    "pk": [
-    1938.7,
-    1942.9
+    1939.85,
+    1944.1
    ],
    "ecart_m": [
-    0.65,
-    1.1
+    1.59,
+    2.04
    ],
    "rapport": 0.71,
    "forme": "rectangle",
@@ -663,12 +820,12 @@
   },
   {
    "pk": [
-    1952.6,
-    1957.1
+    1953.8,
+    1958.3
    ],
    "ecart_m": [
-    0.65,
-    1.3
+    1.62,
+    2.27
    ],
    "rapport": 0.83,
    "forme": "rectangle",
@@ -678,12 +835,12 @@
   },
   {
    "pk": [
-    1958.9,
-    1961.7
+    1960.1,
+    1962.9
    ],
    "ecart_m": [
-    0.65,
-    1.3
+    1.57,
+    2.22
    ],
    "rapport": 0.67,
    "forme": "rectangle",
@@ -693,12 +850,12 @@
   },
   {
    "pk": [
-    1963.6,
-    1966.7
+    1964.75,
+    1967.85
    ],
    "ecart_m": [
-    0.6,
-    1.3
+    1.52,
+    2.22
    ],
    "rapport": 0.65,
    "forme": "rectangle",
@@ -708,12 +865,19 @@
   },
   {
    "pk": [
-    1971.9,
-    1978.9
+    1973.05,
+    1980.05
    ],
    "ecart_m": [
-    1.0,
-    1.55
+    1.99,
+    2.54
+   ],
+   "suivi_m": [
+    -0.05,
+    -0.03,
+    -0.01,
+    0.03,
+    0.06
    ],
    "rapport": 0.59,
    "forme": "rectangle",
@@ -723,12 +887,18 @@
   },
   {
    "pk": [
-    2822.7,
-    2828.2
+    2824.0,
+    2829.5
    ],
    "ecart_m": [
-    0.4,
-    1.3
+    -0.49,
+    0.41
+   ],
+   "suivi_m": [
+    -0.37,
+    -0.11,
+    0.14,
+    0.33
    ],
    "rapport": 1.01,
    "forme": "rectangle",
@@ -738,12 +908,12 @@
   },
   {
    "pk": [
-    2837.7,
-    2840.7
+    2839.1,
+    2842.05
    ],
    "ecart_m": [
-    1.5,
-    2.4
+    1.25,
+    2.15
    ],
    "rapport": 0.73,
    "forme": "rectangle",
@@ -753,12 +923,12 @@
   },
   {
    "pk": [
-    3094.1,
-    3096.8
+    3095.45,
+    3098.15
    ],
    "ecart_m": [
-    -1.2,
-    1.2
+    -2.12,
+    0.28
    ],
    "rapport": 0.85,
    "forme": "rectangle",
@@ -768,12 +938,17 @@
   },
   {
    "pk": [
-    3225.4,
-    3227.7
+    3226.5,
+    3228.85
    ],
    "ecart_m": [
-    0.6,
-    2.0
+    0.18,
+    1.58
+   ],
+   "suivi_m": [
+    -0.11,
+    0.0,
+    0.11
    ],
    "rapport": 1.39,
    "forme": "rectangle",
@@ -783,12 +958,17 @@
   },
   {
    "pk": [
-    3443.3,
-    3445.6
+    3444.65,
+    3446.85
    ],
    "ecart_m": [
-    1.9,
-    3.0
+    0.85,
+    1.95
+   ],
+   "suivi_m": [
+    0.07,
+    -0.01,
+    -0.06
    ],
    "rapport": 0.83,
    "forme": "rectangle",
@@ -798,12 +978,12 @@
   },
   {
    "pk": [
-    4043.2,
-    4046.7
+    4044.35,
+    4047.85
    ],
    "ecart_m": [
-    1.3,
-    2.0
+    1.41,
+    2.11
    ],
    "rapport": 1.14,
    "forme": "rectangle",
@@ -813,12 +993,12 @@
   },
   {
    "pk": [
-    4651.8,
-    4653.8
+    4652.55,
+    4654.45
    ],
    "ecart_m": [
-    -1.4,
-    0.1
+    -2.03,
+    -0.53
    ],
    "rapport": 0.43,
    "forme": "rectangle",
@@ -828,12 +1008,12 @@
   },
   {
    "pk": [
-    5282.1,
-    5283.8
+    5282.65,
+    5284.3
    ],
    "ecart_m": [
-    -1.5,
-    0.0
+    -2.21,
+    -0.71
    ],
    "rapport": 1.17,
    "forme": "rectangle",
@@ -845,12 +1025,12 @@
  "peintures": [
   {
    "pk": [
-    2.2,
-    2.4
+    2.3,
+    2.55
    ],
    "ecart_m": [
-    1.75,
-    2.25
+    1.82,
+    2.32
    ],
    "texte": "",
    "sens": "endroit",
@@ -863,8 +1043,8 @@
     33.1
    ],
    "ecart_m": [
-    1.75,
-    2.1
+    1.24,
+    1.59
    ],
    "texte": "P.17B",
    "sens": "envers",
@@ -873,12 +1053,12 @@
   },
   {
    "pk": [
-    336.6,
-    338.0
+    336.7,
+    338.1
    ],
    "ecart_m": [
-    1.6,
-    2.0
+    1.48,
+    1.88
    ],
    "texte": "P17C",
    "sens": "envers",
@@ -887,12 +1067,12 @@
   },
   {
    "pk": [
-    353.7,
-    355.3
+    353.75,
+    355.35
    ],
    "ecart_m": [
-    -1.5,
-    -1.1
+    -1.97,
+    -1.57
    ],
    "texte": "P17C",
    "sens": "endroit",
@@ -902,11 +1082,11 @@
   {
    "pk": [
     495.1,
-    495.4
+    495.45
    ],
    "ecart_m": [
-    -1.8,
-    -1.25
+    -1.72,
+    -1.17
    ],
    "texte": "",
    "sens": "endroit",
@@ -915,12 +1095,12 @@
   },
   {
    "pk": [
-    810.1,
-    811.4
+    809.95,
+    811.2
    ],
    "ecart_m": [
-    -0.95,
-    -0.55
+    -1.62,
+    -1.22
    ],
    "texte": "P17D",
    "sens": "endroit",
@@ -929,12 +1109,12 @@
   },
   {
    "pk": [
-    1006.6,
-    1006.9
+    1007.95,
+    1008.3
    ],
    "ecart_m": [
-    1.25,
-    1.7
+    1.71,
+    2.16
    ],
    "texte": "",
    "sens": "endroit",
@@ -943,12 +1123,12 @@
   },
   {
    "pk": [
-    1388.9,
-    1389.3
+    1390.2,
+    1390.6
    ],
    "ecart_m": [
-    -1.75,
-    -1.3
+    -2.13,
+    -1.68
    ],
    "texte": "1",
    "sens": "endroit",
@@ -957,12 +1137,12 @@
   },
   {
    "pk": [
-    1891.1,
-    1891.4
+    1892.25,
+    1892.55
    ],
    "ecart_m": [
-    -1.55,
-    -1.0
+    -1.87,
+    -1.32
    ],
    "texte": "",
    "sens": "endroit",
@@ -971,12 +1151,12 @@
   },
   {
    "pk": [
-    2980.6,
-    2982.2
+    2982.0,
+    2983.55
    ],
    "ecart_m": [
-    -2.4,
-    -2.0
+    -2.19,
+    -1.79
    ],
    "texte": "P18A",
    "sens": "envers",
@@ -985,12 +1165,12 @@
   },
   {
    "pk": [
-    3180.7,
-    3182.0
+    3182.1,
+    3183.4
    ],
    "ecart_m": [
-    -1.7,
-    -1.3
+    -2.19,
+    -1.79
    ],
    "texte": "P17B",
    "sens": "endroit",
@@ -999,12 +1179,12 @@
   },
   {
    "pk": [
-    3187.5,
-    3187.8
+    3188.9,
+    3189.15
    ],
    "ecart_m": [
-    -1.5,
-    -1.0
+    -1.92,
+    -1.42
    ],
    "texte": "",
    "sens": "endroit",
@@ -1013,12 +1193,12 @@
   },
   {
    "pk": [
-    4403.4,
-    4403.7
+    4404.45,
+    4404.75
    ],
    "ecart_m": [
-    0.25,
-    0.55
+    1.2,
+    1.5
    ],
    "texte": "",
    "sens": "endroit",
@@ -1027,12 +1207,12 @@
   },
   {
    "pk": [
-    4413.7,
-    4414.0
+    4414.85,
+    4415.15
    ],
    "ecart_m": [
-    0.0,
-    0.3
+    1.1,
+    1.4
    ],
    "texte": "",
    "sens": "endroit",
@@ -1041,12 +1221,12 @@
   },
   {
    "pk": [
-    4669.7,
-    4670.3
+    4670.45,
+    4671.05
    ],
    "ecart_m": [
-    -0.22,
-    -0.12
+    -1.12,
+    -1.02
    ],
    "texte": "",
    "sens": "endroit",
@@ -1055,12 +1235,12 @@
   },
   {
    "pk": [
-    5911.8,
-    5912.1
+    5912.4,
+    5912.7
    ],
    "ecart_m": [
-    -1.35,
-    -1.05
+    -1.9,
+    -1.6
    ],
    "texte": "",
    "sens": "endroit",
@@ -1071,24 +1251,24 @@
  "grilles": [
   {
    "pk": [
-    3118.4,
-    3119.1
+    3119.85,
+    3120.5
    ],
    "ecart_m": [
-    -2.0,
-    -1.3
+    -1.26,
+    -0.56
    ],
    "biais_deg": 14.0,
    "teinte": "sombre"
   },
   {
    "pk": [
-    4657.9,
-    4658.6
+    4658.65,
+    4659.4
    ],
    "ecart_m": [
-    -1.8,
-    -1.1
+    -2.69,
+    -1.99
    ],
    "biais_deg": 0.0,
    "teinte": "claire"
@@ -1098,12 +1278,23 @@
   {
    "genre": "aiguilles",
    "pk": [
-    125.1,
-    139.9
+    125.05,
+    139.95
    ],
    "ecart_m": [
-    -2.0,
-    -1.5
+    -1.98,
+    -1.48
+   ],
+   "suivi_m": [
+    0.14,
+    0.04,
+    -0.05,
+    -0.08,
+    -0.06,
+    -0.01,
+    0.02,
+    0.02,
+    -0.01
    ],
    "confiance": "moyenne",
    "releve": "liseré d'aiguilles et de terre le long du bord gauche, au pied du muret"
@@ -1111,12 +1302,22 @@
   {
    "genre": "aiguilles",
    "pk": [
-    125.1,
+    125.15,
     139.0
    ],
    "ecart_m": [
-    1.4,
-    2.1
+    1.42,
+    2.12
+   ],
+   "suivi_m": [
+    0.14,
+    0.03,
+    -0.06,
+    -0.09,
+    -0.05,
+    0.01,
+    0.02,
+    0.0
    ],
    "confiance": "elevee",
    "releve": "bande d'aiguilles rousses sur l'enrobé, bord droit, contre le parapet"
@@ -1124,12 +1325,17 @@
   {
    "genre": "tache",
    "pk": [
-    389.1,
-    392.4
+    389.3,
+    392.45
    ],
    "ecart_m": [
-    1.5,
-    2.2
+    1.2,
+    1.9
+   ],
+   "suivi_m": [
+    0.1,
+    -0.03,
+    -0.07
    ],
    "confiance": "faible",
    "releve": "plaque blanchâtre irrégulière près du bord droit (peut-être un reflet de soleil)"
@@ -1137,12 +1343,23 @@
   {
    "genre": "traces_pneus",
    "pk": [
-    499.1,
-    516.7
+    499.15,
+    516.65
    ],
    "ecart_m": [
-    -1.1,
-    0.0
+    -1.15,
+    -0.05
+   ],
+   "suivi_m": [
+    0.3,
+    0.44,
+    0.51,
+    0.41,
+    0.18,
+    -0.09,
+    -0.37,
+    -0.63,
+    -0.75
    ],
    "confiance": "faible",
    "releve": "traînées sombres le long de la route, côté gauche"
@@ -1150,12 +1367,12 @@
   {
    "genre": "tache",
    "pk": [
-    581.6,
-    582.1
+    581.65,
+    582.15
    ],
    "ecart_m": [
-    0.6,
-    1.6
+    0.5,
+    1.5
    ],
    "confiance": "faible",
    "releve": "petite tache brun orangé allongée"
@@ -1163,12 +1380,17 @@
   {
    "genre": "traces_pneus",
    "pk": [
-    654.2,
-    657.2
+    654.25,
+    657.3
    ],
    "ecart_m": [
-    -0.8,
-    -0.35
+    -1.39,
+    -0.94
+   ],
+   "suivi_m": [
+    -0.2,
+    -0.01,
+    0.21
    ],
    "confiance": "moyenne",
    "releve": "deux traits sombres parallèles, légèrement en biais"
@@ -1176,12 +1398,20 @@
   {
    "genre": "bord_effrite",
    "pk": [
-    724.7,
-    732.5
+    724.5,
+    732.65
    ],
    "ecart_m": [
-    -1.6,
-    -0.2
+    -2.39,
+    -0.99
+   ],
+   "suivi_m": [
+    0.26,
+    0.06,
+    -0.1,
+    -0.18,
+    -0.11,
+    0.07
    ],
    "confiance": "elevee",
    "releve": "bord gauche cassé en dents, enrobé manquant jusque près de l'axe"
@@ -1189,12 +1419,20 @@
   {
    "genre": "gravillons",
    "pk": [
-    725.1,
-    732.5
+    724.95,
+    732.65
    ],
    "ecart_m": [
-    -1.6,
-    -0.4
+    -2.41,
+    -1.21
+   ],
+   "suivi_m": [
+    0.23,
+    0.04,
+    -0.11,
+    -0.16,
+    -0.09,
+    0.09
    ],
    "confiance": "elevee",
    "releve": "cailloux et terre claire dans la partie manquante, à gauche"
@@ -1202,12 +1440,21 @@
   {
    "genre": "joint_long",
    "pk": [
-    733.4,
-    745.3
+    733.6,
+    745.2
    ],
    "ecart_m": [
-    -1.4,
-    -1.0
+    -1.85,
+    -1.45
+   ],
+   "suivi_m": [
+    -0.16,
+    0.01,
+    0.08,
+    0.07,
+    0.05,
+    0.01,
+    -0.05
    ],
    "confiance": "moyenne",
    "releve": "bord droit d'une bande d'enrobé le long du côté gauche"
@@ -1215,12 +1462,17 @@
   {
    "genre": "gravillons",
    "pk": [
-    821.4,
-    825.3
+    822.65,
+    827.6
    ],
    "ecart_m": [
-    -2.5,
-    -1.8
+    -3.63,
+    -2.93
+   ],
+   "suivi_m": [
+    -0.45,
+    -0.0,
+    0.45
    ],
    "confiance": "moyenne",
    "releve": "cailloux débordant sur l'enrobé, côté gauche de l'élargissement"
@@ -1228,12 +1480,20 @@
   {
    "genre": "terre",
    "pk": [
-    915.8,
-    925.8
+    917.0,
+    927.1
    ],
    "ecart_m": [
-    1.1,
-    1.8
+    1.39,
+    2.09
+   ],
+   "suivi_m": [
+    -0.15,
+    -0.09,
+    -0.02,
+    0.05,
+    0.11,
+    0.1
    ],
    "confiance": "moyenne",
    "releve": "terre claire rosée sur le bord droit"
@@ -1241,12 +1501,18 @@
   {
    "genre": "traces_pneus",
    "pk": [
-    935.8,
-    941.8
+    937.0,
+    943.0
    ],
    "ecart_m": [
-    0.2,
-    0.9
+    0.23,
+    0.93
+   ],
+   "suivi_m": [
+    -0.12,
+    -0.06,
+    0.03,
+    0.15
    ],
    "confiance": "faible",
    "releve": "fines rayures parallèles le long de la route"
@@ -1254,12 +1520,21 @@
   {
    "genre": "terre",
    "pk": [
-    945.8,
-    957.7
+    947.05,
+    959.0
    ],
    "ecart_m": [
-    0.9,
-    1.6
+    1.35,
+    2.05
+   ],
+   "suivi_m": [
+    -0.08,
+    -0.03,
+    -0.01,
+    0.01,
+    0.03,
+    0.04,
+    0.03
    ],
    "confiance": "moyenne",
    "releve": "bande de terre et de gravillons fins, bord droit"
@@ -1267,12 +1542,12 @@
   {
    "genre": "tache",
    "pk": [
-    1054.5,
-    1055.7
+    1055.75,
+    1056.95
    ],
    "ecart_m": [
-    -1.05,
-    -0.6
+    -0.5,
+    -0.05
    ],
    "confiance": "moyenne",
    "releve": "tache sombre"
@@ -1280,12 +1555,12 @@
   {
    "genre": "tache",
    "pk": [
-    1064.5,
-    1065.1
+    1065.8,
+    1066.4
    ],
    "ecart_m": [
-    -0.65,
-    -0.05
+    -0.37,
+    0.23
    ],
    "confiance": "elevee",
    "releve": "tache ronde sombre"
@@ -1293,12 +1568,28 @@
   {
    "genre": "joint_long",
    "pk": [
-    1095.5,
-    1120.7
+    1096.8,
+    1122.0
    ],
    "ecart_m": [
-    -0.65,
-    -0.45
+    -0.95,
+    -0.75
+   ],
+   "suivi_m": [
+    0.21,
+    0.23,
+    0.19,
+    0.09,
+    -0.0,
+    -0.07,
+    -0.1,
+    -0.12,
+    -0.14,
+    -0.14,
+    -0.13,
+    -0.08,
+    -0.01,
+    0.06
    ],
    "confiance": "faible",
    "releve": "trait sombre fin et droit le long de la route"
@@ -1306,12 +1597,12 @@
   {
    "genre": "gravillons",
    "pk": [
-    1153.7,
-    1157.2
+    1154.95,
+    1158.45
    ],
    "ecart_m": [
-    1.6,
-    2.4
+    1.28,
+    2.08
    ],
    "confiance": "faible",
    "releve": "plaque de gravillons clairs au bord droit"
@@ -1319,12 +1610,23 @@
   {
    "genre": "gravillons",
    "pk": [
-    1180.8,
-    1196.1
+    1182.25,
+    1197.3
    ],
    "ecart_m": [
-    -3.3,
-    -2.6
+    -2.51,
+    -1.81
+   ],
+   "suivi_m": [
+    -0.2,
+    -0.08,
+    0.01,
+    0.05,
+    0.08,
+    0.09,
+    0.07,
+    0.02,
+    -0.04
    ],
    "confiance": "moyenne",
    "releve": "gravillons clairs sur le bord gauche élargi"
@@ -1332,12 +1634,12 @@
   {
    "genre": "tache",
    "pk": [
-    1254.3,
-    1257.0
+    1255.6,
+    1258.3
    ],
    "ecart_m": [
-    -1.8,
-    2.1
+    -1.96,
+    1.94
    ],
    "confiance": "moyenne",
    "releve": "marques brunes en stries, en travers de la route (traces boueuses)"
@@ -1345,12 +1647,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    1542.0,
-    1544.9
+    1542.95,
+    1545.9
    ],
    "ecart_m": [
-    1.3,
-    1.9
+    1.35,
+    1.95
+   ],
+   "suivi_m": [
+    -0.21,
+    0.0,
+    0.21
    ],
    "confiance": "faible",
    "releve": "trait sombre le long du bord droit"
@@ -1358,12 +1665,26 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    1546.9,
-    1569.1
+    1548.05,
+    1570.3
    ],
    "ecart_m": [
-    0.4,
-    1.1
+    0.93,
+    1.63
+   ],
+   "suivi_m": [
+    -0.04,
+    0.13,
+    0.25,
+    0.33,
+    0.35,
+    0.29,
+    0.15,
+    -0.02,
+    -0.18,
+    -0.32,
+    -0.43,
+    -0.52
    ],
    "confiance": "elevee",
    "releve": "longue fissure sombre, ondulée, continue"
@@ -1371,12 +1692,18 @@
   {
    "genre": "faiencage",
    "pk": [
-    1555.1,
-    1560.1
+    1556.25,
+    1561.4
    ],
    "ecart_m": [
-    0.9,
-    1.7
+    1.66,
+    2.46
+   ],
+   "suivi_m": [
+    0.12,
+    0.08,
+    -0.03,
+    -0.16
    ],
    "confiance": "faible",
    "releve": "surface cassée et rugueuse sous la fissure"
@@ -1384,12 +1711,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    1560.3,
-    1560.9
+    1561.35,
+    1561.95
    ],
    "ecart_m": [
-    -2.4,
-    -1.6
+    -1.83,
+    -1.03
    ],
    "confiance": "faible",
    "releve": "courte fissure en biais"
@@ -1397,12 +1724,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    1640.5,
-    1643.7
+    1641.65,
+    1644.85
    ],
    "ecart_m": [
-    -0.5,
-    -0.3
+    -0.98,
+    -0.78
+   ],
+   "suivi_m": [
+    0.07,
+    -0.0,
+    -0.06
    ],
    "confiance": "moyenne",
    "releve": "fissure fine et droite"
@@ -1410,12 +1742,20 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    1645.0,
-    1655.1
+    1646.2,
+    1656.35
    ],
    "ecart_m": [
-    -0.75,
-    -0.5
+    -1.24,
+    -0.99
+   ],
+   "suivi_m": [
+    -0.07,
+    -0.05,
+    0.0,
+    0.04,
+    0.04,
+    0.03
    ],
    "confiance": "moyenne",
    "releve": "fissure fine le long de la route"
@@ -1423,12 +1763,17 @@
   {
    "genre": "terre",
    "pk": [
-    1901.7,
-    1904.5
+    1902.9,
+    1905.75
    ],
    "ecart_m": [
-    0.9,
-    2.0
+    1.18,
+    2.28
+   ],
+   "suivi_m": [
+    0.05,
+    0.02,
+    -0.07
    ],
    "confiance": "moyenne",
    "releve": "terre rosée apportée par un accès à droite"
@@ -1436,12 +1781,18 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    1922.8,
-    1927.2
+    1924.0,
+    1928.45
    ],
    "ecart_m": [
-    -1.9,
-    -1.55
+    -1.17,
+    -0.82
+   ],
+   "suivi_m": [
+    -0.18,
+    -0.04,
+    0.07,
+    0.15
    ],
    "confiance": "faible",
    "releve": "fissure fine irrégulière côté gauche"
@@ -1449,12 +1800,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    1947.9,
-    1952.8
+    1949.15,
+    1954.0
    ],
    "ecart_m": [
-    0.6,
-    0.85
+    1.51,
+    1.76
    ],
    "confiance": "faible",
    "releve": "fissure fine côté droit"
@@ -1462,12 +1813,21 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    1981.9,
-    1993.8
+    1983.1,
+    1995.2
    ],
    "ecart_m": [
-    -2.1,
-    -1.85
+    -0.96,
+    -0.71
+   ],
+   "suivi_m": [
+    -0.07,
+    -0.07,
+    -0.08,
+    -0.07,
+    -0.02,
+    0.09,
+    0.23
    ],
    "confiance": "moyenne",
    "releve": "trait sombre droit le long du côté gauche"
@@ -1475,12 +1835,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    1995.0,
-    1997.5
+    1996.35,
+    1998.8
    ],
    "ecart_m": [
-    -2.0,
-    -1.7
+    -0.54,
+    -0.24
    ],
    "confiance": "faible",
    "releve": "trait sombre très fin près du bord gauche"
@@ -1488,12 +1848,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    2030.9,
-    2031.3
+    2032.3,
+    2032.7
    ],
    "ecart_m": [
-    -1.8,
-    1.8
+    -1.76,
+    1.84
    ],
    "confiance": "faible",
    "releve": "fin trait sombre en travers, droit ; possible couture de photo"
@@ -1501,12 +1861,21 @@
   {
    "genre": "gravillons",
    "pk": [
-    2305.1,
-    2316.6
+    2306.4,
+    2317.65
    ],
    "ecart_m": [
-    2.3,
-    3.4
+    0.8,
+    1.9
+   ],
+   "suivi_m": [
+    -0.34,
+    -0.35,
+    -0.29,
+    -0.13,
+    0.11,
+    0.38,
+    0.62
    ],
    "confiance": "faible",
    "releve": "surface plus grenue et mouchetée sur la surlargeur droite, gravier probable"
@@ -1514,12 +1883,20 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    2302.5,
-    2310.6
+    2303.8,
+    2311.85
    ],
    "ecart_m": [
-    0.3,
-    0.6
+    -1.49,
+    -1.19
+   ],
+   "suivi_m": [
+    0.0,
+    -0.05,
+    -0.07,
+    -0.06,
+    0.01,
+    0.17
    ],
    "confiance": "faible",
    "releve": "trait sombre fin et discontinu le long de la route"
@@ -1527,12 +1904,24 @@
   {
    "genre": "traces_pneus",
    "pk": [
-    2320.7,
-    2337.7
+    2322.05,
+    2339.0
    ],
    "ecart_m": [
-    -1.0,
-    -0.4
+    -1.02,
+    -0.42
+   ],
+   "suivi_m": [
+    -0.39,
+    -0.22,
+    -0.12,
+    -0.06,
+    -0.01,
+    0.03,
+    0.08,
+    0.15,
+    0.23,
+    0.33
    ],
    "confiance": "faible",
    "releve": "lignes pâles parallèles le long de la route"
@@ -1540,12 +1929,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    2424.0,
-    2431.0
+    2425.25,
+    2432.3
    ],
    "ecart_m": [
-    -0.4,
-    -0.2
+    -0.77,
+    -0.57
+   ],
+   "suivi_m": [
+    0.13,
+    0.01,
+    -0.04,
+    -0.05,
+    -0.05
    ],
    "confiance": "faible",
    "releve": "trait fin près de l'axe"
@@ -1553,12 +1949,27 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    2442.9,
-    2466.7
+    2444.25,
+    2468.1
    ],
    "ecart_m": [
-    -0.2,
-    0.4
+    -1.28,
+    -0.68
+   ],
+   "suivi_m": [
+    0.46,
+    0.36,
+    0.25,
+    0.16,
+    0.07,
+    -0.01,
+    -0.08,
+    -0.14,
+    -0.18,
+    -0.21,
+    -0.21,
+    -0.22,
+    -0.25
    ],
    "confiance": "moyenne",
    "releve": "fissure fine, légèrement ondulée, près de l'axe"
@@ -1566,12 +1977,17 @@
   {
    "genre": "tache",
    "pk": [
-    2446.4,
-    2448.9
+    2447.75,
+    2450.25
    ],
    "ecart_m": [
-    0.7,
-    1.6
+    -0.17,
+    0.73
+   ],
+   "suivi_m": [
+    0.06,
+    -0.0,
+    -0.06
    ],
    "confiance": "faible",
    "releve": "zone sombre irrégulière à droite de l'axe (usure ou réparation ponctuelle)"
@@ -1579,12 +1995,26 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    2467.7,
-    2489.8
+    2469.1,
+    2491.15
    ],
    "ecart_m": [
-    0.3,
-    0.8
+    -0.92,
+    -0.42
+   ],
+   "suivi_m": [
+    -0.13,
+    -0.14,
+    -0.13,
+    -0.11,
+    -0.11,
+    -0.11,
+    -0.09,
+    -0.04,
+    0.06,
+    0.17,
+    0.28,
+    0.36
    ],
    "confiance": "elevee",
    "releve": "longue fissure fine et continue à droite de l'axe"
@@ -1592,12 +2022,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    2492.8,
-    2500.8
+    2494.2,
+    2502.25
    ],
    "ecart_m": [
-    -0.5,
-    -0.3
+    -1.18,
+    -0.98
+   ],
+   "suivi_m": [
+    -0.09,
+    -0.05,
+    -0.02,
+    0.04,
+    0.12
    ],
    "confiance": "faible",
    "releve": "trait sombre fin le long de la route"
@@ -1605,12 +2042,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    2497.8,
-    2505.8
+    2499.2,
+    2507.25
    ],
    "ecart_m": [
-    0.4,
-    0.7
+    -0.09,
+    0.21
+   ],
+   "suivi_m": [
+    -0.19,
+    -0.12,
+    -0.02,
+    0.11,
+    0.21
    ],
    "confiance": "moyenne",
    "releve": "trait sombre fin à droite de l'axe"
@@ -1618,12 +2062,12 @@
   {
    "genre": "tache",
    "pk": [
-    2504.1,
-    2504.7
+    2505.5,
+    2506.1
    ],
    "ecart_m": [
-    0.4,
-    0.8
+    0.05,
+    0.45
    ],
    "confiance": "faible",
    "releve": "petite tache sombre"
@@ -1631,12 +2075,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    2609.2,
-    2616.1
+    2610.6,
+    2617.5
    ],
    "ecart_m": [
-    0.4,
-    0.8
+    0.23,
+    0.63
    ],
    "confiance": "moyenne",
    "releve": "trait sombre fin, légèrement oblique, à droite de l'axe"
@@ -1644,12 +2088,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    2816.9,
-    2825.2
+    2818.35,
+    2826.55
    ],
    "ecart_m": [
+    -1.17,
+    -0.77
+   ],
+   "suivi_m": [
+    -0.15,
+    -0.21,
+    -0.12,
     0.1,
-    0.5
+    0.38
    ],
    "confiance": "moyenne",
    "releve": "fissure fine ondulée près de l'axe"
@@ -1657,12 +2108,20 @@
   {
    "genre": "joint_long",
    "pk": [
-    2838.7,
-    2848.2
+    2840.1,
+    2849.55
    ],
    "ecart_m": [
-    0.3,
-    0.8
+    0.16,
+    0.66
+   ],
+   "suivi_m": [
+    -0.12,
+    -0.11,
+    -0.07,
+    0.01,
+    0.1,
+    0.19
    ],
    "confiance": "faible",
    "releve": "bande étroite et lisse le long de la route, avec bords droits"
@@ -1670,12 +2129,12 @@
   {
    "genre": "tache",
    "pk": [
-    2847.8,
-    2848.4
+    2849.15,
+    2849.75
    ],
    "ecart_m": [
-    0.3,
-    0.8
+    0.35,
+    0.85
    ],
    "confiance": "faible",
    "releve": "petite zone sombre irrégulière (trou ou tache)"
@@ -1683,12 +2142,22 @@
   {
    "genre": "gravillons",
    "pk": [
-    2994.3,
-    3008.2
+    2995.65,
+    3009.6
    ],
    "ecart_m": [
-    1.8,
-    2.6
+    1.83,
+    2.63
+   ],
+   "suivi_m": [
+    -0.2,
+    -0.16,
+    -0.13,
+    -0.08,
+    -0.0,
+    0.09,
+    0.19,
+    0.29
    ],
    "confiance": "moyenne",
    "releve": "gravier clair le long du bord droit, débordant à l'intérieur du pointillé"
@@ -1696,12 +2165,23 @@
   {
    "genre": "traces_pneus",
    "pk": [
-    3000.3,
-    3015.1
+    3001.65,
+    3016.55
    ],
    "ecart_m": [
-    0.1,
-    0.6
+    0.33,
+    0.83
+   ],
+   "suivi_m": [
+    -0.27,
+    -0.2,
+    -0.12,
+    -0.03,
+    0.06,
+    0.13,
+    0.16,
+    0.16,
+    0.13
    ],
    "confiance": "faible",
    "releve": "bande sombre le long de la route"
@@ -1709,12 +2189,12 @@
   {
    "genre": "tache",
    "pk": [
-    3076.1,
-    3076.5
+    3077.45,
+    3077.85
    ],
    "ecart_m": [
-    0.8,
-    1.1
+    0.88,
+    1.18
    ],
    "confiance": "faible",
    "releve": "petite marque sombre"
@@ -1722,12 +2202,20 @@
   {
    "genre": "gravillons",
    "pk": [
-    3079.8,
-    3088.4
+    3081.2,
+    3089.7
    ],
    "ecart_m": [
-    -2.6,
-    -1.6
+    -2.8,
+    -1.8
+   ],
+   "suivi_m": [
+    0.32,
+    0.26,
+    0.13,
+    -0.05,
+    -0.24,
+    -0.42
    ],
    "confiance": "moyenne",
    "releve": "gravier clair d'un dégagement à gauche, qui empiète sur le bord"
@@ -1735,12 +2223,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    3098.0,
-    3099.3
+    3099.35,
+    3100.65
    ],
    "ecart_m": [
-    -1.4,
-    2.0
+    -2.22,
+    1.18
    ],
    "confiance": "faible",
    "releve": "deux traits sombres en biais (possible ombre portée)"
@@ -1748,12 +2236,18 @@
   {
    "genre": "terre",
    "pk": [
-    3102.3,
-    3107.3
+    3103.6,
+    3108.75
    ],
    "ecart_m": [
-    -2.0,
-    -0.5
+    -2.85,
+    -1.35
+   ],
+   "suivi_m": [
+    0.09,
+    0.01,
+    -0.06,
+    -0.04
    ],
    "confiance": "faible",
    "releve": "poussière et terre claire venant du dégagement gauche"
@@ -1761,12 +2255,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3126.2,
-    3128.2
+    3127.55,
+    3129.55
    ],
    "ecart_m": [
-    -0.9,
-    1.0
+    -0.46,
+    1.44
    ],
    "confiance": "faible",
    "releve": "traits sombres ramifiés au milieu de la chaussée"
@@ -1774,12 +2268,19 @@
   {
    "genre": "tache",
    "pk": [
-    3138.0,
-    3145.6
+    3139.5,
+    3146.9
    ],
    "ecart_m": [
-    -1.4,
-    -0.4
+    -0.64,
+    0.36
+   ],
+   "suivi_m": [
+    -0.56,
+    -0.13,
+    0.21,
+    0.3,
+    0.17
    ],
    "confiance": "faible",
    "releve": "traînées sombres allongées dans la moitié gauche"
@@ -1787,12 +2288,12 @@
   {
    "genre": "raccord",
    "pk": [
-    3149.6,
-    3149.9
+    3150.95,
+    3151.3
    ],
    "ecart_m": [
-    -1.6,
-    1.2
+    -1.29,
+    1.51
    ],
    "confiance": "moyenne",
    "releve": "joint droit en travers de la route (près d'un ouvrage)"
@@ -1800,12 +2301,27 @@
   {
    "genre": "gravillons",
    "pk": [
-    3186.9,
-    3210.6
+    3188.3,
+    3211.85
    ],
    "ecart_m": [
-    -2.2,
-    -1.4
+    -3.1,
+    -2.3
+   ],
+   "suivi_m": [
+    0.47,
+    0.48,
+    0.4,
+    0.25,
+    0.06,
+    -0.15,
+    -0.33,
+    -0.41,
+    -0.38,
+    -0.26,
+    -0.13,
+    -0.03,
+    0.03
    ],
    "confiance": "moyenne",
    "releve": "gravier clair de l'accotement gauche à l'intérieur du pointillé"
@@ -1813,12 +2329,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3214.7,
-    3218.8
+    3215.9,
+    3220.0
    ],
    "ecart_m": [
-    0.8,
-    1.1
+    0.13,
+    0.43
    ],
    "confiance": "faible",
    "releve": "fissure fine à droite de l'axe"
@@ -1826,12 +2342,20 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3227.7,
-    3235.9
+    3228.9,
+    3237.15
    ],
    "ecart_m": [
-    0.0,
-    0.8
+    -0.03,
+    0.77
+   ],
+   "suivi_m": [
+    -0.27,
+    -0.13,
+    -0.02,
+    0.08,
+    0.15,
+    0.19
    ],
    "confiance": "moyenne",
    "releve": "fissure fine légèrement oblique"
@@ -1839,12 +2363,20 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3238.5,
-    3248.0
+    3239.7,
+    3249.15
    ],
    "ecart_m": [
-    0.4,
-    0.7
+    0.61,
+    0.91
+   ],
+   "suivi_m": [
+    -0.06,
+    -0.07,
+    -0.05,
+    -0.0,
+    0.06,
+    0.12
    ],
    "confiance": "moyenne",
    "releve": "fissure fine le long de la route, à droite de l'axe"
@@ -1852,12 +2384,26 @@
   {
    "genre": "gravillons",
    "pk": [
-    3311.3,
-    3334.0
+    3312.85,
+    3335.1
    ],
    "ecart_m": [
-    2.2,
-    3.2
+    1.72,
+    2.72
+   ],
+   "suivi_m": [
+    0.55,
+    0.18,
+    -0.04,
+    -0.1,
+    -0.09,
+    -0.08,
+    -0.08,
+    -0.09,
+    -0.08,
+    -0.06,
+    -0.06,
+    -0.05
    ],
    "confiance": "moyenne",
    "releve": "nappe de gravier clair au bord droit"
@@ -1865,12 +2411,17 @@
   {
    "genre": "tache",
    "pk": [
-    3337.0,
-    3339.5
+    3338.15,
+    3340.65
    ],
    "ecart_m": [
-    -0.2,
-    1.3
+    -0.57,
+    0.93
+   ],
+   "suivi_m": [
+    -0.09,
+    -0.01,
+    0.09
    ],
    "confiance": "faible",
    "releve": "petites gouttes sombres éparses"
@@ -1878,12 +2429,25 @@
   {
    "genre": "gravillons",
    "pk": [
-    3341.0,
-    3360.8
+    3342.0,
+    3362.0
    ],
    "ecart_m": [
-    1.6,
-    2.6
+    1.78,
+    2.78
+   ],
+   "suivi_m": [
+    -0.34,
+    -0.17,
+    -0.02,
+    0.08,
+    0.1,
+    0.09,
+    0.08,
+    0.07,
+    0.04,
+    0.02,
+    0.05
    ],
    "confiance": "moyenne",
    "releve": "gravier clair au bord droit, débordant sur l'enrobé"
@@ -1891,12 +2455,12 @@
   {
    "genre": "tache",
    "pk": [
-    3356.9,
-    3358.0
+    3358.1,
+    3359.15
    ],
    "ecart_m": [
-    0.7,
-    1.4
+    0.91,
+    1.61
    ],
    "confiance": "elevee",
    "releve": "tache noire compacte (huile probable)"
@@ -1904,12 +2468,12 @@
   {
    "genre": "tache",
    "pk": [
-    3364.0,
-    3365.4
+    3365.2,
+    3366.6
    ],
    "ecart_m": [
-    0.8,
-    1.5
+    1.08,
+    1.78
    ],
    "confiance": "moyenne",
    "releve": "tache ou petite pièce sombre irrégulière"
@@ -1917,12 +2481,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3388.7,
-    3389.5
+    3389.85,
+    3390.65
    ],
    "ecart_m": [
-    0.4,
-    0.9
+    0.65,
+    1.15
    ],
    "confiance": "faible",
    "releve": "courte fissure en biais"
@@ -1930,12 +2494,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3390.9,
-    3393.4
+    3392.05,
+    3394.55
    ],
    "ecart_m": [
-    -1.0,
-    -0.5
+    -0.75,
+    -0.25
    ],
    "confiance": "elevee",
    "releve": "fissure nette en biais dans la moitié gauche"
@@ -1943,12 +2507,27 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3435.9,
-    3459.6
+    3437.15,
+    3460.75
    ],
    "ecart_m": [
-    0.9,
-    1.6
+    -0.11,
+    0.59
+   ],
+   "suivi_m": [
+    0.94,
+    0.64,
+    0.37,
+    0.16,
+    0.0,
+    -0.1,
+    -0.18,
+    -0.23,
+    -0.29,
+    -0.33,
+    -0.34,
+    -0.33,
+    -0.31
    ],
    "confiance": "moyenne",
    "releve": "fissures fines discontinues le long de la moitié droite"
@@ -1956,12 +2535,25 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3460.6,
-    3480.4
+    3461.7,
+    3481.6
    ],
    "ecart_m": [
-    1.4,
-    1.8
+    0.28,
+    0.68
+   ],
+   "suivi_m": [
+    -0.19,
+    -0.15,
+    -0.09,
+    -0.0,
+    0.08,
+    0.12,
+    0.1,
+    0.06,
+    0.03,
+    0.02,
+    0.02
    ],
    "confiance": "moyenne",
    "releve": "fissure fine le long de la route"
@@ -1969,12 +2561,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    3470.5,
-    3470.9
+    3471.65,
+    3472.0
    ],
    "ecart_m": [
-    -1.6,
-    0.6
+    -2.6,
+    -0.4
    ],
    "confiance": "moyenne",
    "releve": "fine fissure en travers"
@@ -1982,12 +2574,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    3480.4,
-    3480.8
+    3481.6,
+    3482.0
    ],
    "ecart_m": [
-    -0.6,
-    1.6
+    -1.7,
+    0.5
    ],
    "confiance": "moyenne",
    "releve": "fine fissure en travers"
@@ -1995,12 +2587,27 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3486.4,
-    3509.4
+    3487.55,
+    3510.55
    ],
    "ecart_m": [
-    0.9,
-    1.5
+    -0.0,
+    0.6
+   ],
+   "suivi_m": [
+    -0.17,
+    -0.13,
+    -0.07,
+    0.0,
+    0.05,
+    0.05,
+    0.03,
+    0.0,
+    0.01,
+    0.04,
+    0.06,
+    0.07,
+    0.05
    ],
    "confiance": "elevee",
    "releve": "longue fissure fine et ondulée, avec une branche vers 3514"
@@ -2008,12 +2615,12 @@
   {
    "genre": "faiencage",
    "pk": [
-    3519.4,
-    3522.4
+    3520.55,
+    3523.55
    ],
    "ecart_m": [
-    0.7,
-    1.5
+    -0.22,
+    0.58
    ],
    "confiance": "faible",
    "releve": "petit réseau de fissures fines"
@@ -2021,12 +2628,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3523.4,
-    3532.4
+    3524.55,
+    3533.5
    ],
    "ecart_m": [
-    1.4,
-    1.7
+    0.45,
+    0.75
    ],
    "confiance": "moyenne",
    "releve": "fissure fine"
@@ -2034,12 +2641,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3535.4,
-    3541.4
+    3536.5,
+    3542.55
    ],
    "ecart_m": [
-    1.1,
-    1.7
+    0.19,
+    0.79
    ],
    "confiance": "faible",
    "releve": "fissures fines discontinues"
@@ -2047,12 +2654,20 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3551.4,
-    3560.4
+    3552.55,
+    3561.55
    ],
    "ecart_m": [
-    1.4,
-    1.8
+    0.65,
+    1.05
+   ],
+   "suivi_m": [
+    0.04,
+    0.04,
+    0.02,
+    -0.01,
+    -0.04,
+    -0.05
    ],
    "confiance": "faible",
    "releve": "fissure fine"
@@ -2060,12 +2675,18 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3585.8,
-    3591.3
+    3586.95,
+    3592.45
    ],
    "ecart_m": [
-    0.5,
-    0.9
+    0.33,
+    0.73
+   ],
+   "suivi_m": [
+    -0.12,
+    -0.03,
+    0.05,
+    0.11
    ],
    "confiance": "elevee",
    "releve": "fissure fine ondulée"
@@ -2073,12 +2694,22 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3594.3,
-    3607.3
+    3595.5,
+    3608.5
    ],
    "ecart_m": [
-    0.4,
-    1.2
+    0.1,
+    0.9
+   ],
+   "suivi_m": [
+    0.24,
+    0.19,
+    0.11,
+    0.03,
+    -0.05,
+    -0.12,
+    -0.17,
+    -0.22
    ],
    "confiance": "moyenne",
    "releve": "fissure fine légèrement oblique"
@@ -2086,12 +2717,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3617.3,
-    3622.3
+    3618.5,
+    3623.45
    ],
    "ecart_m": [
-    1.3,
-    1.7
+    0.53,
+    0.93
    ],
    "confiance": "faible",
    "releve": "fissure fine"
@@ -2099,12 +2730,12 @@
   {
    "genre": "tache",
    "pk": [
-    3622.8,
-    3627.3
+    3623.95,
+    3628.45
    ],
    "ecart_m": [
-    0.6,
-    1.3
+    -0.2,
+    0.5
    ],
    "confiance": "moyenne",
    "releve": "mouchetures sombres groupées"
@@ -2112,12 +2743,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    3633.8,
-    3634.5
+    3634.95,
+    3635.65
    ],
    "ecart_m": [
-    -1.4,
-    1.6
+    -2.19,
+    0.81
    ],
    "confiance": "moyenne",
    "releve": "fissure fine sinueuse en travers"
@@ -2125,12 +2756,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3635.3,
-    3642.3
+    3636.45,
+    3643.45
    ],
    "ecart_m": [
-    1.3,
-    1.7
+    0.53,
+    0.93
    ],
    "confiance": "moyenne",
    "releve": "fissure fine"
@@ -2138,12 +2769,12 @@
   {
    "genre": "tache",
    "pk": [
-    3645.8,
-    3648.3
+    3646.95,
+    3649.45
    ],
    "ecart_m": [
-    -0.3,
-    1.5
+    -1.03,
+    0.77
    ],
    "confiance": "faible",
    "releve": "zone sombre diffuse"
@@ -2151,12 +2782,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3663.3,
-    3680.3
+    3664.45,
+    3681.5
    ],
    "ecart_m": [
-    1.2,
-    1.6
+    0.48,
+    0.88
    ],
    "confiance": "moyenne",
    "releve": "longue fissure fine le long de la moitié droite"
@@ -2164,12 +2795,26 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3688.3,
-    3709.3
+    3689.45,
+    3710.45
    ],
    "ecart_m": [
-    1.4,
-    1.8
+    0.58,
+    0.98
+   ],
+   "suivi_m": [
+    -0.05,
+    -0.02,
+    0.0,
+    0.03,
+    0.05,
+    0.05,
+    0.04,
+    0.02,
+    -0.02,
+    -0.04,
+    -0.04,
+    -0.02
    ],
    "confiance": "elevee",
    "releve": "longue fissure fine dans la moitié droite"
@@ -2177,12 +2822,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    3693.0,
-    3693.4
+    3694.15,
+    3694.55
    ],
    "ecart_m": [
-    -1.5,
-    1.5
+    -2.3,
+    0.7
    ],
    "confiance": "moyenne",
    "releve": "fissure fine en travers"
@@ -2190,12 +2835,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    3699.3,
-    3699.7
+    3700.45,
+    3700.85
    ],
    "ecart_m": [
-    -0.7,
-    0.3
+    -1.47,
+    -0.47
    ],
    "confiance": "faible",
    "releve": "courte fissure en travers"
@@ -2203,12 +2848,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3711.3,
-    3715.3
+    3712.45,
+    3716.35
    ],
    "ecart_m": [
-    1.4,
-    1.8
+    0.68,
+    1.08
+   ],
+   "suivi_m": [
+    -0.08,
+    -0.02,
+    0.1
    ],
    "confiance": "moyenne",
    "releve": "fissure fine"
@@ -2216,12 +2866,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    3714.5,
-    3715.0
+    3715.7,
+    3716.25
    ],
    "ecart_m": [
-    -1.3,
-    0.0
+    -1.95,
+    -0.65
    ],
    "confiance": "elevee",
    "releve": "fissure nette et sinueuse en travers, moitié gauche"
@@ -2229,12 +2879,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    3717.1,
-    3717.8
+    3718.3,
+    3719.0
    ],
    "ecart_m": [
-    -1.9,
-    1.5
+    -2.31,
+    1.09
    ],
    "confiance": "elevee",
    "releve": "fissure nette sinueuse sur presque toute la largeur"
@@ -2242,12 +2892,20 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3724.3,
-    3734.3
+    3725.5,
+    3735.45
    ],
    "ecart_m": [
-    -1.0,
-    -0.6
+    -0.74,
+    -0.34
+   ],
+   "suivi_m": [
+    -0.1,
+    -0.05,
+    -0.01,
+    0.02,
+    0.06,
+    0.08
    ],
    "confiance": "faible",
    "releve": "fissure fine"
@@ -2255,12 +2913,25 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3740.2,
-    3759.2
+    3741.4,
+    3760.4
    ],
    "ecart_m": [
-    -1.2,
-    -0.6
+    -1.14,
+    -0.54
+   ],
+   "suivi_m": [
+    0.29,
+    0.25,
+    0.19,
+    0.11,
+    0.03,
+    -0.04,
+    -0.11,
+    -0.17,
+    -0.2,
+    -0.2,
+    -0.17
    ],
    "confiance": "elevee",
    "releve": "longue fissure continue dans la moitié gauche"
@@ -2268,12 +2939,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3760.2,
-    3763.2
+    3761.4,
+    3764.4
    ],
    "ecart_m": [
-    -0.7,
-    -0.5
+    -0.76,
+    -0.56
    ],
    "confiance": "faible",
    "releve": "suite ténue de la fissure"
@@ -2281,12 +2952,25 @@
   {
    "genre": "joint_long",
    "pk": [
-    3788.2,
-    3807.2
+    3789.35,
+    3808.35
    ],
    "ecart_m": [
-    0.9,
-    1.2
+    1.22,
+    1.52
+   ],
+   "suivi_m": [
+    0.04,
+    0.05,
+    0.05,
+    0.04,
+    0.02,
+    -0.0,
+    -0.03,
+    -0.04,
+    -0.05,
+    -0.04,
+    -0.03
    ],
    "confiance": "faible",
    "releve": "trait droit et fin le long de la moitié droite (joint ou trace)"
@@ -2294,12 +2978,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3825.7,
-    3827.2
+    3826.85,
+    3828.35
    ],
    "ecart_m": [
-    0.3,
-    1.4
+    0.64,
+    1.74
    ],
    "confiance": "elevee",
    "releve": "fissure sinueuse et ramifiée en biais, moitié droite"
@@ -2307,12 +2991,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3850.1,
-    3857.1
+    3851.3,
+    3858.1
    ],
    "ecart_m": [
-    -1.4,
-    -1.1
+    -1.0,
+    -0.7
+   ],
+   "suivi_m": [
+    0.07,
+    0.08,
+    0.05,
+    -0.03,
+    -0.17
    ],
    "confiance": "faible",
    "releve": "fissure fine"
@@ -2320,12 +3011,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3930.8,
-    3934.8
+    3932.05,
+    3936.0
    ],
    "ecart_m": [
-    1.3,
-    1.8
+    0.96,
+    1.46
+   ],
+   "suivi_m": [
+    0.07,
+    -0.0,
+    -0.07
    ],
    "confiance": "moyenne",
    "releve": "fissures fines ramifiées"
@@ -2333,12 +3029,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3934.8,
-    3942.8
+    3936.05,
+    3943.95
    ],
    "ecart_m": [
-    1.6,
-    2.0
+    1.08,
+    1.48
+   ],
+   "suivi_m": [
+    0.11,
+    0.05,
+    -0.02,
+    -0.06,
+    -0.08
    ],
    "confiance": "faible",
    "releve": "fissure fine près du bord droit"
@@ -2346,12 +3049,24 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3940.8,
-    3958.7
+    3941.95,
+    3959.9
    ],
    "ecart_m": [
-    -1.4,
-    -1.0
+    -2.05,
+    -1.65
+   ],
+   "suivi_m": [
+    0.08,
+    0.05,
+    0.02,
+    -0.02,
+    -0.04,
+    -0.04,
+    -0.04,
+    -0.03,
+    -0.01,
+    0.03
    ],
    "confiance": "moyenne",
    "releve": "longue fissure fine près du bord gauche"
@@ -2359,12 +3074,20 @@
   {
    "genre": "traces_pneus",
    "pk": [
-    3948.8,
-    3958.7
+    3949.9,
+    3959.85
    ],
    "ecart_m": [
-    1.2,
-    2.4
+    0.53,
+    1.73
+   ],
+   "suivi_m": [
+    -0.01,
+    -0.02,
+    -0.02,
+    -0.01,
+    0.01,
+    0.06
    ],
    "confiance": "faible",
    "releve": "traînées courbes claires et sombres dans la moitié droite"
@@ -2372,12 +3095,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    3960.7,
-    3965.7
+    3961.9,
+    3966.9
    ],
    "ecart_m": [
-    -1.4,
-    -1.2
+    -1.97,
+    -1.77
    ],
    "confiance": "faible",
    "releve": "trait fin près du bord gauche"
@@ -2385,12 +3108,12 @@
   {
    "genre": "bord_effrite",
    "pk": [
-    4143.6,
-    4149.6
+    4144.7,
+    4150.7
    ],
    "ecart_m": [
-    1.4,
-    1.8
+    2.15,
+    2.55
    ],
    "confiance": "moyenne",
    "releve": "bord droit irrégulier, rongé, avec un peu de gravier"
@@ -2398,12 +3121,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    4172.8,
-    4173.1
+    4173.95,
+    4174.25
    ],
    "ecart_m": [
-    -0.3,
-    0.7
+    -0.27,
+    0.73
    ],
    "confiance": "moyenne",
    "releve": "courte fissure fine en travers, dans l'ombre"
@@ -2411,12 +3134,16 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4189.4,
-    4191.4
+    4190.45,
+    4192.4
    ],
    "ecart_m": [
-    1.5,
-    1.8
+    1.22,
+    1.52
+   ],
+   "suivi_m": [
+    -0.13,
+    0.13
    ],
    "confiance": "faible",
    "releve": "fissure fine près du bord droit"
@@ -2424,12 +3151,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4202.4,
-    4204.9
+    4203.55,
+    4206.05
    ],
    "ecart_m": [
-    0.3,
-    0.5
+    0.32,
+    0.52
+   ],
+   "suivi_m": [
+    0.11,
+    0.0,
+    -0.11
    ],
    "confiance": "moyenne",
    "releve": "fissure fine"
@@ -2437,12 +3169,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4212.4,
-    4233.3
+    4213.5,
+    4234.5
    ],
    "ecart_m": [
-    -1.5,
-    -1.1
+    -2.06,
+    -1.66
    ],
    "confiance": "moyenne",
    "releve": "fissure fine discontinue le long du bord gauche"
@@ -2450,12 +3182,23 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4234.3,
-    4249.4
+    4235.55,
+    4250.3
    ],
    "ecart_m": [
-    2.7,
-    3.1
+    2.21,
+    2.61
+   ],
+   "suivi_m": [
+    -0.12,
+    -0.13,
+    -0.15,
+    -0.15,
+    -0.12,
+    -0.04,
+    0.09,
+    0.24,
+    0.38
    ],
    "confiance": "faible",
    "releve": "trait fissuré le long du bord droit, dans l'ombre"
@@ -2463,12 +3206,21 @@
   {
    "genre": "aiguilles",
    "pk": [
-    4247.4,
-    4258.3
+    4248.35,
+    4259.15
    ],
    "ecart_m": [
-    2.1,
-    3.0
+    2.17,
+    3.07
+   ],
+   "suivi_m": [
+    -0.33,
+    -0.19,
+    -0.08,
+    0.01,
+    0.08,
+    0.18,
+    0.33
    ],
    "confiance": "moyenne",
    "releve": "aiguilles rousses sur le bord droit"
@@ -2476,12 +3228,23 @@
   {
    "genre": "aiguilles",
    "pk": [
-    4268.2,
-    4284.3
+    4269.3,
+    4285.5
    ],
    "ecart_m": [
-    0.8,
-    1.2
+    2.21,
+    2.61
+   ],
+   "suivi_m": [
+    -0.01,
+    0.18,
+    0.29,
+    0.29,
+    0.18,
+    0.02,
+    -0.16,
+    -0.33,
+    -0.45
    ],
    "confiance": "moyenne",
    "releve": "frange d'aiguilles rousses au bord droit"
@@ -2489,12 +3252,17 @@
   {
    "genre": "bord_effrite",
    "pk": [
-    4291.3,
-    4295.3
+    4292.25,
+    4296.35
    ],
    "ecart_m": [
-    -2.6,
-    -2.2
+    -2.25,
+    -1.85
+   ],
+   "suivi_m": [
+    0.14,
+    -0.03,
+    -0.11
    ],
    "confiance": "faible",
    "releve": "bord gauche dentelé"
@@ -2502,12 +3270,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4346.1,
-    4347.3
+    4347.25,
+    4348.45
    ],
    "ecart_m": [
-    0.3,
-    0.8
+    0.73,
+    1.23
    ],
    "confiance": "moyenne",
    "releve": "courte fissure en biais"
@@ -2515,12 +3283,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4354.2,
-    4357.2
+    4355.3,
+    4358.25
    ],
    "ecart_m": [
-    -1.7,
-    -1.5
+    -1.25,
+    -1.05
    ],
    "confiance": "moyenne",
    "releve": "fissure fine côté gauche"
@@ -2528,12 +3296,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4360.7,
-    4368.1
+    4361.8,
+    4369.2
    ],
    "ecart_m": [
-    -1.6,
-    -0.8
+    -1.15,
+    -0.35
    ],
    "confiance": "elevee",
    "releve": "fissure nette, sinueuse, côté gauche, qui glisse vers l'axe"
@@ -2541,12 +3309,25 @@
   {
    "genre": "gravillons",
    "pk": [
-    4388.8,
-    4408.8
+    4389.95,
+    4409.95
    ],
    "ecart_m": [
-    0.9,
-    1.7
+    1.7,
+    2.5
+   ],
+   "suivi_m": [
+    -0.22,
+    -0.19,
+    -0.17,
+    -0.16,
+    -0.11,
+    -0.03,
+    0.04,
+    0.12,
+    0.19,
+    0.24,
+    0.28
    ],
    "confiance": "moyenne",
    "releve": "gravier clair débordant du bas-côté droit"
@@ -2554,12 +3335,20 @@
   {
    "genre": "gravillons",
    "pk": [
-    4408.8,
-    4418.8
+    4409.95,
+    4420.0
    ],
    "ecart_m": [
-    0.8,
-    1.6
+    1.88,
+    2.68
+   ],
+   "suivi_m": [
+    0.01,
+    0.03,
+    0.03,
+    0.02,
+    -0.02,
+    -0.07
    ],
    "confiance": "moyenne",
    "releve": "gravier clair au bord droit"
@@ -2567,12 +3356,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4415.3,
-    4416.8
+    4416.4,
+    4417.9
    ],
    "ecart_m": [
-    -3.4,
-    -2.8
+    -2.33,
+    -1.73
    ],
    "confiance": "elevee",
    "releve": "fissure courbe et ouverte au bord gauche"
@@ -2580,12 +3369,23 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4417.8,
-    4432.9
+    4418.9,
+    4433.95
    ],
    "ecart_m": [
-    -2.9,
-    -2.6
+    -2.06,
+    -1.76
+   ],
+   "suivi_m": [
+    0.2,
+    0.14,
+    0.07,
+    -0.01,
+    -0.07,
+    -0.1,
+    -0.09,
+    -0.07,
+    -0.07
    ],
    "confiance": "elevee",
    "releve": "fissure le long du bord gauche"
@@ -2593,12 +3393,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4433.9,
-    4437.9
+    4434.95,
+    4438.95
    ],
    "ecart_m": [
-    0.0,
-    0.4
+    0.75,
+    1.15
    ],
    "confiance": "moyenne",
    "releve": "fissure fine près de l'axe"
@@ -2606,12 +3406,22 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4444.9,
-    4459.2
+    4446.0,
+    4460.15
    ],
    "ecart_m": [
-    -0.6,
-    0.1
+    0.24,
+    0.94
+   ],
+   "suivi_m": [
+    0.1,
+    0.1,
+    0.06,
+    0.01,
+    -0.03,
+    -0.06,
+    -0.08,
+    -0.08
    ],
    "confiance": "moyenne",
    "releve": "fissure fine et longue qui remonte doucement vers la gauche"
@@ -2619,12 +3429,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4459.2,
-    4464.4
+    4460.15,
+    4465.15
    ],
    "ecart_m": [
-    -1.3,
-    -1.1
+    -0.52,
+    -0.32
    ],
    "confiance": "moyenne",
    "releve": "fissure fine côté gauche"
@@ -2632,12 +3442,21 @@
   {
    "genre": "gravillons",
    "pk": [
-    4459.2,
-    4470.4
+    4460.15,
+    4471.25
    ],
    "ecart_m": [
-    1.1,
-    1.7
+    1.96,
+    2.56
+   ],
+   "suivi_m": [
+    -0.11,
+    -0.11,
+    -0.08,
+    -0.03,
+    0.05,
+    0.13,
+    0.14
    ],
    "confiance": "moyenne",
    "releve": "cailloux du bas-côté au bord droit"
@@ -2645,12 +3464,19 @@
   {
    "genre": "faiencage",
    "pk": [
-    4466.9,
-    4473.9
+    4467.6,
+    4474.7
    ],
    "ecart_m": [
-    -1.6,
-    0.8
+    -0.67,
+    1.73
+   ],
+   "suivi_m": [
+    -0.01,
+    0.07,
+    0.07,
+    -0.01,
+    -0.12
    ],
    "confiance": "moyenne",
    "releve": "réseau de fissures fines"
@@ -2658,12 +3484,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    4471.7,
-    4472.1
+    4472.4,
+    4472.8
    ],
    "ecart_m": [
-    -3.0,
-    -1.5
+    -2.06,
+    -0.56
    ],
    "confiance": "moyenne",
    "releve": "fissure en travers de la moitié gauche"
@@ -2671,12 +3497,17 @@
   {
    "genre": "terre",
    "pk": [
-    4486.0,
-    4490.0
+    4487.0,
+    4490.9
    ],
    "ecart_m": [
-    1.4,
-    2.2
+    1.67,
+    2.47
+   ],
+   "suivi_m": [
+    0.24,
+    -0.01,
+    -0.23
    ],
    "confiance": "moyenne",
    "releve": "terre rouge sur le bord droit"
@@ -2684,12 +3515,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4494.0,
-    4495.5
+    4494.8,
+    4496.3
    ],
    "ecart_m": [
-    0.6,
-    0.8
+    0.44,
+    0.64
    ],
    "confiance": "elevee",
    "releve": "courte fissure ondulée"
@@ -2697,12 +3528,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4501.0,
-    4504.0
+    4501.8,
+    4504.8
    ],
    "ecart_m": [
-    0.6,
-    0.8
+    0.21,
+    0.41
    ],
    "confiance": "moyenne",
    "releve": "fissure fine"
@@ -2710,12 +3541,19 @@
   {
    "genre": "gravillons",
    "pk": [
-    4519.1,
-    4527.1
+    4519.75,
+    4528.05
    ],
    "ecart_m": [
-    1.2,
-    1.7
+    1.82,
+    2.32
+   ],
+   "suivi_m": [
+    0.15,
+    0.18,
+    0.09,
+    -0.1,
+    -0.32
    ],
    "confiance": "moyenne",
    "releve": "gravier au bord droit"
@@ -2723,12 +3561,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4544.1,
-    4548.1
+    4544.85,
+    4548.85
    ],
    "ecart_m": [
-    -0.2,
-    0.0
+    0.06,
+    0.26
+   ],
+   "suivi_m": [
+    0.05,
+    0.0,
+    -0.05
    ],
    "confiance": "moyenne",
    "releve": "fissure fine près de l'axe"
@@ -2736,12 +3579,18 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4551.1,
-    4556.1
+    4551.85,
+    4556.85
    ],
    "ecart_m": [
-    0.3,
-    0.7
+    0.18,
+    0.58
+   ],
+   "suivi_m": [
+    0.18,
+    0.05,
+    -0.07,
+    -0.15
    ],
    "confiance": "moyenne",
    "releve": "fissure fine"
@@ -2749,12 +3598,18 @@
   {
    "genre": "faiencage",
    "pk": [
-    4579.1,
-    4584.1
+    4579.8,
+    4584.85
    ],
    "ecart_m": [
-    -0.4,
-    1.1
+    0.2,
+    1.7
+   ],
+   "suivi_m": [
+    -0.06,
+    -0.01,
+    0.03,
+    0.04
    ],
    "confiance": "moyenne",
    "releve": "fissures fines croisées, côté droit"
@@ -2762,12 +3617,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    4594.8,
-    4595.4
+    4595.6,
+    4596.2
    ],
    "ecart_m": [
-    -1.4,
-    -0.2
+    -0.59,
+    0.61
    ],
    "confiance": "moyenne",
    "releve": "fissure fine en biais"
@@ -2775,12 +3630,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4617.1,
-    4620.1
+    4617.85,
+    4620.85
    ],
    "ecart_m": [
-    1.0,
-    1.3
+    0.63,
+    0.93
    ],
    "confiance": "faible",
    "releve": "fissure fine côté droit"
@@ -2788,12 +3643,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    4657.6,
-    4658.1
+    4658.4,
+    4658.8
    ],
    "ecart_m": [
-    -1.0,
-    1.7
+    -1.89,
+    0.81
    ],
    "confiance": "moyenne",
    "releve": "joint ou fissure partant de la grille en travers de la route"
@@ -2801,12 +3656,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4815.7,
-    4816.4
+    4816.5,
+    4817.2
    ],
    "ecart_m": [
-    0.9,
-    1.4
+    -0.17,
+    0.33
    ],
    "confiance": "faible",
    "releve": "petite fissure isolée"
@@ -2814,12 +3669,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    4820.9,
-    4821.3
+    4821.65,
+    4822.05
    ],
    "ecart_m": [
-    -1.5,
-    -0.7
+    -2.56,
+    -1.76
    ],
    "confiance": "faible",
    "releve": "courte fissure près du bord gauche"
@@ -2827,12 +3682,21 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4846.8,
-    4857.8
+    4847.6,
+    4858.6
    ],
    "ecart_m": [
-    2.4,
-    3.1
+    1.37,
+    2.07
+   ],
+   "suivi_m": [
+    0.04,
+    0.04,
+    0.02,
+    0.0,
+    -0.02,
+    -0.03,
+    -0.05
    ],
    "confiance": "moyenne",
    "releve": "fissure fine et discontinue côté droit"
@@ -2840,12 +3704,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4861.0,
-    4866.3
+    4861.75,
+    4867.1
    ],
    "ecart_m": [
-    -0.9,
-    -0.6
+    -1.97,
+    -1.67
    ],
    "confiance": "elevee",
    "releve": "fissure nette et sinueuse côté gauche"
@@ -2853,12 +3717,21 @@
   {
    "genre": "terre",
    "pk": [
-    4910.2,
-    4922.1
+    4910.85,
+    4923.0
    ],
    "ecart_m": [
-    -1.7,
-    -1.2
+    -2.77,
+    -2.27
+   ],
+   "suivi_m": [
+    0.04,
+    -0.08,
+    -0.13,
+    -0.11,
+    -0.03,
+    0.1,
+    0.22
    ],
    "confiance": "moyenne",
    "releve": "terre rouge sur le bord gauche"
@@ -2866,12 +3739,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4923.1,
-    4924.3
+    4923.8,
+    4925.0
    ],
    "ecart_m": [
-    2.3,
-    3.0
+    1.52,
+    2.22
    ],
    "confiance": "moyenne",
    "releve": "courte fissure en biais côté droit"
@@ -2879,12 +3752,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4925.1,
-    4928.1
+    4925.85,
+    4928.85
    ],
    "ecart_m": [
-    0.3,
-    0.5
+    -0.42,
+    -0.22
    ],
    "confiance": "faible",
    "releve": "fissure très fine"
@@ -2892,12 +3765,18 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4978.4,
-    4983.9
+    4979.25,
+    4984.6
    ],
    "ecart_m": [
-    -1.3,
-    -1.1
+    -1.07,
+    -0.87
+   ],
+   "suivi_m": [
+    0.08,
+    0.07,
+    -0.01,
+    -0.14
    ],
    "confiance": "moyenne",
    "releve": "fissure le long du bord gauche"
@@ -2905,12 +3784,21 @@
   {
    "genre": "terre",
    "pk": [
-    4984.9,
-    4996.9
+    4985.8,
+    4997.65
    ],
    "ecart_m": [
-    1.6,
-    2.2
+    1.4,
+    2.0
+   ],
+   "suivi_m": [
+    0.2,
+    0.06,
+    -0.04,
+    -0.08,
+    -0.08,
+    -0.05,
+    -0.0
    ],
    "confiance": "moyenne",
    "releve": "terre rouge sur le bord droit"
@@ -2918,12 +3806,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    4995.9,
-    4998.9
+    4996.75,
+    4999.75
    ],
    "ecart_m": [
-    -1.0,
-    -0.6
+    -1.18,
+    -0.78
    ],
    "confiance": "moyenne",
    "releve": "fissure fine côté gauche"
@@ -2931,12 +3819,12 @@
   {
    "genre": "terre",
    "pk": [
-    5005.8,
-    5009.8
+    5006.75,
+    5010.7
    ],
    "ecart_m": [
-    -2.4,
-    -1.8
+    -2.2,
+    -1.6
    ],
    "confiance": "faible",
    "releve": "terre rouge débordant sur le bord gauche"
@@ -2944,12 +3832,19 @@
   {
    "genre": "gravillons",
    "pk": [
-    5021.9,
-    5030.5
+    5022.6,
+    5031.5
    ],
    "ecart_m": [
-    0.9,
-    1.5
+    2.09,
+    2.69
+   ],
+   "suivi_m": [
+    -0.13,
+    0.06,
+    0.13,
+    0.07,
+    -0.12
    ],
    "confiance": "moyenne",
    "releve": "gravier et cailloux au bord droit"
@@ -2957,12 +3852,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5037.4,
-    5045.3
+    5037.7,
+    5045.7
    ],
    "ecart_m": [
-    -2.1,
-    -1.3
+    -2.96,
+    -2.16
+   ],
+   "suivi_m": [
+    0.41,
+    0.06,
+    -0.13,
+    -0.19,
+    -0.16
    ],
    "confiance": "moyenne",
    "releve": "longue fissure ou joint le long du bord gauche, gravier au-delà"
@@ -2970,12 +3872,17 @@
   {
    "genre": "bord_effrite",
    "pk": [
-    5070.2,
-    5074.1
+    5070.55,
+    5074.6
    ],
    "ecart_m": [
-    -2.9,
-    -2.4
+    -2.36,
+    -1.86
+   ],
+   "suivi_m": [
+    -0.05,
+    -0.02,
+    0.06
    ],
    "confiance": "elevee",
    "releve": "bord gauche cassé, en dents"
@@ -2983,12 +3890,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5113.2,
-    5119.7
+    5113.5,
+    5120.0
    ],
    "ecart_m": [
-    -1.1,
-    -0.5
+    -1.54,
+    -0.94
+   ],
+   "suivi_m": [
+    0.19,
+    0.06,
+    -0.04,
+    -0.09,
+    -0.12
    ],
    "confiance": "moyenne",
    "releve": "fissure côté gauche"
@@ -2996,12 +3910,19 @@
   {
    "genre": "bord_effrite",
    "pk": [
-    5120.1,
-    5127.1
+    5120.5,
+    5127.55
    ],
    "ecart_m": [
-    -1.9,
-    -1.5
+    -2.41,
+    -2.01
+   ],
+   "suivi_m": [
+    -0.05,
+    -0.06,
+    -0.04,
+    0.01,
+    0.14
    ],
    "confiance": "moyenne",
    "releve": "bord gauche irrégulier, rongé"
@@ -3009,12 +3930,18 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5127.1,
-    5132.1
+    5127.45,
+    5132.5
    ],
    "ecart_m": [
-    -0.6,
-    -0.3
+    -0.69,
+    -0.39
+   ],
+   "suivi_m": [
+    -0.28,
+    -0.11,
+    0.09,
+    0.3
    ],
    "confiance": "moyenne",
    "releve": "fissure fine près de l'axe"
@@ -3022,12 +3949,18 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5135.1,
-    5141.1
+    5135.55,
+    5141.35
    ],
    "ecart_m": [
-    -2.2,
-    -1.9
+    -1.76,
+    -1.46
+   ],
+   "suivi_m": [
+    0.04,
+    0.07,
+    -0.01,
+    -0.11
    ],
    "confiance": "moyenne",
    "releve": "fissure le long du bord gauche"
@@ -3035,12 +3968,22 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5135.1,
-    5149.0
+    5135.45,
+    5149.35
    ],
    "ecart_m": [
-    0.3,
-    0.6
+    0.64,
+    0.94
+   ],
+   "suivi_m": [
+    0.14,
+    0.17,
+    0.09,
+    -0.01,
+    -0.06,
+    -0.07,
+    -0.1,
+    -0.16
    ],
    "confiance": "moyenne",
    "releve": "longue fissure fine côté droit"
@@ -3048,12 +3991,12 @@
   {
    "genre": "bord_effrite",
    "pk": [
-    5144.0,
-    5145.5
+    5144.35,
+    5145.8
    ],
    "ecart_m": [
-    -2.5,
-    -2.0
+    -2.23,
+    -1.73
    ],
    "confiance": "elevee",
    "releve": "éclat cassé dans le bord gauche"
@@ -3061,12 +4004,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5175.6,
-    5177.0
+    5175.9,
+    5177.3
    ],
    "ecart_m": [
-    0.0,
-    1.2
+    0.86,
+    2.06
    ],
    "confiance": "moyenne",
    "releve": "fissure en biais"
@@ -3074,12 +4017,19 @@
   {
    "genre": "faiencage",
    "pk": [
-    5229.4,
-    5238.3
+    5229.7,
+    5238.75
    ],
    "ecart_m": [
-    -1.3,
-    0.5
+    0.58,
+    2.38
+   ],
+   "suivi_m": [
+    -0.05,
+    0.09,
+    0.14,
+    0.05,
+    -0.23
    ],
    "confiance": "moyenne",
    "releve": "revêtement fissuré avec écailles claires"
@@ -3087,12 +4037,19 @@
   {
    "genre": "joint_long",
    "pk": [
-    5238.3,
-    5245.7
+    5238.85,
+    5246.3
    ],
    "ecart_m": [
-    -0.8,
-    1.5
+    0.08,
+    2.38
+   ],
+   "suivi_m": [
+    0.77,
+    0.4,
+    -0.0,
+    -0.4,
+    -0.77
    ],
    "confiance": "moyenne",
    "releve": "joint ou grande fissure en biais, suite de la zone abîmée"
@@ -3100,12 +4057,12 @@
   {
    "genre": "raccord",
    "pk": [
-    5251.4,
-    5251.7
+    5251.9,
+    5252.15
    ],
    "ecart_m": [
-    -1.8,
-    2.6
+    -2.29,
+    2.11
    ],
    "confiance": "moyenne",
    "releve": "trait droit en travers de toute la route, sans changement net de teinte"
@@ -3113,12 +4070,12 @@
   {
    "genre": "raccord",
    "pk": [
-    5281.5,
-    5281.9
+    5282.0,
+    5282.4
    ],
    "ecart_m": [
-    -1.7,
-    2.9
+    -2.45,
+    2.15
    ],
    "confiance": "moyenne",
    "releve": "trait droit en travers de la route"
@@ -3126,12 +4083,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5374.1,
-    5376.1
+    5374.65,
+    5376.65
    ],
    "ecart_m": [
-    0.9,
-    1.2
+    0.73,
+    1.03
    ],
    "confiance": "faible",
    "releve": "courte fissure dans l'ombre"
@@ -3139,12 +4096,12 @@
   {
    "genre": "bord_effrite",
    "pk": [
-    5429.9,
-    5432.1
+    5430.4,
+    5432.7
    ],
    "ecart_m": [
-    -1.5,
-    -1.2
+    -2.04,
+    -1.74
    ],
    "confiance": "elevee",
    "releve": "bord gauche cassé"
@@ -3152,12 +4109,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5432.1,
-    5436.1
+    5432.7,
+    5436.65
    ],
    "ecart_m": [
-    -1.5,
-    -1.2
+    -1.88,
+    -1.58
+   ],
+   "suivi_m": [
+    -0.12,
+    0.02,
+    0.1
    ],
    "confiance": "moyenne",
    "releve": "fissure qui prolonge la cassure du bord gauche"
@@ -3165,12 +4127,19 @@
   {
    "genre": "faiencage",
    "pk": [
-    5448.7,
-    5456.2
+    5449.25,
+    5456.75
    ],
    "ecart_m": [
-    -1.6,
-    1.6
+    -1.59,
+    1.61
+   ],
+   "suivi_m": [
+    -0.34,
+    -0.18,
+    0.01,
+    0.2,
+    0.32
    ],
    "confiance": "elevee",
    "releve": "réseau de fissures sur presque toute la largeur"
@@ -3178,12 +4147,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5487.9,
-    5489.4
+    5488.4,
+    5489.9
    ],
    "ecart_m": [
-    -1.3,
-    0.5
+    -1.61,
+    0.19
    ],
    "confiance": "moyenne",
    "releve": "fissure en biais"
@@ -3191,12 +4160,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5494.4,
-    5498.3
+    5495.0,
+    5498.9
    ],
    "ecart_m": [
-    -2.1,
-    -1.7
+    -1.95,
+    -1.55
+   ],
+   "suivi_m": [
+    -0.11,
+    0.02,
+    0.09
    ],
    "confiance": "faible",
    "releve": "fissure le long du bord gauche"
@@ -3204,12 +4178,12 @@
   {
    "genre": "faiencage",
    "pk": [
-    5516.7,
-    5521.4
+    5517.2,
+    5521.95
    ],
    "ecart_m": [
-    -1.3,
-    1.6
+    -0.61,
+    2.29
    ],
    "confiance": "moyenne",
    "releve": "fissures fines en réseau"
@@ -3217,12 +4191,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    5526.0,
-    5526.7
+    5526.65,
+    5527.35
    ],
    "ecart_m": [
-    0.2,
-    1.9
+    0.37,
+    2.07
    ],
    "confiance": "elevee",
    "releve": "fissure nette en travers de la moitié droite"
@@ -3230,12 +4204,17 @@
   {
    "genre": "faiencage",
    "pk": [
-    5527.0,
-    5530.0
+    5527.45,
+    5530.45
    ],
    "ecart_m": [
-    -1.7,
-    -0.7
+    -1.68,
+    -0.68
+   ],
+   "suivi_m": [
+    0.1,
+    -0.01,
+    -0.09
    ],
    "confiance": "moyenne",
    "releve": "fissures croisées côté gauche"
@@ -3243,12 +4222,12 @@
   {
    "genre": "fissure_transversale",
    "pk": [
-    5535.3,
-    5535.9
+    5535.8,
+    5536.4
    ],
    "ecart_m": [
-    0.2,
-    1.8
+    0.14,
+    1.74
    ],
    "confiance": "moyenne",
    "releve": "fissure en travers côté droit"
@@ -3256,12 +4235,17 @@
   {
    "genre": "bord_effrite",
    "pk": [
-    5647.8,
-    5651.8
+    5648.4,
+    5652.35
    ],
    "ecart_m": [
-    -2.6,
-    -2.2
+    -2.2,
+    -1.8
+   ],
+   "suivi_m": [
+    -0.07,
+    0.01,
+    0.06
    ],
    "confiance": "faible",
    "releve": "bord gauche irrégulier"
@@ -3269,12 +4253,12 @@
   {
    "genre": "faiencage",
    "pk": [
-    5706.0,
-    5709.9
+    5706.45,
+    5710.4
    ],
    "ecart_m": [
-    0.2,
-    1.4
+    0.48,
+    1.68
    ],
    "confiance": "moyenne",
    "releve": "fissures fines en réseau"
@@ -3282,12 +4266,12 @@
   {
    "genre": "raccord",
    "pk": [
-    5715.7,
-    5716.0
+    5716.15,
+    5716.55
    ],
    "ecart_m": [
-    -1.6,
-    1.8
+    -1.4,
+    2.0
    ],
    "confiance": "faible",
    "releve": "trait fin en travers, peut-être un joint"
@@ -3295,12 +4279,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5739.8,
-    5747.9
+    5740.15,
+    5748.35
    ],
    "ecart_m": [
-    -2.0,
-    -1.5
+    -2.61,
+    -2.11
+   ],
+   "suivi_m": [
+    0.39,
+    0.21,
+    -0.0,
+    -0.21,
+    -0.39
    ],
    "confiance": "moyenne",
    "releve": "fissure le long du bord gauche"
@@ -3308,12 +4299,18 @@
   {
    "genre": "bord_effrite",
    "pk": [
-    5747.9,
-    5754.6
+    5748.35,
+    5755.6
    ],
    "ecart_m": [
-    -2.0,
-    -1.4
+    -2.97,
+    -2.37
+   ],
+   "suivi_m": [
+    -0.03,
+    -0.16,
+    -0.11,
+    0.3
    ],
    "confiance": "moyenne",
    "releve": "bord gauche cassé et irrégulier"
@@ -3321,12 +4318,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5754.6,
+    5754.7,
     5758.4
    ],
    "ecart_m": [
-    1.5,
-    2.6
+    1.3,
+    2.4
+   ],
+   "suivi_m": [
+    -0.59,
+    -0.02,
+    0.61
    ],
    "confiance": "faible",
    "releve": "fissures fines côté droit"
@@ -3334,12 +4336,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5769.2,
-    5770.6
+    5769.7,
+    5771.1
    ],
    "ecart_m": [
-    -1.2,
-    0.0
+    -0.17,
+    1.03
    ],
    "confiance": "moyenne",
    "releve": "courte fissure en biais"
@@ -3347,12 +4349,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5785.0,
-    5787.0
+    5785.5,
+    5787.5
    ],
    "ecart_m": [
-    -3.0,
-    -2.7
+    -2.19,
+    -1.89
    ],
    "confiance": "faible",
    "releve": "courte fissure près du bord gauche"
@@ -3360,12 +4362,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5789.0,
-    5798.9
+    5789.5,
+    5799.45
    ],
    "ecart_m": [
-    -0.2,
-    0.0
+    0.59,
+    0.79
    ],
    "confiance": "elevee",
    "releve": "longue fissure fine près de l'axe"
@@ -3373,12 +4375,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5805.9,
-    5810.0
+    5806.4,
+    5810.4
    ],
    "ecart_m": [
-    -1.2,
-    -1.0
+    -0.66,
+    -0.46
+   ],
+   "suivi_m": [
+    0.12,
+    -0.0,
+    -0.12
    ],
    "confiance": "moyenne",
    "releve": "fissure fine côté gauche"
@@ -3386,12 +4393,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5814.0,
-    5822.0
+    5814.45,
+    5822.45
    ],
    "ecart_m": [
-    -1.3,
-    -1.0
+    -0.88,
+    -0.58
+   ],
+   "suivi_m": [
+    -0.07,
+    -0.03,
+    0.02,
+    0.05,
+    0.03
    ],
    "confiance": "faible",
    "releve": "fissure fine peu marquée"
@@ -3399,12 +4413,19 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5824.0,
-    5831.0
+    5824.45,
+    5831.4
    ],
    "ecart_m": [
-    -1.2,
-    -0.6
+    -1.06,
+    -0.46
+   ],
+   "suivi_m": [
+    0.25,
+    0.16,
+    0.03,
+    -0.13,
+    -0.31
    ],
    "confiance": "elevee",
    "releve": "fissure nette côté gauche"
@@ -3412,12 +4433,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5860.3,
-    5863.9
+    5860.8,
+    5864.45
    ],
    "ecart_m": [
-    -0.5,
-    -0.2
+    -0.77,
+    -0.47
+   ],
+   "suivi_m": [
+    -0.09,
+    0.01,
+    0.08
    ],
    "confiance": "moyenne",
    "releve": "fissure fine"
@@ -3425,12 +4451,17 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5876.9,
-    5880.9
+    5877.55,
+    5881.5
    ],
    "ecart_m": [
-    -1.1,
-    -0.9
+    -0.83,
+    -0.63
+   ],
+   "suivi_m": [
+    -0.11,
+    0.0,
+    0.1
    ],
    "confiance": "faible",
    "releve": "fissure fine"
@@ -3438,12 +4469,12 @@
   {
    "genre": "fissure_longitudinale",
    "pk": [
-    5989.1,
-    5992.2
+    5989.6,
+    5992.65
    ],
    "ecart_m": [
-    0.5,
-    0.7
+    -0.0,
+    0.2
    ],
    "confiance": "faible",
    "releve": "fissure très fine"

@@ -182,6 +182,7 @@ def coller_bords(L):
         if a:
             q = np.interp(pk[i], s, p["pk"]); w = np.maximum(w, np.clip(np.minimum(q - a["pk"][0] + 2.5, a["pk"][1] + 2.5 - q) / 1.5, 0, 1))
         bout = np.clip(np.minimum(pk[i] - s[0], s[-1] - pk[i]) / 2.0, 0, 1); d_ = w * bout * (gap + DANS_LE_MUR)
+        suite = (np.maximum(d_, 0)[None] - 0.07 * np.abs(pk[i][:, None] - pk[i][None])).max(1); d_ = np.where(d_ >= 0, np.minimum(np.maximum(d_, suite), np.maximum(gap + DANS_LE_MUR, d_)), d_)      # sept mètres pour 50 cm : pas de décrochement du bord à l'entrée de l'arche
         larg = np.linalg.norm(E[:, :2] - A[:, :2], axis=1); pente = (E[:, 2] - A[:, 2]) / larg
         for j, dd, nn, z in zip(i, d_, n, E[:, 2] + d_ * pente):
             if abs(dd) > 0.005:

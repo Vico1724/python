@@ -13,6 +13,7 @@ Extraits de « Région Sud, Panoramax, Etalab 2.0 ».
 from __future__ import annotations
 
 import functools
+import json
 import multiprocessing
 import sys
 import time
@@ -154,8 +155,16 @@ def _morceau(a):
     np.save(BRUT / f"la{n}.npy", la.astype(np.float16)); np.save(BRUT / f"d{n}.npy", den.astype(np.float16)); np.save(BRUT / f"r{n}.npy", r.astype(np.float32)); return n
 
 
+def paroi():
+    """Relief calculé, et morceaux tels que l'étape 16 les découpera : dans le relevé gardé (roche_lidar.npz), qui doit être à jour."""
+    s, P, M = rl.relief(); R, _ = rl.charger()
+    if any(R[c][1].shape != M[c].shape or (R[c][1] != M[c]).any() for c in "gd"):
+        sys.exit("roche_lidar.npz n'est plus à jour (bords, murets ou relevé changés) : lancer d'abord scripts/roche_lidar.py")
+    return s, P, M, pr.morceaux(R)
+
+
 def main():
-    t0 = time.time(); s, P, M = rl.relief(); L = pr.morceaux({c: (P[c], M[c], None) for c in "gd"}); place, pages = pr.ranger(L); print(f"relief : {time.time() - t0:.0f} s, {len(L)} morceaux, {pages} planches", flush=True)
+    t0 = time.time(); s, P, M, L = paroi(); place, pages = pr.ranger(L); print(f"relief : {time.time() - t0:.0f} s, {len(L)} morceaux, {pages} planches", flush=True)
     W, E, rap, V = choisir(P, M); print(f"photos choisies : {len(E)}, soleil / ombre {rap.round(1)}, {time.time() - t0:.0f} s", flush=True); J = []; BRUT.mkdir(parents=True, exist_ok=True)
     for f in BRUT.glob("*.npy"):
         f.unlink()
@@ -203,12 +212,13 @@ def finir(P, M, L, place, pages):
         f.unlink()
     with ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("spawn")) as ex:
         v = np.array(list(ex.map(_planche, enumerate(T))))
+    (pr.TEX / "roche_photo.json").write_text(json.dumps({"note": "Morceaux de paroi dans l'ordre des planches : côté, colonnes, rangs, planche, x, y (pixels). Vérifié par paquet_roche.poser.", "morceaux": pr.ordre(L, place)}, ensure_ascii=False).replace("], [", "],\n["), encoding="utf-8", newline="\n")
     print(f"  part vue sur photo : {v[:, 0].sum() / v[:, 1].sum():.2f} ; {pages} planches, {sum(f.stat().st_size for f in pr.TEX.glob('roche_photo_*.webp')) / 1e6:.1f} Mo")
 
 
 def refinir():
     """Refait les planches depuis la dernière lecture des photos (réglages de couleur, trois minutes)."""
-    s, P, M = rl.relief(); L = pr.morceaux({c: (P[c], M[c], None) for c in "gd"}); finir(P, M, L, *pr.ranger(L))
+    _, P, M, L = paroi(); finir(P, M, L, *pr.ranger(L))
 
 
 if __name__ == "__main__":

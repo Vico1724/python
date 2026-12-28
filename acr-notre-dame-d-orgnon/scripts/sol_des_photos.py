@@ -2,6 +2,7 @@
 
     python scripts/sol_des_photos.py            # cloud seulement (il faut les photos), 45 min -> data/reference/sol_des_photos.npz
     python scripts/sol_des_photos.py ranger     # refait le rangement depuis la dernière lecture (15 s)
+    python scripts/sol_des_photos.py reprendre  # après un déplacement des bords : ne relit que les colonnes qui ont bougé (quelques minutes)
 
 Les relevés (bords_lus.py) décrivent le bord tous les 10 à 15 m ; ici, chaque point des bords (relief de roche_lidar.py, tous les 25 cm) est
 regardé sur les photos les plus proches (12/09/2025), et rangé par sa teinte, une fois retirée la couleur de la lumière (soleil ou ombre,
@@ -161,14 +162,32 @@ def _photo(a):
     return out
 
 
-def main():
+def deja_lues(s, P):
+    """Par côté : colonne de la lecture précédente au même endroit (bord à 16 cm près, même direction), ou -1 : à relire."""
+    from scipy.spatial import cKDTree
+    Z = np.load(BRUT); out = {}
+    for c in "gd":
+        A, B = Z[f"P{c}"], P[c][:, :RANGS]; d, j = cKDTree(A[:, 0, :2]).query(B[:, 0, :2]); ok = d < 0.16
+        for r in (8, 20):
+            ok &= np.linalg.norm(A[j, r] - B[:, r], axis=1) < 0.25 + 0.01 * r
+        out[c] = np.where(ok, j, -1); print(c, f"colonnes reprises : {ok.mean():.2f}", flush=True)
+    return Z, out
+
+
+def main(reprise=False):
     import chaussee_photos as cp
     import pk_releve
     t0 = time.time(); s, P, _ = rl.relief(); print(f"relief : {time.time() - t0:.0f} s", flush=True); sr = pk_releve.convertir(s, de="final", vers="releve"); _, _, _, sp = cp.poses(); J = []
+    Z, deja = deja_lues(s, P) if reprise else (None, {c: np.full(len(s), -1) for c in "gd"})
     for i in np.argsort(sp):
-        j = np.flatnonzero((sr >= sp[i] - AVANCE) & (sr <= sp[i] + AVANCE))
-        if len(j):
-            J.append((int(i), [(c, int(j[0]), P[c][j[0]:j[-1] + 1, :RANGS].astype(np.float64)) for c in "gd"]))
+        lots = []
+        for c in "gd":
+            j = np.flatnonzero((sr >= sp[i] - AVANCE) & (sr <= sp[i] + AVANCE) & (deja[c] < 0))
+            if len(j):
+                lots.append((c, int(j[0]), P[c][j[0]:j[-1] + 1, :RANGS].astype(np.float64)))
+        if lots:
+            J.append((int(i), lots))
+    print(f"{len(J)} photos à lire", flush=True)
     N = {c: np.zeros((len(s), RANGS, 4), np.float32) for c in "gd"}; D = {c: np.zeros((len(s), RANGS), np.float32) for c in "gd"}
     with ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("spawn")) as ex:
         for m, r in enumerate(ex.map(_photo, J, chunksize=8)):
@@ -176,7 +195,12 @@ def main():
                 e = np.s_[j0:j0 + len(v)]; N[c][e] += v * w[..., None]; D[c][e] += w
             if m % 200 == 199:
                 print(f"{m + 1} photos, {time.time() - t0:.0f} s", flush=True)
-    np.savez(BRUT, s=s, **{f"P{c}": P[c][:, :RANGS].astype(np.float64) for c in "gd"}, **{f"V{c}": (N[c] / np.maximum(D[c], 1e-9)[..., None]).astype(np.float16) for c in "gd"}, **{f"D{c}": D[c].astype(np.float32) for c in "gd"}); ranger(); print(f"{time.time() - t0:.0f} s")
+    V = {c: (N[c] / np.maximum(D[c], 1e-9)[..., None]).astype(np.float16) for c in "gd"}
+    for c in "gd":
+        k = deja[c] >= 0
+        if k.any():
+            V[c][k], D[c][k] = Z[f"V{c}"][deja[c][k]], Z[f"D{c}"][deja[c][k]]
+    np.savez(BRUT, s=s, **{f"P{c}": P[c][:, :RANGS].astype(np.float64) for c in "gd"}, **{f"V{c}": V[c] for c in "gd"}, **{f"D{c}": D[c].astype(np.float32) for c in "gd"}); ranger(); print(f"{time.time() - t0:.0f} s")
 
 
 def ranger():
@@ -193,4 +217,4 @@ def ranger():
 
 
 if __name__ == "__main__":
-    ranger() if sys.argv[1:] == ["ranger"] else main()
+    ranger() if sys.argv[1:] == ["ranger"] else main(sys.argv[1:] == ["reprendre"])

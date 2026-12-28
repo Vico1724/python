@@ -8,7 +8,9 @@ Le relevé vient des vues de dessus des photos 360° (2 cm par pixel, releve_sur
     été refusées en jeu le 13/11/2026 ; ici, image d'enrobé avec grain, plus sombre que la route, bords un peu irréguliers ;
   - étape 16 (decalques) : fissures, gravier, terre, aiguilles et traces par les décalques du jeu, aux places relevées. Ils remplacent ceux que
     l'étape 16 tirait au sort (le directeur avait trouvé « trop de débris » au Grand Caunet : ici, seulement ce que montrent les photos).
-Écart à l'axe en mètres, positif à droite dans le sens de la course ; PK de la chaussée finale.
+Écart à l'axe en mètres, positif à droite dans le sens de la course ; PK et axe de la chaussée finale. Les photos sont lues depuis l'axe de
+relevé, qui passe jusqu'à 1,9 m à côté de l'axe final (0,5 m en moyenne) : chaque élément est reporté par ses coordonnées (28/12/2026).
+« suivi_m » : ondulation de l'élément par rapport à cet axe, du début à la fin (absent quand il le suit à 5 cm près).
 """
 from __future__ import annotations
 
@@ -58,11 +60,20 @@ def _srvb(c):
     c = np.clip(c, 0, 1); return np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - 0.055)
 
 
+def suivi(e, s):
+    """Ondulation d'un élément par rapport à l'axe final (m), aux PK demandés."""
+    v = e.get("suivi_m"); return np.interp(s, np.linspace(e["pk"][0], e["pk"][1], len(v)), v) if v else np.zeros(np.shape(s))
+
+
 # --- relevé (cloud) ----------------------------------------------------------------------------------------------
 def releve():
     import chaussee_photos as cp
     import pk_releve
-    cv = lambda v: [round(float(pk_releve.convertir(np.array([float(x)]), "releve", "final")[0]), 1) for x in v]                                  # noqa: E731
+
+    def place(a, b, t0, t1):
+        """Élément lu depuis l'axe de relevé, reporté sur l'axe final par ses coordonnées, tous les 2 m."""
+        n = max(2, int(math.ceil((b - a) / 2.0)) + 1); s = np.linspace(a, b, n); t = (t0 + t1) / 2; x, y = cp.sur_axe(s, np.full(n, t)); k, u = pk_releve.reperer(np.column_stack([x, y]), "final"); d = u - t; m = float(d.mean())
+        return {"pk": [round(float(k[0]), 2), round(float(k[-1]), 2)], "ecart_m": [round(t0 + m, 2), round(t1 + m, 2)], **({"suivi_m": [round(float(v), 2) for v in d - m]} if np.abs(d - m).max() > 0.05 else {})}
     S = json.loads((REF / "releve_surface.json").read_text(encoding="utf-8")); px = cp.RES; P, D = [], []
     for f in S["feuilles"]:
         for e in f.get("elements", []):
@@ -72,13 +83,13 @@ def releve():
                 r = lambda u0, u1, s0, s1: L[int(m + u0 / px):int(m + u1 / px), int(s0 / px):int(s1 / px)].reshape(-1, 3)                               # noqa: E731
                 V = [r(u0, u1, 2, 2 + n) for u0, u1 in ((t0 - 0.7, t0 - 0.2), (t1 + 0.2, t1 + 0.7)) if max(abs(u0), abs(u1)) < 1.75] + [r(t0 + q, t1 - q, 0.2, 1.7), r(t0 + q, t1 - q, 2.3 + n, 3.8 + n)]
                 k = np.median(r(t0 + q, t1 - q, 2.15, 1.85 + n), 0) / np.median(np.vstack(V), 0); forme = "ovale" if any(w in e["desc"] for w in ("ovale", "arrondi", "biais")) else "rectangle"
-                P.append({"pk": cv((a, b)), "ecart_m": [t0, t1], "rapport": round(float(k.mean()), 2), "forme": forme, "confiance": e["conf"], "releve": e["desc"][:90], "rendu": bool(0.3 < k.mean() < 0.86 and not re.search(r"\bombre\b", e["desc"]))})
+                P.append({**place(a, b, t0, t1), "rapport": round(float(k.mean()), 2), "forme": forme, "confiance": e["conf"], "releve": e["desc"][:90], "rendu": bool(0.3 < k.mean() < 0.86 and not re.search(r"\bombre\b", e["desc"]))})
             elif g in ("fissure_longitudinale", "fissure_transversale", "joint_long", "faiencage", "raccord", "gravillons", "terre", "aiguilles", "traces_pneus", "bord_effrite", "tache"):
-                D.append({"genre": g, "pk": cv((a, b)), "ecart_m": [t0, t1], "confiance": e["conf"], "releve": e["desc"][:90]})
+                D.append({"genre": g, **place(a, b, t0, t1), "confiance": e["conf"], "releve": e["desc"][:90]})
     J = {"note": "Usure et peintures de la chaussée lues sur les vues de dessus des photos 360° (Région Sud, Panoramax, Etalab 2.0) le 27/12/2026 ; PK de la chaussée finale, écart à l'axe positif à droite. rapport : clarté de la réparation divisée par celle de "
                  "l'enrobé voisin, lumière linéaire. Écrit par scripts/usure_reelle.py releve ; lu par les étapes 11 (maillages) et 16 (décalques).",
-         "reparations": P, "peintures": [{"pk": cv(p[:2]), "ecart_m": list(p[2:4]), "texte": p[4], "sens": p[5], "couleur": p[6], "releve": p[7]} for p in PEINTURES],
-         "grilles": [{"pk": cv(g[:2]), "ecart_m": list(g[2:4]), "biais_deg": g[4], "teinte": g[5]} for g in GRILLES], "decalques": D}
+         "reparations": P, "peintures": [{**place(*p[:4]), "texte": p[4], "sens": p[5], "couleur": p[6], "releve": p[7]} for p in PEINTURES],
+         "grilles": [{**place(*g[:4]), "biais_deg": g[4], "teinte": g[5]} for g in GRILLES], "decalques": D}
     FICHIER.write_text(json.dumps(J, ensure_ascii=False, indent=1), encoding="utf-8"); print(f"{sum(p['rendu'] for p in P)} réparations rendues sur {len(P)}, {len(PEINTURES)} peintures, {len(D)} éléments à décalque")
 
 
@@ -144,22 +155,22 @@ def ajouter(m11, ch, ref, rg, ruban):
         return [], {}
     J = json.loads(FICHIER.read_text(encoding="utf-8")); rng = np.random.default_rng(1996); parts, bilan = {}, {}
 
-    def pose(P, T, dz, mat, demi_tour=False):
+    def pose(P, T, dz, mat, e):
         if not len(T):
             return
-        P = P[np.asarray(T).ravel()] if len(P) > 4 * len(T) else P; s, t = P[:, 0], P[:, 1]; _, _, _, hG, hD = rg(s); t = np.clip(t, -hG + 0.02, hD - 0.02); pos = m11.m08.to_gltf(rg.point(s, t, dz), ref).astype(np.float64)
+        P = P[np.asarray(T).ravel()] if len(P) > 4 * len(T) else P; s, t = P[:, 0], P[:, 1] + suivi(e, P[:, 0]); _, _, _, hG, hD = rg(s); t = np.clip(t, -hG + 0.02, hD - 0.02); pos = m11.m08.to_gltf(rg.point(s, t, dz), ref).astype(np.float64)
         ec = m11.hauteur_sur_ruban(ruban["pos"].astype(np.float64), ruban["idx"], pos, s, ch["pk"]) - dz; pos[:, 1] -= np.nan_to_num(ec); tri = m11.oriente(pos, np.asarray(T, dtype=np.int64), np.array([0.0, 1.0, 0.0]))
         parts.setdefault(mat, []).append({"pos": pos.astype(np.float32), "nrm": np.tile([0, 1, 0], (len(P), 1)).astype(np.float32), "uv": np.column_stack([t / PAVE_M, s / PAVE_M]), "idx": tri}); bilan[mat] = bilan.get(mat, 0) + 1
     ok = lambda e: e["pk"][0] > ch["pk"][0] + 1 and e["pk"][1] < ch["pk"][-1] - 1                                                            # noqa: E731
     for e in J["reparations"]:
         if e["rendu"] and ok(e):
-            mat = "reparation_noire" if e["rapport"] < CLASSES["reparation_noire"][1] else "reparation_sombre"; pose(*_piece(e, rng), HAUTEUR["piece"], mat)
+            mat = "reparation_noire" if e["rapport"] < CLASSES["reparation_noire"][1] else "reparation_sombre"; pose(*_piece(e, rng), HAUTEUR["piece"], mat, e)
     for e in J["peintures"]:
         if ok(e):
-            pose(*_peinture(e, rng), HAUTEUR["peinture"], "peinture_blanche" if e["couleur"] == "blanc" else "peinture_jaune")
+            pose(*_peinture(e, rng), HAUTEUR["peinture"], "peinture_blanche" if e["couleur"] == "blanc" else "peinture_jaune", e)
     for e in J["grilles"]:
         if ok(e):
-            f, B = _grille(e); Q = np.array([[0, 1, 2], [0, 2, 3]]); pose(f, Q, HAUTEUR["grille"], "grille_fond"); [pose(b, Q, HAUTEUR["grille"] + 0.006, "grille_barre") for b in B]
+            f, B = _grille(e); Q = np.array([[0, 1, 2], [0, 2, 3]]); pose(f, Q, HAUTEUR["grille"], "grille_fond", e); [pose(b, Q, HAUTEUR["grille"] + 0.006, "grille_barre", e) for b in B]
     return [m11.fusion(p, f"usure_{n}", n) for n, p in parts.items()], bilan
 
 
@@ -193,15 +204,15 @@ def decalques(poser, bande, couleur, s_min, s_max):
         if b <= a or e["confiance"] == "faible" and g not in ("gravillons", "terre", "aiguilles"):
             continue
         if g in ("fissure_longitudinale", "joint_long") and b - a >= 2.0:
-            S, p = suite(a, b, 7.0); n = sum(poser("fissures_longues", float(s), t, p * 1.04, 1.0, 0.3, U, rng.uniform(-1.5, 1.5), sens=sens(), ordre=1) for s in S)
+            S, p = suite(a, b, 7.0); n = sum(poser("fissures_longues", float(s), t + float(suivi(e, s)), p * 1.04, 1.0, 0.3, U, rng.uniform(-1.5, 1.5), sens=sens(), ordre=1) for s in S)
         elif g in ("fissure_transversale", "raccord"):
             n = poser("fissures_longues", (a + b) / 2, t, max(w, 1.0), 0.8, 0.3, U, 90.0 + rng.uniform(-4, 4), ordre=1)
         elif g == "faiencage":
-            S, p = suite(a, b, 3.4); n = sum(poser("fissures" if rng.random() < 0.5 else "fissures_b", float(s), t, p * 1.1, max(w, 1.2), 0.3, U, rng.uniform(-6, 6), sens=sens(), ordre=1) for s in S)
+            S, p = suite(a, b, 3.4); n = sum(poser("fissures" if rng.random() < 0.5 else "fissures_b", float(s), t + float(suivi(e, s)), p * 1.1, max(w, 1.2), 0.3, U, rng.uniform(-6, 6), sens=sens(), ordre=1) for s in S)
         elif g in ("gravillons", "terre", "aiguilles", "bord_effrite"):
-            role = "gravillons" if g == "bord_effrite" else g; c = couleur(role); S, p = suite(a, b, 9.0); n = sum(poser(role, float(s), t + math.copysign(0.25, t), max(p * 1.12, 2.5), max(w * 1.5, 1.4), 0.5, c, rng.uniform(-2, 2), ordre=2) for s in S)
+            role = "gravillons" if g == "bord_effrite" else g; c = couleur(role); S, p = suite(a, b, 9.0); n = sum(poser(role, float(s), t + float(suivi(e, s)) + math.copysign(0.25, t), max(p * 1.12, 2.5), max(w * 1.5, 1.4), 0.5, c, rng.uniform(-2, 2), ordre=2) for s in S)
         elif g in ("traces_pneus", "tache"):
-            role = "pneus" if g == "traces_pneus" else "gomme"; S, p = suite(a, b, 9.0); n = sum(poser(role, float(s), t, max(p, 1.2 if role == "gomme" else 3.0), max(w, 0.6 if role == "gomme" else 1.4), 0.3, couleur(role), rng.uniform(-2, 2), ordre=2) for s in S)
+            role = "pneus" if g == "traces_pneus" else "gomme"; S, p = suite(a, b, 9.0); n = sum(poser(role, float(s), t + float(suivi(e, s)), max(p, 1.2 if role == "gomme" else 3.0), max(w, 0.6 if role == "gomme" else 1.4), 0.3, couleur(role), rng.uniform(-2, 2), ordre=2) for s in S)
         bilan[g] = bilan.get(g, 0) + int(n)
     return bilan
 

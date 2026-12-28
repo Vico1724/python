@@ -1,10 +1,10 @@
 {
-  "longueur_depart_arrivee_m": 5858.2,
+  "longueur_depart_arrivee_m": 5859.3,
   "longueur_officielle_m": 5879,
   "largeur_m": {
-    "mediane": 4.55,
-    "p5": 3.91,
-    "p95": 5.71
+    "mediane": 4.54,
+    "p5": 3.9,
+    "p95": 5.69
   },
   "part_lineaire_par_source_pct": {
     "lidar+ortho": 100.0,
@@ -16,7 +16,7 @@
   },
   "decalage_lateral_bdtopo_m": {
     "mediane": 0.94,
-    "p95": 3.29,
+    "p95": 3.28,
     "max": 9.38,
     "pk_max": 524
   },
@@ -25,7 +25,7 @@
     "troncons": []
   },
   "concordance_lidar_image": {
-    "part_des_bords_mesures_par_les_deux_pct": 21.6,
+    "part_des_bords_mesures_par_les_deux_pct": 21.5,
     "ecart_median_m": 1.25,
     "ecart_p90_m": 4.0
   },
@@ -42,13 +42,13 @@
       "troncons_interpoles_sup_20m": []
     },
     "sortie": {
-      "pk_debut_m": 5859.0,
-      "pk_fin_m": 6157.0,
+      "pk_debut_m": 5860.0,
+      "pk_fin_m": 6158.0,
       "longueur_m": 299,
       "part_interpolee_pct": 0.7,
       "troncons_interpoles_sup_20m": []
     },
-    "note": "statistiques ci-dessus calculées sur la seule zone es ; approche = début de l'axe BD TOPO (contrôle horaire) -> départ, sortie = arrivée -> point stop + 60 m (point stop au PK 6157 du nouvel axe)"
+    "note": "statistiques ci-dessus calculées sur la seule zone es ; approche = début de l'axe BD TOPO (contrôle horaire) -> départ, sortie = arrivée -> point stop + 60 m (point stop au PK 6158 du nouvel axe)"
   },
   "sources": {
     "lidar+ortho": "les deux bords mesurés, LiDAR et image concordent (< 1 m)",
@@ -70,13 +70,13 @@
   },
   "controles": {
     "largeur_min_max_m": [
-      3.49,
-      7.56
+      3.48,
+      7.84
     ],
     "quadrilateres_retournes": {
       "nombre": 0,
       "pk": []
     },
-    "longueur_depart_arrivee_sur_axe_final_m": 5857.7
+    "longueur_depart_arrivee_sur_axe_final_m": 5858.8
   }
 }

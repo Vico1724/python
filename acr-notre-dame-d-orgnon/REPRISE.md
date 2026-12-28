@@ -23,6 +23,16 @@ python scripts/photos360.py telecharger               # 1 241 photos 360°, envi
 Vidéos : script NoTube du message du directeur, une à la fois, dans `/home/user/donnees/videos`.
 LiDAR brut : dix dalles citées dans le message du directeur, dans `/home/user/donnees/lidar`.
 
+Après une correction de bord (`data/reference/bords_corrections.json`), refaire dans l'ordre, une heure environ :
+```bash
+python scripts/bords_chaussee.py ecrire && python scripts/07_chaussee_precise.py && python scripts/07b_regulariser_chaussee.py --neuf && python scripts/07c_altitudes_lidar.py
+python scripts/outils/suivre_axe.py --ecrire                             # PK des relevés
+rm -f /home/user/donnees/lidar/feuillage_couloir.npz; python scripts/usure_reelle.py releve; python scripts/gabarit_vegetation.py mesurer; python scripts/teinte_du_bord.py; python scripts/couvert_bas.py releve
+python scripts/roche_lidar.py && python scripts/vegetation_reelle.py && python scripts/sol_des_photos.py reprendre && python scripts/vert_des_photos.py && python scripts/roche_photos.py
+python scripts/mobilier_releve.py                                        # puis 08, 11, 12, 14, 15b, 10, 10b, 09, 16
+python scripts/outils/verifier_accord.py                                 # doit dire « Tout s'accorde. »
+```
+
 Après le retour des photos et du LiDAR (dans l'ordre, une quinzaine de minutes) :
 ```bash
 python scripts/lidar_brut.py extraire                                   # couloir du nuage brut
@@ -35,7 +45,7 @@ python scripts/planches_releve.py planches                              # 508 pl
 ## Où on en est (28/12/2026, 21 h 20 UTC)
 
 - [x] Étapes 0 à 6 : projet, données officielles, tracé, relief, photos aériennes, photos 360°, LiDAR brut, vidéos.
-- [x] Étapes 07, 07b, 07c : bords au mètre, lissage accepté, altitudes à 0,8 cm du LiDAR ; 20 corrections de bords après relecture de 220 vues.
+- [x] Étapes 07, 07b, 07c : bords au mètre, lissage accepté, altitudes à 0,8 cm du LiDAR ; bords relus deux fois (220 vues le 27, toute la route vue de dessus le 28) : 937 m corrigés à l'œil.
 - [x] Relevé complet des deux côtés (508 planches), de la surface, des vidéos de course ; aucun fichier de relevé vide sans raison écrite.
 - [x] Trois ponts (murs habillés par les photos), sept murets, portail et oratoires d'Orgnon, glissière en rondins, cunette en béton, grillages, ligne électrique, panneaux.
 - [x] Parois : relief du nuage brut, texture lue sur les photos à 1,25 cm, clarté corrigée du soleil, pied sans fossé.
