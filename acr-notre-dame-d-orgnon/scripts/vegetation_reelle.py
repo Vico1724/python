@@ -40,23 +40,27 @@ BUISSONS = {"chene_vert": "persistant", "filaire": "persistant", "buis": "persis
 PROCHE_M, LOIN_M = 30.0, 58.0            # au-delà de PROCHE_M du bord : seulement les plantes d'au moins 2 m
 
 
-def apparier(A, c, O):
-    """{rang de l'arbre photo : rang de la plante laser}, un pour un, du plus sûr au moins sûr."""
-    xy, tr = A[:, [c["x"], c["y"]]], A[:, [c["tx"], c["ty"]]]; g = np.flatnonzero(A[:, c["h"]] > 2.2); T, Tt = cKDTree(xy[g]), cKDTree(tr[g]); P = []
+def apparier(A, c, O, rejet=1.7):
+    """{rang de l'arbre photo : rang de la plante laser}, un pour un, au moindre coût total.
+    Un grand arbre penche vers la trouée de la route : son houppier peut être à plusieurs mètres de son pied, et le lecteur de la photo, qui ne voit
+    pas la cime, sous-estime la hauteur. Le diamètre du tronc décide donc de la taille attendue (28/12 : un pin de 18 m du PK 143 avait été pris
+    pour un petit voisin, et recevait un second tronc au ras de la route)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import min_weight_full_bipartite_matching
+    xy, tr = A[:, [c["x"], c["y"]]], A[:, [c["tx"], c["ty"]]]; g = np.flatnonzero(A[:, c["h"]] > 2.2); T = cKDTree(xy[g]); L = []; n, m = len(O), len(A)
     for i, o in enumerate(O):
-        q = np.array([float(o["x_l93"]), float(o["y_l93"])]); h = float(o["hauteur_m"] or "nan")
-        for j in set(T.query_ball_point(q, 5.0)) | set(Tt.query_ball_point(q, 3.0)):
-            k = g[j]; d = np.hypot(*(xy[k] - q)) / (0.6 + 0.55 * A[k, c["rayon"]])
+        q = np.array([float(o["x_l93"]), float(o["y_l93"])]); h = float(o["hauteur_m"] or "nan"); D = float(o["diametre_m"] or "nan"); parD = 30.0 if "pin" in o["essence"] else 26.0
+        for j in T.query_ball_point(q, 8.0):
+            k = g[j]; H, R = A[k, c["h"]], A[k, c["rayon"]]; e = np.hypot(*(xy[k] - q)) / (0.6 + 0.55 * R + 0.13 * H)
             if A[k, c["tronc"]] > 0:
-                d = min(d, np.hypot(*(tr[k] - q)) / 1.2)
-            e = d + 0.25 * A[k, c["etage"]] + (0.6 * abs(np.log(max(h, 1) / A[k, c["h"]])) if 1 < h < 25 else 0.3)
-            if d < 1.8:
-                P.append((e, i, k))
-    a, b = {}, set()
-    for e, i, k in sorted(P):
-        if i not in a and k not in b:
-            a[i] = k; b.add(k)
-    return a
+                e = min(e, np.hypot(*(tr[k] - q)) / 1.2 + 0.1)
+            if e > 1.25:
+                continue
+            e += (0.55 * abs(np.log(np.clip(parD * D, 3, 20) / H)) if np.isfinite(D) else 0.3) + (0.25 * abs(np.log(max(h, 1) / H)) if 1 < h < 25 else 0.15) + 0.2 * (A[k, c["etage"]] - 1)
+            if e < rejet:
+                L.append((i, k, e + 0.001))
+    I, J, W = [a for a, _, _ in L] + list(range(n)), [b for _, b, _ in L] + [m + a for a in range(n)], [e for _, _, e in L] + [rejet] * n
+    r, q = min_weight_full_bipartite_matching(coo_matrix((W, (I, J)), shape=(n, m + n)).tocsr()); return {int(a): int(b) for a, b in zip(r, q) if b < m}
 
 
 def _disque(im, tf, x, y, r):
@@ -115,7 +119,7 @@ def main():
     for i, q in pair.items():
         e = O[i]["essence"]; src[q] = "photo+laser"; ess[q] = e if e in NOM or e in RARES else ess[q]
         p = np.array([float(O[i]["x_l93"]), float(O[i]["y_l93"])]); 
-        if np.hypot(*(p - A[q, [c["x"], c["y"]]])) < 1.2 + 0.9 * A[q, c["rayon"]] and O[i]["conf"] != "faible":
+        if np.hypot(*(p - A[q, [c["x"], c["y"]]])) < 1.2 + 0.9 * A[q, c["rayon"]] + 0.16 * A[q, c["h"]] and O[i]["conf"] != "faible":
             pied[q] = p
         diam[q] = float(O[i]["diametre_m"] or "nan")
     lignes = [dict(x=pied[q, 0], y=pied[q, 1], hauteur_m=h[q], base_m=min(A[q, c["base"]], 0.85 * h[q]), rayon_m=A[q, c["rayon"]], essence=ess[q], diametre_m=diam[q], etage=int(A[q, c["etage"]]), source=src[q],

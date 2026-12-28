@@ -28,7 +28,8 @@ ARBRES, SOL = "Foliage/Trees/", "Foliage/GroundCover/"
 DEGAGE_M = 4.3            # au-dessus de la route : rien ne dépasse le bord de l'enrobé plus bas
 ENTRE_M = 0.05            # tolérance au bord de l'enrobé
 SURPLOMB_M = 0.8          # au-dessus de DEGAGE_M : surplomb permis en plus de celui qui est mesuré
-PENCHE_MAX = 12.0         # degrés
+PENCHE_MAX = 12.0         # degrés, feuillage
+TRONC_PENCHE_MAX = 25.0   # degrés, nos troncs : ils s'inclinent pour rejoindre un houppier décalé
 # essence -> (nom français écrit dans la table, [(modèle, malus)]). Le malus ajoute au coût : modèle moins ressemblant, ou à garder rare.
 MODELES = {
     "pin_alep": ("pin d'Alep", [("AleppoPine/SM_AleppoPine01", 0), ("AleppoPine/SM_AleppoPine02", 0), ("AleppoPine/SM_AleppoPine03", 0.12), ("AleppoPine/SM_AleppoPine04", 0.05), ("AleppoPine/SM_AleppoPine05", 0),
@@ -163,27 +164,34 @@ def entier(essence, H, base, R, rng):
         _, hm, prof, nu, _ = F[chemin.rsplit("/", 1)[1]]; s = H / hm; c = malus + rng.uniform(0, 0.30) + 0.8 * abs(math.log(s * prof.max() / max(1.35 * R, 0.16 * H))) + 0.6 * abs(nu - 0.7 * min(base / H, 0.8)) + 1.5 * max(abs(math.log(s)) - 0.75, 0)
         if mieux is None or c < mieux[0]:
             mieux = (c, chemin, s)
-    return [(f"/Game/{ARBRES}{mieux[1]}", mieux[2], 0.0, 0.0)]
+    return [(f"/Game/{ARBRES}{mieux[1]}", mieux[2], 0.0, 0.0, 1.0)]
 
 
-def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng):
+def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None, decale=(0.0, 0.0), r_tronc=0.0, penche=0.0):
     """Feuillage d'UN arbre : de un à `etages` modèles du jeu empilés le long du tronc, du haut vers le bas. Les arbres de ces bois serrés
     sont hauts et étroits, les modèles du jeu larges : posé à la bonne largeur, un seul modèle ne ferait qu'un plumet en haut d'un mât.
-    vers : décalage de l'axe vers la route, en m par m de hauteur (arbre penché).
-    Renvoie [(chemin du modèle, échelle, hauteur du pied du modèle, décalage vers l'extérieur)], du plus haut au plus bas."""
+    vers : décalage de l'axe vers la route, en m par m de hauteur (arbre penché) ; vrai : avancée mesurée des branches au-dessus de l'enrobé
+    selon la hauteur (gabarit_vegetation.avancee) ; decale : (longueur, part vers la route) de ce qui sépare encore l'axe penché du vrai
+    houppier à mi-hauteur ; r_tronc : rayon du vrai tronc ; penche : degrés.
+    Renvoie [(chemin du modèle, échelle, hauteur du pied du modèle, recul vers l'extérieur, part du décalage)], du plus haut au plus bas."""
     F = formes(); table = MODELES[essence][1]; H = max(H, 0.6); bt = DESCENTE.get(essence, 0.6) * min(base, 0.8 * H); k10 = (np.arange(10) + 0.5) / 10
-    bt = 0.0 if H < 4.0 and "pin" not in essence or bt < 0.45 else bt; Rw = min(max(1.12 * R, ELANCE.get(essence, 0.15) * H), 0.45 * H + 0.3); haut, L = H, []
+    bt = 0.0 if H < 4.0 and "pin" not in essence or bt < 0.45 else bt; Rw = min(max(1.12 * R, ELANCE.get(essence, 0.15) * H), (0.45 if "pin" in essence else 0.55) * H + 0.3); haut, L = H, []
 
-    def limite(z):
-        """Rayon permis vers la route, à la hauteur z au-dessus du pied."""
-        return bord - vers * z + np.where(z + dz < DEGAGE_M, ENTRE_M, max(surplomb, 0.0) + SURPLOMB_M)
+    def limite(z, f):
+        """Rayon permis vers la route, à la hauteur z au-dessus du pied, pour une part f du décalage."""
+        libre = np.where(z + dz < DEGAGE_M, ENTRE_M, max(surplomb, 0.0) + SURPLOMB_M); libre = libre if vrai is None else np.maximum(libre, ENTRE_M + vrai(z + dz)); return bord - vers * z - decale[1] * f + libre
+
+    def part(nu, visible, pied, zc):
+        """Part du décalage appliquée à un étage : l'axe s'écarte avec la hauteur ; un tronc du modèle, s'il se voit, doit tomber sur le nôtre ou au vrai pied."""
+        f = min(max(zc / (0.62 * H), 0.0), 1.0)
+        return f if not visible or decale[0] < 0.05 else 0.0 if pied < 0.1 else min(f, max(math.tan(math.radians(TRONC_PENCHE_MAX)) - math.tan(math.radians(penche)), 0.0) * pied / decale[0])
     while True:
         mieux = None; reste = haut - bt
         for chemin, malus in table:
-            _, hm, prof, nu, r0 = F[chemin.rsplit("/", 1)[1]]; rm = prof.max(); plein = min(reste / ((1 - nu) * hm), haut / hm)                     # `plein` : tout le feuillage qui reste, en un modèle
+            court = chemin.rsplit("/", 1)[1]; _, hm, prof, nu, r0 = F[court]; r0 = min(r0, float(prof[1])) if nu > 0 else r0; rm = prof.max(); plein = min(reste / ((1 - nu) * hm), haut / hm)                     # `plein` : tout le feuillage qui reste, en un modèle
             s = plein if plein * rm <= 1.35 * Rw else min(plein, Rw / rm * rng.uniform(0.92, 1.12)); s = min(max(s, 0.10), 1.7); recul = 0.0
             for _ in range(4):                                                                                                                  # rien sur l'enrobé sous DEGAGE_M : reculer un peu, puis réduire cet étage
-                z = haut - hm * s + k10 * hm * s; dep = prof * s - limite(np.maximum(z, 0)); pire = float(dep.max())
+                z = haut - hm * s + k10 * hm * s; f = part(nu, not L and nu > 0 and court not in FEUILLU_AU_SOL, max(haut - hm * s, 0.0), haut - 0.45 * hm * s); dep = prof * s - limite(np.maximum(z, 0), f); pire = float(dep.max())
                 if pire <= recul:
                     break
                 if L or H < 5.0 or bt == 0:
@@ -192,11 +200,12 @@ def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng):
                     k = int(dep.argmax()); s *= max((prof[k] * s - (pire - recul)) / max(prof[k] * s, 1e-6), 0.55)
             pied = max(haut - hm * s, 0.0); fait = (1 - nu) * hm * s; manque = max(reste - fait, 0.0) / max(H, 1.0)
             c = malus + rng.uniform(0, 0.22) + 0.8 * abs(math.log(s * rm / Rw)) + 0.9 * manque + 0.8 * max(-math.log(s) - 1.5, 0) + 0.10 * recul
-            if pied > 0.3 and r0 * s > 0.6 and chemin.rsplit("/", 1)[1] not in FEUILLU_AU_SOL:                                              # pied du modèle trop épais pour être posé en l'air
-                c += 0.4
+            if pied > 0.3 and nu > 0 and not L and court not in FEUILLU_AU_SOL:                                                            # tronc du modèle plus gros que le vrai : posé en l'air, il ferait une collerette sur le nôtre
+                c += 0.9 * min(max(r0 * s / max(r_tronc, 0.04) - 1.15, 0.0), 1.5) if r_tronc else 0.4 * (r0 * s > 0.6)
+            f = part(nu, not L and nu > 0 and court not in FEUILLU_AU_SOL, pied, haut - 0.45 * hm * s)
             if mieux is None or c < mieux[0]:
-                mieux = (c, chemin, s, pied, recul, nu, hm)
-        _, chemin, s, pied, recul, nu, hm = mieux; L.append((f"/Game/{ARBRES}{chemin}", s, pied, recul)); bas = pied + nu * hm * s; suite = bas + 0.32 * (1 - nu) * hm * s
+                mieux = (c, chemin, s, pied, recul, nu, hm, f)
+        _, chemin, s, pied, recul, nu, hm, f = mieux; L.append((f"/Game/{ARBRES}{chemin}", s, pied, recul, f)); bas = pied + nu * hm * s; suite = bas + 0.32 * (1 - nu) * hm * s
         if len(L) >= etages or bas - bt < max(0.12 * H, 0.5) or suite < 0.9 or suite >= haut - 0.15:
             return L
         haut = suite
@@ -205,10 +214,10 @@ def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng):
 def tronc(L, H, essence, diam, alea, penche, forme=""):
     """(modèle de tronc, échelle, hauteur de sa base au-dessus du pied) sous le feuillage étagé L ; None s'il n'en faut pas.
     forme : B2, B3, B4 = autant de gros troncs partant du pied ; S = tronc tors (lu sur les photos, ou tiré au sort dans les mêmes proportions)."""
-    F = formes(); m, s0, pied, _ = L[0]; m = m.rsplit("/", 1)[1]; bas = min(e[2] for e in L)
+    F = formes(); m, s0, pied = L[0][:3]; m = m.rsplit("/", 1)[1]; bas = min(e[2] for e in L)
     if pied < 0.10:
         return None
-    hm, r0 = F[m][1], F[m][4]; d = diam if diam and np.isfinite(diam) else float(diametre(essence, H)); r = min(max(0.5 * d, 0.03), 0.42); penche = max(math.cos(math.radians(penche)), 0.8)
+    hm, r0 = F[m][1], min(F[m][4], float(F[m][2][1])) if F[m][3] > 0 else F[m][4]; d = diam if diam and np.isfinite(diam) else float(diametre(essence, H)); r = min(max(0.5 * d, 0.03), 0.42); penche = max(math.cos(math.radians(penche)), 0.8)
     conifere = "pin" in essence or "cedre" in essence
     if forme[:1] == "B":
         haut = pied + (0.30 if m in FEUILLU_AU_SOL or len(L) > 1 else 0.06) * hm * s0; g = "Pin" if conifere else "Chene"; n = min(int(forme[1]), 3 if conifere else 4)
@@ -226,7 +235,7 @@ def tronc(L, H, essence, diam, alea, penche, forme=""):
         jonction = pied + 0.01 * hm * s0; raccord = 0.95 * r0 * s0                             # le fût rejoint le tronc du modèle
     g = "FutPin" if conifere else "FutChene"; besoin = jonction / penche + 0.35; v = "C" if forme == "S" else "AB"[int(alea * 97) % 2]
     for n in (1, 2, 3, 4, 5, 6):                                                               # le vrai rayon se retrouve à 1 m du sol, jamais plus de 1,1 fois
-        d = MODELES_DE_TRONC[f"{g}{n}{v}"]; long = d["long"]; s = min(max(r / 1.03 - RAYON_FUT * d["fuite"] * max(jonction - 1.0, 0.0), 0.6 * r, raccord), 1.10 * r) / RAYON_FUT
+        d = MODELES_DE_TRONC[f"{g}{n}{v}"]; long = d["long"]; s = min(max(r / 1.03 - RAYON_FUT * d["fuite"] * max(jonction - 1.0, 0.0), 0.6 * r, raccord), max(1.10 * r, min(1.02 * r0 * s0, 1.6 * r) if raccord else 0.0)) / RAYON_FUT
         if long * s >= besoin:
             break
     s = max(s, besoin / long)

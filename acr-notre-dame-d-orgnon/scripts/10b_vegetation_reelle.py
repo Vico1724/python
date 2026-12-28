@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import buissons_photos  # noqa: E402
 import couvert_bas  # noqa: E402
 import essences_du_paysage  # noqa: E402
+import gabarit_vegetation  # noqa: E402
 import pk_releve  # noqa: E402
 import plantes_du_bord as pb  # noqa: E402
 from acr_geo import OUT, ROOT  # noqa: E402
@@ -37,7 +38,7 @@ REF = ROOT / "data" / "reference"
 COULOIR_M = 58.0
 VERT_MINI, VERT_ROCHE = 0.15, 0.22                  # part verte du volume sous laquelle une plante basse du laser n'existe pas (sur la roche : plus sûr)
 LOIN_ENTIER_M = 24.0                                # au-delà : un modèle entier par arbre, à sa vraie hauteur
-PLUS = ["maillage", "echelle", "rehausse_m", "lacet_deg", "tangage_deg", "tronc", "tronc_echelle", "tronc_base_m", "tronc_diam_m", "bord_m"]
+PLUS = ["maillage", "echelle", "rehausse_m", "lacet_deg", "tangage_deg", "tronc", "tronc_echelle", "tronc_base_m", "tronc_diam_m", "bord_m", "decale_x_m", "decale_y_m", "tronc_lacet_deg", "tronc_tangage_deg"]
 MARQUE = "relevé laser et photos"
 GROUPE = {"chene_vert": "persistant", "filaire": "persistant", "buis": "persistant", "genevrier": "genevrier", "chene_kermes": "persistant", "lentisque": "persistant", "arbousier": "persistant",
           "olivier": "persistant", "genet": "genet", "romarin": "garrigue", "thym": "garrigue", "ciste": "garrigue", "ronces": "ronces", "lierre": "ronces", "salsepareille": "ronces", "chene_blanc": "caduc",
@@ -221,6 +222,8 @@ def main():
     z = sol(V["xy"]); z = np.where(np.isfinite(z), z, zr); dz = z - zr
     # penché : du pied vers la vraie cime
     d = V["c"] - V["xy"]; dist = np.hypot(*d.T); ang = np.where(~buis & (dist > 0.25), np.minimum(np.degrees(np.arctan2(dist, 0.62 * V["H"])), pb.PENCHE_MAX), 0.0); u = d / np.maximum(dist, 1e-6)[:, None]
+    # le houppier va à sa vraie place : ce que le penchant ne rattrape pas (12° au plus) devient un décalage du feuillage, un demi-rayon au plus
+    reste = d - u * (np.tan(np.radians(ang)) * 0.62 * V["H"])[:, None]; long_ = np.hypot(*reste.T); dec = np.where((buis | (long_ < 0.05))[:, None], 0.0, reste * np.minimum(1.0, (0.5 * V["R"] + 0.2) / np.maximum(long_, 1e-6))[:, None]); long_ = np.hypot(*dec.T)
     vers = -(u * ext).sum(1) * np.sin(np.radians(ang)); sur = np.maximum(V["R"] - bc, 0); alea = rng.random(n)
     # buissons : un modèle choisi d'après la hauteur et la largeur ; arbres : feuillage étagé (jusqu'à quatre modèles près de la route, un seul au loin)
     B_ = {k: np.zeros(n, dtype=(object if k == "maillage" else float)) for k in ("maillage", "echelle", "rayon", "haut_modele")}; feuillage = [None] * n; nom = np.empty(n, dtype=object)
@@ -237,12 +240,14 @@ def main():
         for i in k:
             if b[i] >= LOIN_ENTIER_M:
                 feuillage[i] = pb.entier(ess, float(V["H"][i]), float(V["base"][i]), float(V["R"][i]), rng); continue
-            feuillage[i] = pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(V["R"][i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2, rng)
+            gros = 0.5 * (float(V["diam"][i]) if np.isfinite(V["diam"][i]) else float(pb.diametre(ess, V["H"][i])))
+            feuillage[i] = pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(V["R"][i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2, rng,
+                                     vrai=gabarit_vegetation.avancee(pk[i], t[i]) if b[i] < 9 else None, decale=(float(long_[i]), float(-(dec[i] @ ext[i]))), r_tronc=gros, penche=float(ang[i]))
     garde = ~loin_ & ~(bout & (b >= LOIN_ENTIER_M)); bilan["morceaux_de_houppier_sans_tronc"] = int((bout & garde).sum()); bilan["morceaux_lointains_otes"] = int((bout & ~garde).sum())
     lacet = rng.uniform(-180, 180, n); lacet = np.where(ang > 0, np.degrees(np.arctan2(-u[:, 1], u[:, 0])), lacet); tang = np.where(ang > 0, -ang, np.where(buis, 0.0, rng.uniform(-2.5, 2.5, n)))
     axe = B[1]["axe"][:, :2]; F = pb.formes()
     from scipy.spatial import cKDTree
-    da = cKDTree(axe).query(V["xy"])[0]; arbres, arbustes = [], []; troncs = collections.Counter(); reduits = []
+    da = cKDTree(axe).query(V["xy"])[0]; arbres, arbustes = [], []; troncs = collections.Counter(); reduits = []; inclines = []
     for i in np.flatnonzero(garde):
         def ligne(chemin, s, pied, x, y, haut, lac):
             return {"x_l93": f"{x:.2f}", "y_l93": f"{y:.2f}", "z_sol_m": f"{z[i]:.2f}", "hauteur_m": f"{haut:.2f}", "dist_axe_m": f"{da[i]:.1f}", "pk_m": f"{pk[i]:.1f}", "cote": "gauche" if t[i] < 0 else "droite",
@@ -251,13 +256,14 @@ def main():
         if buis[i]:
             arbustes.append(ligne(B_["maillage"][i], B_["echelle"][i], 0.0, *V["xy"][i], B_["haut_modele"][i], lacet[i]) | {"diametre_m": f"{2 * B_['rayon'][i]:.2f}"}); continue
         T = None if bout[i] else pb.tronc(feuillage[i], V["H"][i], V["ess"][i], V["diam"][i], alea[i], ang[i], V["forme"][i]); diam = 0.0 if bout[i] else V["diam"][i] if np.isfinite(V["diam"][i]) else float(pb.diametre(V["ess"][i], V["H"][i]))
-        for e, (chemin, s, pied, recul) in enumerate(feuillage[i]):
-            m = chemin.rsplit("/", 1)[1]; x, y = V["xy"][i] + ext[i] * recul * (e > 0 or pied < 0.1); lac = lacet[i] if ang[i] > 0 else (lacet[i] + 137.0 * e + 180) % 360 - 180
-            q = ligne(chemin, s, pied, x, y, pied + F[m][1] * s, lac) | {"diametre_houppier_m": f"{2 * F[m][2].max() * s:.1f}", "essence": nom[i], "regle_essence": MARQUE, "detection": "étage de feuillage" if e else "photo" if V["photo"][i] else "laser", "tronc_diam_m": "0.00" if e else f"{diam:.2f}"}
+        for e, (chemin, s, pied, recul, part) in enumerate(feuillage[i]):
+            m = chemin.rsplit("/", 1)[1]; x, y = V["xy"][i]; ecart = dec[i] * part + ext[i] * recul * (e > 0 or pied < 0.1); lac = lacet[i] if ang[i] > 0 else (lacet[i] + 137.0 * e + 180) % 360 - 180
+            q = ligne(chemin, s, pied, x, y, pied + F[m][1] * s, lac) | {"diametre_houppier_m": f"{2 * F[m][2].max() * s:.1f}", "essence": nom[i], "regle_essence": MARQUE, "detection": "étage de feuillage" if e else "photo" if V["photo"][i] else "laser", "tronc_diam_m": "0.00" if e else f"{diam:.2f}", "decale_x_m": f"{ecart[0]:.2f}", "decale_y_m": f"{ecart[1]:.2f}"}
             if T and not e:
-                q |= {"tronc": T[0], "tronc_echelle": f"{T[1]:.3f}", "tronc_base_m": f"{T[2]:.2f}"}; troncs[T[0]] += 1
+                haut_ = max(pied + (0.0 if len(feuillage[i]) == 1 and m not in pb.FEUILLU_AU_SOL else 0.30 * F[m][1] * s), 0.5); w = u[i] * math.sin(math.radians(ang[i])) * haut_ + ecart; a_ = min(math.degrees(math.atan2(float(np.hypot(*w)), haut_ * math.cos(math.radians(ang[i])))), pb.TRONC_PENCHE_MAX)
+                q |= {"tronc": T[0], "tronc_echelle": f"{T[1]:.3f}", "tronc_base_m": f"{T[2]:.2f}", "tronc_lacet_deg": f"{math.degrees(math.atan2(-w[1], w[0])) if np.hypot(*w) > 0.03 else lac:.1f}", "tronc_tangage_deg": f"{-a_:.1f}"}; troncs[T[0]] += 1; inclines.append(a_)
             arbres.append(q)
-        if abs(max(p + F[c.rsplit("/", 1)[1]][1] * s for c, s, p, _ in feuillage[i]) - V["H"][i]) > 0.5:
+        if abs(max(p + F[c.rsplit("/", 1)[1]][1] * s for c, s, p, *_ in feuillage[i]) - V["H"][i]) > 0.5:
             reduits.append(i)
     # au-delà du couloir : le semis de l'étape 10, avec l'essence de la carte
     fa, fb = OUT / "arbres.csv", OUT / "arbustes.csv.gz"; r = list(csv.DictReader(open(fa, encoding="utf-8"))); champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if q.get("regle_essence") != MARQUE]
@@ -279,7 +285,7 @@ def main():
     pres = garde & ~buis & (b < 10); ne = np.array([len(f) if f else 0 for f in feuillage]); bas = np.array([min(e[2] for e in f) if f else 0.0 for f in feuillage])
     bilan |= {"arbres_reels": int((garde & ~buis).sum()), "modeles_de_feuillage": len(arbres), "buissons_reels": len(arbustes), "arbres_au_dela": len(hors), "arbustes_au_dela": len(hors_b), "pieds_ecartes_de_la_route": deplaces,
               "retires_trop_loin_de_leur_place": int((~garde).sum()), "dont_photographies": int((~garde & V["photo"]).sum()), "hauteur_changee_de_plus_de_50_cm": len(reduits), "dont_a_moins_de_10_m": int(sum(b[i] < 10 for i in reduits)),
-              "a_moins_de_10_m": {"arbres": int(pres.sum()), "etages_moyens": round(float(ne[pres].mean()), 2), "feuillage_au_sol": int((bas[pres] < 0.3).sum()), "bas_du_feuillage_median_m": round(float(np.median(bas[pres])), 2), "penches": int((ang[pres] > 3).sum())},
+              "a_moins_de_10_m": {"arbres": int(pres.sum()), "etages_moyens": round(float(ne[pres].mean()), 2), "feuillage_au_sol": int((bas[pres] < 0.3).sum()), "bas_du_feuillage_median_m": round(float(np.median(bas[pres])), 2), "houppiers_decales_de_plus_de_50_cm": int((long_[pres] > 0.5).sum()), "troncs_inclines_de_plus_de_12_deg": int(sum(a > 12.5 for a in inclines)), "penches": int((ang[pres] > 3).sum())},
               "echelles_5_50_95": [round(float(v), 2) for v in np.percentile([float(q["echelle"]) for q in arbres], [5, 50, 95])], "troncs": dict(sorted(troncs.items())),
               "modeles": dict(collections.Counter(q["element_jeu_propose"] for q in arbres).most_common())}
     (OUT / "vegetation_reelle_bilan.json").write_text(json.dumps(bilan, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"); print(json.dumps(bilan, ensure_ascii=False))

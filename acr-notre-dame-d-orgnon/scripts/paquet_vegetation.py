@@ -65,7 +65,7 @@ def poser(P, m16, ref, sol, pkf, arbres, buissons):
     for famille, rows in (("reelles", arbres), ("broussailles", buissons)):
         if not rows:
             continue
-        ue, pk, lac, tan, haut = lieux(rows, 0.05); s, re, H = (np.array([float(r[k]) for r in rows]) for k in ("echelle", "rehausse_m", "hauteur_m")); p = ue + haut * (100 * re)[:, None]; p[:, 2] -= 100 * (0.05 * H if famille == "broussailles" else 0); G = {}
+        ue, pk, lac, tan, haut = lieux(rows, 0.05); s, re, H = (np.array([float(r[k]) for r in rows]) for k in ("echelle", "rehausse_m", "hauteur_m")); p = ue + haut * (100 * re)[:, None]; p[:, :2] += 100 * np.array([[float(r.get("decale_x_m") or 0), -float(r.get("decale_y_m") or 0)] for r in rows]); p[:, 2] -= 100 * (0.05 * H if famille == "broussailles" else 0); G = {}
         for i, r in enumerate(rows):
             if r["maillage"] == "aucun":                                      # arbre mort : un tronc, pas de feuillage
                 continue
@@ -75,8 +75,8 @@ def poser(P, m16, ref, sol, pkf, arbres, buissons):
         if famille == "reelles":
             sous = [i for i, r in enumerate(rows) if r["tronc"]]; M = troncs_du_projet(P, m16, {rows[i]["tronc"] for i in sous}); G = {}
             for i in sous:
-                r = rows[i]; chemin, piv = M[r["tronc"]]; e = float(r["tronc_echelle"]); a, t = math.radians(lac[i]), tan[i]; X, Y, Z = m16._axes_ue(t, lac[i], 0.0); q = ue[i] + haut[i] * 100 * float(r["tronc_base_m"]) + e * (piv[0] * X + piv[1] * Y + piv[2] * Z)
-                G.setdefault(chemin, []).append([i, f"{q[0]:.1f}", f"{q[1]:.1f}", f"{q[2]:.1f}", r["lacet_deg"], "1.00", f"{pk[i]:.0f}", r["essence"], "", f"{e:.3f}", r["tangage_deg"]])
+                r = rows[i]; chemin, piv = M[r["tronc"]]; e = float(r["tronc_echelle"]); la, t = float(r.get("tronc_lacet_deg") or lac[i]), float(r.get("tronc_tangage_deg") or tan[i]); X, Y, Z = m16._axes_ue(t, la, 0.0); q = ue[i] + _axe_haut(np.array([t]), np.array([la]))[0] * 100 * float(r["tronc_base_m"]) + e * (piv[0] * X + piv[1] * Y + piv[2] * Z)
+                G.setdefault(chemin, []).append([i, f"{q[0]:.1f}", f"{q[1]:.1f}", f"{q[2]:.1f}", f"{la:.1f}", "1.00", f"{pk[i]:.0f}", r["essence"], "", f"{e:.3f}", f"{t:.1f}"])
             for chemin, L in sorted(G.items()):
                 groupe("troncs", chemin, L, {"distances_de_disparition_cm": DISPARITION["troncs"], "ombre_dynamique": True})
     print(f"  vraies plantes du couloir : {len(arbres)} arbres, {len(buissons)} buissons, {sum(v for k, v in bilan.items() if k.startswith('GC_Troncs'))} troncs du projet")

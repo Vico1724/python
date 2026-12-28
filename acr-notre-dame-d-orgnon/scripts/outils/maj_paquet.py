@@ -18,8 +18,9 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ICI))
 _s = importlib.util.spec_from_file_location("paquet16", ICI / "16_paquet_unreal.py")
-m16 = importlib.util.module_from_spec(_s); _s.loader.exec_module(m16)
-FAMILLES = {"vegetation": ("reelles", "broussailles", "troncs"), "mobilier": ("mobilier",), "roche": ("roche",), "constructions": ("constructions",)}
+m16 = importlib.util.module_from_spec(_s); sys.modules["paquet16"] = m16; _s.loader.exec_module(m16)
+FAMILLES = {"vegetation": ("reelles", "broussailles", "troncs"), "mobilier": ("mobilier", "objets"), "roche": ("roche",), "constructions": ("constructions",)}
+PARTAGES = ("MaterialInstance", "Texture2D", "StaticMesh")          # déjà dans le paquet pour une autre famille : gardés tels quels
 
 
 def main():
@@ -31,7 +32,7 @@ def main():
     for e in M["elements"]:
         if e not in garde and "fichier" in e and (S / e["fichier"]).exists():
             (S / e["fichier"]).unlink()
-    P.elements = garde; P.vus = {e["nom"] for e in garde}; sol = m16.Sol(); print(f"paquet relu, {len(M['elements']) - len(garde)} éléments à refaire ({time.time() - t0:.0f} s)", flush=True)
+    P.elements = garde; P.vus = {e["nom"] for e in garde}; neuf = P.ajoute; P.ajoute = lambda e: next(x for x in P.elements if x["nom"] == e["nom"]) if e["nom"] in P.vus and e["type"] in PARTAGES else neuf(e); sol = m16.Sol(); print(f"paquet relu, {len(M['elements']) - len(garde)} éléments à refaire ({time.time() - t0:.0f} s)", flush=True)
     if "vegetation" in quoi:
         import paquet_vegetation
         a = [r for r in csv.DictReader(open(m16.OUT / "arbres.csv", encoding="utf-8")) if r.get("maillage")]

@@ -19,6 +19,7 @@ import argparse
 import csv
 import json
 import math
+import os
 import sys
 import time
 import zlib
@@ -83,9 +84,12 @@ def table(fichier):
     """CSV d'instances -> dictionnaire de colonnes ; copie binaire gardée à côté tant que le CSV n'a pas changé."""
     f = PAQUET / fichier; c = f.with_suffix(".npz"); s = f.stat()
     if c.exists():
-        d = dict(np.load(c, allow_pickle=False))
-        if tuple(d.pop("_cle")) == (s.st_size, int(s.st_mtime)):
-            return d
+        try:
+            d = dict(np.load(c, allow_pickle=False))
+            if tuple(d.pop("_cle")) == (s.st_size, int(s.st_mtime)):
+                return d
+        except (OSError, ValueError, EOFError, KeyError):      # copie en cours d'écriture par un autre Blender
+            pass
     with open(f, encoding="utf-8") as h:
         L = list(csv.reader(h))
     noms, L = L[0], L[1:]; d = {}
@@ -95,7 +99,7 @@ def table(fichier):
             d[n] = np.array([float(x) if x else np.nan for x in v])
         except ValueError:
             d[n] = np.array(v)
-    np.savez(c, _cle=np.array([s.st_size, int(s.st_mtime)]), **d)
+    t = c.with_name(f"{c.stem}.{os.getpid()}.npz"); np.savez(t, _cle=np.array([s.st_size, int(s.st_mtime)]), **d); os.replace(t, c)
     return d
 
 
@@ -304,9 +308,11 @@ def plante(essence, nom, haut, large, profil, mats, fin=False):
     q = np.sqrt(rng.uniform(0.12, 1.0, nt)) if genre != "buisson" else np.sqrt(rng.uniform(0.2, 1.0, nt)); a = rng.uniform(0, 2 * math.pi, nt)
     rt = np.clip({"pin": 0.17, "feuillu": 0.19, "buisson": 0.24}[genre] * r.max() * rng.uniform(0.7, 1.35, nt), 0.05, 1.6); rr = np.maximum(rm - rt * 0.8, 0.0) * q
     T = np.column_stack([rr * np.cos(a), rr * np.sin(a), np.clip(zt, rt * 0.5, haut - rt * 0.45)])
-    n = int(n * min(1.0, (haut / 4.0) ** 0.7 + 0.25)); i = rng.choice(nt, n, p=rt ** 2 / (rt ** 2).sum()); d = rng.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
+    n = int(n * min(1.0, (haut / 4.0) ** 0.7 + 0.25)); taille *= min(1.0, 0.4 + haut / 8.0)
+    # surface de feuilles : quatre fois la silhouette au moins, sinon les grands modèles (posés à petite échelle près de la route) semblaient nus
+    manque = 4.0 * float((2 * r[z >= nu]).sum() * haut / 10) / (n * 1.05 * taille ** 2 * (2.2 if genre == "pin" else 1.0)); n = int(n * min(max(manque, 1.0), 1.6)); taille *= math.sqrt(max(manque / 1.6, 1.0)); i = rng.choice(nt, n, p=rt ** 2 / (rt ** 2).sum()); d = rng.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
     ap = np.array([1.0, 1.0, 0.55 if genre == "pin" else 0.75]); C = T[i] + d * (rt[i] * rng.uniform(0.55, 1.0, n) ** 0.5)[:, None] * ap; C[:, 2] = np.clip(C[:, 2], 0.02, haut)
-    P, F = _cartes(C, taille * min(1.0, 0.4 + haut / 8.0), rng, 2.2 if genre == "pin" else 1.0); nu_ = np.repeat(np.clip(0.9 + 0.35 * (C[:, 2] - T[i][:, 2]) / rt[i] + rng.normal(0, 0.14, n), 0.35, 1.5), 4)
+    P, F = _cartes(C, taille, rng, 2.2 if genre == "pin" else 1.0); nu_ = np.repeat(np.clip(0.9 + 0.35 * (C[:, 2] - T[i][:, 2]) / rt[i] + rng.normal(0, 0.14, n), 0.35, 1.5), 4)
     ch = []; ep = {"pin": 0.018, "feuillu": 0.02, "buisson": 0.010}[genre] * haut
     if haut > 1.2:
         top = haut * (0.9 if genre == "pin" else 0.7); zz = np.linspace(-0.3, top, 9); c = np.cumsum(rng.normal(0, 0.012 * haut, (9, 2)), 0) * (genre != "buisson"); axe = np.column_stack([c - c[0], zz])

@@ -18,7 +18,7 @@
   {"type": "voiture_garee_monospace", "pk_m": 8.8, "cote": "g", "decalage_m": 2.0, "lacet_en_plus_deg": 23, "source": "g1 0 s et 24,2 s, zv 14,2 s"},
   {"type": "voiture_garee_fourgon", "pk_m": 1.6, "cote": "g", "decalage_m": 6.0, "lacet_en_plus_deg": -90, "source": "g1 0 s, zv 3 s (fourgon blanc, avant vers le bois ; avancé de 2,5 m : celui du jeu est plus long et dépasserait du replat)"},
   {"type": "voiture_garee_fourgon", "pk_m": 26.0, "cote": "d", "decalage_m": 1.75, "lacet_en_plus_deg": 0, "source": "g1 0 s (dépanneuse à plateau : le jeu n'en a pas, fourgon à la place)"},
-  {"type": "voiture_garee_organisation", "pk_m": 142.0, "cote": "g", "decalage_m": 4.0, "lacet_en_plus_deg": -85, "source": "g1 32,6 s"}
+  {"type": "voiture_garee_break", "pk_m": 141.6, "cote": "g", "decalage_m": 4.6, "lacet_en_plus_deg": -104, "source": "g1 32,4 à 33,2 s : break bleu nuit garé dans l'entrée du petit chemin, juste derrière le poteau et le bout du parapet"}
  ],
  "parcours": [
   {"type": "projet_RadioAnnonceMat", "pk_m": 897.6, "cote": "g", "decalage_m": 1.2, "lacet_en_plus_deg": 0, "source": "g1 67,5 à 69 s : juste après le poteau du PK 896"},
