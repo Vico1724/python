@@ -92,6 +92,40 @@ def elaguer(S, F, modeles):
     return out, {"etages_otes": n[0], "etages_retrecis": n[1], "cimes_retrecies": n[2]}
 
 
+# --- 10b : devant la roche nue --------------------------------------------------------------------------------
+NU, PLAGE_ROCHE = 0.70, 10                                  # part de roche nue derrière un modèle, et nombre de regards (mailles de 50 cm) à partir desquels il est de trop
+
+
+def regards_vers_la_roche():
+    """Regards des deux photos les plus proches vers les parois, une maille de 50 cm sur l'autre : (maille, appareil, part de vert que la photo y montre)."""
+    import chaussee_photos as cp
+    import roche_lidar
+    from scipy.ndimage import gaussian_filter
+    from scipy.spatial import cKDTree
+    R = roche_lidar.charger()[0]; d = np.load(RACINE / "data" / "reference" / "sol_des_photos.npz"); C = cp.poses()[2]; K = cKDTree(C[:, :2]); X, V, A = [], [], []
+    for c in "gd":
+        v = d[f"roche_{c}_vert"]; n, k = min(len(v), len(R[c][0])), v.shape[1]; v = v[:n]; vu = R[c][1][:n, :k] & (v < 255); g = gaussian_filter(np.where(vu, v / 100.0, 0.0).astype(np.float32), 0.8) / np.maximum(gaussian_filter(vu.astype(np.float32), 0.8), 1e-3); w = np.zeros_like(vu); w[::2, ::2] = True; i, j = np.nonzero(vu & w); P = R[c][0][i, j]; dist, q = K.query(P[:, :2], 2)
+        for e in range(2):
+            m = dist[:, e] < 9.0; X.append(P[m]); V.append(g[i, j][m]); A.append(C[q[m, e]])
+    return np.concatenate(X), np.concatenate(A), np.concatenate(V)
+
+
+def devant_la_roche(F, lignes_csv, regards):
+    """Lignes d'arbres.csv et d'arbustes dont le modèle cache surtout de la roche que les photos montrent nue : {rang : regards cachés}."""
+    from scipy.spatial import cKDTree
+    X, A, V = regards; v = lambda r, k: float(r.get(k) or 0)  # noqa: E731
+    I = [i for i, r in enumerate(lignes_csv) if v(r, "bord_m") < 11 and r["maillage"] not in ("", "aucun")]; T = [lignes_csv[i] for i in I]; m = [r["maillage"].rsplit("/", 1)[1] for r in T]; s = np.array([float(r["echelle"]) for r in T]); a = np.radians([-float(r["tangage_deg"]) for r in T]); lac = np.radians([float(r["lacet_deg"]) for r in T]); h = np.array([v(r, "rehausse_m") for r in T])
+    pen = np.column_stack([np.sin(a) * np.cos(lac), -np.sin(a) * np.sin(lac)]); xy = np.array([(float(r["x_l93"]) + v(r, "decale_x_m"), float(r["y_l93"]) + v(r, "decale_y_m")) for r in T]) + pen * h[:, None]; zp = np.array([float(r["z_sol_m"]) for r in T]) + h * np.cos(a); H_ = np.array([F[n][1] for n in m]) * s; P = np.array([F[n][2] for n in m]) * s[:, None]
+    cache, nu = np.zeros(len(T)), np.zeros(len(T)); r = np.linspace(0.1, 0.985, 28); K = cKDTree(xy + pen * H_[:, None] / 2)
+    for i0 in range(0, len(X), 4000):
+        e = slice(i0, i0 + 4000); D = X[e] - A[e]; Q = (A[e][:, None] + r[None, :, None] * D[:, None]).reshape(-1, 3); L = np.linalg.norm(D, axis=1); pres = K.query_ball_point(Q[:, :2], 3.2); nb = np.array([len(p) for p in pres])
+        if not nb.sum():
+            continue
+        j = np.repeat(np.arange(len(Q)), nb); k = np.concatenate([np.array(p, int) for p in pres if p]); f = (Q[j, 2] - zp[k]) / H_[k]; ok = (f > 0) & (f < 1); j, k, f = j[ok], k[ok], f[ok]; q = np.hypot(*(Q[j, :2] - xy[k] - pen[k] * (f * H_[k])[:, None]).T); ok = q < 0.8 * P[k, np.clip((f * 10).astype(int), 0, 9)]
+        c, n = np.unique(k[ok].astype(np.int64) * 4000 + j[ok] // len(r), return_counts=True); k, j = c // 4000, (c % 4000).astype(int); ok = n * L[j] * 0.885 / 27 > 0.3; np.add.at(cache, k[ok], 1); np.add.at(nu, k[ok], V[e][j[ok]] < 0.15)
+    return {I[i]: int(cache[i]) for i in np.flatnonzero((cache >= PLAGE_ROCHE) & (nu > NU * cache))}
+
+
 # --- 10b : feuillage manquant ---------------------------------------------------------------------------------
 def famille(essence):
     e = essence.lower(); return "pin" if e.startswith("pin") else "persistant" if any(k in e for k in ("vert", "olivier", "cypr", "genévrier", "thuya", "cèdre")) else "caduc"
@@ -160,6 +194,57 @@ def completer(S, F, arbres, arbustes, otes, lignes, B, axe, sol, marque):
         out.append({"x_l93": f"{x:.2f}", "y_l93": f"{y:.2f}", "z_sol_m": f"{z[i]:.2f}", "hauteur_m": f"{pied + F[m][1] * s:.2f}", "diametre_houppier_m": f"{2 * F[m][2].max() * s:.1f}", "essence": ess, "famille_jeu": ch[len("/Game/"):].rsplit("/", 1)[0], "element_jeu_propose": m, "regle_essence": marque, "dist_axe_m": f"{da[i]:.1f}", "pk_m": f"{pk[i]:.1f}",
                     "cote": "gauche" if t[i] < 0 else "droite", "detection": ORIGINE, "maillage": ch, "echelle": f"{s:.3f}", "rehausse_m": f"{pied:.2f}", "lacet_deg": f"{rng.uniform(-180, 180):.1f}", "tangage_deg": "0.0", "tronc_diam_m": "0.00", "bord_m": f"{b[i]:.2f}", "decale_x_m": "0.00", "decale_y_m": "0.00"})
     return out, {"cubes_du_laser": total, "nus_avant": nus, "nus_apres": int(man.sum()), "ajoutes": len(out), "otes_devant_un_tronc": int(devant.sum()), "refus": refus}
+
+
+# --- 10b : rien ne flotte -------------------------------------------------------------------------------------
+ECART_MAXI, JEU = 1.35, 0.25                                # m : un feuillage sans support est rapproché de son voisin d'autant au plus ; recouvrement voulu
+
+
+def _tranches(F, T):
+    """Dix tranches par modèle, plus une tous les 50 cm le long des troncs posés : (rang du modèle, centre, rayon, demi-hauteur)."""
+    v = lambda r, k: float(r.get(k) or 0)  # noqa: E731
+    n = len(T); m = [r["maillage"].rsplit("/", 1)[1] for r in T]; s = np.array([float(r["echelle"]) for r in T]); a = np.radians([-float(r["tangage_deg"]) for r in T]); lac = np.radians([float(r["lacet_deg"]) for r in T]); h = np.array([v(r, "rehausse_m") for r in T]); H_ = np.array([F[q][1] for q in m]) * s; P = np.array([F[q][2] for q in m]) * s[:, None]
+    pen = np.column_stack([np.sin(a) * np.cos(lac), -np.sin(a) * np.sin(lac)]); pied = np.array([(float(r["x_l93"]), float(r["y_l93"]), float(r["z_sol_m"])) for r in T]); xy = pied[:, :2] + [[v(r, "decale_x_m"), v(r, "decale_y_m")] for r in T] + pen * h[:, None]; z = pied[:, 2] + h * np.cos(a)
+    I = np.repeat(np.arange(n), 10); f = np.tile((np.arange(10) + 0.5) / 10, n); Q = np.column_stack([xy[I] + pen[I] * (f * H_[I])[:, None], z[I] + f * H_[I]]); R = P[I, np.tile(np.arange(10), n)]; feuille = R > 0.15 * P.max(1)[I]; seul = np.array([bool(r.get("tronc")) or v(r, "rehausse_m") < 1.0 for r in T]); ok = feuille | seul[I]; X = [(I[ok], Q[ok], np.maximum(R[ok], 0.2), 0.06 * H_[I[ok]] + 0.17)]
+    for i, r in enumerate(T):
+        if r.get("tronc"):
+            b, l = math.radians(-float(r["tronc_tangage_deg"])), math.radians(float(r["tronc_lacet_deg"])); t = np.arange(0.5, h[i] + 0.3 * H_[i], 0.5)
+            if len(t):
+                X.append((np.full(len(t), i), pied[i] + t[:, None] * [math.sin(b) * math.cos(l), -math.sin(b) * math.sin(l), math.cos(b)], np.full(len(t), 0.2), np.full(len(t), 0.3)))
+    return [np.concatenate([x[k] for x in X]) for k in range(4)] + [seul, P.max(1)]
+
+
+def raccrocher(F, arbres, B):
+    """Aucun feuillage ne reste en l'air : un modèle sans tronc et qui ne touche aucun arbre porté est rapproché de son voisin (1,35 m au plus), reçoit un tronc
+    s'il est gros et à plus de 4 m de la route, sinon il est ôté. Rend (lignes gardées, bilan)."""
+    import plantes_du_bord as pb
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    pris = [i for i, r in enumerate(arbres) if r["maillage"] not in ("", "aucun")]; T = [arbres[i] for i in pris]; n = len(T); I, Q, R, D, seul, large = _tranches(F, T); K = cKDTree(Q); k = np.flatnonzero(~seul[I]); L = K.query_ball_point(Q[k], np.minimum(R[k], 6.0) + 3.5); nb = np.array([len(x) for x in L]); u = np.repeat(k, nb); w = np.concatenate([np.array(x, int) for x in L])
+    ok = (I[u] != I[w]) & (np.hypot(*(Q[u, :2] - Q[w, :2]).T) < R[u] + R[w] - 0.05) & (np.abs(Q[u, 2] - Q[w, 2]) < D[u] + D[w]); _, lab = connected_components(coo_matrix((np.ones(int(ok.sum()), np.int8), (I[u[ok]], I[w[ok]])), shape=(n, n)), directed=False); porte = np.zeros(lab.max() + 1, bool); porte[lab[seul]] = True; vole = ~porte[lab]
+    g = np.flatnonzero(~vole[I]); Kg = cKDTree(Q[g]); bilan = {"en_l_air": int(vole.sum()), "rapproches": 0, "troncs_donnes": 0, "otes": 0}; oter = set(); b = np.array([float(r.get("bord_m") or 99) for r in T]); tr = {i: [] for i in np.flatnonzero(vole)}
+    for q in np.flatnonzero(vole[I]):
+        tr[I[q]].append(q)
+    cle = {x[0]: c for c, x in pb.MODELES.items()}
+    for c in np.unique(lab[vole]):
+        J = np.flatnonzero(lab == c); q = np.concatenate([tr[j] for j in J]).astype(int); mieux = (99.0, None)
+        for a, x in zip(q, Kg.query_ball_point(Q[q], R[q] + 5.0)):
+            if x:
+                x = g[np.array(x, int)]; dh = np.hypot(*(Q[x, :2] - Q[a, :2]).T) - R[a] - R[x]; dv = np.abs(Q[x, 2] - Q[a, 2]) - D[a] - D[x]; e = np.hypot(np.maximum(dh + JEU, 0), np.maximum(dv + 0.1, 0)); j = int(e.argmin())
+                if e[j] < mieux[0]:
+                    d = Q[x[j]] - Q[a]; l = max(float(np.hypot(d[0], d[1])), 1e-6); mieux = (float(e[j]), np.array([d[0] / l * max(dh[j] + JEU, 0), d[1] / l * max(dh[j] + JEU, 0), math.copysign(max(dv[j] + 0.1, 0), d[2])]))
+        if mieux[0] <= ECART_MAXI:
+            for j in J:
+                r = T[j]; r["decale_x_m"] = f"{float(r.get('decale_x_m') or 0) + mieux[1][0]:.2f}"; r["decale_y_m"] = f"{float(r.get('decale_y_m') or 0) + mieux[1][1]:.2f}"; r["rehausse_m"] = f"{float(r['rehausse_m']) + mieux[1][2]:.2f}"; r["hauteur_m"] = f"{float(r['hauteur_m']) + mieux[1][2]:.2f}"
+            bilan["rapproches"] += len(J); continue
+        j = J[int(large[J].argmax())]; r = T[j]
+        if large[j] >= 1.2 and b[j] >= 4.0 and r["essence"] in cle:
+            ess = cle[r["essence"]]; haut = float(r["hauteur_m"]); diam = float(pb.diametre(ess, haut)); t = pb.tronc([(r["maillage"], float(r["echelle"]), float(r["rehausse_m"]), 0.0, 0.0)], haut, ess, diam, 0.5, 0.0, "")
+            if t:
+                r |= {"tronc": t[0], "tronc_echelle": f"{t[1]:.3f}", "tronc_base_m": f"{t[2]:.2f}", "tronc_lacet_deg": r["lacet_deg"], "tronc_tangage_deg": "0.0", "tronc_diam_m": f"{diam:.2f}"}; bilan["troncs_donnes"] += 1; continue
+        oter |= {pris[i] for i in J}; bilan["otes"] += len(J)
+    return [r for i, r in enumerate(arbres) if i not in oter], bilan
 
 
 if __name__ == "__main__":

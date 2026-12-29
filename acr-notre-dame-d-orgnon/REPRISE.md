@@ -42,7 +42,7 @@ python scripts/bords_chaussee.py lidar && python scripts/bords_chaussee.py photo
 python scripts/planches_releve.py planches                              # 508 planches de lecture
 ```
 
-## Où on en est (29/12/2026, 10 h UTC)
+## Où on en est (29/12/2026, 11 h UTC)
 
 - [x] Étapes 0 à 6 : projet, données officielles, tracé, relief, photos aériennes, photos 360°, LiDAR brut, vidéos.
 - [x] Étapes 07, 07b, 07c : bords au mètre, lissage accepté, altitudes à 0,8 cm du LiDAR ; bords relus deux fois (220 vues le 27, toute la route vue de dessus le 28) : 937 m corrigés à l'œil.
@@ -60,6 +60,8 @@ python scripts/planches_releve.py planches                              # 508 pl
 - [x] Versants : teinte de sous-bois sous les arbres lointains (`sous_vegetation.py`, repris de La Sainte Baume) ; aires de gravier à leur vraie clarté.
 - [x] Troncs du bord : trouvés et mesurés sur les photos (`troncs_photos.py`, `largeur_troncs.py`), puis placés au centimètre et débarrassés des doublons (`places_troncs.py`, 12 min ; 2 287 gardés sur 3 466) ; les houppiers du laser sont posés dessus. Échos du laser sur les troncs triés (`colonnes_laser.py`). Poteaux et panneaux recoupés (`poteaux_photos.py`). Oliveraies et vergers (`vergers.py`). Blocs de calcaire usés (`blocs_naturels.py`).
 - [x] Sous-bois vert (lierre, rejets) que le laser ne sépare pas du sol : `sous_bois_photos.py lire` (6 min, lit les photos), puis 10b, `chercher` (90 s, chaque photo vote pour les carreaux de sol nu de notre décor), 10b à nouveau ; `controler` dit ce qui reste. Table `data/reference/sous_bois_photos.csv.gz`, lue par 10b.
+- [x] Arbres accordés au laser cube par cube (`feuillage_manquant.py`, carte `data/reference/feuillage_laser.npz` écrite par `feuillage_manquant.py garder`) : 10b rétrécit ou ôte les étages que le laser n'a pas vus, retire les plantes posées devant la roche que les photos montrent nue, puis ajoute le feuillage qui manque ; 95 % du vrai feuillage est couvert, 90 à 95 % du nôtre est à sa place.
+- [x] Pied des parois (`pierraille.pied_des_parois`) : cailloux, herbes sèches et terre entre l'enrobé et la roche, comme sur les photos. Garrigue entre les PK 2900 et 5000 au lieu de l'herbe au-dessus des talus (`sous_bois_photos.GARRIGUE`).
 - [x] Troncs sans preuve : un tronc que nulle photo ne montre nettement et de note faible n'est plus posé (332 sur 2 287, buissons ou parois) ; plus de tronc sur un poteau.
 - [x] Lumière commune des photos (`lumiere_photos.py lire`, puis `caler`, 3 min) : l'appareil a cinq objectifs qui règlent chacun leur pose ; gain par direction dans `data/reference/lumiere_photos.csv`. À relancer avant `roche_photos.py` si les photos changent.
 - [ ] Boucle photo / rendu : essais r1 à r8, puis premier tour complet (`python scripts/comparaison_photos.py <dossier> tour --ech 12` : 91 panoramas de 270°, environ 75 minutes en arrière-plan), lu par des agents (consigne : `docs/releve/consigne_tour.md`), bilan par `scripts/outils/ecarts_du_tour.py` ; `scripts/outils/silhouettes.py` compare la part de ciel. Il en faut deux au moins.
@@ -84,4 +86,5 @@ python scripts/comparaison_photos.py /home/user/donnees/comparaison/tour1 tour -
 python scripts/outils/teintes_des_vues.py /home/user/donnees/comparaison/tour1                 # écarts de teinte par matière
 ```
 Lire les panoramas (écart : PK, côté, catégorie, gravité 1 à 3), corriger par cause, puis deuxième tour.
-Après un changement de plantes seulement : `python scripts/10b_vegetation_reelle.py && python scripts/outils/maj_paquet.py vegetation` (30 s au lieu de 7 min).
+Après un changement de plantes seulement : `python scripts/10b_vegetation_reelle.py && python scripts/outils/maj_paquet.py vegetation` (1 min 30 au lieu de 10 min), puis 09 (troncs heurtés). Autres familles de `maj_paquet.py` : `herbes` (touffes, cailloux, pied des parois, 45 s), `mobilier` (3 s), `litiere`, `roche`, `constructions`.
+Si les arbres changent beaucoup : 10b → `sous_bois_photos.py chercher` → 10b (le sol découvert est relu sur les photos).

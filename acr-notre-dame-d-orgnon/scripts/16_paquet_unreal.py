@@ -2168,12 +2168,13 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     # NDO (28/12/2026) : à moins de dix mètres, les touffes suivent la carte de l'herbe lue sur les photos, à 25 cm près
     import plantes_du_bord
     import sol_des_photos
+    import sous_bois_photos
     pk_, t_, b_, _ = plantes_du_bord.au_bord(xy, plantes_du_bord.bords()); vu_, h_, _ = sol_des_photos.au_point(pk_, t_ < 0, b_)
     w = np.where(fr, vu_ * h_, (1.0 - vu_) * w + vu_ * (0.95 * h_ + 0.04))
     # NDO (29/12/2026) : là où les photos de septembre montrent du feuillage vert, ce sont des arbustes (posés par 10b) : l'herbe ne pousse qu'entre eux
     ve_ = np.clip(sol_des_photos.verdure_au_point(pk_, t_ < 0, b_), 0.0, 1.0); w *= 1.0 - 0.9 * ve_
     # garrigue (du feuillage vert dès un mètre et demi du bord) : herbe plus rare, et sèche plutôt que verte ; les prés gardent leur herbe verte
-    garrigue = np.clip((ve_ - 0.08) / 0.22, 0.0, 1.0) * np.clip((b_ - 1.2) / 1.3, 0.0, 1.0); w *= 1.0 - 0.35 * garrigue
+    garrigue = np.clip((ve_ - 0.08) / 0.22, 0.0, 1.0) * np.clip((b_ - 1.2) / 1.3, 0.0, 1.0); zone_g = (pk_ > sous_bois_photos.GARRIGUE[0]) & (pk_ < sous_bois_photos.GARRIGUE[1]); garrigue = np.maximum(garrigue, 0.85 * zone_g * np.clip((b_ - 1.2) / 1.3, 0.0, 1.0)); w *= 1.0 - 0.35 * garrigue
     garde = rng.random(len(xy)) < w
     # hors chaussée et hors routes annexes revêtues
     interdit = [ruban]
@@ -2192,7 +2193,7 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     noms = list(HERBES["maillages"])
     # le mélange vert sur l'herbe verte ; ailleurs le sec. NDO : tirage selon la part de chaque herbe, et non un seuil : sur les photos les
     # deux sont mêlées, et la course se court en novembre, herbe reverdie
-    vert = rng.random(len(xy)) < (1.0 - 0.6 * garrigue) * c["herbe_haute"] / np.maximum(c["herbe_haute"] + 0.8 * c["herbe_seche"] + 0.25 * (c["terre"] + paillis + c["cailloux"]), 1e-6)
+    vert = rng.random(len(xy)) < (1.0 - (0.6 + 0.3 * zone_g) * garrigue) * c["herbe_haute"] / np.maximum(c["herbe_haute"] + 0.8 * c["herbe_seche"] + 0.25 * (c["terre"] + paillis + c["cailloux"]), 1e-6)
     choix = np.zeros(len(xy), np.int64)
     for cle, sel in (("vert", vert), ("sec", ~vert)):
         poids = np.array([HERBES["maillages"][n][cle] for n in noms], float)
@@ -2229,6 +2230,10 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     pierres_ = np.array([noms.index(n) for n in noms if "Stone" in n]); xy, choix, ech = np.vstack([xy, xp]), np.concatenate([choix, pierres_[np_]]), np.concatenate([ech, tp_]); print(f"  pierraille : {len(xp)} pierres de 5 à 32 cm sur les accotements et au pied des talus")
     (xs_, ts_), (xr_, nr_, tr_), (xt_, mt_, et_) = pierraille.pied_des_parois(); xy = np.vstack([xy, xs_, xt_]); choix = np.concatenate([choix, rng.choice(pierres_, len(xs_)), np.array([noms.index(n) for n in mt_])]); ech = np.concatenate([ech, ts_, et_])          # NDO : entre l'enrobé et la roche, jamais de terre lisse
     print(f"  pied des parois : {len(xs_)} cailloux et {len(xt_)} touffes entre l'enrobé et la roche, {len(xr_)} cailloux sur les premières marches")
+    # NDO (29/12/2026) : prés, vergers et jardins d'après l'arrivée : herbe tondue, au-delà du talus du bord
+    axe_ = plantes_du_bord.bords()[1]["axe"][plantes_du_bord.bords()[0] > sous_bois_photos.APRES_ARRIVEE - 20, :2]; pres_ = np.flatnonzero(((xy > axe_.min(0) - 30) & (xy < axe_.max(0) + 30)).all(1) & ~np.isin(choix, pierres_))
+    p2_, _, b2_, _ = plantes_du_bord.au_bord(xy[pres_], plantes_du_bord.bords()); ras_ = pres_[(p2_ > sous_bois_photos.APRES_ARRIVEE) & (b2_ > 2.2)]; hautes_ = ras_[np.isin(choix[ras_], [noms.index(n) for n in ("DryGrass06/SM_Drygrass06", "WildGrass/SM_WildGrass03")])]
+    choix[hautes_] = noms.index("DryGrass05/SM_Drygrass05"); ech[hautes_] = rng.uniform(0.6, 0.9, len(hautes_)); ech[ras_] *= 0.5; print(f"  herbes : {len(ras_)} touffes rases dans les prés tondus d'après l'arrivée")
     g = m08.to_gltf(np.column_stack([xy, np.zeros(len(xy))]), ref).astype(float)
     zs = sol(g[:, 0], g[:, 2])
     ok = np.isfinite(zs)

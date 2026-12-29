@@ -29,6 +29,7 @@ import numpy as np
 RACINE = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(RACINE / "scripts"))
 FICHIER = RACINE / "data" / "reference" / "sous_bois_photos.csv.gz"
 CASE, PORTEE, LARGE = 0.5, (2.3, 22.0), 20.0             # m : carreau, distances à l'appareil, largeur au-delà du bord
+GARRIGUE = (2900.0, 5000.0)                                # PK final : talus et dessus des parois couverts de garrigue ; ses taches vertes ne sont pas de l'herbe
 APRES_ARRIVEE = 5850.0                                    # PK final : au-delà, jardins et prés tondus
 PLEIN = 0.62                                             # part de pixels verts dans un tapis de feuilles continu (ombres et tiges comprises)
 TOUFFES = (("GreenGrass03/SM_Greengrass03", 0.45, 0.8, 1.3), ("GreenGrassLong02/SM_GreengrassLong02", 0.30, 0.6, 1.1), ("DryGrass05/SM_Drygrass05", 0.25, 0.55, 0.9))      # modèle, part, échelles : l'herbe de novembre est surtout verte
@@ -166,15 +167,15 @@ def choisir(P, X, Z, pk, t, b, nb, q, rng):
     from scipy.ndimage import gaussian_filter
     from scipy.spatial import cKDTree
     ij = np.round(X / CASE).astype(int); ij -= ij.min(0); forme = ij.max(0) + 1; A = np.zeros(forme, np.float32); N = np.zeros(forme, np.float32); m = np.isfinite(q); p = np.minimum(nb[m], 6).astype(np.float32); A[ij[m, 0], ij[m, 1]] = q[m] * p; N[ij[m, 0], ij[m, 1]] = p
-    a, n = gaussian_filter(A, 0.6), gaussian_filter(N, 0.6); c = np.clip(np.where(n > 0.4, a / np.maximum(n, 1e-6), 0.0)[ij[:, 0], ij[:, 1]] / PLEIN, 0, 1); c = np.where((nb >= 1) & (c > 0.22) & (b > 0.5) & ~_pres(pk, t), c, 0.0)
+    a, n = gaussian_filter(A, 0.6), gaussian_filter(N, 0.6); c = np.clip(np.where(n > 0.4, a / np.maximum(n, 1e-6), 0.0)[ij[:, 0], ij[:, 1]] / PLEIN, 0, 1); c = np.where((pk > GARRIGUE[0]) & (pk < GARRIGUE[1]) & (b > 1.5), np.minimum(1.45 * c, 1.0), c); c = np.where((nb >= 1) & (c > 0.22) & (b > 0.5) & ~_pres(pk, t), c, 0.0)
     pas = CASE / 2; sol = {(u, v): z for (u, v), z in zip(map(tuple, ij), Z)}; raide = np.array([max(abs(sol.get((u + 1, v), z) - sol.get((u - 1, v), z)), abs(sol.get((u, v + 1), z) - sol.get((u, v - 1), z))) for (u, v), z in zip(map(tuple, ij[c > 0]), Z[c > 0])]) / (4 * pas)
     k = np.flatnonzero(c > 0); k = k[raide < 1.35]; k = k[rng.random(len(k)) < c[k]]; Y = X[k] + rng.uniform(-0.22, 0.22, (len(k), 2))                                                             # au-delà de 53 degrés, c'est de la roche
     L = np.load(RACINE / "data" / "reference" / "couvert_bas.npz"); i = np.clip(np.round((pk[k] - float(L["pk0"])) / float(L["pas"])).astype(int), 0, len(L["g_part"]) - 1); j = np.clip((b[k] / 0.5).astype(int), 0, 39); part, haut = (np.where(t[k] < 0, L[f"g_{z}"][i, j], L[f"d_{z}"][i, j]).astype(float) for z in ("part", "haut_cm"))
-    part = np.where(part > 100, 0, part); H = np.where((part >= 12) & (haut < 255), np.clip(haut / 100 * rng.uniform(0.8, 1.05, len(k)), 0.22, 1.2), rng.uniform(0.18, 0.42, len(k))); r = np.minimum(np.clip(0.24 + 0.35 * H + rng.uniform(-0.05, 0.08, len(k)), 0.24, 0.62), np.maximum(b[k] - 0.12, 0.2)); H = np.maximum(H, 1.25 * r)                     # le modèle du jeu garde ses proportions : aussi haut que sa largeur le demande
+    part = np.where(part > 100, 0, part); H = np.where((part >= 12) & (haut < 255), np.clip(haut / 100 * rng.uniform(0.8, 1.05, len(k)), 0.22, 1.2), rng.uniform(0.18, 0.42, len(k))); r = np.minimum(np.clip(0.24 + 0.35 * H + rng.uniform(-0.05, 0.08, len(k)), 0.24, 0.62), np.maximum(b[k] - 0.12, 0.2)); ga = (pk[k] > GARRIGUE[0]) & (pk[k] < GARRIGUE[1]) & (b[k] > 1.5); H = np.where(ga & (part < 12), rng.uniform(0.32, 0.68, len(k)), H); r = np.where(ga, np.maximum(r, np.minimum(0.26 + 0.38 * H, b[k] - 0.4)), r); H = np.maximum(H, 1.25 * r)                     # le modèle du jeu garde ses proportions : aussi haut que sa largeur le demande
     G = P[P[:, 3] > 1.0]; R = G[:, 4:].max(1); sous = np.zeros(len(k), bool)
     for s, v in enumerate(cKDTree(G[:, :2]).query_ball_point(Y, 5.0)):
         v = np.array(v, int); sous[s] = len(v) > 0 and bool(((np.hypot(*(G[v, :2] - Y[s]).T) < 0.9 * R[v]) & (G[v, 2] + 0.5 * G[v, 3] - Z[k[s]] > 2.0)).any())
-    herbe = (part < 12) & (rng.random(len(k)) < np.where(pk[k] > APRES_ARRIVEE, 1.0, np.clip((_part_seche(pk[k], t[k], b[k]) - 0.30) / 0.30, 0.0, 1.0)))
+    herbe = (part < 12) & (rng.random(len(k)) < np.where((pk[k] > APRES_ARRIVEE) & (b[k] > 2.5), 1.0, np.clip((_part_seche(pk[k], t[k], b[k]) - 0.30) / 0.30, 0.0, 1.0) * np.where(ga, 0.08, 1.0)))
     return np.column_stack([Y, H, r, c[k], sous, herbe])
 
 
@@ -207,7 +208,7 @@ def poser(V, lus, rng):
         p = np.array([x[0] for x in lus[c]])
         for i in np.flatnonzero(k):
             w = dict(lus[c][int(np.abs(p - pk[i]).argmin())][5]); w["garrigue"] = w.get("garrigue", 0.0) + 0.8 * max(sum(w.values()), 0.1); n = list(w); v = np.array([w[x] for x in n], float); g = n[rng.choice(len(n), p=v / v.sum())]
-            ess[i] = "buisson_sous_bois" if T[i, 5] else f"buisson_{g}" + ("_bas" if g == "caduc" else "")
+            ess[i] = "buisson_sous_bois" if T[i, 5] or pk[i] > APRES_ARRIVEE else f"buisson_{g}" + ("_bas" if g == "caduc" else "")
     W = {"xy": T[:, :2], "c": T[:, :2].copy(), "H": T[:, 2], "base": np.zeros(m), "R": T[:, 3], "diam": np.full(m, np.nan), "etage": np.full(m, 3), "ess": ess, "photo": np.zeros(m, bool), "forme": np.full(m, "", dtype=object)}
     return {k: np.concatenate([V[k], W[k]]) for k in V}, m
 

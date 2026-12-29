@@ -53,5 +53,5 @@ def pied_des_parois(graine=2914):
         XT.append(E[i[q]] + (F[q] - E[i[q]]) * (d / w[q])[:, None]); MT.append(np.array([v[0] for v in PIED_TOUFFES], dtype=object)[m]); ET.append(e)
         # débris sur les premières marches de la roche (deux mètres), là où les photos n'y voient pas la pierre nue
         nr = paquet_roche.normales(P, M); pente = np.degrees(np.arccos(np.clip(nr[..., 2], 0, 1))); l, te = sol_des_photos.litiere_de_paroi(c, pente); rang = np.arange(P.shape[1])[None] - np.argmax(M, 1)[:, None]; bas = M & (rang >= 0) & (rang < 8)
-        a, b = np.nonzero(bas & (rng.random(M.shape) < ROCHE_PIERRES_M2 * 0.0625 * np.clip(0.25 + l + te, 0, 1) * np.clip((58.0 - pente) / 24.0, 0, 1))); XR.append(P[a, b] + nr[a, b] * paquet_roche.AVANT); NR.append(nr[a, b]); TR.append(np.clip(0.085 * np.exp(0.50 * rng.normal(size=len(a))), 0.04, 0.28))
+        a, b = np.nonzero(bas & (rng.random(M.shape) < ROCHE_PIERRES_M2 * 0.0625 * np.clip(0.25 + l + te, 0, 1) * np.clip((44.0 - pente) / 16.0, 0, 1))); XR.append(P[a, b] + nr[a, b] * paquet_roche.AVANT); NR.append(nr[a, b]); TR.append(np.clip(0.085 * np.exp(0.50 * rng.normal(size=len(a))), 0.04, 0.28))
     return (np.vstack(XS), np.concatenate(TS)), (np.vstack(XR), np.vstack(NR), np.concatenate(TR)), (np.vstack(XT), np.concatenate(MT), np.concatenate(ET))

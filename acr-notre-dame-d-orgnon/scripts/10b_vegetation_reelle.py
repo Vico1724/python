@@ -248,7 +248,7 @@ def degager_les_objets(V, buis):
 def main():
     rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V); disparus = faux | otees(V); disparus = (V["c"][disparus], V["R"][disparus], V["H"][disparus]), disparus; V = garder(V, ~disparus[1]); V, n_verger = vergers.poser(V); V, n_col = colonnes_laser.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["troncs_des_photos"] = troncs_vus; bilan["colonnes_du_laser"] = n_col; bilan["arbres_de_verger"] = n_verger; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; V, bilan["sous_bois_des_photos"] = sous_bois_photos.poser(V, lus, rng); bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
     bilan["plantes_absentes_des_photos"] = int(faux.sum())
-    aire = aires_degagees(V, buis); oter = aire & (buis | ((V["base"] < 2.5) & (V["H"] < 7.0))); V["base"] = np.where(aire & ~buis, np.maximum(V["base"], 3.0), V["base"]); V = garder(V, ~oter); aire = aire[~oter];          # NDO : un grand arbre au-dessus d'une aire garde ses branches
+    aire = aires_degagees(V, buis); oter = aire & (buis | ((V["base"] < 2.5) & (V["H"] < 7.0))); V["base"] = np.where(aire & ~buis, np.maximum(V["base"], 3.0), V["base"]); tondu = vergers.tondu(V["c"], V["H"], buis, B); bilan["buissons_otes_des_pres_tondus"] = int((tondu & ~oter).sum()); oter |= tondu; V = garder(V, ~oter); aire = aire[~oter];          # NDO : un grand arbre au-dessus d'une aire garde ses branches
     buis = buis[~oter]; n = len(V["H"]); bilan["plantes_otees_des_aires"] = int(oter.sum())
     libre, compte = degager_les_objets(V, buis); V = garder(V, libre); aire = aire[libre]; buis = buis[libre]; n = len(V["H"]); bilan |= compte
     bout = morceaux(V, buis) | (aire & ~buis) | (V["forme"] == "-")    # feuillage seul, sans tronc (« - » : les photos n'en montrent pas là)
@@ -339,7 +339,13 @@ def main():
             arbres.append(q)
         if abs(max(p + F[c.rsplit("/", 1)[1]][1] * s for c, s, p, *_ in feuillage[i]) - V["H"][i]) > 0.5:
             reduits.append(i)
-    plus, bilan["feuillage_du_laser"] = feuillage_manquant.completer(scene, F, arbres, arbustes, disparus[0], lignes, B, axe, sol, MARQUE); arbres += plus; bilan["feuillage_du_laser"] |= taille
+    # rien devant la roche que les photos montrent nue : buissons et étages ôtés, arbres rapetissés autour de leur cime ou de leur pied
+    regards = feuillage_manquant.regards_vers_la_roche(); trop = feuillage_manquant.devant_la_roche(F, arbres, regards); trop_b = feuillage_manquant.devant_la_roche(F, arbustes, regards); arbustes = [q for i, q in enumerate(arbustes) if i not in trop_b]
+    for i in trop:
+        q = arbres[i]; s = float(q["echelle"]); haut = F[q["element_jeu_propose"]][1] * s; q["echelle"] = f"{0.7 * s:.3f}"; q["rehausse_m"] = f"{float(q['rehausse_m']) + (0.3 * haut if float(q['rehausse_m']) > 0.5 else 0.0):.2f}"; q["hauteur_m"] = f"{float(q['rehausse_m']) + 0.7 * haut:.2f}"; q["diametre_houppier_m"] = f"{0.7 * float(q['diametre_houppier_m']):.1f}"
+    arbres = [q for i, q in enumerate(arbres) if not (i in trop and q["detection"] == "étage de feuillage")]; bilan["devant_la_roche_nue"] = {"buissons_otes": len(trop_b), "arbres_et_etages": len(trop)}
+    plus, bilan["feuillage_du_laser"] = feuillage_manquant.completer(scene, F, arbres, arbustes, disparus[0], lignes, B, axe, sol, MARQUE); trop = feuillage_manquant.devant_la_roche(F, plus, regards); arbres += [q for i, q in enumerate(plus) if i not in trop]; bilan["feuillage_du_laser"] |= taille | {"otes_devant_la_roche": len(trop)}
+    arbres, bilan["feuillage_sans_support"] = feuillage_manquant.raccrocher(F, arbres, B)
     # au-delà du couloir : le semis de l'étape 10, avec l'essence de la carte
     fa, fb = OUT / "arbres.csv", OUT / "arbustes.csv.gz"; r = list(csv.DictReader(open(fa, encoding="utf-8"))); champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if q.get("regle_essence") != MARQUE]
     xy = np.array([[float(q["x_l93"]), float(q["y_l93"])] for q in r]); loin = pb.au_bord(xy, B)[2] >= COULOIR_M; P = essences_du_paysage.parts(xy[:, 0], xy[:, 1]); hors = []

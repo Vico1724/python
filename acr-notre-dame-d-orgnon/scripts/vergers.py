@@ -68,6 +68,19 @@ def poser(V):
     return {q: np.concatenate([V[q], W[q].astype(V[q].dtype)]) for q in V}, n
 
 
+def tondu(c, H, buis, B):
+    """Buissons à ne pas poser : entre les arbres du verger, et tout ce qui a moins de 60 cm dans les prés et jardins d'après l'arrivée. Les photos y montrent
+    de l'herbe tondue ; le laser, lui, y voyait l'herbe de juin."""
+    import plantes_du_bord as pb
+    from scipy.spatial import cKDTree
+    pk, _, b, _ = pb.au_bord(c, B); out = buis & (pk > 5850.0) & (b > 3.0) & (H < 0.6)
+    if SORTIE.exists():
+        A = json.loads(SORTIE.read_text(encoding="utf-8"))["arbres"]
+        if A:
+            out |= buis & (H < 1.7) & (cKDTree(np.array([[a["x_l93"], a["y_l93"]] for a in A])).query(c)[0] < 4.5)
+    return out
+
+
 def planche(sortie):
     import cv2
     import rasterio
