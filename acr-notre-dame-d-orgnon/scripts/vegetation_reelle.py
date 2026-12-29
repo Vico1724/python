@@ -99,6 +99,25 @@ def compositions(L, quoi, pk, t, noms):
     return out
 
 
+def verts_ou_blancs(P, ess, su, aire, pk, t, b, L, pas=10.0, demi=11.0):
+    """Chêne vert ou chêne blanc, à proportion de ce que l'œil lit sur les photos (29/12/2026).
+    Prendre partout l'essence la plus probable donnait tout au plus nombreux : 29 % de chênes verts au lieu des 43 % lus, aucun au pont d'Orgnon au lieu d'un
+    tiers. Par côté et tous les dix mètres, les arbres les plus « chêne vert » le deviennent jusqu'à la part lue (surface des houppiers) ; les pins, bien
+    reconnus, et les arbres lus un par un (`su`) ne changent pas."""
+    lu = compositions(L, "arbres", pk, t, NOM); g = t < 0; cote = np.log(P[:, 1] + 1e-3) - np.log(P[:, 2] + 1e-3); chene = np.isin(ess, NOM[1:]); out = ess.copy(); n = 0
+    for sens in (True, False):
+        for p0 in np.arange(-160.0, 6270.0, pas):
+            v = np.flatnonzero((g == sens) & chene & (np.abs(pk - p0 - pas / 2) < demi) & (b < 25)); ici = np.flatnonzero((g == sens) & chene & ~su & (pk >= p0) & (pk < p0 + pas))
+            if not len(ici):
+                continue
+            s = lu[ici][:, 1:].mean(0)
+            if s.sum() < 0.05:
+                continue
+            part = s[0] / s.sum(); tot = part * aire[v].sum() - aire[v][su[v] & (ess[v] == NOM[1])].sum(); f = v[~su[v]]; f = f[np.argsort(-cote[f])]; c = np.cumsum(aire[f]) - 0.5 * aire[f]; k = int(np.searchsorted(c, tot))
+            seuil = np.inf if k == 0 else -np.inf if k >= len(f) else 0.5 * (cote[f[k - 1]] + cote[f[k]]); e = np.where(cote[ici] > seuil, NOM[1], NOM[2]); n += int((e != out[ici]).sum()); out[ici] = e
+    return out, n
+
+
 def main():
     from sklearn.ensemble import ExtraTreesClassifier
     from sklearn.model_selection import GroupKFold, cross_val_predict
@@ -122,6 +141,7 @@ def main():
         if np.hypot(*(p - A[q, [c["x"], c["y"]]])) < 1.2 + 0.9 * A[q, c["rayon"]] + 0.16 * A[q, c["h"]] and O[i]["conf"] != "faible":
             pied[q] = p
         diam[q] = float(O[i]["diametre_m"] or "nan")
+    ess, changes = verts_ou_blancs(P, ess, np.isin(np.arange(len(A)), [q for i, q in pair.items() if O[i]["essence"] in NOM or O[i]["essence"] in RARES]), A[:, c["rayon"]] ** 2, pk, t, b, L); print("chênes verts ou blancs d'après les parts lues :", changes, "changés")
     lignes = [dict(x=pied[q, 0], y=pied[q, 1], hauteur_m=h[q], base_m=min(A[q, c["base"]], 0.85 * h[q]), rayon_m=A[q, c["rayon"]], essence=ess[q], diametre_m=diam[q], etage=int(A[q, c["etage"]]), source=src[q],
                    xh=A[q, c["x"]], yh=A[q, c["y"]], sur=round(float(P[q].max()), 2)) for q in range(len(A))]
     # arbres vus en photo sans plante laser : ajoutés, hauteur de la photo bornée par la cime laser voisine

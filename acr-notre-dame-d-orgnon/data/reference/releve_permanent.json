@@ -34,7 +34,7 @@
   {"id": "pan1479", "modele": "DangerMouton", "lacet_en_plus_deg": 180}
  ],
  "objets": [
-  {"modele": "BarriereForestiere", "pk_m": 296.0, "cote": "d", "decalage_m": 5.73, "lacet_en_plus_deg": 135, "source": "barrière verte de la piste forestière"},
+  {"modele": "BarriereForestiere", "pk_m": 297.0, "cote": "d", "decalage_m": 7.04, "lacet_en_plus_deg": 152.7, "source": "barrière verte de la piste forestière ; ses deux poteaux recoupés sur trois et quatre photos (relevé 294 à 308) à 4 cm près"},
   {"modele": "PortailDeChamp", "pk_m": 993.8, "cote": "g", "decalage_m": 8.98, "lacet_en_plus_deg": -90, "source": "portail rouillé de l'oliveraie"},
   {"modele": "BarriereDFCI", "pk_m": 1904.00, "cote": "d", "decalage_m": 3.34, "lacet_en_plus_deg": 76.1, "source": "barrière DFCI à disque ; ses deux poteaux recoupés sur trois photos (relevé 1899, 1905, 1910) à 2 cm près"},
   {"modele": "BarriereForestiere", "pk_m": 1990.9, "cote": "d", "decalage_m": 5.28, "lacet_en_plus_deg": 100, "source": "barrière forestière"},
@@ -61,6 +61,9 @@
   {"modele": "BrancheMorte", "pk_m": 5703.3, "cote": "g", "decalage_m": 1.57, "lacet_en_plus_deg": -90, "echelle": 1.0, "source": "grande branche blanche de 3,5 m"},
   {"modele": "BrancheMorte", "pk_m": 5706.5, "cote": "g", "decalage_m": 1.82, "lacet_en_plus_deg": -110, "echelle": 0.75, "source": "suite de la grande branche"},
   {"modele": "TasDeBranchesB", "pk_m": 6156.4, "cote": "g", "decalage_m": 1.74, "lacet_en_plus_deg": -85, "echelle": 0.6, "source": "petit tas de bois"}
+ ],
+ "rochers_ajoutes": [
+  {"id": "roc_depart_g", "cote": "g", "desc": "blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis trois photos (PK -31, -21 et -11)", "places": [[-31.1, 1.36, 0.7, 0.32], [-29.4, 2.47, 0.45, 0.32], [-29.0, 1.34, 0.45, 0.45], [-22.55, 1.86, 0.42, 0.31], [-20.65, 2.45, 0.44, 0.4], [-19.65, 3.64, 0.44, 0.44], [-15.85, 2.9, 0.8, 0.7], [-11.75, 2.49, 0.64, 0.64], [-11.8, 1.39, 0.45, 0.55]]}
  ],
  "rochers_corriges": [
   {"id": "roc0578", "places": [[1899.9, 3.16, 0.7, 0.4], [1900.6, 2.75, 0.6, 0.35], [1901.3, 2.39, 1.1, 0.6], [1902.4, 1.51, 0.7, 0.35]], "source": "affleurement blanc de quatre ou cinq blocs sur 2,5 m, recoupé sur trois photos"},

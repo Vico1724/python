@@ -164,6 +164,7 @@ def _part_seche(pk, t, b):
 
 def choisir(P, X, Z, pk, t, b, nb, q, rng):
     """Petites plantes : (x, y, hauteur, rayon, part de vert, sous un arbre ?, herbe ?)."""
+    import bords_lus
     from scipy.ndimage import gaussian_filter
     from scipy.spatial import cKDTree
     ij = np.round(X / CASE).astype(int); ij -= ij.min(0); forme = ij.max(0) + 1; A = np.zeros(forme, np.float32); N = np.zeros(forme, np.float32); m = np.isfinite(q); p = np.minimum(nb[m], 6).astype(np.float32); A[ij[m, 0], ij[m, 1]] = q[m] * p; N[ij[m, 0], ij[m, 1]] = p
@@ -175,7 +176,7 @@ def choisir(P, X, Z, pk, t, b, nb, q, rng):
     G = P[P[:, 3] > 1.0]; R = G[:, 4:].max(1); sous = np.zeros(len(k), bool)
     for s, v in enumerate(cKDTree(G[:, :2]).query_ball_point(Y, 5.0)):
         v = np.array(v, int); sous[s] = len(v) > 0 and bool(((np.hypot(*(G[v, :2] - Y[s]).T) < 0.9 * R[v]) & (G[v, 2] + 0.5 * G[v, 3] - Z[k[s]] > 2.0)).any())
-    herbe = (part < 12) & (rng.random(len(k)) < np.where((pk[k] > APRES_ARRIVEE) & (b[k] > 2.5), 1.0, np.clip((_part_seche(pk[k], t[k], b[k]) - 0.30) / 0.30, 0.0, 1.0) * np.where(ga, 0.08, 1.0)))
+    herbe = (part < 12) & (rng.random(len(k)) < np.where((pk[k] > APRES_ARRIVEE) & (b[k] > 2.5), 1.0, np.clip((_part_seche(pk[k], t[k], b[k]) - 0.30) / 0.30, 0.0, 1.0) * np.where(ga, 0.08, 1.0) * (0.2 + 0.8 * bords_lus.herbe_lue(pk[k], t[k] < 0))))
     return np.column_stack([Y, H, r, c[k], sous, herbe])
 
 

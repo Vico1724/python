@@ -64,6 +64,14 @@ class Bords:
         return np.where(m if g.ndim == 1 else m[:, None], g, d)
 
 
+def herbe_lue(pk, gauche):
+    """Herbe vue à l'œil sur le bas-côté : 1 si c'est le sol dominant, 0,55 si c'est le second, 0 si l'œil n'en voit pas ; entre deux photos, on interpole."""
+    B = Bords(); out = np.zeros(len(pk)); g = np.asarray(gauche, bool); H = lambda s: np.char.startswith(s.astype(str), "herbe")  # noqa: E731
+    for c, m in (("g", g), ("d", ~g)):
+        out[m] = np.interp(np.asarray(pk)[m], B.pk, np.where(H(B.t[c]["sol"]), 1.0, np.where(H(B.t[c]["sol2"]), 0.55, 0.0)))
+    return out
+
+
 def marche(x, a, b):
     t = np.clip((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t)
 

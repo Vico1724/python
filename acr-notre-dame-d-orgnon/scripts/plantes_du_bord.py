@@ -30,6 +30,9 @@ ENTRE_M = 0.05            # tolérance au bord de l'enrobé
 SURPLOMB_M = 0.8          # au-dessus de DEGAGE_M : surplomb permis en plus de celui qui est mesuré
 PENCHE_MAX = 12.0         # degrés, feuillage
 TRONC_PENCHE_MAX = 25.0   # degrés, nos troncs : ils s'inclinent pour rejoindre un houppier décalé
+# Pins de plus de six mètres dont le houppier est en l'air : les jeunes pins du jeu, touffus jusqu'au pied, y font une boule sur un mât. On leur préfère
+# les pins adultes, aux branches visibles sous le feuillage (tour 1, PK -26 et -6). Malus ajouté au choix du modèle de tête.
+PIN_ADULTE = {"SM_AleppoPine03": 0.45, "SM_AleppoPine04": 0.25, "SM_AleppoPine06": 0.30, "SM_AleppoPine07": 0.50, "SM_AleppoPine08": 0.50, "SM_AleppoPine10": 0.40, "SM_AleppoPine14": 0.25}
 MOIGNON = 1.0             # poids, dans le choix d'un modèle, de 10 cm de tronc coupé visibles en l'air
 # essence -> (nom français écrit dans la table, [(modèle, malus)]). Le malus ajoute au coût : modèle moins ressemblant, ou à garder rare.
 MODELES = {
@@ -63,6 +66,11 @@ FEUILLU_AU_SOL = {"SM_Boxthorn01", "SM_Boxthorn02", "SM_Boxthorn03", "SM_AleppoP
 RAYON_FUT = 0.15
 MODELES_DE_TRONC = {f"{g}{n}{v}": {"genre": g, "long": l, "fuite": f, "tors": v == "C", "graine": 100 * k + 10 * n + ord(v)} for k, g in enumerate(("FutPin", "FutChene"))
                     for n, l, f in ((1, 2.0, 0.035), (2, 3.6, 0.030), (3, 6.5, 0.022), (4, 11.0, 0.016), (5, 18.0, 0.012), (6, 32.0, 0.010)) for v in "ABC"}      # fuite : épaississement vers le bas, par mètre ; C : tronc tors, en S ou en arc
+# NDO (29/12/2026) : fûts courbés. Mesurée sur les photos (inclinaison_troncs.py), la pente du bas des troncs n'a aucun rapport avec le décalage entre pied et houppier vu par le
+# laser (corrélation 0,14) : les troncs montent presque droit, puis se courbent vers la lumière. Le bas (DROIT) est droit, le haut déporté de cette part de la longueur.
+ARCS, ARCS_TORS, DROIT = {"D": 0.07, "E": 0.14, "F": 0.23}, {"G": 0.07, "H": 0.14, "I": 0.23}, 0.40; DEPORT_MAX = 0.34          # DEPORT_MAX : décalage du houppier rattrapé par le tronc, par mètre de hauteur
+MODELES_DE_TRONC |= {f"{g}{n}{v}": {"genre": g, "long": l, "fuite": f, "tors": v in ARCS_TORS, "arc": a, "graine": 1000 * k + 10 * n + ord(v)} for k, g in enumerate(("FutPin", "FutChene"), 3)
+                     for n, l, f in ((1, 2.0, 0.035), (2, 3.6, 0.030), (3, 6.5, 0.022), (4, 11.0, 0.016), (5, 18.0, 0.012), (6, 32.0, 0.010)) for v, a in (ARCS | ARCS_TORS).items()}
 MODELES_DE_TRONC |= {f"Cepee{v}": {"genre": "Cepee", "long": 3.0, "graine": 900 + ord(v), "tiges": t} for v, t in (("A", 2), ("B", 3), ("C", 4))}
 # plusieurs gros troncs partant du même pied (bouquets de chênes, pins en V) : essence, nombre de troncs, longueur
 MODELES_DE_TRONC |= {f"Bouquet{g}{n}{k}": {"genre": "Bouquet", "long": l, "tiges": n, "rayon": r, "ouverture": o, "graine": 950 + 100 * i + 10 * n + k}
@@ -158,6 +166,19 @@ def diametre(essence, H):
     return np.where(np.asarray(H) > 0, (0.017 if "pin" in essence else 0.013) * np.asarray(H, float) + 0.03, 0.05)
 
 
+PAS_ENCORE_JAUNI = 0.40   # part des feuillus dont le modèle est l'érable ordinaire du jeu au lieu de celui de Monte-Carlo (jaune vif, vu en jeu)
+
+
+def saison(chemin, xy):
+    """Vidéo de la course (13/11/2026) : les chênes blancs sont verts, jaunes et orangés par taches. L'érable de Monte-Carlo, seul, faisait un bois tout jaune ; quatre
+    arbres sur dix, par bouquets de douze mètres, prennent le même arbre dans sa version ordinaire (teinte à vérifier en jeu)."""
+    import zlib
+    if "BlackmapleMonteCarlo" not in chemin:
+        return chemin
+    h = lambda *a: zlib.crc32(("saison:%d:%d:%d" % a).encode()) % 1000 / 1000  # noqa: E731
+    v = 0.6 * h(12, int(xy[0] // 12), int(xy[1] // 12)) + 0.4 * h(1, int(xy[0] * 2), int(xy[1] * 2)); return chemin.replace("BlackmapleMonteCarlo", "Blackmaple") if v < 0.42 + 0.6 * (PAS_ENCORE_JAUNI - 0.42) else chemin
+
+
 def entier(essence, H, base, R, rng):
     """Arbre lointain (24 m du bord et plus) : un seul modèle, posé au sol à sa vraie hauteur, le plus proche en largeur. Pas de tronc
     ajouté : un petit feuillage en haut d'un long fût (premier essai) se voyait de loin comme une sucette."""
@@ -208,15 +229,26 @@ def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None
             c = malus + rng.uniform(0, 0.22) + 0.8 * abs(math.log(s * rm / Rw)) + 0.9 * manque + 0.8 * max(-math.log(s) - 1.5, 0) + 0.10 * recul
             if pied > 0.3 and nu > 0 and not L and court not in FEUILLU_AU_SOL:                                                            # tronc du modèle plus gros que le vrai : posé en l'air, il ferait une collerette sur le nôtre
                 c += 0.9 * min(max(r0 * s / max(r_tronc, 0.04) - 1.15, 0.0), 1.5) if r_tronc else 0.4 * (r0 * s > 0.6)
+            if not L and not sans_tronc and H > 6.0 and pied > 0.12 * H:
+                c += PIN_ADULTE.get(court, 0.0)
             if pied > 0.3 and nu > 0 and (L or sans_tronc):                                                                                    # tronc coupé en l'air : largeur qui dépasse du nôtre
-                c += MOIGNON * min(min(max((recul if L else 0.0) + r0 * s - (0.0 if sans_tronc else r_tronc), 0.0), 2 * r0 * s) / 0.10, 2.0)
+                ecart = 0.0 if sans_tronc or not L else decale[0] * abs(part(nu, False, pied, haut - 0.45 * hm * s) - min(pied / cible, 1.0))      # notre tronc va du pied au houppier de tête : à cette hauteur, il passe à `ecart` de l'axe de l'étage
+                c += MOIGNON * min(min(max((recul + ecart if L else 0.0) + r0 * s - (0.0 if sans_tronc else r_tronc), 0.0), 2 * r0 * s) / 0.10, 2.0)
             f = part(nu, not L and nu > 0 and court not in FEUILLU_AU_SOL, pied, haut - 0.45 * hm * s)
             if mieux is None or c < mieux[0]:
                 mieux = (c, chemin, s, pied, recul, nu, hm, f)
-        _, chemin, s, pied, recul, nu, hm, f = mieux; L.append((f"/Game/{ARBRES}{chemin}", s, pied, recul, f)); bas = pied + nu * hm * s; suite = bas + 0.32 * (1 - nu) * hm * s
+        _, chemin, s, pied, recul, nu, hm, f = mieux
+        if not L:
+            cible = vise(chemin.rsplit("/", 1)[1], s, pied, 2)
+        L.append((f"/Game/{ARBRES}{chemin}", s, pied, recul, f)); bas = pied + nu * hm * s; suite = bas + 0.32 * (1 - nu) * hm * s
         if len(L) >= etages or bas - bt < max(0.12 * H, 0.5) or suite < 0.9 or suite >= haut - 0.15:
             return L
         haut = suite
+
+
+def vise(court, s, pied, etages):
+    """Hauteur (au-dessus du sol) où notre tronc rejoint l'axe du modèle de tête : au pied du modèle s'il montre son propre tronc, sinon plus haut, dans son feuillage."""
+    F = formes()[court]; return max(pied + (0.0 if court not in FEUILLU_AU_SOL and (etages == 1 or F[3] > 0) else 0.30 * F[1] * s), 0.5)
 
 
 def tronc(L, H, essence, diam, alea, penche, forme=""):
@@ -248,6 +280,31 @@ def tronc(L, H, essence, diam, alea, penche, forme=""):
             break
     s = max(s, besoin / long)
     return f"{g}{n}{v}", s, jonction - long * s
+
+
+def _cambrure(l, long, arc):
+    """Déport (m, à l'échelle 1) d'un fût courbé à la distance l de sa base."""
+    v = np.clip((np.asarray(l, float) / long - DROIT) / (1 - DROIT), 0, 1); return arc * long * (2 * v ** 2 - v ** 3)
+
+
+def courber(T, w, haut, pente):
+    """Tronc T = (modèle, échelle, base) mené du pied à l'axe du houppier, décalé de w (Est, Nord, en m) à la hauteur `haut`. Il part du pied avec la pente `pente` (m par m, vue sur les
+    photos ou tirée au sort autour de la verticale) et se courbe au-dessus. Renvoie (modèle, échelle, base, lacet, tangage, roulis), angles d'Unreal."""
+    m, s, base = T; d = np.asarray(w, float) / max(haut, 0.5); q = d - pente; nq = float(np.hypot(*q)); L = MODELES_DE_TRONC[m]["long"]; unite = float(_cambrure((max(haut, 0.5) - base) / s, L, 1.0)) * s / max(haut, 0.5); k, maxi = 0.0, TRONC_PENCHE_MAX          # unite : déport au raccord, par mètre de hauteur, pour un arc de 1
+    if m[:3] != "Fut":                                           # plusieurs tiges qui s'écartent : l'ensemble penche peu
+        maxi = 12.0
+    elif m[-1] in "ABC":
+        v, k = min((("", 0.0), *(ARCS_TORS if m[-1] == "C" else ARCS).items()), key=lambda a: abs(a[1] * unite - nq))
+        if k:
+            m, maxi = m[:-1] + v, 16.0
+    tau = d - (k * unite / nq) * q if k else d; nt = float(np.hypot(*tau)); tau = tau * min(1.0, math.tan(math.radians(maxi)) / max(nt, 1e-6)); a = q / nq if k else tau / nt if nt > 0.02 else np.array([1.0, 0.0])
+    p = -math.atan(float(tau @ a)); r = math.atan(float(tau @ (a[1], -a[0])) * math.cos(p)); return m, s, base, math.degrees(math.atan2(-a[1], a[0])), math.degrees(p), math.degrees(r)
+
+
+def trace_du_tronc(r, h):
+    """Déport (Est, Nord, en m) de l'axe du tronc de la ligne r d'arbres.csv, aux hauteurs h au-dessus du pied."""
+    d = MODELES_DE_TRONC[r["tronc"]]; s, base = float(r["tronc_echelle"]), float(r["tronc_base_m"]); p, l, o = (math.radians(float(r.get(k) or 0)) for k in ("tronc_tangage_deg", "tronc_lacet_deg", "tronc_roulis_deg")); h = np.asarray(h, float)
+    a = np.array([math.cos(l), -math.sin(l)]); x = math.tan(-p) * h + (_cambrure((h - base) / s, d["long"], d["arc"]) * s if d.get("arc") else 0.0); return np.outer(x, a) + np.outer(math.tan(o) / math.cos(p) * h, (a[1], -a[0]))
 
 
 def forme_de_tronc(m):
@@ -304,9 +361,12 @@ def forme_de_tronc(m):
                 for v in rng.uniform(0.30, 1.0, 5):
                     e = b + rng.uniform(-1.5, 1.5); l2 = rng.uniform(0.35, 0.85); branche(p1 + q1 * l1 * v + np.array([0, 0.08 * l1, 0]) * v ** 2, (math.cos(e), rng.uniform(0.2, 1.5), math.sin(e)), l2, 0.0075, 0.003, -0.05 * l2, 3)
     else:
-        n = {2.0: 5, 3.6: 7, 6.5: 9, 11.0: 12, 18.0: 16, 32.0: 24}[L]; y = np.append(np.linspace(0, L, n), [L + 0.18, L + 0.5]); c = np.cumsum(rng.normal(0, 0.028, (n, 2)) * math.sqrt(L / n), 0); c -= c[-1]; c -= np.linspace(1, 0, n)[:, None] * c[0]       # droit aux deux bouts
+        n = {2.0: 5, 3.6: 7, 6.5: 9, 11.0: 12, 18.0: 16, 32.0: 24}[L] + (3 if d.get("arc") else 0); y = np.append(np.linspace(0, L, n), [L + 0.18, L + 0.5]); c = np.cumsum(rng.normal(0, 0.028, (n, 2)) * math.sqrt(L / n), 0); c -= c[-1]; c -= np.linspace(1, 0, n)[:, None] * c[0]       # droit aux deux bouts
         if d["tors"]:                                            # en S pour les chênes, en arc pour les pins, l'axe revenant aux deux bouts sous le feuillage
             u = np.linspace(0, 1, n); a = rng.uniform(0, 2 * math.pi); pin = "Pin" in m; w = (np.sin(math.pi * u) if pin else np.sin(2 * math.pi * u) * 0.7 + 0.45 * np.sin(math.pi * u)) * (0.075 if pin else 0.085) * L; c += np.column_stack([w * math.cos(a), w * math.sin(a)])
-        c = np.vstack([c, [[0, 0], [0, 0]]]); r = RAYON_FUT * np.append(np.interp(np.linspace(0, L, n), [0, L], [1.0 + d["fuite"] * L, 1.0]), [0.80, 0.30]); F = np.column_stack([c[:, 0], y, c[:, 1]]); tige(F, r, 9); ramure(F[:n], RAYON_FUT, 4 if "Pin" in m else 3, 0.50, "Pin" in m)
+        bout, fuit = 0.0, 0.0
+        if d.get("arc"):                                         # le bas monte droit, le haut part vers le houppier
+            c[:, 0] += _cambrure(np.linspace(0, L, n), L, d["arc"]); bout, fuit = d["arc"] * L, d["arc"] / (1 - DROIT)
+        c = np.vstack([c, [[bout + 0.18 * fuit, 0], [bout + 0.5 * fuit, 0]]]); r = RAYON_FUT * np.append(np.interp(np.linspace(0, L, n), [0, L], [1.0 + d["fuite"] * L, 1.0]), [0.80, 0.30]); F = np.column_stack([c[:, 0], y, c[:, 1]]); tige(F, r, 9); ramure(F[:n], RAYON_FUT, 4 if "Pin" in m else 3, 0.50, "Pin" in m)
     V, N, U, T = np.vstack(V), np.vstack(N), np.vstack(U), np.vstack(T).astype(np.int64); v = V[T]; f = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]); neg = (f * N[T[:, 0]]).sum(1) < 0; T[neg] = T[neg][:, [0, 2, 1]]
     return V, N, U, T

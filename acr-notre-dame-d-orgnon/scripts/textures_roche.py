@@ -26,6 +26,9 @@ GENRES = {"massif": ("marble_cliff_05", 20.0, 2048, 1024), "casse": ("marble_cli
           "bloc": ("rock_boulder_dry", 1.8, 1024, 1024)}
 
 
+GRIS, MOUSSE = np.array([0.210, 0.190, 0.140]), np.array([0.106, 0.099, 0.052])          # linéaire : calcaire patiné à l'ombre, mousse sèche
+
+
 def carte(nom, m, k="2k"):
     f = CACHE / f"{nom}_{m}_{k}.jpg"
     if not f.exists():
@@ -43,7 +46,12 @@ def main():
         L = lin @ [0.2126, 0.7152, 0.0722] * (0.35 + 0.65 * ao); s = 0.30 / cote * px if g != "bloc" else 0.5 / cote * px; D = np.clip(L / np.maximum(gaussian_filter(L, s, mode="wrap"), 1e-4), 0.25, 2.0)
         if g == "bloc":                             # couleur complète : teinte moyenne des parois mesurée sur les photos
             j = json.loads((SORTIE.parent / "roche_lidar.json").read_text(encoding="utf-8")).get("couleur_mediane_srvb", {}).get("g", [150, 138, 121]); m = np.array(j) / 255; m = np.where(m <= 0.04045, m / 12.92, ((m + 0.055) / 1.055) ** 2.4) * 1.08; c = lin / lin.mean((0, 1)); c = m * (c.mean(2, keepdims=True) * 0.6 + 0.4 * c) * D[..., None] ** 0.35
-            Image.fromarray((np.clip(np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.maximum(c, 0) ** (1 / 2.4) - 0.055), 0, 1) * 255 + 0.5).astype(np.uint8)).save(SORTIE / "roche_bloc_couleur.jpg", quality=90)
+            srvb = lambda c: Image.fromarray((np.clip(np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.maximum(c, 0) ** (1 / 2.4) - 0.055), 0, 1) * 255 + 0.5).astype(np.uint8))  # noqa: E731
+            srvb(c).save(SORTIE / "roche_bloc_couleur.jpg", quality=90)
+            # NDO (29/12/2026) : pierre du sous-bois, grise et moussue par plaques. Mesuré sur 336 blocs du bord (teinte_blocs.py) : la pierre y rend 1,06 fois le sol voisin
+            # (médiane), 1,45 fois et plus pour un bloc sur dix ; avec la pierre claire partout, nos blocs rendaient deux fois le sol
+            d = c / c.mean((0, 1)); d = np.clip(d, 0.35, 1.9) ** 0.9; g_ = np.random.default_rng(29).normal(size=(px, px)); n_ = sum(a * (lambda q: q / q.std())(gaussian_filter(g_, px * f, mode="wrap")) for a, f in ((0.7, 0.045), (0.4, 0.018), (0.2, 0.006))); creux = 1 - np.clip(D, 0.5, 1.2) / 1.2
+            mousse = np.clip((n_ + 1.2 * creux - 1.15) / 0.60, 0, 1)[..., None] * 0.85; srvb(d * ((1 - mousse) * GRIS + mousse * MOUSSE)).save(SORTIE / "roche_bloc_gris_couleur.jpg", quality=90)
         else:
             Image.fromarray((D / 2.0 * 255 + 0.5).astype(np.uint8), "L").save(SORTIE / f"roche_{g}_detail.jpg", quality=90)
         N = np.asarray(carte(nom, "nor_dx").resize((pn, pn), Image.BOX), np.float32) / 127.5 - 1; N[..., 2] = np.maximum(N[..., 2], 0.05); N /= np.linalg.norm(N, axis=2, keepdims=True); Image.fromarray(np.clip((N * 0.5 + 0.5) * 255 + 0.5, 0, 255).astype(np.uint8)).save(SORTIE / f"roche_{g}_relief.png", optimize=True)

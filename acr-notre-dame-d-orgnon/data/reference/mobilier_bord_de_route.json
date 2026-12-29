@@ -1044,6 +1044,214 @@
     ]
    }
   },
+  "gris_a": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocGrisA",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.32 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.32,
+   "largeur_native_m": 0.93,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -43,
+     0
+    ],
+    "max": [
+     50,
+     43,
+     32
+    ]
+   }
+  },
+  "gris_b": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocGrisB",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.36 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.36,
+   "largeur_native_m": 0.86,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -36,
+     0
+    ],
+    "max": [
+     50,
+     36,
+     36
+    ]
+   }
+  },
+  "gris_c": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocGrisC",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.5 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.5,
+   "largeur_native_m": 0.9,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -40,
+     0
+    ],
+    "max": [
+     50,
+     40,
+     50
+    ]
+   }
+  },
+  "gris_d": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocGrisD",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.56 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.56,
+   "largeur_native_m": 0.84,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -34,
+     0
+    ],
+    "max": [
+     50,
+     34,
+     56
+    ]
+   }
+  },
+  "gris_e": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocGrisE",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.7 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.7,
+   "largeur_native_m": 0.92,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -42,
+     0
+    ],
+    "max": [
+     50,
+     42,
+     70
+    ]
+   }
+  },
+  "gris_f": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocGrisF",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.78 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.78,
+   "largeur_native_m": 0.87,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -37,
+     0
+    ],
+    "max": [
+     50,
+     37,
+     78
+    ]
+   }
+  },
+  "gris_g": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocGrisG",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.98 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.98,
+   "largeur_native_m": 0.85,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -35,
+     0
+    ],
+    "max": [
+     50,
+     35,
+     98
+    ]
+   }
+  },
+  "gris_h": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocGrisH",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 1.12 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 1.12,
+   "largeur_native_m": 0.91,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -41,
+     0
+    ],
+    "max": [
+     50,
+     41,
+     112
+    ]
+   }
+  },
   "projet_DangerMouton": {
    "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonDangerMouton",
    "maillage_du_projet": true,
@@ -3011,12 +3219,12 @@
   },
   {
    "type": "projet_BarriereForestiere",
-   "pk_m": 296.0,
+   "pk_m": 297.0,
    "cote": "droite",
-   "decalage_m": 5.73,
-   "lacet_en_plus_deg": 135,
+   "decalage_m": 7.04,
+   "lacet_en_plus_deg": 152.7,
    "nature": "permanent",
-   "source": "barrière verte de la piste forestière"
+   "source": "barrière verte de la piste forestière ; ses deux poteaux recoupés sur trois et quatre photos (relevé 294 à 308) à 4 cm près"
   },
   {
    "type": "projet_PortailDeChamp",
@@ -6744,6 +6952,141 @@
     "paroi": "PM_WallRock",
     "diametre_m": 1.26,
     "hauteur_m": 1.4,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_c",
+   "pk_m": -31.1,
+   "cote": "gauche",
+   "decalage_m": 1.57,
+   "echelle": 0.75,
+   "enfoncement_m": 0.05,
+   "nature": "permanent",
+   "source": "roc_depart_g : blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis ",
+   "collision": null
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": -29.4,
+   "cote": "gauche",
+   "decalage_m": 2.61,
+   "echelle": 0.48,
+   "enfoncement_m": 0.05,
+   "nature": "permanent",
+   "source": "roc_depart_g : blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis ",
+   "collision": null
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": -29.0,
+   "cote": "gauche",
+   "decalage_m": 1.48,
+   "echelle": 0.51,
+   "enfoncement_m": 0.06,
+   "nature": "permanent",
+   "source": "roc_depart_g : blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis ",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.35,
+    "hauteur_m": 0.74,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": -22.6,
+   "cote": "gauche",
+   "decalage_m": 1.99,
+   "echelle": 0.46,
+   "enfoncement_m": 0.05,
+   "nature": "permanent",
+   "source": "roc_depart_g : blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis ",
+   "collision": null
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": -20.6,
+   "cote": "gauche",
+   "decalage_m": 2.58,
+   "echelle": 0.47,
+   "enfoncement_m": 0.06,
+   "nature": "permanent",
+   "source": "roc_depart_g : blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis ",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.32,
+    "hauteur_m": 0.7,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": -19.6,
+   "cote": "gauche",
+   "decalage_m": 3.77,
+   "echelle": 0.5,
+   "enfoncement_m": 0.06,
+   "nature": "permanent",
+   "source": "roc_depart_g : blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis ",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.34,
+    "hauteur_m": 0.73,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": -15.8,
+   "cote": "gauche",
+   "decalage_m": 3.14,
+   "echelle": 0.85,
+   "enfoncement_m": 0.13,
+   "nature": "permanent",
+   "source": "roc_depart_g : blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis ",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.57,
+    "hauteur_m": 1.0,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": -11.8,
+   "cote": "gauche",
+   "decalage_m": 2.68,
+   "echelle": 0.72,
+   "enfoncement_m": 0.09,
+   "nature": "permanent",
+   "source": "roc_depart_g : blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis ",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.49,
+    "hauteur_m": 0.92,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": -11.8,
+   "cote": "gauche",
+   "decalage_m": 1.52,
+   "echelle": 0.56,
+   "enfoncement_m": 0.07,
+   "nature": "permanent",
+   "source": "roc_depart_g : blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis ",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.38,
+    "hauteur_m": 0.78,
     "enfoui_m": 0.3
    }
   },

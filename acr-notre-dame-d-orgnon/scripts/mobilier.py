@@ -134,6 +134,18 @@ def en_long(route=None):
     return out
 
 
+def teinter(out, types):
+    """Blocs gris et moussus du sous-bois : ceux que data/reference/blocs_teinte.json dit gris prennent le modèle gris (NDO, 29/12/2026)."""
+    f = FICHIER.parent / "blocs_teinte.json"; B = [o for o in out if o["type"].startswith("rocher_") and "gris_" + o["type"][-1] in types]
+    if not f.exists() or not B:
+        return
+    from scipy.spatial import cKDTree
+    T = json.loads(f.read_text(encoding="utf-8")); arbre = cKDTree([[float(v) for v in k.split("_")] for k in T]); V = [t[3] for t in T.values()]
+    for o, d, k in zip(B, *arbre.query([[o["x"], o["y"]] for o in B])):
+        if d < 0.4 and V[k] == "gris":
+            o["type"] = "gris_" + o["type"][-1]; o["maillage_jeu"] = types[o["type"]]["maillage_jeu"]
+
+
 def objets(route=None):
     """Liste de tous les objets à poser, et, par ligne électrique, la liste ordonnée de ses poteaux."""
     cfg = charger()
@@ -229,6 +241,7 @@ def objets(route=None):
         n = max(1, int(round((r["pk_fin_m"] - r["pk_debut_m"]) / r["pas_m"])))
         for k in range(n):
             ajoute(r["type"], r["pk_debut_m"] + (k + 0.5) * (r["pk_fin_m"] - r["pk_debut_m"]) / n, r["cote"], r["decalage_m"], r.get("source", ""))
+    teinter(out, types)
     return out, lignes
 
 

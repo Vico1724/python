@@ -1,10 +1,10 @@
 Fichier : scripts/mobilier.py
 Pourquoi : Un objet peut être d'un côté ou de l'autre pour chacun de ses poteaux ; échelle, collision et assiette sur la pente ; dix personnages contrôlés
-(jamais là où une voiture qui tire tout droit arriverait).
+(jamais là où une voiture qui tire tout droit arriverait) ; blocs gris et moussus du sous-bois choisis par data/reference/blocs_teinte.json (teinter).
 Vérifier : python scripts/mobilier.py finit sans erreur et liste 10 personnages.
 
 diff --git a/scripts/mobilier.py b/scripts/mobilier.py
-index bc5b09f..4927f25 100644
+index bc5b09f..f3279a6 100644
 --- a/scripts/mobilier.py
 +++ b/scripts/mobilier.py
 @@ -70,6 +70,16 @@ class Route:
@@ -24,7 +24,26 @@ index bc5b09f..4927f25 100644
  
  def charger():
      return json.loads(FICHIER.read_text(encoding="utf-8")) if FICHIER.exists() else None
-@@ -144,6 +154,8 @@ def objets(route=None):
+@@ -124,6 +134,18 @@ def en_long(route=None):
+     return out
+ 
+ 
++def teinter(out, types):
++    """Blocs gris et moussus du sous-bois : ceux que data/reference/blocs_teinte.json dit gris prennent le modèle gris (NDO, 29/12/2026)."""
++    f = FICHIER.parent / "blocs_teinte.json"; B = [o for o in out if o["type"].startswith("rocher_") and "gris_" + o["type"][-1] in types]
++    if not f.exists() or not B:
++        return
++    from scipy.spatial import cKDTree
++    T = json.loads(f.read_text(encoding="utf-8")); arbre = cKDTree([[float(v) for v in k.split("_")] for k in T]); V = [t[3] for t in T.values()]
++    for o, d, k in zip(B, *arbre.query([[o["x"], o["y"]] for o in B])):
++        if d < 0.4 and V[k] == "gris":
++            o["type"] = "gris_" + o["type"][-1]; o["maillage_jeu"] = types[o["type"]]["maillage_jeu"]
++
++
+ def objets(route=None):
+     """Liste de tous les objets à poser, et, par ligne électrique, la liste ordonnée de ses poteaux."""
+     cfg = charger()
+@@ -144,6 +166,8 @@ def objets(route=None):
               "pk": float(pk), "cote": cote, "dir": [float(d[0]), float(d[1])], "lacet_relatif_deg": lacet,
               "echelle": float(t.get("echelle", 1.0)) * echelle, "enfoncement_m": float(t.get("enfoncement_m", 0.03)),
               "collision": t.get("collision"), "cable": t.get("cable"), "source": source}
@@ -33,7 +52,7 @@ index bc5b09f..4927f25 100644
          out.append(o)
          return o
  
-@@ -160,18 +172,20 @@ def objets(route=None):
+@@ -160,18 +184,20 @@ def objets(route=None):
          poteaux, dernier = [], -1e9
          for p in l["poteaux"]:
              dec = p.get("decalage_m", l.get("decalage_m", 2.5))
@@ -58,3 +77,11 @@ index bc5b09f..4927f25 100644
          if "enfoncement_m" in o:                                 # objet large sur un sol en pente : réglé à la main
              a["enfoncement_m"] = float(o["enfoncement_m"])
      # Rochers : un tronçon de bord de route donne une rangée de blocs du jeu, de taille et d'orientation variées.
+@@ -215,6 +241,7 @@ def objets(route=None):
+         n = max(1, int(round((r["pk_fin_m"] - r["pk_debut_m"]) / r["pas_m"])))
+         for k in range(n):
+             ajoute(r["type"], r["pk_debut_m"] + (k + 0.5) * (r["pk_fin_m"] - r["pk_debut_m"]) / n, r["cote"], r["decalage_m"], r.get("source", ""))
++    teinter(out, types)
+     return out, lignes
+ 
+ 

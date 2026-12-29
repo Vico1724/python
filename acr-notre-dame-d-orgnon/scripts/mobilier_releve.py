@@ -154,7 +154,7 @@ def principal():
     for famille in ("depart", "parcours", "arrivee", "stop"):
         for o in C[famille]:
             pk, dec = (decalage_du_pied(objets, o["au_pied_de"]) if o.get("au_pied_de") else (au_pk_final(o), o["decalage_m"])); course.append({"type": o["type"], "pk_m": round(pk, 2), "cote": COTE[o["cote"]], "decalage_m": round(dec, 2), "lacet_en_plus_deg": o["lacet_en_plus_deg"], "nature": "rallye", "vu": o.get("vu", True), "source": f"vidéo de course, {famille} : {o['source']}"})
-    fixes = permanents(objets, P) + grillages(P); J["lignes_electriques"], seuls = poteaux(objets, P); R, dans = rochers(objets, P.get("rochers_corriges", ())); R += murs_de_blocs(P)
+    fixes = permanents(objets, P) + grillages(P); J["lignes_electriques"], seuls = poteaux(objets, P); R, dans = rochers(objets + [{"id": r["id"], "type": "rocher", "cote": r["cote"], "desc": r["desc"], "x_l93": 0, "y_l93": 0, "pk_m": r["places"][0][0], "pk_fin_m": "", "bord_m": 0, "hauteur_m": r["places"][0][3]} for r in P.get("rochers_ajoutes", ())], P.get("rochers_corriges", []) + P.get("rochers_ajoutes", [])); R += murs_de_blocs(P)
     # l'armature d'un petit rocher ne doit pas traverser un panneau ou un véhicule de course : rien à moins de 0,6 m
     J["objets"] = fixes + seuls + course + R
     J["rochers"] = [{**o, "cote": COTE[o["cote"]], "nature": "permanent", "source": "pierres basses vues sur les photos 360°"} for o in P["cordons_de_pierres"] + P["tas_de_pierres"]]

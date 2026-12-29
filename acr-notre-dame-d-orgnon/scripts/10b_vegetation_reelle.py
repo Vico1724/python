@@ -43,7 +43,7 @@ REF = ROOT / "data" / "reference"
 COULOIR_M = 58.0
 VERT_MINI, VERT_ROCHE = 0.15, 0.22                  # part verte du volume sous laquelle une plante basse du laser n'existe pas (sur la roche : plus sûr)
 LOIN_ENTIER_M = 24.0                                # au-delà : un modèle entier par arbre, à sa vraie hauteur
-PLUS = ["maillage", "echelle", "rehausse_m", "lacet_deg", "tangage_deg", "tronc", "tronc_echelle", "tronc_base_m", "tronc_diam_m", "bord_m", "decale_x_m", "decale_y_m", "tronc_lacet_deg", "tronc_tangage_deg"]
+PLUS = ["maillage", "echelle", "rehausse_m", "lacet_deg", "tangage_deg", "tronc", "tronc_echelle", "tronc_base_m", "tronc_diam_m", "bord_m", "decale_x_m", "decale_y_m", "tronc_lacet_deg", "tronc_tangage_deg", "tronc_roulis_deg"]
 MARQUE = "relevé laser et photos"
 GROUPE = {"chene_vert": "persistant", "filaire": "persistant", "buis": "persistant", "genevrier": "genevrier", "chene_kermes": "persistant", "lentisque": "persistant", "arbousier": "persistant",
           "olivier": "persistant", "genet": "genet", "romarin": "garrigue", "thym": "garrigue", "ciste": "garrigue", "ronces": "ronces", "lierre": "ronces", "salsepareille": "ronces", "chene_blanc": "caduc",
@@ -190,11 +190,11 @@ def remarquables(V):
     f = REF / "arbres_remarquables.json"; L = json.loads(f.read_text(encoding="utf-8"))["arbres"] if f.exists() else []; lignes = []; oter = np.zeros(len(V["H"]), bool)
     for e in L:
         xy = np.array([[e["x_l93"], e["y_l93"]]]); oter |= np.hypot(*(V["c"] - xy).T) < e["vide_m"]; pk, t, b, zr = (v[0] for v in pb.au_bord(xy, pb.bords())); z = float(sol(xy)[0]); a = math.radians(e.get("vers_azimut_deg", 0.0)); ang = e.get("penche_deg", 0.0)
-        lac = math.degrees(math.atan2(-math.cos(a), math.sin(a))) if ang else (e["pk_m"] * 137.5) % 360 - 180; F = pb.formes(); nom, ech, base = e["tronc"]
+        lac = math.degrees(math.atan2(-math.cos(a), math.sin(a))) if ang else (e["pk_m"] * 137.5) % 360 - 180; F = pb.formes(); nom, ech, base = e["tronc"] or ("", 1.0, 0.0)            # sans tronc du projet : le modèle du jeu montre le sien
         q = {"x_l93": f"{xy[0, 0]:.2f}", "y_l93": f"{xy[0, 1]:.2f}", "z_sol_m": f"{z if np.isfinite(z) else zr:.2f}", "dist_axe_m": f"{abs(t):.1f}", "pk_m": f"{pk:.1f}", "cote": "gauche" if t < 0 else "droite", "tangage_deg": f"{-ang:.1f}", "bord_m": f"{b:.2f}", "essence": pb.MODELES[e["essence"]][0], "regle_essence": MARQUE, "detection": "arbre remarquable"}
         for k, (m, s, pied) in enumerate(e["feuillage"] or [("aucun", 1.0, 0.0)]):
             m_ = m.rsplit("/", 1)[-1]; vrai = m != "aucun"; lignes.append(q | {"hauteur_m": f"{pied + F[m_][1] * s if vrai else e['hauteur_m']:.2f}", "famille_jeu": (pb.ARBRES + m).rsplit("/", 1)[0] if vrai else "", "element_jeu_propose": m_ if vrai else "", "maillage": f"/Game/{pb.ARBRES}{m}" if vrai else "aucun", "echelle": f"{s:.3f}", "rehausse_m": f"{pied:.2f}",
-                           "lacet_deg": f"{(lac + 137.0 * k + 180) % 360 - 180:.1f}", "diametre_houppier_m": f"{2 * F[m_][2].max() * s if vrai else e['diametre_houppier_m']:.1f}", "tronc_diam_m": "0.00" if k else f"{e['tronc_diam_m']:.2f}"} | ({} if k else {"tronc": nom, "tronc_echelle": f"{ech:.3f}", "tronc_base_m": f"{base:.2f}"}))
+                           "lacet_deg": f"{(lac + 137.0 * k + 180) % 360 - 180:.1f}", "diametre_houppier_m": f"{2 * F[m_][2].max() * s if vrai else e['diametre_houppier_m']:.1f}", "tronc_diam_m": "0.00" if k else f"{e['tronc_diam_m']:.2f}"} | ({} if k or not nom else {"tronc": nom, "tronc_echelle": f"{ech:.3f}", "tronc_base_m": f"{base:.2f}"}))
     return garder(V, ~oter), lignes, int(oter.sum())
 
 
@@ -227,7 +227,7 @@ def degager_les_objets(V, buis):
     rayon = []; pts = []
     for o in mobilier.objets()[0]:
         t = o["type"]
-        if t.startswith(("rocher", "projet_Poteau", "projet_Grillage", "projet_Borne", "projet_JambeDeForce", "projet_PiquetBois")):
+        if t.startswith(("rocher", "gris_", "projet_Poteau", "projet_Grillage", "projet_Borne", "projet_JambeDeForce", "projet_PiquetBois")):
             continue
         b = (o.get("bornes_cm") or mobilier.charger()["types"].get(t, {}).get("bornes_cm") or {"min": [-30, -30, 0], "max": [30, 30, 100]}); lo, hi = np.array(b["min"][:2]) / 100, np.array(b["max"][:2]) / 100
         a = math.atan2(-o["dir"][1], o["dir"][0]) + math.radians(o.get("lacet_relatif_deg", 0.0) + o.get("lacet_en_plus_deg", 0.0)); ux, uy = np.array([math.cos(a), -math.sin(a)]), np.array([-math.sin(a), -math.cos(a)])      # axes X et Y du modèle, en L93
@@ -246,7 +246,8 @@ def degager_les_objets(V, buis):
 
 
 def main():
-    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V); disparus = faux | otees(V); disparus = (V["c"][disparus], V["R"][disparus], V["H"][disparus]), disparus; V = garder(V, ~disparus[1]); V, n_verger = vergers.poser(V); V, n_col = colonnes_laser.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["troncs_des_photos"] = troncs_vus; bilan["colonnes_du_laser"] = n_col; bilan["arbres_de_verger"] = n_verger; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; V, bilan["sous_bois_des_photos"] = sous_bois_photos.poser(V, lus, rng); bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
+    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V); disparus = faux | otees(V); disparus = (V["c"][disparus], V["R"][disparus], V["H"][disparus]), disparus; V = garder(V, ~disparus[1]); V, n_verger = vergers.poser(V); V, n_col = colonnes_laser.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["troncs_des_photos"] = troncs_vus; bilan["colonnes_du_laser"] = n_col; bilan["arbres_de_verger"] = n_verger; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; V, bilan["sous_bois_des_photos"] = sous_bois_photos.poser(V, lus, rng); import couvert_lu; V, bilan["garrigue_lue"] = couvert_lu.completer(V, lus, np.random.default_rng(2925));          # NDO (29/12/2026) : garrigue basse à la densité lue sur les photos
+    bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
     bilan["plantes_absentes_des_photos"] = int(faux.sum())
     aire = aires_degagees(V, buis); oter = aire & (buis | ((V["base"] < 2.5) & (V["H"] < 7.0))); V["base"] = np.where(aire & ~buis, np.maximum(V["base"], 3.0), V["base"]); tondu = vergers.tondu(V["c"], V["H"], buis, B); bilan["buissons_otes_des_pres_tondus"] = int((tondu & ~oter).sum()); oter |= tondu; V = garder(V, ~oter); aire = aire[~oter];          # NDO : un grand arbre au-dessus d'une aire garde ses branches
     buis = buis[~oter]; n = len(V["H"]); bilan["plantes_otees_des_aires"] = int(oter.sum())
@@ -261,8 +262,11 @@ def main():
     # penché : du pied vers la vraie cime
     d = V["c"] - V["xy"]; dist = np.hypot(*d.T); ang = np.where(~buis & (dist > 0.25), np.minimum(np.degrees(np.arctan2(dist, 0.62 * V["H"])), pb.PENCHE_MAX), 0.0); u = d / np.maximum(dist, 1e-6)[:, None]
     # le houppier va à sa vraie place : ce que le penchant ne rattrape pas (12° au plus) devient un décalage du feuillage, un demi-rayon au plus
-    reste = d - u * (np.tan(np.radians(ang)) * 0.62 * V["H"])[:, None]; long_ = np.hypot(*reste.T); dec = np.where((buis | (long_ < 0.05))[:, None], 0.0, reste * np.minimum(1.0, (0.5 * V["R"] + 0.2) / np.maximum(long_, 1e-6))[:, None]); long_ = np.hypot(*dec.T)
-    vers = -(u * ext).sum(1) * np.sin(np.radians(ang)); sur = np.maximum(V["R"] - bc, 0); alea = rng.random(n)
+    alea = rng.random(n); reste = d - u * (np.tan(np.radians(ang)) * 0.62 * V["H"])[:, None]; long_ = np.hypot(*reste.T); h_j = np.maximum(np.maximum(V["base"], mini) + 0.15 * (V["H"] - V["base"]), 0.6); touffe = np.array([str(f)[:1] == "B" for f in V["forme"]]) | ((V["H"] < 9.5) & (V["base"] < 3.2) & (alea < 0.5) & ~np.array(["pin" in e for e in V["ess"]])); rattrape = np.where(touffe, np.maximum((0.21 - np.tan(np.radians(ang))) * h_j + 0.3, 0.3), np.maximum((pb.DEPORT_MAX - np.tan(np.radians(ang))) * h_j + 0.2, 0.2))          # NDO (29/12/2026) : un tronc se courbe, il ne se couche pas
+    dec = np.where((buis | (long_ < 0.05))[:, None], 0.0, reste * np.minimum(1.0, np.minimum(0.5 * V["R"] + 0.2, rattrape) / np.maximum(long_, 1e-6))[:, None]); long_ = np.hypot(*dec.T)
+    import inclinaison_troncs
+    pente = inclinaison_troncs.lire(V["xy"]); bilan["troncs_a_pente_mesuree"] = int(np.isfinite(pente[:, 0]).sum()); pente *= np.minimum(1.0, 0.30 / np.maximum(0.85 * np.hypot(*pente.T), 1e-6))[:, None] * 0.85; pente = np.where(np.isfinite(pente), pente, np.clip(np.random.default_rng(1003).normal(0, 0.05, (n, 2)), -0.12, 0.12))
+    vers = -(u * ext).sum(1) * np.sin(np.radians(ang)); sur = np.maximum(V["R"] - bc, 0)
     # tronc au bord de son houppier : ce que ni le penchant ni le décalage ne rattrapent rétrécit le modèle posé sur le tronc, et le côté du houppier qui manque
     # alors vient du laser (feuillage_manquant.py) ; sinon tout le houppier était posé à 2 ou 4 m de sa vraie place
     resid = np.maximum(np.hypot(*reste.T) - np.minimum(long_, 0.25 * np.maximum(V["base"] - 0.5, 0.0)), 0.0); R_pose = np.where(~buis & (b < LOIN_ENTIER_M) & (resid > 0.6) & (resid > 0.3 * V["R"]), np.maximum(V["R"] - 0.8 * resid, np.maximum(0.45 * V["R"], 0.6)), V["R"]); bilan["houppiers_retrecis_sur_leur_tronc"] = int((R_pose < V["R"]).sum())
@@ -324,6 +328,7 @@ def main():
     da = cKDTree(axe).query(V["xy"])[0]; arbres, arbustes = [], []; troncs = collections.Counter(); reduits = []; inclines = []
     for i in np.flatnonzero(garde):
         def ligne(chemin, s, pied, x, y, haut, lac):
+            chemin = pb.saison(chemin, V["xy"][i])
             return {"x_l93": f"{x:.2f}", "y_l93": f"{y:.2f}", "z_sol_m": f"{z[i]:.2f}", "hauteur_m": f"{haut:.2f}", "dist_axe_m": f"{da[i]:.1f}", "pk_m": f"{pk[i]:.1f}", "cote": "gauche" if t[i] < 0 else "droite",
                     "famille_jeu": chemin[len("/Game/"):].rsplit("/", 1)[0], "element_jeu_propose": chemin.rsplit("/", 1)[1], "maillage": chemin, "echelle": f"{s:.3f}", "rehausse_m": f"{pied:.2f}",
                     "lacet_deg": f"{lac:.1f}", "tangage_deg": f"{tang[i]:.1f}", "bord_m": f"{b[i]:.2f}"}
@@ -334,8 +339,8 @@ def main():
             m = chemin.rsplit("/", 1)[1]; x, y = V["xy"][i]; ecart = dec[i] * part + ext[i] * recul * (e > 0 or pied < 0.1); lac = lacet[i] if ang[i] > 0 else (lacet[i] + 137.0 * e + 180) % 360 - 180
             q = ligne(chemin, s, pied, x, y, pied + F[m][1] * s, lac) | {"diametre_houppier_m": f"{2 * F[m][2].max() * s:.1f}", "essence": nom[i], "regle_essence": MARQUE, "detection": "étage de feuillage" if e else "photo" if V["photo"][i] else "laser", "tronc_diam_m": "0.00" if e else f"{diam:.2f}", "decale_x_m": f"{ecart[0]:.2f}", "decale_y_m": f"{ecart[1]:.2f}"}
             if T and not e:
-                haut_ = max(pied + (0.0 if len(feuillage[i]) == 1 and m not in pb.FEUILLU_AU_SOL else 0.30 * F[m][1] * s), 0.5); w = u[i] * math.sin(math.radians(ang[i])) * haut_ + ecart; a_ = min(math.degrees(math.atan2(float(np.hypot(*w)), haut_ * math.cos(math.radians(ang[i])))), pb.TRONC_PENCHE_MAX)
-                q |= {"tronc": T[0], "tronc_echelle": f"{T[1]:.3f}", "tronc_base_m": f"{T[2]:.2f}", "tronc_lacet_deg": f"{math.degrees(math.atan2(-w[1], w[0])) if np.hypot(*w) > 0.03 else lac:.1f}", "tronc_tangage_deg": f"{-a_:.1f}"}; troncs[T[0]] += 1; inclines.append(a_)
+                haut_ = pb.vise(m, s, pied, len(feuillage[i])); w = np.array([math.cos(math.radians(lac)), -math.sin(math.radians(lac))]) * math.sin(math.radians(-tang[i])) * haut_ + ecart; m_, s_, base_, la_, ta_, ro_ = pb.courber(T, w, haut_, pente[i])          # NDO (29/12/2026) : le bas du tronc suit la pente vue sur les photos
+                q |= {"tronc": m_, "tronc_echelle": f"{s_:.3f}", "tronc_base_m": f"{base_:.2f}", "tronc_lacet_deg": f"{la_:.1f}", "tronc_tangage_deg": f"{ta_:.1f}", "tronc_roulis_deg": f"{ro_:.1f}"}; troncs[m_] += 1; inclines.append(math.hypot(ta_, ro_))
             arbres.append(q)
         if abs(max(p + F[c.rsplit("/", 1)[1]][1] * s for c, s, p, *_ in feuillage[i]) - V["H"][i]) > 0.5:
             reduits.append(i)
@@ -345,7 +350,7 @@ def main():
         q = arbres[i]; s = float(q["echelle"]); haut = F[q["element_jeu_propose"]][1] * s; q["echelle"] = f"{0.7 * s:.3f}"; q["rehausse_m"] = f"{float(q['rehausse_m']) + (0.3 * haut if float(q['rehausse_m']) > 0.5 else 0.0):.2f}"; q["hauteur_m"] = f"{float(q['rehausse_m']) + 0.7 * haut:.2f}"; q["diametre_houppier_m"] = f"{0.7 * float(q['diametre_houppier_m']):.1f}"
     arbres = [q for i, q in enumerate(arbres) if not (i in trop and q["detection"] == "étage de feuillage")]; bilan["devant_la_roche_nue"] = {"buissons_otes": len(trop_b), "arbres_et_etages": len(trop)}
     plus, bilan["feuillage_du_laser"] = feuillage_manquant.completer(scene, F, arbres, arbustes, disparus[0], lignes, B, axe, sol, MARQUE); trop = feuillage_manquant.devant_la_roche(F, plus, regards); arbres += [q for i, q in enumerate(plus) if i not in trop]; bilan["feuillage_du_laser"] |= taille | {"otes_devant_la_roche": len(trop)}
-    arbres, bilan["feuillage_sans_support"] = feuillage_manquant.raccrocher(F, arbres, B)
+    arbres, bilan["feuillage_sans_support"] = feuillage_manquant.raccrocher(F, arbres, B, sol)
     # au-delà du couloir : le semis de l'étape 10, avec l'essence de la carte
     fa, fb = OUT / "arbres.csv", OUT / "arbustes.csv.gz"; r = list(csv.DictReader(open(fa, encoding="utf-8"))); champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if q.get("regle_essence") != MARQUE]
     xy = np.array([[float(q["x_l93"]), float(q["y_l93"])] for q in r]); loin = pb.au_bord(xy, B)[2] >= COULOIR_M; P = essences_du_paysage.parts(xy[:, 0], xy[:, 1]); hors = []
@@ -355,14 +360,16 @@ def main():
         if P is not None and q["essence"] in ("pin d'Alep", "chêne vert", "chêne pubescent"):
             k = int((rng.random() > np.cumsum(P[i])).sum().clip(0, 2)); q["essence"], q["famille_jeu"], q["element_jeu_propose"] = CHOIX[k]; q["regle_essence"] = "carte des essences (photos aériennes)"
         hors.append(q)
-    with open(fa, "w", newline="", encoding="utf-8") as f:
+    ta, tb = fa.with_name(fa.name + ".neuf"), fb.with_name(fb.name + ".neuf")          # NDO : ces tables servent aussi d'entrée ; une écriture interrompue ne doit pas les perdre
+    with open(ta, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, champs + PLUS, lineterminator="\n", restval=""); w.writeheader(); w.writerows(a_part + arbres + hors)
     with gzip.open(fb, "rt", encoding="utf-8") as f:
         r = list(csv.DictReader(f))
     champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if not q.get("maillage")]; xy = np.array([[float(q["x_l93"]), float(q["y_l93"])] for q in r]); loin = pb.au_bord(xy, B)[2] >= COULOIR_M; hors_b = [q for q, k in zip(r, loin) if k]
-    with gzip.GzipFile(fb, "wb", mtime=0) as brut:
+    with gzip.GzipFile(tb, "wb", mtime=0) as brut:
         import io
         f = io.TextIOWrapper(brut, encoding="utf-8", newline=""); w = csv.DictWriter(f, champs + PLUS, lineterminator="\n", restval=""); w.writeheader(); w.writerows(arbustes + hors_b); f.flush()
+    ta.replace(fa); tb.replace(fb)
     pres = garde & ~buis & (b < 10); ne = np.array([len(f) if f else 0 for f in feuillage]); bas = np.array([min(e[2] for e in f) if f else 0.0 for f in feuillage])
     bilan |= {"arbres_reels": int((garde & ~buis).sum()), "modeles_de_feuillage": len(arbres), "buissons_reels": len(arbustes), "arbres_au_dela": len(hors), "arbustes_au_dela": len(hors_b), "pieds_ecartes_de_la_route": deplaces,
               "retires_trop_loin_de_leur_place": int((~garde).sum()), "dont_photographies": int((~garde & V["photo"]).sum()), "hauteur_changee_de_plus_de_50_cm": len(reduits), "dont_a_moins_de_10_m": int(sum(b[i] < 10 for i in reduits)),

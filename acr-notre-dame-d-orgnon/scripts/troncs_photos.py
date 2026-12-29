@@ -377,6 +377,9 @@ def _poteaux():
     for j in json.loads((REF / "releve_permanent.json").read_text(encoding="utf-8")).get("jambes_de_force", []):
         if j["poteau"] in O and j["pied"] in O:
             a, b = np.array(O[j["poteau"]]), np.array(O[j["pied"]]); Q.append(a + np.linspace(0, 1, 8)[:, None] * (b - a))
+    f = REF / "plantes_corrigees.json"                                       # objets que la lecture des photos a pris pour des troncs, relus à l'œil
+    for e in json.loads(f.read_text(encoding="utf-8")).get("faux_troncs", []) if f.exists() else []:
+        a = np.linspace(0, 2 * np.pi, 9)[:-1]; Q.append(np.array([e["x_l93"], e["y_l93"]]) + np.vstack([[0.0, 0.0], 0.6 * e["rayon_m"] * np.column_stack([np.cos(a), np.sin(a)])]))
     return cKDTree(np.vstack(Q))
 
 

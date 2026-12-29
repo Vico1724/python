@@ -14,6 +14,7 @@ aucun modèle, parfois un houppier entier ; ailleurs, des étages de feuillage r
 """
 from __future__ import annotations
 
+import csv
 import math
 import sys
 from pathlib import Path
@@ -136,7 +137,7 @@ def _objets():
     import mobilier
     R = mobilier.Route(); out = []
     for o in mobilier.objets()[0]:
-        if not o["type"].startswith(("rocher", "projet_Poteau", "projet_Grillage", "projet_JambeDeForce", "projet_PiquetBois")):
+        if not o["type"].startswith(("rocher", "gris_", "projet_Poteau", "projet_Grillage", "projet_JambeDeForce", "projet_PiquetBois")):
             try:
                 out.append([float(v) for v in R.point(o["pk_m"], o["cote"], o["decalage_m"])[:2]])
             except (KeyError, TypeError, ValueError):
@@ -202,47 +203,87 @@ ECART_MAXI, JEU = 1.35, 0.25                                # m : un feuillage s
 
 def _tranches(F, T):
     """Dix tranches par modèle, plus une tous les 50 cm le long des troncs posés : (rang du modèle, centre, rayon, demi-hauteur)."""
+    import plantes_du_bord
     v = lambda r, k: float(r.get(k) or 0)  # noqa: E731
     n = len(T); m = [r["maillage"].rsplit("/", 1)[1] for r in T]; s = np.array([float(r["echelle"]) for r in T]); a = np.radians([-float(r["tangage_deg"]) for r in T]); lac = np.radians([float(r["lacet_deg"]) for r in T]); h = np.array([v(r, "rehausse_m") for r in T]); H_ = np.array([F[q][1] for q in m]) * s; P = np.array([F[q][2] for q in m]) * s[:, None]
     pen = np.column_stack([np.sin(a) * np.cos(lac), -np.sin(a) * np.sin(lac)]); pied = np.array([(float(r["x_l93"]), float(r["y_l93"]), float(r["z_sol_m"])) for r in T]); xy = pied[:, :2] + [[v(r, "decale_x_m"), v(r, "decale_y_m")] for r in T] + pen * h[:, None]; z = pied[:, 2] + h * np.cos(a)
     I = np.repeat(np.arange(n), 10); f = np.tile((np.arange(10) + 0.5) / 10, n); Q = np.column_stack([xy[I] + pen[I] * (f * H_[I])[:, None], z[I] + f * H_[I]]); R = P[I, np.tile(np.arange(10), n)]; feuille = R > 0.15 * P.max(1)[I]; seul = np.array([bool(r.get("tronc")) or v(r, "rehausse_m") < 1.0 for r in T]); ok = feuille | seul[I]; X = [(I[ok], Q[ok], np.maximum(R[ok], 0.2), 0.06 * H_[I[ok]] + 0.17)]
     for i, r in enumerate(T):
         if r.get("tronc"):
-            b, l = math.radians(-float(r["tronc_tangage_deg"])), math.radians(float(r["tronc_lacet_deg"])); t = np.arange(0.5, h[i] + 0.3 * H_[i], 0.5)
+            t = np.arange(0.5, h[i] + 0.3 * H_[i], 0.5)
             if len(t):
-                X.append((np.full(len(t), i), pied[i] + t[:, None] * [math.sin(b) * math.cos(l), -math.sin(b) * math.sin(l), math.cos(b)], np.full(len(t), 0.2), np.full(len(t), 0.3)))
+                X.append((np.full(len(t), i), pied[i] + np.column_stack([plantes_du_bord.trace_du_tronc(r, t), t]), np.full(len(t), 0.2), np.full(len(t), 0.3)))
     return [np.concatenate([x[k] for x in X]) for k in range(4)] + [seul, P.max(1)]
 
 
-def raccrocher(F, arbres, B):
-    """Aucun feuillage ne reste en l'air : un modèle sans tronc et qui ne touche aucun arbre porté est rapproché de son voisin (1,35 m au plus), reçoit un tronc
-    s'il est gros et à plus de 4 m de la route, sinon il est ôté. Rend (lignes gardées, bilan)."""
+def _prise(a, b):
+    """Recouvrement qu'il faut entre deux feuillages pour qu'ils tiennent ensemble à l'œil : le tiers du plus petit ; un tronc (20 cm) doit passer dans le feuillage."""
+    m = np.minimum(a, b); return np.where(m <= 0.201, 0.2 + 0.25 * np.maximum(a, b), np.maximum(JEU - 0.10, 0.33 * m))
+
+
+def _pieds_vus():
+    """Troncs que les photos suggèrent sans que l'inventaire les garde (deux photos au moins) : x, y, diamètre, note."""
+    f = Path(__file__).resolve().parents[1] / "data" / "reference" / "troncs_photos.csv"
+    if not f.exists():
+        return np.zeros((0, 4))
+    v = lambda r, k: float(r[k] or 0)  # noqa: E731
+    return np.array([(v(r, "x_l93"), v(r, "y_l93"), v(r, "diametre_m"), v(r, "note")) for r in csv.DictReader(open(f, encoding="utf-8")) if v(r, "garde") != 1 and v(r, "photos_pour") >= 2 and v(r, "bord_m") > 1.0]).reshape(-1, 4)
+
+
+def _planter(pb, F, r, ess, sol, B, vus):
+    """Donne un tronc au gros houppier r : le pied vu sur les photos s'il y en a un à portée, sinon à l'aplomb, écarté de la route jusqu'à 4,2 m. Vrai si c'est possible."""
+    import inclinaison_troncs
+    v = lambda k: float(r.get(k) or 0)  # noqa: E731
+    xy = np.array([v("x_l93"), v("y_l93")]); dec = np.array([v("decale_x_m"), v("decale_y_m")]); cime = xy + dec; h = v("rehausse_m"); m = r["maillage"].rsplit("/", 1)[1]; portee = min(0.40 * h + 0.6, 5.0); P, diam = None, float(pb.diametre(ess, v("hauteur_m")))
+    if len(vus):
+        d = np.hypot(*(vus[:, :2] - cime).T); k = np.flatnonzero(d < portee)
+        if len(k):
+            k = k[int(np.argmax(vus[k, 3] / (1 + 0.5 * d[k])))]; P, diam = vus[k, :2], float(np.clip(vus[k, 2], 0.12, 0.8))
+    if P is None:
+        pk, t, b, _ = pb.au_bord(cime[None], B); recul = max(4.2 - float(b[0]), 0.0)
+        if recul > 0.32 * h:
+            return False
+        P = cime + pb.vers_l_exterieur(pk, t)[0] * recul
+    z = float(sol(P[None])[0])
+    if not np.isfinite(z):
+        return False
+    pk, t, b, _ = pb.au_bord(P[None], B); pied = h + v("z_sol_m") - z; haut = v("hauteur_m") + v("z_sol_m") - z; dec = cime - P
+    if pied < 0.6:
+        return False
+    T = pb.tronc([(r["maillage"], v("echelle"), pied, 0.0, 0.0)], haut, ess, diam, 0.7, 0.0, "")
+    if not T:
+        return False
+    hj = pb.vise(m, v("echelle"), pied, 1); l, a = np.radians(v("lacet_deg")), np.radians(-v("tangage_deg")); w = dec + np.array([np.cos(l), -np.sin(l)]) * np.sin(a) * hj; pente = inclinaison_troncs.lire(P[None])[0]; pente = np.clip(pente, -0.35, 0.35) if np.isfinite(pente[0]) else 0.4 * w / hj; n, s, base, la, ta, ro = pb.courber(T, w, hj, pente)
+    r |= {"x_l93": f"{P[0]:.2f}", "y_l93": f"{P[1]:.2f}", "z_sol_m": f"{z:.2f}", "rehausse_m": f"{pied:.2f}", "hauteur_m": f"{haut:.2f}", "decale_x_m": f"{dec[0]:.2f}", "decale_y_m": f"{dec[1]:.2f}", "bord_m": f"{b[0]:.2f}", "pk_m": f"{pk[0]:.1f}",
+          "tronc": n, "tronc_echelle": f"{s:.3f}", "tronc_base_m": f"{base:.2f}", "tronc_lacet_deg": f"{la:.1f}", "tronc_tangage_deg": f"{ta:.1f}", "tronc_roulis_deg": f"{ro:.1f}", "tronc_diam_m": f"{diam:.2f}"}; return True
+
+
+def raccrocher(F, arbres, B, sol):
+    """Aucun feuillage ne reste en l'air : un modèle sans tronc et qui ne touche aucun arbre porté est rapproché de son voisin (1,35 m au plus) ; un gros houppier
+    reçoit un tronc (_planter) ; le reste est ôté. Rend (lignes gardées, bilan)."""
     import plantes_du_bord as pb
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     from scipy.spatial import cKDTree
     pris = [i for i, r in enumerate(arbres) if r["maillage"] not in ("", "aucun")]; T = [arbres[i] for i in pris]; n = len(T); I, Q, R, D, seul, large = _tranches(F, T); K = cKDTree(Q); k = np.flatnonzero(~seul[I]); L = K.query_ball_point(Q[k], np.minimum(R[k], 6.0) + 3.5); nb = np.array([len(x) for x in L]); u = np.repeat(k, nb); w = np.concatenate([np.array(x, int) for x in L])
-    ok = (I[u] != I[w]) & (np.hypot(*(Q[u, :2] - Q[w, :2]).T) < R[u] + R[w] - 0.05) & (np.abs(Q[u, 2] - Q[w, 2]) < D[u] + D[w]); _, lab = connected_components(coo_matrix((np.ones(int(ok.sum()), np.int8), (I[u[ok]], I[w[ok]])), shape=(n, n)), directed=False); porte = np.zeros(lab.max() + 1, bool); porte[lab[seul]] = True; vole = ~porte[lab]
+    ok = (I[u] != I[w]) & (np.hypot(*(Q[u, :2] - Q[w, :2]).T) < R[u] + R[w] - _prise(R[u], R[w])) & (np.abs(Q[u, 2] - Q[w, 2]) < D[u] + D[w]); _, lab = connected_components(coo_matrix((np.ones(int(ok.sum()), np.int8), (I[u[ok]], I[w[ok]])), shape=(n, n)), directed=False); porte = np.zeros(lab.max() + 1, bool); porte[lab[seul]] = True; vole = ~porte[lab]
     g = np.flatnonzero(~vole[I]); Kg = cKDTree(Q[g]); bilan = {"en_l_air": int(vole.sum()), "rapproches": 0, "troncs_donnes": 0, "otes": 0}; oter = set(); b = np.array([float(r.get("bord_m") or 99) for r in T]); tr = {i: [] for i in np.flatnonzero(vole)}
     for q in np.flatnonzero(vole[I]):
         tr[I[q]].append(q)
-    cle = {x[0]: c for c, x in pb.MODELES.items()}
+    cle = {x[0]: c for c, x in pb.MODELES.items()}; vus = _pieds_vus()
     for c in np.unique(lab[vole]):
         J = np.flatnonzero(lab == c); q = np.concatenate([tr[j] for j in J]).astype(int); mieux = (99.0, None)
         for a, x in zip(q, Kg.query_ball_point(Q[q], R[q] + 5.0)):
             if x:
-                x = g[np.array(x, int)]; dh = np.hypot(*(Q[x, :2] - Q[a, :2]).T) - R[a] - R[x]; dv = np.abs(Q[x, 2] - Q[a, 2]) - D[a] - D[x]; e = np.hypot(np.maximum(dh + JEU, 0), np.maximum(dv + 0.1, 0)); j = int(e.argmin())
+                x = g[np.array(x, int)]; dh = np.hypot(*(Q[x, :2] - Q[a, :2]).T) - R[a] - R[x]; dv = np.abs(Q[x, 2] - Q[a, 2]) - D[a] - D[x]; je = _prise(R[a], R[x]) + 0.10; e = np.hypot(np.maximum(dh + je, 0), np.maximum(dv + 0.1, 0)); j = int(e.argmin())
                 if e[j] < mieux[0]:
-                    d = Q[x[j]] - Q[a]; l = max(float(np.hypot(d[0], d[1])), 1e-6); mieux = (float(e[j]), np.array([d[0] / l * max(dh[j] + JEU, 0), d[1] / l * max(dh[j] + JEU, 0), math.copysign(max(dv[j] + 0.1, 0), d[2])]))
+                    d = Q[x[j]] - Q[a]; l = max(float(np.hypot(d[0], d[1])), 1e-6); mieux = (float(e[j]), np.array([d[0] / l * max(dh[j] + je[j], 0), d[1] / l * max(dh[j] + je[j], 0), math.copysign(max(dv[j] + 0.1, 0), d[2])]))
         if mieux[0] <= ECART_MAXI:
             for j in J:
                 r = T[j]; r["decale_x_m"] = f"{float(r.get('decale_x_m') or 0) + mieux[1][0]:.2f}"; r["decale_y_m"] = f"{float(r.get('decale_y_m') or 0) + mieux[1][1]:.2f}"; r["rehausse_m"] = f"{float(r['rehausse_m']) + mieux[1][2]:.2f}"; r["hauteur_m"] = f"{float(r['hauteur_m']) + mieux[1][2]:.2f}"
             bilan["rapproches"] += len(J); continue
-        j = J[int(large[J].argmax())]; r = T[j]
-        if large[j] >= 1.2 and b[j] >= 4.0 and r["essence"] in cle:
-            ess = cle[r["essence"]]; haut = float(r["hauteur_m"]); diam = float(pb.diametre(ess, haut)); t = pb.tronc([(r["maillage"], float(r["echelle"]), float(r["rehausse_m"]), 0.0, 0.0)], haut, ess, diam, 0.5, 0.0, "")
-            if t:
-                r |= {"tronc": t[0], "tronc_echelle": f"{t[1]:.3f}", "tronc_base_m": f"{t[2]:.2f}", "tronc_lacet_deg": r["lacet_deg"], "tronc_tangage_deg": "0.0", "tronc_diam_m": f"{diam:.2f}"}; bilan["troncs_donnes"] += 1; continue
+        if any(large[j] >= 1.0 and T[j]["essence"] in cle and _planter(pb, F, T[j], cle[T[j]["essence"]], sol, B, vus) for j in J[np.argsort(-large[J])][:4]):
+            bilan["troncs_donnes"] += 1; continue
         oter |= {pris[i] for i in J}; bilan["otes"] += len(J)
     return [r for i, r in enumerate(arbres) if i not in oter], bilan
 

@@ -1,10 +1,11 @@
 Fichier : scripts/pierres_calcaires.py
 Pourquoi : Les blocs isolés avaient trois formes taillées, qui ressemblaient à des cristaux : ils en ont huit, aux arêtes usées
-(scripts/blocs_naturels.py), types rocher_a à rocher_h.
-Vérifier : python scripts/pierres_calcaires.py liste les huit blocs (5 120 faces chacun) ; mobilier_bord_de_route.json contient les types rocher_a à rocher_h.
+(scripts/blocs_naturels.py), types rocher_a à rocher_h. Les mêmes en pierre grise et moussue pour le sous-bois : types gris_a à gris_h,
+matière MI_GC_RocheGrise (image roche_bloc_gris_couleur.jpg, faite par scripts/textures_roche.py).
+Vérifier : python scripts/pierres_calcaires.py liste seize blocs (5 120 faces chacun) ; mobilier_bord_de_route.json contient les types rocher_a à rocher_h et gris_a à gris_h.
 
 diff --git a/scripts/pierres_calcaires.py b/scripts/pierres_calcaires.py
-index ce3d6b6..b111a36 100644
+index ce3d6b6..79e3e91 100644
 --- a/scripts/pierres_calcaires.py
 +++ b/scripts/pierres_calcaires.py
 @@ -24,6 +24,9 @@ from pathlib import Path
@@ -17,7 +18,7 @@ index ce3d6b6..b111a36 100644
  RACINE = Path(__file__).resolve().parents[1]
  DOSSIER_UE = "/Game/Environments/NotreDameDOrgnon/Props"
  UV_M = 2.5                         # même dépliage que les parois (ROCHE["uv_m"] dans 16_paquet_unreal.py)
-@@ -33,9 +36,8 @@ FORMES = {
+@@ -33,9 +36,10 @@ FORMES = {
      "StoneB": {"dim": (1.0, 0.72, 0.30), "n": 12, "graine": 12, "cube": 0.70, "dossier": "Stones"},     # dalle
      "StoneC": {"dim": (1.0, 0.52, 0.42), "n": 11, "graine": 13, "cube": 0.45, "dossier": "Stones"},     # éclat allongé
      "StoneD": {"dim": (1.0, 0.90, 0.78), "n": 15, "graine": 14, "cube": 0.75, "dossier": "Stones"},     # bloc
@@ -26,25 +27,28 @@ index ce3d6b6..b111a36 100644
 -    "BlocC": {"dim": (1.0, 0.74, 0.92), "n": 24, "graine": 23, "cube": 0.60, "dossier": "Blocks"},      # bloc dressé
 +    # NDO (29/12/2026) : blocs isolés aux formes usées, huit au lieu de trois (scripts/blocs_naturels.py)
 +    **{nom: {"dim": dim, "graine": graine, "genre": "bloc", "dossier": "Blocks"} for nom, (dim, graine) in blocs_naturels.BLOCS.items()},
++    # les mêmes, en pierre grise et moussue (sous-bois) : lesquels, scripts/teinte_blocs.py
++    **{nom.replace("Bloc", "BlocGris"): {"dim": dim, "graine": graine, "genre": "bloc", "dossier": "Blocks", "matiere": "MI_GC_RocheGrise"} for nom, (dim, graine) in blocs_naturels.BLOCS.items()},
      # Poteau électrique en béton. Essais des 13 et 14/11/2026 : aucun poteau du jeu ne convient (jumelés en A, bois sombre
      # épais, mât bleu-gris, puis « caissons bleu-noir d'un mètre de large » avec SM_MonPylonB11) ; les vrais sont des
      # poteaux de béton gris clair, fins, à petite traverse. Celui-ci est le nôtre : fût effilé de 8,2 m (24 x 20 cm au
-@@ -60,6 +62,8 @@ def forme(nom):
+@@ -60,6 +64,8 @@ def forme(nom):
      f = FORMES[nom]
      if f.get("genre") == "poteau":
          return _poteau(f)
 +    if f.get("genre") == "bloc":
-+        return blocs_naturels.forme(nom, UV_M)
++        return blocs_naturels.forme(nom.replace("Gris", ""), UV_M)
      rng = np.random.default_rng(f["graine"])
      n = f["n"]
      # directions bien réparties (spirale de Fibonacci) puis bousculées
-@@ -178,14 +182,14 @@ def main():
+@@ -178,14 +184,15 @@ def main():
                              "et des affleurements de calcaire blanc ; remplacés par les blocs du projet (scripts/pierres_calcaires.py)",
                  "types": anciens}
          o["types"] = {k: v for k, v in o["types"].items() if not k.startswith("rocher_")}
 -        for lettre, nom in zip("abc", ("BlocA", "BlocB", "BlocC")):
 +        for lettre, nom in zip("abcdefgh", blocs_naturels.BLOCS):
              o["types"][f"rocher_{lettre}"] = type_mobilier(nom)
++        o["types"] |= {f"gris_{lettre}": type_mobilier(nom.replace("Bloc", "BlocGris")) for lettre, nom in zip("abcdefgh", blocs_naturels.BLOCS)}
          ancien = o["types"].get("poteau_beton", {})
          if not ancien.get("maillage_du_projet"):
              o.setdefault("types_de_poteaux_du_jeu_abandonnes", {})["poteau_beton"] = ancien

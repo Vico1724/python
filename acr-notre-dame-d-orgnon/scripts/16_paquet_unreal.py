@@ -2170,12 +2170,15 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     import sol_des_photos
     import sous_bois_photos
     pk_, t_, b_, _ = plantes_du_bord.au_bord(xy, plantes_du_bord.bords()); vu_, h_, _ = sol_des_photos.au_point(pk_, t_ < 0, b_)
-    w = np.where(fr, vu_ * h_, (1.0 - vu_) * w + vu_ * (0.95 * h_ + 0.04))
+    # NDO (29/12/2026) : `part_` est la part du sol à couvrir d'herbe, lue sur les photos (sinon sur la carte des matières) ; le nombre de touffes en
+    # découle (couverture_herbe.py). Avant, un poids par touffe : 54 % de couvert là où l'œil ne voit aucune herbe. `w` ne sert plus qu'aux pierres.
+    import couverture_herbe
+    part_ = np.where(fr, vu_ * h_, (1.0 - vu_) * (0.80 * c["herbe_seche"] + 0.95 * c["herbe_haute"] + 0.04 * c["terre"] + 0.02 * c["cailloux"] + 0.03 * paillis) + vu_ * h_)
+    w = np.where(fr, 0.0, (1.0 - vu_) * w + vu_ * (0.95 * h_ + 0.04))
     # NDO (29/12/2026) : là où les photos de septembre montrent du feuillage vert, ce sont des arbustes (posés par 10b) : l'herbe ne pousse qu'entre eux
-    ve_ = np.clip(sol_des_photos.verdure_au_point(pk_, t_ < 0, b_), 0.0, 1.0); w *= 1.0 - 0.9 * ve_
+    ve_ = np.clip(sol_des_photos.verdure_au_point(pk_, t_ < 0, b_), 0.0, 1.0); w *= 1.0 - 0.9 * ve_; part_ = np.where(fr, part_, np.maximum(part_, 0.015)) * (1.0 - 0.9 * ve_)
     # garrigue (du feuillage vert dès un mètre et demi du bord) : herbe plus rare, et sèche plutôt que verte ; les prés gardent leur herbe verte
-    garrigue = np.clip((ve_ - 0.08) / 0.22, 0.0, 1.0) * np.clip((b_ - 1.2) / 1.3, 0.0, 1.0); zone_g = (pk_ > sous_bois_photos.GARRIGUE[0]) & (pk_ < sous_bois_photos.GARRIGUE[1]); garrigue = np.maximum(garrigue, 0.85 * zone_g * np.clip((b_ - 1.2) / 1.3, 0.0, 1.0)); w *= 1.0 - 0.35 * garrigue
-    garde = rng.random(len(xy)) < w
+    garrigue = np.clip((ve_ - 0.08) / 0.22, 0.0, 1.0) * np.clip((b_ - 1.2) / 1.3, 0.0, 1.0); zone_g = (pk_ > sous_bois_photos.GARRIGUE[0]) & (pk_ < sous_bois_photos.GARRIGUE[1]); garrigue = np.maximum(garrigue, 0.85 * zone_g * np.clip((b_ - 1.2) / 1.3, 0.0, 1.0)); w *= 1.0 - 0.35 * garrigue; part_ *= 1.0 - 0.35 * garrigue
     # hors chaussée et hors routes annexes revêtues
     interdit = [ruban]
     f_ann = OUT / "annexes_revetues.geojson"
@@ -2193,7 +2196,7 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     noms = list(HERBES["maillages"])
     # le mélange vert sur l'herbe verte ; ailleurs le sec. NDO : tirage selon la part de chaque herbe, et non un seuil : sur les photos les
     # deux sont mêlées, et la course se court en novembre, herbe reverdie
-    vert = rng.random(len(xy)) < (1.0 - (0.6 + 0.3 * zone_g) * garrigue) * c["herbe_haute"] / np.maximum(c["herbe_haute"] + 0.8 * c["herbe_seche"] + 0.25 * (c["terre"] + paillis + c["cailloux"]), 1e-6)
+    p_vert = (1.0 - (0.6 + 0.3 * zone_g) * garrigue) * c["herbe_haute"] / np.maximum(c["herbe_haute"] + 0.8 * c["herbe_seche"] + 0.25 * (c["terre"] + paillis + c["cailloux"]), 1e-6); vert = rng.random(len(xy)) < p_vert
     choix = np.zeros(len(xy), np.int64)
     for cle, sel in (("vert", vert), ("sec", ~vert)):
         poids = np.array([HERBES["maillages"][n][cle] for n in noms], float)
@@ -2208,6 +2211,13 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     u_ = rng.random(len(xy)) < 0.5
     for n, e0_, e1_, sel in (("GreenGrass03/SM_Greengrass03", 0.40, 0.70, fr & vert & u_), (HERBES["petit"], 0.32, 0.60, fr & vert & ~u_), ("DryGrass05/SM_Drygrass05", 0.32, 0.55, fr & ~vert)):          # NDO : frange, 7 à 18 cm de haut
         choix[sel] = noms.index(n); ech[sel] = rng.uniform(e0_, e1_, sel.sum()); rayon[sel] = 0.4 * HERBES["maillages"][n]["largeur_m"] * ech[sel]
+    pierre_ = np.isin(choix, [noms.index(n) for n in noms if "Stone" in n]); p_rare = 0.8 * np.clip((0.32 - part_) / 0.20, 0.0, 1.0); rare = ~fr & ~pierre_ & (rng.random(len(xy)) < p_rare)          # NDO : herbe clairsemée, petites touffes
+    for v_, (n, e0_, e1_) in couverture_herbe.PETITES.items():
+        sel = rare & (vert == v_); choix[sel] = noms.index(n); ech[sel] = rng.uniform(e0_, e1_, sel.sum()); rayon[sel] = 0.4 * HERBES["maillages"][n]["largeur_m"] * ech[sel]
+    aire_ = couverture_herbe.aires(np.array([HERBES["maillages"][n]["largeur_m"] for n in noms])[choix], ech); moy_ = lambda s: float(aire_[s & ~pierre_].mean()) if (s & ~pierre_).any() else 0.5          # noqa: E731
+    grand_ = p_vert * moy_(~fr & ~rare & vert) + (1 - p_vert) * moy_(~fr & ~rare & ~vert); menu_ = p_vert * moy_(rare & vert) + (1 - p_vert) * moy_(rare & ~vert); attendue = np.where(fr, moy_(fr), (1 - p_rare) * grand_ + p_rare * menu_)
+    rho_ = np.where(fr, HERBES["frange_par_metre"] / 0.47, couverture_herbe.densite(b_, n_par_m / 2, HERBES["debut_m"], HERBES["portee_m"]))
+    garde = rng.random(len(xy)) < np.where(pierre_, w, couverture_herbe.chance(part_, rho_, attendue))
     petit = noms.index(HERBES["petit"])
     trop_pres = garde & ~fr & (dist < 0.3 + rayon)
     choix[trop_pres] = petit                         # près du bord : la plus petite touffe, à petite échelle
@@ -3212,6 +3222,9 @@ def materiau_roche(P):
         P.texture("T_GC_ORM_R230M000", "commun", f"{UE}/Shared/Textures", image_unie((255, 230, 0)), ["complet"])
     P.materiau("MI_GC_Roche", f"{UE}/Shared/Materials", {"couleur": "T_GC_Roche", "orm": "T_GC_ORM_R230M000", "relief": "T_GC_Roche_N"}, ["complet"],
                note="blocs et pierres du projet : scan Poly Haven (CC0) à la teinte des parois mesurée sur les photos 360°")
+    if "T_GC_RocheGrise" not in P.vus:                   # NDO (29/12/2026) : blocs du sous-bois, gris et moussus (scripts/teinte_blocs.py)
+        P.texture("T_GC_RocheGrise", "commun", f"{UE}/Shared/Textures", Image.open(tex_ / "roche_bloc_gris_couleur.jpg").convert("RGB"), ["complet"])
+    P.materiau("MI_GC_RocheGrise", f"{UE}/Shared/Materials", {"couleur": "T_GC_RocheGrise", "orm": "T_GC_ORM_R230M000", "relief": "T_GC_Roche_N"}, ["complet"], note="blocs du sous-bois : même pierre, patinée et moussue")
 
 
 def parois_rocheuses(P, ref, sol):
@@ -3507,7 +3520,7 @@ def pierres_du_projet(P):
     for nom, f in pierres_calcaires.FORMES.items():
         pos, nrm, uv, tri, coul = pierres_calcaires.forme(nom)
         chemin = pierres_calcaires.chemin_ue(nom)
-        e = P.maillage(pierres_calcaires.nom_ue(nom), "pierres", chemin.rsplit("/", 1)[0], pos, nrm, uv, tri, "MI_GC_Roche", ["complet"],
+        e = P.maillage(pierres_calcaires.nom_ue(nom), "pierres", chemin.rsplit("/", 1)[0], pos, nrm, uv, tri, f.get("matiere", "MI_GC_Roche"), ["complet"],
                        couleurs=coul, extra={"modele_d_instances": True, "dimensions_m": list(f["dim"])})
         if e["chemin_ue"] != chemin:
             raise SystemExit(f"{nom} : chemin {e['chemin_ue']} au lieu de {chemin}")

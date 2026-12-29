@@ -108,6 +108,22 @@ def nettoyer(M):
     t, n = label(G); T = np.bincount(t.ravel()); T[0] = 0; G &= T[t] * PAS * PAS > 0.9; t, n = label(~G); T = np.bincount(t.ravel()); return G | ((~G) & (T[t] * PAS * PAS < 0.4))
 
 
+def combler(P, M, long_m=4.0, pente_mini=50.0):
+    """Creux de moins de quatre mètres au milieu d'une paroi, là où le laser n'a presque pas reçu de points (dalle lisse, angle mort) : si le relief y est aussi
+    raide que la roche voisine, c'est de la roche. Vu au PK 2686 : un pan de terre lisse au milieu d'une grande dalle blanche. La surface est tendue
+    entre les deux bords là où la mesure s'en écarte. Rend (positions, masque)."""
+    from scipy.ndimage import binary_closing, gaussian_filter, label
+    n, R = M.shape; m = int(long_m / PAS); G = binary_closing(np.pad(M, ((m + 4, m + 4), (0, 0))), np.ones((m + 1, 1), bool))[m + 4:-m - 4] & ~M
+    def pente(A):
+        v = A[:, 2:] - A[:, :-2]; o = np.zeros(A.shape[:2]); o[:, 1:-1] = np.degrees(np.arctan2(v[..., 2], np.hypot(v[..., 0], v[..., 1]))); return gaussian_filter(o, 1.0)
+    idx = np.broadcast_to(np.arange(n)[:, None], M.shape); g = np.maximum.accumulate(np.where(M, idx, -10 ** 6), 0); d = np.minimum.accumulate(np.where(M, idx, 10 ** 6)[::-1], 0)[::-1]; i, k = np.nonzero(G)
+    if not len(i):
+        return P, M
+    w = ((i - g[i, k]) / np.maximum(d[i, k] - g[i, k], 1))[:, None]; T = P[g[i, k], k] * (1 - w) + P[d[i, k], k] * w; e = np.linalg.norm(T - P[i, k], axis=1); U = P.copy(); U[i, k] = T; p0, p1 = pente(P)[i, k], pente(U)[i, k]
+    F = np.zeros_like(M); q = (p0 > pente_mini) | ((p1 > pente_mini + 8) & (e < 0.8)); F[i[q], k[q]] = True; t, _ = label(F, np.ones((3, 3))); c = np.bincount(t.ravel()); c[0] = 0; F &= c[t] >= 10; q = F[i, k]; i, k = i[q], k[q]; v = np.clip((e[q] - 0.25) / 0.4, 0, 1)[:, None]
+    P = P.copy(); P[i, k] = P[i, k] * (1 - v) + T[q] * v; return P, M | F
+
+
 def autour(M, devant=5, colonnes=5):
     """Sol voisin de la roche, sur le ruban : du bord de l'enrobé jusqu'à un peu plus d'un mètre au-delà du dernier rang de roche."""
     from scipy.ndimage import maximum_filter1d
@@ -120,7 +136,9 @@ def relief():
         for r in ex.map(lot, A):
             for c in "gd":
                 P[c][r[c][0]], M[c][r[c][0]] = r[c][1], r[c][2]
-    return s, P, {c: nettoyer(M[c]) for c in "gd"}
+    for c in "gd":
+        P[c], M[c] = combler(P[c], nettoyer(M[c]))
+    return s, P, M
 
 
 # --- couleurs -------------------------------------------------------------------------------------------------

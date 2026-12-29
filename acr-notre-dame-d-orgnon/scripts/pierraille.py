@@ -34,6 +34,7 @@ PIED_TOUFFES = (("DryGrass05/SM_Drygrass05", 0.42, 0.34, 0.62), ("DryGrass06/SM_
 
 def pied_des_parois(graine=2914):
     """(pierres au sol : xy, taille ; pierres sur la roche : xyz, normale, taille ; touffes au sol : xy, modèle, échelle)."""
+    import bords_lus
     import paquet_roche
     import plantes_du_bord as pb
     import roche_lidar
@@ -46,6 +47,7 @@ def pied_des_parois(graine=2914):
         if D is not None:
             v = [D[f"{c}_{q}"][np.minimum(i, len(D[f"{c}_{q}"]) - 1), :10].astype(np.float32) for q in ("vert", "sec", "brun")]; vu = (v[0] < 255) & (np.arange(10)[None] < np.maximum(np.ceil(w / 0.25), 1)[:, None]); s = (np.where(vu, v[0] + v[1] + 0.6 * v[2], 0).sum(1) / np.maximum(vu.sum(1), 1)) / 60.0
             couv = np.where(vu.any(1), np.clip(s, 0.30, 1.0), couv); nu = np.where(vu.any(1), np.clip(1.0 - (np.where(vu, v[0] + v[1] + v[2], 0).sum(1) / np.maximum(vu.sum(1), 1)) / 100.0, 0.0, 1.0), nu)
+        couv = couv * (0.30 + 0.90 * bords_lus.herbe_lue(pk[i], np.full(len(i), c == "g")))                                          # peu de touffes là où l'œil ne voit pas d'herbe au pied de la paroi
         aire = 0.25 * w
         q = np.repeat(np.arange(len(i)), rng.poisson((PIED_PIERRES_M2[0] + (PIED_PIERRES_M2[1] - PIED_PIERRES_M2[0]) * nu) * aire)); u = rng.beta(0.8, 1.2, len(q)); d = 0.05 + u * np.maximum(w[q] - 0.02, 0.05); t = np.minimum(np.clip(0.075 * np.exp(0.50 * rng.normal(size=len(q))), 0.035, 0.24), 0.05 + 0.20 * d)          # au ras de l'enrobé, de petits cailloux
         XS.append(E[i[q]] + (F[q] - E[i[q]]) * (d / w[q])[:, None] + rng.uniform(-0.12, 0.12, (len(q), 2)) * np.minimum(d, 0.5)[:, None]); TS.append(t)

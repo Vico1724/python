@@ -38,6 +38,8 @@ FORMES = {
     "StoneD": {"dim": (1.0, 0.90, 0.78), "n": 15, "graine": 14, "cube": 0.75, "dossier": "Stones"},     # bloc
     # NDO (29/12/2026) : blocs isolés aux formes usées, huit au lieu de trois (scripts/blocs_naturels.py)
     **{nom: {"dim": dim, "graine": graine, "genre": "bloc", "dossier": "Blocks"} for nom, (dim, graine) in blocs_naturels.BLOCS.items()},
+    # les mêmes, en pierre grise et moussue (sous-bois) : lesquels, scripts/teinte_blocs.py
+    **{nom.replace("Bloc", "BlocGris"): {"dim": dim, "graine": graine, "genre": "bloc", "dossier": "Blocks", "matiere": "MI_GC_RocheGrise"} for nom, (dim, graine) in blocs_naturels.BLOCS.items()},
     # Poteau électrique en béton. Essais des 13 et 14/11/2026 : aucun poteau du jeu ne convient (jumelés en A, bois sombre
     # épais, mât bleu-gris, puis « caissons bleu-noir d'un mètre de large » avec SM_MonPylonB11) ; les vrais sont des
     # poteaux de béton gris clair, fins, à petite traverse. Celui-ci est le nôtre : fût effilé de 8,2 m (24 x 20 cm au
@@ -63,7 +65,7 @@ def forme(nom):
     if f.get("genre") == "poteau":
         return _poteau(f)
     if f.get("genre") == "bloc":
-        return blocs_naturels.forme(nom, UV_M)
+        return blocs_naturels.forme(nom.replace("Gris", ""), UV_M)
     rng = np.random.default_rng(f["graine"])
     n = f["n"]
     # directions bien réparties (spirale de Fibonacci) puis bousculées
@@ -184,6 +186,7 @@ def main():
         o["types"] = {k: v for k, v in o["types"].items() if not k.startswith("rocher_")}
         for lettre, nom in zip("abcdefgh", blocs_naturels.BLOCS):
             o["types"][f"rocher_{lettre}"] = type_mobilier(nom)
+        o["types"] |= {f"gris_{lettre}": type_mobilier(nom.replace("Bloc", "BlocGris")) for lettre, nom in zip("abcdefgh", blocs_naturels.BLOCS)}
         ancien = o["types"].get("poteau_beton", {})
         if not ancien.get("maillage_du_projet"):
             o.setdefault("types_de_poteaux_du_jeu_abandonnes", {})["poteau_beton"] = ancien

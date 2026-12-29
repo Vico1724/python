@@ -70,7 +70,7 @@ def poser(P, m16, ref, sol, pkf, arbres, buissons):
     def groupe(famille, chemin, L, reglages):
         nom = chemin.rsplit("/", 1)[1]; f = Path("instances") / famille / f"{nom}.csv"; (P.sortie / f).parent.mkdir(parents=True, exist_ok=True)
         with open(P.sortie / f, "w", newline="", encoding="utf-8") as fh:
-            w = csv.writer(fh, lineterminator="\n"); w.writerow(["id", "x_cm", "y_cm", "z_cm", "lacet_deg", "hauteur_voulue_m", "pk_m", "essence", "diametre_houppier_m", "echelle", "tangage_deg"]); w.writerows(L)
+            w = csv.writer(fh, lineterminator="\n"); w.writerow(["id", "x_cm", "y_cm", "z_cm", "lacet_deg", "hauteur_voulue_m", "pk_m", "essence", "diametre_houppier_m", "echelle", "tangage_deg"] + ["roulis_deg"] * (famille == "troncs")); w.writerows(L)
         e = P.ajoute({"type": "InstanceGroup", "nom": f"GC_{famille.capitalize()}_{nom}", "maillage_jeu": chemin, "present_au_catalogue": chemin in cat, "fichier": f.as_posix(), "nombre": len(L), "composant": "HierarchicalInstancedStaticMeshComponent",
                       "collision": "NoCollision", "hauteur_native_cm": None, "echelle": "colonne « echelle » de la table, maillage posé tel quel (10b_vegetation_reelle.py)", "retirees_sur_chaussee": 0, "essais": ["complet"]} | reglages); bilan[e["nom"]] = len(L)
 
@@ -87,8 +87,8 @@ def poser(P, m16, ref, sol, pkf, arbres, buissons):
         if famille == "reelles":
             sous = [i for i, r in enumerate(rows) if r["tronc"]]; M = troncs_du_projet(P, m16, {rows[i]["tronc"] for i in sous}); G = {}
             for i in sous:
-                r = rows[i]; chemin, piv = M[r["tronc"]]; e = float(r["tronc_echelle"]); la, t = float(r.get("tronc_lacet_deg") or lac[i]), float(r.get("tronc_tangage_deg") or tan[i]); X, Y, Z = m16._axes_ue(t, la, 0.0); q = ue[i] + _axe_haut(np.array([t]), np.array([la]))[0] * 100 * float(r["tronc_base_m"]) + e * (piv[0] * X + piv[1] * Y + piv[2] * Z)
-                G.setdefault(chemin, []).append([i, f"{q[0]:.1f}", f"{q[1]:.1f}", f"{q[2]:.1f}", f"{la:.1f}", "1.00", f"{pk[i]:.0f}", r["essence"], "", f"{e:.3f}", f"{t:.1f}"])
+                r = rows[i]; chemin, piv = M[r["tronc"]]; e = float(r["tronc_echelle"]); la, t, ro = float(r.get("tronc_lacet_deg") or lac[i]), float(r.get("tronc_tangage_deg") or tan[i]), float(r.get("tronc_roulis_deg") or 0); X, Y, Z = m16._axes_ue(t, la, ro); q = ue[i] + np.asarray(Z) * 100 * float(r["tronc_base_m"]) + e * (piv[0] * X + piv[1] * Y + piv[2] * Z)
+                G.setdefault(chemin, []).append([i, f"{q[0]:.1f}", f"{q[1]:.1f}", f"{q[2]:.1f}", f"{la:.1f}", "1.00", f"{pk[i]:.0f}", r["essence"], "", f"{e:.3f}", f"{t:.1f}", f"{ro:.1f}"])
             for chemin, L in sorted(G.items()):
                 groupe("troncs", chemin, L, {"distances_de_disparition_cm": DISPARITION["troncs"], "ombre_dynamique": True})
     print(f"  vraies plantes du couloir : {len(arbres)} arbres, {len(buissons)} buissons, {sum(v for k, v in bilan.items() if k.startswith('GC_Troncs'))} troncs du projet")
