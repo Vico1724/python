@@ -12,7 +12,8 @@ Méthode :
      libre (elles voient plus loin à travers) n'a pas de tronc.
 
   python scripts/troncs_profondeur.py vues [processus]     # bandes de chaque vue (cloud seulement), écrit hors du dépôt
-  python scripts/troncs_profondeur.py reunir               # troncs réunis -> data/reference/troncs_profondeur.csv
+  python scripts/troncs_profondeur.py reunir [processus]   # troncs réunis d'une photo à l'autre (hors du dépôt), et échelle de chaque vue
+  python scripts/troncs_profondeur.py fondre               # avec les anciens relevés -> data/reference/troncs_profondeur.csv, lu par troncs_photos.troncs()
 """
 from __future__ import annotations
 
@@ -26,7 +27,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parent / "outils"))
 import profondeur_photos as pp  # noqa: E402
 
-REF = Path(__file__).resolve().parents[1] / "data" / "reference"; SORTIE = REF / "troncs_profondeur.csv"; BANDES = Path("/home/user/donnees/journaux/troncs/bandes.npz")
+REF = Path(__file__).resolve().parents[1] / "data" / "reference"; SORTIE = REF / "troncs_profondeur.csv"; TRAVAIL = Path("/home/user/donnees/journaux/troncs"); BANDES = TRAVAIL / "bandes.npz"; BRUTS = TRAVAIL / "troncs_profondeur.npz"; ECHELLES = TRAVAIL / "echelles.npz"; VIDES = REF / "troncs_releves_vides.csv"
 _Z = 1.0 * 1.045 ** np.arange(0, 86); PAS_V = 2
 
 
@@ -54,16 +55,17 @@ RHO, S_RHO = 0.035, 0.018                                                       
 
 
 def caler(i, c, D):
-    """(a, b) : D = a / profondeur + b sur le sol visible. La route et l'accotement donnent l'échelle ; plus loin, les plantes sont devant le sol, jamais
-    derrière : on suit le quart le plus lointain. Le décalage b, presque constant, est tenu près de sa valeur habituelle."""
+    """(a, b, part) : D = a / profondeur + b sur le sol visible. Le sol nu donne partout le même a : un pic serré. Ce qui est devant lui (plantes, voiture
+    croisée, capot) donne des valeurs plus grandes et étalées : on prend le premier pic net. Le décalage b, presque constant, est tenu près de sa valeur habituelle."""
+    from scipy.ndimage import gaussian_filter1d
     Z = sol(i, c); d = D[3::6, 3::6]; ok = np.isfinite(Z) & (Z < 25) & (d > 0.02); x, y = 1 / Z[ok], d[ok]
     if ok.sum() < 200:
         return None
-    n = np.digitize(x, np.arange(0.04, 0.9, 0.04)); w = 1 / np.bincount(n)[n]; pres = x > 1 / (_bord(i, c) + 0.3); w = w * np.where(pres, 1.0, 0.35); q = np.where(pres, 0.45, 0.25); w /= w.sum(); mieux = None
+    n = np.digitize(x, np.arange(0.04, 0.9, 0.04)); w = 1 / np.bincount(n)[n]; w = w * np.where(x > 1 / (_bord(i, c) + 0.3), 1.0, 0.5); w /= w.sum(); mieux = None
     for rho in np.arange(-0.01, 0.0901, 0.01):
-        v = y / (x + rho); o = np.argsort(v); g = np.cumsum((w * (x + rho))[o]); a = float(v[o][np.searchsorted(g, float((w * (x + rho) * q).sum() / (w * (x + rho)).sum()) * g[-1])]); r = y / a - (x + rho); cout = float((w * np.where(r > 0, q, 1 - q) * np.abs(r)).sum()) + 0.004 * ((rho - RHO) / S_RHO) ** 2
-        if mieux is None or cout < mieux[0]:
-            mieux = (cout, a, rho, float(np.median(np.abs(r[pres]) / (x[pres] + rho))) if pres.any() else 9.0)
+        v = np.log(y / (x + rho)); g = gaussian_filter1d(np.histogram(v, np.arange(0.0, 5.0, 0.01), weights=w)[0], 3.0); m = np.flatnonzero((g[1:-1] >= g[:-2]) & (g[1:-1] > g[2:]) & (g[1:-1] > 0.55 * g.max())) + 1; k = int(m[0]) if len(m) else int(g.argmax()); note = float(g[k] / 0.0133) - 0.09 * ((rho - RHO) / S_RHO) ** 2
+        if mieux is None or note > mieux[0]:
+            p = np.abs(v - (k + 0.5) * 0.01) < 0.06; o = np.argsort(v[p]); q = np.cumsum(w[p][o]); mieux = (note, float(np.exp(v[p][o][np.searchsorted(q, 0.5 * q[-1])])), rho, float(w[p].sum()))
     return mieux[1], mieux[1] * mieux[2], mieux[3]
 
 
@@ -93,7 +95,7 @@ def bandes(i, c):
         for p, q in zip(pic[:-1], pic[1:]):
             if g[p] > 0 and g[q] < 0 and 3 <= q - p <= 260:
                 l = L[v, p + 3:q + 1]
-                if len(l) and l.max() - l.min() < 0.14:
+                if len(l) and (np.ptp(l) < 0.14 or np.subtract(*np.percentile(l, (88, 12))) < 0.15):
                     e = float(np.median(l)); z = a / np.exp(e); u = 0.5 * (p + q) + 1.5; ct = 1 / np.sqrt(1 + ((u + 0.5 - W / 2) / pp.F) ** 2); w = (q - p) * z * ct / pp.F
                     if 0.035 < w < 1.5:
                         runs.append([u, q - p, e, w, min(g[p], -g[q])])
@@ -124,8 +126,11 @@ def bandes(i, c):
         if bas.sum() < 10:                                                            # pied caché par un buisson : on prolonge ce qui se voit au-dessus
             bas = h < h.min() + 3.0
         zm = float(np.median(z[bas])); long = np.ptp(h[bas]); A = np.column_stack([np.ones(bas.sum()), h[bas]]); pu = np.linalg.lstsq(A, u[bas], rcond=None)[0]; reste = float(np.std(u[bas] - A @ pu) * zm / pp.F); pente = float(pu[1] * zm / pp.F)
-        if abs(pente) > 1.0 or reste > 0.12 or long < 0.6:
+        if abs(pente) > 1.2 or reste > 0.25 or long < 0.6:
             continue
+        pb_ = h < min(h.min() + 1.3, 2.2)                                              # tronc en S : le pied se lit sur le bas du fût
+        if h.min() < 0.9 and pb_.sum() >= 8 and np.ptp(h[pb_]) > 0.6:
+            q2 = np.linalg.lstsq(np.column_stack([np.ones(pb_.sum()), h[pb_]]), u[pb_], rcond=None)[0]; pu = np.array([q2[0], pu[1]])
         haut = (h > 0.7) & (h < 2.2); D13 = float(np.median(w[haut])) if haut.sum() >= 6 else float(np.median(w[bas])); vb = float(v.max()); ub = float(u[v.argmax()]); zs = float(sol(i, c, u=np.array([ub]), v=np.array([min(vb + 2, pp.H - 1)]))[0]); u0 = float(pu[0]); az = np.arctan2(u0 + 0.5 - W / 2, pp.F) + np.radians(pp.cap(i, c))
         ct = float(np.cos(np.arctan2(u0 + 0.5 - W / 2, pp.F))); q = next((o for o in out if abs(o["u0"] - u0) < 0.6 * D13 * pp.F / zm + 3 and abs(o["z"] / zm - 1) < 0.12), None)
         if q is not None:                                                             # la même bande, coupée par une branche : la plus longue reste
@@ -151,90 +156,245 @@ def vues(fils=3, quoi=None):
 
 
 # ---------------------------------------------------------------- troncs réunis d'une photo à l'autre
-SIGMA_AZ, SIGMA_R = np.radians(0.5), 0.11                                              # direction, et distance relative, d'une bande
+SIGMA_AZ = np.radians(0.5)                                                              # direction d'une bande
+RHOS = np.arange(-0.04, 0.1301, 0.01)                                                   # décalages essayés pour chaque vue
 
 
-def _traverse(X, vue, mnt):
-    """Pour des points (n, 2) : +1 si la photo voit nettement plus loin que le point à sa hauteur d'homme (rien là), -1 si quelque chose est devant, 0 sinon ou hors champ."""
-    C, cap, L, a = vue; v = X - C[:2]; av, dr = np.array([np.sin(cap), np.cos(cap)]), np.array([np.cos(cap), -np.sin(cap)]); z = v @ av; u = pp.W / 2 - 0.5 + pp.F * (v @ dr) / np.maximum(z, 0.1); ok = (z > 1.2) & (u > 4) & (u < pp.W - 5); out = np.zeros(len(X)); zs = mnt(X[:, 0], X[:, 1]); H = np.arange(0.6, 2.3, 0.2)
-    w = np.round(pp.H / 2 - 0.5 - pp.F * (zs[:, None] + H - C[2]) / np.maximum(z, 0.1)[:, None]).astype(int); dans = (w > 0) & (w < pp.H - 1) & ok[:, None]; Z = a / np.exp(L[np.clip(w, 0, pp.H - 1), np.clip(np.round(u).astype(int), 0, pp.W - 1)[:, None]]); n = dans.sum(1); loin = ((Z > z[:, None] * 1.22 + 0.35) & dans).sum(1); pres = ((Z < z[:, None] * 0.80 - 0.25) & dans).sum(1); k = n >= 5
-    out[k & (loin >= 0.65 * n)] = 1; out[k & (pres >= 0.6 * n)] = -1; return np.where(ok & (n >= 5), out, np.nan)
+def _decalages(vue, ph, xb, ld0, B, O, D, rs):
+    """Décalage de chaque vue (rho : D / a = 1 / profondeur + rho). Le sol proche donne bien l'échelle a, mais pas le décalage, qui fausse les distances au-delà
+    de 5 m (jusqu'à 1,5 fois). Les troncs le donnent : deux photos qui se suivent doivent placer les mêmes troncs au même endroit. Chaque paire de bandes
+    qui peut être un même tronc vote pour un couple de décalages ; la suite de décalages la mieux votée le long de la route est cherchée d'un coup."""
+    out = {}; k = lambda x: np.exp(-0.5 * x ** 2)
+    for cote in (0, 1):
+        V = np.unique(vue[vue % 2 == cote])
+        if not len(V):
+            continue
+        N, R = len(V), len(RHOS); U = np.tile(-0.12 * ((RHOS - 0.03) / 0.03) ** 2, (N, 1)); I = [np.flatnonzero(vue == v) for v in V]
+        for n, m in enumerate(I):                                                      # pied posé sur le sol laser
+            for b in m[np.isfinite(rs[m]) & (B["h0"][m] < 0.4)]:
+                U[n] += 0.35 * k((xb[b] - 1 / (rs[b] * B["cos"][b]) - RHOS) / (0.10 / (rs[b] * B["cos"][b])))
+
+        def vote(n, m):
+            S = np.zeros((R, R))
+            if m >= N or V[m] - V[n] > 6:
+                return S
+            for a in I[n]:
+                best = np.zeros((R, R))
+                for b in I[m]:
+                    det = D[a, 0] * -D[b, 1] + D[b, 0] * D[a, 1]
+                    if abs(det) < 0.12:
+                        continue
+                    w = O[b] - O[a]; ta = (w[0] * -D[b, 1] + D[b, 0] * w[1]) / det; tb = (D[a, 0] * w[1] - D[a, 1] * w[0]) / det
+                    if not (1.5 < ta < 14 and 1.5 < tb < 14):
+                        continue
+                    za, zb = ta * B["cos"][a], tb * B["cos"][b]; za -= 0.5 * np.exp(ld0[a]) * za; zb -= 0.5 * np.exp(ld0[b]) * zb; dd = ld0[a] + np.log(za) - ld0[b] - np.log(zb)      # ld0 : grosseur pour une distance de 1 m
+                    if abs(dd) > 0.6:
+                        continue
+                    best = np.maximum(best, B["w"][a] * B["w"][b] * k(dd / 0.22) * np.outer(k((xb[a] - 1 / za - RHOS) / (0.06 / za + 0.004)), k((xb[b] - 1 / zb - RHOS) / (0.06 / zb + 0.004))))
+                S += best
+            return S
+        M = [None] * N; Q = [None] * N; M[0] = np.tile(U[0], (1, 1)); V1 = [vote(n, n + 1) for n in range(N)]; V2 = [0.7 * vote(n, n + 2) for n in range(N)]
+        if N == 1:
+            out[int(V[0])] = float(RHOS[U[0].argmax()]); continue
+        T = U[0][:, None] + U[1][None] + V1[0]; dos = []
+        for n in range(2, N):
+            E = T[:, :, None] + V2[n - 2][:, None, :]; dos.append(E.argmax(0)); T = E.max(0) + V1[n - 1] + U[n][None]
+        p, q = np.unravel_index(int(T.argmax()), T.shape); s = [q, p]
+        for d in reversed(dos):
+            s.append(int(d[s[-1], s[-2]]))
+        s = s[::-1]; out.update({int(v): float(RHOS[x]) for v, x in zip(V, s)})
+    return out
 
 
-def _reunir(a):
-    """Troncs d'un morceau de route : (x, y, diamètre, note, photos pour, contre, pente Est, pente Nord, haut vu, bandes)."""
+VOIR = False
+
+
+def _traverse(p, vue, mnt, diam=0.2, pente=(0.0, 0.0), haut=3.0):
+    """Un fût supposé debout en p, vu d'une photo : +1 si elle voit nettement plus loin à sa place (rien là), 0 si quelque chose est bien à cette distance,
+    -1 s'il est caché par ce qui est devant, None hors champ."""
+    C, cap, Y, rho = vue; av, dr = np.array([np.sin(cap), np.cos(cap)]), np.array([np.cos(cap), -np.sin(cap)]); H = np.arange(0.5, max(min(haut, 4.5), 2.2), 0.2); v = p - C[:2] + np.outer(H, pente); z = v @ av; u = pp.W / 2 - 0.5 + pp.F * (v @ dr) / np.maximum(z, 0.1); zs = float(np.ravel(mnt(p[:1], p[1:2]))[0])
+    w = np.round(pp.H / 2 - 0.5 - pp.F * (zs + H - C[2]) / np.maximum(z, 0.1)).astype(int); e = (0.3 * diam + 0.08) * pp.F / np.maximum(z, 0.5); ok = (z > 1.2) & (u - e > 2) & (u + e < pp.W - 3) & (w > 0) & (w < pp.H - 1)
+    if ok.sum() < 5:
+        return None
+    U = np.round(u[:, None] + e[:, None] * np.array([-1, -0.5, 0, 0.5, 1])).astype(int); Z = 1 / np.maximum(Y[np.clip(w, 0, pp.H - 1)[:, None], np.clip(U, 0, pp.W - 1)] - rho, 1 / 80); loin = (Z.min(1) > z * 1.22 + 0.35) & ok; devant = (np.median(Z, 1) < z * 0.80 - 0.25) & ok; n = int((ok & ~devant).sum())
+    return -1 if n < 4 else 1 if loin.sum() >= 0.55 * n else 0
+
+
+def _reunir(a, complet=False):
+    """Troncs d'un morceau de route : (x, y, diamètre, note, photos pour, contre, pente Est, pente Nord, haut vu, écart de diamètre, distance, écart de place)."""
     import chaussee_photos as cp
-    pk0, pk1 = a; ids, q, C, s = cp.poses(); mnt = cp._mnt(); Z = np.load(BANDES); ph = Z["photo"].astype(int); k = np.flatnonzero((s[ph] > pk0 - 14) & (s[ph] < pk1 + 14)); out = []
+    pk0, pk1 = a; ids, q, C, s = cp.poses(); mnt = cp._mnt(); Z = np.load(BANDES); ph = Z["photo"].astype(int); k = np.flatnonzero((s[ph] > pk0 - 20) & (s[ph] < pk1 + 20))
     if not len(k):
-        return out
-    B = {n: Z[n][k] for n in Z.files}; ph = ph[k]; rho = B["z"] / B["cos"] + B["diam"] / 2; rs = B["z_sol"] / B["cos"] + B["diam"] / 2; contact = np.isfinite(rs) & (B["h0"] < 0.5); r = np.where(contact & (rs < rho), 0.5 * rho + 0.5 * np.maximum(rs, 0.75 * rho), rho); D = np.stack([np.sin(B["az"]), np.cos(B["az"])], 1); O = C[ph, :2]; X1 = O + D * r[:, None]; qual = np.clip(B["n"] / 45, 0.35, 1.0) * np.clip(1.15 - 0.06 * r, 0.4, 1.0); vues_ = {}
+        return ([], {}) if complet else []
+    B = {n: Z[n][k] for n in Z.files}; ph = ph[k]; n = len(k); O = C[ph, :2]; D = np.stack([np.sin(B["az"]), np.cos(B["az"])], 1); vue = ph * 2 + (B["cote"] == "d"); ld = np.log(B["diam"]); t = (B["u0"] + 0.5 - pp.W / 2) / pp.F; cap = np.array([np.radians(pp.cap(int(i), str(c))) for i, c in zip(ph, B["cote"])]); M = np.stack([np.cos(cap), -np.sin(cap)], 1) - t[:, None] * np.stack([np.sin(cap), np.cos(cap)], 1)
+    rs = B["z_sol"] / B["cos"]; vues_, a0 = {}, {}
     for i in np.unique(ph):
         for c in pp.COTES:
             f = pp.SORTIE / f"{i:04d}_{c}.npy"
             if f.exists():
                 E = np.load(f).astype(np.float32); m = caler(i, c, E)
                 if m and m[0] > 0.5:
-                    vues_[i, c] = (C[i], np.radians(pp.cap(i, c)), np.log(np.maximum(E - m[1], m[0] / 80)), m[0])
-    n = len(k); ii, jj = np.triu_indices(n, 1); m = (ph[ii] != ph[jj]) & (np.hypot(*(X1[ii] - X1[jj]).T) < 0.8 + 0.25 * (r[ii] + r[jj]) / 2 + 0.6) & (np.abs(np.log(B["diam"][ii] / B["diam"][jj])) < 0.6); ii, jj = ii[m], jj[m]; det = D[ii, 0] * -D[jj, 1] + D[jj, 0] * D[ii, 1]; m = np.abs(det) > 0.10; ii, jj, det = ii[m], jj[m], det[m]; w = O[jj] - O[ii]; ti = (w[:, 0] * -D[jj, 1] + D[jj, 0] * w[:, 1]) / det; tj = (D[ii, 0] * w[:, 1] - D[ii, 1] * w[:, 0]) / det
-    m = (np.abs(ti / r[ii] - 1) < 2.6 * SIGMA_R) & (np.abs(tj / r[jj] - 1) < 2.6 * SIGMA_R); P = np.vstack([O[ii[m]] + D[ii[m]] * ti[m, None], X1]); libre = np.ones(n, bool)
-    vus = {}
+                    vues_[i, c] = [C[i], np.radians(pp.cap(i, c)), E / m[0], m[1] / m[0]]; a0[i * 2 + (c == "d")] = m[1] / m[0]
+    xb = 1 / B["z"] + np.array([a0.get(v, RHO) for v in vue]); ld0 = ld - np.log(B["z"]); B["w"] = np.clip(B["n"] / 45, 0.35, 1.0); dec = _decalages(vue, ph, xb, ld0, B, O, D, rs); rho_b = np.array([dec[v] for v in vue]); z = 1 / np.maximum(xb - rho_b, 1 / 40); rho0 = z / B["cos"]; ld = ld0 + np.log(z); contact = np.isfinite(rs) & (B["h0"] < 0.5)
+    for (i, c), v in vues_.items():
+        v[3] = dec.get(i * 2 + (c == "d"), v[3])
+    if VOIR:
+        x = np.array(list(dec.values())); print("décalage des vues, quantiles 5 25 50 75 95 :", np.percentile(x, [5, 25, 50, 75, 95]).round(3), "sur", len(x), "vues")
+    ii, jj = np.triu_indices(n, 1); m = (ph[ii] != ph[jj]) & (np.hypot(*(O[ii] - O[jj]).T) < 22) & (np.abs(ld[ii] - ld[jj]) < 0.6); ii, jj = ii[m], jj[m]; det = D[ii, 0] * -D[jj, 1] + D[jj, 0] * D[ii, 1]; m = np.abs(det) > 0.10; ii, jj, det = ii[m], jj[m], det[m]; w = O[jj] - O[ii]; ti = (w[:, 0] * -D[jj, 1] + D[jj, 0] * w[:, 1]) / det; tj = (D[ii, 0] * w[:, 1] - D[ii, 1] * w[:, 0]) / det; m = (ti > 1) & (tj > 1) & (ti < 16) & (tj < 16); ii, jj, ti, tj = ii[m], jj[m], ti[m], tj[m]
 
-    def contre(p):
-        cle = (round(p[0], 1), round(p[1], 1))
-        if cle not in vus:
+    def passe(ech, sr):
+        """Un tri complet : ech = correction de distance de chaque bande (celle de sa vue), sr = écart relatif admis."""
+        rho = rho0 * ech + np.exp(ld) / 2; r = np.where(contact & (rs + np.exp(ld) / 2 < rho), 0.35 * rho + 0.65 * np.maximum(rs + np.exp(ld) / 2, 0.75 * rho), rho); qual = np.clip(B["n"] / 45, 0.35, 1.0) * np.clip(1.15 - 0.06 * r, 0.4, 1.0); X1 = O + D * r[:, None]; m = (np.abs(ti / r[ii] - 1) < 2.6 * sr) & (np.abs(tj / r[jj] - 1) < 2.6 * sr); P = np.vstack([O[ii[m]] + D[ii[m]] * ti[m, None], X1]); graine = np.concatenate([(ld[ii[m]] + ld[jj[m]]) / 2, ld]); libre = np.ones(n, bool); out = []
+
+        def contre(p, diam, pente, haut):
             T = {}
             for (i, c), v in vues_.items():
                 if np.hypot(*(p - v[0][:2])) < 11:
-                    e = _traverse(p[None], v, mnt)[0]
-                    if np.isfinite(e):
+                    e = _traverse(p, v, mnt, diam, pente, haut)
+                    if e is not None:
                         T[i] = max(T.get(i, -2), e)
-            vus[cle] = T
-        return vus[cle]
+            return T
 
-    def soutien(p):
-        """Bandes qui désignent p (une par photo) et leur poids."""
-        v = p - O; d = np.hypot(*v.T); da = np.abs((np.arctan2(v[:, 0], v[:, 1]) - B["az"] + np.pi) % (2 * np.pi) - np.pi); m2 = (da / (SIGMA_AZ + 0.05 / np.maximum(d, 1))) ** 2 + ((d / r - 1) / SIGMA_R) ** 2; g = np.where(libre & (d < 14), qual * (1 - m2 / 9), -1.0); j = {}
-        for b in np.flatnonzero(g > 0):
-            if ph[b] not in j or g[b] > g[j[ph[b]]]:
-                j[ph[b]] = b
-        return list(j.values()), g
-    note = np.full(len(P), 9.0); fini = np.zeros(len(P), bool)
-    while not fini.all():
-        # évaluation paresseuse : la note ne peut que baisser quand des bandes sont prises
-        e = int(np.where(fini, -9, note).argmax())
-        if note[e] < 0.30:
+        def soutien(p, l):
+            """Bandes qui désignent p, grosseur exp(l) (une par photo), et leur poids."""
+            v = p - O; d = np.hypot(*v.T); da = np.abs((np.arctan2(v[:, 0], v[:, 1]) - B["az"] + np.pi) % (2 * np.pi) - np.pi); m2 = (da / (SIGMA_AZ + 0.05 / np.maximum(d, 1))) ** 2 + ((d / r - 1) / sr) ** 2 + ((ld - l) / 0.30) ** 2; g = np.where(libre & (d < 14), qual * (1 - m2 / 9), -1.0); j = {}
+            for b in np.flatnonzero(g > 0):
+                if ph[b] not in j or g[b] > g[j[ph[b]]]:
+                    j[ph[b]] = b
+            return np.array(list(j.values()), int), g
+        note = np.full(len(P), 9.0); fini = np.zeros(len(P), bool)
+        while True:                                                                  # évaluation paresseuse : la note ne peut que baisser quand des bandes sont prises
+            e = int(np.where(fini, -9, note).argmax())
+            if fini[e] or note[e] < 0.30:
+                break
+            J, g = soutien(P[e], graine[e]); val = float(g[J].sum())
+            if val < note[e] - 1e-6:
+                note[e] = val; fini[e] |= val < 0.30; continue
+            p, l = P[e], graine[e]
+            for _ in range(2):
+                if len(J) < 2:
+                    break
+                sa, sd = SIGMA_AZ * r[J] + 0.05, sr * r[J]; A = np.vstack([np.column_stack([D[J, 1], -D[J, 0]]) / sa[:, None], D[J] / sd[:, None]]); y = np.concatenate([(O[J, 0] * D[J, 1] - O[J, 1] * D[J, 0]) / sa, (np.einsum("ij,ij->i", O[J], D[J]) + r[J]) / sd]); p2 = np.linalg.lstsq(A, y, rcond=None)[0]; l2 = float(np.average(ld[J], weights=g[J])); J2, g2 = soutien(p2, l2)
+                if not len(J2) or g2[J2].sum() < g[J].sum() - 0.2:
+                    break
+                p, l, J, g = p2, l2, J2, g2
+            fini[e] = True; val = float(g[J].sum()); w = g[J]; diam = float(np.exp(np.average(ld[J], weights=w))); m3 = M[J]; pe = np.linalg.solve(m3.T @ (m3 * w[:, None]) + 0.05 * np.eye(2), m3.T @ (B["pente"][J] * w)); T = contre(p, diam, pe, float(np.median(B["h1"][J]))); pour = {int(x) for x in ph[J]}; non = sum(1 for i, x in T.items() if x == 1 and i not in pour)
+            if val - 0.45 * non < 0.30:
+                if len(J) == 1:
+                    libre[J] = False
+                continue
+            v = p - O; d = np.hypot(*v.T); da = np.abs((np.arctan2(v[:, 0], v[:, 1]) - B["az"] + np.pi) % (2 * np.pi) - np.pi); ecart = float(np.sqrt(np.average((da[J] * d[J]) ** 2, weights=w)))
+            out.append(((*p, diam, val, len(J), non, *pe, float(B["h1"][J].max()), float(np.std(ld[J])) if len(J) > 1 else np.nan, float(d[J].min()), ecart, int(ph[J][int(np.argmax(g[J]))]) + (0.5 if B["cote"][J][int(np.argmax(g[J]))] == "d" else 0.0), float(np.median(B["h0"][J])), float(np.median(B["net"][J])), float(B["n"][J].max())), J, d[J] - np.exp(ld[J]) / 2)); libre[J] = False; libre[(da * d < 0.6 * diam) & (np.abs(d / r - 1) < 0.3)] = False                # et les autres morceaux du même tronc
+        return out
+    ech = np.ones(n)
+    for sr in (0.12, 0.09):                                                          # échelle de chaque vue, corrigée deux fois par les troncs que plusieurs photos placent
+        L = [(vue[b], np.log(x / rho0[b]), g[3] / g[4]) for g, J, d in passe(ech, sr) if g[4] > 1 for b, x in zip(J, d)]
+        if not L:
             break
-        J, g = soutien(P[e]); val = float(sum(g[b] for b in J))
-        if val < note[e] - 1e-6:
-            note[e] = val; fini[e] |= val < 0.30; continue
-        if len(J) > 1:                                                               # place exacte : directions, distances
-            A = np.vstack([np.column_stack([D[J, 1], -D[J, 0]]) / (SIGMA_AZ * r[J] + 0.05)[:, None], D[J] / (SIGMA_R * r[J])[:, None]]); y = np.concatenate([(O[J, 0] * D[J, 1] - O[J, 1] * D[J, 0]) / (SIGMA_AZ * r[J] + 0.05), (np.einsum("ij,ij->i", O[J], D[J]) + r[J]) / (SIGMA_R * r[J])]); p = np.linalg.lstsq(A, y, rcond=None)[0]; J2, g2 = soutien(p); J, g = (J2, g2) if sum(g2[b] for b in J2) >= val - 0.2 and J2 else (J, g)
-        else:
-            p = P[e]
-        fini[e] = True; T = contre(p); pour = {int(ph[b]) for b in J}; non = sum(1 for i, x in T.items() if x == 1 and i not in pour); val = float(sum(g[b] for b in J)); w = np.array([g[b] for b in J]); diam = float(np.exp(np.average(np.log(B["diam"][J]), weights=w)))
-        if val - 0.45 * non < 0.30:
-            if len(J) == 1:
-                libre[J] = False
-            continue
-        t = (B["u0"][J] + 0.5 - pp.W / 2) / pp.F; cap = np.array([np.radians(pp.cap(int(ph[b]), str(B["cote"][b]))) for b in J]); av, dr = np.stack([np.sin(cap), np.cos(cap)], 1), np.stack([np.cos(cap), -np.sin(cap)], 1); M = dr - t[:, None] * av; pe = np.linalg.solve(M.T @ (M * w[:, None]) + 0.05 * np.eye(2), M.T @ (B["pente"][J] * w)); out.append((*p, diam, val, len(J), non, *pe, float(B["h1"][J].max()), float(np.std(np.log(B["diam"][J]))) if len(J) > 1 else np.nan)); libre[J] = False
-        v = p - O; d = np.hypot(*v.T); da = np.abs((np.arctan2(v[:, 0], v[:, 1]) - B["az"] + np.pi) % (2 * np.pi) - np.pi); libre[(da * d < 0.6 * diam) & (np.abs(d / r - 1) < 0.3)] = False                # autres morceaux du même tronc
-    return out
+        V, E, W = np.array([x[0] for x in L]), np.array([x[1] for x in L]), np.array([x[2] for x in L]); milieu = float(np.median(E)); avant = ech.copy()
+        if VOIR:
+            print("échelle des vues, quantiles 10 25 50 75 90 :", np.exp(np.percentile([np.median(E[V == v]) for v in np.unique(V)], [10, 25, 50, 75, 90])).round(2), "sur", len(np.unique(V)), "vues")
+        for v in np.unique(vue):
+            m = V == v; f = float(np.exp((np.median(E[m]) * W[m].sum() + 0.8 * milieu) / (W[m].sum() + 0.8))) if m.any() else np.exp(milieu); f = float(np.clip(f, 0.70, 1.35)); k = np.flatnonzero(vue == v); i, c = int(v // 2), "gd"[int(v % 2)]
+            if (i, c) in vues_:
+                vues_[i, c][2] = vues_[i, c][2] * (avant[k[0]] / f); vues_[i, c][3] *= avant[k[0]] / f
+            ech[k] = f
+    G = [(g, [int(x) for x, h in zip(ph[J], B["h0"][J]) if h < 0.9]) for g, J, d in passe(ech, 0.08)]; F = {}
+    for v in np.unique(vue):
+        i, c = int(v // 2), "gd"[int(v % 2)]
+        if (i, c) in vues_ and pk0 <= s[i] < pk1:
+            F[int(v)] = (dec.get(v, RHO), float(ech[np.flatnonzero(vue == v)[0]]))
+    return (G, F) if complet else [g for g, _ in G]
 
 
-def reunir(fils=3, pk0=-130, pk1=6180, ecrire=True):
+def profondeur(i, c, E=None):
+    """Carte des distances (m, le long de l'axe) d'une vue, à l'échelle donnée par le sol et par les troncs ; None si elle n'a pas pu être calée."""
+    f = pp.SORTIE / f"{i:04d}_{c}.npy"
+    if not f.exists():
+        return None
+    if not _ECH and ECHELLES.exists():
+        Z = np.load(ECHELLES); _ECH.update({int(v): (float(a), float(b)) for v, a, b in zip(Z["vue"], Z["rho"], Z["f"])})
+    D = np.load(f).astype(np.float32); m = caler(i, c, D)
+    if m is None or m[0] <= 0.5:
+        return None
+    rho, k = _ECH.get(i * 2 + (c == "d"), (RHO, 0.96)); return k / np.maximum(D / m[0] - rho, 1 / 80)
+
+
+_ECH = {}
+
+
+COL = ("x", "y", "diam", "note", "pour", "contre", "pente_est", "pente_nord", "haut", "ecart_diam", "distance", "ecart_place", "photo", "h0", "net", "n")
+
+
+def _reunir_tout(a):
+    return _reunir(a, True)
+
+
+def reunir(fils=3, pk0=-130, pk1=6180):
     import multiprocessing as mp
     from concurrent.futures import ProcessPoolExecutor
     import pk_releve
-    import plantes_du_bord as pb
-    t = time.time(); lots = [(a, min(a + 60, pk1)) for a in range(int(pk0), int(pk1), 60)]
+    t = time.time(); lots = [(a, min(a + 60, pk1)) for a in range(int(pk0), int(pk1), 60)]; X, vus, ech = [], [], {}
     with ProcessPoolExecutor(fils, mp_context=mp.get_context("spawn")) as ex:
-        R = [(l, o) for l, L in zip(lots, ex.map(_reunir, lots)) for o in L]
-    X = np.array([o for _, o in R]); s, _ = pk_releve.reperer(X[:, :2], "releve"); garde = np.array([l[0] <= q < l[1] for (l, _), q in zip(R, s)]); X = X[garde]; pk, tt, b, _ = pb.au_bord(X[:, :2], pb.bords()); o = np.argsort(pk); X, pk, tt, b = X[o], pk[o], tt[o], b[o]
-    if ecrire:
-        with open(SORTIE, "w", encoding="utf-8", newline="") as f:
-            w = csv.writer(f, lineterminator="\n"); w.writerow(["x_l93", "y_l93", "diametre_m", "note", "photos_pour", "photos_contre", "pente_est", "pente_nord", "haut_vu_m", "ecart_diametre", "pk_m", "ecart_axe_m", "bord_m"])
-            w.writerows([f"{r[0]:.2f}", f"{r[1]:.2f}", f"{r[2]:.3f}", f"{r[3]:.2f}", int(r[4]), int(r[5]), f"{r[6]:.3f}", f"{r[7]:.3f}", f"{r[8]:.1f}", "" if np.isnan(r[9]) else f"{r[9]:.2f}", f"{p:.1f}", f"{q:.2f}", f"{e:.2f}"] for r, p, q, e in zip(X, pk, tt, b))
-    print(len(X), "troncs,", int(((b < 6) & (X[:, 4] > 1)).sum()), "à moins de 6 m du bord et vus par deux photos ;", round(time.time() - t), "s"); return X, pk, tt, b
+        for (a, b), (G, F) in zip(lots, ex.map(_reunir_tout, lots)):
+            ech.update(F)
+            if G:
+                M = np.array([g for g, _ in G]); s = pk_releve.reperer(M[:, :2], "releve")[0]; k = np.flatnonzero((s >= a) & (s < b)); X.append(M[k]); vus += [" ".join(map(str, G[j][1])) for j in k]
+    X = np.vstack(X); np.savez(BRUTS, X=X, vus=np.array(vus)); V = np.array(sorted(ech)); np.savez(ECHELLES, vue=V, rho=np.array([ech[v][0] for v in V]), f=np.array([ech[v][1] for v in V]))
+    print(len(X), "troncs, vus par", np.bincount(X[:, 4].astype(int)), "photos ;", len(V), "vues à l'échelle ;", round(time.time() - t), "s")
+
+
+def fondre():
+    """Inventaire final : les troncs mesurés ici, puis ceux des relevés d'avant que les cartes de profondeur ne démentent pas."""
+    import chaussee_photos as cp
+    import plantes_du_bord as pb
+    import troncs_photos as tp
+    from scipy.spatial import cKDTree
+    t0 = time.time(); Z = np.load(BRUTS); X, vus = Z["X"], [v.split() for v in Z["vus"]]; ids, _, C, _ = cp.poses(); mnt = cp._mnt(); K = cKDTree(C[:, :2]); B = pb.bords(); c = {k: X[:, n] for n, k in enumerate(COL)}; pk, tt, b, _ = pb.au_bord(X[:, :2], B)
+    vieux = tp.troncs(ancien=True); O = [r for r in csv.DictReader(open(REF / "troncs_releves.csv", encoding="utf-8"))]; oeil = np.array([(float(r["x_l93"]), float(r["y_l93"])) for r in O]); TO, TV = cKDTree(oeil), cKDTree(vieux[:, :2])
+    poteaux = tp._poteaux(); obj = np.array([[float(o["x_l93"]), float(o["y_l93"])] for o in csv.DictReader(open(REF / "releve_objets.csv", encoding="utf-8")) if o["x_l93"] and o["type"].startswith(("poteau", "panneau", "borne", "barriere", "garde_corps", "citerne"))]); To = cKDTree(obj); mince = c["diam"] < 0.32
+    faux = (poteaux.query(X[:, :2])[0] < 0.75) & mince | (To.query(X[:, :2])[0] < 0.7) & mince; appui = np.minimum(TO.query(X[:, :2])[0], TV.query(X[:, :2])[0]) < 0.8; pente = np.hypot(c["pente_est"], c["pente_nord"])
+    sur = (c["pour"] > 1) & (c["contre"] < c["pour"]); seul = (c["pour"] == 1) & ((c["h0"] < 2.0) & (pente < 0.6) & (c["n"] >= 24) & (c["net"] >= 0.10) & (c["contre"] == 0) | appui & (c["contre"] == 0)); garde = (sur | seul) & ~faux & (b > 0.10) & (c["diam"] < 1.25)
+    # doublons : le même tronc deux fois, à moins d'une grosseur l'un de l'autre
+    o = np.argsort(-(c["note"] + 10 * sur)); T = cKDTree(X[:, :2]); pris = np.zeros(len(X), bool)
+    for i in o:
+        if not garde[i]:
+            continue
+        for j in T.query_ball_point(X[i, :2], max(0.45, 0.5 * (c["diam"][i] + 0.3))):
+            if j != i and garde[j] and not pris[j] and np.hypot(*(X[i, :2] - X[j, :2])) < max(0.30, 0.55 * (c["diam"][i] + c["diam"][j])) and (c["pour"][j] == 1 or np.hypot(*(X[i, :2] - X[j, :2])) < 0.25):
+                garde[j] = False
+        pris[i] = True
+    lignes = [(X[i, 0], X[i, 1], c["diam"][i], 5 + 2 * c["pour"][i], int(c["pour"][i]), c["pente_est"][i], c["pente_nord"][i], "profondeur", " ".join(ids[int(q)][:8] for q in vus[i]), int(garde[i])) for i in range(len(X)) if garde[i] or not faux[i] and c["contre"][i] == 0]; G = X[garde]; TG = cKDTree(G[:, :2])
+    # relevés d'avant : ce que voient les photos à leur place
+    P = np.vstack([vieux[:, :2], oeil]); dia = np.concatenate([np.nan_to_num(vieux[:, 2], nan=0.25), [float(r["largeur_m"] or r["diametre_oeil_m"] or 0.25) for r in O]]); loin = TG.query(P)[0] > 0.8; etat = {int(q): [0, 0] for q in np.flatnonzero(loin)}; par_vue = {}; cote = pb.au_bord(P, B)[1]
+    for q in etat:
+        for i in K.query_ball_point(P[q], 9.0):
+            par_vue.setdefault((int(i), "g" if cote[q] < 0 else "d"), []).append(q)
+    for (i, k), L in sorted(par_vue.items()):
+        D = profondeur(i, k)
+        if D is None:
+            continue
+        v = [C[i], np.radians(pp.cap(i, k)), 1 / D, 0.0]
+        for q in L:
+            e = _traverse(P[q], v, mnt, float(dia[q]), (0.0, 0.0), 2.6)
+            if e is not None and e >= 0:
+                etat[q][e] += 1
+    n = len(vieux); bandes_ = np.load(BANDES); bp = bandes_["photo"].astype(int); ok = []
+    for q, (la, libre) in etat.items():
+        v = P[q] - C[bp, :2]; d = np.hypot(*v.T); da = np.abs((np.arctan2(v[:, 0], v[:, 1]) - bandes_["az"] + np.pi) % (2 * np.pi) - np.pi); vise = bool(((d < 11) & (da < np.radians(1.3)) & (np.abs(bandes_["z"] / bandes_["cos"] / np.maximum(d, 0.1) - 1.05) < 0.35)).any()); ok.append((q, la, libre, vise))
+    bilan = {"mesures_par_profondeur": int(garde.sum()), "dont_deux_photos": int((garde & sur).sum()), "anciens_confirmes": int((~loin[:n]).sum()), "anciens_gardes": 0, "anciens_ecartes": 0, "releves_retrouves": int((~loin[n:]).sum()), "releves_vides": 0}; W = []
+    for q, la, libre, vise in ok:
+        if q < n:
+            bon = la >= 1 and libre <= la and (vise or TO.query(P[q])[0] < 0.7); bilan["anciens_gardes" if bon else "anciens_ecartes"] += 1; lignes.append((P[q, 0], P[q, 1], dia[q], float(vieux[q, 3]), la, np.nan, np.nan, "triangulation", "", int(bon)))
+        elif libre >= 2 and la == 0:
+            bilan["releves_vides"] += 1; W.append((O[q - n]["id"], f"{P[q, 0]:.2f}", f"{P[q, 1]:.2f}", libre))
+    A = np.array([l[:2] for l in lignes]); pk, tt, b, _ = pb.au_bord(A, B); f = lambda x, k: "" if x != x else f"{x:.{k}f}"  # noqa: E731
+    with open(SORTIE, "w", encoding="utf-8", newline="") as h:
+        w = csv.writer(h, lineterminator="\n"); w.writerow(["x_l93", "y_l93", "diametre_m", "note", "photos", "pente_est", "pente_nord", "source", "vu_de", "garde", "pk_m", "ecart_axe_m", "bord_m"])
+        w.writerows([f(l[0], 2), f(l[1], 2), f(l[2], 3), f(l[3], 1), l[4], f(l[5], 3), f(l[6], 3), l[7], l[8], l[9], f(pk[q], 1), f(tt[q], 2), f(b[q], 2)] for q, l in sorted(enumerate(lignes), key=lambda e: pk[e[0]]))
+    with open(VIDES, "w", encoding="utf-8", newline="") as h:
+        w = csv.writer(h, lineterminator="\n"); w.writerow(["id", "x_l93", "y_l93", "photos_qui_voient_a_travers"]); w.writerows(W)
+    print(bilan, round(time.time() - t0), "s"); return bilan
 
 
 if __name__ == "__main__":
@@ -242,5 +402,7 @@ if __name__ == "__main__":
         vues(int(sys.argv[2]) if len(sys.argv) > 2 else 3)
     elif sys.argv[1:2] == ["reunir"]:
         reunir(int(sys.argv[2]) if len(sys.argv) > 2 else 3)
+    elif sys.argv[1:2] == ["fondre"]:
+        fondre()
     else:
         print(__doc__)

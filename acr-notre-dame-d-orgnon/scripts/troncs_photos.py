@@ -353,11 +353,15 @@ VU_M, NOTE_MIN, NOTE_SEUL = 3.2, 2.9, 4.2                        # largeur où u
 SANS_PREUVE = 6.0                                          # note exigée d'un tronc que rien ne montre nettement (contrôle à l'œil de 24 cas, 29/12/2026)
 
 
+PROFONDEUR = REF / "troncs_profondeur.csv"                  # inventaire mesuré sur les cartes de profondeur (troncs_profondeur.py, 29/12/2026) : il remplace celui d'avant
+TROP_MINCE = 1.2                                           # les largeurs lues sur deux bords flous (largeur_troncs.py) étaient un cinquième trop faibles : contrôle par les cartes de profondeur
+
+
 def diametre(mesure, accord, attendu, oeil=np.nan):
-    """Diamètre retenu : moyenne (géométrique) de la largeur mesurée sur les photos (largeur_troncs.py), du diamètre lu à l'œil, un cinquième trop
-    gros, et du diamètre courant pour cette hauteur ; chacun compte selon sa sûreté."""
-    mesure, accord, attendu, oeil = (np.asarray(x, float) for x in (mesure, accord, attendu, oeil)); a = np.where(np.isfinite(mesure), np.where(accord >= 0.75, 11.0, np.where(accord >= 0.5, 5.0, 2.0)), 0.0); b = np.where(np.isfinite(oeil), 8.0, 0.0); c = 5.0
-    return np.exp((a * np.log(np.where(a > 0, mesure, 1.0)) + b * np.log(np.where(b > 0, 0.8 * oeil, 1.0)) + c * np.log(attendu)) / (a + b + c))
+    """Diamètre retenu : moyenne (géométrique) de la largeur mesurée sur les photos, du diamètre lu à l'œil et du diamètre courant pour cette hauteur ;
+    chacun compte selon sa sûreté. accord > 1 : largeur tirée des cartes de profondeur (1,5 : deux photos ; 1,2 : une seule)."""
+    mesure, accord, attendu, oeil = (np.asarray(x, float) for x in (mesure, accord, attendu, oeil)); a = np.where(np.isfinite(mesure), np.where(accord > 1.4, 40.0, np.where(accord > 1.1, 20.0, np.where(accord >= 0.75, 8.0, np.where(accord >= 0.5, 4.0, 2.0)))), 0.0); b = np.where(np.isfinite(oeil), 8.0, 0.0); c = 5.0; mesure = np.where(accord > 1.1, mesure, TROP_MINCE * mesure)
+    return np.exp((a * np.log(np.where(a > 0, mesure, 1.0)) + b * np.log(np.where(b > 0, 0.95 * oeil, 1.0)) + c * np.log(attendu)) / (a + b + c))
 
 
 def candidats():
@@ -383,9 +387,11 @@ def _poteaux():
     return cKDTree(np.vstack(Q))
 
 
-def troncs():
+def troncs(ancien=False):
     """Vrais troncs, chacun une seule fois, à sa place : (n, 6) x, y, largeur mesurée, note, distance au bord, accord des photos."""
     from scipy.spatial import cKDTree
+    if PROFONDEUR.exists() and not ancien:
+        L = [r for r in csv.DictReader(open(PROFONDEUR, encoding="utf-8")) if r["garde"] == "1"]; P = np.array([(float(r["x_l93"]), float(r["y_l93"]), float(r["diametre_m"]), float(r["note"]), float(r["bord_m"]), (1.5 if int(r["photos"]) > 1 else 1.2) if r["source"] == "profondeur" else 0.6) for r in L]); return _sans_remarquables(P)
     if not SORTIE.exists():
         return np.zeros((0, 6))
     P = candidats(); fin = np.isfinite(P[:, 9]).all()
@@ -395,7 +401,11 @@ def troncs():
     for i, j in sorted(cKDTree(P[:, :2]).query_pairs(0.55)) if not fin else []:
         if garde[i] and (P[j, 3] < 0.8 * P[i, 3] or np.hypot(*(P[i, :2] - P[j, :2])) < (P[i, 2] + P[j, 2]) / 2 + 0.10):
             garde[j] = False
-    P = P[garde]; f = REF / "arbres_remarquables.json"
+    return _sans_remarquables(P[garde])
+
+
+def _sans_remarquables(P):
+    f = REF / "arbres_remarquables.json"
     for e in json.loads(f.read_text(encoding="utf-8"))["arbres"] if f.exists() else []:                  # arbres posés un par un : leurs troncs sont déjà là
         P = P[np.hypot(P[:, 0] - e["x_l93"], P[:, 1] - e["y_l93"]) > max(e["vide_m"], 1.2)]
     return P
@@ -406,7 +416,7 @@ def lignes_de_vue(sol):
     import chaussee_photos as cp
     if not SORTIE.exists():
         return np.zeros((0, 3)), np.zeros((0, 2)), np.zeros(0)
-    ids, _, C, _ = cp.poses(); C = {i[:8]: c for i, c in zip(ids, C)}; L = [(C[p], float(r["x_fin"]), float(r["y_fin"])) for r in csv.DictReader(open(SORTIE, encoding="utf-8")) if r.get("garde") == "1" for p in (r.get("vu_de") or "").split() if p in C]
+    ids, _, C, _ = cp.poses(); C = {i[:8]: c for i, c in zip(ids, C)}; f, x, y = (PROFONDEUR, "x_l93", "y_l93") if PROFONDEUR.exists() else (SORTIE, "x_fin", "y_fin"); L = [(C[p], float(r[x]), float(r[y])) for r in csv.DictReader(open(f, encoding="utf-8")) if r.get("garde") == "1" for p in (r.get("vu_de") or "").split() if p in C]
     A = np.array([a for a, _, _ in L]).reshape(-1, 3); T = np.array([[x, y] for _, x, y in L]).reshape(-1, 2); zt = sol(T) if len(T) else np.zeros(0); ok = np.isfinite(zt); return A[ok], T[ok], zt[ok]
 
 
@@ -487,6 +497,11 @@ def poser(V, B):
         if not np.isfinite(mes[i, 0]) or P[k, 5] > mes[i, 1]:
             mes[i] = P[k, 2], P[k, 5]
     V["diam"][A] = diametre(mes[A, 0], mes[A, 1], loi[A], V["diam"][A])
+    vides = REF / "troncs_releves_vides.csv"; vides = {r["id"] for r in csv.DictReader(open(vides, encoding="utf-8"))} if vides.exists() else set(); reste = [int(A[k]) for r, dd, k in zip(L, d, j) if np.isfinite(dd) and r["id"] in vides and int(A[k]) not in q]; egares = len(reste)          # relevé à l'œil là où les photos voient à travers : son tronc est à côté
+    q3 = assortir(reste, [(i, k, np.hypot(*(P[k, :2] - V["xy"][i])) / 2.4 + 0.3 * abs(np.log(P[k, 2] / max(float(V["diam"][i]), 0.05)))) for i in reste for k in T.query_ball_point(V["xy"][i], 2.2) if libre[k]])
+    for i, k in q3.items():
+        V["xy"][i] = P[k, :2]; libre[k] = False; V["diam"][i] = diametre(P[k, 2], P[k, 5], loi[i])
+    V["forme"][[i for i in reste if i not in q3]] = "-"
     for i in A:                                                             # arbre à plusieurs troncs : les troncs voisins sont les siens
         if V["forme"][i][:1] == "B":
             libre[T.query_ball_point(V["xy"][i], 0.9)] = False
@@ -514,7 +529,7 @@ def poser(V, B):
         plus.append(dict(xy=P[k, :2], c=P[k, :2] + 0.25 * (V["c"][i] - P[k, :2]), H=H, base=0.62 * H, R=max(0.13 * H, 0.5), diam=float(diametre(P[k, 2], P[k, 5], float(pb.diametre(V["ess"][i], H)))), etage=2, ess=V["ess"][i], photo=True, forme=""))
     if plus:
         V = {a: np.concatenate([v, np.array([e[a] for e in plus], dtype=v.dtype).reshape((len(plus),) + v.shape[1:])]) for a, v in V.items()}
-    return V, {"troncs_vus_sur_photo": len(P), "arbres_releves_recales": len(dep), "decalage_median_m": round(float(np.median(dep)), 2) if dep else 0.0, "houppiers_laser_sur_un_vrai_tronc": len(q2), "houppiers_sans_tronc_visible": len(nus), "pieds_supposes": len(minces), "futs_ajoutes": len(plus)}
+    return V, {"troncs_vus_sur_photo": len(P), "arbres_releves_recales": len(dep), "releves_sans_tronc_a_leur_place": egares, "dont_remis_sur_un_tronc_voisin": len(q3), "decalage_median_m": round(float(np.median(dep)), 2) if dep else 0.0, "houppiers_laser_sur_un_vrai_tronc": len(q2), "houppiers_sans_tronc_visible": len(nus), "pieds_supposes": len(minces), "futs_ajoutes": len(plus)}
 
 
 if __name__ == "__main__":

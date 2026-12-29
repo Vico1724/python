@@ -102,11 +102,13 @@ def tous(fils=2):
 def lire(xy, note_min=0.24, desaccord=0.05, ecart=0.35):
     """Pente mesurée (est, nord, en m par m) du tronc le plus proche de chaque point ; NaN s'il n'y en a pas à moins de `ecart` m ou si les photos se contredisent."""
     from scipy.spatial import cKDTree
-    out = np.full((len(xy), 2), np.nan)
+    out = np.full((len(xy), 2), np.nan); f = SORTIE.with_name("troncs_profondeur.csv")
+    if f.exists():                                                                    # mesurée avec le tronc lui-même sur deux photos au moins (troncs_profondeur.py)
+        L = [r for r in csv.DictReader(open(f, encoding="utf-8")) if r["garde"] == "1" and r["pente_est"] and int(r["photos"]) > 1]; d, k = cKDTree(np.array([(float(r["x_l93"]), float(r["y_l93"])) for r in L])).query(xy, distance_upper_bound=ecart); j = np.isfinite(d); out[j] = np.array([(float(r["pente_est"]), float(r["pente_nord"])) for r in L])[k[j]]
     if not SORTIE.exists():
         return out
     L = list(csv.DictReader(open(SORTIE, encoding="utf-8"))); N = lambda k: np.array([float(r[k]) for r in L])  # noqa: E731
-    ok = (N("note") >= note_min) & (N("desaccord") <= desaccord); T = cKDTree(np.column_stack([N("x_l93"), N("y_l93")])[ok]); G = np.column_stack([N("pente_est"), N("pente_nord")])[ok]; d, k = T.query(xy, distance_upper_bound=ecart); j = np.isfinite(d); out[j] = G[k[j]]; return out
+    ok = (N("note") >= note_min) & (N("desaccord") <= desaccord); T = cKDTree(np.column_stack([N("x_l93"), N("y_l93")])[ok]); G = np.column_stack([N("pente_est"), N("pente_nord")])[ok]; d, k = T.query(xy, distance_upper_bound=ecart); j = np.isfinite(d) & np.isnan(out[:, 0]); out[j] = G[k[j]]; return out
 
 
 def planche(sortie, n=12, graine=3):

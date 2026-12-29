@@ -223,10 +223,12 @@ def _prise(a, b):
 
 def _pieds_vus():
     """Troncs que les photos suggèrent sans que l'inventaire les garde (deux photos au moins) : x, y, diamètre, note."""
-    f = Path(__file__).resolve().parents[1] / "data" / "reference" / "troncs_photos.csv"
+    f = Path(__file__).resolve().parents[1] / "data" / "reference" / "troncs_photos.csv"; g = f.with_name("troncs_profondeur.csv")
+    v = lambda r, k: float(r[k] or 0)  # noqa: E731
+    if g.exists():
+        return np.array([(v(r, "x_l93"), v(r, "y_l93"), v(r, "diametre_m"), v(r, "note")) for r in csv.DictReader(open(g, encoding="utf-8")) if r["garde"] != "1" and v(r, "bord_m") > 1.0]).reshape(-1, 4)
     if not f.exists():
         return np.zeros((0, 4))
-    v = lambda r, k: float(r[k] or 0)  # noqa: E731
     return np.array([(v(r, "x_l93"), v(r, "y_l93"), v(r, "diametre_m"), v(r, "note")) for r in csv.DictReader(open(f, encoding="utf-8")) if v(r, "garde") != 1 and v(r, "photos_pour") >= 2 and v(r, "bord_m") > 1.0]).reshape(-1, 4)
 
 
