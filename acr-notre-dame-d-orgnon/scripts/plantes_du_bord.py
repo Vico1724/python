@@ -30,6 +30,7 @@ ENTRE_M = 0.05            # tolérance au bord de l'enrobé
 SURPLOMB_M = 0.8          # au-dessus de DEGAGE_M : surplomb permis en plus de celui qui est mesuré
 PENCHE_MAX = 12.0         # degrés, feuillage
 TRONC_PENCHE_MAX = 25.0   # degrés, nos troncs : ils s'inclinent pour rejoindre un houppier décalé
+MOIGNON = 1.0             # poids, dans le choix d'un modèle, de 10 cm de tronc coupé visibles en l'air
 # essence -> (nom français écrit dans la table, [(modèle, malus)]). Le malus ajoute au coût : modèle moins ressemblant, ou à garder rare.
 MODELES = {
     "pin_alep": ("pin d'Alep", [("AleppoPine/SM_AleppoPine01", 0), ("AleppoPine/SM_AleppoPine02", 0), ("AleppoPine/SM_AleppoPine03", 0.12), ("AleppoPine/SM_AleppoPine04", 0.05), ("AleppoPine/SM_AleppoPine05", 0),
@@ -48,6 +49,7 @@ for _e, _n in (("erable", "érable"), ("frene", "frêne"), ("peuplier", "peuplie
     MODELES[_e] = (_n, MODELES["chene_blanc"][1])
 BUISSONS = {
     "buisson_persistant": ("buisson de chêne vert, filaire ou buis", [("Boxthorn/SM_Boxthorn01", 0), ("Boxthorn/SM_Boxthorn02", 0), ("Boxthorn/SM_Boxthorn03", 0.05), ("Willow/SM_Willow_04a", 0.08)]),
+    "buisson_sous_bois": ("lierre et petites plantes de sous-bois", [("Boxthorn/SM_Boxthorn04", 0), ("Boxthorn/SM_Boxthorn01", 0.15), ("Boxthorn/SM_Boxthorn02", 0.10), ("Willow/SM_Willow_03b", 0.35)]),
     "buisson_genevrier": ("genévrier", [("Cypress/SM_Cypress03", 0), ("Cypress/SM_Cypress04", 0)]),
     "buisson_genet": ("genêt", [("Willow/SM_Willow_04a", 0), ("Willow/SM_Willow_03a", 0.05)]),
     "buisson_garrigue": ("garrigue (romarin, ciste, thym)", [("Willow/SM_Willow_01", 0), ("Willow/SM_Willow_03a", 0), ("Willow/SM_Willow_03b", 0), ("WillowFlower/SM_WillowFlower_02", 0.05)]),
@@ -121,7 +123,7 @@ def habiller(essence, H, base, R, bord, dz, surplomb, cote, rng, arbre=True):
     F = formes(); table = (MODELES if arbre else BUISSONS)[essence][1]; n = len(H); H, base, R = np.maximum(H, 0.25), np.asarray(base, float), np.maximum(R, 0.12)
     rh = np.array([0, 0.06, 0.12, 0.2, 0.28, 0.36, 0.45, 0.55, 0.65]) if arbre else np.array([0.0]); mieux = np.full(n, np.inf); sortie = {"modele": np.zeros(n, int), "echelle": np.zeros(n), "rehausse": np.zeros(n)}
     k10 = (np.arange(10) + 0.5) / 10; r_vrai = np.clip(0.0125 * H + 0.02, 0.04, 0.30)
-    e0, e1 = (0.18, 1.6) if arbre else (0.12, 1.7)
+    e0, e1 = (0.18, 1.6) if arbre else (0.12, 2.3 if essence == "buisson_sous_bois" else 1.7)
     for q, (chemin, malus) in enumerate(table):
         m = chemin.rsplit("/", 1)[1]; _, hm, prof, nu, r0 = F[m]; gris = rng.uniform(0, 0.22, n)
         for z in rh:
@@ -167,13 +169,16 @@ def entier(essence, H, base, R, rng):
     return [(f"/Game/{ARBRES}{mieux[1]}", mieux[2], 0.0, 0.0, 1.0)]
 
 
-def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None, decale=(0.0, 0.0), r_tronc=0.0, penche=0.0, mini=0.0):
+def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None, decale=(0.0, 0.0), r_tronc=0.0, penche=0.0, mini=0.0, sans_tronc=False):
     """Feuillage d'UN arbre : de un à `etages` modèles du jeu empilés le long du tronc, du haut vers le bas. Les arbres de ces bois serrés
     sont hauts et étroits, les modèles du jeu larges : posé à la bonne largeur, un seul modèle ne ferait qu'un plumet en haut d'un mât.
     vers : décalage de l'axe vers la route, en m par m de hauteur (arbre penché) ; vrai : avancée mesurée des branches au-dessus de l'enrobé
     selon la hauteur (gabarit_vegetation.avancee) ; decale : (longueur, part vers la route) de ce qui sépare encore l'axe penché du vrai
     houppier à mi-hauteur ; r_tronc : rayon du vrai tronc ; penche : degrés ;
     mini : hauteur sous laquelle les photos montrent un tronc derrière ou dans ce houppier (troncs_photos.degager) : pas de feuillage plus bas.
+    sans_tronc : morceau de houppier d'un voisin, sans tronc à nous dessous.
+    Un modèle posé en l'air montre son propre tronc, coupé net : pour les étages du bas et les morceaux de houppier, on préfère les modèles
+    feuillus jusqu'au pied, sauf si notre tronc cache cette coupe (tour 1, PK 101 : un moignon de 55 cm de large pendait à 6 m de la route).
     Renvoie [(chemin du modèle, échelle, hauteur du pied du modèle, recul vers l'extérieur, part du décalage)], du plus haut au plus bas."""
     F = formes(); table = MODELES[essence][1]; H = max(H, 0.6); bt = DESCENTE.get(essence, 0.6) * min(base, 0.8 * H); k10 = (np.arange(10) + 0.5) / 10
     bt = 0.0 if H < 4.0 and "pin" not in essence or bt < 0.45 else bt; bt = max(bt, min(mini, 0.62 * H)); Rw = min(max(1.12 * R, ELANCE.get(essence, 0.15) * H), (0.45 if "pin" in essence else 0.55) * H + 0.3); haut, L = H, []
@@ -203,6 +208,8 @@ def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None
             c = malus + rng.uniform(0, 0.22) + 0.8 * abs(math.log(s * rm / Rw)) + 0.9 * manque + 0.8 * max(-math.log(s) - 1.5, 0) + 0.10 * recul
             if pied > 0.3 and nu > 0 and not L and court not in FEUILLU_AU_SOL:                                                            # tronc du modèle plus gros que le vrai : posé en l'air, il ferait une collerette sur le nôtre
                 c += 0.9 * min(max(r0 * s / max(r_tronc, 0.04) - 1.15, 0.0), 1.5) if r_tronc else 0.4 * (r0 * s > 0.6)
+            if pied > 0.3 and nu > 0 and (L or sans_tronc):                                                                                    # tronc coupé en l'air : largeur qui dépasse du nôtre
+                c += MOIGNON * min(min(max((recul if L else 0.0) + r0 * s - (0.0 if sans_tronc else r_tronc), 0.0), 2 * r0 * s) / 0.10, 2.0)
             f = part(nu, not L and nu > 0 and court not in FEUILLU_AU_SOL, pied, haut - 0.45 * hm * s)
             if mieux is None or c < mieux[0]:
                 mieux = (c, chemin, s, pied, recul, nu, hm, f)
@@ -227,7 +234,7 @@ def tronc(L, H, essence, diam, alea, penche, forme=""):
             if q["long"] * s >= haut:
                 break
         return f"Bouquet{g}{n}{k}", max(s, haut / q["long"]), 0.0
-    if len(L) == 1 and "pin" not in essence and pied < 3.2 and alea < 0.5 and H < 9.5 and not (diam and np.isfinite(diam) and diam > 0.24):
+    if len(L) == 1 and "pin" not in essence and pied < 3.2 and alea < 0.5 and H < 9.5 and F[m][3] == 0 and not (diam and np.isfinite(diam) and diam > 0.24):      # tiges écartées : le tronc coupé d'un modèle au pied nu pendrait au milieu
         haut = pied + 0.35 * hm * s0; v = "ABC"[int(alea / 0.5 * 3) % 3]; return f"Cepee{v}", haut / MODELES_DE_TRONC[f"Cepee{v}"]["long"], 0.0
     if m in FEUILLU_AU_SOL or len(L) > 1:
         jonction = pied + 0.30 * hm * s0                                          # le tronc monte dans le feuillage

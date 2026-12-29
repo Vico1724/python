@@ -128,6 +128,20 @@ def rochers(objets, corriges=()):
     return out, dans
 
 
+def murs_de_blocs(P):
+    """Soutènements en gros blocs (enrochements) : des blocs du projet serrés sur la marche du relief, un tous les `ecart_m`, enfoncés d'un tiers."""
+    import plantes_du_bord as pb
+    import shapely
+    out = []
+    for w in P.get("murs_de_blocs", []):
+        g = shapely.Polygon(w["contour_l93"]).buffer(0.15); x0, y0, x1, y1 = g.bounds; rng = np.random.default_rng(int(abs(x0 * 7 + y0)) % 100003); e = w["ecart_m"]; X = np.array([(x + (k % 2) * e / 2, y) for k, y in enumerate(np.arange(y0, y1, 0.87 * e)) for x in np.arange(x0, x1, e)]) + rng.uniform(-0.12, 0.12, (len(np.arange(y0, y1, 0.87 * e)) * len(np.arange(x0, x1, e)), 2))
+        X = X[shapely.contains_xy(g, X[:, 0], X[:, 1])]; pk, t, b, _ = pb.au_bord(X, pb.bords()); L = rng.uniform(*w["bloc_m"], len(X)); n = list(BLOCS)
+        for i in range(len(X)):
+            typ = n[int(rng.integers(len(n)))]; h = L[i] * BLOCS[typ]
+            out.append({"type": typ, "pk_m": round(float(pk[i]), 2), "cote": "gauche" if t[i] < 0 else "droite", "decalage_m": round(float(b[i]), 2), "echelle": round(float(L[i]), 2), "enfoncement_m": round(0.33 * h, 2), "nature": "permanent", "source": w["source"], "collision": None})
+    return out
+
+
 def principal():
     J, objets, P, C = json_ref("mobilier_bord_de_route.json"), lire_objets(), json_ref("releve_permanent.json"), json_ref("releve_course.json"); T = J["types"]
     for k in [k for k in T if k.startswith("projet_")]:
@@ -140,7 +154,7 @@ def principal():
     for famille in ("depart", "parcours", "arrivee", "stop"):
         for o in C[famille]:
             pk, dec = (decalage_du_pied(objets, o["au_pied_de"]) if o.get("au_pied_de") else (au_pk_final(o), o["decalage_m"])); course.append({"type": o["type"], "pk_m": round(pk, 2), "cote": COTE[o["cote"]], "decalage_m": round(dec, 2), "lacet_en_plus_deg": o["lacet_en_plus_deg"], "nature": "rallye", "vu": o.get("vu", True), "source": f"vidéo de course, {famille} : {o['source']}"})
-    fixes = permanents(objets, P) + grillages(P); J["lignes_electriques"], seuls = poteaux(objets, P); R, dans = rochers(objets, P.get("rochers_corriges", ()))
+    fixes = permanents(objets, P) + grillages(P); J["lignes_electriques"], seuls = poteaux(objets, P); R, dans = rochers(objets, P.get("rochers_corriges", ())); R += murs_de_blocs(P)
     # l'armature d'un petit rocher ne doit pas traverser un panneau ou un véhicule de course : rien à moins de 0,6 m
     J["objets"] = fixes + seuls + course + R
     J["rochers"] = [{**o, "cote": COTE[o["cote"]], "nature": "permanent", "source": "pierres basses vues sur les photos 360°"} for o in P["cordons_de_pierres"] + P["tas_de_pierres"]]

@@ -213,6 +213,33 @@
    "hauteur_m": 2.45,
    "rayon_m": 1.5,
    "source": "recoupement des photos des PK de relevé 990 et 1000 : arbuste rond vert clair derrière les deux pierres dressées, à l'entrée du chemin de la chapelle"
+  },
+  {
+   "pk_m": 992.5,
+   "cote": "droite",
+   "bord_m": 1.45,
+   "essence": "buisson_persistant",
+   "hauteur_m": 1.0,
+   "rayon_m": 0.55,
+   "source": "panorama photo du PK 992 : rejets verts au pied du grand chêne à quatre troncs du poste 1"
+  },
+  {
+   "pk_m": 990.6,
+   "cote": "droite",
+   "bord_m": 1.55,
+   "essence": "buisson_persistant",
+   "hauteur_m": 1.15,
+   "rayon_m": 0.7,
+   "source": "panorama photo du PK 992 : rejets verts au pied du grand chêne à quatre troncs du poste 1"
+  },
+  {
+   "pk_m": 4734.7,
+   "cote": "droite",
+   "bord_m": 1.64,
+   "essence": "buisson_genevrier",
+   "hauteur_m": 1.35,
+   "rayon_m": 0.75,
+   "source": "genévrier vu sur la photo du PK de relevé 4754"
   }
  ],
  "essences": [
@@ -233,6 +260,15 @@
    "hauteur_min_m": 8.0,
    "essence": "autre:cedre",
    "source": "cèdre derrière le portail de Notre-Dame d'Orgnon, un seul arbre coupé en deux par le laser (photos des PK de relevé 995 et 1000)"
+  },
+  {
+   "pk_m": 6036.0,
+   "cote": "droite",
+   "bord_m": 22.8,
+   "rayon_m": 4.0,
+   "hauteur_min_m": 12.0,
+   "essence": "autre:cedre",
+   "source": "grand cèdre bleu derrière l'épingle, recoupé depuis les photos des PK de relevé 5961 et 5990 (921165, 6253122) : il cache les toits des maisons"
   }
  ],
  "otees": [
@@ -243,6 +279,14 @@
    "rayon_m": 1.3,
    "hauteur_max_m": 4.5,
    "source": "rien devant le portail de Notre-Dame d'Orgnon : la vue du PK 992 montre le mur et la grille dégagés"
+  },
+  {
+   "pk_m": 4734.7,
+   "cote": "droite",
+   "bord_m": 1.64,
+   "rayon_m": 0.6,
+   "hauteur_max_m": 4.0,
+   "source": "photos des PK de relevé 4744 et 4754 : un genévrier d'environ 1,3 m, et non un cyprès de 3,2 m (reposé plus bas)"
   }
  ]
 }

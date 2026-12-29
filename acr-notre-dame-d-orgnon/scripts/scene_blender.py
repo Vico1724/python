@@ -306,6 +306,9 @@ def _tubes(chemins, cotes=6):
 def plante(essence, nom, haut, large, profil, mats, fin=False):
     """Forme d'une plante du jeu à ses vraies dimensions : tronc, branches, et feuillage groupé en touffes dans l'enveloppe mesurée."""
     coul, ecorce, taille, n, genre = FEUILLAGE[essence]; rng = np.random.default_rng(zlib.crc32(nom.encode()))
+    if nom == "SM_Boxthorn04":                                               # petit arbuste en plaques croisées (72 sommets, 30 cm) : feuilles claires, peu serrées
+        n = 330; a = rng.uniform(0, 2 * math.pi, n); zc = haut * rng.uniform(0.08, 0.95, n); q = np.sqrt(rng.uniform(0, 1, n)) * large / 2 * 1.2 * np.sqrt(np.clip(1.05 - (zc / haut) ** 2, 0.05, 1)); P, F = _cartes(np.column_stack([q * np.cos(a), q * np.sin(a), zc]), 0.028, rng)
+        me = maillage(nom, P, F, attributs={"nuance": (np.repeat(np.clip(0.85 + 0.5 * zc / haut + rng.normal(0, 0.12, n), 0.5, 1.6), len(P) // n), "FLOAT")}); me.materials.append(mats(essence, coul)); return me
     if fin:                                                                  # vue de près : feuilles deux fois plus petites, quatre fois plus nombreuses
         taille, n = (taille / 1.4, n * 2) if genre == "pin" else (taille / 2, n * 4)      # les aiguilles sont déjà fines
     if profil:

@@ -17,6 +17,7 @@ from acr_geo import ROOT
 
 TEXTURES = ROOT / "data" / "reference" / "textures_projet"
 SANS_OMBRE = ("Willow", "WillowFlower")
+TAPIS, TAPIS_CM = {"SM_Boxthorn04", "SM_Willow_03b"}, [9000, 13000]      # tapis de sous-bois, moins de 60 cm de haut : dessiné comme l'herbe, sans ombre portée (fluidité)
 DISPARITION = {"arbustes": [16000, 22000], "troncs": [24000, 32000]}          # cm ; les arbres n'en ont pas
 
 
@@ -82,7 +83,7 @@ def poser(P, m16, ref, sol, pkf, arbres, buissons):
                 continue
             G.setdefault(r["maillage"], []).append([i, f"{p[i, 0]:.1f}", f"{p[i, 1]:.1f}", f"{p[i, 2]:.1f}", r["lacet_deg"], r["hauteur_m"], f"{pk[i]:.0f}", r.get("essence", ""), r.get("diametre_houppier_m") or r.get("diametre_m"), f"{s[i]:.3f}", r["tangage_deg"]])
         for chemin, L in sorted(G.items()):
-            groupe(famille, chemin, L, {"distances_de_disparition_cm": DISPARITION["arbustes"], "ombre_dynamique": chemin.split("/")[-2] not in SANS_OMBRE} if famille == "broussailles" else {})
+            groupe(famille, chemin, L, {"distances_de_disparition_cm": TAPIS_CM if chemin.rsplit("/", 1)[1] in TAPIS else DISPARITION["arbustes"], "ombre_dynamique": chemin.split("/")[-2] not in SANS_OMBRE and chemin.rsplit("/", 1)[1] not in TAPIS} if famille == "broussailles" else {})
         if famille == "reelles":
             sous = [i for i, r in enumerate(rows) if r["tronc"]]; M = troncs_du_projet(P, m16, {rows[i]["tronc"] for i in sous}); G = {}
             for i in sous:

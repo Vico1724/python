@@ -282,7 +282,7 @@ def _borne(n):
     q.tube((0, -0.3, 0), (0, y0 + 0.02, 0), 0.03, 0.03, "m_galva", 6); return q
 
 
-def _poteau(h=7.2, r0=0.125, r1=0.085, mat="m_bois", plaque=True, tete=True):
+def _poteau(h=7.2, r0=0.092, r1=0.066, mat="m_bois", plaque=True, tete=True):                 # 17 cm de large à 1,3 m du sol : 18 poteaux mesurés sur les photos (29/12/2026)
     q = Piece(); q.tube((0, -0.4, 0), (0, h, 0), r0, r1, mat, 12)
     if plaque:
         q.boite((-0.05, 1.95, r0 * 0.9), (0.05, 2.12, r0 * 0.9 + 0.008), "plaque_bleue")
@@ -429,7 +429,7 @@ def _rando():
 
 def _jambe(h=6.2, portee=1.25):
     """Jambe de force d'un poteau d'angle : même bois, inclinée vers X."""
-    q = Piece(); q.tube((portee, -0.4, 0.0), (0.06, h, 0.0), 0.11, 0.08, "m_bois", 10); return q
+    q = Piece(); q.tube((portee, -0.4, 0.0), (0.06, h, 0.0), 0.088, 0.066, "m_bois", 10); return q
 
 
 def _buse(L=2.45, R=0.475, ep=0.09, y=0.175, n=20):
@@ -491,7 +491,7 @@ MODELES = {
     "ForetDomaniale": (_domaniale, "panneau de bois « Forêt Domaniale de la Sainte Baume »", None), "PasDePeyruis": (_peyruis, "double panneau d'information « Le Pas de Peyruis »", None), "Reglement": (lambda: _rect_sur_mat("texte", 0.50, 0.41, 1.05), "panneau blanc de règlement forestier", None),
     "ReglementHaut": (lambda: _rect_sur_mat("texte", 0.60, 0.49, 1.95), "panneau d'interdiction (risque d'incendie) sur mât", None), "PanneauJaune": (lambda: _rect_sur_mat("texte_jaune", 0.60, 0.40, 1.75), "panneau jaune rectangulaire sur mât", None), "PanneauNoirci": (lambda: _rect_sur_mat("noirci", 0.50, 0.41, 1.25), "panneau blanc couvert de peinture noire", None),
     "Interdit": (_interdit, "disque « circulation interdite » sur piquet de bois", None), "Randonnee": (_rando, "poteau de randonnée à flèche jaune", None), **{f"Borne{n}": ((lambda n=n: _borne(n)), f"borne kilométrique D480 n° {n}", None) for n in range(2, 8)},
-    "PoteauBois": (_poteau, "poteau de bois gris-brun de 7,2 m, plaque bleue (ligne téléphonique)", _rond(0.25, 3.5, "PM_WallWoodPole")), "PoteauGris": (lambda: _poteau(7.2, 0.105, 0.075, "m_galva"), "poteau métallique gris de 7,2 m", _rond(0.21, 3.5)), "JambeDeForce": (_jambe, "jambe de force d'un poteau de bois", None), "JambeDeForceLongue": (lambda: _jambe(6.2, 2.25), "jambe de force d'un poteau de bois, pied écarté", None),
+    "PoteauBois": (_poteau, "poteau de bois gris-brun de 7,2 m, plaque bleue (ligne téléphonique)", _rond(0.19, 3.5, "PM_WallWoodPole")), "PoteauGris": (lambda: _poteau(7.2, 0.080, 0.060, "m_galva"), "poteau métallique gris de 7,2 m", _rond(0.16, 3.5)), "JambeDeForce": (_jambe, "jambe de force d'un poteau de bois", None), "JambeDeForceLongue": (lambda: _jambe(6.2, 2.25), "jambe de force d'un poteau de bois, pied écarté", None),
     "PoteauAjoure": (_poteau_a_trous, "poteau électrique en béton ajouré, coffret gris", _rond(0.40, 3.5, "PM_WallConcrete")), "PortailDeChamp": (_portail_de_champ, "portail de fer rouillé de l'oliveraie", _pave(3.5, 0.15, 1.4, "PM_WallMetalBigObject")),
     "PiquetBois": (lambda: _poteau(2.0, 0.07, 0.06), "piquet de bois rond de 2 m", None),
     "PanneauVert": (lambda: _rect_sur_mat("m_vert", 0.9, 0.6, 1.3), "panneau d'information", None),

@@ -11,6 +11,7 @@ Ce qu'il faut savoir avant de juger :
 - L'exposition générale peut différer un peu ; note la lumière seulement si une zone est nettement trop claire ou trop sombre par rapport à la route de la même image.
 - Les objets du rallye (panneaux, cellules, tentes, rubalises, voitures d'officiels, public) ne sont que dans le rendu : c'est voulu.
 - Limites connues de cet aperçu, à ne pas noter : à l'ombre, les troncs et les sous-bois paraissent plus clairs que sur la photo ; face au soleil, les arbres sont plus sombres et plus pleins. Note un tronc seulement s'il manque, s'il est en trop, ou s'il est nettement trop gros ou trop mince.
+- Dans les sous-bois, de petites plantes à larges feuilles figurent le lierre et les rejets : juge la part de sol qu'elles couvrent, pas leur forme.
 
 Méthode : lis cette consigne une fois, puis chaque image UNE seule fois. N'ouvre rien d'autre, ne recoupe pas, ne calcule rien, n'écris aucun script. Une seule écriture, à la fin.
 

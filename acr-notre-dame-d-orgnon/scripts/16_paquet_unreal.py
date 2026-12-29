@@ -2220,6 +2220,10 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     xh, hh = couvert_bas.herbes(rng)
     if len(xh):
         xy, choix, ech = np.vstack([xy, xh]), np.concatenate([choix, np.full(len(xh), noms.index("DryGrass06/SM_Drygrass06"))]), np.concatenate([ech, np.clip(hh / 0.82, 0.6, 1.5)])
+    import sous_bois_photos                             # NDO (29/12/2026) : herbe verte vue sur les photos là où notre sol restait nu
+    xh, nh, eh = sous_bois_photos.herbes(rng)
+    if len(xh):
+        xy, choix, ech = np.vstack([xy, xh]), np.concatenate([choix, np.array([noms.index(n) for n in nh])]), np.concatenate([ech, eh]); print(f"  herbes : {len(xh)} touffes sur les carreaux verts des photos")
     import pierraille                                   # NDO (29/12/2026) : pierres claires des accotements et du pied des talus, là où la carte met des cailloux
     xp, tp_, np_ = pierraille.semer(lambda q: ndi.map_coordinates(prop["cailloux"], [(e[3] - q[:, 1]) / pas - 0.5, (q[:, 0] - e[0]) / pas - 0.5], order=1, mode="nearest").astype(np.float32) / 255.0, A, (G, D), lambda q: shapely.distance(zone, shapely.points(q[:, 0], q[:, 1])))
     pierres_ = np.array([noms.index(n) for n in noms if "Stone" in n]); xy, choix, ech = np.vstack([xy, xp]), np.concatenate([choix, pierres_[np_]]), np.concatenate([ech, tp_]); print(f"  pierraille : {len(xp)} pierres de 5 à 32 cm sur les accotements et au pied des talus")

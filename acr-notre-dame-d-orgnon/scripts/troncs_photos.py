@@ -350,6 +350,7 @@ def choisir(tour=2, seuil=2.0, fils=3):
 
 # ---------------------------------------------------------------- 4. emploi par 10b : chaque houppier retrouve son vrai tronc
 VU_M, NOTE_MIN, NOTE_SEUL = 3.2, 2.9, 4.2                        # largeur où un tronc non trouvé n'existe pas ; note retenue si le laser montre un arbre là, ou sans lui
+SANS_PREUVE = 6.0                                          # note exigée d'un tronc que rien ne montre nettement (contrôle à l'œil de 24 cas, 29/12/2026)
 
 
 def diametre(mesure, accord, attendu, oeil=np.nan):
@@ -362,10 +363,21 @@ def diametre(mesure, accord, attendu, oeil=np.nan):
 def candidats():
     """Troncs trouvés, assez bien notés, sans les poteaux ni les panneaux relevés : (n, 10) x, y, largeur mesurée, note, distance au bord, accord des photos, PK final, place affinée (x, y), gardé (places_troncs.py)."""
     from scipy.spatial import cKDTree
-    P = np.array([[float(r.get(k) or "nan") for k in ("x_l93", "y_l93", "largeur_m", "note", "bord_m", "accord", "pk_m", "x_fin", "y_fin", "garde")] for r in csv.DictReader(open(SORTIE, encoding="utf-8"))]); b = P[:, 4]
-    P = P[np.isfinite(P[:, 2]) & (P[:, 3] >= np.where(b < 0.25, 5.5, np.where(b < 0.8, 4.0, NOTE_MIN)))]                                                                                            # au ras de la route : seulement les plus sûrs
+    L = list(csv.DictReader(open(SORTIE, encoding="utf-8"))); P = np.array([[float(r.get(k) or "nan") for k in ("x_l93", "y_l93", "largeur_m", "note", "bord_m", "accord", "pk_m", "x_fin", "y_fin", "garde")] for r in L]); b = P[:, 4]
+    sans_preuve = np.array([r.get("garde") == "1" and not r.get("vu_de") for r in L]) & (P[:, 3] < SANS_PREUVE)                # visible nettement sur aucune photo, et note faible : buisson ou paroi, 13 fois sur 16
+    P = P[~sans_preuve & np.isfinite(P[:, 2]) & (P[:, 3] >= np.where(b < 0.25, 5.5, np.where(b < 0.8, 4.0, NOTE_MIN)))]                                                                                            # au ras de la route : seulement les plus sûrs
     X = np.array([[float(o["x_l93"]), float(o["y_l93"])] for o in csv.DictReader(open(REF / "releve_objets.csv", encoding="utf-8")) if o["x_l93"] and o["type"].startswith(("poteau", "panneau", "borne", "barriere", "garde_corps", "citerne"))])
-    return P[cKDTree(X).query(P[:, :2])[0] > 0.6]
+    fin = np.where(np.isfinite(P[:, 7:9]), P[:, 7:9], P[:, :2]); return P[(cKDTree(X).query(P[:, :2])[0] > 0.6) & (_poteaux().query(fin)[0] > 0.75)]      # la place affinée tombe parfois sur le poteau voisin : c'était lui
+
+
+def _poteaux():
+    """Poteaux relevés et jambes de force (un point tous les 20 cm, du pied au poteau) : aucun tronc à leur place."""
+    from scipy.spatial import cKDTree
+    O = {o["id"]: (float(o["x_l93"]), float(o["y_l93"])) for o in csv.DictReader(open(REF / "releve_objets.csv", encoding="utf-8")) if o["x_l93"] and o["type"].startswith("poteau")}; Q = [np.array(list(O.values()))]
+    for j in json.loads((REF / "releve_permanent.json").read_text(encoding="utf-8")).get("jambes_de_force", []):
+        if j["poteau"] in O and j["pied"] in O:
+            a, b = np.array(O[j["poteau"]]), np.array(O[j["pied"]]); Q.append(a + np.linspace(0, 1, 8)[:, None] * (b - a))
+    return cKDTree(np.vstack(Q))
 
 
 def troncs():
