@@ -32,8 +32,10 @@ QUART = {"feuilles": (0, 0), "aiguilles": (1, 0), "gravier": (0, 1), "terre": (1
 # le 28/12, avec plus de contraste, après mesure sur huit panoramas (photo / rendu, outils/teintes_des_vues.py : 1,4 à 1,8 fois trop sombres)
 TEINTE = {"feuilles": (0.288, 0.214, 0.150), "aiguilles": (0.276, 0.202, 0.139), "gravier": (0.318, 0.273, 0.220), "terre": (0.280, 0.202, 0.144)}          # encore un sixième plus clair après r8
 CONTRASTE = 1.35
-MODELES = {f"{n}{v}": (g, 100 * k + j) for k, (g, n, nb) in enumerate((("feuilles", "LisereFeuilles", 5), ("aiguilles", "LisereAiguilles", 5), ("gravier", "LisereGravier", 4), ("terre", "LisereTerre", 4))) for j, v in enumerate("ABCDE"[:nb])}
-LARGEUR = {"feuilles": (0.01, 0.20), "aiguilles": (0.01, 0.21), "gravier": (0.01, 0.24), "terre": (0.02, 0.26)}      # ce que la plaque couvre d'enrobé, m (le bord du modèle est déjà la limite visible sur les photos)
+# Largeur d'enrobé couverte, m : trois tailles de plaque. Le bord du modèle est à 20 cm au-delà de l'enrobé VISIBLE sur les photos (bords_chaussee.RECOUVERT) ;
+# jusqu'au 29/12 les plaques n'en couvraient que 11 cm en moyenne, et pas partout : la route paraissait 25 cm trop large.
+TAILLES = {"Etroit": (0.01, 0.20), "Moyen": (0.10, 0.32), "Large": (0.25, 0.51)}
+MODELES = {f"{n}{t}{v}": (g, 100 * k + 10 * i + j, t) for k, (g, n) in enumerate((("feuilles", "LisereFeuilles"), ("aiguilles", "LisereAiguilles"), ("gravier", "LisereGravier"), ("terre", "LisereTerre"))) for i, t in enumerate(TAILLES) for j, v in enumerate("ABC")}
 DEMI_LONG = 0.70
 # part du bord garnie, par sorte de sol au premier mètre : (sorte de plaque, part, part ajoutée sous un couvert complet)
 SELON_LE_SOL = {"feuilles_mortes": ("feuilles", 0.92, 0.08), "aiguilles": ("aiguilles", 0.95, 0.05), "gravier_clair": ("gravier", 0.62, 0.0), "terre_rouge": ("terre", 0.75, 0.0), "terre_brune": ("terre", 0.65, 0.0),
@@ -91,14 +93,14 @@ def forme(nom):
     """(positions glTF, normales, UV, triangles) : x le long de la route, y en haut, z vers l'extérieur (0 au bord de l'enrobé)."""
     import shapely
     from scipy.spatial import Delaunay
-    genre, graine = MODELES[nom]; rng = np.random.default_rng(4100 + graine); w0, w1 = LARGEUR[genre]; x = np.arange(-DEMI_LONG, DEMI_LONG + 1e-6, 0.025); V, T, U, d = [], [], [], 0
+    genre, graine, taille = MODELES[nom]; rng = np.random.default_rng(4100 + graine); w0, w1 = TAILLES[taille]; x = np.arange(-DEMI_LONG, DEMI_LONG + 1e-6, 0.025); V, T, U, d = [], [], [], 0
     b = 0.45 * _bruit(x, 0.45, rng) + 0.28 * _bruit(x, 0.18, rng) + 0.22 * _bruit(x, 0.07, rng) + 0.18 * rng.uniform(-1, 1, len(x)); w = (w0 + (w1 - w0) * np.clip(0.5 + 0.62 * b, 0, 1)) * np.clip((DEMI_LONG - np.abs(x)) * 3.2, 0.02, 1.0) ** 0.8; ext = 0.07 + 0.025 * _bruit(x, 0.12, rng)
-    o = np.array([rng.uniform(0.02, 0.08), rng.uniform(0.40, 0.80)]); i, j = QUART[genre]
+    o = np.array([rng.uniform(0.02, 0.08), rng.uniform(0.40 if taille != "Large" else 0.56, 0.80 if taille != "Large" else 0.86)]); i, j = QUART[genre]
 
     def uv(P, decal=(0.0, 0.0)):
         u = np.clip((P[:, 0] + DEMI_LONG) / COTE_M + o[0] + decal[0], 0.01, 0.99); v = np.clip(P[:, 1] / COTE_M + o[1] + decal[1], 0.01, 0.99); return np.column_stack([(i + u) / 2, (j + v) / 2])
     # corps : contour fin, un peu bombé
-    C = np.vstack([np.column_stack([x, -w]), np.column_stack([x[::-2], ext[::-2]])]); poly = shapely.Polygon(C).buffer(0); g = np.stack(np.meshgrid(np.arange(-DEMI_LONG, DEMI_LONG, 0.075), np.arange(-0.5, 0.12, 0.06)), -1).reshape(-1, 2); g += rng.uniform(-0.02, 0.02, g.shape)
+    C = np.vstack([np.column_stack([x, -w]), np.column_stack([x[::-2], ext[::-2]])]); poly = shapely.Polygon(C).buffer(0); g = np.stack(np.meshgrid(np.arange(-DEMI_LONG, DEMI_LONG, 0.075), np.arange(-0.56, 0.12, 0.06)), -1).reshape(-1, 2); g += rng.uniform(-0.02, 0.02, g.shape)
     g = g[shapely.contains_xy(poly.buffer(-0.018), g[:, 0], g[:, 1])]; P = np.vstack([C, g]); t = Delaunay(P).simplices; m = P[t].mean(1); t = t[shapely.contains_xy(poly, m[:, 0], m[:, 1])]; bord = shapely.distance(shapely.boundary(poly), shapely.points(P)); z = 0.001 + np.clip(bord / 0.06, 0, 1) * rng.uniform(0.004, 0.011, len(P))
     V.append(np.column_stack([P, z])); T.append(t); U.append(uv(P)); d += len(P)
     # amas détachés, de plus en plus rares vers le milieu de la route
@@ -140,31 +142,42 @@ def sans_plaque(s, c):
     return r
 
 
+def couvert_reel(s, c):
+    """Largeur d'enrobé cachée par la terre et les feuilles au PK final `s` : du bord du modèle au bord VISIBLE lu sur les photos (bords_mesures.csv), m."""
+    import bords_mesures
+    import plantes_du_bord as pb
+    from scipy.ndimage import median_filter
+    B = bords_mesures.lire(); cote, k, sg = ("gauche", 0, -1.0) if c == "g" else ("droite", 1, 1.0); pk, t = pk_releve.reperer(np.asarray(B[cote]), "final"); ok = np.abs(t) < 12; o = np.argsort(pk[ok]); vis = (sg * t - np.asarray(B["recouvert"], float)[:, k])[ok][o]
+    pf, L = pb.bords(); e = sg * np.array(pk_releve.reperer(L[cote][:, :2], "final")[1]); return np.interp(s, pf, e) - np.interp(s, pk[ok][o], median_filter(vis, 3, mode="nearest"))
+
+
+SOL_NU = {"gravier_clair": "gravier", "terre_rouge": "terre", "terre_brune": "terre", "herbe_seche": "terre", "herbe_verte": "terre", "beton": "gravier", "roche": "gravier"}
+
+
 def places(pk0, pk1):
-    """[(modèle, pk, côté, échelle, angle)] le long des deux bords, tirés au sort (graine fixe) selon le relevé des photos."""
+    """[(modèle, pk, côté, échelle, angle)] le long des deux bords, tirés au sort (graine fixe) : la sorte selon le relevé des photos, la largeur selon l'enrobé réellement caché."""
     import bords_lus
-    B = bords_lus.Bords(); rng = np.random.default_rng(1307); noms = {g: [m for m, (h, _) in MODELES.items() if h == g] for g in QUART}; L = []
+    B = bords_lus.Bords(); rng = np.random.default_rng(1307); noms = {(g, t): [m for m, (h, _, u) in MODELES.items() if (h, u) == (g, t)] for g in QUART for t in TAILLES}; milieu = {t: 0.5 * (a + b) for t, (a, b) in TAILLES.items()}; L = []
     for c, cote in (("g", "gauche"), ("d", "droite")):
-        s = np.arange(pk0 + 1.0, pk1 - 1.0, PAS_M); s = s + rng.uniform(-0.18, 0.18, len(s)); i = B.rang(s + rng.normal(0, 3.0, len(s))); sol, couvert, pins = (B.t[c][k][i] for k in ("sol", "couvert", "pins")); u = rng.random((len(s), 4)); net = sans_plaque(s, c); mur = np.zeros(len(s), bool)
+        s = np.arange(pk0 + 1.0, pk1 - 1.0, PAS_M); s = s + rng.uniform(-0.18, 0.18, len(s)); i = B.rang(s + rng.normal(0, 3.0, len(s))); sol, couvert, pins = (B.t[c][k][i] for k in ("sol", "couvert", "pins")); u = rng.random((len(s), 4)); net = sans_plaque(s, c); mur = np.zeros(len(s), bool); cache = couvert_reel(s, c)
         for cc, a, b in au_pied_des_murs():
             mur |= (cc == c) & (s > a) & (s < b)
         for k in range(len(s)):
-            if net[k]:
-                continue
-            if mur[k]:                                                              # plaques deux fois plus larges, qui se chevauchent
-                for _ in range(2):
-                    g = "aiguilles" if rng.random() < 0.55 else "feuilles"; L.append((noms[g][int(rng.integers(len(noms[g])))], float(s[k] + rng.uniform(-0.5, 0.5)), cote, float(rng.uniform(1.5, 2.6)), float(rng.uniform(-4.0, 4.0))))
+            if net[k] or cache[k] < 0.03:
                 continue
             g, p, q = SELON_LE_SOL.get(sol[k], ("litiere", 0.2, 0.4))
-            if u[k, 0] > p + q * couvert[k]:
-                if u[k, 1] > 0.30 * couvert[k]:
-                    continue
-                g = "litiere"
+            if mur[k]:
+                g = "aiguilles" if u[k, 0] < 0.55 else "feuilles"
+            elif u[k, 0] > p + q * couvert[k]:
+                g = "litiere" if u[k, 1] <= 0.30 * couvert[k] else SOL_NU.get(sol[k], "terre")
             if g == "litiere":
                 g = "aiguilles" if u[k, 2] < pins[k] else "feuilles"
             elif g in ("gravier", "terre") and u[k, 1] < 0.22 * couvert[k]:
                 g = "aiguilles" if u[k, 2] < pins[k] else "feuilles"
-            L.append((noms[g][int(u[k, 3] * len(noms[g]))], float(s[k]), cote, float(rng.uniform(0.85, 1.25)), float(rng.uniform(-3.0, 3.0))))
+            v = float(np.clip(cache[k], 0.05, 0.62)); t = min(milieu, key=lambda n: abs(np.clip(v / milieu[n], 0.8, 1.3) * milieu[n] - v)); ech = float(np.clip(v / milieu[t], 0.8, 1.3 if v < 0.5 else 1.6)) * float(rng.uniform(0.93, 1.07)); m = noms[g, t]
+            L.append((m[int(u[k, 3] * len(m))], float(s[k]), cote, ech, float(rng.uniform(-3.0, 3.0))))
+            if mur[k]:                                                              # au pied des murs, une seconde plaque ferme les vides
+                L.append((m[int(rng.integers(len(m)))], float(s[k] + rng.uniform(-0.5, 0.5)), cote, ech * float(rng.uniform(0.8, 1.0)), float(rng.uniform(-3.0, 3.0))))
     return L
 
 

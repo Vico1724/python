@@ -48,6 +48,9 @@ roulis, sols sans marquage. Les réglages du sol vus en jeu au Grand Caunet ne s
 haut et 6 m du bord, avec le zoom avant la ligne.""", "37 caméras ; la voiture au départ est vue en entier (12 coins sur 12)."),
     "scripts/mobilier.py": ("mobilier", """Un objet peut être d'un côté ou de l'autre pour chacun de ses poteaux ; échelle, collision et assiette sur la pente ; dix personnages contrôlés
 (jamais là où une voiture qui tire tout droit arriverait).""", "python scripts/mobilier.py finit sans erreur et liste 10 personnages."),
+    "scripts/pierres_calcaires.py": ("pierres_calcaires", """Les blocs isolés avaient trois formes taillées, qui ressemblaient à des cristaux : ils en ont huit, aux arêtes usées
+(scripts/blocs_naturels.py), types rocher_a à rocher_h.""",
+        "python scripts/pierres_calcaires.py liste les huit blocs (5 120 faces chacun) ; mobilier_bord_de_route.json contient les types rocher_a à rocher_h."),
     "scripts/regles_arbres.py": ("regles_arbres", "Les aires de gravier relevées ont un vrai contour (polygone_l93) au lieu d'un rectangle le long de la route.",
         "aucun arbre posé dans une aire (10b : « plantes_otees_des_aires »)."),
     "scripts/tout_lancer.py": ("tout_lancer", "Deux étapes de plus : 07c (71, altitudes au laser) et 10b (100, vraie végétation).", "python scripts/tout_lancer.py --liste les montre."),

@@ -18,16 +18,34 @@ import roche_lidar as rl  # noqa: E402
 import sol_des_photos  # noqa: E402
 
 PART, RAIDE = 0.60, 0.64                         # part de vert à partir de laquelle une plante est là ; au-delà de 50 degrés, c'est à la roche de la porter
-T_MAX, T_MINI = 6.0, 0.20                        # m depuis le bord de l'enrobé
+T_MAX, T_MINI = 9.5, 0.20                        # m depuis le bord de l'enrobé (6 m jusqu'au 29/12 : la garrigue au-dessus des parois, basse, manquait et sortait en herbe : PK 3700 à droite)
+PART_LOIN = (4.0, 7.0, 0.50)                     # de 4 à 7 m la part exigée descend à la moitié : les photos s'y recoupent moins bien
 SANS = ("aire", "chemin", "parapet", "mur")
 
 
-def _devant(V, c, s, pb, B):
-    """Pour chaque colonne, distance au bord de la première plante du décor qui descend assez bas pour cacher le sol."""
-    pk, t, b, _ = pb.au_bord(V["c"], B); k = np.flatnonzero(((t < 0) == (c == "g")) & (V["base"] < 1.2) & (V["H"] > 0.45) & (b - V["R"] < T_MAX)); F = np.full(len(s), np.inf)
-    for i in k:
-        r = 0.95 * V["R"][i] + 0.12; a, z = np.searchsorted(s, (pk[i] - r, pk[i] + r)); F[a:z] = np.minimum(F[a:z], b[i] - 0.9 * np.sqrt(np.maximum(r * r - (s[a:z] - pk[i]) ** 2, 0.0)))
-    return F - 0.15
+def _sol(X):
+    """Altitude du sol (relevé laser de l'IGN, 50 cm) aux points X."""
+    import rasterio
+    from scipy.ndimage import map_coordinates
+    with rasterio.open(Path(__file__).resolve().parents[1] / "data" / "raw" / "mnt_lidarhd_50cm.tif") as f:
+        a, b = np.asarray(X).reshape(-1, 2).min(0) - 3, np.asarray(X).reshape(-1, 2).max(0) + 3; w = f.window(a[0], a[1], b[0], b[1]).round_offsets().round_lengths(); Z = f.read(1, window=w).astype(np.float32); T = f.window_transform(w)
+    Z[Z < -100] = np.nan; q = np.asarray(X).reshape(-1, 2); return map_coordinates(Z, [(q[:, 1] - T.f) / T.e - 0.5, (q[:, 0] - T.c) / T.a - 0.5], order=1, mode="nearest").reshape(np.shape(X)[:-1])
+
+
+def _caches(V, c, s, t, X, pb, B):
+    """Cases du sol cachées à l'appareil (1,97 m au-dessus de l'axe) par une plante du décor, ou couvertes par elle : celles qui sont derrière et plus bas que son sommet.
+    Jusqu'au 29/12 tout ce qui était derrière la première plante passait pour caché, même deux mètres plus haut, au-dessus d'une paroi."""
+    pk, tp, b, _ = pb.au_bord(V["c"], B); k = np.flatnonzero(((tp < 0) == (c == "g")) & (V["base"] < 1.2) & (V["H"] > 0.45) & (b - V["R"] < T_MAX)); pf, L = B; A = np.stack([np.interp(s, pf, L["axe"][:, j]) for j in range(3)], 1)
+    oeil = A[:, 2] + 1.97; z = _sol(X); demi = np.hypot(*(X[:, 0] - A[:, :2]).T) - t[0]; angle = (z - oeil[:, None]) / (demi[:, None] + t[None]); haut = np.full(angle.shape, -9.0, np.float32); dessous = np.zeros(angle.shape, bool); zp = _sol(V["c"][k]) if len(k) else np.zeros(0)
+    for i, zi in zip(k, zp):
+        r = 0.95 * V["R"][i] + 0.12; a, e = np.searchsorted(s, (pk[i] - r, pk[i] + r))
+        if e <= a:
+            continue
+        demi_corde = np.sqrt(np.maximum(r * r - (s[a:e] - pk[i]) ** 2, 0.0)); j0 = np.clip(((b[i] - 0.9 * demi_corde - 0.15) / (t[1] - t[0])).astype(int), 0, len(t) - 1); j1 = np.clip(((b[i] + 0.9 * demi_corde) / (t[1] - t[0])).astype(int) + 1, 0, len(t))
+        g = (zi + V["H"][i] - oeil[a:e]) / np.maximum(demi[a:e] + max(b[i], 0.1), 0.5); q = np.arange(a, e); haut[q, j0] = np.maximum(haut[q, j0], g)
+        for col, u, w in zip(q, j0, j1):
+            dessous[col, u:w] = True
+    return dessous | (angle < np.maximum.accumulate(haut, 1))
 
 
 def completer(V, lus, rng, pb, B):
@@ -43,9 +61,9 @@ def completer(V, lus, rng, pb, B):
     for c in "gd":
         E, N = BR[c][0], BR[c][1]; G = L[0][c]["vert"][:len(s)]; ok = np.isfinite(G); n = gaussian_filter(ok.astype(np.float32), 0.8); v = gaussian_filter(np.nan_to_num(G), 0.8) / np.maximum(n, 1e-3); t = (np.arange(G.shape[1]) + 0.5) * case
         e = lus[c]; pk = np.array([x[0] for x in e]); i0 = np.abs(pk[None] - s[:, None]).argmin(1) if len(s) * len(pk) < 5e7 else np.searchsorted((pk[1:] + pk[:-1]) / 2, s); sans = np.array([x[6] in SANS or (x[2] <= 0.12 and x[4] >= 0.6) for x in e])[i0]                 # pré : ses taches vertes sont de l'herbe rase, pas des buissons
-        M = (v >= PART) & (n > 0.5) & (t[None] > T_MINI) & (t[None] < T_MAX) & ~sans[:, None]; bilan["vert_vu_m2"] += float(M.sum()) * case ** 2
+        M = (v >= np.interp(t, PART_LOIN[:2], (PART, PART_LOIN[2]))[None]) & (n > 0.5) & (t[None] > T_MINI) & (t[None] < T_MAX) & ~sans[:, None]; bilan["vert_vu_m2"] += float(M.sum()) * case ** 2
         P, Q, _ = R[c]; nz = paquet_roche.normales(P, Q)[..., 2]; i, k = np.nonzero(Q & (nz < RAIDE)); u = ((P[i, k, :2] - E[i, :2]) * N[i]).sum(1); j = (u / case).astype(int); w = (j >= 0) & (j < G.shape[1]); raide = np.zeros(G.shape, bool); raide[i[w], j[w]] = True
-        F = _devant(V, c, s, pb, B); caches = t[None] > F[:, None]; bilan["deja_explique_m2"] += float((M & (caches | raide)).sum()) * case ** 2; M &= ~caches & ~raide; lab, m = label(M)
+        caches = _caches(V, c, s, t, E[:, None, :2] + N[:, None] * t[None, :, None], pb, B); bilan["deja_explique_m2"] += float((M & (caches | raide)).sum()) * case ** 2; M &= ~caches & ~raide; lab, m = label(M)
         if not m:
             continue
         aire = np.bincount(lab.ravel(), minlength=m + 1); M &= aire[lab] >= 4; large = case * distance_transform_edt(M); ii, kk = np.nonzero(M); X = E[ii, :2] + N[ii] * t[kk][:, None]; A = cKDTree(X); pris = np.zeros(len(X), bool)

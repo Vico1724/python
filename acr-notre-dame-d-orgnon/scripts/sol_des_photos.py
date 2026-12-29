@@ -31,7 +31,11 @@ FICHIER = rl.REF / "sol_des_photos.npz"
 RANGS, AVANCE, CASES, CASE = 56, 6.0, 40, 0.25      # rangs de 25 cm lus ; m de route de part et d'autre d'une photo ; cases en plan
 RAPPORT = np.array([5.6, 4.5, 3.7])                  # enrobé au soleil / à l'ombre, mesuré sur toutes les photos (R, V, B)
 CLASSES = ("vert", "sec", "brun", "clair")
-MARNE = ((1.10, 1.60), (1.60, 1.25))                 # un sol brun est de la marne ou de la terre claire, non de la litière, s'il est plus clair que l'enrobé voisin, ou peu coloré (rouge / bleu)
+LITIERE = ("feuilles_mortes", "aiguilles", "terre_brune")
+MARNE = ((1.10, 1.60), (1.60, 1.25), (0.60, 0.95))   # un sol brun est de la marne ou de la terre claire, non de la litière, s'il est plus clair que l'enrobé voisin, ou peu coloré (rouge / bleu) sans être sombre
+# herbe sèche « vue » là où il n'y en a pas : au pixel, le mélange de feuilles vertes et de feuilles mortes a la teinte de l'herbe jaunie (29/12/2026).
+# Part lue, selon la part de vert, sur les 3,7 km de bords que l'œil a notés sans herbe
+FAUSSE = ((0.0, 0.07, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.87, 1.0), (0.12, 0.24, 0.27, 0.29, 0.28, 0.25, 0.22, 0.18, 0.14, 0.09, 0.0))
 BRUT = Path("/home/user/donnees/journaux/sol_photos_brut.npz")                       # hors dépôt
 
 
@@ -48,6 +52,16 @@ def _marche(x, a, b):
     t = np.clip((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t)
 
 
+@functools.lru_cache(maxsize=2)
+def _oeil(c, pk0, forme):
+    """(herbe, litière) : ce que l'œil a noté sur les photos tous les 10 à 15 m (bords_lus.py), de 0 à 1 : herbe attendue à cet endroit, et feuilles mortes ou aiguilles.
+    Au-delà de l'accotement lu, l'herbe se fait plus rare sous un couvert dense."""
+    import bords_lus
+    T = bords_lus.Bords(); e = T.t[c]; s = pk0 + CASE * np.arange(forme[0]); t = CASE * (np.arange(forme[1]) + 0.5); herbe, lit = np.char.startswith(e["sol"], "herbe"), np.isin(e["sol"], LITIERE); h2, l2 = np.char.startswith(e["sol2"], "herbe"), np.isin(e["sol2"], LITIERE)
+    h = np.where(herbe, 1.0, np.where(lit, np.where(h2, 0.55, 0.10), np.where(h2, 0.70, 0.40))); l = np.where(lit, 1.0, 0.5 * l2); ombre = np.clip(np.maximum(e["couvert"], 0.8 * e["buis"]), 0, 1); i = lambda v: np.interp(s, T.pk, v)[:, None]  # noqa: E731
+    loin = _marche(t[None] - np.maximum(i(e["larg"]), 0.8), -0.3, 0.9); h, l = i(h), i(l); return (h * (1 - loin) + loin * (0.5 * h + 0.5 * (1 - i(ombre)))).astype(np.float32), (l * (1 - 0.35 * loin)).astype(np.float32)
+
+
 @functools.lru_cache(maxsize=1)
 def cartes():
     """{côté: (confiance, herbe, litière)} : ce que vaut la lecture (0 : caché par un feuillage), part d'herbe, et part de litière dans le reste."""
@@ -58,7 +72,7 @@ def cartes():
     for c in "gd":
         ok = np.isfinite(L[0][c]["vert"]).astype(np.float32); n = gaussian_filter(ok, (1.0, 0.7)); V, H, B = (gaussian_filter(np.nan_to_num(L[0][c][k]), (1.0, 0.7)) / np.maximum(n, 1e-3) for k in CLASSES[:3])
         # sur un sol clair (marne, cailloux), des touffes sèches éparses laissent voir la pierre : il en faut deux fois plus pour faire une herbe continue
-        ma = _marne(c, L[1], ok.shape); sol = np.maximum(1.0 - V, 0.05); lit = B * (1.0 - ma); out[c] = tuple(v.astype(np.float32) for v in (_marche(n, 0.2, 0.7) * _marche(1.0 - V, 0.15, 0.5), _marche(H / sol, 0.10 + 0.10 * ma, 0.45 + 0.45 * ma), lit / np.maximum(lit + np.maximum(1.0 - V - H - lit, 0.0), 0.02)))
+        ma = _marne(c, L[1], ok.shape); ho, lo = _oeil(c, L[1], ok.shape); H0, H = H, np.maximum(H - 1.15 * (1.0 - ho) * np.interp(V, *FAUSSE), 0.0); sol = np.maximum(1.0 - V, 0.15); lit = B * (1.0 - ma); out[c] = tuple(v.astype(np.float32) for v in (_marche(n, 0.2, 0.7) * _marche(1.0 - V, 0.15, 0.5), _marche(H / sol, 0.10 + 0.10 * ma, 0.45 + 0.45 * ma), np.maximum(lit / np.maximum(lit + np.maximum(1.0 - V - H0 - lit, 0.0), 0.02), 0.75 * lo)))
         out[c] = (out[c][0], np.maximum(out[c][1], _plancher(c, L[1], ok.shape) * (1.0 - 0.3 * ma)).astype(np.float32), out[c][2])
     return out, L[1]
 
@@ -74,8 +88,8 @@ def _plancher(c, pk0, forme):
 def _marne(c, pk0, forme):
     """Part de marne ou de terre claire dans ce qui paraît brun, d'après la teinte mesurée à côté de l'enrobé (teinte_du_bord.csv, même lumière)."""
     import teinte_du_bord as tb
-    pk, R = tb.lire()["gauche" if c == "g" else "droite"]; R = R[:, 1:]; m = np.maximum(_marche(R @ rl.LUM, *MARNE[0]), 1.0 - _marche(R[..., 0] / np.maximum(R[..., 2], 0.02), *MARNE[1][::-1])); s = pk0 + CASE * np.arange(forme[0]); t = CASE * (np.arange(forme[1]) + 0.5); b = np.array([(a + z) / 2 for a, z in tb.BANDES[1:]])
-    A = np.column_stack([np.interp(s, pk, m[:, j]) for j in range(m.shape[1])]); k = np.clip(np.searchsorted(b, t) - 1, 0, len(b) - 2); f = np.clip((t - b[k]) / (b[k + 1] - b[k]), 0, 1); return (A[:, k] * (1 - f) + A[:, k + 1] * f).astype(np.float32)
+    pk, R = tb.lire()["gauche" if c == "g" else "droite"]; R = R[:, 1:]; Y = R @ rl.LUM; m = np.maximum(_marche(Y, *MARNE[0]), (1.0 - _marche(R[..., 0] / np.maximum(R[..., 2], 0.02), *MARNE[1][::-1])) * _marche(Y, *MARNE[2])); s = pk0 + CASE * np.arange(forme[0]); t = CASE * (np.arange(forme[1]) + 0.5); b = np.array([(a + z) / 2 for a, z in tb.BANDES[1:]])
+    A = np.column_stack([np.interp(s, pk, m[:, j]) for j in range(m.shape[1])]); k = np.clip(np.searchsorted(b, t) - 1, 0, len(b) - 2); f = np.clip((t - b[k]) / (b[k + 1] - b[k]), 0, 1); return ((A[:, k] * (1 - f) + A[:, k + 1] * f) * (1.0 - 0.7 * _oeil(c, pk0, tuple(forme))[1])).astype(np.float32)
 
 
 def au_point(pk, gauche, bord):
@@ -89,6 +103,28 @@ def au_point(pk, gauche, bord):
         for j in range(3):
             out[j, m] = map_coordinates(K[0][c][j], x, order=1, mode="nearest")
     out[0] *= 1.0 - _marche(np.asarray(bord), CASES * CASE - 2.5, CASES * CASE - 0.25); return out
+
+
+@functools.lru_cache(maxsize=1)
+def _verts():
+    from scipy.ndimage import gaussian_filter
+    L = lire(); out = {}
+    if L is None:
+        return None
+    for c in "gd":
+        ok = np.isfinite(L[0][c]["vert"]).astype(np.float32); n = gaussian_filter(ok, (1.0, 0.7)); out[c] = (gaussian_filter(np.nan_to_num(L[0][c]["vert"]), (1.0, 0.7)) / np.maximum(n, 1e-3) * _marche(n, 0.2, 0.7)).astype(np.float32)
+    return out, L[1]
+
+
+def verdure_au_point(pk, gauche, bord):
+    """Part du sol couverte de feuillage vert sur les photos (0 : rien, ou pas vu) aux points donnés. En septembre ce vert est celui des arbustes : l'herbe ne pousse qu'entre eux."""
+    from scipy.ndimage import map_coordinates
+    K = _verts(); out = np.zeros(len(pk), np.float32)
+    if K is None:
+        return out
+    for c, m in (("g", np.asarray(gauche)), ("d", ~np.asarray(gauche))):
+        out[m] = map_coordinates(K[0][c], np.stack([(np.asarray(pk)[m] - K[1]) / CASE, np.asarray(bord)[m] / CASE - 0.5]), order=1, mode="nearest")
+    out *= 1.0 - _marche(np.asarray(bord), CASES * CASE - 2.5, CASES * CASE - 0.25); return out
 
 
 def peindre(p, X, Y, lig, col, dist):

@@ -66,7 +66,7 @@ MODELES_DE_TRONC |= {f"Cepee{v}": {"genre": "Cepee", "long": 3.0, "graine": 900 
 MODELES_DE_TRONC |= {f"Bouquet{g}{n}{k}": {"genre": "Bouquet", "long": l, "tiges": n, "rayon": r, "ouverture": o, "graine": 950 + 100 * i + 10 * n + k}
                      for i, (g, r, T, L_) in enumerate((("Chene", 0.125, (2, 3, 4), ((2.4, 0.24), (3.8, 0.21), (6.0, 0.16), (9.0, 0.12))), ("Pin", 0.17, (2, 3), ((4.5, 0.15), (8.0, 0.10), (13.0, 0.07))))) for n in T for k, (l, o) in enumerate(L_)}
 # grands arbres morts, sans feuillage, à leur vraie taille à l'échelle 1 (data/reference/arbres_remarquables.json)
-MODELES_DE_TRONC |= {"PinMort": {"genre": "Mort", "long": 11.0, "graine": 954}, "CheneMort": {"genre": "Mort", "long": 5.0, "graine": 957}}
+MODELES_DE_TRONC |= {"PinMort": {"genre": "Mort", "long": 11.0, "graine": 954}, "CheneMort": {"genre": "Mort", "long": 5.0, "graine": 957}, "AmandierNu": {"genre": "Nu", "long": 6.2, "graine": 961}}
 
 
 def nom_de_tronc(m):
@@ -287,6 +287,14 @@ def forme_de_tronc(m):
                 u = rng.uniform(0.25, 0.95); a = rng.uniform(0, 2 * math.pi); branche(f0 + q0 * long * u, (math.cos(a), rng.uniform(0.2, 1.0), math.sin(a)), rng.uniform(0.9, 2.2), rng.uniform(0.022, 0.036), 0.006, rng.uniform(-0.2, 0.5))
         for i in range(8 if m == "PinMort" else 4):
             h = rng.uniform(0.55, 0.97) * L; a = rng.uniform(0, 2 * math.pi); branche(np.array([np.interp(h, y, F[:, 0]), h, np.interp(h, y, F[:, 2])]), (math.cos(a), rng.uniform(0.0, 0.6), math.sin(a)), rng.uniform(1.2, 3.0), rng.uniform(0.022, 0.040), 0.007, rng.uniform(0.2, 0.9))
+    elif d["genre"] == "Nu":                                     # amandier sans feuilles : tronc court, fourche basse, ramure fine et étalée
+        y = np.linspace(-0.3, 1.5, 8); F = np.column_stack([0.05 * np.sin(y * 1.7), y, 0.04 * np.sin(y * 2.2 + 1)]); tige(F, np.interp(y, [-0.3, 0.15, 1.5], [0.22, 0.16, 0.135]), 10); f0 = F[-1] - [0, 0.10, 0]; a0 = rng.uniform(0, 2 * math.pi)
+        for i, (long, pente) in enumerate(((4.6, 1.75), (4.1, 1.15), (3.7, 1.35), (3.1, 0.85))):
+            a = a0 + 2 * math.pi * (i + rng.uniform(-0.15, 0.15)) / 4; q0 = np.array([math.cos(a), pente, math.sin(a)]); q0 /= np.linalg.norm(q0); branche(f0, q0, long, 0.088 if i < 2 else 0.066, 0.016, -0.10 * long, 9)
+            for u in np.linspace(0.26, 0.97, 7) + rng.uniform(-0.04, 0.04, 7):
+                p1 = f0 + q0 * long * u + np.array([0, 0.10 * long, 0]) * u ** 2; b = a + rng.uniform(-1.9, 1.9); q1 = np.array([math.cos(b), rng.uniform(0.35, 1.3), math.sin(b)]); q1 /= np.linalg.norm(q1); l1 = rng.uniform(0.9, 1.9) * (1.15 - 0.45 * u); branche(p1, q1, l1, 0.024 * (1.25 - 0.5 * u), 0.007, -0.08 * l1, 5)
+                for v in rng.uniform(0.30, 1.0, 5):
+                    e = b + rng.uniform(-1.5, 1.5); l2 = rng.uniform(0.35, 0.85); branche(p1 + q1 * l1 * v + np.array([0, 0.08 * l1, 0]) * v ** 2, (math.cos(e), rng.uniform(0.2, 1.5), math.sin(e)), l2, 0.0075, 0.003, -0.05 * l2, 3)
     else:
         n = {2.0: 5, 3.6: 7, 6.5: 9, 11.0: 12, 18.0: 16, 32.0: 24}[L]; y = np.append(np.linspace(0, L, n), [L + 0.18, L + 0.5]); c = np.cumsum(rng.normal(0, 0.028, (n, 2)) * math.sqrt(L / n), 0); c -= c[-1]; c -= np.linspace(1, 0, n)[:, None] * c[0]       # droit aux deux bouts
         if d["tors"]:                                            # en S pour les chênes, en arc pour les pins, l'axe revenant aux deux bouts sous le feuillage

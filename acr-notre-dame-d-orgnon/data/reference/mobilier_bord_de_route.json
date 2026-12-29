@@ -2256,6 +2256,109 @@
     ]
    }
   },
+  "projet_Buse": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonBuse",
+   "maillage_du_projet": true,
+   "description": "tuyau de béton couché, 2,45 m (scripts/objets_du_projet.py)",
+   "lacet_relatif_deg": 90,
+   "enfoncement_m": 0.3,
+   "bornes_cm": {
+    "min": [
+     -123,
+     -48,
+     0
+    ],
+    "max": [
+     123,
+     48,
+     95
+    ]
+   },
+   "collision": {
+    "forme": "box",
+    "paroi": "PM_WallConcrete",
+    "largeur_m": 0.95,
+    "longueur_m": 2.45,
+    "hauteur_m": 0.65,
+    "enfoui_m": 0.0
+   }
+  },
+  "projet_TasDeBranchesA": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonTasDeBranchesA",
+   "maillage_du_projet": true,
+   "description": "tas de branches de coupe, 2,2 m (scripts/objets_du_projet.py)",
+   "lacet_relatif_deg": 90,
+   "enfoncement_m": 0.0,
+   "bornes_cm": {
+    "min": [
+     -150,
+     -93,
+     0
+    ],
+    "max": [
+     150,
+     93,
+     61
+    ]
+   }
+  },
+  "projet_TasDeBranchesB": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonTasDeBranchesB",
+   "maillage_du_projet": true,
+   "description": "tas de brindilles (scripts/objets_du_projet.py)",
+   "lacet_relatif_deg": 90,
+   "enfoncement_m": 0.0,
+   "bornes_cm": {
+    "min": [
+     -117,
+     -104,
+     0
+    ],
+    "max": [
+     117,
+     104,
+     39
+    ]
+   }
+  },
+  "projet_BrancheMorte": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonBrancheMorte",
+   "maillage_du_projet": true,
+   "description": "grande branche tombée, 3,5 m (scripts/objets_du_projet.py)",
+   "lacet_relatif_deg": 90,
+   "enfoncement_m": 0.0,
+   "bornes_cm": {
+    "min": [
+     -174,
+     -109,
+     0
+    ],
+    "max": [
+     174,
+     109,
+     37
+    ]
+   }
+  },
+  "projet_Parpaings": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonParpaings",
+   "maillage_du_projet": true,
+   "description": "deux parpaings creux au bord du talus (scripts/objets_du_projet.py)",
+   "lacet_relatif_deg": 90,
+   "enfoncement_m": 0.0,
+   "bornes_cm": {
+    "min": [
+     -43,
+     -31,
+     0
+    ],
+    "max": [
+     43,
+     31,
+     20
+    ]
+   }
+  },
   "projet_FeuOrange": {
    "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonFeuOrange",
    "maillage_du_projet": true,
@@ -3040,6 +3143,123 @@
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "borne D 480 n° 7"
+  },
+  {
+   "type": "projet_Buse",
+   "pk_m": 5838.2,
+   "cote": "droite",
+   "decalage_m": 16.77,
+   "lacet_en_plus_deg": -8.0,
+   "nature": "permanent",
+   "source": "buse en béton couchée au fond de l'aire, avant l'arrivée ; deux photos et laser d'accord"
+  },
+  {
+   "type": "projet_Buse",
+   "pk_m": 5840.35,
+   "cote": "droite",
+   "decalage_m": 17.32,
+   "lacet_en_plus_deg": -2.9,
+   "nature": "permanent",
+   "source": "seconde buse en béton, à deux mètres de la première"
+  },
+  {
+   "type": "projet_Parpaings",
+   "pk_m": 309.2,
+   "cote": "gauche",
+   "decalage_m": 0.52,
+   "lacet_en_plus_deg": -60,
+   "nature": "permanent",
+   "source": "deux parpaings creux au bord du talus, recoupés sur deux photos"
+  },
+  {
+   "type": "projet_TasDeBranchesA",
+   "pk_m": 343.4,
+   "cote": "gauche",
+   "decalage_m": 2.2,
+   "lacet_en_plus_deg": -86,
+   "echelle": 1.35,
+   "nature": "permanent",
+   "source": "tas de branches au bas du talus (PK 340 à 350)"
+  },
+  {
+   "type": "projet_TasDeBranchesB",
+   "pk_m": 346.6,
+   "cote": "gauche",
+   "decalage_m": 2.0,
+   "lacet_en_plus_deg": -98,
+   "echelle": 1.2,
+   "nature": "permanent",
+   "source": "suite du tas de branches (PK 340 à 350)"
+  },
+  {
+   "type": "projet_TasDeBranchesB",
+   "pk_m": 389.0,
+   "cote": "gauche",
+   "decalage_m": 2.6,
+   "lacet_en_plus_deg": -90,
+   "echelle": 1.15,
+   "nature": "permanent",
+   "source": "tas de branches de 2,5 m sur 0,8"
+  },
+  {
+   "type": "projet_BrancheMorte",
+   "pk_m": 711.9,
+   "cote": "gauche",
+   "decalage_m": 1.64,
+   "lacet_en_plus_deg": -75,
+   "echelle": 0.7,
+   "nature": "permanent",
+   "source": "branche tombée au bord"
+  },
+  {
+   "type": "projet_TasDeBranchesA",
+   "pk_m": 5405.4,
+   "cote": "droite",
+   "decalage_m": 3.58,
+   "lacet_en_plus_deg": -80,
+   "echelle": 1.1,
+   "nature": "permanent",
+   "source": "grosses branches sombres"
+  },
+  {
+   "type": "projet_TasDeBranchesB",
+   "pk_m": 5442.2,
+   "cote": "gauche",
+   "decalage_m": 4.1,
+   "lacet_en_plus_deg": -90,
+   "echelle": 1.0,
+   "nature": "permanent",
+   "source": "tas de brindilles de 2,2 m dans l'herbe"
+  },
+  {
+   "type": "projet_BrancheMorte",
+   "pk_m": 5703.3,
+   "cote": "gauche",
+   "decalage_m": 1.57,
+   "lacet_en_plus_deg": -90,
+   "echelle": 1.0,
+   "nature": "permanent",
+   "source": "grande branche blanche de 3,5 m"
+  },
+  {
+   "type": "projet_BrancheMorte",
+   "pk_m": 5706.5,
+   "cote": "gauche",
+   "decalage_m": 1.82,
+   "lacet_en_plus_deg": -110,
+   "echelle": 0.75,
+   "nature": "permanent",
+   "source": "suite de la grande branche"
+  },
+  {
+   "type": "projet_TasDeBranchesB",
+   "pk_m": 6156.4,
+   "cote": "gauche",
+   "decalage_m": 1.74,
+   "lacet_en_plus_deg": -85,
+   "echelle": 0.6,
+   "nature": "permanent",
+   "source": "petit tas de bois"
   },
   {
    "type": "projet_Grillage",
@@ -4281,9 +4501,9 @@
   },
   {
    "type": "rocher_e",
-   "pk_m": 139.6,
+   "pk_m": 139.9,
    "cote": "gauche",
-   "decalage_m": 1.26,
+   "decalage_m": 1.77,
    "echelle": 0.94,
    "enfoncement_m": 0.11,
    "nature": "permanent",
@@ -5073,15 +5293,72 @@
    }
   },
   {
-   "type": "rocher_f",
-   "pk_m": 1901.7,
+   "type": "rocher_e",
+   "pk_m": 1899.9,
    "cote": "gauche",
-   "decalage_m": 5.04,
-   "echelle": 0.48,
-   "enfoncement_m": 0.07,
+   "decalage_m": 3.37,
+   "echelle": 0.71,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0578 : rochers blancs affleurant au bord de l'aire de gravier, avant le pont",
-   "collision": null
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.48,
+    "hauteur_m": 0.7,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_e",
+   "pk_m": 1900.6,
+   "cote": "gauche",
+   "decalage_m": 2.93,
+   "echelle": 0.61,
+   "enfoncement_m": 0.08,
+   "nature": "permanent",
+   "source": "roc0578 : rochers blancs affleurant au bord de l'aire de gravier, avant le pont",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.42,
+    "hauteur_m": 0.65,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_e",
+   "pk_m": 1901.3,
+   "cote": "gauche",
+   "decalage_m": 2.72,
+   "echelle": 1.09,
+   "enfoncement_m": 0.16,
+   "nature": "permanent",
+   "source": "roc0578 : rochers blancs affleurant au bord de l'aire de gravier, avant le pont",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.74,
+    "hauteur_m": 0.9,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_d",
+   "pk_m": 1902.4,
+   "cote": "gauche",
+   "decalage_m": 1.72,
+   "echelle": 0.74,
+   "enfoncement_m": 0.06,
+   "nature": "permanent",
+   "source": "roc0578 : rochers blancs affleurant au bord de l'aire de gravier, avant le pont",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.5,
+    "hauteur_m": 0.65,
+    "enfoui_m": 0.3
+   }
   },
   {
    "type": "rocher_e",
@@ -6082,12 +6359,18 @@
    "type": "rocher_d",
    "pk_m": 4703.3,
    "cote": "gauche",
-   "decalage_m": 5.89,
-   "echelle": 0.42,
-   "enfoncement_m": 0.04,
+   "decalage_m": 3.17,
+   "echelle": 1.06,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc1171 : blocs de calcaire clair en saillie en haut du talus",
-   "collision": null
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.72,
+    "hauteur_m": 0.8,
+    "enfoui_m": 0.3
+   }
   },
   {
    "type": "rocher_e",
@@ -6658,15 +6941,15 @@
    "source": "pierres basses vues sur les photos 360°"
   },
   {
-   "pk_debut_m": 1004.9,
+   "pk_debut_m": 1005.7,
    "cote": "gauche",
-   "decalage_m": 1.4,
+   "decalage_m": 1.35,
    "hauteur_m": [
-    0.25,
-    0.6
+    0.15,
+    0.3
    ],
    "nombre": 5,
-   "profondeur_m": 0.8,
+   "profondeur_m": 0.4,
    "nature": "permanent",
    "source": "pierres basses vues sur les photos 360°"
   },

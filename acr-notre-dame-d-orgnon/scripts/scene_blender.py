@@ -257,6 +257,7 @@ def matiere_sol(nom, m1, m2, carte, clarte):
 
 
 # Lumière renvoyée de feuille en feuille, que l'aperçu ne calcule pas : part de la couleur ajoutée partout, réglée sur l'ombre des photos (teintes_des_vues.py)
+AMBIANCE = (1.35, 0.12); TEINTE_OMBRE = (1.0, 0.845, 0.711)                # lumière du ciel à l'ombre : force, et distance (m) à laquelle les objets voisins la cachent ; réglées pour que la route à l'ombre soit 6,2 / 5,3 / 4 fois moins claire qu'au soleil (R, V, B), comme sur les 1 241 photos
 LUEUR = {"pin": 0.28, "Boxthorn": 0.16, "Olivetree": 0.2, "Cypress": 0.25, "Blackmaple": 0.06, "Willow": 0.22, "Fig": 0.15, "grass": 0.4}
 
 
@@ -370,6 +371,29 @@ def voiture(nom, lo, hi, coul, fourgon):
     me = bpy.data.meshes.new(nom); me.from_pydata(V, [], F); me.materials.append(matiere_simple("caisse_" + nom, coul)); me.materials.append(matiere_simple("vitres", (0.05, 0.055, 0.06))); me.polygons.foreach_set("material_index", I); me.update(); return me
 
 
+def pieces(nom, L):
+    """Objet simple fait de boîtes : [(coin bas, coin haut, couleur)], dans le repère de Blender."""
+    F = np.array([[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7], [4, 5, 6, 7], [3, 2, 1, 0]]); me = bpy.data.meshes.new(nom); V, faces, rang, C = [], [], [], []
+    for k, (a, b, c) in enumerate(L):
+        V += [(x, y, z) for z in (a[2], b[2]) for x, y in ((a[0], a[1]), (b[0], a[1]), (b[0], b[1]), (a[0], b[1]))]; faces += [tuple(int(q) for q in f + 8 * k) for f in F]; C += [c] if c not in C else []; rang += [C.index(c)] * 6
+    me.from_pydata(V, [], faces); [me.materials.append(matiere_simple(f"piece_Lisse_{c}", c)) for c in C]; me.polygons.foreach_set("material_index", rang); me.update(); return me
+
+
+def objet_du_jeu(k, lo, hi, coul):
+    """Panneau sur pieds, table, chaise ou horloge du jeu en volumes simples (None : une boîte suffit)."""
+    x0, x1, y0, y1, h = lo[0], hi[0], -hi[1], -lo[1], hi[2]; ym = (y0 + y1) / 2; gris, blanc = (0.45, 0.46, 0.47), (0.88, 0.88, 0.86)
+    pied = lambda x, y, z, e=0.015, c=gris: ((x - e, y - e, 0.0), (x + e, y + e, z), c)  # noqa: E731
+    if k.startswith("panneau_"):
+        z = 0.22 * h; return [((x0, ym - 0.012, z), (x1, ym + 0.012, h), coul), ((x0 + 0.05, ym - 0.016, h - 0.22 * (h - z)), (x1 - 0.05, ym + 0.016, h - 0.08 * (h - z)), blanc), pied(x0 + 0.06, ym, z), pied(x1 - 0.06, ym, z), ((x0 + 0.03, y0, 0.0), (x0 + 0.09, y1, 0.025), gris), ((x1 - 0.09, y0, 0.0), (x1 - 0.03, y1, 0.025), gris)]
+    if k == "table_pliante":
+        return [((x0, y0, h - 0.03), (x1, y1, h), coul)] + [pied(x, y, h - 0.03) for x in (x0 + 0.05, x1 - 0.05) for y in (y0 + 0.05, y1 - 0.05)]
+    if k == "chaise_pliante":
+        d = min(x1 - x0, y1 - y0) / 2 - 0.05; return [((-d, -d, 0.43), (d, d, 0.47), coul), ((-d, d - 0.03, 0.55), (d, d, 0.95), coul)] + [pied(x, y, 0.43 if y < 0 else 0.95, 0.012) for x in (-d, d) for y in (-d, d)]
+    if k == "horloge_de_depart":
+        return [((x0 * 0.7, ym - 0.05, h - 0.32), (x1 * 0.7, ym + 0.05, h), coul)] + [pied(x, y, h - 0.32) for x, y in ((x0 + 0.03, y0 + 0.03), (x1 - 0.03, y0 + 0.03), (0.0, y1 - 0.03))]
+    return None
+
+
 def piquet(nom, haut):
     """Piquet de rubalise du jeu : fût mince sur un pied rond (l'emprise du modèle est celle du pied, pas du fût)."""
     P, T = _tubes([(np.array([[0, 0, 0.05], [0, 0, haut]]), np.array([0.02, 0.02])), (np.array([[0, 0, 0.0], [0, 0, 0.05], [0, 0, 0.055]]), np.array([0.2, 0.19, 0.02]))], 10)
@@ -479,6 +503,8 @@ class Scene:
                 me = piquet(nom, hi[2])
             elif k.startswith("voiture"):
                 me = voiture(nom, lo, hi, COULEURS_JEU.get(k, (0.55, 0.56, 0.58)), "fourgon" in k)
+            elif objet_du_jeu(k, lo, hi, (0, 0, 0)):
+                me = pieces(nom, objet_du_jeu(k, lo, hi, COULEURS_JEU.get(k, (0.6, 0.57, 0.5))))
             else:
                 P = np.array([[x, -y, z] for z in (lo[2], hi[2]) for x, y in ((lo[0], hi[1]), (hi[0], hi[1]), (hi[0], lo[1]), (lo[0], lo[1]))]); F = np.array([[0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7], [4, 5, 6], [4, 6, 7]])
                 me = maillage(nom, P, F, None, matiere_simple("jeu_" + k, COULEURS_JEU.get(k, (0.6, 0.57, 0.5))))
@@ -519,7 +545,7 @@ class Scene:
     def ciel(self, az, el):
         w = self.sc.world or bpy.data.worlds.new("ciel"); self.sc.world = w; w.use_nodes = True; T = w.node_tree; T.nodes.clear()
         s = T.nodes.new("ShaderNodeTexSky"); s.sky_type = "MULTIPLE_SCATTERING"; s.sun_disc = True; s.sun_elevation = math.radians(el); s.sun_rotation = math.radians(az); s.altitude = 400; s.air_density = 1.0; s.aerosol_density = 1.6; s.ozone_density = 1.0
-        b, o = T.nodes.new("ShaderNodeBackground"), T.nodes.new("ShaderNodeOutputWorld"); b.inputs[1].default_value = 1.0; q = T.nodes.new("ShaderNodeMix"); q.data_type, q.blend_type = "RGBA", "MULTIPLY"; E = [i for i in q.inputs if i.enabled]; E[0].default_value = 1.0; E[2].default_value = (1.0, 0.94, 0.82, 1.0)   # ombres neutres, comme sur les photos
+        b, o = T.nodes.new("ShaderNodeBackground"), T.nodes.new("ShaderNodeOutputWorld"); b.inputs[1].default_value = 1.0; q = T.nodes.new("ShaderNodeMix"); q.data_type, q.blend_type = "RGBA", "MULTIPLY"; E = [i for i in q.inputs if i.enabled]; E[0].default_value = 1.0; E[2].default_value = (*TEINTE_OMBRE, 1.0)
         h = T.nodes.new("ShaderNodeHueSaturation"); h.inputs["Saturation"].default_value = 0.55; T.links.new(s.outputs[0], h.inputs["Color"])          # écart de couleur soleil / ombre adouci, comme par l'appareil
         T.links.new(h.outputs[0], E[1]); T.links.new(next(x for x in q.outputs if x.enabled), b.inputs[0])
         # vu directement, le ciel est bleu et un peu plus clair, comme sur les photos ; il n'éclaire pas plus pour autant
@@ -528,7 +554,7 @@ class Scene:
 
     def rendre(self, cam, sortie, ech, fils, passes=False):
         sc = self.sc; r = sc.render; r.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"; cy.samples = ech; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.use_denoising = True
-        cy.max_bounces, cy.diffuse_bounces, cy.transmission_bounces, cy.glossy_bounces, cy.transparent_max_bounces = 3, 2, 2, 1, 2; cy.use_fast_gi = True; cy.fast_gi_method = "REPLACE"; cy.ao_bounces_render = 1; sc.world.light_settings.ao_factor = 0.55; sc.world.light_settings.distance = 6.0; cy.sample_clamp_indirect = 6; r.use_persistent_data = True; r.threads_mode = "FIXED"; r.threads = fils
+        cy.max_bounces, cy.diffuse_bounces, cy.transmission_bounces, cy.glossy_bounces, cy.transparent_max_bounces = 3, 2, 2, 1, 2; cy.use_fast_gi = True; cy.fast_gi_method = "REPLACE"; cy.ao_bounces_render = 1; sc.world.light_settings.ao_factor, sc.world.light_settings.distance = AMBIANCE; cy.sample_clamp_indirect = 6; r.use_persistent_data = True; r.threads_mode = "FIXED"; r.threads = fils
         r.resolution_x, r.resolution_y, r.resolution_percentage = cam["largeur"], cam["hauteur"], 100; r.film_transparent = False
         r.image_settings.file_format = "HDR"; r.image_settings.color_mode = "RGB"
         o = sc.camera

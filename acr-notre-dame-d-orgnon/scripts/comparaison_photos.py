@@ -14,6 +14,7 @@ mesuré sur l'ombre du véhicule ; l'heure écrite dans les photos est en retard
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import subprocess
 import sys
@@ -48,12 +49,18 @@ def _pano(i):
     c = v.camera(i, "avant", 90.0, *PANO["taille"], elevation=0.0); c.update({"regard": "tour", "az": PANO["az"], "el": PANO["el"]}); return c
 
 
+def azimuts(c):
+    """Direction de chaque pixel du panorama, dans la photo d'origine : azimut et élévation (degrés)."""
+    import chaussee_photos as cp
+    _, q, _, _ = cp.poses(); w, h = c["largeur"], c["hauteur"]; az = np.radians(c["cap_deg"] + c["az"][0] + (np.arange(w) + 0.5) / w * (c["az"][1] - c["az"][0])); el = np.radians(c["el"][1] - (np.arange(h) + 0.5) / h * (c["el"][1] - c["el"][0]))
+    d = np.stack([np.sin(az)[None] * np.cos(el)[:, None], np.cos(az)[None] * np.cos(el)[:, None], np.repeat(np.sin(el)[:, None], w, 1)], -1).reshape(-1, 3) @ cp.ori.matrices(q[c["rang"]][None])[0].T
+    return np.degrees(np.arctan2(d[:, 0], d[:, 1])).reshape(h, w), np.degrees(np.arcsin(np.clip(d[:, 2], -1, 1))).reshape(h, w)
+
+
 def photo_pano(c):
     import chaussee_photos as cp
     ids, q, _, _ = cp.poses(); i = c["rang"]; im = v._pano(ids[i], 4); hh, ww = im.shape[:2]; w, h = c["largeur"], c["hauteur"]
-    az = np.radians(c["cap_deg"] + c["az"][0] + (np.arange(w) + 0.5) / w * (c["az"][1] - c["az"][0])); el = np.radians(c["el"][1] - (np.arange(h) + 0.5) / h * (c["el"][1] - c["el"][0]))
-    d = np.stack([np.sin(az)[None] * np.cos(el)[:, None], np.cos(az)[None] * np.cos(el)[:, None], np.repeat(np.sin(el)[:, None], w, 1)], -1).reshape(-1, 3) @ cp.ori.matrices(q[i][None])[0].T
-    x = ((np.arctan2(d[:, 0], d[:, 1]) / (2 * np.pi) + 0.5) * ww - 0.5).reshape(h, w).astype(np.float32); y = ((0.5 - np.arcsin(np.clip(d[:, 2], -1, 1)) / np.pi) * hh - 0.5).reshape(h, w).astype(np.float32)
+    az, el = azimuts(c); x, y = ((az / 360 + 0.5) * ww - 0.5).astype(np.float32), ((0.5 - el / 180) * hh - 0.5).astype(np.float32)
     return cv2.remap(im, x, y, cv2.INTER_AREA, borderMode=cv2.BORDER_WRAP)
 
 
@@ -123,21 +130,31 @@ def developper(hdr, photo):
     return (np.clip(s, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
-def developper_pano(hdr, photo):
-    """Même réglage que l'appareil : une seule exposition pour toute la photo, prise pour moitié sur la route devant, pour moitié sur l'ensemble."""
-    lin = lambda x: np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4); h, w = photo.shape[:2]; L = np.array([0.0722, 0.7152, 0.2126]); hdr = np.nan_to_num(np.maximum(hdr, 0)); P = lin(photo / 255.0)     # noqa: E731
-    a, e = (lambda v: int((v - PANO["az"][0]) / (PANO["az"][1] - PANO["az"][0]) * w)), (lambda v: int((PANO["el"][1] - v) / (PANO["el"][1] - PANO["el"][0]) * h)); z = (slice(e(-8), e(-22)), slice(a(-9), a(9)))
-    p, q = P[z].reshape(-1, 3), hdr[z].reshape(-1, 3); route = np.log(np.exp(np.log(p @ L + 0.01).mean()) / np.exp(np.log(q @ L + 1e-3).mean())); g = np.median(p, 0) / np.maximum(np.median(q, 0), 1e-6); g = np.clip(g / g[1], 0.6, 1.6) ** 0.5; hdr = hdr * g
-    zone = slice(int(0.30 * h), int(0.85 * h)); tout = np.log(np.exp(np.log(P[zone] @ L + 0.01).mean()) / np.exp(np.log(hdr[zone] @ L + 1e-3).mean())); k = float(np.exp(tout + 0.6 * np.clip(route - tout, -0.9, 0.9)))
-    y = courbe(hdr * k * 1.12); s = np.where(y <= 0.0031308, 12.92 * y, 1.055 * y ** (1 / 2.4) - 0.055)
-    return (np.clip(s, 0, 1) * 255 + 0.5).astype(np.uint8)
+ROUTE_AU_SOLEIL = np.array([7.0, 5.45, 4.05])          # clarté de l'enrobé éclairé dans nos rendus (R, V, B) : le même soleil dans toutes les vues
+
+
+def appareil(hdr, c):
+    """Rendu -> l'image qu'aurait prise l'appareil du relevé, à cet endroit : pose de chacun de ses cinq objectifs, balance des blancs et courbe de contraste de cette photo
+    (lumiere_photos.py). Sans cela, une paroi vue par un objectif très ouvert semblait deux fois plus claire sur la photo que sur le rendu, à couleur pourtant égale."""
+    import chaussee_photos as cp
+    import lumiere_photos as lp
+    G, S0, _ = _lumieres()[cp.poses()[0][c["rang"]]]; v = np.log(np.maximum(np.nan_to_num(hdr[..., ::-1]), 1e-5) / ROUTE_AU_SOLEIL) + S0 + lp.gain(G, azimuts(c)[0]); H, X = lp._H, lp._X; K = 0.375 * H + 0.625 * X; y = np.interp(v @ lp.LUM, H, X)
+    for _ in range(16):                                            # la courbe agit sur chaque couleur et sur la clarté d'ensemble : on cherche la clarté qui accorde les deux
+        x = np.interp(v - 0.625 * (np.interp(y, X, H) - y)[..., None], K, X); y = 0.5 * (y + np.log(np.exp(x) @ lp.LUM))
+    y = np.exp(x[..., ::-1]); return (np.clip(np.where(y <= 0.0031308, 12.92 * y, 1.055 * y ** (1 / 2.4) - 0.055), 0, 1) * 255 + 0.5).astype(np.uint8)
+
+
+@functools.lru_cache(maxsize=1)
+def _lumieres():
+    import lumiere_photos as lp
+    return lp.lire_table()
 
 
 def planche(c, D):
     f = D / "rendus" / f"{c['nom']}.hdr"
     if not f.exists():
         return None
-    pano = c["regard"] == "tour"; ph = photo_pano(c) if pano else v.image(c, c["rang"]); hdr = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)[..., :3].astype(np.float64); rd = developper_pano(hdr, ph) if pano else developper(hdr * balance(hdr, ph, c), ph); t = f"PK {c['pk_final']:.0f} {c['regard']}"
+    pano = c["regard"] == "tour"; ph = photo_pano(c) if pano else v.image(c, c["rang"]); hdr = cv2.imread(str(f), cv2.IMREAD_UNCHANGED)[..., :3].astype(np.float64); rd = appareil(hdr, c) if pano else developper(hdr * balance(hdr, ph, c), ph); t = f"PK {c['pk_final']:.0f} {c['regard']}"
     if pano:
         for im in (ph, rd):                                                 # repères : gauche, avant, droite
             for a, s in ((-90, "GAUCHE"), (0, "AVANT"), (90, "DROITE")):

@@ -48,7 +48,24 @@
   {"modele": "Borne4", "objet": "bor0705", "pk_m": 2507.6, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 4", "id_type": "borne"},
   {"modele": "Borne5", "objet": "bor0860", "pk_m": 3520.4, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 5", "id_type": "borne"},
   {"modele": "Borne6", "objet": "bor1085", "pk_m": 4527.2, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 6", "id_type": "borne"},
-  {"modele": "Borne7", "objet": "bor1354", "pk_m": 5490.6, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 7", "id_type": "borne"}
+  {"modele": "Borne7", "objet": "bor1354", "pk_m": 5490.6, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 7", "id_type": "borne"},
+  {"modele": "Buse", "pk_m": 5838.2, "cote": "d", "decalage_m": 16.77, "lacet_en_plus_deg": -8.0, "source": "buse en béton couchée au fond de l'aire, avant l'arrivée ; deux photos et laser d'accord"},
+  {"modele": "Buse", "pk_m": 5840.35, "cote": "d", "decalage_m": 17.32, "lacet_en_plus_deg": -2.9, "source": "seconde buse en béton, à deux mètres de la première"},
+  {"modele": "Parpaings", "pk_m": 309.2, "cote": "g", "decalage_m": 0.52, "lacet_en_plus_deg": -60, "source": "deux parpaings creux au bord du talus, recoupés sur deux photos"},
+  {"modele": "TasDeBranchesA", "pk_m": 343.4, "cote": "g", "decalage_m": 2.2, "lacet_en_plus_deg": -86, "echelle": 1.35, "source": "tas de branches au bas du talus (PK 340 à 350)"},
+  {"modele": "TasDeBranchesB", "pk_m": 346.6, "cote": "g", "decalage_m": 2.0, "lacet_en_plus_deg": -98, "echelle": 1.2, "source": "suite du tas de branches (PK 340 à 350)"},
+  {"modele": "TasDeBranchesB", "pk_m": 389.0, "cote": "g", "decalage_m": 2.6, "lacet_en_plus_deg": -90, "echelle": 1.15, "source": "tas de branches de 2,5 m sur 0,8"},
+  {"modele": "BrancheMorte", "pk_m": 711.9, "cote": "g", "decalage_m": 1.64, "lacet_en_plus_deg": -75, "echelle": 0.7, "source": "branche tombée au bord"},
+  {"modele": "TasDeBranchesA", "pk_m": 5405.4, "cote": "d", "decalage_m": 3.58, "lacet_en_plus_deg": -80, "echelle": 1.1, "source": "grosses branches sombres"},
+  {"modele": "TasDeBranchesB", "pk_m": 5442.2, "cote": "g", "decalage_m": 4.1, "lacet_en_plus_deg": -90, "echelle": 1.0, "source": "tas de brindilles de 2,2 m dans l'herbe"},
+  {"modele": "BrancheMorte", "pk_m": 5703.3, "cote": "g", "decalage_m": 1.57, "lacet_en_plus_deg": -90, "echelle": 1.0, "source": "grande branche blanche de 3,5 m"},
+  {"modele": "BrancheMorte", "pk_m": 5706.5, "cote": "g", "decalage_m": 1.82, "lacet_en_plus_deg": -110, "echelle": 0.75, "source": "suite de la grande branche"},
+  {"modele": "TasDeBranchesB", "pk_m": 6156.4, "cote": "g", "decalage_m": 1.74, "lacet_en_plus_deg": -85, "echelle": 0.6, "source": "petit tas de bois"}
+ ],
+ "rochers_corriges": [
+  {"id": "roc0578", "places": [[1899.9, 3.16, 0.7, 0.4], [1900.6, 2.75, 0.6, 0.35], [1901.3, 2.39, 1.1, 0.6], [1902.4, 1.51, 0.7, 0.35]], "source": "affleurement blanc de quatre ou cinq blocs sur 2,5 m, recoupé sur trois photos"},
+  {"id": "roc1171", "places": [[4703.3, 2.87, 1.0, 0.5]], "source": "à 5,6 m de l'appareil d'après trois photos, et non 8,5"},
+  {"id": "roc2001", "places": [[139.9, 1.5, 0.9, 0.55]], "source": "derrière le bout du parapet"}
  ],
  "ligne_aerienne": [
   {"objet": "pot0003", "pk_m": -118.9, "cote": "g", "modele": "PoteauBois"},
@@ -132,7 +149,7 @@
   {"pk_debut_m": 264.8, "cote": "d", "decalage_m": 1.4, "hauteur_m": [0.5, 1.2], "nombre": 5, "profondeur_m": 1.6},
   {"pk_debut_m": 297.6, "cote": "d", "decalage_m": 8.5, "hauteur_m": [0.5, 0.8], "nombre": 4, "profondeur_m": 1.0},
   {"pk_debut_m": 828.2, "cote": "d", "decalage_m": 0.39, "hauteur_m": [0.2, 0.5], "nombre": 6, "profondeur_m": 1.4},
-  {"pk_debut_m": 1004.9, "cote": "g", "decalage_m": 1.4, "hauteur_m": [0.25, 0.6], "nombre": 5, "profondeur_m": 0.8},
+  {"pk_debut_m": 1005.7, "cote": "g", "decalage_m": 1.35, "hauteur_m": [0.15, 0.3], "nombre": 5, "profondeur_m": 0.4},
   {"pk_debut_m": 2150.9, "cote": "g", "decalage_m": 0.8, "hauteur_m": [0.2, 0.6], "nombre": 6, "profondeur_m": 1.2},
   {"pk_debut_m": 3375.5, "cote": "g", "decalage_m": 2.1, "hauteur_m": [0.5, 1.2], "nombre": 6, "profondeur_m": 1.5},
   {"pk_debut_m": 3380.7, "cote": "g", "decalage_m": 2.5, "hauteur_m": [0.3, 0.7], "nombre": 4, "profondeur_m": 0.9},

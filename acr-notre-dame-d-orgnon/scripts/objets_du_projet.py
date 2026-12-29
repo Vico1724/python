@@ -432,6 +432,53 @@ def _jambe(h=6.2, portee=1.25):
     q = Piece(); q.tube((portee, -0.4, 0.0), (0.06, h, 0.0), 0.11, 0.08, "m_bois", 10); return q
 
 
+def _buse(L=2.45, R=0.475, ep=0.09, y=0.175, n=20):
+    """Tuyau de béton couché suivant X, enterré d'un tiers, ouvert aux deux bouts."""
+    q = Piece(); q.tube((-L / 2, y, 0), (L / 2, y, 0), R, R, "m_beton", n, 0.8, False); a = np.linspace(0, 2 * np.pi, n + 1); C = np.column_stack([np.zeros(n + 1), np.sin(a), np.cos(a)]); m = np.array([0, y, 0]); X = np.array([L / 2, 0, 0]); c = ((0.4, 0.4), (0.6, 0.4), (0.6, 0.6), (0.4, 0.6))
+    for i in range(n):
+        A, B = m + (R - ep) * C[i], m + (R - ep) * C[i + 1]; U, V = m + R * C[i], m + R * C[i + 1]; dedans = [A - X, A + X, B + X, B - X]; dedans = dedans if np.dot(np.cross(dedans[1] - dedans[0], dedans[2] - dedans[0]), C[i]) < 0 else dedans[::-1]; q.quad(dedans, "m_beton", ((0, 1), (0.8, 1), (0.8, 0.9), (0, 0.9)))
+        for s in (1.0, -1.0):
+            Q = [A + s * X, U + s * X, V + s * X, B + s * X]; q.quad(Q if np.cross(Q[1] - Q[0], Q[2] - Q[0])[0] * s > 0 else Q[::-1], "m_beton", c)
+    return q
+
+
+def _brindille(q, g, A, az, el, L, r, mat, rameaux):
+    """Une branche en trois segments un peu tordus, et ses rameaux."""
+    P = np.asarray(A, float); d = np.array([math.cos(el) * math.cos(az), math.sin(el), math.cos(el) * math.sin(az)]); n = 3
+    for k in range(n):
+        d = d + g.normal(0, 0.13, 3) * (1, 0.3, 1); d /= np.linalg.norm(d); B = P + d * L / n; B[1] = max(B[1], 0.01); r0, r1 = r * (1 - 0.27 * k), r * (1 - 0.27 * (k + 1)); q.tube(P, B, r0, r1, mat, 5 if r > 0.02 else 4, L / n / 2, k == 0)
+        for _ in range(rameaux if k else 0):
+            u = g.uniform(0.1, 0.9); e = d + g.normal(0, 0.65, 3) * (1, 0.35, 1); e /= np.linalg.norm(e); M = P + (B - P) * u; F = M + e * L * g.uniform(0.12, 0.30); F[1] = max(F[1], 0.01); q.tube(M, F, r1 * 0.6, r1 * 0.25, mat, 3, 0.3, False)
+        P = B
+
+
+def _tas_de_branches(graine, nb=46, L=2.2, l=0.9, h=0.45):
+    """Branches de coupe entassées, à peu près dans le sens de X, sèches et grises."""
+    q, g = Piece(), np.random.default_rng(graine)
+    for _ in range(nb):
+        long = g.uniform(0.5, 1.5) * L / 2.2; x, z = g.uniform(-0.5, 0.35) * L, g.normal(0, 0.24) * l; y = h * max(0.0, 1 - (2 * z / l) ** 2) * g.uniform(0.0, 0.8) + 0.02; az = g.normal(0, 0.45) + (math.pi if g.random() < 0.35 else 0); _brindille(q, g, (x if abs(az) < 1.6 else x + 0.4 * L, y, z), az, g.normal(0.0, 0.06), long, g.uniform(0.005, 0.016), "m_bois" if g.random() < 0.75 else "m_bois_brun", 1)
+    return q
+
+
+def _branche_morte():
+    """Grande branche tombée, blanchie, de 3,5 m, à trois fourches."""
+    q, g = Piece(), np.random.default_rng(12); _brindille(q, g, (-1.75, 0.05, 0.0), 0.0, 0.02, 3.5, 0.050, "m_bois", 3)
+    for x, z, az, L in ((-0.75, 0.02, 0.60, 1.7), (-0.10, -0.03, -0.55, 1.5), (0.55, 0.05, 0.35, 1.2)):
+        _brindille(q, g, (x, 0.07, z), az, 0.13, L, 0.028, "m_bois", 2)
+    return q
+
+
+def _parpaings():
+    """Deux parpaings creux de 50 x 20 x 20 cm, posés l'un contre l'autre."""
+    q = Piece()
+    for x, y, z, a in ((-0.16, 0.0, 0.0, 0.10), (0.24, 0.0, 0.23, 1.15)):
+        p = Piece()
+        for lo, hi in (((-0.25, 0.0, -0.10), (0.25, 0.20, -0.07)), ((-0.25, 0.0, 0.07), (0.25, 0.20, 0.10)), ((-0.25, 0.0, -0.07), (-0.22, 0.20, 0.07)), ((-0.015, 0.0, -0.07), (0.015, 0.20, 0.07)), ((0.22, 0.0, -0.07), (0.25, 0.20, 0.07))):
+            p.boite(lo, hi, "m_beton")
+        c, s = math.cos(a), math.sin(a); M = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]); q.p += [M @ np.asarray(v) + (x, y, z) for v in p.p]; q.n += [M @ np.asarray(v) for v in p.n]; q.uv += p.uv
+    return q
+
+
 # nom : (constructeur, description, collision ou None)
 _rond = lambda d, h, paroi="PM_WallMetalPole": {"forme": "cylinder", "paroi": paroi, "diametre_m": d, "hauteur_m": h, "enfoui_m": 0.3}  # noqa: E731
 _pave = lambda L, l, h, paroi: {"forme": "box", "paroi": paroi, "largeur_m": l, "longueur_m": L, "hauteur_m": h, "enfoui_m": 0.0}  # noqa: E731
@@ -457,6 +504,8 @@ MODELES = {
     "Citerne": (_citerne, "cuve incendie verte couchée, taguée", _pave(6.2, 2.3, 2.4, "PM_WallMetalBigObject")), "PanneauDES": (lambda: _panneau_au_sol("des", 0.72, 0.72, 0.10), "panneau de départ « D.E.S. PK00,000 »", None), "PanneauCellule": (lambda: _panneau_au_sol("cellule", 0.72, 0.72, 0.10), "panneau « ATTENTION CELLULE PASSAGE INTERDIT »", None),
     "Cellule": (_cellule, "cellule de chronométrage sur petit trépied", None), "ChevaletDroite": (lambda: _chevalet("chevron_d"), "chevalet de chicane, chevrons vers la droite", _pave(0.3, 0.7, 0.75, "PM_WallPlasticBarrier")), "ChevaletGauche": (lambda: _chevalet("chevron_g"), "chevalet de chicane, chevrons vers la gauche", _pave(0.3, 0.7, 0.75, "PM_WallPlasticBarrier")),
     "Grillage": (_grillage, "travée de grillage de 2,5 m sur piquets rouillés", None), "GrillageBas": (lambda: _grillage(0.70, 2.5, True), "clôture basse à fanions rouges", None),
+    "Buse": (_buse, "tuyau de béton couché, 2,45 m", _pave(2.45, 0.95, 0.65, "PM_WallConcrete")), "TasDeBranchesA": (lambda: _tas_de_branches(5), "tas de branches de coupe, 2,2 m", None), "TasDeBranchesB": (lambda: _tas_de_branches(9, 38, 2.0, 1.1, 0.35), "tas de brindilles", None),
+    "BrancheMorte": (_branche_morte, "grande branche tombée, 3,5 m", None), "Parpaings": (_parpaings, "deux parpaings creux au bord du talus", None),
     "FeuOrange": (_feu, "feu orange sur piquet rouge à pied blanc", None), "Balise": (_balise, "balise blanche à bandes rouges", None),
 }
 CABLE = {"PoteauAjoure": {"hauteur_m": 8.72, "ecarts_m": [-0.45, 0.0, 0.45]}, "PoteauBois": {"hauteur_m": 6.82, "ecarts_m": [-0.10, 0.0, 0.10]}, "PoteauGris": {"hauteur_m": 6.82, "ecarts_m": [-0.10, 0.0, 0.10]}}

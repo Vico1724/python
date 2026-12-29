@@ -106,6 +106,46 @@ def _tremble():
     b = gaussian_filter(np.random.default_rng(3).standard_normal((512, 512, 2)), (5, 5, 0), mode="wrap"); return (b / b.std() * 0.55).astype(np.float32)
 
 
+# --- ce qui se trouve devant la paroi --------------------------------------------------------------------------
+def ecrire_ecrans():
+    """Bornes, panneaux, poteaux et troncs qui cachent la paroi à l'appareil (x, y, bas, haut, demi-largeur) : sans cela leur image s'imprimait sur la roche,
+    parfois deux fois (borne blanche du PK 4527 à gauche). Gardé dans BRUT pour les processus de lecture."""
+    import json
+    import chaussee_photos as cp
+    import mobilier
+    import troncs_photos
+    types = json.loads((rl.REF / "mobilier_bord_de_route.json").read_text(encoding="utf-8"))["types"]; E = []
+    for o in mobilier.objets()[0]:
+        b = types.get(o["type"], {}).get("bornes_cm")
+        if o["type"].startswith("projet_") and str(o.get("source", "")).startswith("relevé") and b:
+            demi = max(-b["min"][0], b["max"][0], -b["min"][1], b["max"][1]) / 100 * o.get("echelle", 1.0)
+            if demi <= 0.8:
+                E.append((o["x"], o["y"], o["z_sol"] - 0.3, o["z_sol"] + b["max"][2] / 100 * o.get("echelle", 1.0) + 0.1, demi + 0.08))
+    n = len(E); T = troncs_photos.troncs(); z = cp._mnt()(T[:, 0], T[:, 1]); E += [(t[0], t[1], h - 0.3, h + 5.0, 0.5 * t[2] + 0.06) for t, h in zip(T, z) if np.isfinite(h)]
+    BRUT.mkdir(parents=True, exist_ok=True); np.save(BRUT.parent / "ecrans.npy", np.array(E)); print(f"écrans : {n} objets, {len(E) - n} troncs", flush=True)
+
+
+@functools.lru_cache(maxsize=1)
+def _ecrans():
+    return np.load(BRUT.parent / "ecrans.npy")
+
+
+def cache(i, az, el, D):
+    """Vrai pour les directions (azimut, élévation, distance) de la photo i où un objet ou un tronc passe devant la paroi."""
+    import chaussee_photos as cp
+    _, q, C, _ = cp.poses(); E = _ecrans(); d = np.hypot(E[:, 0] - C[i][0], E[:, 1] - C[i][1]); k = np.flatnonzero((d > 0.6) & (d < 25)); out = np.zeros(len(az), bool)
+    if not len(k):
+        return out
+    a0, e0, _ = cp.projeter(E[k][:, [0, 1, 2]], q[i], C[i]); a1, e1, _ = cp.projeter(E[k][:, [0, 1, 3]], q[i], C[i]); o = np.argsort(az); A, L, P = az[o], el[o], D[o]
+    for m, a, b, u, v in zip(k, a0, a1, e0, e1):
+        h = np.degrees(np.arctan(E[m, 4] / d[m])); c = a + ((b - a + 180) % 360 - 180) / 2; h += abs((b - a + 180) % 360 - 180) / 2
+        for tour in (-360.0, 0.0, 360.0):
+            x, y = np.searchsorted(A, (c - h + tour, c + h + tour))
+            if y > x:
+                w = slice(x, y); out[o[w]] |= (L[w] > min(u, v)) & (L[w] < max(u, v)) & (P[w] > d[m] + 0.3)
+    return out
+
+
 # --- choix des photos, tous les 12,5 cm -----------------------------------------------------------------------
 def choisir(P, M):
     """Par côté : {photo: (colonne 0, rang 0, poids)} (mailles de 12,5 cm), et éclairage de l'enrobé de chaque photo."""
@@ -130,7 +170,7 @@ def choisir(P, M):
         g = G[c]; forme = g["forme"]; n = len(g["k"]); dd, ci = (rl.fin2(A[..., None])[..., 0].ravel()[g["k"]] for A in orientation(P[c])); vert = vegetal(lin[c]); lig, col = np.divmod(g["k"], forme[1]); Z = lp.vraie(lin[c]); f = lp.fiable(lin[c]); Ol = np.zeros(lin[c].shape, np.float32)
         for i, j in J.items():                      # clarté commune : courbe de l'appareil et gain de la photo dans cette direction
             if c in j:
-                e, m = j[c]; Z[e, m] -= lp.gain(LU[i][0], cp.projeter(g["X"][e], q[i], C[i])[0]); Ol[e, m] = LU[i][2]
+                e, m = j[c]; az, el, D = cp.projeter(g["X"][e], q[i], C[i]); Z[e, m] -= lp.gain(LU[i][0], az); Ol[e, m] = LU[i][2]; vert[e, m] = np.maximum(vert[e, m], cache(i, az, el, D))
         Ol = np.median(Ol, 1)
 
         def par_photo(val, sig):
@@ -179,7 +219,7 @@ def _morceau(a):
                 s = slice(z, z + 30000); u = niv[s] == k
                 if u.any():
                     H, Lg = pyr[k].shape[:2]; lin[s][u] = LINEAIRE[cv2.remap(pyr[k], ((az[s][u] / 360 + 0.5) * Lg - 0.5).astype(np.float32)[None], ((0.5 - el[s][u] / 180) * H - 0.5).astype(np.float32)[None], cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)[0]]
-        la = lp.vraie(lin) - lp.gain(Gi, az) - log_lumiere(so[ok], S0, O, dd[ok], ci[ok]) + np.log(rl.ENROBE); fi = lp.fiable(lin); v = np.zeros((h, w), np.float32); v[ok] = vegetal(lin); p = (we * (1 - pr.lisse(fl(v, 2.0 * U), 0.15, 0.5)))[ok] * (0.02 + 0.98 * fi); l = la @ LUM; num[ok] += (l * p).astype(np.float32); den[ok] += p.astype(np.float32)
+        la = lp.vraie(lin) - lp.gain(Gi, az) - log_lumiere(so[ok], S0, O, dd[ok], ci[ok]) + np.log(rl.ENROBE); fi = lp.fiable(lin); v = np.zeros((h, w), np.float32); v[ok] = np.maximum(vegetal(lin), cache(i, az, el, D)); p = (we * (1 - pr.lisse(fl(v, 2.0 * U), 0.15, 0.5)))[ok] * (0.02 + 0.98 * fi); l = la @ LUM; num[ok] += (l * p).astype(np.float32); den[ok] += p.astype(np.float32)
         p = p * fi * fi; nt[ok] += ((la - l[:, None]) * p[:, None]).astype(np.float32); dt[ok] += p.astype(np.float32)          # un pixel brûlé perd d'abord son rouge : sa teinte ne compte pas
     C = np.zeros_like(nt); k = np.full((h, w, 1), 1e-9, np.float32)
     for sig, po in ((60, 0.001), (16, 0.02), (4, 0.2)):          # à défaut, teinte des pixels sains à 1,5 m, puis 40 cm, puis 10 cm
@@ -199,7 +239,7 @@ def paroi():
 
 def main():
     t0 = time.time(); s, P, M, L = paroi(); place, pages = pr.ranger(L); print(f"relief : {time.time() - t0:.0f} s, {len(L)} morceaux, {pages} planches", flush=True)
-    W, E, rap, V = choisir(P, M); print(f"photos choisies : {len(E)}, soleil / ombre {rap.round(1)}, {time.time() - t0:.0f} s", flush=True); J = []; BRUT.mkdir(parents=True, exist_ok=True)
+    ecrire_ecrans(); W, E, rap, V = choisir(P, M); print(f"photos choisies : {len(E)}, soleil / ombre {rap.round(1)}, {time.time() - t0:.0f} s", flush=True); J = []; BRUT.mkdir(parents=True, exist_ok=True)
     for f in BRUT.glob("*.npy"):
         f.unlink()
     for n, m in enumerate(L):

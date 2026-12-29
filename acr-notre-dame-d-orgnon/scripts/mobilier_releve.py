@@ -65,7 +65,7 @@ def permanents(objets, P):
         dec = p["decalage_m"]
         if "objet" in p:                                           # borne : place relevée dans le tableau des objets, par son nom
             o = vus[p["objet"]]; p = {**p, "pk_m": float(o["pk_m"])}; dec = max(0.15, float(o["bord_m"]))
-        out.append({"type": f"projet_{p['modele']}", "pk_m": p["pk_m"], "cote": COTE[p["cote"]], "decalage_m": dec, "lacet_en_plus_deg": p["lacet_en_plus_deg"], "nature": "permanent", "source": p["source"]})
+        out.append({"type": f"projet_{p['modele']}", "pk_m": p["pk_m"], "cote": COTE[p["cote"]], "decalage_m": dec, "lacet_en_plus_deg": p["lacet_en_plus_deg"], **({"echelle": p["echelle"]} if "echelle" in p else {}), "nature": "permanent", "source": p["source"]})
     return out
 
 
@@ -107,19 +107,23 @@ def _largeur(desc, h):
     m = re.search(r"(\d+)\s*cm", desc); return float(np.clip(f(m[1]) / 100, 0.3, 4.0)) if m else float(np.clip(1.6 * h, 0.4, 2.6))
 
 
-def rochers(objets):
-    """Rochers relevés un par un : bloc du projet de même proportion, enfoncé dans le sol, sauf s'il est déjà dans une paroi laser."""
+def rochers(objets, corriges=()):
+    """Rochers relevés un par un : bloc du projet de même proportion, enfoncé dans le sol, sauf s'il est déjà dans une paroi laser.
+    corriges : places relues sur plusieurs photos ([PK final, distance au bord, largeur, hauteur], …), qui remplacent celle du tableau."""
     import roche_lidar
     from scipy.spatial import cKDTree
-    D, _ = roche_lidar.charger(); arbre = cKDTree(np.vstack([P[M][:, :2] for P, M, _ in D.values()])); out, dans = [], 0
+    D, _ = roche_lidar.charger(); arbre = cKDTree(np.vstack([P[M][:, :2] for P, M, _ in D.values()])); out, dans = [], 0; places = {c["id"]: c["places"] for c in corriges}
     for o in (x for x in objets if x["type"] == "rocher"):
-        if arbre.query([float(o["x_l93"]), float(o["y_l93"])])[0] < DANS_PAROI_M:
+        relu = places.get(o["id"])
+        if relu is None and arbre.query([float(o["x_l93"]), float(o["y_l93"])])[0] < DANS_PAROI_M:
             dans += 1; continue
-        h = float(np.clip(float(o["hauteur_m"] or 0.4), 0.2, 2.6)); L = max(_largeur(o["desc"], h), 0.8 * h); pk0, pk1 = float(o["pk_m"]), float(o["pk_fin_m"] or o["pk_m"]); n = max(1, int(round(abs(pk1 - pk0) / (1.15 * L))))
+        h = float(np.clip(float(o["hauteur_m"] or 0.4), 0.2, 2.6)); L = max(_largeur(o["desc"], h), 0.8 * h); pk0, pk1 = float(o["pk_m"]), float(o["pk_fin_m"] or o["pk_m"]); n = len(relu) if relu else max(1, int(round(abs(pk1 - pk0) / (1.15 * L))))
         for k in range(n):
-            pk = pk0 + (pk1 - pk0) * ((k + 0.5) / n if n > 1 else 0.0); a = [mobilier.alea(pk, q) for q in range(11, 15)]; hk = h * (0.65 + 0.45 * a[0]) if n > 1 else h; lk = L * (0.75 + 0.5 * a[1]) if n > 1 else L
+            pk = pk0 + (pk1 - pk0) * ((k + 0.5) / n if n > 1 else 0.0); a = [mobilier.alea(pk, q) for q in range(11, 15)]; hk = h * (0.65 + 0.45 * a[0]) if n > 1 else h; lk = L * (0.75 + 0.5 * a[1]) if n > 1 else L; bord = float(o["bord_m"])
+            if relu:
+                pk, bord, lk, hk = relu[k]
             typ = sorted(BLOCS, key=lambda t: abs(np.log(1.25 * hk / lk / BLOCS[t])))[int(a[2] * 2) % 2]; ech = float(np.clip(np.sqrt(lk * 1.25 * hk / BLOCS[typ]), 0.35, 3.4)); enf = float(np.clip(ech * BLOCS[typ] - hk, 0.12 * ech * BLOCS[typ], 0.5 * ech * BLOCS[typ])); vis = ech * BLOCS[typ] - enf
-            bord = float(o["bord_m"]) + 0.30 * lk; dec = max(bord, 0.5 * ech + 0.10); e = {"type": typ, "pk_m": round(pk, 1), "cote": COTE[o["cote"]], "decalage_m": round(dec, 2), "echelle": round(ech, 2), "enfoncement_m": round(enf, 2), "nature": "permanent", "source": f"{o['id']} : {o['desc'][:80]}"}
+            bord += 0.30 * lk; dec = max(bord, 0.5 * ech + 0.10); e = {"type": typ, "pk_m": round(pk, 1), "cote": COTE[o["cote"]], "decalage_m": round(dec, 2), "echelle": round(ech, 2), "enfoncement_m": round(enf, 2), "nature": "permanent", "source": f"{o['id']} : {o['desc'][:80]}"}
             e["collision"] = {"forme": "cylinder", "paroi": "PM_WallRock", "diametre_m": round(0.68 * ech, 2), "hauteur_m": round(vis + 0.3, 2), "enfoui_m": 0.3} if vis >= 0.35 and dec < 9 else None; out.append(e)
     return out, dans
 
@@ -136,7 +140,7 @@ def principal():
     for famille in ("depart", "parcours", "arrivee", "stop"):
         for o in C[famille]:
             pk, dec = (decalage_du_pied(objets, o["au_pied_de"]) if o.get("au_pied_de") else (au_pk_final(o), o["decalage_m"])); course.append({"type": o["type"], "pk_m": round(pk, 2), "cote": COTE[o["cote"]], "decalage_m": round(dec, 2), "lacet_en_plus_deg": o["lacet_en_plus_deg"], "nature": "rallye", "vu": o.get("vu", True), "source": f"vidéo de course, {famille} : {o['source']}"})
-    fixes = permanents(objets, P) + grillages(P); J["lignes_electriques"], seuls = poteaux(objets, P); R, dans = rochers(objets)
+    fixes = permanents(objets, P) + grillages(P); J["lignes_electriques"], seuls = poteaux(objets, P); R, dans = rochers(objets, P.get("rochers_corriges", ()))
     # l'armature d'un petit rocher ne doit pas traverser un panneau ou un véhicule de course : rien à moins de 0,6 m
     J["objets"] = fixes + seuls + course + R
     J["rochers"] = [{**o, "cote": COTE[o["cote"]], "nature": "permanent", "source": "pierres basses vues sur les photos 360°"} for o in P["cordons_de_pierres"] + P["tas_de_pierres"]]

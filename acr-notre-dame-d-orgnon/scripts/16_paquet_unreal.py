@@ -2167,6 +2167,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     import sol_des_photos
     pk_, t_, b_, _ = plantes_du_bord.au_bord(xy, plantes_du_bord.bords()); vu_, h_, _ = sol_des_photos.au_point(pk_, t_ < 0, b_)
     w = (1.0 - vu_) * w + vu_ * (0.95 * h_ + 0.04)
+    # NDO (29/12/2026) : là où les photos de septembre montrent du feuillage vert, ce sont des arbustes (posés par 10b) : l'herbe ne pousse qu'entre eux
+    w *= 1.0 - 0.9 * np.clip(sol_des_photos.verdure_au_point(pk_, t_ < 0, b_), 0.0, 1.0)
     garde = rng.random(len(xy)) < w
     # hors chaussée et hors routes annexes revêtues
     interdit = [ruban]
