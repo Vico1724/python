@@ -63,7 +63,7 @@
   {"modele": "BrancheMorte", "pk_m": 5706.5, "cote": "g", "decalage_m": 1.82, "lacet_en_plus_deg": -110, "echelle": 0.75, "source": "suite de la grande branche"},
   {"modele": "TasDeBranchesB", "pk_m": 6156.4, "cote": "g", "decalage_m": 1.74, "lacet_en_plus_deg": -85, "echelle": 0.6, "source": "petit tas de bois"}
  ],
- "rochers_ajoutes": [
+ "rochers_ajoutes": [{"id": "roc_clairiere602", "cote": "g", "desc": "restes de murs de pierres sèches au fond de la clairière : gros blocs clairs ; photos des PK de relevé 603, 605 et 610, placé sur le sol laser", "places": [[620.45, 10.3, 0.9, 0.75], [620.8, 9.3, 1.0, 0.85], [621.2, 8.3, 0.9, 0.7], [620.6, 9.8, 0.55, 1.0], [601.7, 15.4, 0.9, 0.6], [604.25, 15.6, 0.9, 0.7], [602.6, 15.9, 0.6, 0.45]]}, {"id": "roc_amandier6018", "cote": "g", "desc": "rangée de pierres claires devant le vieil amandier, placées sur le sol laser depuis la photo du PK de relevé 6030", "places": [[6017.0, 0.28, 0.51, 0.22], [6017.45, 0.23, 0.57, 0.3], [6018.0, 0.63, 0.43, 0.18], [6018.7, 0.46, 0.26, 0.25], [6019.8, 0.31, 0.23, 0.2]]}, 
   {"id": "roc_ilot", "cote": "g", "desc": "pierres claires au ras de l'îlot de l'épingle, croisées sur deux ou trois photos", "places": [[827.5, 0.62, 0.45, 0.3], [826.5, 0.57, 0.3, 0.2], [830.5, 0.1, 0.35, 0.22], [831.7, 0.1, 0.35, 0.15], [818.2, 0.81, 0.32, 0.15]]},
   {"id": "roc_depart_g", "cote": "g", "desc": "blocs calcaires blancs du talus avant le départ, placés sur le sol laser depuis trois photos (PK -31, -21 et -11)", "places": [[-31.1, 1.36, 0.7, 0.32], [-29.4, 2.47, 0.45, 0.32], [-29.0, 1.34, 0.45, 0.45], [-22.55, 1.86, 0.42, 0.31], [-20.65, 2.45, 0.44, 0.4], [-19.65, 3.64, 0.44, 0.44], [-15.85, 2.9, 0.8, 0.7], [-11.75, 2.49, 0.64, 0.64], [-11.8, 1.39, 0.45, 0.55]]},
   {"id": "roc_aire3200", "cote": "g", "desc": "rangée de blocs calcaires clairs au bord du pré, placée depuis deux photos (PK de relevé 3207 et 3217) sur le sol laser", "places": [[3197.3, 3.1, 1.6, 0.42], [3198.4, 2.3, 1.3, 0.38], [3200.0, 3.5, 0.8, 0.7], [3202.2, 5.4, 1.3, 0.6], [3203.45, 2.6, 1.35, 0.95]]},
@@ -149,8 +149,7 @@
   {"pk_debut_m": 1022.8, "pk_fin_m": 1041.9, "cote": "g", "decalage_m": 3.1, "modele": "Grillage", "source": "gri0426 : grillage noyé dans les buissons"},
   {"pk_debut_m": 1053.5, "pk_fin_m": 1086.8, "cote": "g", "decalage_m": [9.1, 5.8], "modele": "Grillage", "source": "gri0435 et gri0437 : grillage penché au bord du ravin"}
  ],
- "cordons_de_pierres": [
-  {"pk_debut_m": -36.2, "pk_fin_m": -28.7, "cote": "d", "decalage_m": 1.6, "hauteur_m": [0.15, 0.35], "pas_m": 0.7, "profondeur_m": 0.3},
+ "cordons_de_pierres": [{"pk_debut_m": 599.6, "pk_fin_m": 606.0, "cote": "g", "decalage_m": 16.3, "hauteur_m": [0.45, 0.95], "pas_m": 0.5, "profondeur_m": 0.7}, {"pk_debut_m": -36.2, "pk_fin_m": -28.7, "cote": "d", "decalage_m": 1.6, "hauteur_m": [0.15, 0.35], "pas_m": 0.7, "profondeur_m": 0.3},
   {"pk_debut_m": -17.3, "pk_fin_m": -8.2, "cote": "d", "decalage_m": 1.95, "hauteur_m": [0.12, 0.3], "pas_m": 0.7, "profondeur_m": 0.3},
   {"pk_debut_m": 2639.1, "pk_fin_m": 2642.5, "cote": "d", "decalage_m": 0.3, "hauteur_m": [0.15, 0.35], "pas_m": 0.6, "profondeur_m": 0.3},
   {"pk_debut_m": 3389.9, "pk_fin_m": 3421.9, "cote": "g", "decalage_m": 3.1, "hauteur_m": [0.2, 0.45], "pas_m": 0.9, "profondeur_m": 0.3},

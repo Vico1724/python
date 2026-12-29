@@ -75,6 +75,11 @@ MODELES_DE_TRONC |= {f"Cepee{v}": {"genre": "Cepee", "long": 3.0, "graine": 900 
 # plusieurs gros troncs partant du même pied (bouquets de chênes, pins en V) : essence, nombre de troncs, longueur
 MODELES_DE_TRONC |= {f"Bouquet{g}{n}{k}": {"genre": "Bouquet", "long": l, "tiges": n, "rayon": r, "ouverture": o, "graine": 950 + 100 * i + 10 * n + k}
                      for i, (g, r, T, L_) in enumerate((("Chene", 0.125, (2, 3, 4), ((2.4, 0.24), (3.8, 0.21), (6.0, 0.16), (9.0, 0.12))), ("Pin", 0.17, (2, 3), ((4.5, 0.15), (8.0, 0.10), (13.0, 0.07))))) for n in T for k, (l, o) in enumerate(L_)}
+# chênes qui fourchent (29/12/2026) : sur les photos, la plupart des chênes se divisent à deux mètres du sol en deux ou trois branches maîtresses visibles ; un fût droit sous un houppier
+# en boule faisait une colonne (PK 602). `fourche` : hauteur de la division ; `membres` : (part du rayon, écart au départ en degrés) ; FOURCHUS : part des chênes sans autre lecture.
+FOURCHUS = 0.60
+MODELES_DE_TRONC |= {f"FourcheChene{n}{v}": {"genre": "Fourche", "long": l, "fourche": h, "membres": q, "graine": 2000 + 10 * n + ord(v)} for n, l, h in ((1, 4.5, 1.7), (2, 7.0, 2.2), (3, 10.5, 3.0))
+                     for v, q in (("A", ((0.78, 24), (0.66, 30))), ("B", ((0.82, 12), (0.60, 38))), ("C", ((0.66, 24), (0.62, 28), (0.55, 30))))}
 # grands arbres morts, sans feuillage, à leur vraie taille à l'échelle 1 (data/reference/arbres_remarquables.json)
 MODELES_DE_TRONC |= {"PinMort": {"genre": "Mort", "long": 11.0, "graine": 954}, "CheneMort": {"genre": "Mort", "long": 5.0, "graine": 957}, "AmandierNu": {"genre": "Nu", "long": 6.2, "graine": 961}}
 
@@ -270,6 +275,12 @@ def tronc(L, H, essence, diam, alea, penche, forme=""):
         return f"Bouquet{g}{n}{k}", max(s, haut / q["long"]), 0.0
     if len(L) == 1 and "pin" not in essence and pied < 3.2 and alea < 0.5 and H < 9.5 and F[m][3] == 0 and not (diam and np.isfinite(diam) and diam > 0.24):      # tiges écartées : le tronc coupé d'un modèle au pied nu pendrait au milieu
         haut = pied + 0.35 * hm * s0; v = "ABC"[int(alea / 0.5 * 3) % 3]; return f"Cepee{v}", haut / MODELES_DE_TRONC[f"Cepee{v}"]["long"], 0.0
+    if not conifere and forme == "" and r >= 0.05 and m in FEUILLU_AU_SOL and (alea * 53) % 1 < FOURCHUS:             # les branches maîtresses entrent dans le feuillage ; la fourche reste visible dessous
+        haut = pied + 0.22 * hm * s0; v = "ABC"[int(alea * 101) % 3]
+        for n, large in ((1, 1.0), (2, 1.0), (3, 1.0), (3, 1.25)):
+            q = MODELES_DE_TRONC[f"FourcheChene{n}{v}"]; s = large * r / 1.03 / RAYON_FUT
+            if q["long"] * s >= haut and q["fourche"] * s <= bas + 0.3:
+                return f"FourcheChene{n}{v}", s, 0.0
     if m in FEUILLU_AU_SOL or len(L) > 1:
         jonction = pied + 0.30 * hm * s0                                          # le tronc monte dans le feuillage
         raccord = 0.0
@@ -315,7 +326,7 @@ _TIGES = {}               # nom d'un bouquet -> axes de ses troncs (n, 3), dans 
 def axes_des_troncs(r, h):
     """Déports (Est, Nord, en m) de chaque tronc de la ligne r d'arbres.csv, aux hauteurs h : un seul pour un fût, un par tronc pour un bouquet (ils s'écartent du pied)."""
     m = r["tronc"]; T = trace_du_tronc(r, h)
-    if MODELES_DE_TRONC[m]["genre"] != "Bouquet":
+    if MODELES_DE_TRONC[m]["genre"] not in ("Bouquet", "Fourche"):
         return [T]
     if m not in _TIGES:
         forme_de_tronc(m)
@@ -359,6 +370,12 @@ def forme_de_tronc(m):
         for i in range(d["tiges"]):
             a = a0 + 2 * math.pi * (i + rng.uniform(-0.12, 0.12)) / d["tiges"]; y = np.linspace(-0.30, L, n); h = np.maximum(y, 0); o = d["ouverture"] * rng.uniform(0.7, 1.35); e = 0.95 * d["rayon"] + o * h * (1.15 - 0.25 * h / L); r = d["rayon"] * rng.uniform(0.82, 1.1)
             c = np.cumsum(rng.normal(0, 0.022, (n, 2)), 0); c -= c[1]; F = np.column_stack([e * math.cos(a) + c[:, 0], y, e * math.sin(a) + c[:, 1]]); _TIGES[m].append(F); tige(F, r * np.interp(y, [-0.30, 0.15, 0.8, L], [1.5, 1.22, 1.0, 0.72]), 10); ramure(F, r, 2, 0.55, pin)
+    elif d["genre"] == "Fourche":                                # chêne : tronc court, puis deux ou trois branches maîtresses qui s'écartent et se redressent
+        hf = d["fourche"]; y = np.linspace(-0.30, hf, 8); c = np.cumsum(rng.normal(0, 0.020, (8, 2)), 0); c -= c[1]; F = np.column_stack([c[:, 0], y, c[:, 1]]); _TIGES[m] = []; a0 = rng.uniform(0, 2 * math.pi); f0 = F[-1] - [0, 0.16, 0]
+        tige(F, RAYON_FUT * np.interp(y, [-0.30, 0.15, 0.9, hf - 0.3, hf], [1.55, 1.22, 1.0, 1.0, 0.92]), 10)
+        for i, (q, ecart) in enumerate(d["membres"]):
+            a = a0 + 2 * math.pi * (i + rng.uniform(-0.10, 0.10)) / len(d["membres"]); lm = L - f0[1]; u = np.linspace(0, 1, 11); e = math.tan(math.radians(ecart)) * min(lm, 6.0) * (u - 0.42 * u ** 2); c = np.cumsum(rng.normal(0, 0.030 * math.sqrt(lm / 6), (11, 2)), 0); c -= c[0]
+            G = np.column_stack([f0[0] + e * math.cos(a) + c[:, 0], f0[1] + lm * u, f0[2] + e * math.sin(a) + c[:, 1]]); _TIGES[m].append(np.vstack([F[:-1], G[1:]])); tige(G, RAYON_FUT * q * np.interp(u, [0, 0.12, 1], [1.12, 1.0, 0.42]), 9); ramure(G, RAYON_FUT * q, 3, 0.28, False)
     elif d["genre"] == "Mort":                                   # fût, fourche, branches mortes nues
         k = L / 11.0; y = np.linspace(-0.4, L, 14); c = np.column_stack([0.10 * np.sin(y / 3.1), 0.08 * np.sin(y / 2.3 + 1)]); F = np.column_stack([c[:, 0] - c[0, 0], y, c[:, 1] - c[0, 1]]); tige(F, np.interp(y, [-0.4, 0.3, L], [0.26, 0.20, 0.135]), 11); f0 = F[-1] - [0, 0.12, 0]
         bouts = [(np.array([0.10, 1.0, 0.05]), 7.0), (np.array([-0.50, 1.0, 0.18]), 6.0)] if m == "PinMort" else [(np.array([0.25, 1.0, 0.10]), 6.5), (np.array([-0.75, 1.0, 0.30]), 6.0), (np.array([0.45, 1.0, -0.75]), 4.5)]

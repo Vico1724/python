@@ -54,13 +54,13 @@
     200
    ]
   ],
-  "sommets": 979852,
-  "triangles": 1957119,
+  "sommets": 979854,
+  "triangles": 1957121,
   "dalles": 275,
   "bord": {
    "boucles_de_bord": 7,
-   "sommets_bord_exterieur": 1933,
-   "aretes_de_bord_total": 14670
+   "sommets_bord_exterieur": 1935,
+   "aretes_de_bord_total": 14672
   },
   "aretes_de_bord_absentes_de_la_triangulation": 0,
   "reprises_triangulation": 0,
@@ -72,7 +72,7 @@
    "m_par_px_max": 11.33
   },
   "relecture": {
-   "taille_mo": 78.2,
+   "taille_mo": 78.37,
    "maillages": 275,
    "nan": false,
    "normales_vers_le_haut_pct": 100.0,
@@ -88,7 +88,7 @@
     33022.80078125
    ],
    "raccord_08": {
-    "sommets_du_bord": 1933,
+    "sommets_du_bord": 1935,
     "retrouves_a_1mm_pct": 100.0,
     "ecart_max_m": 0.0
    },
@@ -163,5 +163,5 @@
    "sommets_dans_le_couloir": 0
   }
  },
- "duree_s": 295
+ "duree_s": 231
 }

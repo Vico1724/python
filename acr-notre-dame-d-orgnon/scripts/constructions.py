@@ -34,7 +34,7 @@ MATIERES = {
     "teintes": ("construction_teintes", 1.0, 170, "portail, conteneur, bas-relief (photo Région Sud, Panoramax, Etalab 2.0)"),
 }
 # cases de l'image « teintes » (512 px, côté 1/8 : huit sur la rangée du bas, les suivantes au-dessus ; bas-relief dans le carré du haut à gauche)
-CASES = {"vert": (58, 78, 68), "gris": (70, 74, 77), "couvercle": (38, 88, 64), "blanc": (222, 216, 204), "ombre": (44, 38, 34), "bleu": (52, 104, 158), "boite": (46, 92, 66), "fer": (92, 74, 62),
+CASES = {"vert": (58, 78, 68), "gris": (70, 74, 77), "couvercle": (26, 61, 51), "blanc": (222, 216, 204), "ombre": (44, 38, 34), "bleu": (52, 104, 158), "boite": (46, 92, 66), "fer": (92, 74, 62),
          "vert_clair": (118, 158, 128), "turquoise": (92, 150, 140), "blanc_vert": (196, 208, 192), "gris_clair": (168, 170, 168), "rouge": (178, 46, 42)}
 IMAGES = {"prive": (384, 0, 512, 96), "affiche": (384, 96, 448, 196)}                                    # petits panneaux dessinés, en pixels de l'image « teintes »
 

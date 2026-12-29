@@ -192,7 +192,7 @@ def remarquables(V):
     """Arbres de arbres_remarquables.json : (V sans les plantes qu'ils remplacent, lignes à écrire dans arbres.csv)."""
     f = REF / "arbres_remarquables.json"; L = json.loads(f.read_text(encoding="utf-8"))["arbres"] if f.exists() else []; lignes = []; oter = np.zeros(len(V["H"]), bool)
     for e in L:
-        xy = np.array([[e["x_l93"], e["y_l93"]]]); oter |= np.hypot(*(V["c"] - xy).T) < e["vide_m"]; pk, t, b, zr = (v[0] for v in pb.au_bord(xy, pb.bords())); z = float(sol(xy)[0]); a = math.radians(e.get("vers_azimut_deg", 0.0)); ang = e.get("penche_deg", 0.0)
+        xy = np.array([[e["x_l93"], e["y_l93"]]]); oter |= (np.hypot(*(V["c"] - xy).T) < e["vide_m"]) | (np.hypot(*(V["xy"] - xy).T) < min(e["vide_m"], 1.2)); pk, t, b, zr = (v[0] for v in pb.au_bord(xy, pb.bords())); z = float(sol(xy)[0]); a = math.radians(e.get("vers_azimut_deg", 0.0)); ang = e.get("penche_deg", 0.0)
         lac = math.degrees(math.atan2(-math.cos(a), math.sin(a))) if ang else (e["pk_m"] * 137.5) % 360 - 180; F = pb.formes(); nom, ech, base = e["tronc"] or ("", 1.0, 0.0)            # sans tronc du projet : le modèle du jeu montre le sien
         q = {"x_l93": f"{xy[0, 0]:.2f}", "y_l93": f"{xy[0, 1]:.2f}", "z_sol_m": f"{z if np.isfinite(z) else zr:.2f}", "dist_axe_m": f"{abs(t):.1f}", "pk_m": f"{pk:.1f}", "cote": "gauche" if t < 0 else "droite", "tangage_deg": f"{-ang:.1f}", "bord_m": f"{b:.2f}", "essence": pb.MODELES[e["essence"]][0], "regle_essence": MARQUE, "detection": "arbre remarquable"}
         for k, (m, s, pied) in enumerate(e["feuillage"] or [("aucun", 1.0, 0.0)]):
@@ -333,6 +333,10 @@ def main():
         for e, (chemin, s, pied, recul, part) in enumerate(feuillage[i]):
             a = math.radians(-tang[i]); lac = math.radians(lacet[i]); q = V["xy"][i] + dec[i] * part + ext[i] * recul * (e > 0 or pied < 0.1) + np.array([math.cos(lac), -math.sin(lac)]) * pied * math.sin(a); M.append(((i, e), e > 0, float(q[0]), float(q[1]), float(z[i]) + pied * math.cos(a), chemin.rsplit("/", 1)[1], s, float(lacet[i]), float(tang[i]), pied))
     facteur, taille = feuillage_manquant.elaguer(scene, F, M)
+    import densite_feuillage                                              # NDO (29/12/2026) : là où le laser et les photos traversent le sous-bois, on voit les troncs, pas des boules de feuilles
+    clair = densite_feuillage.lire(scene)
+    if clair is not None:
+        bilan["sous_bois_clairs"] = densite_feuillage.eclaircir(scene, F, M, facteur, clair)
     for i in {k[0] for k in facteur}:
         L_ = []
         for e, (chemin, s, pied, *w) in enumerate(feuillage[i]):
@@ -375,6 +379,8 @@ def main():
             pas_vus, bilan["silhouettes_sur_le_ciel"] = ciel_photos.accorder_les_arbres(scene, F, vides, arbres, cles, feuillage, pousse, {i for i in np.flatnonzero(garde) if V["photo"][i]}); absents |= pas_vus
     bilan["houppiers_ramenes_au_bout_de_leur_tronc"] = {"plus_de_15_cm": int(sum(s > 0.15 for s in sauts)), "plus_de_1_m": int(sum(s > 1.0 for s in sauts))}
     scene.L = (scene.L & ~vides) | ciel_photos.vide(scene, "A")            # le laser est de 2021 : là où les photos de 2025 voient le ciel, son feuillage n'existe plus ; ailleurs les arbres ont poussé
+    if clair is not None:
+        scene.L &= clair >= densite_feuillage.VIDE * 0.4                  # rien à ajouter dans un feuillage trop clair pour nos modèles pleins
     # rien devant la roche que les photos montrent nue : buissons et étages ôtés, arbres rapetissés autour de leur cime ou de leur pied
     regards = feuillage_manquant.regards_vers_la_roche(); trop = feuillage_manquant.devant_la_roche(F, arbres, regards); trop_b = feuillage_manquant.devant_la_roche(F, arbustes, regards); arbustes = [q for i, q in enumerate(arbustes) if i not in trop_b]
     for i in trop:

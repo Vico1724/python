@@ -1142,7 +1142,8 @@ def teinte_falaises(im, m, ref, pentes, origine=None):
 #     de la végétation voisine : pistes et trouées disparaissent sous les arbres, les grandes ombres du relief restent ;
 #   - champs, villages, rocher nu et mer gardent la photo.
 RASANT = {"sombre": (0.50, 0.36), "couvert": (0.12, 0.42), "rayon_couvert_m": 14.0, "rayon_teinte_m": 7.0,
-          "foret": (62, 82, 52), "clarte_de_reference": 0.30, "contraste": 0.6, "part_de_la_photo": 0.3, "detail": 0.7,
+          "foret": (60, 75, 53),           # NDO 29/12 : mesurée sur 40 vues photo / rendu (collines de 600 à 4 000 m) ; (62, 82, 52) au Grand Caunet, trop « gazon » ici
+          "clarte_de_reference": 0.30, "contraste": 0.6, "part_de_la_photo": 0.3, "detail": 0.7,
           "nu_clair": (0.48, 0.72), "nu_taux": 0.75, "garrigue": (112, 122, 96),
           # Relevé du test de la septième version : versants « beiges et nus », collines « lisses, comme tondues ». Le couvert
           # gagne donc dès qu'un huitième du sol est boisé (un bois clair vu de côté est une masse d'arbres), la garrigue est

@@ -40,8 +40,8 @@
     ],
     "texture_px_par_dalle": 2048,
     "terrain": {
-      "sommets": 421221,
-      "triangles": 827642,
+      "sommets": 422189,
+      "triangles": 829576,
       "dalles": 21,
       "sommets_de_bord": 12816,
       "recalage_bords_mnt_m": {
@@ -70,10 +70,10 @@
         "triangles_normale_vers_le_haut_pct": 100.0
       },
       "terrain": {
-        "taille_mo": 40.57,
+        "taille_mo": 40.62,
         "maillages": 21,
-        "sommets": 423589,
-        "triangles": 827642,
+        "sommets": 424556,
+        "triangles": 829576,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -111,8 +111,8 @@
     ],
     "texture_px_par_dalle": 512,
     "terrain": {
-      "sommets": 208321,
-      "triangles": 402812,
+      "sommets": 209390,
+      "triangles": 404950,
       "dalles": 20,
       "sommets_de_bord": 12816,
       "recalage_bords_mnt_m": {
@@ -141,10 +141,10 @@
         "triangles_normale_vers_le_haut_pct": 100.0
       },
       "terrain": {
-        "taille_mo": 13.2,
+        "taille_mo": 13.26,
         "maillages": 20,
-        "sommets": 209711,
-        "triangles": 402812,
+        "sommets": 210780,
+        "triangles": 404950,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,

@@ -5,12 +5,12 @@ en haut la PHOTO réelle (12/09/2025, vers 14 h 45), en bas notre RENDU. De gauc
 Le nom du fichier donne le PK en mètres (« 01188_tour.jpg » = PK 1188).
 
 Ce qu'il faut savoir avant de juger :
-- La photo date de septembre ; notre décor est réglé pour la mi-novembre : herbe plus verte et chênes blancs un peu jaunis sont VOULUS, ce ne sont pas des écarts.
+- La photo date de septembre ; notre décor est réglé pour la mi-novembre : herbe plus verte, chênes blancs jaunis et quelques feuillages orange sont VOULUS, ce ne sont pas des écarts.
 - Les arbres et buissons du rendu sont des figurants simplifiés, faits pour juger la PLACE, la TAILLE, la DENSITÉ et la TEINTE. Ne note jamais le détail du feuillage ni l'aspect « en facettes ».
 - Les fissures et salissures posées en décalque n'apparaissent pas dans cet aperçu : ne les note pas. Le capot bleu en bas de la photo est la voiture du relevé : ignore-la.
 - L'exposition générale peut différer un peu ; note la lumière seulement si une zone est nettement trop claire ou trop sombre par rapport à la route de la même image.
 - Les objets du rallye (panneaux, cellules, tentes, rubalises, voitures d'officiels, public) ne sont que dans le rendu : c'est voulu.
-- Limites connues de cet aperçu, à ne pas noter : à l'ombre, les troncs et les sous-bois paraissent plus clairs que sur la photo ; face au soleil, les arbres sont plus sombres et plus pleins. Note un tronc seulement s'il manque, s'il est en trop, ou s'il est nettement trop gros ou trop mince.
+- Limites connues de cet aperçu, à ne pas noter : à l'ombre, le sol, les troncs et les sous-bois paraissent plus clairs que sur la photo ; pas de brume bleue sur les collines lointaines ; les voitures sont des formes grises très simples ; face au soleil, les arbres sont plus sombres et plus pleins. Note un tronc seulement s'il manque, s'il est en trop, ou s'il est nettement trop gros ou trop mince.
 - Dans les sous-bois, de petites plantes à larges feuilles figurent le lierre et les rejets : juge la part de sol qu'elles couvrent, pas leur forme.
 
 Méthode : lis cette consigne une fois, puis chaque image UNE seule fois. N'ouvre rien d'autre, ne recoupe pas, ne calcule rien, n'écris aucun script. Une seule écriture, à la fin.

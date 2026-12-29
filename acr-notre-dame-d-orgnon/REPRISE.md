@@ -28,6 +28,7 @@ Après une correction de bord (`data/reference/bords_corrections.json`), refaire
 python scripts/bords_chaussee.py ecrire && python scripts/07_chaussee_precise.py && python scripts/07b_regulariser_chaussee.py --neuf && python scripts/07c_altitudes_lidar.py
 python scripts/outils/suivre_axe.py --ecrire                             # PK des relevés
 rm -f /home/user/donnees/lidar/feuillage_couloir.npz; python scripts/usure_reelle.py releve; python scripts/gabarit_vegetation.py mesurer; python scripts/teinte_du_bord.py; python scripts/couvert_bas.py releve
+python scripts/feuillage_manquant.py garder && python scripts/densite_feuillage.py mesurer && python scripts/ciel_photos.py voter 2     # puis, après 10b : ciel_photos.py manquer 2 et garder
 python scripts/roche_lidar.py && python scripts/vegetation_reelle.py && python scripts/sol_des_photos.py reprendre && python scripts/vert_des_photos.py && python scripts/roche_photos.py
 python scripts/mobilier_releve.py                                        # puis 08, 11, 12, 13, 14, 15b, 10, 10b, 09, 16
 python scripts/outils/verifier_accord.py                                 # doit dire « Tout s'accorde. »
@@ -42,7 +43,7 @@ python scripts/bords_chaussee.py lidar && python scripts/bords_chaussee.py photo
 python scripts/planches_releve.py planches                              # 508 planches de lecture
 ```
 
-## Où on en est (29/12/2026, 12 h UTC)
+## Où on en est (29/12/2026, 20 h 30 UTC)
 
 - [x] Étapes 0 à 6 : projet, données officielles, tracé, relief, photos aériennes, photos 360°, LiDAR brut, vidéos.
 - [x] Étapes 07, 07b, 07c : bords au mètre, lissage accepté, altitudes à 0,8 cm du LiDAR ; bords relus deux fois (220 vues le 27, toute la route vue de dessus le 28) : 937 m corrigés à l'œil.
@@ -69,7 +70,11 @@ python scripts/planches_releve.py planches                              # 508 pl
 - [x] Silhouettes sur le ciel (`ciel_photos.py`) : `lire 3` (2 min, ciel de chaque photo), `voter 2` (35 s, cubes que les photos voient vides), puis, après un premier 10b, `manquer 2` (40 s, ce que les photos montrent plein et que nous n'avons pas) et `garder` ; 10b lit `data/reference/ciel_photos.npz`. **À refaire (`voter`, `manquer`) chaque fois que `feuillage_manquant.py garder` est relancé** : les deux fichiers vont ensemble, 10b s'arrête sinon. Contrôle : `ciel_photos.py comparer 2`.
 - [x] Garrigue basse des talus ouverts à la densité lue à l'œil (`couvert_lu.py`), herbe à la part de sol lue (`couverture_herbe.py`).
 - [x] Blocs isolés gris et moussus en sous-bois, clairs au soleil (`teinte_blocs.py`, 2 min, `data/reference/blocs_teinte.json` ; à relancer après un changement de rochers dans `releve_permanent.json`).
-- [ ] Boucle photo / rendu : essais r1 à r8, puis premier tour complet (`python scripts/comparaison_photos.py <dossier> tour --ech 12` : 91 panoramas de 270°, environ 75 minutes en arrière-plan), lu par des agents (consigne : `docs/releve/consigne_tour.md`), bilan par `scripts/outils/ecarts_du_tour.py` ; `scripts/outils/silhouettes.py` compare la part de ciel. Il en faut deux au moins.
+- [x] Densité du feuillage mesurée par le laser (`densite_feuillage.py mesurer`, 8 s, `data/reference/densite_feuillage.npz`) : 10b ouvre les sous-bois où l'on voit loin et relève les houppiers que ni le laser ni les photos ne voient pleins ; `troncs_suspendus.py` échange les modèles dont le bas de tronc pendrait en l'air.
+- [x] Prés, talus d'herbe et bas-côtés lus à l'œil (`data/reference/prairies.json`, 71 zones, `prairies.py`) ; tapis continus de feuilles et d'aiguilles (`tapis.py`).
+- [x] Masque de roche relu sur photo (`data/reference/roche_corrections.json` : plaques fausses ôtées, fronts ajoutés, lu par `roche_lidar.py`). Après un changement : `roche_lidar.py`, `roche_photos.py`, puis 08 à 16.
+- [x] Arbres repères un par un (`data/reference/arbres_remarquables.json`, 21 entrées) et chênes fourchus (`plantes_du_bord.py`, modèles `FourcheChene`).
+- [ ] Boucle photo / rendu : essais r1 à r8, puis premier tour complet (`python scripts/comparaison_photos.py <dossier> tour --ech 12` : 91 panoramas de 270°, environ 75 minutes en arrière-plan), lu par des agents (consigne : `docs/releve/consigne_tour.md`), bilan par `scripts/outils/ecarts_du_tour.py` ; `scripts/outils/silhouettes.py` compare la part de ciel. Il en faut deux au moins. **Premier tour lu le 29/12** (84 vues : 26 écarts graves, 267 moyens, `docs/releve/ecarts_tour1.csv`) ; corrections par cause faites, à revoir en image, puis deuxième tour. Écarts déclarés faux ou voulus : `docs/releve/ecarts_verifies.json`.
 - [ ] À relancer après le dernier passage de 16 : essai de montage, caméras de replay (`scripts/26_cameras_replay.py`), étape 15, `bascule/refaire_patches.py`.
 - [ ] `RAPPORT.md` (premier jet écrit), contrôle sur clone neuf, suppression de la reprise horaire.
 

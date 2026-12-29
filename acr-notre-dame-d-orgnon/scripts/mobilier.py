@@ -70,14 +70,14 @@ class Route:
         import aplanissements
         return float(aplanissements.aplanir(x, y, z))
 
-    def assiette(self, x, y, defaut, d, lacet_relatif, longueur=3.6, largeur=1.6):
+    def assiette(self, x, y, defaut, d, lacet_relatif, longueur=3.6, largeur=1.6, maxi=14.0):
         """(tangage, roulis) Unreal, en degrés, d'un objet large posé sur le sol : plan moyen du terrain sous ses appuis.
-        d : sens de la course ; tangage > 0 = avant relevé, roulis > 0 = côté droit baissé. Bornés à 14 degrés."""
+        d : sens de la course ; tangage > 0 = avant relevé, roulis > 0 = côté droit baissé. Bornés à maxi degrés."""
         a = math.atan2(-d[1], d[0]) + math.radians(lacet_relatif); av, dr = (math.cos(a), -math.sin(a)), (-math.sin(a), -math.cos(a)); L = []
         for u in (-0.5, 0.0, 0.5):
             for v in (-0.5, 0.0, 0.5):
                 p, q = u * longueur, v * largeur; L.append((p, q, 1.0, self.z_terrain(x + p * av[0] + q * dr[0], y + p * av[1] + q * dr[1], defaut)))
-        L = np.array(L); s = np.linalg.lstsq(L[:, :3], L[:, 3], rcond=None)[0]; t = math.atan(s[0]); r = -math.atan(s[1] * math.cos(t)); b = lambda v: max(-14.0, min(14.0, math.degrees(v)))  # noqa: E731
+        L = np.array(L); s = np.linalg.lstsq(L[:, :3], L[:, 3], rcond=None)[0]; t = math.atan(s[0]); r = -math.atan(s[1] * math.cos(t)); b = lambda v: max(-maxi, min(maxi, math.degrees(v)))  # noqa: E731
         return round(b(t), 1), round(b(r), 1)
 
 
@@ -132,6 +132,18 @@ def en_long(route=None):
                 out.append({"genre": "lisse_bois", "points": pts, "hauteur_m": float(e.get("hauteur_m", 0.9)) + 0.06,
                             "section_poteau_m": 0.06, "sans_lisse": True, "source": e.get("source", "")})
     return out
+
+
+def coucher_les_rochers(out, route):
+    """Rochers posés sur une pente : penchés comme elle (24 degrés au plus dans chaque sens) et un peu enfoncés, pour qu'on n'en voie jamais le dessous (NDO, 29/12/2026 ; vu au PK 2905 à gauche)."""
+    for o in out:
+        if not o["type"].startswith(("rocher_", "gris_")) or o["echelle"] < 0.3 or "tangage_deg" in o:
+            continue
+        e = o["echelle"]; r = 0.42 * e; o["tangage_deg"], o["roulis_deg"] = route.assiette(o["x"], o["y"], o["z_sol"], o["dir"], o["lacet_relatif_deg"], max(2 * r, 1.0), max(2 * r, 1.0), 24.0); a = math.atan2(-o["dir"][1], o["dir"][0]) + math.radians(o["lacet_relatif_deg"])
+        zc = route.z_terrain(o["x"], o["y"], o["z_sol"]); g, h = math.tan(math.radians(o["tangage_deg"])), math.tan(math.radians(o["roulis_deg"])); creux = 0.0
+        for k in range(8):
+            u, v = r * math.cos(k * math.pi / 4), r * math.sin(k * math.pi / 4); x, y = o["x"] + u * math.cos(a) - v * math.sin(a), o["y"] - u * math.sin(a) - v * math.cos(a); creux = max(creux, zc + u * g - v * h - route.z_terrain(x, y, o["z_sol"]))
+        o["enfoncement_m"] = round(o["enfoncement_m"] + min(max(creux - 0.02, 0.0), 0.25 * e), 3)
 
 
 def teinter(out, types):
@@ -243,6 +255,7 @@ def objets(route=None):
         for k in range(n):
             ajoute(r["type"], r["pk_debut_m"] + (k + 0.5) * (r["pk_fin_m"] - r["pk_debut_m"]) / n, r["cote"], r["decalage_m"], r.get("source", ""))
     teinter(out, types)
+    coucher_les_rochers(out, route)
     return out, lignes
 
 

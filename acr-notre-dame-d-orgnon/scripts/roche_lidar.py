@@ -67,6 +67,16 @@ def murets():
     f = REF / "murets.json"; return json.loads(f.read_text(encoding="utf-8"))["murets"] if f.exists() else []
 
 
+def corrections():
+    """Relecture à l'œil du masque (data/reference/roche_corrections.json) : « otees » = pas de roche ici ; « pleines » = tout ce qui y est raide est de la roche. Zones : cote, pk_debut_m, pk_fin_m,
+    de_m et a_m (distance au bord), haut_mini_m et haut_maxi_m (au-dessus du bord), pente_mini_deg."""
+    f = REF / "roche_corrections.json"; return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def _zone(m, s, d, h):
+    return ((s >= m["pk_debut_m"]) & (s <= m["pk_fin_m"]))[:, None] & (d >= m.get("de_m", 0.0)) & (d <= m.get("a_m", PORTEE)) & (h >= m.get("haut_mini_m", -9.0)) & (h <= m.get("haut_maxi_m", 99.0))
+
+
 def lot(a):
     """Ruban d'un lot de route (PK final a à a + LOT) : par côté, positions (colonnes, rangs, 3) et masque de roche."""
     import lidar_brut as lb
@@ -84,16 +94,20 @@ def lot(a):
         E, N = V[c][0][J], V[c][1][J]; P = E[:, None, :2] + N[:, None] * d[None, :, None]; demi = np.linalg.norm(E[:, :2] - V["axe"][J], axis=1); loin = arbre.query(P.reshape(-1, 2))[0].reshape(P.shape[:2]); bon = np.logical_and.accumulate(loin > 0.78 * (d + demi[:, None]) - 0.2, axis=1) & (lire(vide.astype(np.float32), P) < 0.5)
         z = lire(Z, P); h = z - (E[:, 2:] - z0); L = R[c]; ro, H, la = (np.interp(s[J], R["pk"], L[q]) for q in ("roche", "h", "larg")); br = gaussian_filter(rng.normal(size=h.shape), (6.0, 12.0)); br /= br.std()
         sc = lire(pente, P) + 60.0 * np.clip(lire(rug, P), 0, 0.25) + 4.0 * br; zone = bon & (d > np.maximum(0.5 * la, 0.15)[:, None]) & (h < H[:, None] + 0.6) & (h > -0.6) & (ro > 0.08)[:, None]
+        pe = lire(pente, P); zone |= bon & (d > 0.12) & (pe > 38.0) & (h > 0.12) & (h < H[:, None] + 0.6) & (ro > 0.30)[:, None]          # 29/12 : front rocheux au ras de l'enrobé (PK 36 à 90 à droite), plus près que l'accotement lu
         # crête : première rupture de pente (moins de 22°) passé 60 % de la hauteur lue sur la photo ; au-dessus, ce n'est plus la roche vue
         hs = gaussian_filter1d(h, 4.0, axis=0); p1 = (hs[:, 8:] - hs[:, :-8]) / (8 * DD); cr = (p1 < 0.40) & (hs[:, :-8] >= 0.6 * H[:, None]); fin = np.where(cr.any(1), d[np.argmax(cr, 1)] + 0.35, PORTEE); fin = np.minimum(fin, np.interp(np.arange(len(fin)), np.arange(len(fin)), gaussian_filter1d(fin, 4.0) + 0.8)); zone &= d[None] < fin[:, None] + 0.2 * br
         aire = np.sqrt(1 + np.gradient(h, DD, axis=1) ** 2); F = np.zeros(h.shape, bool)
         for u in range(0, len(J), 8):
             v = slice(max(u - 20, 0), u + 28); zz = zone[v]
             if zz.any():
-                q = sc[v][zz]; g = np.argsort(-q); cum = np.cumsum(aire[v][zz][g]); r = ro[min(u + 4, len(J) - 1)]; seuil = q[g][min(np.searchsorted(cum, r * cum[-1]), len(g) - 1)]; F[u:u + 8] = zone[u:u + 8] & (sc[u:u + 8] >= max(seuil, 24.0))
+                q = sc[v][zz]; g = np.argsort(-q); cum = np.cumsum(aire[v][zz][g]); r = ro[min(u + 4, len(J) - 1)]; seuil = q[g][min(np.searchsorted(cum, r * cum[-1]), len(g) - 1)]; F[u:u + 8] = zone[u:u + 8] & (sc[u:u + 8] >= max(seuil, 24.0 - 10.0 * min(max((r - 0.5) / 0.2, 0.0), 1.0)))          # talus de marne nue : roche même en pente douce, si la photo la montre partout
         for m in murets():                                   # murs de pierres sèches : zones données, sur leur partie raide
             if m["cote"] == c:
                 F |= bon & ((s[J] >= m["pk_debut_m"]) & (s[J] <= m["pk_fin_m"]))[:, None] & (d >= m["de_m"]) & (d <= m["a_m"]) & (lire(pente, P) > 20)
+        for m in corrections().get("pleines", []):
+            if m["cote"] == c:
+                F |= bon & _zone(m, s[J], d[None], h) & (pe > m.get("pente_mini_deg", 25.0))
         W = np.concatenate([np.zeros((len(J), 1)), np.cumsum(np.hypot(DD, np.diff(gaussian_filter1d(h, 1.0, axis=0), axis=1)), 1)], 1); W = gaussian_filter1d(W, 4.0, axis=0); vk = np.arange(RANGS) * PAS
         dk = np.stack([np.interp(vk, W[q], d, right=np.nan) for q in range(len(J))]); ok = np.isfinite(dk); dk = np.where(ok, dk, PORTEE); Q = E[:, None, :2] + N[:, None] * dk[..., None]; zq = lire(Z, Q)
         col = np.broadcast_to(np.arange(len(J))[:, None], dk.shape); M = map_coordinates(F.astype(np.float32), [col, dk / DD], order=1) > 0.5; coeur = (s[J] >= a) & (s[J] < a + LOT)
@@ -106,6 +120,12 @@ def nettoyer(M):
     from scipy.ndimage import binary_closing, binary_opening, label
     e = np.ones((3, 3), bool); G = np.pad(M, 3); G = binary_closing(G, e, iterations=2); G = binary_opening(G, e, iterations=1)[3:-3, 3:-3]
     t, n = label(G); T = np.bincount(t.ravel()); T[0] = 0; G &= T[t] * PAS * PAS > 0.9; t, n = label(~G); T = np.bincount(t.ravel()); return G | ((~G) & (T[t] * PAS * PAS < 0.4))
+
+
+def _taches(M, mini=0.9):
+    """Cellules des taches d'au moins `mini` m² (les restes d'une zone ôtée à la main disparaissent)."""
+    from scipy.ndimage import label
+    t, n = label(M); T = np.bincount(t.ravel()); T[0] = 0; return (T * PAS * PAS > mini)[t], n
 
 
 def combler(P, M, long_m=4.0, pente_mini=50.0):
@@ -137,7 +157,11 @@ def relief():
             for c in "gd":
                 P[c][r[c][0]], M[c][r[c][0]] = r[c][1], r[c][2]
     for c in "gd":
-        P[c], M[c] = combler(P[c], nettoyer(M[c]))
+        P[c], M[c] = combler(P[c], nettoyer(M[c])); E, N = V[c]; d = ((P[c][..., :2] - E[:, None, :2]) * N[:, None]).sum(2); h = P[c][..., 2] - E[:, None, 2]
+        for m in corrections().get("otees", []):
+            if m["cote"] == c:
+                M[c] &= ~_zone(m, s, d, h)
+        t, _ = _taches(M[c]); M[c] &= t
     return s, P, M
 
 

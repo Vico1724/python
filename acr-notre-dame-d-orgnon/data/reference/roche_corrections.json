@@ -1,0 +1,98 @@
+{
+ "note": "Relecture à l'œil du masque de roche (29/12/2026), PK final. Lue par scripts/roche_lidar.py (corrections). otees : la photo ne montre pas de roche ; pleines : la photo montre un front continu.",
+ "otees": [
+  {
+   "cote": "d",
+   "pk_debut_m": 1399.5,
+   "pk_fin_m": 1413.0,
+   "source": "photos des PK de relevé 1404 et 1409 : talus d'herbe, de lierre et de feuilles mortes, aucune roche"
+  },
+  {
+   "cote": "d",
+   "pk_debut_m": 1586.0,
+   "pk_fin_m": 1594.2,
+   "source": "photo du PK de relevé 1595 : pente de feuilles mortes"
+  },
+  {
+   "cote": "d",
+   "pk_debut_m": 1598.4,
+   "pk_fin_m": 1609.0,
+   "source": "photo du PK de relevé 1605 : pente de feuilles mortes et de petites plantes"
+  },
+  {
+   "cote": "g",
+   "pk_debut_m": 2094.5,
+   "pk_fin_m": 2105.8,
+   "haut_mini_m": 0.75,
+   "source": "photo du PK de relevé 2100 : talus de terre et d'aiguilles ; seul un banc bas de 40 à 60 cm est de la roche"
+  }
+ ],
+ "pleines": [
+  {
+   "cote": "d",
+   "pk_debut_m": 35.0,
+   "pk_fin_m": 79.0,
+   "de_m": 0.12,
+   "a_m": 3.4,
+   "haut_mini_m": 0.22,
+   "haut_maxi_m": 2.7,
+   "pente_mini_deg": 24.0,
+   "source": "photos des PK de relevé 38, 57 et 73 : front de calcaire gris continu, haut de 1 à 2,5 m, au bord même de la route"
+  },
+  {
+   "cote": "d",
+   "pk_debut_m": 3191.0,
+   "pk_fin_m": 3209.5,
+   "de_m": 0.55,
+   "a_m": 3.0,
+   "haut_mini_m": 0.3,
+   "haut_maxi_m": 2.4,
+   "pente_mini_deg": 17.0,
+   "source": "photo du PK de relevé 3212 : butte rocheuse grise et moussue continue"
+  },
+  {
+   "cote": "g",
+   "pk_debut_m": 3131.0,
+   "pk_fin_m": 3141.0,
+   "de_m": 0.4,
+   "a_m": 4.5,
+   "haut_mini_m": 0.2,
+   "haut_maxi_m": 3.0,
+   "pente_mini_deg": 24.0,
+   "source": "photo du PK final 3131 : éboulis clair et gros rocher gris jusqu'au pont de Peyruis"
+  },
+  {
+   "cote": "d",
+   "pk_debut_m": 86.3,
+   "pk_fin_m": 88.8,
+   "de_m": 0.15,
+   "a_m": 3.0,
+   "haut_mini_m": 0.3,
+   "haut_maxi_m": 1.8,
+   "pente_mini_deg": 20.0,
+   "source": "photo du PK final 86 : grande dalle grise au pied du talus"
+  },
+  {
+   "cote": "d",
+   "pk_debut_m": 82.6,
+   "pk_fin_m": 84.7,
+   "de_m": 0.4,
+   "a_m": 3.0,
+   "haut_mini_m": 0.7,
+   "haut_maxi_m": 2.0,
+   "pente_mini_deg": 20.0,
+   "source": "photo du PK final 86 : seconde dalle grise, à mi-hauteur du talus"
+  },
+  {
+   "cote": "g",
+   "pk_debut_m": 4164.5,
+   "pk_fin_m": 4169.8,
+   "de_m": 0.8,
+   "a_m": 5.0,
+   "haut_mini_m": 0.35,
+   "haut_maxi_m": 1.7,
+   "pente_mini_deg": 13.0,
+   "source": "photo du PK final 4170 : dalle de marne blanche nue"
+  }
+ ]
+}
