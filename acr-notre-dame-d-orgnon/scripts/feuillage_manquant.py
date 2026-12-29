@@ -145,9 +145,9 @@ def _objets():
     return np.array(out).reshape(-1, 2)
 
 
-def completer(S, F, arbres, arbustes, otes, lignes, B, axe, sol, marque):
+def completer(S, F, arbres, arbustes, otes, lignes, B, axe, sol, marque, vides=None):
     """arbres, arbustes : lignes déjà faites par 10b ; otes : (centres, rayons, hauteurs) des plantes que les photos ne montrent plus ou ôtées à la main ;
-    lignes : troncs_photos.lignes_de_vue(). Rend (lignes d'arbres.csv à ajouter, bilan)."""
+    lignes : troncs_photos.lignes_de_vue() ; vides : cubes où les photos voient le ciel (ciel_photos.vide), à ne pas remplir. Rend (lignes d'arbres.csv à ajouter, bilan)."""
     import plantes_du_bord as pb
     import troncs_photos
     from scipy.cluster.vq import kmeans2
@@ -166,7 +166,7 @@ def completer(S, F, arbres, arbustes, otes, lignes, B, axe, sol, marque):
             X = P[o[a:z]]; k = int(math.ceil(len(X) / PAR_BOULE)); l = kmeans2(X, k, minit="++", seed=29, iter=25)[1] if k > 1 else np.zeros(len(X), int); boules += [X[l == i] for i in range(k) if (l == i).sum() >= GAIN_MINI]
     boules.sort(key=lambda X: -len(X))
     A = [r for r in arbres if v(r, "bord_m") < 25 and r["maillage"] not in ("", "aucun")]; chemin = {r["maillage"].rsplit("/", 1)[-1]: r["maillage"] for r in A}; Xa = np.array([(float(r["x_l93"]) + v(r, "decale_x_m"), float(r["y_l93"]) + v(r, "decale_y_m"), float(r["z_sol_m"]) + 0.5 * (v(r, "rehausse_m") + float(r["hauteur_m"]))) for r in A]); Ra = np.array([0.5 * float(r["diametre_houppier_m"]) for r in A]); Ka = cKDTree(Xa)
-    co, Ro, Ho = otes; Ko = cKDTree(co) if len(co) else None; obj = _objets(); Kobj = cKDTree(obj) if len(obj) else None; rng = np.random.default_rng(2912); L = []; refus = {"deborde": 0, "peu_de_gain": 0, "sur_la_route": 0, "ote_des_photos": 0, "objet": 0}
+    co, Ro, Ho = otes; Ko = cKDTree(co) if len(co) else None; obj = _objets(); Kobj = cKDTree(obj) if len(obj) else None; rng = np.random.default_rng(2912); L = []; refus = {"deborde": 0, "peu_de_gain": 0, "sur_la_route": 0, "ote_des_photos": 0, "objet": 0, "dans_le_ciel": 0}
     for X in boules:
         m0 = X.mean(0); R = max(2.0 * math.sqrt(0.5 * (X[:, 0].var() + X[:, 1].var())), 0.6); ht = max(3.46 * X[:, 2].std(), 0.9); w = Ka.query_ball_point(m0, 7.0) or [int(Ka.query(m0)[1])]; i = min(w, key=lambda j: np.linalg.norm(Xa[j] - m0) - Ra[j])
         m = min((x for x in MODELES[famille(A[i]["essence"])] if x in chemin), key=lambda x: abs(math.log(F[x][1] / (2 * F[x][2].max()) / (ht / (2 * R))))); _, hm, prof, _, _ = F[m]; s0 = math.sqrt(ht / hm * R / prof.max()); zc = float((prof ** 2 * (np.arange(10) + 0.5)).sum() / (prof ** 2).sum()) * hm / 10
@@ -177,6 +177,8 @@ def completer(S, F, arbres, arbustes, otes, lignes, B, axe, sol, marque):
             s = s0 * f; zp = m0[2] - zc * s; k, D = dedans(S, F, m0[0], m0[1], zp, m, s, 0.0, 0.0); nb, gain = int(D.sum()), int((D & man[k]).sum())
             if gain < GAIN_MINI:
                 break
+            if vides is not None and (D & vides[k]).sum() > 0.06 * nb:
+                cause = "dans_le_ciel"; continue
             if (D & ((S.b[k] < 0.3)[:, None] & (H < 4.3)[None])).any():
                 cause = "sur_la_route"; continue
             if (D & ~L1[k]).sum() > HORS_MAXI * nb:

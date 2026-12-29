@@ -320,6 +320,7 @@ def main():
     lacet = rng.uniform(-180, 180, n); lacet = np.where(ang > 0, np.degrees(np.arctan2(-u[:, 1], u[:, 0])), lacet); tang = np.where(ang > 0, -ang, np.where(buis, 0.0, rng.uniform(-2.5, 2.5, n)))
     axe = B[1]["axe"][:, :2]; F = pb.formes()
     # étages et cimes que le laser n'a pas vus : rétrécis ou ôtés
+    import ciel_photos
     import feuillage_manquant
     scene = feuillage_manquant.Scene(); M = []
     for i in np.flatnonzero(garde & ~buis & (b < 14)):
@@ -334,37 +335,47 @@ def main():
                 L_.append((chemin, s * f, pied + (0.0 if f == 1.0 else (0.5 if e else 1.0) * (1 - f) * F[chemin.rsplit("/", 1)[1]][1] * s), *w))
         feuillage[i] = L_
     from scipy.spatial import cKDTree
-    da = cKDTree(axe).query(V["xy"])[0]; arbres, arbustes = [], []; troncs = collections.Counter(); reduits = []; inclines = []; sauts = []          # sauts : le houppier vient au bout du tronc mesuré, jamais l'inverse
-    for i in np.flatnonzero(garde):
-        def ligne(chemin, s, pied, x, y, haut, lac):
-            chemin = pb.saison(chemin, V["xy"][i])
-            return {"x_l93": f"{x:.2f}", "y_l93": f"{y:.2f}", "z_sol_m": f"{z[i]:.2f}", "hauteur_m": f"{haut:.2f}", "dist_axe_m": f"{da[i]:.1f}", "pk_m": f"{pk[i]:.1f}", "cote": "gauche" if t[i] < 0 else "droite",
-                    "famille_jeu": chemin[len("/Game/"):].rsplit("/", 1)[0], "element_jeu_propose": chemin.rsplit("/", 1)[1], "maillage": chemin, "echelle": f"{s:.3f}", "rehausse_m": f"{pied:.2f}",
-                    "lacet_deg": f"{lac:.1f}", "tangage_deg": f"{tang[i]:.1f}", "bord_m": f"{b[i]:.2f}"}
-        if buis[i]:
-            arbustes.append(ligne(B_["maillage"][i], B_["echelle"][i], 0.0, *V["xy"][i], B_["haut_modele"][i], lacet[i]) | {"diametre_m": f"{2 * B_['rayon'][i]:.2f}"}); continue
-        T = None if bout[i] else pb.tronc(feuillage[i], V["H"][i], V["ess"][i], V["diam"][i], alea[i], ang[i], V["forme"][i]); diam = 0.0 if bout[i] else V["diam"][i] if np.isfinite(V["diam"][i]) else float(pb.diametre(V["ess"][i], V["H"][i]))
-        saut = np.zeros(2); tige = None
-        for e, (chemin, s, pied, recul, part) in enumerate(feuillage[i]):
-            m = chemin.rsplit("/", 1)[1]; x, y = V["xy"][i]; ecart = dec[i] * part + ext[i] * recul * (e > 0 or pied < 0.1) - saut
-            if mesure[i]:                                             # tronc au penchant mesuré : chaque étage est centré sur lui, à sa hauteur
-                z_ = pb.vise(m, s, pied, len(feuillage[i])) if not e else pied + 0.3 * F[m][1] * s; tau = u[i] * math.sin(math.radians(ang[i])); g_ = dec[i] + tau * z_ - pente[i] * z_
-                ecart = (pb.trace_du_tronc(tige, [z_])[0] if e and tige else pente[i] * z_ + g_ * min(1.0, float(ecart_permis(z_)) / max(math.hypot(*g_), 1e-6))) - tau * z_ + ext[i] * recul * (e > 0 or pied < 0.1)
-            lac = lacet[i] if ang[i] > 0 else (lacet[i] + 137.0 * e + 180) % 360 - 180
-            q = ligne(chemin, s, pied, x, y, pied + F[m][1] * s, lac) | {"diametre_houppier_m": f"{2 * F[m][2].max() * s:.1f}", "essence": nom[i], "regle_essence": MARQUE, "detection": "étage de feuillage" if e else "photo" if V["photo"][i] else "laser", "tronc_diam_m": "0.00" if e else f"{diam:.2f}", "decale_x_m": f"{ecart[0]:.2f}", "decale_y_m": f"{ecart[1]:.2f}"}
-            if T and not e:
-                haut_ = pb.vise(m, s, pied, len(feuillage[i])); w = np.array([math.cos(math.radians(lac)), -math.sin(math.radians(lac))]) * math.sin(math.radians(-tang[i])) * haut_ + ecart; m_, s_, base_, la_, ta_, ro_ = pb.courber(T, w, haut_, pente[i], bool(mesure[i]))          # NDO (29/12/2026) : le bas du tronc suit la pente vue sur les photos
-                q |= {"tronc": m_, "tronc_echelle": f"{s_:.3f}", "tronc_base_m": f"{base_:.2f}", "tronc_lacet_deg": f"{la_:.1f}", "tronc_tangage_deg": f"{ta_:.1f}", "tronc_roulis_deg": f"{ro_:.1f}"}; saut = w - pb.trace_du_tronc(q, [haut_])[0]; ecart = ecart - saut; q |= {"decale_x_m": f"{ecart[0]:.2f}", "decale_y_m": f"{ecart[1]:.2f}"}; sauts.append(math.hypot(*saut)); tige = q; troncs[m_] += 1; inclines.append(math.hypot(ta_, ro_))
-            arbres.append(q)
-        if abs(max(p + F[c.rsplit("/", 1)[1]][1] * s for c, s, p, *_ in feuillage[i]) - V["H"][i]) > 0.5:
-            reduits.append(i)
+    da = cKDTree(axe).query(V["xy"])[0]; pousse = {}; absents = set(); vides = ciel_photos.vide(scene)
+    # deux passes : la première donne la vraie place de chaque houppier ; on le compare alors au ciel que les photos voient (ciel_photos.py), puis tout est refait avec sa taille corrigée
+    for passe in (0, 1):
+        arbres, arbustes = [], []; troncs = collections.Counter(); reduits = []; inclines = []; sauts = []; cles = []          # sauts : le houppier vient au bout du tronc mesuré, jamais l'inverse
+        for i in np.flatnonzero(garde):
+            if i in absents:
+                continue
+            def ligne(chemin, s, pied, x, y, haut, lac):
+                chemin = pb.saison(chemin, V["xy"][i])
+                return {"x_l93": f"{x:.2f}", "y_l93": f"{y:.2f}", "z_sol_m": f"{z[i]:.2f}", "hauteur_m": f"{haut:.2f}", "dist_axe_m": f"{da[i]:.1f}", "pk_m": f"{pk[i]:.1f}", "cote": "gauche" if t[i] < 0 else "droite",
+                        "famille_jeu": chemin[len("/Game/"):].rsplit("/", 1)[0], "element_jeu_propose": chemin.rsplit("/", 1)[1], "maillage": chemin, "echelle": f"{s:.3f}", "rehausse_m": f"{pied:.2f}",
+                        "lacet_deg": f"{lac:.1f}", "tangage_deg": f"{tang[i]:.1f}", "bord_m": f"{b[i]:.2f}"}
+            if buis[i]:
+                arbustes.append(ligne(B_["maillage"][i], B_["echelle"][i], 0.0, *V["xy"][i], B_["haut_modele"][i], lacet[i]) | {"diametre_m": f"{2 * B_['rayon'][i]:.2f}"}); continue
+            T = None if bout[i] else pb.tronc(feuillage[i], V["H"][i], V["ess"][i], V["diam"][i], alea[i], ang[i], V["forme"][i]); diam = 0.0 if bout[i] else V["diam"][i] if np.isfinite(V["diam"][i]) else float(pb.diametre(V["ess"][i], V["H"][i]))
+            saut = np.zeros(2); tige = None
+            for e, (chemin, s, pied, recul, part) in enumerate(feuillage[i]):
+                m = chemin.rsplit("/", 1)[1]; x, y = V["xy"][i]; ecart = dec[i] * part + ext[i] * recul * (e > 0 or pied < 0.1) - saut
+                if mesure[i]:                                             # tronc au penchant mesuré : chaque étage est centré sur lui, à sa hauteur
+                    z_ = pb.vise(m, s, pied, len(feuillage[i])) if not e else pied + 0.3 * F[m][1] * s; tau = u[i] * math.sin(math.radians(ang[i])); g_ = dec[i] + tau * z_ - pente[i] * z_
+                    ecart = (pb.trace_du_tronc(tige, [z_])[0] if e and tige else pente[i] * z_ + g_ * min(1.0, float(ecart_permis(z_)) / max(math.hypot(*g_), 1e-6))) - tau * z_ + ext[i] * recul * (e > 0 or pied < 0.1)
+                libre_ = pousse.get((i, e), np.zeros(2)); ecart = ecart + libre_            # houppier poussé hors du ciel des photos : le haut du tronc se courbe vers lui, le pied garde son penchant
+                lac = lacet[i] if ang[i] > 0 else (lacet[i] + 137.0 * e + 180) % 360 - 180
+                q = ligne(chemin, s, pied, x, y, pied + F[m][1] * s, lac) | {"diametre_houppier_m": f"{2 * F[m][2].max() * s:.1f}", "essence": nom[i], "regle_essence": MARQUE, "detection": "étage de feuillage" if e else "photo" if V["photo"][i] else "laser", "tronc_diam_m": "0.00" if e else f"{diam:.2f}", "decale_x_m": f"{ecart[0]:.2f}", "decale_y_m": f"{ecart[1]:.2f}"}
+                if T and not e:
+                    haut_ = pb.vise(m, s, pied, len(feuillage[i])); w = np.array([math.cos(math.radians(lac)), -math.sin(math.radians(lac))]) * math.sin(math.radians(-tang[i])) * haut_ + ecart; m_, s_, base_, la_, ta_, ro_ = pb.courber(T, w, haut_, pente[i], bool(mesure[i]))          # NDO (29/12/2026) : le bas du tronc suit la pente vue sur les photos
+                    q |= {"tronc": m_, "tronc_echelle": f"{s_:.3f}", "tronc_base_m": f"{base_:.2f}", "tronc_lacet_deg": f"{la_:.1f}", "tronc_tangage_deg": f"{ta_:.1f}", "tronc_roulis_deg": f"{ro_:.1f}"}; saut = w - pb.trace_du_tronc(q, [haut_])[0]; ecart = ecart - saut; q |= {"decale_x_m": f"{ecart[0]:.2f}", "decale_y_m": f"{ecart[1]:.2f}"}; sauts.append(math.hypot(*saut)); tige = q; troncs[m_] += 1; inclines.append(math.hypot(ta_, ro_))
+                arbres.append(q); cles.append((i, e))
+            if abs(max(p + F[c.rsplit("/", 1)[1]][1] * s for c, s, p, *_ in feuillage[i]) - V["H"][i]) > 0.5:
+                reduits.append(i)
+        if passe == 0:
+            pas_vus, bilan["silhouettes_sur_le_ciel"] = ciel_photos.accorder_les_arbres(scene, F, vides, arbres, cles, feuillage, pousse, {i for i in np.flatnonzero(garde) if V["photo"][i]}); absents |= pas_vus
     bilan["houppiers_ramenes_au_bout_de_leur_tronc"] = {"plus_de_15_cm": int(sum(s > 0.15 for s in sauts)), "plus_de_1_m": int(sum(s > 1.0 for s in sauts))}
+    scene.L = (scene.L & ~vides) | ciel_photos.vide(scene, "A")            # le laser est de 2021 : là où les photos de 2025 voient le ciel, son feuillage n'existe plus ; ailleurs les arbres ont poussé
     # rien devant la roche que les photos montrent nue : buissons et étages ôtés, arbres rapetissés autour de leur cime ou de leur pied
     regards = feuillage_manquant.regards_vers_la_roche(); trop = feuillage_manquant.devant_la_roche(F, arbres, regards); trop_b = feuillage_manquant.devant_la_roche(F, arbustes, regards); arbustes = [q for i, q in enumerate(arbustes) if i not in trop_b]
     for i in trop:
         q = arbres[i]; s = float(q["echelle"]); haut = F[q["element_jeu_propose"]][1] * s; q["echelle"] = f"{0.7 * s:.3f}"; q["rehausse_m"] = f"{float(q['rehausse_m']) + (0.3 * haut if float(q['rehausse_m']) > 0.5 else 0.0):.2f}"; q["hauteur_m"] = f"{float(q['rehausse_m']) + 0.7 * haut:.2f}"; q["diametre_houppier_m"] = f"{0.7 * float(q['diametre_houppier_m']):.1f}"
     arbres = [q for i, q in enumerate(arbres) if not (i in trop and q["detection"] == "étage de feuillage")]; bilan["devant_la_roche_nue"] = {"buissons_otes": len(trop_b), "arbres_et_etages": len(trop)}
-    plus, bilan["feuillage_du_laser"] = feuillage_manquant.completer(scene, F, arbres, arbustes, disparus[0], lignes, B, axe, sol, MARQUE); trop = feuillage_manquant.devant_la_roche(F, plus, regards); arbres += [q for i, q in enumerate(plus) if i not in trop]; bilan["feuillage_du_laser"] |= taille | {"otes_devant_la_roche": len(trop)}
+    plus, bilan["feuillage_du_laser"] = feuillage_manquant.completer(scene, F, arbres, arbustes, disparus[0], lignes, B, axe, sol, MARQUE, vides); trop = feuillage_manquant.devant_la_roche(F, plus, regards); arbres += [q for i, q in enumerate(plus) if i not in trop]; bilan["feuillage_du_laser"] |= taille | {"otes_devant_la_roche": len(trop)}
+    arbres, bilan["silhouettes_sur_le_ciel_ajouts"] = ciel_photos.accorder_les_etages(scene, F, vides, arbres)
     arbres, bilan["feuillage_sans_support"] = feuillage_manquant.raccrocher(F, arbres, B, sol)
     # au-delà du couloir : le semis de l'étape 10, avec l'essence de la carte
     fa, fb = OUT / "arbres.csv", OUT / "arbustes.csv.gz"; r = list(csv.DictReader(open(fa, encoding="utf-8"))); champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if q.get("regle_essence") != MARQUE]
