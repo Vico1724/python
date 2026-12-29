@@ -2246,6 +2246,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     axe_ = plantes_du_bord.bords()[1]["axe"][plantes_du_bord.bords()[0] > sous_bois_photos.APRES_ARRIVEE - 20, :2]; pres_ = np.flatnonzero(((xy > axe_.min(0) - 30) & (xy < axe_.max(0) + 30)).all(1) & ~np.isin(choix, pierres_))
     p2_, _, b2_, _ = plantes_du_bord.au_bord(xy[pres_], plantes_du_bord.bords()); ras_ = pres_[(p2_ > sous_bois_photos.APRES_ARRIVEE) & (b2_ > 2.2)]; hautes_ = ras_[np.isin(choix[ras_], [noms.index(n) for n in ("DryGrass06/SM_Drygrass06", "WildGrass/SM_WildGrass03")])]
     choix[hautes_] = noms.index("DryGrass05/SM_Drygrass05"); ech[hautes_] = rng.uniform(0.6, 0.9, len(hautes_)); ech[ras_] *= 0.5; print(f"  herbes : {len(ras_)} touffes rases dans les prés tondus d'après l'arrivée")
+    import prairies                                     # NDO (29/12/2026) : prés, herbes hautes et bas-côtés herbeux relus à l'œil : leurs propres touffes, plus bas, remplacent celles-ci
+    hors_ = np.isin(choix, pierres_) | ~prairies.dans(xy); print(f"  herbes : {int((~hors_).sum())} touffes de la carte ôtées des prés relus"); xy, choix, ech = xy[hors_], choix[hors_], ech[hors_]
     g = m08.to_gltf(np.column_stack([xy, np.zeros(len(xy))]), ref).astype(float)
     zs = sol(g[:, 0], g[:, 2])
     ok = np.isfinite(zs)
@@ -2264,6 +2266,11 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     p0_, p1_, reste_ = HERBES["pente_rare_deg"]
     garde_p = rng.random(len(g)) < np.clip(1.0 - (1.0 - reste_) * (pente - p0_) / (p1_ - p0_), reste_, 1.0)
     g, choix, ech, gx, gz, pente = g[garde_p], choix[garde_p], ech[garde_p], gx[garde_p], gz[garde_p], pente[garde_p]
+    xq, nq, eq, fq = prairies.semer()                   # NDO : touffes des prés relus ; l'herbe rase est enfoncée dans le sol pour n'en montrer que la pointe
+    if len(xq):
+        lq = 0.32 * np.array([HERBES["maillages"][n]["largeur_m"] for n in nq]) * eq; gq = m08.to_gltf(np.column_stack([xq, np.zeros(len(xq))]), ref).astype(float); zq = sol(gq[:, 0], gq[:, 2]); u_ = 0.45; z4 = [sol(gq[:, 0] + a_, gq[:, 2] + b_) for a_, b_ in ((u_, 0), (-u_, 0), (0, u_), (0, -u_))]
+        ok = np.isfinite(zq) & np.isfinite(z4).all(0) & (shapely.distance(zone, shapely.points(xq[:, 0], xq[:, 1])) > 0.05 + lq); gq[:, 1] = zq - 0.03 - fq; dx_, dz_ = (z4[0] - z4[1]) / (2 * u_), (z4[2] - z4[3]) / (2 * u_); ok &= np.hypot(dx_, dz_) < 1.4; gq, nq, eq, dx_, dz_ = gq[ok], nq[ok], eq[ok], dx_[ok], dz_[ok]
+        g = np.vstack([g, gq]); choix = np.concatenate([choix, np.array([noms.index(n) for n in nq])]); ech = np.concatenate([ech, eq]); gx = np.concatenate([gx, dx_]); gz = np.concatenate([gz, dz_]); pente = np.degrees(np.arctan(np.hypot(gx, gz))); garde_p = np.concatenate([garde_p, np.ones(len(gq), bool)]); print(f"  herbes : {len(gq)} touffes dans les prés et bas-côtés herbeux relus sur les photos")
     # NDO : herbe des talus rocheux (marne, corniches), posée sur la roche elle-même là où les photos la montrent
     import paquet_roche
     import roche_lidar

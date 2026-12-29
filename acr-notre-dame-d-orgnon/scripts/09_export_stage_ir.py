@@ -231,7 +231,7 @@ def sol_physique(ch, ref, rapport):
         gj = json.loads((OUT / "annexes_revetues.geojson").read_text(encoding="utf-8"))
         polys = []
         for f in gj["features"]:
-            if f["geometry"]["type"] in ("Polygon", "MultiPolygon"):
+            if f["geometry"]["type"] in ("Polygon", "MultiPolygon") and "décor seul" not in str(f["properties"].get("type")):          # NDO : la suite de la route après le stop n'a pas de collision
                 g = geo_shape(f["geometry"])
                 polys.append(shapely.transform(g, lambda c: np.column_stack(TO_L93.transform(c[:, 0], c[:, 1]))))
         if polys:
@@ -1713,7 +1713,7 @@ def controle_annexes(st, sol, prims, need):
     terrain = Sol({"GRS+": prims["GRS+"]})
     rng = np.random.default_rng(3)
     for f in gj["features"]:
-        if f["geometry"]["type"] != "Polygon":
+        if f["geometry"]["type"] != "Polygon" or "décor seul" in str(f["properties"].get("type")):
             continue
         g = shapely.transform(geo_shape(f["geometry"]), lambda c: np.column_stack(TO_L93.transform(c[:, 0], c[:, 1])))
         g = g.buffer(-0.3)

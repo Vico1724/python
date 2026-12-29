@@ -206,6 +206,10 @@ def emprises_degagees(racine):
         poly = shapely.Polygon(np.vstack([B + n * d0, (B + n * d1)[::-1]])).buffer(0)
         if not poly.is_empty:
             out.append((poly, e["matiere"]))
+    f = f.with_name("carrefours_annexes.json")                       # NDO : la D480 continue après le stop (étape 12) : ni plantes, ni herbe sur l'enrobé
+    for e in json.loads(f.read_text(encoding="utf-8")).get("suites_de_la_route", []) if f.exists() else []:
+        L = shapely.LineString(e["axe_l93"]); s0 = L.project(shapely.Point(e["depart_l93"])); s = np.arange(s0 + 1.0, min(s0 + e["longueur_m"], L.length), 1.0)
+        out.append((shapely.LineString([L.interpolate(v).coords[0] for v in s]).buffer(e["largeur_m"] / 2 + 1.0, cap_style="flat"), "terre"))
     return out + pistes_ign(racine)
 
 

@@ -195,7 +195,9 @@ def poser(P, m16, ref, ch):
             w = csv.writer(fh, lineterminator="\n"); w.writerow(["id", "x_cm", "y_cm", "z_cm", "lacet_deg", "hauteur_voulue_m", "pk_m", "echelle", "tangage_deg", "roulis_deg"]); w.writerows(lot)
         e = P.ajoute({"type": "InstanceGroup", "nom": f"GC_Litiere_{nom}", "maillage_jeu": chemin, "present_au_catalogue": False, "fichier": f.as_posix(), "nombre": len(lot), "composant": "HierarchicalInstancedStaticMeshComponent", "collision": "NoCollision",
                       "hauteur_native_cm": None, "echelle": "colonne « echelle » de la table, maillage posé tel quel", "distances_de_disparition_cm": DISPARITION_CM, "ombre_dynamique": False, "retirees_sur_chaussee": 0, "essais": essais}); bilan[e["nom"]] = len(lot)
-    print(f"  liseré du bord de l'enrobé : {sum(bilan.values())} plaques, {len(bilan)} modèles"); return bilan
+    print(f"  liseré du bord de l'enrobé : {sum(bilan.values())} plaques, {len(bilan)} modèles")
+    import tapis                                             # 29/12/2026 : feuilles et aiguilles en relief sur les talus et dans les sous-bois, au-delà du liseré
+    bilan.update(tapis.poser(P, m16, ref)); return bilan
 
 
 if __name__ == "__main__":

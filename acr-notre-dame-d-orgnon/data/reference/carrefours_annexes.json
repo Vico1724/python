@@ -12,5 +12,122 @@
   "distance_min_obstacle_m": 0.8,
   "remarque": "Décision du directeur (12/11/2026) : piquets et rubalise seulement. Dimensions des maillages du jeu inconnues (catalogue de noms seulement). Sur la vidéo n° 2 (t ≈ 182-186 s), la fermeture réelle est un grillage avertisseur orange à panneaux à chevrons, tendu du pied du grand pin jusqu'au bloc blanc (panneau bleu) au bout du parapet de pierre ; des rubalises bordent les accotements de la D3D."
  },
- "carrefours": []
+ "carrefours": [],
+ "suites_de_la_route": [
+  {
+   "nom": "D480 vers Plan-d'Aups, après le stop",
+   "axe_l93": [
+    [
+     921232.61,
+     6253191.47
+    ],
+    [
+     921236.37,
+     6253192.84
+    ],
+    [
+     921240.0,
+     6253194.5
+    ],
+    [
+     921248.0,
+     6253197.4
+    ],
+    [
+     921256.8,
+     6253201.69
+    ],
+    [
+     921259.4,
+     6253205.5
+    ],
+    [
+     921264.3,
+     6253209.8
+    ],
+    [
+     921266.6,
+     6253211.8
+    ],
+    [
+     921275.2,
+     6253214.8
+    ],
+    [
+     921282.3,
+     6253215.3
+    ],
+    [
+     921278.3,
+     6253200.5
+    ],
+    [
+     921273.1,
+     6253192.3
+    ],
+    [
+     921264.0,
+     6253184.7
+    ],
+    [
+     921259.6,
+     6253177.7
+    ],
+    [
+     921257.9,
+     6253169.0
+    ],
+    [
+     921258.4,
+     6253163.4
+    ],
+    [
+     921280.4,
+     6253133.4
+    ],
+    [
+     921281.1,
+     6253131.2
+    ],
+    [
+     921282.4,
+     6253127.8
+    ],
+    [
+     921282.6,
+     6253123.3
+    ],
+    [
+     921281.0,
+     6253113.6
+    ],
+    [
+     921276.2,
+     6253101.1
+    ],
+    [
+     921267.3,
+     6253086.2
+    ],
+    [
+     921260.5,
+     6253074.3
+    ]
+   ],
+   "depart_l93": [
+    921240.0,
+    6253194.5
+   ],
+   "pk": [
+    6100.0,
+    6158.0
+   ],
+   "longueur_m": 150.0,
+   "largeur_m": 4.2,
+   "largeur_depart_m": 3.92,
+   "raccord_m": 15.0,
+   "recalage_max_m": 3.5,
+   "source": "BD TOPO, tronçons TRONROUT0000000075231702, TRONROUT0000000224641263 et TRONROUT0000000075233181 (D480, 4 m), recalés sur la banquette du MNT à 0,5 m ; décor seul, sans collision : le pilote s'arrête au stop"
+  }
+ ]
 }

@@ -46,7 +46,9 @@ SOL = {"paillis": (0.470, 0.430, 0.372), "aiguilles": (0.446, 0.376, 0.291), "he
 # Hors dépôt : sans elles, l'aperçu se contente d'un bruit. (couche : fichier, côté du motif en m, clarté gardée du grain)
 GRAINS = Path("/home/user/donnees/cc0/sols")
 GRAIN = {"paillis": ("gravel_ground_01", 3.0), "aiguilles": ("forest_leaves_04", 2.0), "herbe_verte": ("leafy_grass", 3.0), "herbe_seche": ("withered_grass", 4.0), "terre": ("forest_ground_04", 3.0),
-         "roche": ("rocks_ground_05", 4.0), "enrobe": ("tarred_gravel", 2.0)}
+         "roche": ("rocks_ground_05", 4.0)}
+# Contraste des couches (puissance appliquée au grain, moyenne gardée) : le sol de l'aperçu était trop lisse (écart type / moyenne 0,23 à 0,30, contre 0,30 à 0,43 sur les photos)
+RELEVE = {"aiguilles": 1.55, "terre": 1.55, "paillis": 1.30}
 MATIERES = {"MI_GC_Enrobe": (0.50, 0.49, 0.47), "MI_GC_Beton": (0.66, 0.64, 0.59), "MI_GC_Dalle": (0.45, 0.45, 0.45),
             "MI_GC_Pont_enduit": (0.47, 0.43, 0.37), "MI_GC_Pont_dessus": (0.55, 0.50, 0.43), "MI_GC_Pont_pierre": (0.44, 0.41, 0.36),
             "MI_GC_Pont_dessus_clair": (0.70, 0.66, 0.59), "MI_GC_Pont_beton": (0.64, 0.61, 0.56), "MI_GC_Pont_lisse": (0.55, 0.64, 0.56),
@@ -213,16 +215,16 @@ def couche(N, P, cle, coul, repli):
     f = GRAINS / f"{GRAIN[cle][0]}_diff.jpg"
     if not f.exists():
         return N.grain(rvba(coul), P, repli)
-    im = image(f); q = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(q); m = lin(q.reshape(-1, 4)[::7, :3]).mean(0); k = tuple(float(a / b) for a, b in zip(rvba(coul)[:3], m)) + (1.0,); s = 1.0 / GRAIN[cle][1]
+    im = image(f); q = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(q); e = RELEVE.get(cle, 1.0); m = (lin(q.reshape(-1, 4)[::7, :3]) ** e).mean(0); k = tuple(float(a / b) for a, b in zip(rvba(coul)[:3], m)) + (1.0,); s = 1.0 / GRAIN[cle][1]
     v = N.n("ShaderNodeVectorMath", {0: P, 1: (s, s, s)}, operation="MULTIPLY").outputs[0]; x = N.n("ShaderNodeTexImage", {"Vector": v}, image=image(f), projection="BOX", projection_blend=0.3).outputs["Color"]
+    if e != 1.0:
+        x = N.n("ShaderNodeGamma", {0: x, 1: e}).outputs[0]
     return N.melange(1.0, N.melange(1.0, x, k, "MULTIPLY"), N.n("ShaderNodeCombineColor", {i: N.bruit(P, 0.35, 3.0, 0.86, 1.14) for i in range(3)}).outputs[0], "MULTIPLY")
 
 
 def matiere_simple(nom, coul):
     N = Noeuds(nom); P = N.n("ShaderNodeNewGeometry").outputs["Position"]
-    if nom == "MI_GC_Enrobe" and (GRAINS / "tarred_gravel_diff.jpg").exists():
-        c = couche(N, P, "enrobe", coul, []); N.t.links.new(N.n("ShaderNodeBump", {"Height": N.n("ShaderNodeRGBToBW", {0: c}).outputs[0], "Strength": 0.4, "Distance": 0.01}).outputs[0], N.b.inputs["Normal"]); return N.fini(c)
-    if nom == "MI_GC_Enrobe":                                       # enduit gravillonné : gros grain, plages claires
+    if nom == "MI_GC_Enrobe":                                       # enduit gravillonné : grain fin et serré, plages claires (une texture de gravier y semait des points blancs, vus sur 41 images du premier tour)
         N.relief(P, 90.0, 0.35, 0.006); return N.fini(N.grain(rvba(coul), P, [(160.0, 0.55, 1.45), (1.3, 0.90, 1.10), (0.12, 0.93, 1.07)]))
     if "Lisse" in nom or "Trou" in nom:
         return N.fini(rvba(coul))

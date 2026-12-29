@@ -270,6 +270,9 @@ def main():
         m_par = paquet_roche.carte_de_roche(tr, forme); m_par[sur_route] = 0.0
         for k in COUCHES:
             p[k] *= (1.0 - 0.9 * m_par)
+        import prairies                                      # NDO (29/12/2026) : prés, herbes hautes et bas-côtés herbeux relus à l'œil
+        if prairies.FICHIER.exists():
+            prairies.peindre(p, forme, tr, sur_route)
         p["cailloux"] += 0.75 * m_par; p["terre"] += 0.12 * m_par; del m_par
         print(f"sol près de la route : {len(ll)} points de 50 cm peints d'après les photos 360°, poids moyen {poids_lu.mean():.2f}", flush=True)
         del pres, d_ext, pr_, champs
