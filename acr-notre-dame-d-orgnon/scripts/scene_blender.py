@@ -38,10 +38,10 @@ import bpy  # noqa: E402
 # Portée de chargement autour des caméras, en mètres
 PORTEE = {"terrain_jeu": 700.0, "lointain": 1e9, "falaises": 2500.0, "route": 500.0, "ouvrages": 400.0, "autre": 400.0,
           "arbres": 450.0, "reelles": 450.0, "broussailles": 240.0, "troncs": 220.0, "versants": 2200.0, "garrigue": 260.0, "arbustes": 260.0, "herbes": 70.0, "litiere": 60.0}
-# Couleurs (sRVB, 0 à 1) des six couches du sol : teintes mesurées sur les photos par rapport à l'enrobé (teinte_du_bord.py, enrobé 0,50/0,49/0,47).
+# Couleurs (sRVB, 0 à 1) des six couches du sol : teintes mesurées sur les photos par rapport à l'enrobé (carte_du_sol.COUCHES, enrobé 0,50/0,49/0,47).
 # Celles que le jeu montrera dépendent de ses propres textures, dont la couleur moyenne est inconnue ici : à comparer en jeu.
-SOL = {"paillis": (0.50, 0.445, 0.38), "aiguilles": (0.45, 0.385, 0.315), "herbe_verte": (0.36, 0.40, 0.22),
-       "herbe_seche": (0.50, 0.44, 0.31), "terre": (0.49, 0.41, 0.33), "roche": (0.62, 0.58, 0.52)}
+SOL = {"paillis": (0.470, 0.430, 0.372), "aiguilles": (0.446, 0.376, 0.291), "herbe_verte": (0.36, 0.40, 0.22),
+       "herbe_seche": (0.50, 0.44, 0.31), "terre": (0.443, 0.377, 0.306), "roche": (0.470, 0.411, 0.337)}
 # Grain des couches : textures libres (Poly Haven, CC0) qui tiennent lieu de celles du jeu, absentes du cloud ; ramenées aux couleurs ci-dessus.
 # Hors dépôt : sans elles, l'aperçu se contente d'un bruit. (couche : fichier, côté du motif en m, clarté gardée du grain)
 GRAINS = Path("/home/user/donnees/cc0/sols")
@@ -51,17 +51,17 @@ MATIERES = {"MI_GC_Enrobe": (0.50, 0.49, 0.47), "MI_GC_Beton": (0.66, 0.64, 0.59
             "MI_GC_Pont_enduit": (0.47, 0.43, 0.37), "MI_GC_Pont_dessus": (0.55, 0.50, 0.43), "MI_GC_Pont_pierre": (0.44, 0.41, 0.36),
             "MI_GC_Pont_dessus_clair": (0.70, 0.66, 0.59), "MI_GC_Pont_beton": (0.64, 0.61, 0.56), "MI_GC_Pont_lisse": (0.55, 0.64, 0.56),
             "MI_GC_Pont_trou": (0.03, 0.03, 0.03)}
-FEUILLAGE = {  # essence du jeu -> (feuille sRVB, écorce sRVB, taille de feuille m, feuilles, genre)
-    "AleppoPine": ((0.78, 0.74, 0.47), (0.46, 0.38, 0.32), 0.105, 15000, "pin"), "BlackpineMonteCarlo": ((0.55, 0.56, 0.36), (0.40, 0.33, 0.28), 0.105, 15000, "pin"),
-    "Boxthorn": ((0.60, 0.60, 0.34), (0.38, 0.32, 0.26), 0.055, 16000, "buisson"), "Blackmaple": ((0.51, 0.475, 0.21), (0.45, 0.41, 0.35), 0.10, 16000, "feuillu"),
-    "BlackmapleMonteCarlo": ((0.51, 0.475, 0.21), (0.45, 0.41, 0.35), 0.10, 16000, "feuillu"), "Cypress": ((0.22, 0.29, 0.16), (0.38, 0.31, 0.25), 0.06, 9000, "buisson"),
-    "CypressWildMonteCarlo": ((0.24, 0.31, 0.17), (0.38, 0.31, 0.25), 0.08, 9000, "buisson"), "CypressHedge": ((0.24, 0.31, 0.17), (0.38, 0.31, 0.25), 0.05, 5000, "buisson"),
-    "Olivetree": ((0.48, 0.52, 0.40), (0.46, 0.42, 0.37), 0.06, 14000, "feuillu"), "Willow": ((0.66, 0.68, 0.43), (0.38, 0.32, 0.26), 0.035, 3500, "buisson"),
-    "WillowFlower": ((0.71, 0.69, 0.42), (0.36, 0.30, 0.24), 0.03, 2500, "buisson"), "Fig": ((0.38, 0.46, 0.23), (0.45, 0.42, 0.38), 0.12, 9000, "feuillu"),
+FEUILLAGE = {  # essence du jeu -> (feuille sRVB, écorce sRVB, taille de feuille m, feuilles, genre) ; teintes réglées le 29/12 sur huit panoramas, photo et rendu ramenés à la même lumière (outils/teintes_des_vues.py)
+    "AleppoPine": ((0.60, 0.60, 0.44), (0.46, 0.38, 0.32), 0.105, 15000, "pin"), "BlackpineMonteCarlo": ((0.55, 0.56, 0.36), (0.40, 0.33, 0.28), 0.105, 15000, "pin"),
+    "Boxthorn": ((0.49, 0.505, 0.375), (0.38, 0.32, 0.26), 0.055, 16000, "buisson"), "Blackmaple": ((0.57, 0.54, 0.30), (0.45, 0.41, 0.35), 0.10, 16000, "feuillu"),
+    "BlackmapleMonteCarlo": ((0.57, 0.54, 0.30), (0.45, 0.41, 0.35), 0.10, 16000, "feuillu"), "Cypress": ((0.38, 0.44, 0.28), (0.38, 0.31, 0.25), 0.06, 9000, "buisson"),
+    "CypressWildMonteCarlo": ((0.38, 0.44, 0.28), (0.38, 0.31, 0.25), 0.08, 9000, "buisson"), "CypressHedge": ((0.24, 0.31, 0.17), (0.38, 0.31, 0.25), 0.05, 5000, "buisson"),
+    "Olivetree": ((0.48, 0.52, 0.40), (0.46, 0.42, 0.37), 0.06, 14000, "feuillu"), "Willow": ((0.59, 0.60, 0.42), (0.38, 0.32, 0.26), 0.035, 3500, "buisson"),
+    "WillowFlower": ((0.62, 0.61, 0.42), (0.36, 0.30, 0.24), 0.03, 2500, "buisson"), "Fig": ((0.38, 0.46, 0.23), (0.45, 0.42, 0.38), 0.12, 9000, "feuillu"),
     "Smoketree": ((0.42, 0.32, 0.28), (0.40, 0.35, 0.30), 0.08, 9000, "feuillu")}
 AIGUILLES = 1.6                                                    # bouquets d'aiguilles des pins pour une feuille d'avant (surface un peu plus faible : houppiers plus légers)
-HERBE = {"Greengrass03": ((0.33, 0.41, 0.16), 260), "GreengrassLong02": ((0.36, 0.43, 0.18), 200), "Drygrass05": ((0.62, 0.55, 0.36), 240), "Drygrass06": ((0.60, 0.53, 0.34), 220),
-         "WildGrass": ((0.50, 0.49, 0.29), 160)}
+HERBE = {"Greengrass03": ((0.42, 0.49, 0.23), 2100), "GreengrassLong02": ((0.44, 0.50, 0.25), 1300), "Drygrass05": ((0.64, 0.57, 0.38), 1700), "Drygrass06": ((0.62, 0.55, 0.36), 1500),
+         "WildGrass": ((0.52, 0.52, 0.32), 900)}                      # couleur, nombre de brins
 
 
 def lin(c):
@@ -258,7 +258,7 @@ def matiere_sol(nom, m1, m2, carte, clarte):
 
 # Lumière renvoyée de feuille en feuille, que l'aperçu ne calcule pas : part de la couleur ajoutée partout, réglée sur l'ombre des photos (teintes_des_vues.py)
 AMBIANCE = (1.35, 0.12); TEINTE_OMBRE = (1.0, 0.845, 0.711)                # lumière du ciel à l'ombre : force, et distance (m) à laquelle les objets voisins la cachent ; réglées pour que la route à l'ombre soit 6,2 / 5,3 / 4 fois moins claire qu'au soleil (R, V, B), comme sur les 1 241 photos
-LUEUR = {"pin": 0.28, "Boxthorn": 0.16, "Olivetree": 0.2, "Cypress": 0.25, "Blackmaple": 0.06, "Willow": 0.22, "Fig": 0.15, "grass": 0.4}
+LUEUR = {"pin": 1.2, "Boxthorn": 0.4, "Olivetree": 0.6, "Cypress": 0.6, "Blackmaple": 2.2, "Willow": 0.3, "Fig": 0.6, "grass": 0.8}
 
 
 def matiere_feuille(nom, coul, translucide=0.5, variation=0.22):
@@ -321,8 +321,8 @@ def plante(essence, nom, haut, large, profil, mats, fin=False):
     rt = np.clip({"pin": 0.17, "feuillu": 0.19, "buisson": 0.24}[genre] * r.max() * rng.uniform(0.7, 1.35, nt), 0.05, 1.6); rr = np.maximum(rm - rt * 0.8, 0.0) * q
     T = np.column_stack([rr * np.cos(a), rr * np.sin(a), np.clip(zt, rt * 0.5, haut - rt * 0.45)])
     n = int(n * min(1.0, (haut / 4.0) ** 0.7 + 0.25)); taille *= min(1.0, 0.4 + haut / 8.0)
-    # surface de feuilles : quatre fois la silhouette au moins, sinon les grands modèles (posés à petite échelle près de la route) semblaient nus
-    manque = 4.0 * float((2 * r[z >= nu]).sum() * haut / 10) / (n * 1.05 * taille ** 2 * (2.2 if genre == "pin" else 1.0)); n = int(n * min(max(manque, 1.0), 1.6)); taille *= math.sqrt(max(manque / 1.6, 1.0)); n = int(n * (AIGUILLES if genre == "pin" else 1.0)); i = rng.choice(nt, n, p=rt ** 2 / (rt ** 2).sum()); d = rng.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
+    # surface de feuilles : quatre fois la silhouette au moins (pins : presque trois, on voit le ciel et les branches au travers), sinon les grands modèles (posés à petite échelle près de la route) semblaient nus
+    manque = (2.8 if genre == "pin" else 4.0) * float((2 * r[z >= nu]).sum() * haut / 10) / (n * 1.05 * taille ** 2 * (2.2 if genre == "pin" else 1.0)); n = int(n * min(max(manque, 1.0), 1.6)); taille *= math.sqrt(max(manque / 1.6, 1.0)); n = int(n * (AIGUILLES if genre == "pin" else 1.0)); i = rng.choice(nt, n, p=rt ** 2 / (rt ** 2).sum()); d = rng.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
     ap = np.array([1.0, 1.0, 0.55 if genre == "pin" else 0.75]); C = T[i] + d * (rt[i] * rng.uniform(0.55, 1.0, n) ** 0.5)[:, None] * ap; C[:, 2] = np.clip(C[:, 2], 0.02, haut)
     P, F = _aiguilles(C, 2.2 * taille, rng) if genre == "pin" else _cartes(C, taille, rng); nu_ = np.repeat(np.clip(0.9 + 0.35 * (C[:, 2] - T[i][:, 2]) / rt[i] + rng.normal(0, 0.14, n), 0.35, 1.5), len(P) // n)
     ch = []; ep = {"pin": 0.018, "feuillu": 0.02, "buisson": 0.010}[genre] * haut
@@ -344,7 +344,7 @@ def plante(essence, nom, haut, large, profil, mats, fin=False):
 def touffe(nom, haut, large, mats):
     coul, n = next(v for k, v in HERBE.items() if k.lower() in nom.lower()); rng = np.random.default_rng(zlib.crc32(nom.encode()))
     a, q = rng.uniform(0, 2 * math.pi, n), np.sqrt(rng.uniform(0, 1, n)) * large / 2; B = np.column_stack([q * np.cos(a), q * np.sin(a), np.full(n, -0.02)]); h = haut * rng.uniform(0.35, 1.0, n)
-    d = rng.normal(0, 0.45, (n, 2)) * h[:, None]; S = B + np.column_stack([d, h]); w = np.column_stack([-np.sin(a), np.cos(a), np.zeros(n)]) * (0.006 + 0.012 * large)
+    d = rng.normal(0, 0.45, (n, 2)) * h[:, None]; S = B + np.column_stack([d, h]); w = np.column_stack([-np.sin(a), np.cos(a), np.zeros(n)]) * (0.0015 + 0.0025 * large)          # brins de 5 à 10 mm de large
     M = (B + S) / 2 + np.column_stack([-d * 0.15, 0.1 * h]); P = np.stack([B - w, B + w, M + w * 0.7, M - w * 0.7, S], 1).reshape(-1, 3); k = 5 * np.arange(n)[:, None]
     F = np.vstack([k + [0, 1, 2], k + [0, 2, 3], k + [3, 2, 4]]).astype(np.int32)
     me = maillage(nom, P, F, attributs={"nuance": (np.repeat(rng.uniform(0.7, 1.25, n), 5), "FLOAT")}); me.materials.append(mats(nom, coul))

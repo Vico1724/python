@@ -2,6 +2,7 @@
 
     python scripts/sol_des_photos.py            # cloud seulement (il faut les photos), 45 min -> data/reference/sol_des_photos.npz
     python scripts/sol_des_photos.py ranger     # refait le rangement depuis la dernière lecture (15 s)
+    python scripts/sol_des_photos.py couleur    # refait seulement la carte de couleur (un quart d'heure)
     python scripts/sol_des_photos.py reprendre  # après un déplacement des bords : ne relit que les colonnes qui ont bougé (quelques minutes)
 
 Les relevés (bords_lus.py) décrivent le bord tous les 10 à 15 m ; ici, chaque point des bords (relief de roche_lidar.py, tous les 25 cm) est
@@ -10,7 +11,8 @@ jugée sur l'enrobé de la même photo) :
   vert : feuillage ; sec : herbe jaunie, debout ou couchée ; brun : feuilles mortes, aiguilles, terre ; le reste : gravier, roche, enrobé ;
   la marne et la terre claire ont la même teinte brune que la litière : elles en sont séparées par la couleur mesurée près de l'enrobé (_marne).
 Résultat rangé en plan : colonnes de 25 cm le long de la route, cases de 25 cm depuis le bord de l'enrobé (10 m) ; parts de 0 à 100 ;
-255 = caché ou vu trop en biais. Sur les parois, trop raides pour un plan, une seconde carte suit les rangs de 25 cm de la roche. Utilisé par 15b (matières du sol) et 16 (touffes d'herbe), qui n'ont pas besoin des photos.
+255 = caché ou vu trop en biais. Une troisième carte donne la vraie couleur du sol nu ou couvert de feuilles, divisée par celle de l'enrobé (29/12/2026,
+couleur()) : même lumière pour toutes les photos (lumiere_photos.py), soleil et ombre séparés en chaque point, feuillage vert écarté. Sur les parois, trop raides pour un plan, une seconde carte suit les rangs de 25 cm de la roche. Utilisé par 15b (matières du sol) et 16 (touffes d'herbe), qui n'ont pas besoin des photos.
 Photos : Région Sud, Panoramax, Etalab 2.0.
 """
 from __future__ import annotations
@@ -36,6 +38,7 @@ MARNE = ((1.10, 1.60), (1.60, 1.25), (0.60, 0.95))   # un sol brun est de la mar
 # herbe sèche « vue » là où il n'y en a pas : au pixel, le mélange de feuilles vertes et de feuilles mortes a la teinte de l'herbe jaunie (29/12/2026).
 # Part lue, selon la part de vert, sur les 3,7 km de bords que l'œil a notés sans herbe
 FAUSSE = ((0.0, 0.07, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.87, 1.0), (0.12, 0.24, 0.27, 0.29, 0.28, 0.25, 0.22, 0.18, 0.14, 0.09, 0.0))
+COULEUR = (-2.2, 75.0)                                # logarithme (couleur du sol / enrobé) rangé en 0 à 254 : départ et pas
 BRUT = Path("/home/user/donnees/journaux/sol_photos_brut.npz")                       # hors dépôt
 
 
@@ -45,6 +48,12 @@ def lire():
     if not FICHIER.exists():
         return None
     d = np.load(FICHIER); return {c: {k: np.where(d[f"{c}_{k}"] == 255, np.nan, d[f"{c}_{k}"] / 100.0).astype(np.float32) for k in CLASSES[:3]} for c in "gd"}, float(d["pk0"])
+
+
+def couleur():
+    """({côté: logarithme (colonnes de 50 cm, cases de 50 cm depuis le bord, 3) de la couleur du sol divisée par celle de l'enrobé, nan = non vu}, PK final de la première colonne) ; ou None."""
+    d = np.load(FICHIER) if FICHIER.exists() else {}
+    return ({c: np.where(d[f"{c}_couleur"] == 255, np.nan, d[f"{c}_couleur"] / COULEUR[1] + COULEUR[0]).astype(np.float32) for c in "gd"}, float(d["pk0"])) if "g_couleur" in d else None
 
 
 def _marche(x, a, b):
@@ -185,10 +194,62 @@ def classes(lin, S, O, pas=1.0):
     return tuple(v.astype(np.float32) for v in (vert, sec, brun, clair))
 
 
-def image(id_):
+def image(id_, reduit=2):
     import cv2
     import photos360 as p3
-    im = cv2.imread(str(p3.PHOTOS / "hd" / f"{id_}.jpg"), cv2.IMREAD_REDUCED_COLOR_2)[..., ::-1]; H, L = im.shape[:2]; im = im[int(H * 0.30):int(H * 0.80)]; lin = cv2.GaussianBlur(im, (0, 0), 0.8).astype(np.float32) / 255; return np.where(lin < 0.04045, lin / 12.92, ((lin + 0.055) / 1.055) ** 2.4).astype(np.float32), H, L, int(H * 0.30)
+    im = cv2.imread(str(p3.PHOTOS / "hd" / f"{id_}.jpg"), {2: cv2.IMREAD_REDUCED_COLOR_2, 4: cv2.IMREAD_REDUCED_COLOR_4}[reduit])[..., ::-1]; H, L = im.shape[:2]; im = im[int(H * 0.30):int(H * 0.80)]; lin = cv2.GaussianBlur(im, (0, 0), 0.8).astype(np.float32) / 255; return np.where(lin < 0.04045, lin / 12.92, ((lin + 0.055) / 1.055) ** 2.4).astype(np.float32), H, L, int(H * 0.30)
+
+
+VOITURE = ((0, 45, 90, 135, 180), (-26, -30, -44, -34, -26))          # la voiture du relevé cache tout sous cette élévation, selon la direction (degrés)
+
+
+@functools.lru_cache(maxsize=1)
+def _lumieres():
+    import lumiere_photos as lp
+    return lp.lire_table()
+
+
+def vraie_couleur(lin, id_, vert, L):
+    """Image linéaire R, V, B (bande de la photo) -> (log de la couleur du sol divisée par celle de l'enrobé éclairé pareil) x poids, et poids.
+    Au soleil ou à l'ombre ? La clarté le dit presque toujours ; pour une pierre blanche à l'ombre, c'est la couleur : aucun sol n'est plus bleu que l'enrobé."""
+    import cv2
+    import lumiere_photos as lp
+    G, S0, O = _lumieres()[id_]; rel = lp.vraie(lin) - (lp.gain(G, (np.arange(L) + 0.5) / L * 360 - 180) + S0)[None]; l = np.log(np.exp(rel) @ rl.LUM.astype(np.float32))
+    w = 1.0 / (1.0 + np.exp(-2.0 * np.clip((l - np.log(0.30)) / 0.35 + (rel[..., 0] - rel[..., 2] - np.log(1.15)) / 0.35, -8, 8))); w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 3.0)
+    p = lp.fiable(lin) * (1.0 - vert) ** 2 * np.abs(2.0 * w - 1.0); rho = np.clip(rel - (1.0 - w)[..., None] * (O - S0).astype(np.float32), -3.5, 2.0); return cv2.GaussianBlur(np.dstack([rho * p[..., None], p]).astype(np.float32), (0, 0), 0.8)
+
+
+def _teinte(a):
+    """Une photo au quart de sa taille : couleur vraie du sol en chaque maille de 25 cm (cinq points par maille). Rend (côté, première colonne, couleur x poids et poids)."""
+    import cv2
+    import chaussee_photos as cp
+    cv2.setNumThreads(1); i, lots = a; ids, q, C, _ = cp.poses(); lin, H, L, y0 = image(ids[i], 4); r, g, b = lin[..., 0], lin[..., 1], lin[..., 2]; mx = lin.max(-1); d = np.maximum(mx - lin.min(-1), 1e-6); t = np.where(mx == r, (g - b) / d, np.where(mx == g, 2 + (b - r) / d, 9)) * 60
+    W = vraie_couleur(lin, ids[i], np.clip((d / np.maximum(mx, 1e-6) - 0.25) / 0.15, 0, 1) * np.clip((t - 42) / 10, 0, 1) * (t < 190), L); out = []
+    for c, j0, X in lots:
+        n, K = X.shape[:2]; az, el, D = (v.reshape(n, K) for v in cp.projeter(X.reshape(-1, 3), q[i], C[i])); e = X - C[i]; haut = np.degrees(np.arctan2(e[..., 2], np.hypot(e[..., 0], e[..., 1]))); avant = np.maximum.accumulate(np.concatenate([np.full((n, 1), -90.0), haut[:, :-1]], 1), axis=1)
+        vu = np.isfinite(haut) & (haut > avant - 0.4) & (el > np.interp(np.abs(az), *VOITURE)) & (el < 34) & (np.abs(np.degrees(np.gradient(np.radians(haut), axis=1))) > 0.12); u, g_ = np.gradient(X, axis=1), np.gradient(X, axis=0) if n > 1 else np.zeros_like(X); u, g_ = (v / np.maximum(np.linalg.norm(v, axis=2, keepdims=True), 1e-6) for v in (u, g_)); m = 0
+        for a_, b_ in ((0, 0), (-0.08, -0.08), (0.08, -0.08), (-0.08, 0.08), (0.08, 0.08)):
+            az, el, _ = cp.projeter((X + a_ * g_ + b_ * u).reshape(-1, 3), q[i], C[i]); m = m + cv2.remap(W, ((az / 360 + 0.5) * L - 0.5).reshape(n, K).astype(np.float32), ((0.5 - el / 180) * H - 0.5 - y0).reshape(n, K).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) / 5
+        out.append((c, j0, np.nan_to_num(m) * (vu / np.maximum(D, 1.0) ** 2)[..., None].astype(np.float32)))
+    return out
+
+
+def lire_couleur():
+    """Couleur vraie du sol sur toutes les photos, ajoutée à la dernière lecture (un quart d'heure)."""
+    import chaussee_photos as cp
+    import pk_releve
+    t0 = time.time(); Z = dict(np.load(BRUT)); s = Z["s"]; sr = pk_releve.convertir(s, de="final", vers="releve"); _, _, _, sp = cp.poses(); J = []; K = {c: np.zeros((len(s), RANGS, 4), np.float32) for c in "gd"}
+    for i in np.argsort(sp):
+        j = np.flatnonzero(np.abs(sr - sp[i]) <= AVANCE)
+        if len(j):
+            J.append((int(i), [(c, int(j[0]), Z[f"P{c}"][j[0]:j[-1] + 1]) for c in "gd"]))
+    with ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("spawn")) as ex:
+        for m, out in enumerate(ex.map(_teinte, J, chunksize=8)):
+            for c, j0, k in out:
+                K[c][j0:j0 + len(k)] += k
+            if m % 200 == 199:
+                print(f"{m + 1} photos, {time.time() - t0:.0f} s", flush=True)
+    np.savez(BRUT, **{k: v for k, v in Z.items() if k not in ("Kg", "Kd")}, Kg=K["g"], Kd=K["d"]); print(f"couleur lue en {time.time() - t0:.0f} s", flush=True)
 
 
 def _photo(a):
@@ -202,7 +263,7 @@ def _photo(a):
     V = np.dstack(classes(lin, *lumiere(lire(lin, az[None], el[None])[0]))); V = [cv2.GaussianBlur(V, (0, 0), s) for s in (3.0, 6.0, 12.0)]; out = []
     for c, j0, X in lots:
         n, K = X.shape[:2]; az, el, D = cp.projeter(X.reshape(-1, 3), q[i], C[i]); az, el, D = (v.reshape(n, K) for v in (az, el, D)); d = X - C[i]; haut = np.degrees(np.arctan2(d[..., 2], np.hypot(d[..., 0], d[..., 1])))
-        avant = np.maximum.accumulate(np.concatenate([np.full((n, 1), -90.0), haut[:, :-1]], 1), axis=1); vu = np.isfinite(haut) & (haut > avant - 0.4) & (el > -53) & (el < 34); taille = np.degrees(np.gradient(np.radians(haut), axis=1)); vu &= np.abs(taille) > 0.12; k = np.where(D < 3.0, 2, np.where(D < 7.0, 1, 0)); v = np.zeros((n, K, 4), np.float32)
+        avant = np.maximum.accumulate(np.concatenate([np.full((n, 1), -90.0), haut[:, :-1]], 1), axis=1); vu = np.isfinite(haut) & (haut > avant - 0.4) & (el > np.interp(np.abs(az), *VOITURE)) & (el < 34); taille = np.degrees(np.gradient(np.radians(haut), axis=1)); vu &= np.abs(taille) > 0.12; k = np.where(D < 3.0, 2, np.where(D < 7.0, 1, 0)); v = np.zeros((n, K, 4), np.float32)
         for z in range(3):
             v = np.where((k == z)[..., None], lire(V[z], az, el), v)
         out.append((c, j0, np.where(vu[..., None], v, 0), (vu / np.maximum(D, 1.0) ** 2).astype(np.float32)))
@@ -247,7 +308,7 @@ def main(reprise=False):
         k = deja[c] >= 0
         if k.any():
             V[c][k], D[c][k] = Z[f"V{c}"][deja[c][k]], Z[f"D{c}"][deja[c][k]]
-    np.savez(BRUT, s=s, **{f"P{c}": P[c][:, :RANGS].astype(np.float64) for c in "gd"}, **{f"V{c}": V[c] for c in "gd"}, **{f"D{c}": D[c].astype(np.float32) for c in "gd"}); ranger(); print(f"{time.time() - t0:.0f} s")
+    np.savez(BRUT, s=s, **{f"P{c}": P[c][:, :RANGS].astype(np.float64) for c in "gd"}, **{f"V{c}": V[c] for c in "gd"}, **{f"D{c}": D[c].astype(np.float32) for c in "gd"}); lire_couleur(); ranger(); print(f"{time.time() - t0:.0f} s")
 
 
 def ranger():
@@ -260,8 +321,13 @@ def ranger():
             v = out[f"{c}_{nom}"] = oct_(a[..., j] / np.maximum(b, 1e-9), b > 0); k = v < 255; print(c, f"{nom:5s} vus {k.mean():.2f} ; par mètre depuis le bord :", [round(float(v[:, z:z + 4][k[:, z:z + 4]].mean()) / 100, 2) for z in range(0, CASES, 4)])
         for j, nom in ((0, "vert"), (1, "sec"), (2, "brun")):
             out[f"roche_{c}_{nom}"] = v = oct_(V[..., j], m & (D > 0)); print(c, "sur la roche,", nom, round(float(v[v < 255].mean()) / 100, 2))
+        if f"K{c}" in Z:                                                         # vraie couleur du sol, hors parois, en cases de 50 cm
+            K = Z[f"K{c}"]; i, k = np.nonzero((K[..., 3] > 0) & (u >= 0) & (u < CASES * CASE) & ~m); a = np.zeros(((len(s) + 1) // 2, CASES // 2, 4), np.float32); np.add.at(a, (i // 2, (u[i, k] / (2 * CASE)).astype(int)), K[i, k])
+            ok = a[..., 3] > 0.004; out[f"{c}_couleur"] = np.where(ok[..., None], np.clip(np.round((a[..., :3] / np.maximum(a[..., 3:], 1e-9) - COULEUR[0]) * COULEUR[1]), 0, 254), 255).astype(np.uint8); print(c, f"couleur connue sur {ok.mean():.2f} des cases ; médiane :", np.exp(np.median(a[ok][:, :3] / a[ok][:, 3:], 0)).round(2))
     np.savez_compressed(FICHIER, pk0=s[0], **out); print(f"{FICHIER.name} : {FICHIER.stat().st_size / 1e3:.0f} ko")
 
 
 if __name__ == "__main__":
-    ranger() if sys.argv[1:] == ["ranger"] else main(sys.argv[1:] == ["reprendre"])
+    if sys.argv[1:] == ["couleur"]:
+        lire_couleur()
+    ranger() if sys.argv[1:] in (["ranger"], ["couleur"]) else main(sys.argv[1:] == ["reprendre"])

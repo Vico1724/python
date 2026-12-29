@@ -138,7 +138,7 @@ A_CONFIRMER = ("noms de paramètres confirmés dans le jeu ; M_Simple nommé ici
 # NDO (27/12/2026) : v26 : 44 candidats par mètre, portée 4,5 m, disparition 90 à 140 m. Les photos montrent des bas-côtés et des talus
 # couverts d'herbe et de petites plantes là où le rendu était nu : trois fois plus de touffes, effacées plus près pour garder la fluidité.
 HERBES = {"dossier": "/Game/Foliage/GroundCover", "bande_m": 16.0, "debut_m": 0.35, "portee_m": 6.5,
-          "candidats_par_metre": 120, "par_maille_de_roche": 0.18, "disparition_cm": [7500, 11500], "petit": "GreenGrassLong02/SM_GreengrassLong02",
+          "candidats_par_metre": 120, "frange_par_metre": 5, "frange_marge_m": -0.12, "par_maille_de_roche": 0.18, "disparition_cm": [7500, 11500], "petit": "GreenGrassLong02/SM_GreengrassLong02",
           # pente : au-dessus de pente_min_deg la touffe est couchée sur le terrain (jusqu'à pente_max_deg) ; entre les deux
           # premières valeurs de pente_rare_deg, la part gardée tombe de 1 à la troisième
           "pente_min_deg": 6.0, "pente_max_deg": 55.0, "pente_rare_deg": (34.0, 56.0, 0.5),
@@ -2143,7 +2143,7 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     A, G, D = ch["A"], ch["G"], ch["D"]
     es = ch["zone"] == "es" if "zone" in ch else np.ones(len(A), bool)
     n_par_m = HERBES["candidats_par_metre"]
-    pts = []
+    pts, frange = [], []
     for bord in (G, D):
         nrm = bord[:, :2] - A[:, :2]
         nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
@@ -2153,7 +2153,10 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
         d = d[d < HERBES["bande_m"]]
         k = k[:len(d)]
         pts.append(bord[k, :2] + nrm[k] * d[:, None] + tan[k] * rng.uniform(-0.5, 0.5, (len(k), 1)))
-    xy = np.vstack(pts)
+        # NDO (29/12/2026) : là où les photos montrent de l'herbe au ras de l'enrobé, une frange de petites touffes le borde (la v26 laissait 50 cm nus).
+        # Le bord du modèle est à 20 cm au-delà de l'enrobé visible (bords_chaussee.RECOUVERT) : la frange le couvre d'autant, sans cacher l'enrobé réel.
+        k = np.repeat(np.arange(len(bord)), HERBES["frange_par_metre"]); frange.append(bord[k, :2] + nrm[k] * rng.uniform(0.08, 0.55, (len(k), 1)) + tan[k] * rng.uniform(-0.5, 0.5, (len(k), 1)))
+    fr = np.arange(sum(map(len, pts + frange))) >= sum(map(len, pts)); xy = np.vstack(pts + frange)
     coord = [(e[3] - xy[:, 1]) / pas - 0.5, (xy[:, 0] - e[0]) / pas - 0.5]
     c = {k: ndi.map_coordinates(prop[k], coord, order=1, mode="nearest").astype(np.float32) / 255.0 for k in meta["couches"]}
     paillis = np.clip(1.0 - sum(c.values()), 0.0, 1.0)
@@ -2166,7 +2169,7 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     import plantes_du_bord
     import sol_des_photos
     pk_, t_, b_, _ = plantes_du_bord.au_bord(xy, plantes_du_bord.bords()); vu_, h_, _ = sol_des_photos.au_point(pk_, t_ < 0, b_)
-    w = (1.0 - vu_) * w + vu_ * (0.95 * h_ + 0.04)
+    w = np.where(fr, vu_ * h_, (1.0 - vu_) * w + vu_ * (0.95 * h_ + 0.04))
     # NDO (29/12/2026) : là où les photos de septembre montrent du feuillage vert, ce sont des arbustes (posés par 10b) : l'herbe ne pousse qu'entre eux
     w *= 1.0 - 0.9 * np.clip(sol_des_photos.verdure_au_point(pk_, t_ < 0, b_), 0.0, 1.0)
     garde = rng.random(len(xy)) < w
@@ -2199,13 +2202,17 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
         sel = choix == i
         ech[sel] = rng.uniform(m["echelle"][0], m["echelle"][1], sel.sum())
         rayon[sel] = 0.4 * m["largeur_m"] * ech[sel]
+    u_ = rng.random(len(xy)) < 0.5
+    for n, e0_, e1_, sel in (("GreenGrass03/SM_Greengrass03", 0.40, 0.70, fr & vert & u_), (HERBES["petit"], 0.32, 0.60, fr & vert & ~u_), ("DryGrass05/SM_Drygrass05", 0.32, 0.55, fr & ~vert)):          # NDO : frange, 7 à 18 cm de haut
+        choix[sel] = noms.index(n); ech[sel] = rng.uniform(e0_, e1_, sel.sum()); rayon[sel] = 0.4 * HERBES["maillages"][n]["largeur_m"] * ech[sel]
     petit = noms.index(HERBES["petit"])
-    trop_pres = garde & (dist < 0.3 + rayon)
+    trop_pres = garde & ~fr & (dist < 0.3 + rayon)
     choix[trop_pres] = petit                         # près du bord : la plus petite touffe, à petite échelle
     mp = HERBES["maillages"][HERBES["petit"]]
     ech[trop_pres] = rng.uniform(mp["echelle"][0], (mp["echelle"][0] + mp["echelle"][1]) / 2, trop_pres.sum())
     rayon[trop_pres] = 0.4 * mp["largeur_m"] * ech[trop_pres]
-    garde &= dist >= 0.3 + rayon
+    garde &= dist >= np.where(fr, HERBES["frange_marge_m"], 0.3) + rayon
+    print(f"  herbes : {int((garde & fr).sum())} petites touffes au ras de l'enrobé, là où les photos montrent de l'herbe")
     xy, choix, ech = xy[garde], choix[garde], ech[garde]
     import couvert_bas                                  # NDO : herbe haute mesurée au laser, là où les photos lisent de l'herbe
     xh, hh = couvert_bas.herbes(rng)

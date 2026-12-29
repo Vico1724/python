@@ -359,16 +359,25 @@ def diametre(mesure, accord, attendu, oeil=np.nan):
     return np.exp((a * np.log(np.where(a > 0, mesure, 1.0)) + b * np.log(np.where(b > 0, 0.8 * oeil, 1.0)) + c * np.log(attendu)) / (a + b + c))
 
 
+def candidats():
+    """Troncs trouvés, assez bien notés, sans les poteaux ni les panneaux relevés : (n, 10) x, y, largeur mesurée, note, distance au bord, accord des photos, PK final, place affinée (x, y), gardé (places_troncs.py)."""
+    from scipy.spatial import cKDTree
+    P = np.array([[float(r.get(k) or "nan") for k in ("x_l93", "y_l93", "largeur_m", "note", "bord_m", "accord", "pk_m", "x_fin", "y_fin", "garde")] for r in csv.DictReader(open(SORTIE, encoding="utf-8"))]); b = P[:, 4]
+    P = P[np.isfinite(P[:, 2]) & (P[:, 3] >= np.where(b < 0.25, 5.5, np.where(b < 0.8, 4.0, NOTE_MIN)))]                                                                                            # au ras de la route : seulement les plus sûrs
+    X = np.array([[float(o["x_l93"]), float(o["y_l93"])] for o in csv.DictReader(open(REF / "releve_objets.csv", encoding="utf-8")) if o["x_l93"] and o["type"].startswith(("poteau", "panneau", "borne", "barriere", "garde_corps", "citerne"))])
+    return P[cKDTree(X).query(P[:, :2])[0] > 0.6]
+
+
 def troncs():
-    """Troncs trouvés sur les photos, sans les poteaux ni les panneaux relevés : (n, 6) x, y, largeur mesurée, note, distance au bord, accord des photos."""
+    """Vrais troncs, chacun une seule fois, à sa place : (n, 6) x, y, largeur mesurée, note, distance au bord, accord des photos."""
     from scipy.spatial import cKDTree
     if not SORTIE.exists():
         return np.zeros((0, 6))
-    P = np.array([[float(r[k] or "nan") for k in ("x_l93", "y_l93", "largeur_m", "note", "bord_m", "accord")] for r in csv.DictReader(open(SORTIE, encoding="utf-8"))]); b = P[:, 4]
-    P = P[np.isfinite(P[:, 2]) & (P[:, 3] >= np.where(b < 0.25, 5.5, np.where(b < 0.8, 4.0, NOTE_MIN)))]                                                                                            # au ras de la route : seulement les plus sûrs
-    X = np.array([[float(o["x_l93"]), float(o["y_l93"])] for o in csv.DictReader(open(REF / "releve_objets.csv", encoding="utf-8")) if o["x_l93"] and o["type"].startswith(("poteau", "panneau", "borne", "barriere", "garde_corps", "citerne"))])
-    P = P[cKDTree(X).query(P[:, :2])[0] > 0.6]; P = P[np.argsort(-P[:, 3])]; garde = np.ones(len(P), bool)                   # copies d'un même tronc, à 30 ou 50 cm du vrai : la moins bien notée s'en va ; deux brins d'une vraie cépée, aussi bien notés l'un que l'autre, restent
-    for i, j in sorted(cKDTree(P[:, :2]).query_pairs(0.55)):
+    P = candidats(); fin = np.isfinite(P[:, 9]).all()
+    if fin:                                                                  # places_troncs.py est passé : ni doublon ni fantôme, places au centimètre
+        P = P[P[:, 9] > 0]; P[:, :2] = P[:, 7:9]
+    P = P[np.argsort(-P[:, 3]), :6]; garde = np.ones(len(P), bool)                   # copies d'un même tronc, à 30 ou 50 cm du vrai : la moins bien notée s'en va ; deux brins d'une vraie cépée, aussi bien notés l'un que l'autre, restent
+    for i, j in sorted(cKDTree(P[:, :2]).query_pairs(0.55)) if not fin else []:
         if garde[i] and (P[j, 3] < 0.8 * P[i, 3] or np.hypot(*(P[i, :2] - P[j, :2])) < (P[i, 2] + P[j, 2]) / 2 + 0.10):
             garde[j] = False
     P = P[garde]; f = REF / "arbres_remarquables.json"

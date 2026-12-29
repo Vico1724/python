@@ -28,9 +28,9 @@ IMAGES = ROOT / "data" / "reference" / "textures_projet"
 BRUTES = Path("/home/user/donnees/cc0/sols")
 PX, COTE_M = 1024, 1.5                                 # chaque quart de l'image : 1 024 pixels pour 1,50 m
 QUART = {"feuilles": (0, 0), "aiguilles": (1, 0), "gravier": (0, 1), "terre": (1, 1)}
-# teintes voulues (lumière linéaire) : rapport sol / enrobé mesuré x enrobé gris moyen (0,214 ; 0,204 ; 0,187) ; éclaircies d'un sixième et moins orangées
-# le 28/12, avec plus de contraste, après mesure sur huit panoramas (photo / rendu, outils/teintes_des_vues.py : 1,4 à 1,8 fois trop sombres)
-TEINTE = {"feuilles": (0.288, 0.214, 0.150), "aiguilles": (0.276, 0.202, 0.139), "gravier": (0.318, 0.273, 0.220), "terre": (0.280, 0.202, 0.144)}          # encore un sixième plus clair après r8
+# teintes voulues (lumière linéaire), réglées pour que chaque image ait en moyenne la couleur lue sur les photos au premier demi-mètre, dans la même lumière que
+# l'enrobé (sol_des_photos.py couleur, 29/12/2026) : feuilles 0,92 / 0,70 / 0,53 fois l'enrobé, aiguilles 0,86 / 0,66 / 0,51, gravier 1,06 / 0,90 / 0,76, terre 0,86 / 0,65 / 0,50
+TEINTE = {"feuilles": (0.197, 0.144, 0.099), "aiguilles": (0.184, 0.135, 0.095), "gravier": (0.227, 0.185, 0.142), "terre": (0.184, 0.133, 0.094)}
 CONTRASTE = 1.35
 # Largeur d'enrobé couverte, m : trois tailles de plaque. Le bord du modèle est à 20 cm au-delà de l'enrobé VISIBLE sur les photos (bords_chaussee.RECOUVERT) ;
 # jusqu'au 29/12 les plaques n'en couvraient que 11 cm en moyenne, et pas partout : la route paraissait 25 cm trop large.
