@@ -207,7 +207,8 @@ def _rondins(e):
 
 def _cunette(e, sol=None):
     """Dalle de béton en creux léger, du bord de l'enrobé au pied du talus. Largeurs : [[PK, m], …], lues sur les photos vues de dessus.
-    sol : hauteur du terrain du paquet (16) ; la dalle reste toujours au-dessus."""
+    sol : hauteur du terrain du paquet (16) ; la dalle reste toujours au-dessus. Le chant enterré ne compte pas dans l'éclairage du dessus
+    (sinon une ligne noire court le long du talus)."""
     R = _sol(); cote = {"g": "gauche", "d": "droite"}[e["cote"]]; W = np.array(e["largeurs"], float); pk = np.arange(W[0, 0], W[-1, 0] + 1e-6, 0.5); n = len(pk); rng = np.random.default_rng(11); br = np.convolve(rng.normal(size=n + 8), np.ones(5) / 5, "valid")[:n]
     larg = np.maximum(np.interp(pk, W[:, 0], W[:, 1]) * (1 + 0.10 * br), 0.15); PROFIL = ((-0.03, -0.020, 0), (0.0, -0.012, 0), (0.30, -0.030, 1), (0.60, -0.035, 1), (0.88, -0.005, 1), (1.0, 0.012, 1), (1.0, -0.25, 1)); m = len(PROFIL); P = np.zeros((n, m, 3)); UV = np.zeros((n, m, 2)); s = np.r_[0.0, np.cumsum(np.diff(pk))]
     for i in range(n):
@@ -215,7 +216,7 @@ def _cunette(e, sol=None):
             d = a * larg[i] if rel else a; x, y, zb, _ = R.point(pk[i], cote, d); P[i, j] = x, y, zb + h; UV[i, j] = s[i], a * larg[i] if rel else a
     if sol is not None:
         z = sol(P[..., 0].ravel(), P[..., 1].ravel()).reshape(n, m); k = np.isfinite(z) & (np.arange(m) < m - 1)[None] & (np.arange(m) > 1)[None]; P[..., 2] = np.where(k, np.maximum(P[..., 2], z + 0.012), P[..., 2])
-    P[:, -1, 2] = P[:, -2, 2] - 0.25; UV[:, -1, 1] += 0.25; du, dv = np.gradient(P, axis=0), np.gradient(P, axis=1); N = np.cross(du, dv); N *= np.sign(N[..., 2:]) + (N[..., 2:] == 0); N[:, -1] = N[:, -2]; N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
+    P[:, -1, 2] = P[:, -2, 2] - 0.25; UV[:, -1, 1] += 0.25; du, dv = np.gradient(P, axis=0), np.gradient(P, axis=1); N = np.cross(du, dv); N *= np.sign(N[..., 2:]) + (N[..., 2:] == 0); N[:, -2] = N[:, -1] = N[:, -3]; N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
     a, b = np.meshgrid(np.arange(n - 1), np.arange(m - 1), indexing="ij"); q = lambda i, j: (i * m + j).ravel(); T = np.vstack([np.column_stack([q(a, b), q(a + 1, b), q(a + 1, b + 1)]), np.column_stack([q(a, b), q(a + 1, b + 1), q(a, b + 1)])]); M = Pieces(); M.ajoute("beton", P.reshape(-1, 3), N.reshape(-1, 3), UV.reshape(-1, 2), T); return M      # noqa: E731
 
 

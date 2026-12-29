@@ -1,19 +1,19 @@
 {
  "description": "roche nue du bord de route : ruban de mailles de 25 cm (le long du bord, puis de la pente), relief du nuage LiDAR brut ; scripts/roche_lidar.py",
  "surface_m2": {
-  "g": 7827,
-  "d": 2763
+  "g": 7861,
+  "d": 2749
  },
  "part_des_bords": {
-  "g": 0.345,
+  "g": 0.342,
   "d": 0.199
  },
- "hauteur_max_m": 9.0,
- "photos": 913,
+ "hauteur_max_m": 8.6,
+ "photos": 912,
  "enrobe_soleil_sur_ombre": [
-  5.53,
+  5.54,
   4.5,
-  3.67
+  3.69
  ],
  "couleur_mediane_srvb": {
   "g": [

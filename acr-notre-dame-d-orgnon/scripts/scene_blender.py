@@ -59,6 +59,7 @@ FEUILLAGE = {  # essence du jeu -> (feuille sRVB, écorce sRVB, taille de feuill
     "Olivetree": ((0.48, 0.52, 0.40), (0.46, 0.42, 0.37), 0.06, 14000, "feuillu"), "Willow": ((0.55, 0.59, 0.37), (0.38, 0.32, 0.26), 0.035, 3500, "buisson"),
     "WillowFlower": ((0.60, 0.60, 0.36), (0.36, 0.30, 0.24), 0.03, 2500, "buisson"), "Fig": ((0.38, 0.46, 0.23), (0.45, 0.42, 0.38), 0.12, 9000, "feuillu"),
     "Smoketree": ((0.42, 0.32, 0.28), (0.40, 0.35, 0.30), 0.08, 9000, "feuillu")}
+AIGUILLES = 1.6                                                    # bouquets d'aiguilles des pins pour une feuille d'avant (surface un peu plus faible : houppiers plus légers)
 HERBE = {"Greengrass03": ((0.33, 0.41, 0.16), 260), "GreengrassLong02": ((0.36, 0.43, 0.18), 200), "Drygrass05": ((0.62, 0.55, 0.36), 240), "Drygrass06": ((0.60, 0.53, 0.34), 220),
          "WildGrass": ((0.50, 0.49, 0.29), 160)}
 
@@ -279,6 +280,16 @@ def _cartes(C, taille, rng, allonge=1.0, vers=None):
     return P, np.vstack([k + [0, 1, 2], k + [0, 2, 3]]).astype(np.int32)
 
 
+def _aiguilles(C, taille, rng, brins=4):
+    """Bouquets d'aiguilles : `brins` lames fines en éventail depuis un même point, tournées plutôt vers le haut (pins)."""
+    n = len(C); u = rng.normal(size=(n, 3)) + [0, 0, 0.55]; u /= np.linalg.norm(u, axis=1)[:, None]; L = np.asarray(taille) * rng.uniform(0.75, 1.3, n)
+    e = np.cross(u, rng.normal(size=(n, 3))); e /= np.linalg.norm(e, axis=1)[:, None]; f = np.cross(u, e); b = C - 0.45 * u * L[:, None]; P = np.zeros((n, brins, 3, 3))
+    for k in range(brins):
+        a, o = rng.uniform(0.10, 0.85, n)[:, None], (2 * math.pi * k / brins + rng.uniform(0, 1.2, n))[:, None]; d = np.cos(a) * u + np.sin(a) * (np.cos(o) * e + np.sin(o) * f); w = np.cross(d, rng.normal(size=(n, 3))); w *= (0.05 * L / np.linalg.norm(w, axis=1))[:, None]
+        P[:, k, 0], P[:, k, 1], P[:, k, 2] = b - w, b + w, b + d * L[:, None]
+    return P.reshape(-1, 3), np.arange(3 * n * brins, dtype=np.int32).reshape(-1, 3)
+
+
 def _tubes(chemins, cotes=6):
     """Branches : liste de (points (n, 3), rayons (n))."""
     V, T, d = [], [], 0; a = np.arange(cotes) * 2 * math.pi / cotes
@@ -295,7 +306,7 @@ def plante(essence, nom, haut, large, profil, mats, fin=False):
     """Forme d'une plante du jeu à ses vraies dimensions : tronc, branches, et feuillage groupé en touffes dans l'enveloppe mesurée."""
     coul, ecorce, taille, n, genre = FEUILLAGE[essence]; rng = np.random.default_rng(zlib.crc32(nom.encode()))
     if fin:                                                                  # vue de près : feuilles deux fois plus petites, quatre fois plus nombreuses
-        taille, n = taille / 2, n * 4
+        taille, n = (taille / 1.4, n * 2) if genre == "pin" else (taille / 2, n * 4)      # les aiguilles sont déjà fines
     if profil:
         r = np.array(profil["rayons_m"]) * haut / profil["haut_m"]
     else:
@@ -310,9 +321,9 @@ def plante(essence, nom, haut, large, profil, mats, fin=False):
     T = np.column_stack([rr * np.cos(a), rr * np.sin(a), np.clip(zt, rt * 0.5, haut - rt * 0.45)])
     n = int(n * min(1.0, (haut / 4.0) ** 0.7 + 0.25)); taille *= min(1.0, 0.4 + haut / 8.0)
     # surface de feuilles : quatre fois la silhouette au moins, sinon les grands modèles (posés à petite échelle près de la route) semblaient nus
-    manque = 4.0 * float((2 * r[z >= nu]).sum() * haut / 10) / (n * 1.05 * taille ** 2 * (2.2 if genre == "pin" else 1.0)); n = int(n * min(max(manque, 1.0), 1.6)); taille *= math.sqrt(max(manque / 1.6, 1.0)); i = rng.choice(nt, n, p=rt ** 2 / (rt ** 2).sum()); d = rng.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
+    manque = 4.0 * float((2 * r[z >= nu]).sum() * haut / 10) / (n * 1.05 * taille ** 2 * (2.2 if genre == "pin" else 1.0)); n = int(n * min(max(manque, 1.0), 1.6)); taille *= math.sqrt(max(manque / 1.6, 1.0)); n = int(n * (AIGUILLES if genre == "pin" else 1.0)); i = rng.choice(nt, n, p=rt ** 2 / (rt ** 2).sum()); d = rng.normal(size=(n, 3)); d /= np.linalg.norm(d, axis=1)[:, None]
     ap = np.array([1.0, 1.0, 0.55 if genre == "pin" else 0.75]); C = T[i] + d * (rt[i] * rng.uniform(0.55, 1.0, n) ** 0.5)[:, None] * ap; C[:, 2] = np.clip(C[:, 2], 0.02, haut)
-    P, F = _cartes(C, taille, rng, 2.2 if genre == "pin" else 1.0); nu_ = np.repeat(np.clip(0.9 + 0.35 * (C[:, 2] - T[i][:, 2]) / rt[i] + rng.normal(0, 0.14, n), 0.35, 1.5), 4)
+    P, F = _aiguilles(C, 2.2 * taille, rng) if genre == "pin" else _cartes(C, taille, rng); nu_ = np.repeat(np.clip(0.9 + 0.35 * (C[:, 2] - T[i][:, 2]) / rt[i] + rng.normal(0, 0.14, n), 0.35, 1.5), len(P) // n)
     ch = []; ep = {"pin": 0.018, "feuillu": 0.02, "buisson": 0.010}[genre] * haut
     if haut > 1.2:
         top = haut * (0.9 if genre == "pin" else 0.7); zz = np.linspace(-0.3, top, 9); c = np.cumsum(rng.normal(0, 0.012 * haut, (9, 2)), 0) * (genre != "buisson"); axe = np.column_stack([c - c[0], zz])

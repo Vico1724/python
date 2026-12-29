@@ -1,20 +1,20 @@
 {
- "plantes": 78947,
+ "plantes": 78923,
  "arbres_photo": 1115,
  "arbres_photo_retrouves_au_laser": 1014,
  "arbres_photo_ajoutes": 81,
  "exemples_pour_l_essence": 972,
- "essence_juste_en_controle_croise": 0.828,
+ "essence_juste_en_controle_croise": 0.827,
  "par_essence": {
-  "chene_blanc": 26518,
-  "pin_alep": 16230,
-  "buisson_persistant": 15404,
-  "chene_vert": 14442,
-  "buisson_caduc": 2693,
-  "buisson_genevrier": 1678,
-  "buisson_genet": 1314,
-  "buisson_garrigue": 489,
-  "buisson_ronces": 136,
+  "chene_blanc": 26863,
+  "pin_alep": 16211,
+  "buisson_persistant": 15420,
+  "chene_vert": 14097,
+  "buisson_caduc": 2662,
+  "buisson_genevrier": 1672,
+  "buisson_genet": 1282,
+  "buisson_garrigue": 532,
+  "buisson_ronces": 141,
   "olivier": 11,
   "autre:cedre": 7,
   "autre:amandier": 7,
@@ -26,5 +26,5 @@
   "erable": 2,
   "figuier": 1
  },
- "a_moins_de_15_m_du_bord": 22868
+ "a_moins_de_15_m_du_bord": 22848
 }
