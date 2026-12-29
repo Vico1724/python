@@ -264,6 +264,18 @@ def sous_les_murs(ch, bout=0.4, dehors=0.10, creux=0.02):
     return out
 
 
+def bouts_de_mur(ch, loin=1.3, large=0.10, creux=0.03):
+    """Étroites bandes au ras du bord de l'enrobé, 1,3 m au-delà de chaque bout de mur (29/12) : le terrain, découpé autour du mur, y laissait
+    entre lui et la route un jour de 2 à 5 cm par où l'on voyait le vide (Angèle g PK 1920, Peyruis d PK 3142)."""
+    d = charge(); pk = ch["pk"]; A = np.asarray(ch["A"], float)[:, :2]; out = []
+    for m in d["murs"] if d else []:
+        s = _pk_final(ch, m); E = np.asarray(ch["G" if m["cote"] == "gauche" else "D"], float)
+        for q in (np.arange(s[0] - loin, s[0] + 0.31, 0.2), np.arange(s[-1] - 0.3, s[-1] + loin + 0.01, 0.2)):
+            e = np.column_stack([np.interp(q, pk, E[:, k]) for k in range(3)]); n = e[:, :2] - np.column_stack([np.interp(q, pk, A[:, k]) for k in (0, 1)]); n = np.column_stack([n / np.hypot(*n.T)[:, None], np.zeros(len(q))]); z = [0, 0, -creux]
+            pos = np.vstack([e - 0.12 * n + z, e + large * n + z]); k = len(q); i = np.arange(k - 1); tri = np.concatenate([np.column_stack([i, k + i, k + i + 1]), np.column_stack([i, k + i + 1, i + 1])]); bas = np.cross(pos[tri[:, 1]] - pos[tri[:, 0]], pos[tri[:, 2]] - pos[tri[:, 0]])[:, 2] < 0; tri[bas] = tri[bas][:, [0, 2, 1]]; out.append((pos, tri))
+    return out
+
+
 # --- maillages ----------------------------------------------------------------------------
 def _bruit1d(s, graine, periode):
     r = np.random.default_rng(graine); k0 = np.floor(s.min() / periode) - 1; n = int((s.max() / periode) - k0) + 4
@@ -450,7 +462,7 @@ def ajouter(m11, ref, meshes, coll, ch=None):
         nom = a["pont"].lower().replace("è", "e")
         meshes.append(m11.fusion([_pieces(m11, ref, _voute(g, dr, a))], f"pont_{nom}_voute", g["matiere"]))
     if ch is not None:                                                         # assise 7 cm sous le bord : ferme le jour de 3 cm au bout des murs (28/12)
-        meshes.append(m11.fusion([_pieces(m11, ref, [(q, tri, (q[:, :2] - q[0, :2]) / S_PAROI) for q, tri in sous_les_murs(ch, 0.12, -0.02, 0.07)])], "pont_assise", "pont_pierre"))
+        meshes.append(m11.fusion([_pieces(m11, ref, [(q, tri, (q[:, :2] - q[0, :2]) / S_PAROI) for q, tri in sous_les_murs(ch, 0.12, -0.02, 0.07) + bouts_de_mur(ch)])], "pont_assise", "pont_pierre"))
     return bilan
 
 

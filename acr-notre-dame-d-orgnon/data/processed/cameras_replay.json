@@ -43,25 +43,25 @@
   },
   "TvCamera1": {
    "position": [
-    8.136,
-    306.806,
-    -2.573
+    8.181,
+    306.574,
+    0.461
    ],
    "zoom": [
     [
      75.0,
      120.0,
-     18.0,
-     18.0
+     18.5,
+     18.5
     ],
     [
      120.0,
      227.69,
-     18.0,
+     18.5,
      120.0
     ]
    ],
-   "pk_m": -2.0,
+   "pk_m": 1.0,
    "cote": "gauche",
    "decalage_m": 6.0,
    "hauteur_m": 4.5,
@@ -87,29 +87,29 @@
   },
   "TvCamera2": {
    "position": [
-    89.544,
-    298.334,
-    128.119
+    50.481,
+    297.908,
+    116.083
    ],
    "zoom": [
     [
      227.69,
-     307.69,
-     111.7,
+     267.69,
+     54.0,
      18.0
     ],
     [
-     307.69,
+     267.69,
      376.11,
      18.0,
-     96.9
+     120.0
     ]
    ],
-   "pk_m": 187.7,
+   "pk_m": 147.7,
    "cote": "gauche",
    "decalage_m": 2.0,
    "hauteur_m": 1.8,
-   "visibles": 16,
+   "visibles": 15,
    "cibles": 30,
    "portion_pk_m": [
     107.7,
@@ -123,7 +123,7 @@
     "visibles": 7,
     "cibles": 30
    },
-   "deplacement_m": 1.8
+   "deplacement_m": 39.3
   },
   "TvCamera3": {
    "position": [
@@ -222,7 +222,7 @@
    "cote": "gauche",
    "decalage_m": 3.0,
    "hauteur_m": 1.8,
-   "visibles": 18,
+   "visibles": 17,
    "cibles": 37,
    "portion_pk_m": [
     504.8,
@@ -233,7 +233,7 @@
     "pk_m": 627.9,
     "lateral_m": -5.01,
     "hauteur_m": 2.62,
-    "visibles": 0,
+    "visibles": 4,
     "cibles": 39
    },
    "deplacement_m": 6.5
@@ -314,30 +314,30 @@
   },
   "TvCamera8": {
    "position": [
-    844.278,
-    362.274,
-    401.142
+    780.633,
+    364.089,
+    372.53
    ],
    "zoom": [
     [
      1228.81,
-     1308.81,
-     111.5,
+     1238.81,
+     18.1,
      18.0
     ],
     [
-     1308.81,
+     1238.81,
      1411.68,
      18.0,
      120.0
     ]
    ],
-   "pk_m": 1189.4,
+   "pk_m": 1118.8,
    "cote": "droite",
    "decalage_m": 3.0,
-   "hauteur_m": 2.5,
+   "hauteur_m": 1.8,
    "visibles": 16,
-   "cibles": 37,
+   "cibles": 27,
    "portion_pk_m": [
     1108.8,
     1291.7
@@ -347,36 +347,36 @@
     "pk_m": 1189.4,
     "lateral_m": -5.03,
     "hauteur_m": 8.49,
-    "visibles": 16,
+    "visibles": 17,
     "cibles": 37
    },
-   "deplacement_m": 10.6
+   "deplacement_m": 72.6
   },
   "TvCamera9": {
    "position": [
-    980.206,
-    354.604,
-    429.309
+    1011.013,
+    351.29,
+    431.484
    ],
    "zoom": [
     [
      1411.68,
-     1451.68,
-     56.8,
+     1481.68,
+     100.4,
      18.0
     ],
     [
-     1451.68,
+     1481.68,
      1530.86,
      18.0,
-     110.7
+     71.6
     ]
    ],
-   "pk_m": 1331.7,
+   "pk_m": 1361.7,
    "cote": "gauche",
    "decalage_m": 3.0,
-   "hauteur_m": 3.5,
-   "visibles": 13,
+   "hauteur_m": 1.8,
+   "visibles": 19,
    "cibles": 24,
    "portion_pk_m": [
     1291.7,
@@ -390,7 +390,7 @@
     "visibles": 0,
     "cibles": 24
    },
-   "deplacement_m": 40.2
+   "deplacement_m": 14.1
   },
   "TvCamera10": {
    "position": [
@@ -514,14 +514,14 @@
   },
   "TvCamera13": {
    "position": [
-    1572.767,
-    383.977,
-    780.289
+    1571.332,
+    382.406,
+    780.726
    ],
    "zoom": [],
    "pk_m": 2125.3,
    "cote": "gauche",
-   "decalage_m": 4.5,
+   "decalage_m": 3.0,
    "hauteur_m": 1.8,
    "visibles": 11,
    "cibles": 24,
@@ -534,23 +534,23 @@
     "pk_m": 2125.3,
     "lateral_m": 5.03,
     "hauteur_m": 2.5,
-    "visibles": 0,
+    "visibles": 1,
     "cibles": 24
    },
-   "deplacement_m": 11.7
+   "deplacement_m": 10.2
   },
   "TvCamera14": {
    "position": [
-    1478.706,
-    394.424,
-    929.708
+    1479.588,
+    395.32,
+    930.179
    ],
    "zoom": [],
    "pk_m": 2303.1,
    "cote": "gauche",
-   "decalage_m": 2.0,
+   "decalage_m": 3.0,
    "hauteur_m": 1.8,
-   "visibles": 19,
+   "visibles": 17,
    "cibles": 28,
    "portion_pk_m": [
     2223.1,
@@ -561,36 +561,36 @@
     "pk_m": 2285.9,
     "lateral_m": -4.29,
     "hauteur_m": 2.52,
-    "visibles": 4,
+    "visibles": 6,
     "cibles": 28
    },
-   "deplacement_m": 15.9
+   "deplacement_m": 15.8
   },
   "TvCamera15": {
    "position": [
-    1502.167,
-    402.907,
-    1040.386
+    1508.093,
+    401.243,
+    1017.151
    ],
    "zoom": [
     [
      2480.42,
-     2543.42,
-     90.5,
+     2520.42,
+     59.1,
      18.0
     ],
     [
-     2543.42,
+     2520.42,
      2635.69,
      18.0,
-     95.2
+     120.0
     ]
    ],
-   "pk_m": 2423.4,
+   "pk_m": 2400.4,
    "cote": "gauche",
    "decalage_m": 3.0,
-   "hauteur_m": 2.5,
-   "visibles": 15,
+   "hauteur_m": 1.8,
+   "visibles": 19,
    "cibles": 32,
    "portion_pk_m": [
     2360.4,
@@ -604,34 +604,34 @@
     "visibles": 0,
     "cibles": 32
    },
-   "deplacement_m": 9.9
+   "deplacement_m": 25.3
   },
   "TvCamera16": {
    "position": [
-    1639.79,
-    412.099,
-    1094.977
+    1620.486,
+    411.049,
+    1089.205
    ],
    "zoom": [
     [
      2635.69,
-     2735.69,
-     120.0,
+     2715.69,
+     114.9,
      18.0
     ],
     [
-     2735.69,
+     2715.69,
      2844.28,
      18.0,
      120.0
     ]
    ],
-   "pk_m": 2615.7,
+   "pk_m": 2596.1,
    "cote": "gauche",
    "decalage_m": 2.0,
    "hauteur_m": 1.8,
-   "visibles": 29,
-   "cibles": 42,
+   "visibles": 40,
+   "cibles": 40,
    "portion_pk_m": [
     2515.7,
     2724.3
@@ -644,7 +644,7 @@
     "visibles": 0,
     "cibles": 41
    },
-   "deplacement_m": 23.3
+   "deplacement_m": 13.6
   },
   "TvCamera17": {
    "position": [
@@ -704,7 +704,7 @@
    "cote": "gauche",
    "decalage_m": 3.0,
    "hauteur_m": 1.8,
-   "visibles": 21,
+   "visibles": 22,
    "cibles": 24,
    "portion_pk_m": [
     2878.6,
@@ -762,9 +762,9 @@
   },
   "TvCamera20": {
    "position": [
-    1861.106,
-    436.909,
-    1582.186
+    1862.521,
+    436.911,
+    1581.688
    ],
    "zoom": [
     [
@@ -777,18 +777,18 @@
      3255.31,
      3290.82,
      120.0,
-     101.2
+     100.0
     ],
     [
      3290.82,
      3361.83,
-     101.2,
+     100.0,
      18.0
     ]
    ],
    "pk_m": 3239.8,
    "cote": "droite",
-   "decalage_m": 6.0,
+   "decalage_m": 4.5,
    "hauteur_m": 1.8,
    "visibles": 16,
    "cibles": 26,
@@ -804,7 +804,7 @@
     "visibles": 11,
     "cibles": 29
    },
-   "deplacement_m": 59.3
+   "deplacement_m": 58.8
   },
   "TvCamera21": {
    "position": [
@@ -841,36 +841,36 @@
     "pk_m": 3309.5,
     "lateral_m": 4.8,
     "hauteur_m": 8.53,
-    "visibles": 18,
+    "visibles": 17,
     "cibles": 32
    },
    "deplacement_m": 6.8
   },
   "TvCamera22": {
    "position": [
-    1864.658,
-    448.684,
-    1800.592
+    1856.667,
+    446.779,
+    1807.684
    ],
    "zoom": [
     [
      3517.1,
-     3597.1,
-     111.1,
+     3607.1,
+     119.9,
      18.0
     ],
     [
-     3597.1,
+     3607.1,
      3677.18,
      18.0,
-     114.6
+     99.9
     ]
    ],
-   "pk_m": 3477.1,
+   "pk_m": 3487.1,
    "cote": "gauche",
    "decalage_m": 2.0,
-   "hauteur_m": 4.5,
-   "visibles": 10,
+   "hauteur_m": 1.8,
+   "visibles": 22,
    "cibles": 33,
    "portion_pk_m": [
     3397.1,
@@ -884,40 +884,40 @@
     "visibles": 4,
     "cibles": 33
    },
-   "deplacement_m": 19.5
+   "deplacement_m": 27.8
   },
   "TvCamera23": {
    "position": [
-    1619.096,
-    466.723,
-    1915.235
+    1664.82,
+    461.549,
+    1892.026
    ],
    "zoom": [
     [
      3677.18,
-     3772.18,
+     3747.18,
      120.0,
-     120.0
+     99.6
     ],
     [
-     3772.18,
-     3867.18,
-     120.0,
+     3747.18,
+     3817.18,
+     99.6,
      18.0
     ],
     [
-     3867.18,
+     3817.18,
      3933.12,
      18.0,
-     92.5
+     120.0
     ]
    ],
-   "pk_m": 3747.2,
+   "pk_m": 3697.2,
    "cote": "droite",
    "decalage_m": 2.0,
-   "hauteur_m": 4.5,
-   "visibles": 27,
-   "cibles": 37,
+   "hauteur_m": 1.8,
+   "visibles": 25,
+   "cibles": 48,
    "portion_pk_m": [
     3557.2,
     3813.1
@@ -930,20 +930,20 @@
     "visibles": 0,
     "cibles": 44
    },
-   "deplacement_m": 96.7
+   "deplacement_m": 45.6
   },
   "TvCamera24": {
    "position": [
-    1531.599,
-    471.584,
-    2033.199
+    1534.477,
+    471.754,
+    2022.121
    ],
    "zoom": [],
-   "pk_m": 3894.3,
+   "pk_m": 3883.1,
    "cote": "droite",
    "decalage_m": 3.0,
    "hauteur_m": 1.8,
-   "visibles": 14,
+   "visibles": 17,
    "cibles": 24,
    "portion_pk_m": [
     3813.1,
@@ -957,7 +957,7 @@
     "visibles": 0,
     "cibles": 24
    },
-   "deplacement_m": 11.6
+   "deplacement_m": 16.2
   },
   "TvCamera25": {
    "position": [
@@ -995,30 +995,30 @@
   },
   "TvCamera26": {
    "position": [
-    1412.041,
-    476.659,
-    2324.921
+    1407.93,
+    476.679,
+    2333.882
    ],
    "zoom": [
     [
      4135.85,
-     4335.85,
+     4345.85,
      120.0,
      18.0
     ],
     [
-     4335.85,
+     4345.85,
      4421.37,
      18.0,
-     120.0
+     106.3
     ]
    ],
-   "pk_m": 4215.8,
+   "pk_m": 4225.8,
    "cote": "gauche",
    "decalage_m": 3.0,
    "hauteur_m": 4.5,
-   "visibles": 35,
-   "cibles": 41,
+   "visibles": 38,
+   "cibles": 39,
    "portion_pk_m": [
     4015.8,
     4301.4
@@ -1031,34 +1031,34 @@
     "visibles": 13,
     "cibles": 42
    },
-   "deplacement_m": 9.7
+   "deplacement_m": 14.7
   },
   "TvCamera27": {
    "position": [
-    1280.211,
-    482.825,
-    2489.553
+    1334.177,
+    476.567,
+    2460.803
    ],
    "zoom": [
     [
      4421.37,
-     4551.37,
-     120.0,
+     4491.37,
+     100.8,
      18.0
     ],
     [
-     4551.37,
+     4491.37,
      4660.14,
      18.0,
      120.0
     ]
    ],
-   "pk_m": 4431.4,
+   "pk_m": 4371.4,
    "cote": "gauche",
    "decalage_m": 3.0,
-   "hauteur_m": 4.5,
-   "visibles": 35,
-   "cibles": 46,
+   "hauteur_m": 1.8,
+   "visibles": 33,
+   "cibles": 39,
    "portion_pk_m": [
     4301.4,
     4540.1
@@ -1068,10 +1068,10 @@
     "pk_m": 4396.2,
     "lateral_m": 5.03,
     "hauteur_m": 2.49,
-    "visibles": 12,
+    "visibles": 14,
     "cibles": 45
    },
-   "deplacement_m": 36.7
+   "deplacement_m": 27.1
   },
   "TvCamera28": {
    "position": [
@@ -1108,7 +1108,7 @@
     "pk_m": 4713.0,
     "lateral_m": -4.31,
     "hauteur_m": 8.47,
-    "visibles": 15,
+    "visibles": 17,
     "cibles": 54
    },
    "deplacement_m": 57.6
@@ -1143,7 +1143,7 @@
    "cote": "gauche",
    "decalage_m": 3.0,
    "hauteur_m": 1.8,
-   "visibles": 24,
+   "visibles": 23,
    "cibles": 39,
    "portion_pk_m": [
     4909.2,
@@ -1170,7 +1170,7 @@
    "cote": "droite",
    "decalage_m": 3.0,
    "hauteur_m": 1.8,
-   "visibles": 15,
+   "visibles": 21,
    "cibles": 25,
    "portion_pk_m": [
     5102.4,
@@ -1309,7 +1309,7 @@
     "pk_m": 5913.0,
     "lateral_m": 5.59,
     "hauteur_m": 6.97,
-    "visibles": 6,
+    "visibles": 7,
     "cibles": 26
    },
    "deplacement_m": 11.0

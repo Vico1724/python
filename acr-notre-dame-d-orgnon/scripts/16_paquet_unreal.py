@@ -2171,7 +2171,9 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     pk_, t_, b_, _ = plantes_du_bord.au_bord(xy, plantes_du_bord.bords()); vu_, h_, _ = sol_des_photos.au_point(pk_, t_ < 0, b_)
     w = np.where(fr, vu_ * h_, (1.0 - vu_) * w + vu_ * (0.95 * h_ + 0.04))
     # NDO (29/12/2026) : là où les photos de septembre montrent du feuillage vert, ce sont des arbustes (posés par 10b) : l'herbe ne pousse qu'entre eux
-    w *= 1.0 - 0.9 * np.clip(sol_des_photos.verdure_au_point(pk_, t_ < 0, b_), 0.0, 1.0)
+    ve_ = np.clip(sol_des_photos.verdure_au_point(pk_, t_ < 0, b_), 0.0, 1.0); w *= 1.0 - 0.9 * ve_
+    # garrigue (du feuillage vert dès un mètre et demi du bord) : herbe plus rare, et sèche plutôt que verte ; les prés gardent leur herbe verte
+    garrigue = np.clip((ve_ - 0.08) / 0.22, 0.0, 1.0) * np.clip((b_ - 1.2) / 1.3, 0.0, 1.0); w *= 1.0 - 0.35 * garrigue
     garde = rng.random(len(xy)) < w
     # hors chaussée et hors routes annexes revêtues
     interdit = [ruban]
@@ -2190,7 +2192,7 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     noms = list(HERBES["maillages"])
     # le mélange vert sur l'herbe verte ; ailleurs le sec. NDO : tirage selon la part de chaque herbe, et non un seuil : sur les photos les
     # deux sont mêlées, et la course se court en novembre, herbe reverdie
-    vert = rng.random(len(xy)) < c["herbe_haute"] / np.maximum(c["herbe_haute"] + 0.8 * c["herbe_seche"] + 0.25 * (c["terre"] + paillis + c["cailloux"]), 1e-6)
+    vert = rng.random(len(xy)) < (1.0 - 0.6 * garrigue) * c["herbe_haute"] / np.maximum(c["herbe_haute"] + 0.8 * c["herbe_seche"] + 0.25 * (c["terre"] + paillis + c["cailloux"]), 1e-6)
     choix = np.zeros(len(xy), np.int64)
     for cle, sel in (("vert", vert), ("sec", ~vert)):
         poids = np.array([HERBES["maillages"][n][cle] for n in noms], float)
@@ -2218,11 +2220,14 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     xh, hh = couvert_bas.herbes(rng)
     if len(xh):
         xy, choix, ech = np.vstack([xy, xh]), np.concatenate([choix, np.full(len(xh), noms.index("DryGrass06/SM_Drygrass06"))]), np.concatenate([ech, np.clip(hh / 0.82, 0.6, 1.5)])
+    import pierraille                                   # NDO (29/12/2026) : pierres claires des accotements et du pied des talus, là où la carte met des cailloux
+    xp, tp_, np_ = pierraille.semer(lambda q: ndi.map_coordinates(prop["cailloux"], [(e[3] - q[:, 1]) / pas - 0.5, (q[:, 0] - e[0]) / pas - 0.5], order=1, mode="nearest").astype(np.float32) / 255.0, A, (G, D), lambda q: shapely.distance(zone, shapely.points(q[:, 0], q[:, 1])))
+    pierres_ = np.array([noms.index(n) for n in noms if "Stone" in n]); xy, choix, ech = np.vstack([xy, xp]), np.concatenate([choix, pierres_[np_]]), np.concatenate([ech, tp_]); print(f"  pierraille : {len(xp)} pierres de 5 à 32 cm sur les accotements et au pied des talus")
     g = m08.to_gltf(np.column_stack([xy, np.zeros(len(xy))]), ref).astype(float)
     zs = sol(g[:, 0], g[:, 2])
     ok = np.isfinite(zs)
     g, choix, ech = g[ok], choix[ok], ech[ok]
-    g[:, 1] = zs[ok] - 0.03
+    g[:, 1] = zs[ok] - np.where(np.isin(choix, pierres_), np.minimum(0.03, 0.10 * ech), 0.03)
     # Pente du terrain sous chaque touffe. Essai en jeu du 14/11/2026 (septième version) : sur les talus du bord de route,
     # des touffes d'herbe « à l'horizontale alors que le sol est en pente à 45 degrés ». Les touffes étaient posées
     # droites. Elles sont maintenant couchées sur la pente (tournées vers l'amont, puis basculées de l'angle de la
@@ -2246,7 +2251,7 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
             nr = paquet_roche.normales(R_[c_][0], R_[c_][1])[i_, k_]; raide = np.degrees(np.arccos(np.clip(nr[:, 2], 0, 1))); q = rng.random(len(i_)) < HERBES["par_maille_de_roche"] * h_ * np.clip((78.0 - raide) / 25.0, 0.0, 1.0)
             X_.append(R_[c_][0][i_[q], k_[q]] + nr[q] * paquet_roche.AVANT); N_.append(nr[q])
         X_, N_ = np.vstack(X_), np.vstack(N_); gr = m08.to_gltf(X_ - [0, 0, 0.03], ref).astype(float); nu_ = np.maximum(N_[:, 2], 0.2); gx = np.concatenate([gx, -N_[:, 0] / nu_]); gz = np.concatenate([gz, N_[:, 1] / nu_]); pente = np.degrees(np.arctan(np.hypot(gx, gz)))
-        rh = ("GreenGrass03/SM_Greengrass03", 0.32, 0.8, 1.3), ("GreenGrassLong02/SM_GreengrassLong02", 0.18, 0.7, 1.1), ("DryGrass05/SM_Drygrass05", 0.28, 0.55, 0.9), ("DryGrass06/SM_Drygrass06", 0.22, 0.42, 0.75); j_ = rng.choice(4, len(gr), p=[v[1] for v in rh])
+        rh = ("GreenGrass03/SM_Greengrass03", 0.14, 0.8, 1.3), ("GreenGrassLong02/SM_GreengrassLong02", 0.10, 0.7, 1.1), ("DryGrass05/SM_Drygrass05", 0.44, 0.55, 0.9), ("DryGrass06/SM_Drygrass06", 0.32, 0.42, 0.75); j_ = rng.choice(4, len(gr), p=[v[1] for v in rh])
         g = np.vstack([g, gr]); choix = np.concatenate([choix, np.array([noms.index(v[0]) for v in rh])[j_]]); ech = np.concatenate([ech, rng.uniform(np.array([v[2] for v in rh])[j_], np.array([v[3] for v in rh])[j_])]); garde_p = np.concatenate([garde_p, np.ones(len(gr), bool)]); print(f"  herbes : {len(gr)} touffes sur les talus rocheux, d'après les photos")
     # NDO : petites plantes accrochées aux parois, vues en vert sur les photos (scripts/buissons_photos.py) ; dressées, à peine penchées
     import buissons_photos
@@ -2262,6 +2267,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     en_pente = pente > HERBES["pente_min_deg"]
     lacet = np.where(en_pente, np.degrees(np.arctan2(vers_amont[:, 1], vers_amont[:, 0])), lacet)
     tangage = np.where(en_pente, np.minimum(pente, HERBES["pente_max_deg"]), 0.0)
+    pierre = np.isin(choix, pierres_); doux = pierre & (pente < 22.0); lacet[doux] = rng.uniform(-180.0, 180.0, int(doux.sum())); tangage[doux] = 0.0          # NDO : les pierres ne regardent pas toutes vers l'amont
+    dos = pierre & ~doux & (rng.random(len(g)) < 0.5); lacet[dos] = (lacet[dos] + 360.0) % 360.0 - 180.0; tangage[dos] *= -1.0
     print(f"  herbes : {int(en_pente.sum())} touffes couchées sur une pente de plus de {HERBES['pente_min_deg']} degrés, "
           f"{int((~garde_p).sum())} retirées des pentes raides")
     cat = catalogue_du_jeu()

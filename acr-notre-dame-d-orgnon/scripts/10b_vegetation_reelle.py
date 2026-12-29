@@ -263,6 +263,11 @@ def main():
     vers = -(u * ext).sum(1) * np.sin(np.radians(ang)); sur = np.maximum(V["R"] - bc, 0); alea = rng.random(n)
     # buissons : un modèle choisi d'après la hauteur et la largeur ; arbres : feuillage étagé (jusqu'à quatre modèles près de la route, un seul au loin)
     B_ = {k: np.zeros(n, dtype=(object if k == "maillage" else float)) for k in ("maillage", "echelle", "rayon", "haut_modele")}; feuillage = [None] * n; nom = np.empty(n, dtype=object)
+
+    def etage(i):
+        ess = V["ess"][i] if V["ess"][i] in pb.MODELES else "chene_blanc"; gros = 0.5 * (float(V["diam"][i]) if np.isfinite(V["diam"][i]) else float(pb.diametre(ess, V["H"][i])))
+        return pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(V["R"][i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2, rng,
+                         vrai=gabarit_vegetation.avancee(pk[i], t[i]) if b[i] < 9 else None, decale=(float(long_[i]), float(-(dec[i] @ ext[i]))), r_tronc=gros, penche=float(ang[i]), mini=float(mini[i]))
     for e in sorted(set(V["ess"])):
         k = np.flatnonzero(V["ess"] == e)
         if e.startswith("buisson"):
@@ -276,9 +281,23 @@ def main():
         for i in k:
             if b[i] >= LOIN_ENTIER_M:
                 feuillage[i] = pb.entier(ess, float(V["H"][i]), float(V["base"][i]), float(V["R"][i]), rng); continue
-            gros = 0.5 * (float(V["diam"][i]) if np.isfinite(V["diam"][i]) else float(pb.diametre(ess, V["H"][i])))
-            feuillage[i] = pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(V["R"][i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2, rng,
-                                     vrai=gabarit_vegetation.avancee(pk[i], t[i]) if b[i] < 9 else None, decale=(float(long_[i]), float(-(dec[i] @ ext[i]))), r_tronc=gros, penche=float(ang[i]), mini=float(mini[i]))
+            feuillage[i] = etage(i)
+    # troncs des photos encore cachés par les modèles posés, plus larges que les vraies plantes : ceux-là sont repris, deux fois au plus
+    lignes = troncs_photos.lignes_de_vue(sol); F = pb.formes(); repris = []
+    for _ in range(2):
+        I, X, h_, r_ = [], [], [], []
+        for i in np.flatnonzero((b < 13) & ~loin_):
+            for e, (m, s, pied, *w) in enumerate([(B_["maillage"][i], B_["echelle"][i], 0.0)] if buis[i] else feuillage[i]):
+                q = F[m.rsplit("/", 1)[1]]; ec = dec[i] * w[1] + ext[i] * w[0] * (e > 0 or pied < 0.1) if w else (0.0, 0.0); I.append(i); X.append((V["xy"][i, 0] + ec[0], V["xy"][i, 1] + ec[1], z[i] + pied)); h_.append(q[1] * s); r_.append(q[2] * s)
+        I, X = np.array(I), np.array(X); lo, hi = troncs_photos.encore_caches(X, np.array(h_), np.array(r_), lignes); lo += X[:, 2] - z[I]; hi += X[:, 2] - z[I]; j = np.isfinite(hi); besoin = np.zeros(n); plafond = np.full(n, np.inf); np.maximum.at(besoin, I[j], lo[j]); np.minimum.at(plafond, I[j], hi[j])
+        k = np.unique(I[j]); repris.append(len(k)); mini[k] = np.maximum(mini[k], besoin[k]); bs = k[buis[k]]; V["H"][bs] = np.clip(plafond[bs], 0.35 * V["H"][bs], 0.8 * V["H"][bs])
+        for i in k[~buis[k]]:
+            feuillage[i] = etage(i)
+        for i in bs:
+            r = pb.habiller(V["ess"][i], V["H"][[i]], V["base"][[i]], V["R"][[i]], b[[i]], dz[[i]], sur[[i]], np.zeros((1, 10)), rng, False)
+            for a in B_:
+                B_[a][i] = r[a][0]
+    bilan["troncs_a_voir"]["plantes_reprises"] = repris
     garde = ~loin_ & ~(bout & (b >= LOIN_ENTIER_M)); bilan["morceaux_de_houppier_sans_tronc"] = int((bout & garde).sum()); bilan["morceaux_lointains_otes"] = int((bout & ~garde).sum())
     lacet = rng.uniform(-180, 180, n); lacet = np.where(ang > 0, np.degrees(np.arctan2(-u[:, 1], u[:, 0])), lacet); tang = np.where(ang > 0, -ang, np.where(buis, 0.0, rng.uniform(-2.5, 2.5, n)))
     axe = B[1]["axe"][:, :2]; F = pb.formes()

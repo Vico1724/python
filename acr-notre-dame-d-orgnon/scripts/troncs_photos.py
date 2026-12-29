@@ -386,21 +386,40 @@ def troncs():
     return P
 
 
+def lignes_de_vue(sol):
+    """Regards des photos vers les troncs qu'elles montrent (colonne vu_de) : appareil (m, 3), tronc (m, 2) et altitude de son pied."""
+    import chaussee_photos as cp
+    if not SORTIE.exists():
+        return np.zeros((0, 3)), np.zeros((0, 2)), np.zeros(0)
+    ids, _, C, _ = cp.poses(); C = {i[:8]: c for i, c in zip(ids, C)}; L = [(C[p], float(r["x_fin"]), float(r["y_fin"])) for r in csv.DictReader(open(SORTIE, encoding="utf-8")) if r.get("garde") == "1" for p in (r.get("vu_de") or "").split() if p in C]
+    A = np.array([a for a, _, _ in L]).reshape(-1, 3); T = np.array([[x, y] for _, x, y in L]).reshape(-1, 2); zt = sol(T) if len(T) else np.zeros(0); ok = np.isfinite(zt); return A[ok], T[ok], zt[ok]
+
+
+def encore_caches(P, haut, rayons, lignes):
+    """Modèles déjà posés qui cachent encore un tronc vu sur les photos. P (n, 3) : pied du modèle ; haut (n) : sa hauteur ; rayons (n, 10) : son profil. Rend, par modèle,
+    la hauteur à dégager au-dessus de son pied (0 : ne cache rien) et celle à ne pas dépasser (inf : sans objet)."""
+    from scipy.spatial import cKDTree
+    A, T, zt = lignes; n = len(P); mini, maxi = np.zeros(n), np.full(n, np.inf); K = cKDTree(P[:, :2]); large = rayons.max(1); r = np.linspace(0.04, 1.0, 40)
+    for a, p, zp in zip(A, T, zt):
+        d = p - a[:2]; l = float(np.hypot(*d)); v = np.array(K.query_ball_point(a[:2] + 0.5 * d, 0.5 * l + 3.0), int); w = P[v, :2] - a[:2]; t = np.abs(w @ np.array([-d[1], d[0]])) / l; v = v[t < 0.75 * large[v]]
+        if not len(v):
+            continue
+        for h in (0.9, 1.4, 1.9):
+            Q = a + (r * (1 - 0.12 / l))[:, None] * (np.array([p[0], p[1], zp + h]) - a); e = Q[:, None] - P[v][None]; f = e[..., 2] / haut[v]; q = np.hypot(e[..., 0], e[..., 1]) < 0.75 * rayons[v][np.arange(len(v))[None], np.clip((f * 10).astype(int), 0, 9)]; q &= (f > 0) & (f < 1); m = q.sum(0) * l / 40 > 0.25
+            if m.any():
+                y = np.where(q[:, m], e[:, m, 2], np.nan); np.maximum.at(mini, v[m], np.nanmax(y, 0) + 0.15); np.minimum.at(maxi, v[m], np.nanmin(y, 0) - 0.05)
+    return mini, maxi
+
+
 def degager(c, R, H, z, buis, sol):
     """Ce que les troncs visibles sur les photos exigent des autres plantes et de leur propre feuillage. Entre une photo et un tronc qu'elle montre
     (colonne vu_de de troncs_photos.csv), rien ne cache le tronc de 0,6 à 2 m du sol : le vrai feuillage est plus haut, ou assez clair pour qu'on
     voie au travers, ce que les modèles du jeu, plus pleins, ne permettent pas.
     c, R, H, z : centre du houppier, rayon, hauteur et altitude du pied ; sol(xy) : altitude du terrain. Rend, par plante, la hauteur sous laquelle un
     arbre n'a plus de feuillage (0 : sans objet) et celle qu'un buisson ne dépasse pas (inf : sans objet), puis le nombre de lignes de vue."""
-    import chaussee_photos as cp
     from scipy.spatial import cKDTree
     n = len(H); mini, maxi = np.zeros(n), np.full(n, np.inf)
-    if not SORTIE.exists():
-        return mini, maxi, 0
-    ids, _, C, _ = cp.poses(); C = {i[:8]: c_ for i, c_ in zip(ids, C)}; L = [(C[p], float(r["x_fin"]), float(r["y_fin"])) for r in csv.DictReader(open(SORTIE, encoding="utf-8")) if r.get("garde") == "1" for p in (r.get("vu_de") or "").split() if p in C]
-    if not L:
-        return mini, maxi, 0
-    A = np.array([a for a, _, _ in L]); T = np.array([[x, y] for _, x, y in L]); zt = sol(T); ok = np.isfinite(zt); A, T, zt = A[ok], T[ok], zt[ok]; large = 0.8 * 1.12 * np.maximum(R, 0.12 * H); K = cKDTree(c)
+    A, T, zt = lignes_de_vue(sol); large = 0.8 * 1.12 * np.maximum(R, 0.12 * H); K = cKDTree(c)
     for a, p, zp in zip(A, T, zt):
         d = p - a[:2]; l = float(np.hypot(*d)); e = d / l; v = np.array(K.query_ball_point(a[:2] + 0.5 * d, 0.5 * l + 4.0), int); w = c[v] - a[:2]; u = w @ e; t = np.abs(w @ np.array([-e[1], e[0]])); r = large[v]; m = (t < r) & np.isfinite(z[v]); v, u, r = v[m], u[m], np.sqrt(r[m] ** 2 - t[m] ** 2)
         u0, u1 = np.clip(u - r, 0.0, l), np.clip(u + r, 0.0, l - 0.10); m = u1 - u0 > 0.25; v, u0, u1 = v[m], u0[m], u1[m]                      # au moins 25 cm de feuillage traversés avant le tronc

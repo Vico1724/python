@@ -29,7 +29,7 @@ python scripts/bords_chaussee.py ecrire && python scripts/07_chaussee_precise.py
 python scripts/outils/suivre_axe.py --ecrire                             # PK des relevés
 rm -f /home/user/donnees/lidar/feuillage_couloir.npz; python scripts/usure_reelle.py releve; python scripts/gabarit_vegetation.py mesurer; python scripts/teinte_du_bord.py; python scripts/couvert_bas.py releve
 python scripts/roche_lidar.py && python scripts/vegetation_reelle.py && python scripts/sol_des_photos.py reprendre && python scripts/vert_des_photos.py && python scripts/roche_photos.py
-python scripts/mobilier_releve.py                                        # puis 08, 11, 12, 14, 15b, 10, 10b, 09, 16
+python scripts/mobilier_releve.py                                        # puis 08, 11, 12, 13, 14, 15b, 10, 10b, 09, 16
 python scripts/outils/verifier_accord.py                                 # doit dire « Tout s'accorde. »
 ```
 
@@ -67,7 +67,7 @@ python scripts/planches_releve.py planches                              # 508 pl
 ## Ce qu'il faut savoir pour continuer
 
 - **Trois échelles de PK** : relevé (photos, planches, vidéos), final (chaîne 08 à 16), directeur (axe BD TOPO). Toujours convertir avec `scripts/pk_releve.py`.
-- **Ordre après un changement de relief ou de roche** : `roche_lidar.py` → 08 → 11 → 12 → 14 → 15b → 10 → 10b → 09 → 16. L'étape 16 lit `modele/terrain_sol.glb`, que seule l'étape 14 écrit : un oubli laisse l'ancien terrain devant les parois.
+- **Ordre après un changement de relief ou de roche** : `roche_lidar.py` → 08 → 11 → 12 → 13 → 14 → 15b → 10 → 10b → 09 → 16. L'étape 16 lit `modele/terrain_sol.glb`, que seule l'étape 14 écrit (un oubli laisse l'ancien terrain devant les parois), et `modele/lointain.glb`, écrit par 13 (un oubli ouvre des fentes à 130 m de la route). `scripts/outils/verifier_accord.py` contrôle les deux.
 - **Mémoire** : ne jamais lancer 15b ou 16 en même temps que des rendus Blender. Ne pas rendre pendant que 16 réécrit `paquet_unreal/`.
 - **Placement provisoire** (`pc/etape2_unreal/releves/placement_etape1.json`) : angle 60°, centré sur la route. La première construction de la route sur le PC donnera le vrai ; il faut alors refaire 15b et 16 avant le décor.
 - **Scripts propres à cette spéciale** : `bords_chaussee`, `bords_lus`, `chaussee_photos`, `vues_photos`, `pk_releve`, `lidar_brut`, `ponts`, `constructions`, `roche_lidar`, `roche_photos`, `paquet_roche`, `vegetation_lidar`, `vegetation_reelle`, `plantes_du_bord`, `paquet_vegetation`, `ecorces`, `essences_du_paysage`, `aires_releve`, `mobilier_releve`, `objets_du_projet`, `teinte_du_bord`, `carte_du_sol`, `litiere`, `usure_reelle`, `couvert_bas`, `buissons_photos`, `vert_des_photos`, `sol_des_photos`, `sous_vegetation`, `gabarit_vegetation`, `ponts_photos`, `troncs_photos`, `largeur_troncs`, `places_troncs`, `colonnes_laser`, `poteaux_photos`, `vergers`, `blocs_naturels`, `lumiere_photos`, `scene_blender`, `comparaison_photos`, étapes 07c et 10b ; dans `outils/` : `suivre_axe`, `verifier_accord`, `controle_feuillage`, `visibilite_batiments`, `trous_visibles`, `teintes_des_vues`, `ecarts_du_tour`, `couleur_capture`, `maj_paquet`, `voir_bords`, `images_menu`.
@@ -78,7 +78,7 @@ python scripts/planches_releve.py planches                              # 508 pl
 ## Commande suivante
 
 ```bash
-python scripts/comparaison_photos.py /home/user/donnees/comparaison/tour1 tour --ech 12       # en arrière-plan
+python scripts/comparaison_photos.py /home/user/donnees/comparaison/tour1 tour --ech 12 --ensemble 1 --fils 4       # en arrière-plan, un seul Blender à la fois (7 à 10 Go)
 python scripts/outils/teintes_des_vues.py /home/user/donnees/comparaison/tour1                 # écarts de teinte par matière
 ```
 Lire les panoramas (écart : PK, côté, catégorie, gravité 1 à 3), corriger par cause, puis deuxième tour.
