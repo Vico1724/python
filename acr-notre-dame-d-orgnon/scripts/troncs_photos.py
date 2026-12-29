@@ -24,6 +24,7 @@ from __future__ import annotations
 import csv
 import functools
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -470,9 +471,12 @@ def poser(V, B):
     from scipy.sparse.csgraph import connected_components
     from scipy.spatial import cKDTree
     import plantes_du_bord as pb
+    import inclinaison_troncs
     P = troncs(); n = len(V["H"])
     if not len(P):
         return V, {}
+    # NDO (29/12/2026) : un tronc penché n'est pas sous son houppier. Place du houppier attendue d'après le penchant mesuré : il suit le tronc jusqu'à 5 m, puis se redresse à moitié.
+    pente = np.nan_to_num(inclinaison_troncs.lire(P[:, :2])); monte = lambda j: (lambda z: np.minimum(z, 5.0) + 0.5 * np.maximum(z - 5.0, 0.0))(0.5 * (V["base"][j] + V["H"][j])); tete = lambda k, j: P[k, :2] + pente[k] * monte(j)  # noqa: E731
     buis = np.array([e.startswith("buisson") for e in V["ess"]]) | (V["H"] < 2.5); T = cKDTree(P[:, :2]); libre = np.ones(len(P), bool); loi = np.array([float(pb.diametre(e, max(h, 1.0))) for e, h in zip(V["ess"], V["H"])])
 
     def assortir(I, cout):
@@ -509,12 +513,29 @@ def poser(V, B):
     L = np.flatnonzero(~V["photo"] & ~buis & (V["H"] >= 3.5)); C = []
     for i in L:
         lim = 0.8 + 0.75 * V["R"][i] + 0.12 * V["H"][i]
-        for k in T.query_ball_point(V["c"][i], lim):
-            if libre[k]:
-                C.append((i, k, 0.65 * np.hypot(*(P[k, :2] - V["c"][i])) / lim + 0.25 * min(abs(np.log(P[k, 2] / loi[i])), 1.2) + 0.03 * (V["etage"][i] - 1) + 0.04 * max(4.5 - P[k, 3], 0.0)))
+        for k in T.query_ball_point(V["c"][i], lim + 0.45 * float(monte(i))):
+            if libre[k] and np.hypot(*(tete(k, i) - V["c"][i])) < lim:
+                C.append((i, k, 0.65 * np.hypot(*(tete(k, i) - V["c"][i])) / lim + 0.25 * min(abs(np.log(P[k, 2] / loi[i])), 1.2) + 0.03 * (V["etage"][i] - 1) + 0.04 * max(4.5 - P[k, 3], 0.0)))
     q2 = assortir(L, C); pris = np.zeros(n, bool)
     for i, k in q2.items():
         V["xy"][i] = P[k, :2]; V["diam"][i] = diametre(P[k, 2], P[k, 5], loi[i]); V["photo"][i] = True; pris[i] = True; libre[k] = False
+    # 2 bis. entre voisins de même sorte, chaque tronc mesuré prend le houppier qui se trouve au bout de son penchant (hauteur, rayon et base vont avec le houppier)
+    ici, k = T.query(V["xy"]); J = np.flatnonzero((ici < 0.05) & ~buis & (V["H"] >= 3.0)); k = k[J]; pin = np.array(["pin" in V["ess"][j] for j in J]); TJ = cKDTree(V["c"][J]); C = []; lim = 0.8 + 0.75 * V["R"][J] + 0.12 * V["H"][J]
+    for a, (j, m) in enumerate(zip(J, k)):
+        for c in {a, *TJ.query_ball_point(tete(m, j), 5.0)}:
+            q = J[c]
+            if pin[c] == pin[a]:
+                C.append((a, c, min(0.65 * np.hypot(*(tete(m, q) - V["c"][q])) / lim[c], 2.0) + 0.45 * min(abs(math.log(max(float(V["diam"][j]) if np.isfinite(V["diam"][j]) else float(loi[j]), 0.05) / loi[q])), 1.5) + 0.1 * (c != a)))
+    echange = np.arange(len(J))
+    if C:
+        from scipy.sparse import csr_matrix
+        i_, c_, v_ = (np.array([e[q] for e in C]) for q in range(3)); g = connected_components(csr_matrix((np.ones(len(i_)), (i_, c_)), shape=(len(J),) * 2), False)[1]
+        for m in np.unique(g):
+            a = np.flatnonzero(g == m)
+            if len(a) > 1:
+                rang = np.full(len(J), -1); rang[a] = np.arange(len(a)); s = g[i_] == m; M = np.full((len(a),) * 2, 50.0); M[rang[i_[s]], rang[c_[s]]] = v_[s]; x, y = linear_sum_assignment(M); echange[a[x]] = a[y]
+    for cle in ("c", "H", "R", "base", "etage"):
+        V[cle][J] = V[cle][J[echange]].copy()
     # 3. sans tronc trouvé
     reste = L[~pris[L]]; b = pb.au_bord(V["xy"][reste], B)[2]; pres = reste[b < VU_M]; nus = pres[V["base"][pres] >= 1.3]; V["forme"][nus] = "-"; minces = np.concatenate([pres[V["base"][pres] < 1.3], reste[(b >= VU_M) & (b < 6.5)]]); V["diam"][minces] = np.minimum(loi[minces], 0.15)
     # 4. troncs sans houppier
@@ -526,10 +547,10 @@ def poser(V, B):
         cime = max(V["H"][j] for j in v); i = v[int(np.argmin([np.hypot(*(V["c"][j] - P[k, :2])) for j in v]))]; H = float(np.clip((P[k, 2] - 0.03) / 0.013, 0.45 * cime, 0.85 * cime))
         if H < 2.6:
             continue
-        plus.append(dict(xy=P[k, :2], c=P[k, :2] + 0.25 * (V["c"][i] - P[k, :2]), H=H, base=0.62 * H, R=max(0.13 * H, 0.5), diam=float(diametre(P[k, 2], P[k, 5], float(pb.diametre(V["ess"][i], H)))), etage=2, ess=V["ess"][i], photo=True, forme=""))
+        plus.append(dict(xy=P[k, :2], c=P[k, :2] + (lambda g: g if np.hypot(*g) > 0.3 else 0.25 * (V["c"][i] - P[k, :2]))(pente[k] * min(0.8 * H, 6.0)), H=H, base=0.62 * H, R=max(0.13 * H, 0.5), diam=float(diametre(P[k, 2], P[k, 5], float(pb.diametre(V["ess"][i], H)))), etage=2, ess=V["ess"][i], photo=True, forme=""))
     if plus:
         V = {a: np.concatenate([v, np.array([e[a] for e in plus], dtype=v.dtype).reshape((len(plus),) + v.shape[1:])]) for a, v in V.items()}
-    return V, {"troncs_vus_sur_photo": len(P), "arbres_releves_recales": len(dep), "releves_sans_tronc_a_leur_place": egares, "dont_remis_sur_un_tronc_voisin": len(q3), "decalage_median_m": round(float(np.median(dep)), 2) if dep else 0.0, "houppiers_laser_sur_un_vrai_tronc": len(q2), "houppiers_sans_tronc_visible": len(nus), "pieds_supposes": len(minces), "futs_ajoutes": len(plus)}
+    return V, {"troncs_vus_sur_photo": len(P), "arbres_releves_recales": len(dep), "releves_sans_tronc_a_leur_place": egares, "dont_remis_sur_un_tronc_voisin": len(q3), "decalage_median_m": round(float(np.median(dep)), 2) if dep else 0.0, "houppiers_laser_sur_un_vrai_tronc": len(q2), "houppiers_echanges_entre_voisins": int((echange != np.arange(len(J))).sum()), "houppiers_sans_tronc_visible": len(nus), "pieds_supposes": len(minces), "futs_ajoutes": len(plus)}
 
 
 if __name__ == "__main__":

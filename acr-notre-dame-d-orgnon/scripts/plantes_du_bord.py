@@ -190,14 +190,14 @@ def entier(essence, H, base, R, rng):
     return [(f"/Game/{ARBRES}{mieux[1]}", mieux[2], 0.0, 0.0, 1.0)]
 
 
-def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None, decale=(0.0, 0.0), r_tronc=0.0, penche=0.0, mini=0.0, sans_tronc=False):
+def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None, decale=(0.0, 0.0), r_tronc=0.0, penche=0.0, mini=0.0, sans_tronc=False, mesure=False):
     """Feuillage d'UN arbre : de un à `etages` modèles du jeu empilés le long du tronc, du haut vers le bas. Les arbres de ces bois serrés
     sont hauts et étroits, les modèles du jeu larges : posé à la bonne largeur, un seul modèle ne ferait qu'un plumet en haut d'un mât.
     vers : décalage de l'axe vers la route, en m par m de hauteur (arbre penché) ; vrai : avancée mesurée des branches au-dessus de l'enrobé
     selon la hauteur (gabarit_vegetation.avancee) ; decale : (longueur, part vers la route) de ce qui sépare encore l'axe penché du vrai
     houppier à mi-hauteur ; r_tronc : rayon du vrai tronc ; penche : degrés ;
     mini : hauteur sous laquelle les photos montrent un tronc derrière ou dans ce houppier (troncs_photos.degager) : pas de feuillage plus bas.
-    sans_tronc : morceau de houppier d'un voisin, sans tronc à nous dessous.
+    sans_tronc : morceau de houppier d'un voisin, sans tronc à nous dessous ; mesure : tronc au penchant mesuré, le houppier est à son bout (tout le décalage s'applique).
     Un modèle posé en l'air montre son propre tronc, coupé net : pour les étages du bas et les morceaux de houppier, on préfère les modèles
     feuillus jusqu'au pied, sauf si notre tronc cache cette coupe (tour 1, PK 101 : un moignon de 55 cm de large pendait à 6 m de la route).
     Renvoie [(chemin du modèle, échelle, hauteur du pied du modèle, recul vers l'extérieur, part du décalage)], du plus haut au plus bas."""
@@ -210,6 +210,8 @@ def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None
 
     def part(nu, visible, pied, zc):
         """Part du décalage appliquée à un étage : l'axe s'écarte avec la hauteur ; un tronc du modèle, s'il se voit, doit tomber sur le nôtre ou au vrai pied."""
+        if mesure:
+            return 1.0
         f = min(max(zc / (0.62 * H), 0.0), 1.0)
         return f if not visible or decale[0] < 0.05 else 0.0 if pied < 0.1 else min(f, max(math.tan(math.radians(TRONC_PENCHE_MAX)) - math.tan(math.radians(penche)), 0.0) * pied / decale[0])
     while True:
@@ -232,7 +234,7 @@ def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None
             if not L and not sans_tronc and H > 6.0 and pied > 0.12 * H:
                 c += PIN_ADULTE.get(court, 0.0)
             if pied > 0.3 and nu > 0 and (L or sans_tronc):                                                                                    # tronc coupé en l'air : largeur qui dépasse du nôtre
-                ecart = 0.0 if sans_tronc or not L else decale[0] * abs(part(nu, False, pied, haut - 0.45 * hm * s) - min(pied / cible, 1.0))      # notre tronc va du pied au houppier de tête : à cette hauteur, il passe à `ecart` de l'axe de l'étage
+                ecart = 0.0 if sans_tronc or mesure or not L else decale[0] * abs(part(nu, False, pied, haut - 0.45 * hm * s) - min(pied / cible, 1.0))      # notre tronc va du pied au houppier de tête : à cette hauteur, il passe à `ecart` de l'axe de l'étage
                 c += MOIGNON * min(min(max((recul + ecart if L else 0.0) + r0 * s - (0.0 if sans_tronc else r_tronc), 0.0), 2 * r0 * s) / 0.10, 2.0)
             f = part(nu, not L and nu > 0 and court not in FEUILLU_AU_SOL, pied, haut - 0.45 * hm * s)
             if mieux is None or c < mieux[0]:
@@ -287,16 +289,16 @@ def _cambrure(l, long, arc):
     v = np.clip((np.asarray(l, float) / long - DROIT) / (1 - DROIT), 0, 1); return arc * long * (2 * v ** 2 - v ** 3)
 
 
-def courber(T, w, haut, pente):
+def courber(T, w, haut, pente, sur=False):
     """Tronc T = (modèle, échelle, base) mené du pied à l'axe du houppier, décalé de w (Est, Nord, en m) à la hauteur `haut`. Il part du pied avec la pente `pente` (m par m, vue sur les
-    photos ou tirée au sort autour de la verticale) et se courbe au-dessus. Renvoie (modèle, échelle, base, lacet, tangage, roulis), angles d'Unreal."""
+    photos ou tirée au sort autour de la verticale) et se courbe au-dessus ; `sur` : pente mesurée, qui peut être forte. Renvoie (modèle, échelle, base, lacet, tangage, roulis), angles d'Unreal."""
     m, s, base = T; d = np.asarray(w, float) / max(haut, 0.5); q = d - pente; nq = float(np.hypot(*q)); L = MODELES_DE_TRONC[m]["long"]; unite = float(_cambrure((max(haut, 0.5) - base) / s, L, 1.0)) * s / max(haut, 0.5); k, maxi = 0.0, TRONC_PENCHE_MAX          # unite : déport au raccord, par mètre de hauteur, pour un arc de 1
     if m[:3] != "Fut":                                           # plusieurs tiges qui s'écartent : l'ensemble penche peu
         maxi = 12.0
     elif m[-1] in "ABC":
         v, k = min((("", 0.0), *(ARCS_TORS if m[-1] == "C" else ARCS).items()), key=lambda a: abs(a[1] * unite - nq))
         if k:
-            m, maxi = m[:-1] + v, 16.0
+            m, maxi = m[:-1] + v, 24.0 if sur else 16.0
     tau = d - (k * unite / nq) * q if k else d; nt = float(np.hypot(*tau)); tau = tau * min(1.0, math.tan(math.radians(maxi)) / max(nt, 1e-6)); a = q / nq if k else tau / nt if nt > 0.02 else np.array([1.0, 0.0])
     p = -math.atan(float(tau @ a)); r = math.atan(float(tau @ (a[1], -a[0])) * math.cos(p)); return m, s, base, math.degrees(math.atan2(-a[1], a[0])), math.degrees(p), math.degrees(r)
 

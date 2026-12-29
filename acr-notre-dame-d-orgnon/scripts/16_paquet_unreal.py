@@ -2208,6 +2208,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
         sel = choix == i
         ech[sel] = rng.uniform(m["echelle"][0], m["echelle"][1], sel.sum())
         rayon[sel] = 0.4 * m["largeur_m"] * ech[sel]
+    # NDO (29/12/2026) : hors des vrais prés, l'herbe verte pousse en petites touffes : les tapis de 1,2 à 2,2 m faisaient des disques sombres sur les talus d'herbe sèche (PK 2425)
+    pre_ = part_ >= 0.85; g03_ = noms.index("GreenGrass03/SM_Greengrass03"); sel = (choix == g03_) & ~pre_; ech[sel] *= 0.66; rayon[sel] *= 0.66
     u_ = rng.random(len(xy)) < 0.5
     for n, e0_, e1_, sel in (("GreenGrass03/SM_Greengrass03", 0.40, 0.70, fr & vert & u_), (HERBES["petit"], 0.32, 0.60, fr & vert & ~u_), ("DryGrass05/SM_Drygrass05", 0.32, 0.55, fr & ~vert)):          # NDO : frange, 7 à 18 cm de haut
         choix[sel] = noms.index(n); ech[sel] = rng.uniform(e0_, e1_, sel.sum()); rayon[sel] = 0.4 * HERBES["maillages"][n]["largeur_m"] * ech[sel]
@@ -2215,7 +2217,7 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     for v_, (n, e0_, e1_) in couverture_herbe.PETITES.items():
         sel = rare & (vert == v_); choix[sel] = noms.index(n); ech[sel] = rng.uniform(e0_, e1_, sel.sum()); rayon[sel] = 0.4 * HERBES["maillages"][n]["largeur_m"] * ech[sel]
     aire_ = couverture_herbe.aires(np.array([HERBES["maillages"][n]["largeur_m"] for n in noms])[choix], ech); moy_ = lambda s: float(aire_[s & ~pierre_].mean()) if (s & ~pierre_).any() else 0.5          # noqa: E731
-    grand_ = p_vert * moy_(~fr & ~rare & vert) + (1 - p_vert) * moy_(~fr & ~rare & ~vert); menu_ = p_vert * moy_(rare & vert) + (1 - p_vert) * moy_(rare & ~vert); attendue = np.where(fr, moy_(fr), (1 - p_rare) * grand_ + p_rare * menu_)
+    grand_ = p_vert * np.where(pre_, moy_(~fr & ~rare & vert & pre_), moy_(~fr & ~rare & vert & ~pre_)) + (1 - p_vert) * moy_(~fr & ~rare & ~vert); menu_ = p_vert * moy_(rare & vert) + (1 - p_vert) * moy_(rare & ~vert); attendue = np.where(fr, moy_(fr), (1 - p_rare) * grand_ + p_rare * menu_)
     rho_ = np.where(fr, HERBES["frange_par_metre"] / 0.47, couverture_herbe.densite(b_, n_par_m / 2, HERBES["debut_m"], HERBES["portee_m"]))
     garde = rng.random(len(xy)) < np.where(pierre_, w, couverture_herbe.chance(part_, rho_, attendue))
     petit = noms.index(HERBES["petit"])

@@ -269,18 +269,23 @@ def main():
     alea = rng.random(n); reste = d - u * (np.tan(np.radians(ang)) * 0.62 * V["H"])[:, None]; long_ = np.hypot(*reste.T); h_j = np.maximum(np.maximum(V["base"], mini) + 0.15 * (V["H"] - V["base"]), 0.6); touffe = np.array([str(f)[:1] == "B" for f in V["forme"]]) | ((V["H"] < 9.5) & (V["base"] < 3.2) & (alea < 0.5) & ~np.array(["pin" in e for e in V["ess"]])); rattrape = np.where(touffe, np.maximum((0.21 - np.tan(np.radians(ang))) * h_j + 0.3, 0.3), np.maximum((pb.DEPORT_MAX - np.tan(np.radians(ang))) * h_j + 0.2, 0.2))          # NDO (29/12/2026) : un tronc se courbe, il ne se couche pas
     dec = np.where((buis | (long_ < 0.05))[:, None], 0.0, reste * np.minimum(1.0, np.minimum(0.5 * V["R"] + 0.2, rattrape) / np.maximum(long_, 1e-6))[:, None]); long_ = np.hypot(*dec.T)
     import inclinaison_troncs
-    pente = inclinaison_troncs.lire(V["xy"]); bilan["troncs_a_pente_mesuree"] = int(np.isfinite(pente[:, 0]).sum()); pente *= np.minimum(1.0, 0.30 / np.maximum(0.85 * np.hypot(*pente.T), 1e-6))[:, None] * 0.85; pente = np.where(np.isfinite(pente), pente, np.clip(np.random.default_rng(1003).normal(0, 0.05, (n, 2)), -0.12, 0.12))
+    pente = inclinaison_troncs.lire(V["xy"]); bilan["troncs_a_pente_mesuree"] = int(np.isfinite(pente[:, 0]).sum()); pente *= np.minimum(1.0, 0.44 / np.maximum(np.hypot(*pente.T), 1e-6))[:, None]; mesure = np.isfinite(pente[:, 0]) & ~buis & ~bout; pente = np.where(np.isfinite(pente), pente, np.clip(np.random.default_rng(1003).normal(0, 0.05, (n, 2)), -0.12, 0.12))
+    # NDO (29/12/2026) : penchant mesuré sur les photos : le tronc le suit (à un léger cintre près) et le houppier se met à son bout, tourné vers la cime du laser. Avant, le tronc
+    # visait la cime : un pin droit du PK 2425 se couchait de vingt degrés vers le houppier de son voisin.
+    # Le penchant est mesuré jusqu'à 5 m de haut : jusque-là le tronc le suit à 45 cm près ; plus haut, il peut se courber davantage vers sa cime.
+    ecart_permis = lambda h: 0.15 + 0.06 * np.minimum(h, 5.0) + 0.15 * np.maximum(h - 5.0, 0.0); bout_ = pente * h_j[:, None]; ecart_ = u * (np.tan(np.radians(ang)) * h_j)[:, None] + dec - bout_; bout_ += ecart_ * np.minimum(1.0, ecart_permis(h_j) / np.maximum(np.hypot(*ecart_.T), 1e-6))[:, None]; mont = np.maximum(0.62 * V["H"] - h_j, 1.0); axe_ = (d - bout_) / mont[:, None]; axe_ *= np.minimum(1.0, math.tan(math.radians(pb.PENCHE_MAX)) / np.maximum(np.hypot(*axe_.T), 1e-6))[:, None]; na = np.hypot(*axe_.T)
+    ang = np.where(mesure, np.degrees(np.arctan(na)), ang); u = np.where((mesure & (na > 1e-3))[:, None], axe_ / np.maximum(na, 1e-6)[:, None], u); dec = np.where(mesure[:, None], bout_ - axe_ * h_j[:, None], dec); long_ = np.where(mesure, np.hypot(*dec.T), long_); loin_cime = np.hypot(*(d - bout_ - axe_ * mont[:, None]).T); bilan["cimes_a_plus_d_un_metre_du_laser"] = int((mesure & (loin_cime > 1.0)).sum())
     vers = -(u * ext).sum(1) * np.sin(np.radians(ang)); sur = np.maximum(V["R"] - bc, 0)
     # tronc au bord de son houppier : ce que ni le penchant ni le décalage ne rattrapent rétrécit le modèle posé sur le tronc, et le côté du houppier qui manque
     # alors vient du laser (feuillage_manquant.py) ; sinon tout le houppier était posé à 2 ou 4 m de sa vraie place
-    resid = np.maximum(np.hypot(*reste.T) - np.minimum(long_, 0.25 * np.maximum(V["base"] - 0.5, 0.0)), 0.0); R_pose = np.where(~buis & (b < LOIN_ENTIER_M) & (resid > 0.6) & (resid > 0.3 * V["R"]), np.maximum(V["R"] - 0.8 * resid, np.maximum(0.45 * V["R"], 0.6)), V["R"]); bilan["houppiers_retrecis_sur_leur_tronc"] = int((R_pose < V["R"]).sum())
+    resid = np.where(mesure, loin_cime, np.maximum(np.hypot(*reste.T) - np.minimum(long_, 0.25 * np.maximum(V["base"] - 0.5, 0.0)), 0.0)); R_pose = np.where(~buis & (b < LOIN_ENTIER_M) & (resid > 0.6) & (resid > 0.3 * V["R"]), np.maximum(V["R"] - 0.8 * resid, np.maximum(0.45 * V["R"], 0.6)), V["R"]); bilan["houppiers_retrecis_sur_leur_tronc"] = int((R_pose < V["R"]).sum())
     # buissons : un modèle choisi d'après la hauteur et la largeur ; arbres : feuillage étagé (jusqu'à quatre modèles près de la route, un seul au loin)
     B_ = {k: np.zeros(n, dtype=(object if k == "maillage" else float)) for k in ("maillage", "echelle", "rayon", "haut_modele")}; feuillage = [None] * n; nom = np.empty(n, dtype=object)
 
     def etage(i):
         ess = V["ess"][i] if V["ess"][i] in pb.MODELES else "chene_blanc"; gros = 0.5 * (float(V["diam"][i]) if np.isfinite(V["diam"][i]) else float(pb.diametre(ess, V["H"][i])))
         return pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(R_pose[i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2, rng,
-                         vrai=gabarit_vegetation.avancee(pk[i], t[i]) if b[i] < 9 else None, decale=(float(long_[i]), float(-(dec[i] @ ext[i]))), r_tronc=gros, penche=float(ang[i]), mini=float(mini[i]), sans_tronc=bool(bout[i]))
+                         vrai=gabarit_vegetation.avancee(pk[i], t[i]) if b[i] < 9 else None, decale=(float(long_[i]), float(-(dec[i] @ ext[i]))), r_tronc=gros, penche=float(ang[i]), mini=float(mini[i]), sans_tronc=bool(bout[i]), mesure=bool(mesure[i]))
     for e in sorted(set(V["ess"])):
         k = np.flatnonzero(V["ess"] == e)
         if e.startswith("buisson"):
@@ -329,7 +334,7 @@ def main():
                 L_.append((chemin, s * f, pied + (0.0 if f == 1.0 else (0.5 if e else 1.0) * (1 - f) * F[chemin.rsplit("/", 1)[1]][1] * s), *w))
         feuillage[i] = L_
     from scipy.spatial import cKDTree
-    da = cKDTree(axe).query(V["xy"])[0]; arbres, arbustes = [], []; troncs = collections.Counter(); reduits = []; inclines = []
+    da = cKDTree(axe).query(V["xy"])[0]; arbres, arbustes = [], []; troncs = collections.Counter(); reduits = []; inclines = []; sauts = []          # sauts : le houppier vient au bout du tronc mesuré, jamais l'inverse
     for i in np.flatnonzero(garde):
         def ligne(chemin, s, pied, x, y, haut, lac):
             chemin = pb.saison(chemin, V["xy"][i])
@@ -339,15 +344,21 @@ def main():
         if buis[i]:
             arbustes.append(ligne(B_["maillage"][i], B_["echelle"][i], 0.0, *V["xy"][i], B_["haut_modele"][i], lacet[i]) | {"diametre_m": f"{2 * B_['rayon'][i]:.2f}"}); continue
         T = None if bout[i] else pb.tronc(feuillage[i], V["H"][i], V["ess"][i], V["diam"][i], alea[i], ang[i], V["forme"][i]); diam = 0.0 if bout[i] else V["diam"][i] if np.isfinite(V["diam"][i]) else float(pb.diametre(V["ess"][i], V["H"][i]))
+        saut = np.zeros(2); tige = None
         for e, (chemin, s, pied, recul, part) in enumerate(feuillage[i]):
-            m = chemin.rsplit("/", 1)[1]; x, y = V["xy"][i]; ecart = dec[i] * part + ext[i] * recul * (e > 0 or pied < 0.1); lac = lacet[i] if ang[i] > 0 else (lacet[i] + 137.0 * e + 180) % 360 - 180
+            m = chemin.rsplit("/", 1)[1]; x, y = V["xy"][i]; ecart = dec[i] * part + ext[i] * recul * (e > 0 or pied < 0.1) - saut
+            if mesure[i]:                                             # tronc au penchant mesuré : chaque étage est centré sur lui, à sa hauteur
+                z_ = pb.vise(m, s, pied, len(feuillage[i])) if not e else pied + 0.3 * F[m][1] * s; tau = u[i] * math.sin(math.radians(ang[i])); g_ = dec[i] + tau * z_ - pente[i] * z_
+                ecart = (pb.trace_du_tronc(tige, [z_])[0] if e and tige else pente[i] * z_ + g_ * min(1.0, float(ecart_permis(z_)) / max(math.hypot(*g_), 1e-6))) - tau * z_ + ext[i] * recul * (e > 0 or pied < 0.1)
+            lac = lacet[i] if ang[i] > 0 else (lacet[i] + 137.0 * e + 180) % 360 - 180
             q = ligne(chemin, s, pied, x, y, pied + F[m][1] * s, lac) | {"diametre_houppier_m": f"{2 * F[m][2].max() * s:.1f}", "essence": nom[i], "regle_essence": MARQUE, "detection": "étage de feuillage" if e else "photo" if V["photo"][i] else "laser", "tronc_diam_m": "0.00" if e else f"{diam:.2f}", "decale_x_m": f"{ecart[0]:.2f}", "decale_y_m": f"{ecart[1]:.2f}"}
             if T and not e:
-                haut_ = pb.vise(m, s, pied, len(feuillage[i])); w = np.array([math.cos(math.radians(lac)), -math.sin(math.radians(lac))]) * math.sin(math.radians(-tang[i])) * haut_ + ecart; m_, s_, base_, la_, ta_, ro_ = pb.courber(T, w, haut_, pente[i])          # NDO (29/12/2026) : le bas du tronc suit la pente vue sur les photos
-                q |= {"tronc": m_, "tronc_echelle": f"{s_:.3f}", "tronc_base_m": f"{base_:.2f}", "tronc_lacet_deg": f"{la_:.1f}", "tronc_tangage_deg": f"{ta_:.1f}", "tronc_roulis_deg": f"{ro_:.1f}"}; troncs[m_] += 1; inclines.append(math.hypot(ta_, ro_))
+                haut_ = pb.vise(m, s, pied, len(feuillage[i])); w = np.array([math.cos(math.radians(lac)), -math.sin(math.radians(lac))]) * math.sin(math.radians(-tang[i])) * haut_ + ecart; m_, s_, base_, la_, ta_, ro_ = pb.courber(T, w, haut_, pente[i], bool(mesure[i]))          # NDO (29/12/2026) : le bas du tronc suit la pente vue sur les photos
+                q |= {"tronc": m_, "tronc_echelle": f"{s_:.3f}", "tronc_base_m": f"{base_:.2f}", "tronc_lacet_deg": f"{la_:.1f}", "tronc_tangage_deg": f"{ta_:.1f}", "tronc_roulis_deg": f"{ro_:.1f}"}; saut = w - pb.trace_du_tronc(q, [haut_])[0]; ecart = ecart - saut; q |= {"decale_x_m": f"{ecart[0]:.2f}", "decale_y_m": f"{ecart[1]:.2f}"}; sauts.append(math.hypot(*saut)); tige = q; troncs[m_] += 1; inclines.append(math.hypot(ta_, ro_))
             arbres.append(q)
         if abs(max(p + F[c.rsplit("/", 1)[1]][1] * s for c, s, p, *_ in feuillage[i]) - V["H"][i]) > 0.5:
             reduits.append(i)
+    bilan["houppiers_ramenes_au_bout_de_leur_tronc"] = {"plus_de_15_cm": int(sum(s > 0.15 for s in sauts)), "plus_de_1_m": int(sum(s > 1.0 for s in sauts))}
     # rien devant la roche que les photos montrent nue : buissons et étages ôtés, arbres rapetissés autour de leur cime ou de leur pied
     regards = feuillage_manquant.regards_vers_la_roche(); trop = feuillage_manquant.devant_la_roche(F, arbres, regards); trop_b = feuillage_manquant.devant_la_roche(F, arbustes, regards); arbustes = [q for i, q in enumerate(arbustes) if i not in trop_b]
     for i in trop:
