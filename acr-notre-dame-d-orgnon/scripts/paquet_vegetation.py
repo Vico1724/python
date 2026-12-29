@@ -25,11 +25,22 @@ def _axe_haut(tangage, lacet):
     p, y = np.radians(tangage), np.radians(lacet); return np.column_stack([-np.sin(p) * np.cos(y), -np.sin(p) * np.sin(y), np.cos(p)])
 
 
+# Couleur moyenne des écorces (linéaire R, V, B), lue le 29/12/2026 sur 281 troncs vus à moins de 6,5 m, sous la lumière commune des photos (lumiere_photos.py) : à l'ombre, un
+# tronc de chêne rend 0,53 / 0,51 / 0,31 fois l'enrobé, un pin 0,76 / 0,66 / 0,46 ; un tronc droit y voit 0,65 du ciel que voit la route. Les images libres étaient deux fois trop sombres.
+TEINTE_ECORCE = {"chene": (0.168, 0.157, 0.103), "pin": (0.243, 0.207, 0.143)}          # un peu moins jaunes que lu : la lumière passe par les feuilles
+
+
+def image_ecorce(genre):
+    """Écorce libre (Poly Haven), ramenée à la couleur mesurée ; son dessin et son contraste ne changent pas."""
+    x = np.asarray(Image.open(TEXTURES / f"ecorce_{genre}_couleur.jpg").convert("RGB"), np.float32) / 255; x = np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4); x = x * (np.array(TEINTE_ECORCE[genre]) / x.mean((0, 1)))
+    x = np.clip(x, 0, 1); return Image.fromarray((np.where(x <= 0.0031308, 12.92 * x, 1.055 * x ** (1 / 2.4) - 0.055) * 255 + 0.5).astype(np.uint8))
+
+
 def _ecorce(P, m16, genre):
     nom = f"MI_GC_Ecorce{genre.capitalize()}"
     if nom in P.vus:
         return nom
-    T = f"{m16.UE}/Shared/Textures"; P.texture(f"T_GC_Ecorce{genre.capitalize()}", "commun", T, Image.open(TEXTURES / f"ecorce_{genre}_couleur.jpg").convert("RGB"), ["complet"])
+    T = f"{m16.UE}/Shared/Textures"; P.texture(f"T_GC_Ecorce{genre.capitalize()}", "commun", T, image_ecorce(genre), ["complet"])
     P.texture(f"T_GC_Ecorce{genre.capitalize()}_N", "commun", T, Image.open(TEXTURES / f"ecorce_{genre}_relief.png").convert("RGB"), ["complet"], relief=True)
     if "T_GC_ORM_R230M000" not in P.vus:
         P.texture("T_GC_ORM_R230M000", "commun", T, m16.image_unie((255, 230, 0)), ["complet"])

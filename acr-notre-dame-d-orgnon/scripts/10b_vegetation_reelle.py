@@ -28,6 +28,7 @@ import shapely
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import buissons_photos  # noqa: E402
+import colonnes_laser  # noqa: E402
 import couvert_bas  # noqa: E402
 import essences_du_paysage  # noqa: E402
 import gabarit_vegetation  # noqa: E402
@@ -121,6 +122,15 @@ def formes_lues(V):
     for r, i, dd in zip(R, k, d):
         if np.isfinite(dd) and V["photo"][i]:
             t = " " + r["desc"].lower().replace(",", " ").replace(";", " ") + " "; out[i] = next((f for f, mots in FORMES if any(q in t for q in mots)), "")
+    return out
+
+
+def otees(V):
+    """Plantes que les photos ne montrent pas (clé « otees » de plantes_corrigees.json) : vrai pour celles à ôter."""
+    f = REF / "plantes_corrigees.json"; out = np.zeros(len(V["H"]), bool); B = pb.bords()
+    for e in json.loads(f.read_text(encoding="utf-8")).get("otees", []) if f.exists() else []:
+        q = np.array([[np.interp(e["pk_m"], B[0], B[1][e["cote"]][:, k]) for k in (0, 1)]]); u = pb.vers_l_exterieur(np.array([e["pk_m"]]), np.array([-1.0 if e["cote"] == "gauche" else 1.0])); q = (q + e["bord_m"] * np.asarray(u).reshape(1, 2))[0]
+        g = (np.minimum(np.hypot(*(V["c"] - q).T), np.hypot(*(V["xy"] - q).T)) < e["rayon_m"]) & (V["H"] <= e["hauteur_max_m"]); out |= g; print(f"plante ôtée, PK {e['pk_m']} {e['cote']} : {int(g.sum())}")
     return out
 
 
@@ -235,7 +245,7 @@ def degager_les_objets(V, buis):
 
 
 def main():
-    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V); V = garder(V, ~faux); V, n_verger = vergers.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["troncs_des_photos"] = troncs_vus; bilan["arbres_de_verger"] = n_verger; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
+    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V); V = garder(V, ~(faux | otees(V))); V, n_verger = vergers.poser(V); V, n_col = colonnes_laser.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["troncs_des_photos"] = troncs_vus; bilan["colonnes_du_laser"] = n_col; bilan["arbres_de_verger"] = n_verger; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
     bilan["plantes_absentes_des_photos"] = int(faux.sum())
     aire = aires_degagees(V, buis); oter = aire & (buis | (V["base"] < 2.5)); V = garder(V, ~oter); aire = aire[~oter]; buis = buis[~oter]; n = len(V["H"]); bilan["plantes_otees_des_aires"] = int(oter.sum())
     libre, compte = degager_les_objets(V, buis); V = garder(V, libre); aire = aire[libre]; buis = buis[libre]; n = len(V["H"]); bilan |= compte

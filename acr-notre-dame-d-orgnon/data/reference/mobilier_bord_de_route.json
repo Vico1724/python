@@ -2926,12 +2926,12 @@
   },
   {
    "type": "projet_BarriereDFCI",
-   "pk_m": 1902.2,
+   "pk_m": 1904.0,
    "cote": "droite",
-   "decalage_m": 4.06,
-   "lacet_en_plus_deg": 90,
+   "decalage_m": 3.34,
+   "lacet_en_plus_deg": 76.1,
    "nature": "permanent",
-   "source": "barrière DFCI à disque"
+   "source": "barrière DFCI à disque ; ses deux poteaux recoupés sur trois photos (relevé 1899, 1905, 1910) à 2 cm près"
   },
   {
    "type": "projet_BarriereForestiere",

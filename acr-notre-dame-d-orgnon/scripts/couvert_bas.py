@@ -119,12 +119,23 @@ def completer(V, lus, rng):
     return V, bilan
 
 
+def _pres_ras(X):
+    """Points dans un pré : le laser y a mesuré le foin de juin 2021 ; les photos de septembre 2025 et la vidéo de novembre n'y montrent que de l'herbe rase."""
+    import importlib
+    import buissons_photos
+    import plantes_du_bord as pb
+    lus = importlib.import_module("10b_vegetation_reelle").bords_lus(); pk, t, _, _ = pb.au_bord(X, pb.bords()); out = np.zeros(len(X), bool)
+    for c, m in (("g", t < 0), ("d", t >= 0)):
+        e = lus[c]; p = np.array([x[0] for x in e]); pre = np.array([x[6] in buissons_photos.SANS or (x[2] <= 0.12 and x[4] >= 0.6) for x in e]); out[m] = pre[np.abs(p[None] - pk[m][:, None]).argmin(1)]
+    return out
+
+
 def herbes(rng, ecart=0.85):
     """Touffes d'herbe haute (16_paquet_unreal.py) : (positions L93, hauteurs m), une par carré de 85 cm de côté environ."""
     from scipy.spatial import cKDTree
     if not HERBE.exists():
         return np.zeros((0, 2)), np.zeros(0)
-    d = np.load(HERBE); X, h = d["xy"], d["h"]; o = rng.permutation(len(X)); A = cKDTree(X); pris = np.zeros(len(X), bool); garde = []
+    d = np.load(HERBE); X, h = d["xy"], d["h"]; k = ~_pres_ras(X); X, h = X[k], np.minimum(h[k], 0.80); o = rng.permutation(len(X)); A = cKDTree(X); pris = np.zeros(len(X), bool); garde = []
     for i in o:
         if not pris[i]:
             garde.append(i); pris[A.query_ball_point(X[i], ecart)] = True

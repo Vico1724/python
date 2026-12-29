@@ -36,7 +36,7 @@
  "objets": [
   {"modele": "BarriereForestiere", "pk_m": 296.0, "cote": "d", "decalage_m": 5.73, "lacet_en_plus_deg": 135, "source": "barrière verte de la piste forestière"},
   {"modele": "PortailDeChamp", "pk_m": 993.8, "cote": "g", "decalage_m": 8.98, "lacet_en_plus_deg": -90, "source": "portail rouillé de l'oliveraie"},
-  {"modele": "BarriereDFCI", "pk_m": 1902.2, "cote": "d", "decalage_m": 4.06, "lacet_en_plus_deg": 90, "source": "barrière DFCI à disque"},
+  {"modele": "BarriereDFCI", "pk_m": 1904.00, "cote": "d", "decalage_m": 3.34, "lacet_en_plus_deg": 76.1, "source": "barrière DFCI à disque ; ses deux poteaux recoupés sur trois photos (relevé 1899, 1905, 1910) à 2 cm près"},
   {"modele": "BarriereForestiere", "pk_m": 1990.9, "cote": "d", "decalage_m": 5.28, "lacet_en_plus_deg": 100, "source": "barrière forestière"},
   {"modele": "BarriereForestiere", "pk_m": 3141.8, "cote": "g", "decalage_m": 13.84, "lacet_en_plus_deg": -90, "source": "barrière de la piste du Pas de Peyruis"},
   {"modele": "BarriereForestiere", "pk_m": 3848.4, "cote": "g", "decalage_m": 19.7, "lacet_en_plus_deg": -90, "source": "barrière d'une piste parallèle"},
