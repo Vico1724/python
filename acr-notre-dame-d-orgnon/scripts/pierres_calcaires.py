@@ -24,6 +24,9 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import ConvexHull
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import blocs_naturels  # noqa: E402
+
 RACINE = Path(__file__).resolve().parents[1]
 DOSSIER_UE = "/Game/Environments/NotreDameDOrgnon/Props"
 UV_M = 2.5                         # même dépliage que les parois (ROCHE["uv_m"] dans 16_paquet_unreal.py)
@@ -33,9 +36,8 @@ FORMES = {
     "StoneB": {"dim": (1.0, 0.72, 0.30), "n": 12, "graine": 12, "cube": 0.70, "dossier": "Stones"},     # dalle
     "StoneC": {"dim": (1.0, 0.52, 0.42), "n": 11, "graine": 13, "cube": 0.45, "dossier": "Stones"},     # éclat allongé
     "StoneD": {"dim": (1.0, 0.90, 0.78), "n": 15, "graine": 14, "cube": 0.75, "dossier": "Stones"},     # bloc
-    "BlocA": {"dim": (1.0, 0.86, 0.36), "n": 22, "graine": 21, "cube": 0.70, "dossier": "Blocks"},      # affleurement plat
-    "BlocB": {"dim": (1.0, 0.80, 0.62), "n": 24, "graine": 22, "cube": 0.65, "dossier": "Blocks"},      # bloc
-    "BlocC": {"dim": (1.0, 0.74, 0.92), "n": 24, "graine": 23, "cube": 0.60, "dossier": "Blocks"},      # bloc dressé
+    # NDO (29/12/2026) : blocs isolés aux formes usées, huit au lieu de trois (scripts/blocs_naturels.py)
+    **{nom: {"dim": dim, "graine": graine, "genre": "bloc", "dossier": "Blocks"} for nom, (dim, graine) in blocs_naturels.BLOCS.items()},
     # Poteau électrique en béton. Essais des 13 et 14/11/2026 : aucun poteau du jeu ne convient (jumelés en A, bois sombre
     # épais, mât bleu-gris, puis « caissons bleu-noir d'un mètre de large » avec SM_MonPylonB11) ; les vrais sont des
     # poteaux de béton gris clair, fins, à petite traverse. Celui-ci est le nôtre : fût effilé de 8,2 m (24 x 20 cm au
@@ -60,6 +62,8 @@ def forme(nom):
     f = FORMES[nom]
     if f.get("genre") == "poteau":
         return _poteau(f)
+    if f.get("genre") == "bloc":
+        return blocs_naturels.forme(nom, UV_M)
     rng = np.random.default_rng(f["graine"])
     n = f["n"]
     # directions bien réparties (spirale de Fibonacci) puis bousculées
@@ -178,14 +182,14 @@ def main():
                             "et des affleurements de calcaire blanc ; remplacés par les blocs du projet (scripts/pierres_calcaires.py)",
                 "types": anciens}
         o["types"] = {k: v for k, v in o["types"].items() if not k.startswith("rocher_")}
-        for lettre, nom in zip("abc", ("BlocA", "BlocB", "BlocC")):
+        for lettre, nom in zip("abcdefgh", blocs_naturels.BLOCS):
             o["types"][f"rocher_{lettre}"] = type_mobilier(nom)
         ancien = o["types"].get("poteau_beton", {})
         if not ancien.get("maillage_du_projet"):
             o.setdefault("types_de_poteaux_du_jeu_abandonnes", {})["poteau_beton"] = ancien
         o["types"]["poteau_beton"] = type_poteau()
         f.write_text(json.dumps(o, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print("types rocher_a à rocher_c mis à jour dans", f.name)
+        print("types rocher_a à rocher_h mis à jour dans", f.name)
 
 
 if __name__ == "__main__":

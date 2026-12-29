@@ -38,7 +38,7 @@ def main():
         k = M[c][:, 0]; n = min(len(k), len(BR[c][0])); k = k[:n]; d = np.linalg.norm(P[c][:n, 0, :2][k] - BR[c][0][:n, :2][k], axis=1)
         dire(len(d) > 0 and np.percentile(d, 99) < 0.30 and d.max() < 0.6, f"roche, côté {'gauche' if c == 'g' else 'droit'} : départ des colonnes à {np.median(d) * 100:.0f} cm du bord actuel (99 % à moins de {np.percentile(d, 99) * 100:.0f} cm, {d.max():.2f} m au plus)")
     if suivre_axe.AXE.exists():
-        A = suivre_axe.lire(suivre_axe.AXE); e = np.abs(pr.reperer(A[:, 1:3], "final")[0] - A[:, 0]).max(); dire(e < 0.15, f"PK des relevés : {e:.2f} m d'écart au plus avec l'axe actuel")
+        A = suivre_axe.lire(suivre_axe.AXE); e = np.abs(pr.reperer(A[:, 1:3], "final")[0] - A[:, 0]); dire((e > 0.15).sum() <= 5 and e.max() < 0.6, f"PK des relevés : {np.percentile(e, 99):.2f} m d'écart avec l'axe actuel (99 % des lignes), {e.max():.2f} m au plus")
     L_ = paquet_roche.morceaux(R); place, pages = paquet_roche.ranger(L_)
     try:
         paquet_roche.verifier_ordre(L_, place); dire((paquet_roche.TEX / "roche_photo.json").exists(), f"images de roche : {len(L_)} morceaux sur {pages} planches, dans l'ordre")

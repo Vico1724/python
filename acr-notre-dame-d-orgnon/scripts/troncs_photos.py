@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import csv
 import functools
+import json
 import sys
 from pathlib import Path
 
@@ -91,6 +92,14 @@ def _patchs(k, n, tour):
         for e in T:
             if e["id"] in lieu:
                 e["xy"] = lieu[e["id"]][0]
+    M = avis(1)[0] if tour == 2 else None
+    if tour == 2:                                                           # troncs sûrs du premier tour, que le relevé à l'œil n'avait pas notés
+        connus = np.array([e["xy"] for e in T])
+        for r in csv.DictReader(open(TRAVAIL / "choix1.csv", encoding="utf-8")):
+            p = np.array([float(r["x_l93"]), float(r["y_l93"])])
+            if float(r["note"]) >= 5.0 and int(r["photos_pour"]) >= 3 and np.hypot(*(connus - p).T).min() > 0.8:
+                T.append(dict(id="+", type="arbre", xy=p, photo=-1, diam=np.nan, pk=float(r["pk_m"]), sur=True))
+        lieu["+"] = (None, 1.0)
     XY = np.array([e["xy"] for e in T]); PO = np.array([e["xy"] for e in X if e["type"] in ("poteau", "panneau", "borne", "piquet", "balise")] or [[0.0, 0.0]])
     for i in range(k, len(ids), n):
         a, r = azimut(i, XY); ici = np.flatnonzero((r > 2.3) & (r < 11.5) & (np.abs(a) > COTE[0]) & (np.abs(a) < COTE[1])); bons = []
@@ -112,6 +121,10 @@ def _patchs(k, n, tour):
                 da = np.radians(np.abs((a[ici] - aa + 180) % 360 - 180)) * rr; faux = (da < 0.35) & (np.abs(np.log(r[ici] / rr)) < 0.45)
                 if (da < 0.7)[np.abs(np.log(r[ici] / rr)) < 0.45].any() and faux.any() or ((da >= 0.12) & (da < 0.5) & (np.abs(np.log(r[ici] / rr)) < 0.45)).any():
                     continue
+                if tour == 2:                                                   # un tronc jamais relevé ? on ne l'apprend pas comme du vide ; et une photo sur deux : un piège
+                    v1 = valeur(M, i, *azimut(i, p[None]))[0]; S1 = somme(M, p[None], [j for j in voisines(p[None], C)[0] if j != i])[0][0]
+                    if S1 > -0.5 or (rep % 2 and essai < 11 and not v1 > 0):
+                        continue
                 V.append(vignette(i, rr, aa)); Y.append(0); D.append(np.nan); PK.append(float(pk[0])); W.append(1.0); break
         for j in bons[:2]:                                                  # même direction, mauvaise distance
             rr = float(r[j] * rng.choice([0.55, 0.62, 1.6, 1.85]))
@@ -134,7 +147,7 @@ def entree(V):
     import torch
     import torch.nn.functional as F
     x = torch.as_tensor(V).permute(0, 3, 1, 2).float() / 255; x = torch.log(x.clamp(0, 1) ** 2.2 + 0.004); L = (0.1 * x[:, 0] + 0.7 * x[:, 1] + 0.2 * x[:, 2])[:, None]
-    k = 33; p = F.pad(L, (k // 2,) * 4, mode="replicate"); m = F.avg_pool2d(p, k, 1); v = F.avg_pool2d(p * p, k, 1) - m * m
+    k = 33; p = F.pad(L, (k // 2,) * 4, mode="replicate"); p = torch.cat([p, p * p], 1); p = F.avg_pool2d(F.avg_pool2d(p, (k, 1), 1), (1, k), 1); m = p[:, :1]; v = p[:, 1:] - m * m
     return torch.cat([(L - m) / torch.sqrt(v.clamp(min=0) + 0.05), (x[:, 2:3] - x[:, 1:2]), (x[:, :1] - x[:, 1:2])], 1)
 
 
@@ -218,6 +231,184 @@ def valeur(M, i, a, r):
     return np.where(ok, (m[c, v0, u0] * (1 - fu) + m[c, v0, u0 + 1] * fu) * (1 - fv) + (m[c, v0 + 1, u0] * (1 - fu) + m[c, v0 + 1, u0 + 1] * fu) * fv, np.nan)
 
 
+CACHE, MAXI = 0.35, 3.0                                             # part des photos où un vrai tronc est caché ; poids le plus fort d'une photo
+
+
+def poids(v):
+    """Avis d'une photo -> poids pour (+) ou contre (-, borné : le tronc peut être caché)."""
+    p = 1 / (1 + np.exp(-np.clip(v, -12, 12))); return np.minimum(np.log(CACHE + (1 - CACHE) * 2 * p / np.maximum(1 - p, 1e-4)), MAXI)
+
+
+def voisines(P, C, portee=11.2):
+    from scipy.spatial import cKDTree
+    return cKDTree(C[:, :2]).query_ball_point(P, portee)
+
+
+def somme(M, G, I):
+    """Somme des avis des photos I aux points G."""
+    S = np.zeros(len(G)); n = np.zeros(len(G), int)
+    for i in I:
+        v = valeur(M, i, *azimut(i, G)); ok = np.isfinite(v); S[ok] += poids(v[ok]); n += ok
+    return S, n
+
+
+def recaler(tour=1):
+    """Place exacte des troncs relevés à l'œil : le meilleur point à moins de 90 cm, en restant sur le rayon de la photo où ils ont été lus."""
+    import chaussee_photos as cp
+    M, D = avis(tour); C = cp.poses()[2]; T, _ = releves(); g = np.arange(-0.9, 0.901, 0.05); G0 = np.array([(x, y) for x in g for y in g if x * x + y * y < 0.82]); out = []
+    for e in T:
+        d = np.hypot(*(C[:, :2] - e["xy"]).T); I = np.flatnonzero((d > 2.3) & (d < 11.2))
+        if len(I) < 2:
+            continue
+        G = e["xy"] + G0; S, n = somme(M, G, I)
+        if e["photo"] >= 0 and e["sur"]:
+            v = e["xy"] - C[e["photo"], :2]; v = v / np.hypot(*v); S = S - 0.5 * (G0 @ np.array([v[1], -v[0]]) / 0.15) ** 2 - 0.5 * (G0 @ v / 0.6) ** 2
+        else:
+            S = S - 0.5 * (G0 ** 2).sum(1) / 0.6 ** 2
+        k = int(S.argmax()); V = np.array([valeur(M, i, *azimut(i, G[k:k + 1]))[0] for i in I]); p = np.sort(1 / (1 + np.exp(-V[np.isfinite(V)])))[::-1]; out.append((e["id"], *G[k], float(p[:2].mean()) if len(p) > 1 else 0.0, np.hypot(*G0[k]), len(p), float(e["sur"]), e["pk"]))
+    note = np.array([o[3] for o in out]); sur = np.array([o[6] for o in out]) > 0; dep = np.array([o[4] for o in out]); np.savez(TRAVAIL / "recales.npz", id=np.array([o[0] for o in out]), xy=np.array([o[1:3] for o in out]), note=note)
+    print(len(out), "troncs relevés vus par deux photos au moins ; note > 0,5 :", round(float((note[sur] > 0.5).mean()), 2), "; déplacés de", np.percentile(dep[sur & (note > 0.5)], [50, 90]).round(2), "m")
+
+
+def grille(pk0, pk1, pas=0.10, large=(-0.3, 7.0)):
+    """Points du sol des deux côtés, de 30 cm dans l'enrobé à 7 m du bord."""
+    import plantes_du_bord as pb
+    pk, B = pb.bords(); s = np.arange(pk0, pk1, pas); b = np.arange(large[0], large[1] + 1e-6, pas); axe = np.column_stack([np.interp(s, pk, B["axe"][:, k]) for k in (0, 1)]); out = []
+    for c in ("gauche", "droite"):
+        E = np.column_stack([np.interp(s, pk, B[c][:, k]) for k in (0, 1)]); n = E - axe; n /= np.hypot(*n.T)[:, None]; out.append((E[:, None] + n[:, None] * b[None, :, None]).reshape(-1, 2))
+    return np.vstack(out)
+
+
+def _choisir(pk0, pk1, tour, seuil):
+    """Troncs d'un morceau de route : les meilleurs points un à un, chacun effaçant ses traces sur les photos qui le montrent."""
+    import chaussee_photos as cp
+    from scipy.spatial import cKDTree
+    A, D = avis(tour); C = cp.poses()[2]; G = grille(pk0 - 12, pk1 + 12); I = np.flatnonzero(cKDTree(G).query(C[:, :2])[0] < 11.2); V = np.full((len(I), len(G)), np.nan, np.float32)
+    P = {i: A[i:i + 1].copy() for i in I}; ici = []
+    for a, i in enumerate(I):
+        az, r = azimut(i, G); k = np.flatnonzero((r > 2.3) & (r < 11.2)); v = valeur(P[i], 0, az[k], r[k]); k, v = k[np.isfinite(v)], v[np.isfinite(v)]; V[a, k] = poids(v); ici.append((k, az[k].astype(np.float32), r[k].astype(np.float32)))
+    S = np.nansum(V, 0); n = np.isfinite(V).sum(0); S[n < 2] = -9; T = cKDTree(G); out = []
+    while True:
+        q = int(S.argmax())
+        if S[q] < seuil:
+            break
+        # au plus près : point moyen des voisins presque aussi bons
+        k = np.array(T.query_ball_point(G[q], 0.25)); w = np.exp(3 * (S[k] - S[q])); p = (G[k] * w[:, None]).sum(0) / w.sum(); pour = [a for a in range(len(I)) if np.isfinite(V[a, q]) and V[a, q] > 0.7]
+        dia = [x for x in (float(valeur(D, I[a], *azimut(I[a], p[None]))[0]) for a in pour) if np.isfinite(x)]; diam = float(np.exp(np.median(dia))) if dia else 0.15; out.append((*p, S[q], len(pour), int(n[q]), diam))
+        for a in pour:                                                       # ses traces : sa largeur et 12 cm de chaque côté, à toutes les distances
+            i = I[a]; az, r = azimut(i, p[None]); c = int(az[0] < 0); u = (az[0] + COTE[1] if c else az[0] - COTE[0]) / 0.25; du = np.degrees((0.5 * diam + 0.12) / r[0]) / 0.25; u0, u1 = int(max(u - du, 0)), int(u + du) + 2; P[i][0, c, :, u0:u1] = np.minimum(P[i][0, c, :, u0:u1], -4.0)
+            k, azk, rk = ici[a]; m = np.abs((azk - az[0] + 180) % 360 - 180) < (du + 2) * 0.25; km = k[m]; v = np.fmin(poids(valeur(P[i], 0, azk[m], rk[m])), V[a, km]); S[km] += v - V[a, km]; V[a, km] = v
+        S[T.query_ball_point(p, 0.22 + 0.5 * diam)] = -9; S[T.query_ball_point(G[q], 0.22)] = -9
+    return out
+
+
+def _part(a):
+    return _choisir(*a)
+
+
+def _tous(tour, seuil, fils):
+    """Troncs de toute la route : x, y, note, photos pour, photos, diamètre, PK final, écart à l'axe, distance au bord."""
+    import multiprocessing as mp
+    import plantes_du_bord as pb
+    B = pb.bords(); bouts = [(a, a + 250.0, tour, seuil) for a in np.arange(-120, 6160, 250.0)]
+    with mp.get_context("spawn").Pool(fils) as pool:
+        L = pool.map(_part, bouts, 1)
+    R = []
+    for (a, z, *_), l in zip(bouts, L):
+        if l:
+            q = np.array(l); pk, t, b, _ = pb.au_bord(q[:, :2], B); k = (pk >= a) & (pk < z) & (b > -0.25); R.append(np.column_stack([q, pk, t, b])[k])
+    R = np.vstack(R); return R[np.argsort(R[:, 6], kind="stable")]
+
+
+def choisir(tour=2, seuil=2.0, fils=3):
+    import time
+    t0 = time.time(); R = _tous(tour, seuil, fils)
+    with open(SORTIE if tour == 2 else TRAVAIL / "choix1.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n"); w.writerow(["x_l93", "y_l93", "diametre_m", "note", "photos_pour", "photos", "pk_m", "ecart_axe_m", "bord_m"])
+        w.writerows([f"{r[0]:.2f}", f"{r[1]:.2f}", f"{r[5]:.2f}", f"{r[2]:.1f}", int(r[3]), int(r[4]), f"{r[6]:.1f}", f"{r[7]:.2f}", f"{r[8]:.2f}"] for r in R)
+    b = R[:, 8]; print(len(R), "troncs ;", {f"{x}-{y} m": int(((b >= x) & (b < y)).sum()) for x, y in ((-0.3, 1.5), (1.5, 3), (3, 4.5), (4.5, 7))}, "; diamètres", np.percentile(R[:, 5], [10, 50, 90]).round(2), f"; {time.time() - t0:.0f} s")
+
+
+# ---------------------------------------------------------------- 4. emploi par 10b : chaque houppier retrouve son vrai tronc
+VU_M, NOTE_MIN, DIAM_MIN = 6.3, 2.0, 0.07                         # largeur où un tronc non trouvé n'existe pas ; note et diamètre retenus
+
+
+def troncs():
+    """Troncs trouvés sur les photos, sans les poteaux ni les panneaux relevés : (n, 5) x, y, diamètre, note, distance au bord."""
+    from scipy.spatial import cKDTree
+    if not SORTIE.exists():
+        return np.zeros((0, 5))
+    P = np.array([[float(r[k]) for k in ("x_l93", "y_l93", "diametre_m", "note", "bord_m")] for r in csv.DictReader(open(SORTIE, encoding="utf-8"))]); P = P[(P[:, 3] >= NOTE_MIN) & (P[:, 2] >= DIAM_MIN)]
+    X = np.array([[float(o["x_l93"]), float(o["y_l93"])] for o in csv.DictReader(open(REF / "releve_objets.csv", encoding="utf-8")) if o["x_l93"] and o["type"].startswith(("poteau", "panneau", "borne", "barriere", "garde_corps", "citerne"))])
+    P = P[cKDTree(X).query(P[:, :2])[0] > 0.6]; f = REF / "arbres_remarquables.json"
+    for e in json.loads(f.read_text(encoding="utf-8"))["arbres"] if f.exists() else []:                  # arbres posés un par un : leurs troncs sont déjà là
+        P = P[np.hypot(P[:, 0] - e["x_l93"], P[:, 1] - e["y_l93"]) > max(e["vide_m"], 1.2)]
+    return P
+
+
+def poser(V, B):
+    """Range les pieds des arbres du bord sur les troncs vus. Rend V (complété) et un bilan.
+
+    - arbre relevé à l'œil : calé sur le tronc trouvé à moins de 90 cm ;
+    - arbre du laser seul : prend le tronc libre qui lui va le mieux (distance au houppier, grosseur attendue) ;
+    - arbre du laser sans tronc trouvé alors que les photos voient l'endroit : son houppier reste, sans tronc (forme « - ») ;
+    - tronc trouvé sans houppier libre : un fût mince de plus, qui monte dans le feuillage des voisins."""
+    from scipy.optimize import linear_sum_assignment
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    import plantes_du_bord as pb
+    P = troncs(); n = len(V["H"])
+    if not len(P):
+        return V, {}
+    buis = np.array([e.startswith("buisson") for e in V["ess"]]) | (V["H"] < 2.5); T = cKDTree(P[:, :2]); libre = np.ones(len(P), bool)
+
+    def assortir(I, K, cout):
+        """Assortiment de coût total le plus faible, groupe par groupe."""
+        i, k, c = (np.array([e[q] for e in cout]) for q in range(3)); out = {}
+        if not len(i):
+            return out
+        G = coo_matrix((np.ones(len(i)), (i, n + k)), shape=(n + len(P),) * 2); g = connected_components(G, False)[1]; o = np.argsort(g[i], kind="stable"); i, k, c = i[o], k[o], c[o]
+        for m in np.split(np.arange(len(i)), np.flatnonzero(np.diff(g[i])) + 1):
+            a, ia = np.unique(i[m], return_inverse=True); b, ib = np.unique(k[m], return_inverse=True); M = np.full((len(a), len(b) + len(a)), 9.0); M[:, len(b):] = 1.0; M[ia, ib] = c[m]; r, q = linear_sum_assignment(M)
+            out.update({int(a[x]): int(b[y]) for x, y in zip(r, q) if y < len(b) and M[x, y] < 1.0})
+        return out
+    # 1. arbres relevés à l'œil
+    A = np.flatnonzero(V["photo"] & ~buis); C = [(i, k, np.hypot(*(P[k, :2] - V["xy"][i])) / 0.9) for i in A for k in T.query_ball_point(V["xy"][i], 0.9)]; q = assortir(A, None, C); dep = []
+    for i, k in q.items():
+        v = P[k, :2] - V["xy"][i]; dep.append(np.hypot(*v)); V["xy"][i] = P[k, :2]; libre[k] = False
+        if not np.isfinite(V["diam"][i]):
+            V["diam"][i] = P[k, 2]
+    for i in A:                                                             # arbre à plusieurs troncs : les troncs voisins sont les siens
+        if V["forme"][i][:1] == "B":
+            libre[T.query_ball_point(V["xy"][i], 0.9)] = False
+    # 2. arbres du laser
+    L = np.flatnonzero(~V["photo"] & ~buis & (V["H"] >= 3.5)); C = []
+    for i in L:
+        R, H = V["R"][i], V["H"][i]; lim = 0.8 + 0.75 * R + 0.12 * H; pr = float(pb.diametre(V["ess"][i], H)) * 1.3
+        for k in T.query_ball_point(V["c"][i], lim):
+            if libre[k]:
+                C.append((i, k, 0.65 * np.hypot(*(P[k, :2] - V["c"][i])) / lim + 0.30 * min(abs(np.log(P[k, 2] / pr)), 1.2) + 0.03 * (V["etage"][i] - 1)))
+    q2 = assortir(L, None, C); pris = np.zeros(n, bool)
+    for i, k in q2.items():
+        V["xy"][i] = P[k, :2]; V["diam"][i] = P[k, 2]; V["photo"][i] = True; pris[i] = True; libre[k] = False
+    # 3. sans tronc trouvé, là où les photos voient le sol
+    reste = L[~pris[L]]; _, _, b, _ = pb.au_bord(V["xy"][reste], B); pres = reste[b < VU_M]; nus = pres[V["base"][pres] >= 1.3]; V["forme"][nus] = "-"; bas = pres[V["base"][pres] < 1.3]; V["diam"][bas] = np.minimum(np.nan_to_num(V["diam"][bas], nan=9), np.minimum(pb.diametre("chene_vert", V["H"][bas]), 0.15))
+    # 4. troncs sans houppier
+    arbre = np.flatnonzero(~buis); TC = cKDTree(V["c"][arbre]); plus = []
+    for k in np.flatnonzero(libre & (P[:, 4] < 6.0)):
+        v = [arbre[j] for j in TC.query_ball_point(P[k, :2], 3.0)]
+        if not v:
+            continue
+        cime = max(V["H"][j] for j in v); i = v[int(np.argmin([np.hypot(*(V["c"][j] - P[k, :2])) for j in v]))]; H = float(np.clip((P[k, 2] - 0.03) / 0.013, 0.45 * cime, 0.85 * cime))
+        if H < 2.6:
+            continue
+        plus.append(dict(xy=P[k, :2], c=P[k, :2] + 0.25 * (V["c"][i] - P[k, :2]), H=H, base=0.62 * H, R=max(0.13 * H, 0.5), diam=P[k, 2], etage=2, ess=V["ess"][i], photo=True, forme=""))
+    if plus:
+        V = {a: np.concatenate([v, np.array([e[a] for e in plus], dtype=v.dtype).reshape((len(plus),) + v.shape[1:])]) for a, v in V.items()}
+    return V, {"troncs_vus_sur_photo": len(P), "arbres_releves_cales": len(q), "decalage_median_m": round(float(np.median(dep)), 2) if dep else 0.0, "houppiers_laser_sur_un_vrai_tronc": len(q2), "houppiers_sans_tronc_visible": len(nus), "futs_ajoutes": len(plus)}
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "patchs_part":
@@ -228,3 +419,7 @@ if __name__ == "__main__":
         apprendre(int(a[1]) if len(a) > 1 else 1, int(a[2]) if len(a) > 2 else 14, int(a[3]) if len(a) > 3 else 2)
     elif a[0] == "lire":
         lire(int(a[1]), int(a[2]), int(a[3]))
+    elif a[0] == "recaler":
+        recaler(int(a[1]) if len(a) > 1 else 1)
+    elif a[0] == "choisir":
+        choisir(int(a[1]) if len(a) > 1 else 2, float(a[2]) if len(a) > 2 else 2.0, int(a[3]) if len(a) > 3 else 3)

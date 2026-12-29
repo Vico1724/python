@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import blocs_naturels  # noqa: E402
 import mobilier  # noqa: E402
 import objets_du_projet  # noqa: E402
 
@@ -31,7 +32,7 @@ TYPES = {   # types du jeu ajoutés à ceux du Grand Caunet
                                    "bornes_cm": {"min": [-255, -110, 0], "max": [255, 110, 180]}, "collision": {"forme": "cylinder", "paroi": "PM_WallMetalBigObject", "diametre_m": 2.4, "hauteur_m": 1.6, "enfoui_m": 0.3}},
     "panneau_stop": {"maillage_jeu": "/Game/Props/RallyProps/Signs/SM_RaceStopControl", "description": "panneau rouge STOP du point stop", "lacet_relatif_deg": 90, "enfoncement_m": 0.0, "bornes_cm": {"min": [-38, -15, 0], "max": [38, 15, 73]}},
 }
-BLOCS = {"rocher_a": 0.36, "rocher_b": 0.62, "rocher_c": 0.92}      # hauteur pour 1 m de long (scripts/pierres_calcaires.py)
+BLOCS = {f"rocher_{a}": d[2] for a, (d, _) in zip("abcdefgh", blocs_naturels.BLOCS.values())}      # hauteur pour 1 m de long (scripts/blocs_naturels.py)
 DANS_PAROI_M = 0.45                                                # un rocher déjà rendu par la paroi laser n'est pas posé deux fois
 
 
@@ -62,8 +63,8 @@ def permanents(objets, P):
         o = vus[p["id"]]; out.append({"type": f"projet_{p['modele']}", "pk_m": float(o["pk_m"]), "cote": COTE[o["cote"]], "decalage_m": max(0.15, float(o["bord_m"])), "lacet_en_plus_deg": p["lacet_en_plus_deg"], "nature": "permanent", "source": f"{p['id']} : {o['desc'][:110]}"})
     for p in P["objets"]:
         dec = p["decalage_m"]
-        if dec is None:                                            # borne : écart relevé dans le tableau des objets
-            o = min((x for x in objets if x["type"] == p["id_type"]), key=lambda x: abs(float(x["pk_m"]) - p["pk_m"])); dec = max(0.15, float(o["bord_m"]))
+        if "objet" in p:                                           # borne : place relevée dans le tableau des objets, par son nom
+            o = vus[p["objet"]]; p = {**p, "pk_m": float(o["pk_m"])}; dec = max(0.15, float(o["bord_m"]))
         out.append({"type": f"projet_{p['modele']}", "pk_m": p["pk_m"], "cote": COTE[p["cote"]], "decalage_m": dec, "lacet_en_plus_deg": p["lacet_en_plus_deg"], "nature": "permanent", "source": p["source"]})
     return out
 
@@ -117,7 +118,7 @@ def rochers(objets):
         h = float(np.clip(float(o["hauteur_m"] or 0.4), 0.2, 2.6)); L = max(_largeur(o["desc"], h), 0.8 * h); pk0, pk1 = float(o["pk_m"]), float(o["pk_fin_m"] or o["pk_m"]); n = max(1, int(round(abs(pk1 - pk0) / (1.15 * L))))
         for k in range(n):
             pk = pk0 + (pk1 - pk0) * ((k + 0.5) / n if n > 1 else 0.0); a = [mobilier.alea(pk, q) for q in range(11, 15)]; hk = h * (0.65 + 0.45 * a[0]) if n > 1 else h; lk = L * (0.75 + 0.5 * a[1]) if n > 1 else L
-            typ = min(BLOCS, key=lambda t: abs(np.log(1.25 * hk / lk / BLOCS[t]))); ech = float(np.clip(np.sqrt(lk * 1.25 * hk / BLOCS[typ]), 0.35, 3.4)); enf = float(np.clip(ech * BLOCS[typ] - hk, 0.12 * ech * BLOCS[typ], 0.5 * ech * BLOCS[typ])); vis = ech * BLOCS[typ] - enf
+            typ = sorted(BLOCS, key=lambda t: abs(np.log(1.25 * hk / lk / BLOCS[t])))[int(a[2] * 2) % 2]; ech = float(np.clip(np.sqrt(lk * 1.25 * hk / BLOCS[typ]), 0.35, 3.4)); enf = float(np.clip(ech * BLOCS[typ] - hk, 0.12 * ech * BLOCS[typ], 0.5 * ech * BLOCS[typ])); vis = ech * BLOCS[typ] - enf
             bord = float(o["bord_m"]) + 0.30 * lk; dec = max(bord, 0.5 * ech + 0.10); e = {"type": typ, "pk_m": round(pk, 1), "cote": COTE[o["cote"]], "decalage_m": round(dec, 2), "echelle": round(ech, 2), "enfoncement_m": round(enf, 2), "nature": "permanent", "source": f"{o['id']} : {o['desc'][:80]}"}
             e["collision"] = {"forme": "cylinder", "paroi": "PM_WallRock", "diametre_m": round(0.68 * ech, 2), "hauteur_m": round(vis + 0.3, 2), "enfoui_m": 0.3} if vis >= 0.35 and dec < 9 else None; out.append(e)
     return out, dans

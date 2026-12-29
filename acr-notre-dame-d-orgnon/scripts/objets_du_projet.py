@@ -255,6 +255,11 @@ def _dfci(face="dfci", bas=1.55, haut=0.10):
     return q
 
 
+def _dfci_info():
+    """PK 1906 à droite : flèche DFCI et, au-dessus, un étroit panneau d'information blanchi (photos 360°)."""
+    q = _dfci("dfci_g", 1.23, 0.68); q.rect("texte", 0.32, 0.66, 1.46, z=0.05); return q
+
+
 def _domaniale():
     q = Piece(); q.rect("domaniale", 1.20, 0.92, 0.35, z=0.04, ep=0.05, dos="m_bois_brun")
     for x in (-0.66, 0.66):
@@ -434,6 +439,7 @@ MODELES = {
     "DangerMouton": (lambda: _danger("mouton"), "triangle « moutons » (passage de troupeaux), mât galvanisé", True), "DangerPierres": (lambda: _danger("pierres"), "triangle « chutes de pierres »", True),
     "DangerPierres1300": (lambda: _danger("pierres", 1.75, ("p_1300", 0.70, 0.22)), "triangle « chutes de pierres » et panonceau « 1300 m »", True), "DangerEfface": (lambda: _danger("efface", 1.75, ("p_efface", 0.66, 0.40)), "triangle de danger et panonceau entièrement décolorés", True), "DangerEffaceCarre": (lambda: _danger("efface", 1.75, ("p_efface", 0.42, 0.38), 0.80), "triangle de danger décoloré et petit panonceau", True),
     "DFCI": (_dfci, "flèche rouge « DFCI » vers la droite", True), "DFCIGauche": (lambda: _dfci("dfci_g"), "flèche rouge « DFCI » vers la gauche", True),
+    "DFCIGaucheHaut": (lambda: _dfci("dfci_g", 1.97, 0.32), "flèche rouge « DFCI » vers la gauche, sur haut mât", True), "DFCIInfo": (_dfci_info, "flèche « DFCI » et panneau d'information étroit", True),
     "DFCIHaut": (lambda: _dfci(bas=2.10, haut=0.25), "flèche rouge « DFCI » sur haut mât", True), "DFCIOrange": (lambda: _dfci("dfci_orange", 1.45), "plaque orangée « DFCI »", True), "ForetCommunale": (lambda: _rect_sur_mat("communale", 1.35, 0.58, 1.02, "m_brun", 2, 0.03), "panneau brun « Forêt Communale de Saint-Zacharie »", None),
     "ForetDomaniale": (_domaniale, "panneau de bois « Forêt Domaniale de la Sainte Baume »", None), "PasDePeyruis": (_peyruis, "double panneau d'information « Le Pas de Peyruis »", None), "Reglement": (lambda: _rect_sur_mat("texte", 0.50, 0.41, 1.05), "panneau blanc de règlement forestier", None),
     "ReglementHaut": (lambda: _rect_sur_mat("texte", 0.60, 0.49, 1.95), "panneau d'interdiction (risque d'incendie) sur mât", None), "PanneauJaune": (lambda: _rect_sur_mat("texte_jaune", 0.60, 0.40, 1.75), "panneau jaune rectangulaire sur mât", None), "PanneauNoirci": (lambda: _rect_sur_mat("noirci", 0.50, 0.41, 1.25), "panneau blanc couvert de peinture noire", None),

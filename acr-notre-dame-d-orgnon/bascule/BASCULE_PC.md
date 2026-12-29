@@ -39,7 +39,7 @@ Environ 40 minutes, dont le téléchargement IGN (300 Mo). Les données tirées 
 | Contrôle | Attendu |
 |---|---|
 | Contrôle des données | « DONNÉES PRÊTES » |
-| 07 largeur | 4,7 m en moyenne ; 90 % entre 4,0 et 5,8 m |
+| 07 largeur | 4,65 m en moyenne ; 90 % entre 4,0 et 5,7 m |
 | `python scripts\outils\verifier_accord.py` (après la chaîne) | « Tout s'accorde. » : les relevés du dépôt vont bien avec la route recalculée sur le PC. Sinon, ne pas construire : chercher d'où vient l'écart |
 | 08 terrain | aucune erreur ; moins de 0,5 % des points de roche cachés par le sol |
 | 09 route physique | `erreurs: []` ; 799 portes, 0 sans sol ; 72 virages sur 72 dans le bon sens ; longueur 5 868 m |

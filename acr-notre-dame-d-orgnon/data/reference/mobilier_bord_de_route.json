@@ -429,84 +429,6 @@
     ]
    }
   },
-  "rocher_a": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocA",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.36 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.36,
-   "largeur_native_m": 0.93,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -43,
-     0
-    ],
-    "max": [
-     50,
-     43,
-     36
-    ]
-   }
-  },
-  "rocher_b": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocB",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.62 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.62,
-   "largeur_native_m": 0.9,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -40,
-     0
-    ],
-    "max": [
-     50,
-     40,
-     62
-    ]
-   }
-  },
-  "rocher_c": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocC",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.92 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.92,
-   "largeur_native_m": 0.87,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -37,
-     0
-    ],
-    "max": [
-     50,
-     37,
-     92
-    ]
-   }
-  },
   "vehicule_fourgon": {
    "maillage_jeu": "/Game/Props/NonDrivableVehicles/VanA/SM_VanCrew",
    "description": "fourgon à vitres latérales (enfoncé de 10 cm : au départ il est posé sur le pied du talus, 0,2 à 0,3 m de dévers sous sa largeur), carrosserie gris bleuté (6,1 x 2,6 x 2,7 m) : véhicule de secours du départ (le VPSP réel est jaune et bleu, le jeu n'en a pas). véhicule non conduisible du jeu (Props/NonDrivableVehicles), maillage statique sans Blueprint (le BC_* du jeu change la teinte ; feux : la variante « …MiscAllLightsOff » du jeu sur leur emplacement, voir vehicules_du_jeu) ; axe X = avant du véhicule, donc lacet 0 = garé dans le sens de la course. Collision : pavé aligné sur la route (09 n'oriente les pavés que sur la route), donc seulement pour un véhicule garé dans le sens de la route ; paroi PM_WallMetalBigObject (catalogue ; remplacée par PM_WallBasic si ACR Extra Stages ne l'a pas inscrite)",
@@ -914,6 +836,214 @@
     ]
    }
   },
+  "rocher_a": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocA",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.32 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.32,
+   "largeur_native_m": 0.93,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -43,
+     0
+    ],
+    "max": [
+     50,
+     43,
+     32
+    ]
+   }
+  },
+  "rocher_b": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocB",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.36 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.36,
+   "largeur_native_m": 0.86,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -36,
+     0
+    ],
+    "max": [
+     50,
+     36,
+     36
+    ]
+   }
+  },
+  "rocher_c": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocC",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.5 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.5,
+   "largeur_native_m": 0.9,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -40,
+     0
+    ],
+    "max": [
+     50,
+     40,
+     50
+    ]
+   }
+  },
+  "rocher_d": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocD",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.56 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.56,
+   "largeur_native_m": 0.84,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -34,
+     0
+    ],
+    "max": [
+     50,
+     34,
+     56
+    ]
+   }
+  },
+  "rocher_e": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocE",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.7 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.7,
+   "largeur_native_m": 0.92,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -42,
+     0
+    ],
+    "max": [
+     50,
+     42,
+     70
+    ]
+   }
+  },
+  "rocher_f": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocF",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.78 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.78,
+   "largeur_native_m": 0.87,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -37,
+     0
+    ],
+    "max": [
+     50,
+     37,
+     78
+    ]
+   }
+  },
+  "rocher_g": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocG",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.98 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.98,
+   "largeur_native_m": 0.85,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -35,
+     0
+    ],
+    "max": [
+     50,
+     35,
+     98
+    ]
+   }
+  },
+  "rocher_h": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocH",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 1.12 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 1.12,
+   "largeur_native_m": 0.91,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -41,
+     0
+    ],
+    "max": [
+     50,
+     41,
+     112
+    ]
+   }
+  },
   "projet_DangerMouton": {
    "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonDangerMouton",
    "maillage_du_projet": true,
@@ -1086,6 +1216,58 @@
      26,
      4,
      216
+    ]
+   },
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallMetalPole",
+    "diametre_m": 0.1,
+    "hauteur_m": 2.2,
+    "enfoui_m": 0.3
+   }
+  },
+  "projet_DFCIGaucheHaut": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonDFCIGaucheHaut",
+   "maillage_du_projet": true,
+   "description": "flèche rouge « DFCI » vers la gauche, sur haut mât (scripts/objets_du_projet.py)",
+   "lacet_relatif_deg": 90,
+   "enfoncement_m": 0.3,
+   "bornes_cm": {
+    "min": [
+     -26,
+     -4,
+     0
+    ],
+    "max": [
+     26,
+     4,
+     280
+    ]
+   },
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallMetalPole",
+    "diametre_m": 0.1,
+    "hauteur_m": 2.2,
+    "enfoui_m": 0.3
+   }
+  },
+  "projet_DFCIInfo": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonDFCIInfo",
+   "maillage_du_projet": true,
+   "description": "flèche « DFCI » et panneau d'information étroit (scripts/objets_du_projet.py)",
+   "lacet_relatif_deg": 90,
+   "enfoncement_m": 0.3,
+   "bornes_cm": {
+    "min": [
+     -26,
+     -4,
+     0
+    ],
+    "max": [
+     26,
+     4,
+     242
     ]
    },
    "collision": {
@@ -2129,23 +2311,23 @@
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": -108.8,
+     "pk_m": -108.5,
      "cote": "gauche",
-     "decalage_m": 0.71,
+     "decalage_m": 0.53,
      "type": "projet_PoteauGris",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": -75.5,
+     "pk_m": -75.2,
      "cote": "gauche",
-     "decalage_m": 0.32,
+     "decalage_m": 0.2,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": -61.2,
+     "pk_m": -60.9,
      "cote": "gauche",
-     "decalage_m": 0.87,
+     "decalage_m": 0.76,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
@@ -2164,44 +2346,44 @@
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 30.6,
+     "pk_m": 30.5,
      "cote": "gauche",
-     "decalage_m": 1.32,
+     "decalage_m": 1.23,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 65.3,
+     "pk_m": 64.6,
      "cote": "gauche",
-     "decalage_m": 0.67,
+     "decalage_m": 0.52,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 93.0,
+     "pk_m": 93.5,
      "cote": "gauche",
-     "decalage_m": 0.61,
+     "decalage_m": 0.52,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 111.2,
+     "pk_m": 111.1,
      "cote": "gauche",
-     "decalage_m": 1.04,
+     "decalage_m": 0.94,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 139.8,
+     "pk_m": 140.3,
      "cote": "gauche",
-     "decalage_m": 2.21,
+     "decalage_m": 0.59,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 172.6,
+     "pk_m": 172.4,
      "cote": "gauche",
-     "decalage_m": 0.69,
+     "decalage_m": 0.89,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
@@ -2213,23 +2395,23 @@
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 235.3,
+     "pk_m": 235.4,
      "cote": "gauche",
-     "decalage_m": 0.6,
+     "decalage_m": 0.39,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 266.4,
+     "pk_m": 266.8,
      "cote": "gauche",
-     "decalage_m": 2.11,
+     "decalage_m": 1.5,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 299.9,
+     "pk_m": 299.7,
      "cote": "gauche",
-     "decalage_m": 0.89,
+     "decalage_m": 0.64,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
@@ -2241,16 +2423,16 @@
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 363.1,
+     "pk_m": 362.7,
      "cote": "gauche",
      "decalage_m": 0.2,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 395.1,
+     "pk_m": 393.9,
      "cote": "gauche",
-     "decalage_m": 1.73,
+     "decalage_m": 0.6,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
@@ -2264,7 +2446,7 @@
     {
      "pk_m": 434.8,
      "cote": "gauche",
-     "decalage_m": 0.9,
+     "decalage_m": 0.39,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
@@ -2276,79 +2458,86 @@
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 487.0,
+     "pk_m": 486.2,
      "cote": "gauche",
      "decalage_m": 0.2,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 516.5,
+     "pk_m": 516.7,
      "cote": "gauche",
-     "decalage_m": 1.58,
+     "decalage_m": 0.3,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
      "pk_m": 547.6,
      "cote": "gauche",
-     "decalage_m": 0.36,
+     "decalage_m": 0.22,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 578.5,
+     "pk_m": 578.4,
      "cote": "gauche",
-     "decalage_m": 0.38,
+     "decalage_m": 0.2,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 609.6,
+     "pk_m": 609.5,
      "cote": "gauche",
-     "decalage_m": 0.34,
+     "decalage_m": 0.27,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 643.8,
+     "pk_m": 643.4,
      "cote": "gauche",
-     "decalage_m": 0.54,
+     "decalage_m": 0.29,
      "type": "projet_PoteauGris",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 675.8,
+     "pk_m": 675.4,
      "cote": "gauche",
-     "decalage_m": 1.07,
+     "decalage_m": 0.86,
      "type": "projet_PoteauGris",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 706.8,
+     "pk_m": 705.9,
      "cote": "gauche",
-     "decalage_m": 0.84,
+     "decalage_m": 0.5,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 734.8,
+     "pk_m": 734.3,
      "cote": "gauche",
-     "decalage_m": 0.74,
+     "decalage_m": 0.49,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 761.8,
+     "pk_m": 749.1,
      "cote": "gauche",
-     "decalage_m": 1.05,
+     "decalage_m": 1.01,
+     "type": "projet_PoteauGris",
+     "statut": "relevé (photos 360°, laser)"
+    },
+    {
+     "pk_m": 761.7,
+     "cote": "gauche",
+     "decalage_m": 0.72,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 781.6,
+     "pk_m": 780.9,
      "cote": "gauche",
-     "decalage_m": 1.07,
+     "decalage_m": 0.66,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
@@ -2362,28 +2551,28 @@
     {
      "pk_m": 821.0,
      "cote": "droite",
-     "decalage_m": 5.66,
+     "decalage_m": 5.9,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 829.2,
+     "pk_m": 829.3,
      "cote": "droite",
-     "decalage_m": 0.9,
+     "decalage_m": 0.87,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 847.7,
+     "pk_m": 848.0,
      "cote": "gauche",
-     "decalage_m": 0.63,
+     "decalage_m": 0.2,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
      "pk_m": 870.3,
      "cote": "gauche",
-     "decalage_m": 0.28,
+     "decalage_m": 0.2,
      "type": "projet_PoteauGris",
      "statut": "relevé (photos 360°, laser)"
     },
@@ -2402,44 +2591,44 @@
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 981.1,
+     "pk_m": 981.0,
      "cote": "gauche",
-     "decalage_m": 0.24,
+     "decalage_m": 0.2,
      "type": "projet_PoteauAjoure",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 998.9,
+     "pk_m": 999.4,
      "cote": "gauche",
-     "decalage_m": 3.85,
+     "decalage_m": 4.18,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 1032.7,
+     "pk_m": 1029.1,
      "cote": "droite",
-     "decalage_m": 7.65,
+     "decalage_m": 4.66,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 1045.4,
+     "pk_m": 1046.6,
      "cote": "droite",
-     "decalage_m": 4.89,
+     "decalage_m": 4.17,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
-     "pk_m": 1059.2,
+     "pk_m": 1058.8,
      "cote": "droite",
-     "decalage_m": 4.46,
+     "decalage_m": 4.18,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     },
     {
      "pk_m": 1097.0,
      "cote": "droite",
-     "decalage_m": 0.37,
+     "decalage_m": 0.48,
      "type": "projet_PoteauBois",
      "statut": "relevé (photos 360°, laser)"
     }
@@ -2451,34 +2640,34 @@
    "type": "projet_DangerEffaceCarre",
    "pk_m": 2.0,
    "cote": "droite",
-   "decalage_m": 1.19,
+   "decalage_m": 1.08,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "pan0075 : panneau de danger triangulaire (environ 0,7 m de côté) et panonceau carré (environ 0,4 m) sur un poteau métall"
   },
   {
    "type": "projet_DFCI",
-   "pk_m": 229.8,
+   "pk_m": 229.9,
    "cote": "gauche",
-   "decalage_m": 2.29,
+   "decalage_m": 2.21,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "pan0170 : petit panneau fléché rouge DFCI sur poteau métallique fin, vu ici de dos"
   },
   {
    "type": "projet_ReglementHaut",
-   "pk_m": 294.0,
+   "pk_m": 294.4,
    "cote": "droite",
-   "decalage_m": 4.44,
+   "decalage_m": 3.8,
    "lacet_en_plus_deg": 135,
    "nature": "permanent",
    "source": "pan0188 : panneau rectangulaire sur poteau métal, texte d'interdiction (risque incendie, barrières)"
   },
   {
    "type": "projet_Interdit",
-   "pk_m": 295.1,
+   "pk_m": 294.8,
    "cote": "droite",
-   "decalage_m": 3.2,
+   "decalage_m": 4.25,
    "lacet_en_plus_deg": 135,
    "nature": "permanent",
    "source": "pan0189 : panneau rond rouge et blanc d'interdiction de circuler, sur poteau"
@@ -2487,7 +2676,7 @@
    "type": "projet_DFCIGauche",
    "pk_m": 313.3,
    "cote": "droite",
-   "decalage_m": 0.57,
+   "decalage_m": 0.61,
    "lacet_en_plus_deg": 180,
    "nature": "permanent",
    "source": "pan0199 : petit panneau rouge et blanc sur poteau métal, vu de biais, texte illisible"
@@ -2496,7 +2685,7 @@
    "type": "projet_ForetCommunale",
    "pk_m": 639.6,
    "cote": "droite",
-   "decalage_m": 1.48,
+   "decalage_m": 1.59,
    "lacet_en_plus_deg": 40,
    "nature": "permanent",
    "source": "pan0283 : panneau marron sur deux poteaux : « Forêt Communale de Saint-Zacharie »"
@@ -2512,9 +2701,9 @@
   },
   {
    "type": "projet_DFCIOrange",
-   "pk_m": 983.6,
+   "pk_m": 982.9,
    "cote": "gauche",
-   "decalage_m": 0.89,
+   "decalage_m": 0.49,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "pan0403 : panneau orange « DFCI » sur poteau métallique"
@@ -2523,34 +2712,43 @@
    "type": "projet_DangerEfface",
    "pk_m": 1008.4,
    "cote": "droite",
-   "decalage_m": 1.58,
+   "decalage_m": 1.38,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "pan0421 : panneaux vus de dos (triangle au-dessus d'un rectangle) sur poteau métal, socle béton"
   },
   {
    "type": "projet_Reglement",
-   "pk_m": 1014.8,
+   "pk_m": 1014.4,
    "cote": "droite",
-   "decalage_m": 2.57,
+   "decalage_m": 2.24,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "pan0424 : panneau blanc d'information sur un piquet, texte illisible"
   },
   {
    "type": "projet_ForetDomaniale",
-   "pk_m": 1017.8,
+   "pk_m": 1017.5,
    "cote": "droite",
-   "decalage_m": 1.9,
+   "decalage_m": 2.0,
    "lacet_en_plus_deg": 20,
    "nature": "permanent",
    "source": "pan0425 : panneau bois brun « Forêt Domaniale de la Sainte Baume » sur deux poteaux"
   },
   {
+   "type": "projet_DFCIGaucheHaut",
+   "pk_m": 1038.5,
+   "cote": "gauche",
+   "decalage_m": 0.68,
+   "lacet_en_plus_deg": 180,
+   "nature": "permanent",
+   "source": "pot0431 : poteau gris clair avec boîtier, au bord (un peu fantôme sur la photo)"
+  },
+  {
    "type": "projet_DangerPierres1300",
-   "pk_m": 1878.0,
+   "pk_m": 1877.8,
    "cote": "droite",
-   "decalage_m": 1.14,
+   "decalage_m": 0.91,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "pan0570 : panneau triangulaire de danger chutes de pierres avec panonceau « 1300m » entre deux flèches, sur poteau métal"
@@ -2559,16 +2757,25 @@
    "type": "projet_DangerEfface",
    "pk_m": 1892.2,
    "cote": "gauche",
-   "decalage_m": 0.58,
+   "decalage_m": 0.49,
    "lacet_en_plus_deg": 180,
    "nature": "permanent",
    "source": "pan0574 : panneaux triangle + rectangle vus de dos, haut poteau métal galvanisé sur un socle de béton clair"
   },
   {
+   "type": "projet_DFCIInfo",
+   "pk_m": 1906.0,
+   "cote": "droite",
+   "decalage_m": 1.62,
+   "lacet_en_plus_deg": 28,
+   "nature": "permanent",
+   "source": "pan0584 : poteau avec panneau d'information et plaque rouge « DFCI »"
+  },
+  {
    "type": "projet_DFCIHaut",
    "pk_m": 1920.0,
    "cote": "gauche",
-   "decalage_m": 1.55,
+   "decalage_m": 1.29,
    "lacet_en_plus_deg": 180,
    "nature": "permanent",
    "source": "pan0586 : plaque rouge fléchée « DFCI » (flèche vers la droite) sur un haut poteau métal galvanisé, au bout du parapet"
@@ -2577,16 +2784,16 @@
    "type": "projet_PanneauJaune",
    "pk_m": 1988.0,
    "cote": "droite",
-   "decalage_m": 6.35,
+   "decalage_m": 5.84,
    "lacet_en_plus_deg": 90,
    "nature": "permanent",
    "source": "pan0597 : panneau jaune rectangulaire sur poteau métallique, texte illisible, à côté de la barrière"
   },
   {
    "type": "projet_DangerPierres",
-   "pk_m": 3079.9,
+   "pk_m": 3080.2,
    "cote": "gauche",
-   "decalage_m": 1.97,
+   "decalage_m": 1.76,
    "lacet_en_plus_deg": 180,
    "nature": "permanent",
    "source": "pan0778 : panneau triangulaire de danger bord rouge, chute de pierres, sur poteau métal gris"
@@ -2611,54 +2818,54 @@
   },
   {
    "type": "projet_Randonnee",
-   "pk_m": 3218.4,
+   "pk_m": 3218.2,
    "cote": "gauche",
-   "decalage_m": 2.82,
+   "decalage_m": 2.35,
    "lacet_en_plus_deg": -60,
    "nature": "permanent",
    "source": "pan0810 : poteau de randonnée en bois avec flèches jaunes et embout blanc"
   },
   {
    "type": "projet_DFCI",
-   "pk_m": 3310.3,
+   "pk_m": 3310.2,
    "cote": "droite",
-   "decalage_m": 1.18,
+   "decalage_m": 0.99,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "pan0832 : panneau rouge en flèche marqué DFCI sur poteau métallique gris"
   },
   {
    "type": "projet_DFCI",
-   "pk_m": 3387.5,
+   "pk_m": 3390.2,
    "cote": "gauche",
-   "decalage_m": 1.92,
+   "decalage_m": 1.24,
    "lacet_en_plus_deg": 180,
    "nature": "permanent",
    "source": "pan0846 : panneau rouge en flèche DFCI sur poteau métallique gris"
   },
   {
    "type": "projet_PanneauNoirci",
-   "pk_m": 4761.2,
+   "pk_m": 4761.7,
    "cote": "gauche",
-   "decalage_m": 2.8,
+   "decalage_m": 2.38,
    "lacet_en_plus_deg": -150,
    "nature": "permanent",
    "source": "pan1194 : panneau blanc sur poteau métal, texte entièrement recouvert de peinture noire"
   },
   {
    "type": "projet_Reglement",
-   "pk_m": 4762.1,
+   "pk_m": 4762.2,
    "cote": "gauche",
-   "decalage_m": 3.33,
+   "decalage_m": 3.16,
    "lacet_en_plus_deg": 180,
    "nature": "permanent",
    "source": "pan1195 : panneau blanc réglementaire « Forêt domaniale de la Sainte-Baume », petit texte, sur poteau métal gris"
   },
   {
    "type": "projet_ForetDomaniale",
-   "pk_m": 4772.6,
+   "pk_m": 4773.1,
    "cote": "gauche",
-   "decalage_m": 3.91,
+   "decalage_m": 3.79,
    "lacet_en_plus_deg": -150,
    "nature": "permanent",
    "source": "pan1200 : grand panneau en bois brun sur deux poteaux, texte blanc « Forêt Domaniale de la Sainte Baume »"
@@ -2667,32 +2874,32 @@
    "type": "projet_DangerMouton",
    "pk_m": 4962.6,
    "cote": "droite",
-   "decalage_m": 1.17,
+   "decalage_m": 1.13,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "pan1245 : panneau triangulaire de danger à liseré rouge, vu presque de profil, sur poteau métal gris"
   },
   {
    "type": "projet_DangerEfface",
-   "pk_m": 4986.1,
+   "pk_m": 4985.5,
    "cote": "droite",
-   "decalage_m": 1.48,
+   "decalage_m": 1.13,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "pan1248 : dos gris d'un panneau triangulaire avec panonceau rectangulaire dessous, poteau métal"
   },
   {
    "type": "projet_DangerMouton",
-   "pk_m": 5806.0,
+   "pk_m": 5806.1,
    "cote": "droite",
-   "decalage_m": 0.58,
+   "decalage_m": 0.48,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "pan1443 : panneau triangulaire à bord rouge, fond blanc, mouton noir (passage de troupeaux), sur poteau métal gris ; vu "
   },
   {
    "type": "projet_DangerMouton",
-   "pk_m": 5955.4,
+   "pk_m": 5955.3,
    "cote": "gauche",
    "decalage_m": 1.06,
    "lacet_en_plus_deg": 180,
@@ -2791,27 +2998,27 @@
   },
   {
    "type": "projet_Borne3",
-   "pk_m": 1500.9,
+   "pk_m": 1502.5,
    "cote": "gauche",
-   "decalage_m": 1.43,
+   "decalage_m": 0.61,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "borne D 480 n° 3"
   },
   {
    "type": "projet_Borne4",
-   "pk_m": 2507.6,
+   "pk_m": 2507.3,
    "cote": "gauche",
-   "decalage_m": 0.36,
+   "decalage_m": 0.33,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "borne D 480 n° 4"
   },
   {
    "type": "projet_Borne5",
-   "pk_m": 3520.4,
+   "pk_m": 3519.2,
    "cote": "gauche",
-   "decalage_m": 2.25,
+   "decalage_m": 0.65,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "borne D 480 n° 5"
@@ -2820,16 +3027,16 @@
    "type": "projet_Borne6",
    "pk_m": 4527.2,
    "cote": "gauche",
-   "decalage_m": 1.95,
+   "decalage_m": 2.0,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "borne D 480 n° 6"
   },
   {
    "type": "projet_Borne7",
-   "pk_m": 5490.6,
+   "pk_m": 5490.5,
    "cote": "gauche",
-   "decalage_m": 0.99,
+   "decalage_m": 0.84,
    "lacet_en_plus_deg": 0,
    "nature": "permanent",
    "source": "borne D 480 n° 7"
@@ -3124,37 +3331,37 @@
   },
   {
    "type": "projet_JambeDeForceLongue",
-   "pk_m": -75.73,
+   "pk_m": -75.47,
    "cote": "gauche",
-   "decalage_m": 1.4,
-   "lacet_en_plus_deg": 163.1,
+   "decalage_m": 1.22,
+   "lacet_en_plus_deg": 156.0,
    "nature": "permanent",
    "source": "jambe de force relevée"
   },
   {
    "type": "projet_JambeDeForce",
-   "pk_m": -61.01,
+   "pk_m": -60.86,
    "cote": "gauche",
-   "decalage_m": 1.48,
-   "lacet_en_plus_deg": -164.8,
+   "decalage_m": 1.38,
+   "lacet_en_plus_deg": 177.2,
    "nature": "permanent",
    "source": "jambe de force relevée"
   },
   {
    "type": "projet_JambeDeForce",
-   "pk_m": 299.97,
+   "pk_m": 299.84,
    "cote": "gauche",
-   "decalage_m": 1.52,
-   "lacet_en_plus_deg": -175.7,
+   "decalage_m": 1.26,
+   "lacet_en_plus_deg": -171.2,
    "nature": "permanent",
    "source": "jambe de force relevée"
   },
   {
    "type": "projet_JambeDeForce",
-   "pk_m": 643.95,
+   "pk_m": 643.47,
    "cote": "gauche",
-   "decalage_m": 1.16,
-   "lacet_en_plus_deg": -170.2,
+   "decalage_m": 0.91,
+   "lacet_en_plus_deg": -175.8,
    "nature": "permanent",
    "source": "jambe de force relevée"
   },
@@ -3352,7 +3559,7 @@
    "type": "projet_RadioFin",
    "pk_m": 1008.3,
    "cote": "droite",
-   "decalage_m": 1.58,
+   "decalage_m": 1.38,
    "lacet_en_plus_deg": 0,
    "nature": "rallye",
    "vu": true,
@@ -3382,7 +3589,7 @@
    "type": "projet_RadioAnnonceMat",
    "pk_m": 1892.1,
    "cote": "gauche",
-   "decalage_m": 0.58,
+   "decalage_m": 0.49,
    "lacet_en_plus_deg": 0,
    "nature": "rallye",
    "vu": true,
@@ -3679,57 +3886,57 @@
    "source": "vidéo de course, stop : supposé"
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
    "pk_m": -120.0,
    "cote": "gauche",
    "decalage_m": 1.3,
-   "echelle": 1.63,
-   "enfoncement_m": 0.2,
+   "echelle": 1.58,
+   "enfoncement_m": 0.25,
    "nature": "permanent",
    "source": "roc0000 : gros bloc calcaire gris clair arrondi, environ 1,5 m de large et 1,2 m de haut, ",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.11,
+    "diametre_m": 1.07,
     "hauteur_m": 1.6,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_a",
+   "type": "rocher_d",
    "pk_m": -118.9,
    "cote": "gauche",
    "decalage_m": 1.93,
-   "echelle": 0.62,
-   "enfoncement_m": 0.03,
+   "echelle": 0.5,
+   "enfoncement_m": 0.08,
    "nature": "permanent",
    "source": "roc0004 : petit bloc calcaire gris d'environ 0,55 m, dans le bas du talus",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
    "pk_m": -102.6,
    "cote": "gauche",
    "decalage_m": 1.0,
-   "echelle": 0.52,
-   "enfoncement_m": 0.08,
+   "echelle": 0.51,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0010 : bloc calcaire blanc bas au pied du talus, environ 0,5 m de long et 0,3 m de haut",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.35,
+    "diametre_m": 0.34,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_a",
+   "type": "rocher_d",
    "pk_m": -20.1,
    "cote": "gauche",
-   "decalage_m": 0.56,
-   "echelle": 0.91,
-   "enfoncement_m": 0.04,
+   "decalage_m": 0.47,
+   "echelle": 0.73,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc0056 : dalle calcaire blanche au ras du sol, au bord de l'accotement, environ 0,8 m de ",
    "collision": null
@@ -3739,65 +3946,65 @@
    "pk_m": -16.6,
    "cote": "gauche",
    "decalage_m": 2.16,
-   "echelle": 1.67,
-   "enfoncement_m": 0.2,
+   "echelle": 1.77,
+   "enfoncement_m": 0.17,
    "nature": "permanent",
    "source": "roc0059 : banc calcaire blanc allongé dans le bas du talus, environ 2 m de long et 0,5 m d",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.13,
+    "diametre_m": 1.2,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
    "pk_m": -14.6,
    "cote": "gauche",
    "decalage_m": 0.67,
-   "echelle": 0.8,
-   "enfoncement_m": 0.09,
-   "nature": "permanent",
-   "source": "roc0063 : ligne de rochers calcaires blancs bas (0,2 à 0,4 m) au pied du talus, en biais j",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.55,
-    "hauteur_m": 0.95,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_c",
-   "pk_m": -13.9,
-   "cote": "gauche",
-   "decalage_m": 0.7,
-   "echelle": 0.89,
+   "echelle": 0.78,
    "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc0063 : ligne de rochers calcaires blancs bas (0,2 à 0,4 m) au pied du talus, en biais j",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.61,
-    "hauteur_m": 1.02,
+    "diametre_m": 0.53,
+    "hauteur_m": 0.97,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
+   "pk_m": -13.9,
+   "cote": "gauche",
+   "decalage_m": 0.7,
+   "echelle": 0.86,
+   "enfoncement_m": 0.11,
+   "nature": "permanent",
+   "source": "roc0063 : ligne de rochers calcaires blancs bas (0,2 à 0,4 m) au pied du talus, en biais j",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.59,
+    "hauteur_m": 1.03,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_g",
    "pk_m": -6.3,
    "cote": "gauche",
    "decalage_m": 2.14,
-   "echelle": 1.51,
-   "enfoncement_m": 0.19,
+   "echelle": 1.46,
+   "enfoncement_m": 0.23,
    "nature": "permanent",
    "source": "roc0066 : très gros bloc calcaire gris fissuré, environ 1,4 m de large et 1,3 m de haut, a",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.03,
+    "diametre_m": 1.0,
     "hauteur_m": 1.5,
     "enfoui_m": 0.3
    }
@@ -3806,21 +4013,21 @@
    "type": "rocher_a",
    "pk_m": 9.0,
    "cote": "droite",
-   "decalage_m": 0.93,
-   "echelle": 1.67,
-   "enfoncement_m": 0.2,
+   "decalage_m": 0.98,
+   "echelle": 1.77,
+   "enfoncement_m": 0.17,
    "nature": "permanent",
    "source": "roc0083 : banc calcaire gris bas, environ 2 m de long et 0,3 m de haut, au bord de l'enrob",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.13,
+    "diametre_m": 1.2,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_a",
+   "type": "rocher_b",
    "pk_m": 14.0,
    "cote": "droite",
    "decalage_m": 1.01,
@@ -3831,7 +4038,7 @@
    "collision": null
   },
   {
-   "type": "rocher_a",
+   "type": "rocher_b",
    "pk_m": 14.3,
    "cote": "droite",
    "decalage_m": 1.75,
@@ -3842,80 +4049,80 @@
    "collision": null
   },
   {
-   "type": "rocher_a",
+   "type": "rocher_c",
    "pk_m": 17.3,
    "cote": "droite",
    "decalage_m": 3.14,
-   "echelle": 1.61,
-   "enfoncement_m": 0.08,
+   "echelle": 1.37,
+   "enfoncement_m": 0.18,
    "nature": "permanent",
    "source": "roc0090 : groupe de gros blocs plats derrière le très gros bloc, environ 1,5 m de large",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.1,
+    "diametre_m": 0.93,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_a",
+   "type": "rocher_c",
    "pk_m": 19.3,
    "cote": "droite",
    "decalage_m": 0.84,
-   "echelle": 0.97,
-   "enfoncement_m": 0.05,
+   "echelle": 0.82,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc0091 : rochers bas troués, environ 0,9 m de long et 0,3 m de haut, près de l'enrobé",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 20.5,
    "cote": "droite",
    "decalage_m": 1.09,
-   "echelle": 0.86,
-   "enfoncement_m": 0.19,
+   "echelle": 0.93,
+   "enfoncement_m": 0.13,
    "nature": "permanent",
    "source": "roc0093 : bloc calcaire clair incliné, environ 0,9 m de large et 0,4 m de haut",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.58,
+    "diametre_m": 0.63,
     "hauteur_m": 0.9,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_c",
    "pk_m": 27.7,
    "cote": "droite",
    "decalage_m": 0.65,
-   "echelle": 0.85,
-   "enfoncement_m": 0.13,
+   "echelle": 0.95,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0096 : dalle calcaire claire inclinée, environ 0,9 m de long et 0,3 m de haut, au bord ",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.58,
+    "diametre_m": 0.65,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 31.0,
    "cote": "droite",
    "decalage_m": 0.77,
-   "echelle": 0.69,
-   "enfoncement_m": 0.13,
+   "echelle": 0.75,
+   "enfoncement_m": 0.08,
    "nature": "permanent",
    "source": "roc0099 : bloc calcaire gris fissuré, environ 0,7 m de large et 0,5 m de haut",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.47,
+    "diametre_m": 0.51,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
@@ -3925,1196 +4132,1196 @@
    "pk_m": 32.2,
    "cote": "gauche",
    "decalage_m": 1.83,
-   "echelle": 1.18,
-   "enfoncement_m": 0.21,
+   "echelle": 1.25,
+   "enfoncement_m": 0.2,
    "nature": "permanent",
    "source": "roc0100 : banc calcaire blanc affleurant, en biais, environ 2 m de long et 0,3 m de haut, ",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_h",
    "pk_m": 35.7,
    "cote": "droite",
-   "decalage_m": 0.54,
-   "echelle": 0.87,
-   "enfoncement_m": 0.1,
+   "decalage_m": 0.5,
+   "echelle": 0.79,
+   "enfoncement_m": 0.19,
    "nature": "permanent",
    "source": "roc0105 : gros bloc calcaire gris tout au bord, environ 0,8 m de large et 0,9 m de haut",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.59,
+    "diametre_m": 0.54,
     "hauteur_m": 1.0,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_h",
    "pk_m": 36.5,
    "cote": "droite",
-   "decalage_m": 0.65,
-   "echelle": 1.11,
-   "enfoncement_m": 0.12,
+   "decalage_m": 0.6,
+   "echelle": 1.0,
+   "enfoncement_m": 0.13,
    "nature": "permanent",
    "source": "roc0106 : gros bloc calcaire pointu, environ 0,9 m de large et 1 m de haut",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.75,
-    "hauteur_m": 1.2,
+    "diametre_m": 0.68,
+    "hauteur_m": 1.29,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
    "pk_m": 39.6,
    "cote": "droite",
-   "decalage_m": 0.73,
-   "echelle": 1.26,
-   "enfoncement_m": 0.26,
+   "decalage_m": 0.71,
+   "echelle": 1.22,
+   "enfoncement_m": 0.3,
    "nature": "permanent",
    "source": "roc0110 : très gros bloc calcaire gris à face plate, environ 1,3 m de large et 0,9 m de ha",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.86,
+    "diametre_m": 0.83,
     "hauteur_m": 1.2,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
    "pk_m": 40.6,
    "cote": "droite",
-   "decalage_m": 0.83,
-   "echelle": 1.46,
-   "enfoncement_m": 0.16,
+   "decalage_m": 0.81,
+   "echelle": 1.41,
+   "enfoncement_m": 0.17,
    "nature": "permanent",
    "source": "roc0111 : très grande dalle calcaire dressée, environ 1 m de large et 1,4 m de haut",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.99,
-    "hauteur_m": 1.48,
+    "diametre_m": 0.96,
+    "hauteur_m": 1.52,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
    "pk_m": 84.6,
    "cote": "droite",
    "decalage_m": 0.54,
-   "echelle": 0.81,
-   "enfoncement_m": 0.14,
+   "echelle": 0.78,
+   "enfoncement_m": 0.17,
    "nature": "permanent",
    "source": "roc0124 : gros bloc calcaire gris, environ 0,8 m de large et 0,5 m de haut",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.55,
+    "diametre_m": 0.53,
     "hauteur_m": 0.9,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_h",
    "pk_m": 86.7,
    "cote": "droite",
-   "decalage_m": 0.56,
-   "echelle": 0.93,
-   "enfoncement_m": 0.15,
+   "decalage_m": 0.52,
+   "echelle": 0.84,
+   "enfoncement_m": 0.24,
    "nature": "permanent",
    "source": "roc0126 : très gros bloc calcaire gris au pied du talus, environ 0,9 m de large et 0,7 m d",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.63,
+    "diametre_m": 0.57,
     "hauteur_m": 1.0,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 96.9,
    "cote": "droite",
    "decalage_m": 1.29,
-   "echelle": 1.8,
-   "enfoncement_m": 0.31,
+   "echelle": 1.89,
+   "enfoncement_m": 0.26,
    "nature": "permanent",
    "source": "roc0129 : très gros bloc calcaire gris, environ 2 m de large et 0,8 m de haut",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.22,
+    "diametre_m": 1.29,
     "hauteur_m": 1.1,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 101.0,
    "cote": "droite",
    "decalage_m": 0.9,
-   "echelle": 0.55,
-   "enfoncement_m": 0.04,
+   "echelle": 0.52,
+   "enfoncement_m": 0.06,
    "nature": "permanent",
    "source": "roc0131 : bloc calcaire gris, environ 0,5 m",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 101.8,
    "cote": "droite",
    "decalage_m": 0.42,
-   "echelle": 0.55,
-   "enfoncement_m": 0.04,
+   "echelle": 0.52,
+   "enfoncement_m": 0.06,
    "nature": "permanent",
    "source": "roc0133 : bloc calcaire gris au bord de l'accotement, environ 0,5 m de large et 0,3 m de h",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 139.6,
    "cote": "gauche",
    "decalage_m": 1.26,
-   "echelle": 0.82,
-   "enfoncement_m": 0.2,
+   "echelle": 0.94,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc2001 : bloc calcaire gris, environ 0,9 m de large, juste derrière le bout du parapet",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.56,
+    "diametre_m": 0.64,
     "hauteur_m": 0.85,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 144.0,
    "cote": "droite",
-   "decalage_m": 0.5,
-   "echelle": 0.8,
-   "enfoncement_m": 0.1,
+   "decalage_m": 0.52,
+   "echelle": 0.85,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc2002 : bloc calcaire moussu, environ 0,8 m de large, juste après le bout du parapet",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.55,
+    "diametre_m": 0.57,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 149.9,
    "cote": "droite",
    "decalage_m": 1.37,
-   "echelle": 1.18,
-   "enfoncement_m": 0.29,
+   "echelle": 1.28,
+   "enfoncement_m": 0.2,
    "nature": "permanent",
    "source": "roc0151 : bloc calcaire moussu au bord du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.8,
+    "diametre_m": 0.87,
     "hauteur_m": 1.1,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 272.4,
    "cote": "gauche",
    "decalage_m": 3.51,
-   "echelle": 2.06,
-   "enfoncement_m": 0.5,
+   "echelle": 2.37,
+   "enfoncement_m": 0.26,
    "nature": "permanent",
    "source": "roc0186 : bloc rocheux gris dressé entre les buissons",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.4,
+    "diametre_m": 1.61,
     "hauteur_m": 1.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 312.5,
    "cote": "gauche",
    "decalage_m": 2.34,
-   "echelle": 1.33,
-   "enfoncement_m": 0.32,
+   "echelle": 1.44,
+   "enfoncement_m": 0.22,
    "nature": "permanent",
    "source": "roc0198 : grande dalle calcaire saillante en travers du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.9,
+    "diametre_m": 0.98,
     "hauteur_m": 1.2,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 393.2,
    "cote": "droite",
-   "decalage_m": 0.32,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "decalage_m": 0.35,
+   "echelle": 0.51,
+   "enfoncement_m": 0.05,
    "nature": "permanent",
    "source": "roc0222 : petit bloc calcaire au bord de la route",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 420.8,
    "cote": "droite",
-   "decalage_m": 0.32,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "decalage_m": 0.35,
+   "echelle": 0.51,
+   "enfoncement_m": 0.05,
    "nature": "permanent",
    "source": "roc0232 : bloc calcaire au pied du talus",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_h",
    "pk_m": 441.4,
    "cote": "droite",
    "decalage_m": 1.35,
-   "echelle": 1.36,
-   "enfoncement_m": 0.15,
+   "echelle": 1.23,
+   "enfoncement_m": 0.17,
    "nature": "permanent",
    "source": "roc0236 : bloc moussu dressé d'environ 1 m",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.92,
-    "hauteur_m": 1.4,
+    "diametre_m": 0.84,
+    "hauteur_m": 1.51,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 452.3,
    "cote": "gauche",
    "decalage_m": 2.79,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.85,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0237 : petit bloc clair sous les buissons",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.57,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 484.4,
    "cote": "droite",
    "decalage_m": 2.27,
-   "echelle": 0.4,
-   "enfoncement_m": 0.05,
+   "echelle": 0.38,
+   "enfoncement_m": 0.06,
    "nature": "permanent",
    "source": "roc0247 : second bloc calcaire moussu",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 497.2,
    "cote": "gauche",
    "decalage_m": 0.61,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.68,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0254 : bloc calcaire gris au bord",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.46,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 653.7,
    "cote": "gauche",
    "decalage_m": 7.81,
-   "echelle": 1.03,
-   "enfoncement_m": 0.25,
+   "echelle": 1.12,
+   "enfoncement_m": 0.17,
    "nature": "permanent",
    "source": "roc0292 : gros bloc au pied du chêne isolé",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.7,
+    "diametre_m": 0.76,
     "hauteur_m": 1.0,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 697.2,
    "cote": "gauche",
    "decalage_m": 4.25,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.68,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0300 : début de la rangée de blocs",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.46,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 697.7,
    "cote": "droite",
    "decalage_m": 0.92,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.85,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0301 : bloc moussu au pied du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.57,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 699.4,
    "cote": "gauche",
    "decalage_m": 4.71,
-   "echelle": 1.22,
-   "enfoncement_m": 0.21,
+   "echelle": 1.28,
+   "enfoncement_m": 0.17,
    "nature": "permanent",
    "source": "roc0302 : rangée de gros blocs calcaires dans l'herbe",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.83,
+    "diametre_m": 0.87,
     "hauteur_m": 0.85,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 700.7,
    "cote": "gauche",
    "decalage_m": 4.64,
-   "echelle": 1.13,
-   "enfoncement_m": 0.13,
+   "echelle": 1.07,
+   "enfoncement_m": 0.17,
    "nature": "permanent",
    "source": "roc0302 : rangée de gros blocs calcaires dans l'herbe",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.77,
+    "diametre_m": 0.73,
     "hauteur_m": 0.88,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 726.6,
    "cote": "gauche",
    "decalage_m": 3.02,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.68,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0311 : deux blocs calcaires clairs au bord de l'accotement",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.46,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 732.8,
    "cote": "gauche",
    "decalage_m": 1.45,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.8,
+   "enfoncement_m": 0.12,
    "nature": "permanent",
    "source": "roc0313 : bloc calcaire gris dressé",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.54,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 745.7,
    "cote": "gauche",
    "decalage_m": 3.01,
-   "echelle": 1.18,
-   "enfoncement_m": 0.29,
+   "echelle": 1.28,
+   "enfoncement_m": 0.2,
    "nature": "permanent",
    "source": "roc0317 : souches et blocs au bord d'une montée de terre",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.8,
+    "diametre_m": 0.87,
     "hauteur_m": 1.1,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 760.9,
    "cote": "gauche",
    "decalage_m": 3.59,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.68,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0324 : bloc calcaire gris isolé",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.46,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_c",
    "pk_m": 778.4,
    "cote": "gauche",
    "decalage_m": 1.33,
-   "echelle": 0.91,
-   "enfoncement_m": 0.17,
+   "echelle": 1.02,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc0330 : groupe de blocs calcaires brun-gris au bord",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.62,
+    "diametre_m": 0.69,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_c",
    "pk_m": 779.5,
    "cote": "gauche",
    "decalage_m": 1.34,
-   "echelle": 0.98,
-   "enfoncement_m": 0.17,
+   "echelle": 1.09,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc0330 : groupe de blocs calcaires brun-gris au bord",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.66,
+    "diametre_m": 0.74,
     "hauteur_m": 0.74,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 780.5,
    "cote": "gauche",
    "decalage_m": 1.25,
-   "echelle": 0.72,
-   "enfoncement_m": 0.17,
+   "echelle": 0.78,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc0330 : groupe de blocs calcaires brun-gris au bord",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.49,
+    "diametre_m": 0.53,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 782.8,
    "cote": "droite",
    "decalage_m": 1.0,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.85,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0332 : bloc brun isolé au pied du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.57,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 789.8,
    "cote": "gauche",
    "decalage_m": 0.99,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.85,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0336 : bloc calcaire gris arrondi près du bord",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.57,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 796.4,
    "cote": "gauche",
    "decalage_m": 1.03,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.8,
+   "enfoncement_m": 0.12,
    "nature": "permanent",
    "source": "roc0339 : bloc gris anguleux au bord",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.54,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 800.7,
    "cote": "gauche",
    "decalage_m": 0.94,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.85,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0342 : bloc plat moussu au bord",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.57,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 802.4,
    "cote": "gauche",
    "decalage_m": 1.36,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "echelle": 0.48,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0345 : bloc gris arrondi",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 808.7,
    "cote": "gauche",
    "decalage_m": 1.77,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "echelle": 0.48,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0350 : bloc plat gris isolé sur la terre",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 810.8,
    "cote": "gauche",
    "decalage_m": 5.13,
-   "echelle": 1.77,
-   "enfoncement_m": 0.43,
+   "echelle": 2.03,
+   "enfoncement_m": 0.22,
    "nature": "permanent",
    "source": "roc0351 : affleurement rocheux sur l'îlot de l'épingle",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.2,
+    "diametre_m": 1.38,
     "hauteur_m": 1.5,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 815.8,
    "cote": "gauche",
    "decalage_m": 1.84,
-   "echelle": 0.67,
-   "enfoncement_m": 0.08,
+   "echelle": 0.71,
+   "enfoncement_m": 0.06,
    "nature": "permanent",
    "source": "roc0355 : amas de blocs calcaires gris sur l'îlot de l'épingle",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_c",
    "pk_m": 816.5,
    "cote": "gauche",
    "decalage_m": 1.85,
-   "echelle": 0.6,
-   "enfoncement_m": 0.11,
+   "echelle": 0.67,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0355 : amas de blocs calcaires gris sur l'îlot de l'épingle",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 817.3,
    "cote": "gauche",
    "decalage_m": 1.85,
-   "echelle": 0.66,
-   "enfoncement_m": 0.1,
+   "echelle": 0.69,
+   "enfoncement_m": 0.08,
    "nature": "permanent",
    "source": "roc0355 : amas de blocs calcaires gris sur l'îlot de l'épingle",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 818.0,
    "cote": "gauche",
    "decalage_m": 1.85,
-   "echelle": 0.7,
-   "enfoncement_m": 0.08,
+   "echelle": 0.74,
+   "enfoncement_m": 0.06,
    "nature": "permanent",
    "source": "roc0355 : amas de blocs calcaires gris sur l'îlot de l'épingle",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.48,
+    "diametre_m": 0.5,
     "hauteur_m": 0.65,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 818.8,
    "cote": "gauche",
    "decalage_m": 1.8,
-   "echelle": 0.53,
-   "enfoncement_m": 0.07,
+   "echelle": 0.56,
+   "enfoncement_m": 0.05,
    "nature": "permanent",
    "source": "roc0355 : amas de blocs calcaires gris sur l'îlot de l'épingle",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 819.5,
    "cote": "gauche",
    "decalage_m": 1.81,
-   "echelle": 0.57,
-   "enfoncement_m": 0.07,
+   "echelle": 0.54,
+   "enfoncement_m": 0.09,
+   "nature": "permanent",
+   "source": "roc0355 : amas de blocs calcaires gris sur l'îlot de l'épingle",
+   "collision": null
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": 820.2,
+   "cote": "gauche",
+   "decalage_m": 1.79,
+   "echelle": 0.51,
+   "enfoncement_m": 0.06,
    "nature": "permanent",
    "source": "roc0355 : amas de blocs calcaires gris sur l'îlot de l'épingle",
    "collision": null
   },
   {
    "type": "rocher_c",
-   "pk_m": 820.2,
-   "cote": "gauche",
-   "decalage_m": 1.79,
-   "echelle": 0.47,
-   "enfoncement_m": 0.1,
-   "nature": "permanent",
-   "source": "roc0355 : amas de blocs calcaires gris sur l'îlot de l'épingle",
-   "collision": null
-  },
-  {
-   "type": "rocher_b",
    "pk_m": 821.0,
    "cote": "gauche",
    "decalage_m": 1.86,
-   "echelle": 0.66,
-   "enfoncement_m": 0.12,
+   "echelle": 0.73,
+   "enfoncement_m": 0.08,
    "nature": "permanent",
    "source": "roc0355 : amas de blocs calcaires gris sur l'îlot de l'épingle",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_f",
    "pk_m": 821.7,
    "cote": "gauche",
    "decalage_m": 1.8,
-   "echelle": 0.59,
-   "enfoncement_m": 0.05,
+   "echelle": 0.53,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0355 : amas de blocs calcaires gris sur l'îlot de l'épingle",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 836.5,
    "cote": "gauche",
    "decalage_m": 4.02,
-   "echelle": 0.4,
-   "enfoncement_m": 0.05,
+   "echelle": 0.42,
+   "enfoncement_m": 0.04,
    "nature": "permanent",
    "source": "roc0363 : gros bloc calcaire clair sur l'îlot",
    "collision": null
   },
   {
-   "type": "rocher_a",
+   "type": "rocher_d",
    "pk_m": 844.7,
    "cote": "gauche",
    "decalage_m": 5.14,
-   "echelle": 0.91,
-   "enfoncement_m": 0.04,
+   "echelle": 0.73,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc0368 : bloc calcaire clair d'environ 80 cm au pied du gros chêne",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 902.8,
    "cote": "gauche",
    "decalage_m": 1.72,
-   "echelle": 1.0,
-   "enfoncement_m": 0.12,
+   "echelle": 0.94,
+   "enfoncement_m": 0.16,
    "nature": "permanent",
    "source": "roc0381 : bloc calcaire gris d'environ 1 m dans les buissons",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.68,
+    "diametre_m": 0.64,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_c",
    "pk_m": 947.5,
    "cote": "droite",
    "decalage_m": 0.72,
-   "echelle": 0.45,
-   "enfoncement_m": 0.08,
+   "echelle": 0.5,
+   "enfoncement_m": 0.05,
    "nature": "permanent",
    "source": "roc0394 : pierre blanche d'environ 50 cm au bord de la route",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 960.8,
    "cote": "droite",
    "decalage_m": 0.84,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.8,
+   "enfoncement_m": 0.12,
    "nature": "permanent",
    "source": "roc0397 : affleurement de blocs blancs avec mousse au pied du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.54,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_h",
    "pk_m": 990.7,
    "cote": "gauche",
    "decalage_m": 2.28,
-   "echelle": 0.99,
-   "enfoncement_m": 0.11,
+   "echelle": 0.9,
+   "enfoncement_m": 0.12,
    "nature": "permanent",
    "source": "roc0405 : deux pierres brun rose dressées, 0,5 m de large, devant un arbuste vert clair, d",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.67,
-    "hauteur_m": 1.1,
+    "diametre_m": 0.61,
+    "hauteur_m": 1.18,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 1563.6,
    "cote": "droite",
    "decalage_m": 1.94,
-   "echelle": 0.4,
-   "enfoncement_m": 0.05,
+   "echelle": 0.42,
+   "enfoncement_m": 0.04,
    "nature": "permanent",
    "source": "roc0503 : gros bloc de rocher gris arrondi affleurant dans le talus",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 1712.1,
    "cote": "gauche",
    "decalage_m": 4.5,
-   "echelle": 0.88,
-   "enfoncement_m": 0.21,
+   "echelle": 0.96,
+   "enfoncement_m": 0.15,
    "nature": "permanent",
    "source": "roc0534 : bloc de pierre sombre en contrebas, dans le fossé pierreux",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.6,
+    "diametre_m": 0.65,
     "hauteur_m": 0.9,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 1737.8,
    "cote": "droite",
    "decalage_m": 1.47,
-   "echelle": 1.62,
-   "enfoncement_m": 0.39,
+   "echelle": 1.76,
+   "enfoncement_m": 0.27,
    "nature": "permanent",
    "source": "roc0541 : affleurement rocheux moussu et couvert de lierre dans le talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.1,
+    "diametre_m": 1.2,
     "hauteur_m": 1.4,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 1816.0,
    "cote": "droite",
    "decalage_m": 2.67,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "echelle": 0.51,
+   "enfoncement_m": 0.05,
    "nature": "permanent",
    "source": "roc0556 : bloc calcaire clair dans le talus",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 1830.8,
    "cote": "droite",
    "decalage_m": 1.11,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.64,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc0560 : bloc calcaire au pied du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.44,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 1832.8,
    "cote": "droite",
    "decalage_m": 1.31,
-   "echelle": 1.62,
-   "enfoncement_m": 0.39,
+   "echelle": 1.86,
+   "enfoncement_m": 0.2,
    "nature": "permanent",
    "source": "roc0561 : gros bloc calcaire blanc saillant du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.1,
+    "diametre_m": 1.26,
     "hauteur_m": 1.4,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 1875.8,
    "cote": "droite",
    "decalage_m": 1.82,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.64,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc0569 : blocs calcaires blancs au pied du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.44,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 1899.6,
    "cote": "droite",
    "decalage_m": 1.43,
-   "echelle": 1.77,
-   "enfoncement_m": 0.43,
+   "echelle": 1.92,
+   "enfoncement_m": 0.3,
    "nature": "permanent",
    "source": "roc0577 : grand bloc calcaire blanc tacheté, d'environ 1,5 m de haut",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.2,
+    "diametre_m": 1.31,
     "hauteur_m": 1.5,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 1901.7,
    "cote": "gauche",
    "decalage_m": 5.04,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "echelle": 0.48,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0578 : rochers blancs affleurant au bord de l'aire de gravier, avant le pont",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 2234.4,
    "cote": "gauche",
    "decalage_m": 1.16,
-   "echelle": 1.03,
-   "enfoncement_m": 0.25,
+   "echelle": 1.18,
+   "enfoncement_m": 0.13,
    "nature": "permanent",
    "source": "roc0654 : banc de gros blocs calcaires au pied du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.7,
+    "diametre_m": 0.8,
     "hauteur_m": 1.0,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 2518.1,
    "cote": "droite",
-   "decalage_m": 0.39,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "decalage_m": 0.42,
+   "echelle": 0.64,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc0707 : blocs calcaires clairs en bordure, au-dessus du vide",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.44,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 2706.8,
    "cote": "droite",
    "decalage_m": 1.13,
-   "echelle": 1.62,
-   "enfoncement_m": 0.39,
+   "echelle": 1.86,
+   "enfoncement_m": 0.2,
    "nature": "permanent",
    "source": "roc0721 : amas de gros blocs calcaires au bord",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.1,
+    "diametre_m": 1.26,
     "hauteur_m": 1.4,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 2749.9,
    "cote": "droite",
-   "decalage_m": 0.54,
-   "echelle": 0.88,
-   "enfoncement_m": 0.21,
+   "decalage_m": 0.61,
+   "echelle": 1.01,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc0725 : gros bloc calcaire gris posé au bord, côté vide",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.6,
+    "diametre_m": 0.69,
     "hauteur_m": 0.9,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 2751.0,
    "cote": "droite",
    "decalage_m": 0.63,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.68,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0726 : blocs calcaires au bord",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.46,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 2809.6,
    "cote": "droite",
    "decalage_m": 0.37,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "echelle": 0.51,
+   "enfoncement_m": 0.05,
    "nature": "permanent",
    "source": "roc0736 : bloc calcaire gris arrondi au bord, côté vide",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 2859.2,
    "cote": "droite",
    "decalage_m": 0.72,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.68,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0743 : bloc calcaire gris au bord de la route",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.46,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 2906.0,
    "cote": "gauche",
    "decalage_m": 10.03,
-   "echelle": 1.92,
-   "enfoncement_m": 0.46,
+   "echelle": 2.2,
+   "enfoncement_m": 0.24,
    "nature": "permanent",
    "source": "roc0749 : bloc calcaire blanc en haut du talus",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
    "pk_m": 2918.4,
    "cote": "gauche",
    "decalage_m": 1.65,
-   "echelle": 3.03,
-   "enfoncement_m": 0.33,
+   "echelle": 2.94,
+   "enfoncement_m": 0.35,
    "nature": "permanent",
    "source": "roc0753 : grande dalle de calcaire blanc inclinée",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 2.06,
-    "hauteur_m": 2.75,
+    "diametre_m": 2.0,
+    "hauteur_m": 2.83,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 2949.8,
    "cote": "droite",
    "decalage_m": 0.5,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "echelle": 0.51,
+   "enfoncement_m": 0.05,
    "nature": "permanent",
    "source": "roc0755 : blocs calcaires blancs dans l'herbe au bord de la descente",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 2983.5,
    "cote": "gauche",
    "decalage_m": 3.95,
-   "echelle": 1.03,
-   "enfoncement_m": 0.25,
+   "echelle": 1.18,
+   "enfoncement_m": 0.13,
    "nature": "permanent",
    "source": "roc0762 : bloc calcaire blanc à l'entrée du sentier",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.7,
+    "diametre_m": 0.8,
     "hauteur_m": 1.0,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
    "pk_m": 3165.8,
    "cote": "droite",
    "decalage_m": 3.28,
-   "echelle": 0.64,
-   "enfoncement_m": 0.09,
+   "echelle": 0.62,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc0794 : bloc calcaire blanc d'environ 0,6 m au bord de l'aire",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.43,
+    "diametre_m": 0.42,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_h",
    "pk_m": 3178.0,
    "cote": "droite",
    "decalage_m": 4.8,
-   "echelle": 1.11,
-   "enfoncement_m": 0.12,
+   "echelle": 1.0,
+   "enfoncement_m": 0.22,
    "nature": "permanent",
    "source": "roc0798 : bloc calcaire clair au bord de l'aire, environ 1 m",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.75,
+    "diametre_m": 0.68,
     "hauteur_m": 1.2,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
    "pk_m": 3196.0,
    "cote": "gauche",
    "decalage_m": 4.78,
-   "echelle": 1.17,
+   "echelle": 1.13,
    "enfoncement_m": 0.13,
    "nature": "permanent",
    "source": "roc0802 : bloc calcaire clair pointu dressé, environ 1 m",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.79,
-    "hauteur_m": 1.24,
+    "diametre_m": 0.77,
+    "hauteur_m": 1.27,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 3199.4,
    "cote": "gauche",
    "decalage_m": 2.32,
-   "echelle": 0.88,
-   "enfoncement_m": 0.21,
+   "echelle": 1.01,
+   "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc0803 : gros bloc calcaire allongé de la rangée qui ferme l'aire",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.6,
+    "diametre_m": 0.69,
     "hauteur_m": 0.9,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_a",
+   "type": "rocher_b",
    "pk_m": 3201.0,
    "cote": "gauche",
    "decalage_m": 2.21,
@@ -5131,120 +5338,120 @@
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3202.0,
    "cote": "gauche",
    "decalage_m": 1.8,
-   "echelle": 0.88,
-   "enfoncement_m": 0.21,
+   "echelle": 0.96,
+   "enfoncement_m": 0.15,
    "nature": "permanent",
    "source": "roc0805 : bloc calcaire dressé à côté d'un jeune pin",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.6,
+    "diametre_m": 0.65,
     "hauteur_m": 0.9,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3205.1,
    "cote": "gauche",
    "decalage_m": 2.5,
-   "echelle": 1.03,
-   "enfoncement_m": 0.25,
+   "echelle": 1.12,
+   "enfoncement_m": 0.17,
    "nature": "permanent",
    "source": "roc0806 : bloc calcaire clair de la rangée en bord d'aire",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.7,
+    "diametre_m": 0.76,
     "hauteur_m": 1.0,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 3212.8,
    "cote": "gauche",
    "decalage_m": 2.15,
-   "echelle": 1.03,
-   "enfoncement_m": 0.25,
+   "echelle": 1.18,
+   "enfoncement_m": 0.13,
    "nature": "permanent",
    "source": "roc0807 : gros bloc calcaire plat clair dans la rangée",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.7,
+    "diametre_m": 0.8,
     "hauteur_m": 1.0,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 3215.5,
    "cote": "gauche",
    "decalage_m": 1.73,
-   "echelle": 1.8,
-   "enfoncement_m": 0.31,
+   "echelle": 1.89,
+   "enfoncement_m": 0.26,
    "nature": "permanent",
    "source": "roc0809 : gros bloc calcaire couché, environ 2 m de long",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.22,
+    "diametre_m": 1.29,
     "hauteur_m": 1.1,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3219.6,
    "cote": "droite",
    "decalage_m": 5.33,
-   "echelle": 1.33,
-   "enfoncement_m": 0.32,
+   "echelle": 1.44,
+   "enfoncement_m": 0.22,
    "nature": "permanent",
    "source": "roc0812 : bloc calcaire dressé au bord du sentier",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.9,
+    "diametre_m": 0.98,
     "hauteur_m": 1.2,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3303.3,
    "cote": "gauche",
    "decalage_m": 2.25,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.64,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc0826 : bloc calcaire clair dans l'herbe",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.44,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 3306.1,
    "cote": "gauche",
    "decalage_m": 2.14,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.85,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0827 : gros bloc calcaire blanc au bord de l'aire",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.57,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
@@ -5254,742 +5461,742 @@
    "pk_m": 3307.6,
    "cote": "gauche",
    "decalage_m": 2.85,
-   "echelle": 1.44,
-   "enfoncement_m": 0.12,
+   "echelle": 1.53,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0829 : bloc calcaire allongé, environ 1,5 m",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.98,
+    "diametre_m": 1.04,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3307.6,
    "cote": "droite",
    "decalage_m": 1.67,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.8,
+   "enfoncement_m": 0.12,
    "nature": "permanent",
    "source": "roc0830 : gros bloc calcaire clair dans l'herbe",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.54,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 3309.4,
    "cote": "gauche",
    "decalage_m": 3.0,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.85,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0831 : bloc calcaire blanc",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.57,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3314.7,
    "cote": "droite",
    "decalage_m": 3.52,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.8,
+   "enfoncement_m": 0.12,
    "nature": "permanent",
    "source": "roc0833 : bloc calcaire blanc en bordure de l'îlot",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.54,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3318.2,
    "cote": "droite",
    "decalage_m": 5.03,
-   "echelle": 0.88,
-   "enfoncement_m": 0.21,
+   "echelle": 0.96,
+   "enfoncement_m": 0.15,
    "nature": "permanent",
    "source": "roc0834 : gros bloc calcaire allongé en bord d'aire",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.6,
+    "diametre_m": 0.65,
     "hauteur_m": 0.9,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3321.4,
    "cote": "droite",
    "decalage_m": 6.57,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.8,
+   "enfoncement_m": 0.12,
    "nature": "permanent",
    "source": "roc0835 : bloc calcaire blanc à la pointe de l'îlot herbeux",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.54,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_c",
    "pk_m": 3337.7,
    "cote": "droite",
    "decalage_m": 14.06,
-   "echelle": 0.95,
+   "echelle": 1.06,
+   "enfoncement_m": 0.07,
+   "nature": "permanent",
+   "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
+   "collision": null
+  },
+  {
+   "type": "rocher_e",
+   "pk_m": 3338.8,
+   "cote": "droite",
+   "decalage_m": 14.12,
+   "echelle": 1.16,
+   "enfoncement_m": 0.16,
+   "nature": "permanent",
+   "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
+   "collision": null
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": 3339.9,
+   "cote": "droite",
+   "decalage_m": 14.01,
+   "echelle": 0.78,
    "enfoncement_m": 0.13,
    "nature": "permanent",
    "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
    "collision": null
   },
   {
-   "type": "rocher_b",
-   "pk_m": 3338.8,
+   "type": "rocher_d",
+   "pk_m": 3341.0,
    "cote": "droite",
-   "decalage_m": 14.12,
-   "echelle": 1.24,
+   "decalage_m": 14.1,
+   "echelle": 1.16,
    "enfoncement_m": 0.11,
    "nature": "permanent",
    "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
    "collision": null
   },
   {
-   "type": "rocher_c",
-   "pk_m": 3339.9,
-   "cote": "droite",
-   "decalage_m": 14.01,
-   "echelle": 0.72,
-   "enfoncement_m": 0.18,
-   "nature": "permanent",
-   "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
-   "collision": null
-  },
-  {
-   "type": "rocher_b",
-   "pk_m": 3341.0,
-   "cote": "droite",
-   "decalage_m": 14.1,
-   "echelle": 1.1,
-   "enfoncement_m": 0.14,
-   "nature": "permanent",
-   "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
-   "collision": null
-  },
-  {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3342.1,
    "cote": "droite",
    "decalage_m": 14.03,
-   "echelle": 0.82,
+   "echelle": 0.89,
+   "enfoncement_m": 0.12,
+   "nature": "permanent",
+   "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
+   "collision": null
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": 3343.1,
+   "cote": "droite",
+   "decalage_m": 14.03,
+   "echelle": 0.86,
    "enfoncement_m": 0.18,
    "nature": "permanent",
    "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
    "collision": null
   },
   {
-   "type": "rocher_c",
-   "pk_m": 3343.1,
+   "type": "rocher_g",
+   "pk_m": 3344.2,
    "cote": "droite",
    "decalage_m": 14.03,
-   "echelle": 0.89,
-   "enfoncement_m": 0.16,
+   "echelle": 0.85,
+   "enfoncement_m": 0.17,
    "nature": "permanent",
    "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
    "collision": null
   },
   {
-   "type": "rocher_c",
-   "pk_m": 3344.2,
+   "type": "rocher_g",
+   "pk_m": 3345.3,
    "cote": "droite",
-   "decalage_m": 14.03,
-   "echelle": 0.88,
+   "decalage_m": 14.04,
+   "echelle": 0.84,
+   "enfoncement_m": 0.2,
+   "nature": "permanent",
+   "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
+   "collision": null
+  },
+  {
+   "type": "rocher_d",
+   "pk_m": 3346.4,
+   "cote": "droite",
+   "decalage_m": 14.1,
+   "echelle": 1.03,
    "enfoncement_m": 0.15,
    "nature": "permanent",
    "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
    "collision": null
   },
   {
-   "type": "rocher_c",
-   "pk_m": 3345.3,
-   "cote": "droite",
-   "decalage_m": 14.04,
-   "echelle": 0.87,
-   "enfoncement_m": 0.18,
-   "nature": "permanent",
-   "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
-   "collision": null
-  },
-  {
-   "type": "rocher_b",
-   "pk_m": 3346.4,
-   "cote": "droite",
-   "decalage_m": 14.1,
-   "echelle": 0.98,
-   "enfoncement_m": 0.18,
-   "nature": "permanent",
-   "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
-   "collision": null
-  },
-  {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 3347.5,
    "cote": "droite",
    "decalage_m": 13.99,
-   "echelle": 0.81,
-   "enfoncement_m": 0.06,
+   "echelle": 0.76,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 3348.6,
    "cote": "droite",
    "decalage_m": 14.04,
-   "echelle": 0.93,
-   "enfoncement_m": 0.11,
+   "echelle": 0.87,
+   "enfoncement_m": 0.14,
    "nature": "permanent",
    "source": "roc0836 : rangée de blocs calcaires qui borde le fond de l'aire",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_g",
    "pk_m": 3347.9,
    "cote": "droite",
    "decalage_m": 6.89,
-   "echelle": 0.64,
-   "enfoncement_m": 0.14,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.43,
-    "hauteur_m": 0.75,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_c",
-   "pk_m": 3348.8,
-   "cote": "droite",
-   "decalage_m": 6.91,
-   "echelle": 0.7,
+   "echelle": 0.62,
    "enfoncement_m": 0.16,
    "nature": "permanent",
    "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.47,
+    "diametre_m": 0.42,
+    "hauteur_m": 0.75,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_e",
+   "pk_m": 3348.8,
+   "cote": "droite",
+   "decalage_m": 6.91,
+   "echelle": 0.8,
+   "enfoncement_m": 0.08,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.54,
     "hauteur_m": 0.78,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 3349.7,
    "cote": "droite",
    "decalage_m": 6.98,
+   "echelle": 0.95,
+   "enfoncement_m": 0.12,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.64,
+    "hauteur_m": 0.71,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_e",
+   "pk_m": 3350.6,
+   "cote": "droite",
+   "decalage_m": 6.94,
    "echelle": 0.9,
-   "enfoncement_m": 0.14,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
     "diametre_m": 0.61,
-    "hauteur_m": 0.71,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_c",
-   "pk_m": 3350.6,
-   "cote": "droite",
-   "decalage_m": 6.94,
-   "echelle": 0.78,
-   "enfoncement_m": 0.18,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.53,
     "hauteur_m": 0.84,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_c",
    "pk_m": 3351.5,
    "cote": "droite",
    "decalage_m": 6.98,
-   "echelle": 0.84,
-   "enfoncement_m": 0.15,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.57,
-    "hauteur_m": 0.67,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_c",
-   "pk_m": 3352.4,
-   "cote": "droite",
-   "decalage_m": 6.9,
-   "echelle": 0.65,
-   "enfoncement_m": 0.15,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.44,
-    "hauteur_m": 0.75,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_b",
-   "pk_m": 3353.4,
-   "cote": "droite",
-   "decalage_m": 6.93,
-   "echelle": 0.88,
-   "enfoncement_m": 0.07,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.6,
-    "hauteur_m": 0.77,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_b",
-   "pk_m": 3354.3,
-   "cote": "droite",
-   "decalage_m": 6.89,
-   "echelle": 0.71,
-   "enfoncement_m": 0.07,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.48,
-    "hauteur_m": 0.67,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_b",
-   "pk_m": 3355.2,
-   "cote": "droite",
-   "decalage_m": 6.99,
-   "echelle": 0.97,
-   "enfoncement_m": 0.13,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.66,
-    "hauteur_m": 0.78,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_b",
-   "pk_m": 3356.1,
-   "cote": "droite",
-   "decalage_m": 6.94,
-   "echelle": 0.74,
-   "enfoncement_m": 0.13,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": null
-  },
-  {
-   "type": "rocher_c",
-   "pk_m": 3357.0,
-   "cote": "droite",
-   "decalage_m": 6.92,
-   "echelle": 0.76,
-   "enfoncement_m": 0.15,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.52,
-    "hauteur_m": 0.85,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_c",
-   "pk_m": 3358.0,
-   "cote": "droite",
-   "decalage_m": 6.9,
-   "echelle": 0.72,
-   "enfoncement_m": 0.11,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.49,
-    "hauteur_m": 0.85,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_a",
-   "pk_m": 3358.9,
-   "cote": "droite",
-   "decalage_m": 6.99,
-   "echelle": 1.13,
-   "enfoncement_m": 0.05,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.77,
-    "hauteur_m": 0.66,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_b",
-   "pk_m": 3359.8,
-   "cote": "droite",
-   "decalage_m": 6.93,
-   "echelle": 0.74,
-   "enfoncement_m": 0.12,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": null
-  },
-  {
-   "type": "rocher_b",
-   "pk_m": 3360.7,
-   "cote": "droite",
-   "decalage_m": 6.93,
-   "echelle": 0.77,
-   "enfoncement_m": 0.11,
-   "nature": "permanent",
-   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
-   "collision": {
-    "forme": "cylinder",
-    "paroi": "PM_WallRock",
-    "diametre_m": 0.52,
-    "hauteur_m": 0.67,
-    "enfoui_m": 0.3
-   }
-  },
-  {
-   "type": "rocher_b",
-   "pk_m": 3361.6,
-   "cote": "droite",
-   "decalage_m": 6.96,
-   "echelle": 0.93,
+   "echelle": 0.94,
    "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.63,
-    "hauteur_m": 0.77,
+    "diametre_m": 0.64,
+    "hauteur_m": 0.67,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
-   "pk_m": 3362.5,
+   "type": "rocher_f",
+   "pk_m": 3352.4,
    "cote": "droite",
    "decalage_m": 6.9,
-   "echelle": 0.74,
-   "enfoncement_m": 0.07,
+   "echelle": 0.7,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.48,
+    "hauteur_m": 0.75,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_e",
+   "pk_m": 3353.4,
+   "cote": "droite",
+   "decalage_m": 6.93,
+   "echelle": 0.83,
+   "enfoncement_m": 0.11,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.56,
+    "hauteur_m": 0.77,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": 3354.3,
+   "cote": "droite",
+   "decalage_m": 6.89,
+   "echelle": 0.63,
+   "enfoncement_m": 0.12,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.43,
+    "hauteur_m": 0.67,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_e",
+   "pk_m": 3355.2,
+   "cote": "droite",
+   "decalage_m": 6.99,
+   "echelle": 0.92,
+   "enfoncement_m": 0.16,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.62,
+    "hauteur_m": 0.78,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_c",
+   "pk_m": 3356.1,
+   "cote": "droite",
+   "decalage_m": 6.94,
+   "echelle": 0.82,
+   "enfoncement_m": 0.08,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": null
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": 3357.0,
+   "cote": "droite",
+   "decalage_m": 6.92,
+   "echelle": 0.83,
+   "enfoncement_m": 0.09,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.56,
+    "hauteur_m": 0.85,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_h",
+   "pk_m": 3358.0,
+   "cote": "droite",
+   "decalage_m": 6.9,
+   "echelle": 0.65,
+   "enfoncement_m": 0.18,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.44,
+    "hauteur_m": 0.85,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_d",
+   "pk_m": 3358.9,
+   "cote": "droite",
+   "decalage_m": 6.99,
+   "echelle": 0.91,
+   "enfoncement_m": 0.14,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.62,
+    "hauteur_m": 0.67,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_d",
+   "pk_m": 3359.8,
+   "cote": "droite",
+   "decalage_m": 6.93,
+   "echelle": 0.78,
+   "enfoncement_m": 0.1,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": null
+  },
+  {
+   "type": "rocher_d",
+   "pk_m": 3360.7,
+   "cote": "droite",
+   "decalage_m": 6.93,
+   "echelle": 0.81,
+   "enfoncement_m": 0.08,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.55,
+    "hauteur_m": 0.67,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_e",
+   "pk_m": 3361.6,
+   "cote": "droite",
+   "decalage_m": 6.96,
+   "echelle": 0.87,
+   "enfoncement_m": 0.14,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.59,
+    "hauteur_m": 0.77,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": 3362.5,
+   "cote": "droite",
+   "decalage_m": 6.9,
+   "echelle": 0.66,
+   "enfoncement_m": 0.13,
+   "nature": "permanent",
+   "source": "roc0838 : rangée de blocs calcaires au fond de l'aire, devant le talus",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.45,
     "hauteur_m": 0.69,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 3504.5,
    "cote": "gauche",
    "decalage_m": 1.39,
-   "echelle": 0.4,
-   "enfoncement_m": 0.05,
+   "echelle": 0.38,
+   "enfoncement_m": 0.06,
    "nature": "permanent",
    "source": "roc0858 : bloc calcaire gris au bord du ravin, au-dessus d'un fond de cailloux",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3548.0,
    "cote": "droite",
    "decalage_m": 0.94,
-   "echelle": 1.47,
-   "enfoncement_m": 0.36,
+   "echelle": 1.6,
+   "enfoncement_m": 0.25,
    "nature": "permanent",
    "source": "roc0861 : gros bloc calcaire gris saillant au pied du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.0,
+    "diametre_m": 1.09,
     "hauteur_m": 1.3,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_f",
    "pk_m": 3624.7,
    "cote": "gauche",
    "decalage_m": 4.87,
-   "echelle": 0.5,
-   "enfoncement_m": 0.04,
-   "nature": "permanent",
-   "source": "roc0867 : rangée de blocs calcaires blancs en tête de talus",
-   "collision": null
-  },
-  {
-   "type": "rocher_c",
-   "pk_m": 3625.2,
-   "cote": "gauche",
-   "decalage_m": 4.86,
-   "echelle": 0.43,
+   "echelle": 0.44,
    "enfoncement_m": 0.08,
    "nature": "permanent",
    "source": "roc0867 : rangée de blocs calcaires blancs en tête de talus",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
+   "pk_m": 3625.2,
+   "cote": "gauche",
+   "decalage_m": 4.86,
+   "echelle": 0.46,
+   "enfoncement_m": 0.05,
+   "nature": "permanent",
+   "source": "roc0867 : rangée de blocs calcaires blancs en tête de talus",
+   "collision": null
+  },
+  {
+   "type": "rocher_e",
    "pk_m": 3878.2,
    "cote": "droite",
    "decalage_m": 16.9,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.68,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0902 : bloc de pierre clair au bord de l'aire de stationnement",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 3885.3,
    "cote": "gauche",
    "decalage_m": 2.05,
-   "echelle": 0.4,
-   "enfoncement_m": 0.05,
+   "echelle": 0.38,
+   "enfoncement_m": 0.06,
    "nature": "permanent",
    "source": "roc0906 : petit affleurement de dalles calcaires cassées dans le talus",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 3914.2,
    "cote": "gauche",
    "decalage_m": 1.1,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "echelle": 0.48,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc0917 : bloc calcaire gris affleurant dans le talus",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 3988.8,
    "cote": "gauche",
    "decalage_m": 2.02,
-   "echelle": 0.4,
-   "enfoncement_m": 0.05,
+   "echelle": 0.38,
+   "enfoncement_m": 0.06,
    "nature": "permanent",
    "source": "roc0943 : petite souche ou pierre grise isolée dans l'herbe",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 4257.0,
    "cote": "gauche",
    "decalage_m": 18.24,
-   "echelle": 1.62,
-   "enfoncement_m": 0.39,
+   "echelle": 1.76,
+   "enfoncement_m": 0.27,
    "nature": "permanent",
    "source": "roc1013 : bloc calcaire blanc au fond de l'aire",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 4267.6,
    "cote": "gauche",
    "decalage_m": 1.33,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.64,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc1016 : affleurement ou grosse racine grise sortant du gravier",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.44,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 4703.3,
    "cote": "gauche",
    "decalage_m": 5.89,
-   "echelle": 0.4,
-   "enfoncement_m": 0.05,
+   "echelle": 0.42,
+   "enfoncement_m": 0.04,
    "nature": "permanent",
    "source": "roc1171 : blocs de calcaire clair en saillie en haut du talus",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 5249.8,
    "cote": "droite",
    "decalage_m": 3.7,
-   "echelle": 1.0,
-   "enfoncement_m": 0.12,
+   "echelle": 0.94,
+   "enfoncement_m": 0.16,
    "nature": "permanent",
    "source": "roc1294 : bloc calcaire gris d'environ 1 m posé dans les feuilles de l'îlot",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.68,
+    "diametre_m": 0.64,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 5472.4,
    "cote": "gauche",
    "decalage_m": 1.55,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "echelle": 0.51,
+   "enfoncement_m": 0.05,
    "nature": "permanent",
    "source": "roc1347 : alignement de blocs calcaires blancs affleurant dans le talus",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 5485.7,
    "cote": "gauche",
    "decalage_m": 1.23,
-   "echelle": 0.6,
-   "enfoncement_m": 0.07,
+   "echelle": 0.63,
+   "enfoncement_m": 0.05,
    "nature": "permanent",
    "source": "roc1351 : bloc calcaire beige d'environ 60 cm posé sur le talus",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 5504.7,
    "cote": "gauche",
    "decalage_m": 1.55,
-   "echelle": 0.74,
-   "enfoncement_m": 0.18,
+   "echelle": 0.85,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc1358 : deuxième groupe de blocs calcaires gris au bord de la prairie",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.5,
+    "diametre_m": 0.57,
     "hauteur_m": 0.8,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 5549.1,
    "cote": "gauche",
    "decalage_m": 3.73,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.68,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc1367 : petites dalles calcaires affleurant dans le talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.46,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 5606.0,
    "cote": "gauche",
    "decalage_m": 2.54,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.64,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc1379 : blocs calcaires gris affleurant dans les feuilles (distance estimée)",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.44,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 5638.8,
    "cote": "droite",
    "decalage_m": 1.12,
-   "echelle": 0.4,
-   "enfoncement_m": 0.05,
+   "echelle": 0.42,
+   "enfoncement_m": 0.04,
    "nature": "permanent",
    "source": "roc1386 : bloc gris moussu dans le sous-bois en contrebas",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_f",
    "pk_m": 5655.6,
    "cote": "gauche",
    "decalage_m": 1.36,
-   "echelle": 0.55,
-   "enfoncement_m": 0.04,
+   "echelle": 0.49,
+   "enfoncement_m": 0.08,
    "nature": "permanent",
    "source": "roc1390 : bloc calcaire blanc isolé d'environ 50 cm au bas du talus",
    "collision": null
@@ -5999,267 +6206,267 @@
    "pk_m": 5683.2,
    "cote": "gauche",
    "decalage_m": 1.21,
-   "echelle": 1.44,
-   "enfoncement_m": 0.22,
+   "echelle": 1.53,
+   "enfoncement_m": 0.19,
    "nature": "permanent",
    "source": "roc1398 : dalle calcaire grise affleurante, longue d'environ 2 m, au pied du talus",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 5711.9,
    "cote": "gauche",
    "decalage_m": 1.16,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.68,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc1413 : affleurement calcaire blanc au bas du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.46,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 5718.8,
    "cote": "gauche",
    "decalage_m": 0.7,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.68,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc1415 : dalle de roche grise moussue basse au pied du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.46,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 5725.2,
    "cote": "gauche",
    "decalage_m": 0.72,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "echelle": 0.48,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc1419 : dalle calcaire grise et mousseuse au pied du talus",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 5776.9,
    "cote": "gauche",
    "decalage_m": 1.39,
-   "echelle": 0.4,
-   "enfoncement_m": 0.05,
+   "echelle": 0.42,
+   "enfoncement_m": 0.04,
    "nature": "permanent",
    "source": "roc1438 : dalle calcaire claire affleurante au pied du talus bas",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 5810.8,
    "cote": "droite",
    "decalage_m": 0.82,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.64,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc1444 : bloc calcaire gris clair au pied du chêne isolé",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.44,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 5840.3,
    "cote": "droite",
    "decalage_m": 11.72,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "echelle": 0.51,
+   "enfoncement_m": 0.05,
    "nature": "permanent",
    "source": "roc1451 : bloc calcaire gris clair, un des blocs alignés au fond de l'aire",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 5842.2,
    "cote": "droite",
    "decalage_m": 11.96,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.64,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc1452 : bloc calcaire gris clair, un des blocs alignés au fond de l'aire",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 5845.6,
    "cote": "droite",
    "decalage_m": 13.27,
-   "echelle": 1.0,
-   "enfoncement_m": 0.12,
+   "echelle": 1.06,
+   "enfoncement_m": 0.09,
    "nature": "permanent",
    "source": "roc1453 : bloc calcaire gris clair, un des blocs alignés au fond de l'aire (environ 1 m)",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 5849.9,
    "cote": "droite",
    "decalage_m": 14.42,
-   "echelle": 1.0,
-   "enfoncement_m": 0.12,
+   "echelle": 0.94,
+   "enfoncement_m": 0.16,
    "nature": "permanent",
    "source": "roc1455 : bloc calcaire gris clair, un des blocs alignés au fond de l'aire (environ 1 m)",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 5911.6,
    "cote": "droite",
    "decalage_m": 10.25,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.64,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc1470 : blocs calcaires posés au bord du chemin",
    "collision": null
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_d",
    "pk_m": 5947.4,
    "cote": "droite",
    "decalage_m": 1.62,
-   "echelle": 1.35,
-   "enfoncement_m": 0.24,
+   "echelle": 1.42,
+   "enfoncement_m": 0.2,
    "nature": "permanent",
    "source": "roc1476 : affleurement calcaire gris en blocs dans les herbes sèches",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.92,
+    "diametre_m": 0.97,
     "hauteur_m": 0.9,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 5948.6,
    "cote": "droite",
    "decalage_m": 1.5,
-   "echelle": 1.06,
-   "enfoncement_m": 0.25,
+   "echelle": 1.21,
+   "enfoncement_m": 0.13,
    "nature": "permanent",
    "source": "roc1476 : affleurement calcaire gris en blocs dans les herbes sèches",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.72,
+    "diametre_m": 0.83,
     "hauteur_m": 1.02,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 6036.6,
    "cote": "droite",
    "decalage_m": 1.33,
-   "echelle": 1.33,
-   "enfoncement_m": 0.32,
+   "echelle": 1.52,
+   "enfoncement_m": 0.16,
    "nature": "permanent",
    "source": "roc1512 : affleurement de calcaire gris moussu en bosse dans le talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.9,
+    "diametre_m": 1.03,
     "hauteur_m": 1.2,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_b",
+   "type": "rocher_e",
    "pk_m": 6039.7,
    "cote": "gauche",
    "decalage_m": 0.64,
-   "echelle": 0.4,
-   "enfoncement_m": 0.05,
+   "echelle": 0.38,
+   "enfoncement_m": 0.06,
    "nature": "permanent",
    "source": "roc1514 : bloc de calcaire allongé au bord de l'accotement",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 6055.4,
    "cote": "droite",
    "decalage_m": 3.08,
-   "echelle": 1.33,
-   "enfoncement_m": 0.32,
+   "echelle": 1.44,
+   "enfoncement_m": 0.22,
    "nature": "permanent",
    "source": "roc1522 : grosse dalle rocheuse isolée au milieu du pré en pente",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.9,
+    "diametre_m": 0.98,
     "hauteur_m": 1.2,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 6063.2,
    "cote": "gauche",
-   "decalage_m": 0.33,
-   "echelle": 0.44,
-   "enfoncement_m": 0.11,
+   "decalage_m": 0.34,
+   "echelle": 0.48,
+   "enfoncement_m": 0.07,
    "nature": "permanent",
    "source": "roc1524 : gros bloc calcaire clair au bord, avec d'autres blocs voisins",
    "collision": null
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_f",
    "pk_m": 6077.9,
    "cote": "droite",
    "decalage_m": 0.81,
-   "echelle": 0.59,
-   "enfoncement_m": 0.14,
+   "echelle": 0.64,
+   "enfoncement_m": 0.1,
    "nature": "permanent",
    "source": "roc1529 : bloc calcaire moussu au pied du talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.4,
+    "diametre_m": 0.44,
     "hauteur_m": 0.7,
     "enfoui_m": 0.3
    }
   },
   {
-   "type": "rocher_c",
+   "type": "rocher_e",
    "pk_m": 6090.7,
    "cote": "droite",
    "decalage_m": 2.28,
-   "echelle": 1.62,
-   "enfoncement_m": 0.39,
+   "echelle": 1.86,
+   "enfoncement_m": 0.2,
    "nature": "permanent",
    "source": "roc1539 : longue arête de rocher en marches, couverte de feuilles, qui remonte le talus",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 1.1,
+    "diametre_m": 1.26,
     "hauteur_m": 1.4,
     "enfoui_m": 0.3
    }
   }
  ],
  "non_poses": [
-  "pan0413, pan0764, pan0849, pan1457, pan1465 : petites plaques ou panneaux cachés dans la végétation ; pan0584 (PK 1905 d) : pas retrouvé sur les photos relues ; poteaux 749,5 g et 1037,4 g : images fantômes.",
+  "pan0413, pan0764, pan1457, pan1465 : petites plaques ou panneaux cachés dans la végétation ; pan0849 (PK 3394 g) : c'est le dos de la flèche DFCI pan0846.",
   "Le public officiel est aux postes 1 et 4 ; la vidéo montre aussi des gens près de la tente (PK 4450), dans l'épingle du PK 5230 et dans la dernière épingle.",
   "Le jeu n'a que dix personnages : quatre commissaires et six spectateurs. Non posés, faute de personnages ou parce qu'une voiture qui tire tout droit y arriverait : public du départ (PK 17, 42, 103 et 112 à droite, 297 à droite), deux personnes à la sortie du pont d'Angèle, quatre dans l'épingle du PK 5230.",
   "Chicane : trois chevalets à chevrons rouges vus sur la vidéo de jour, aucun cône.",

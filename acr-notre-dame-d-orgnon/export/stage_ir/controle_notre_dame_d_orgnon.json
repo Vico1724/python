@@ -3,94 +3,94 @@
     "determinant": 1.0,
     "y_axe_min_max_m": [
       294.25,
-      591.87
+      591.9
     ]
   },
   "distances": {
     "croissantes": true,
-    "pas_min_m": 0.45,
+    "pas_min_m": 0.59,
     "pas_median_m": 10.0,
-    "pas_max_m": 10.12
+    "pas_max_m": 10.09
   },
   "longueur_competitive": {
-    "length_m": 5867.57,
-    "distance_finish_moins_start": 5867.56,
-    "polyligne_portes_3d_m": 5864.6,
-    "pk_arrivee_plan_m": 5858.8
+    "length_m": 5868.22,
+    "distance_finish_moins_start": 5868.22,
+    "polyligne_portes_3d_m": 5865.31,
+    "pk_arrivee_plan_m": 5859.3
   },
   "gauche_droite": {
-    "portes": 798,
-    "droite_du_cote_cross_f_Y": 798,
-    "gauche_du_cote_oppose": 798,
-    "demi_largeur_droite_min_m": 1.75,
-    "demi_largeur_gauche_min_m": 1.75,
+    "portes": 796,
+    "droite_du_cote_cross_f_Y": 796,
+    "gauche_du_cote_oppose": 796,
+    "demi_largeur_droite_min_m": 1.59,
+    "demi_largeur_gauche_min_m": 1.72,
     "width_coherente": true
   },
   "notes_sens_vs_geometrie": {
-    "virages": 72,
-    "coherents": 72
+    "virages": 70,
+    "coherents": 70
   },
   "sol_sous_portes": {
-    "portes": 798,
+    "portes": 796,
     "sans_sol": 0,
     "max_abs_dy_m": 0.0,
     "moyenne_abs_dy_m": 0.0,
     "hors_ponts": {
-      "portes": 798,
+      "portes": 796,
       "max_abs_dy_m": 0.0
     }
   },
   "sol_le_long_de_l_axe_tous_les_m": {
-    "echantillons": 6780,
+    "echantillons": 6791,
     "sans_sol": 0,
-    "max_abs_dy_a_la_corde_m": 0.076
+    "max_abs_dy_a_la_corde_m": 0.08
   },
   "sol_aux_bords_95pct": {
-    "points": 1596,
+    "points": 1592,
     "sans_sol": 0,
     "max_abs_dy_m": 0.0,
     "p99_abs_dy_m": 0.0
   },
   "sol_5m_au_dela_des_bords": {
-    "points": 1596,
+    "points": 1592,
     "sans_sol": 0
   },
   "sol_30cm_au_dela_des_bords": {
-    "points": 1596,
+    "points": 1592,
     "sans_sol": 0
   },
   "collision": {
-    "triangles": 852082,
+    "triangles": 853610,
     "par_code": {
-      "TSD+": 25112,
-      "DBK+": 202594,
-      "GRS+": 624376
+      "TSD+": 25116,
+      "DBK+": 202480,
+      "GRS+": 626014
     },
     "ccw_vu_du_dessus": 1.0,
-    "triangles_annonces_dans_stage_json": 852082
+    "triangles_annonces_dans_stage_json": 853610
   },
   "obstacles": {
-    "instances": 7166,
+    "instances": 7170,
     "gabarits": 32,
     "formes": {
       "box": 5589,
-      "cylinder": 1577
+      "cylinder": 1581
     },
     "parois": {
-      "PM_WallRock": 228,
+      "PM_WallRock": 233,
       "PM_WallConcrete": 5425,
       "PM_WallMetalGuardrail": 63,
-      "PM_WallWoodTreeTrunks": 1367,
+      "PM_WallWoodTreeTrunks": 1366,
       "PM_WallWoodPole": 40,
       "PM_WallMetalPole": 22,
       "PM_WallMetalBigObject": 21
     },
     "parois_absentes_du_catalogue": [],
-    "penetration_max_dans_la_chaussee_m": 0.374,
+    "penetration_max_dans_la_chaussee_m": 0.326,
     "intrusions_plus_de_30_cm": 0,
     "sommets_source_hors_paves_max_m": 0.001,
     "retires_sur_la_chaussee": 3,
-    "objects_collision_triangles": 111224
+    "objects_collision_triangles": 111336
   },
   "annexes": {
     "points_testes": 0,
@@ -101,27 +101,27 @@
   },
   "erreurs": [],
   "notes_brouillon": {
-    "virages_calcules": 72,
-    "virages_annonces": 72,
+    "virages_calcules": 70,
+    "virages_annonces": 70,
     "retouches_appliquees": 0,
     "retouches_non_appliquees": [],
     "dangers_non_exprimables": 0,
     "ne_pas_couper": 0,
     "par_severite": {
+      "6": 5,
       "2": 7,
       "5": 18,
-      "4": 25,
-      "3": 11,
+      "4": 26,
       "hairpin": 3,
-      "1": 2,
-      "6": 6
+      "3": 9,
+      "1": 2
     },
     "appels": 43,
-    "jetons": 91,
+    "jetons": 89,
     "avance_lecture_m": 80.0
   },
   "fichiers_mo": {
-    "collision.glb": 15.73,
+    "collision.glb": 15.76,
     "objects_collision.glb": 2.18,
     "stage.json": 3.09
   }

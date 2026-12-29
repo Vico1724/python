@@ -1,6 +1,6 @@
 {
  "note": "Objets permanents du bord de route lus sur les photos 360° (Région Sud, Panoramax, Etalab 2.0, 12/09/2025). PK de l'axe final. « id » renvoie à releve_objets.csv (position recalée) ; « modele » à scripts/objets_du_projet.py. lacet_en_plus_deg : 0 = face aux concurrents, 180 = face à la descente, +90 = face à la route pour un objet à droite, -90 pour un objet à gauche. Lu par scripts/mobilier_releve.py.",
- "non_poses": "pan0413, pan0764, pan0849, pan1457, pan1465 : petites plaques ou panneaux cachés dans la végétation ; pan0584 (PK 1905 d) : pas retrouvé sur les photos relues ; poteaux 749,5 g et 1037,4 g : images fantômes.",
+ "non_poses": "pan0413, pan0764, pan1457, pan1465 : petites plaques ou panneaux cachés dans la végétation ; pan0849 (PK 3394 g) : c'est le dos de la flèche DFCI pan0846.",
  "panneaux": [
   {"id": "pan0075", "modele": "DangerEffaceCarre", "lacet_en_plus_deg": 0},
   {"id": "pan0170", "modele": "DFCI", "lacet_en_plus_deg": 0},
@@ -13,8 +13,10 @@
   {"id": "pan0421", "modele": "DangerEfface", "lacet_en_plus_deg": 0},
   {"id": "pan0424", "modele": "Reglement", "lacet_en_plus_deg": 0},
   {"id": "pan0425", "modele": "ForetDomaniale", "lacet_en_plus_deg": 20},
+  {"id": "pot0431", "modele": "DFCIGaucheHaut", "lacet_en_plus_deg": 180},
   {"id": "pan0570", "modele": "DangerPierres1300", "lacet_en_plus_deg": 0},
   {"id": "pan0574", "modele": "DangerEfface", "lacet_en_plus_deg": 180},
+  {"id": "pan0584", "modele": "DFCIInfo", "lacet_en_plus_deg": 28},
   {"id": "pan0586", "modele": "DFCIHaut", "lacet_en_plus_deg": 180},
   {"id": "pan0597", "modele": "PanneauJaune", "lacet_en_plus_deg": 90},
   {"id": "pan0778", "modele": "DangerPierres", "lacet_en_plus_deg": 180},
@@ -41,12 +43,12 @@
   {"modele": "BarriereInterdite", "pk_m": 4791.0, "cote": "d", "decalage_m": 11.67, "lacet_en_plus_deg": 45, "source": "barrière verte à disque d'interdiction"},
   {"modele": "BarriereRouillee", "pk_m": 5910.4, "cote": "d", "decalage_m": 13.45, "lacet_en_plus_deg": 90, "source": "barrière en fer rouillé, ouverte"},
   {"modele": "Citerne", "pk_m": 624.8, "cote": "g", "decalage_m": 6.32, "lacet_en_plus_deg": -90, "source": "cuve verte à graffitis"},
-  {"modele": "Borne2", "pk_m": 495.2, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 2", "id_type": "borne"},
-  {"modele": "Borne3", "pk_m": 1500.9, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 3", "id_type": "borne"},
-  {"modele": "Borne4", "pk_m": 2507.6, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 4", "id_type": "borne"},
-  {"modele": "Borne5", "pk_m": 3520.4, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 5", "id_type": "borne"},
-  {"modele": "Borne6", "pk_m": 4527.2, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 6", "id_type": "borne"},
-  {"modele": "Borne7", "pk_m": 5490.6, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 7", "id_type": "borne"}
+  {"modele": "Borne2", "objet": "bor0253", "pk_m": 495.2, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 2", "id_type": "borne"},
+  {"modele": "Borne3", "objet": "bor0493", "pk_m": 1500.9, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 3", "id_type": "borne"},
+  {"modele": "Borne4", "objet": "bor0705", "pk_m": 2507.6, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 4", "id_type": "borne"},
+  {"modele": "Borne5", "objet": "bor0860", "pk_m": 3520.4, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 5", "id_type": "borne"},
+  {"modele": "Borne6", "objet": "bor1085", "pk_m": 4527.2, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 6", "id_type": "borne"},
+  {"modele": "Borne7", "objet": "bor1354", "pk_m": 5490.6, "cote": "g", "decalage_m": null, "lacet_en_plus_deg": 0, "source": "borne D 480 n° 7", "id_type": "borne"}
  ],
  "ligne_aerienne": [
   {"objet": "pot0003", "pk_m": -118.9, "cote": "g", "modele": "PoteauBois"},
@@ -80,6 +82,7 @@
   {"objet": "pot0295", "pk_m": 675.8, "cote": "g", "modele": "PoteauGris"},
   {"objet": "pot0305", "pk_m": 706.8, "cote": "g", "modele": "PoteauBois"},
   {"objet": "pot0314", "pk_m": 734.8, "cote": "g", "modele": "PoteauBois"},
+  {"objet": "pot0319", "pk_m": 749.6, "cote": "g", "modele": "PoteauGris"},
   {"objet": "pot0325", "pk_m": 761.8, "cote": "g", "modele": "PoteauBois"},
   {"objet": "pot0331", "pk_m": 781.6, "cote": "g", "modele": "PoteauBois"},
   {"objet": "pot0346", "pk_m": 804.0, "cote": "g", "modele": "PoteauBois"},

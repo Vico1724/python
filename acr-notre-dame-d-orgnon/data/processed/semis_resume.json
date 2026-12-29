@@ -1,7 +1,7 @@
 {
  "methode": "1. Modèle de hauteur du couvert MNH = MNS - MNT (0,5 m), lissé (gaussien, sigma 0,5 m).\n  2. Apex = maxima locaux du MNH lissé dans un disque dont le rayon croît avec la hauteur\n     (r = 0,5 + 0,15 h, borné à 1-3 m), au-dessus de 2 m ; plateaux ramenés à un point.\n     Exclusions : chaussée (ruban bord gauche - bord droit + 0,5 m), bâtiments BD TOPO + 2 m.\n     Pas de ligne électrique dans le couloir (la seule ligne BD TOPO est à plus de 15 km).\n  3. Houppiers : segmentation par ligne de partage des eaux (scikit-image) du MNH lissé,\n     marqueurs = apex, limitée aux pixels > 2 m, à ceux qui dépassent 40 % de la hauteur de\n     l'apex et à un rayon maximal 1 + 0,45 h ; diamètre = diamètre du disque de même surface.\n     Deux passes complémentaires cherchent des apex dans le couvert > 2 m resté hors de tout\n     houppier (taillis jointifs de chêne vert surtout ; houppier minimal 3 m²).\n     Apex au-dessus de la chaussée (surplomb) : gardé s'il est vert et à moins de 2,5 m du\n     bord, tronc reporté au bord + 0,8 m.\n     Rejet des « arbres » minéraux (NDVI moyen du houppier < -0,05 et moins de 15 % de pixels à\n     NDVI >= 0,12 : toits non cadastrés, rochers, véhicules) et des pointes (houppier < 1 m²).\n     Le seuil est volontairement bas : des pins secs ou à l'ombre ont un NDVI de 0,04-0,06.\n  4. Essence : tirage pondéré selon le type de formation BD Forêt qui contient l'apex\n     (table FORMATIONS), modulé par la hauteur ; règles par défaut hors polygone.\n     C'est une attribution STATISTIQUE : la donnée ne permet pas d'identifier un arbre.\n  5. Arbustes : chaque pixel de végétation basse (MNH 0,4-2 m et NDVI > 0,12) porte un\n     arbuste avec une probabilité 0,25 m² / surface moyenne d'un arbuste, modulée par le\n     NDVI ; densité juste à l'échelle de quelques mètres, position individuelle fictive.",
  "graine_aleatoire": 20261111,
- "bande_m": "0 à 135 m de l'axe (PK -120 à 6157)",
+ "bande_m": "0 à 135 m de l'axe (PK -120 à 6158)",
  "surface_analysee_ha": 159.6,
  "mesure": {
   "couvert_sup_2m_pct_de_la_bande": 76.6,
@@ -16,20 +16,20 @@
   "vegetation_basse_0.4_2m_ha": 6.0
  },
  "arbres": {
-  "nombre": 43471,
+  "nombre": 43473,
   "rejets": {
    "apex_passe_1": 27370,
-   "apex_passes_2_3_couvert_restant": 25913,
-   "houppier_trop_petit_1m2_ou_3m2_en_passes_2_3": 8579,
-   "mineral_ndvi_moyen_inf_-0.05_et_moins_de_15pct_pixels_verts": 1233,
+   "apex_passes_2_3_couvert_restant": 25919,
+   "houppier_trop_petit_1m2_ou_3m2_en_passes_2_3": 8582,
+   "mineral_ndvi_moyen_inf_-0.05_et_moins_de_15pct_pixels_verts": 1234,
    "apex_au_dessus_de_la_chaussee_tronc_reporte_au_bord": 59
   },
   "par_passe": {
    "apex (passe 1)": 26193,
-   "couvert restant (passes 2-3)": 17278
+   "couvert restant (passes 2-3)": 17280
   },
-  "a_moins_de_40m": 11283,
-  "a_moins_de_15m": 3461,
+  "a_moins_de_40m": 11278,
+  "a_moins_de_15m": 3458,
   "densite_moyenne_par_ha": 272,
   "hauteur_m": {
    "mediane": 6.8,
@@ -37,14 +37,14 @@
    "p90": 14.7,
    "max": 31.8,
    "histogramme": {
-    "2-4": 6633,
-    "4-6": 10681,
-    "6-8": 9933,
+    "2-4": 6636,
+    "4-6": 10682,
+    "6-8": 9931,
     "8-10": 5948,
-    "10-12": 3231,
-    "12-14": 2071,
+    "10-12": 3228,
+    "12-14": 2073,
     "14-16": 1697,
-    "16-18": 1382,
+    "16-18": 1383,
     "18-20": 1004,
     "20-25": 842,
     "25-40": 49
@@ -58,97 +58,97 @@
   },
   "par_essence": {
    "pin d'Alep": {
-    "nombre": 21759,
+    "nombre": 21801,
     "pct": 50.1,
     "hauteur_mediane_m": 8.2
    },
    "chêne vert": {
-    "nombre": 16741,
-    "pct": 38.5,
+    "nombre": 16659,
+    "pct": 38.3,
     "hauteur_mediane_m": 5.7
    },
    "chêne pubescent": {
-    "nombre": 4769,
+    "nombre": 4803,
     "pct": 11.0,
-    "hauteur_mediane_m": 5.8
+    "hauteur_mediane_m": 5.7
    },
    "cyprès": {
-    "nombre": 137,
+    "nombre": 143,
     "pct": 0.3,
-    "hauteur_mediane_m": 7.6
+    "hauteur_mediane_m": 7.5
    },
    "autre pin (pignon ou maritime)": {
-    "nombre": 33,
+    "nombre": 35,
     "pct": 0.1,
-    "hauteur_mediane_m": 7.9
+    "hauteur_mediane_m": 6.8
    },
    "olivier": {
     "nombre": 32,
     "pct": 0.1,
-    "hauteur_mediane_m": 3.7
+    "hauteur_mediane_m": 4.1
    }
   },
   "par_famille_jeu": {
-   "Foliage/Trees/AleppoPine": 21759,
-   "Foliage/Trees/Smoketree": 9159,
-   "Foliage/Trees/BlackmapleMonteCarlo": 7582,
-   "Foliage/Trees/Blackmaple": 4769,
-   "Foliage/Trees/Cypress": 137,
-   "Foliage/Trees/BlackpineMonteCarlo": 33,
+   "Foliage/Trees/AleppoPine": 21801,
+   "Foliage/Trees/Smoketree": 9149,
+   "Foliage/Trees/BlackmapleMonteCarlo": 7510,
+   "Foliage/Trees/Blackmaple": 4803,
+   "Foliage/Trees/Cypress": 143,
+   "Foliage/Trees/BlackpineMonteCarlo": 35,
    "Foliage/Trees/Olivetree": 32
   }
  },
  "arbustes": {
-  "nombre": 24787,
+  "nombre": 24788,
   "par_famille_jeu": {
-   "Foliage/Trees/Boxthorn": 19286,
-   "Foliage/GroundCover/BroomCreeper": 5501
+   "Foliage/Trees/Boxthorn": 19293,
+   "Foliage/GroundCover/BroomCreeper": 5495
   },
-  "densite_par_ha_de_vegetation_basse": 4150
+  "densite_par_ha_de_vegetation_basse": 4149
  },
  "par_type_de_formation": {
   "Forêt fermée de pin d'Alep pur": {
    "surface_ha": 27.5,
-   "arbres": 6918,
+   "arbres": 6920,
    "arbres_par_ha": 251,
    "couvert_sup_2m_pct": 81.1,
    "part_couvert_dans_houppiers_pct": 87.3,
    "hauteur_mediane_m": 8.4,
    "essences_tirees_pct": {
-    "pin d'Alep": 84,
+    "pin d'Alep": 85,
     "chêne vert": 14,
     "chêne pubescent": 2
    }
   },
   "Forêt fermée de chênes sempervirents purs": {
    "surface_ha": 0.6,
-   "arbres": 277,
-   "arbres_par_ha": 440,
+   "arbres": 279,
+   "arbres_par_ha": 442,
    "couvert_sup_2m_pct": 89.0,
-   "part_couvert_dans_houppiers_pct": 85.9,
+   "part_couvert_dans_houppiers_pct": 86.1,
    "hauteur_mediane_m": 5.0,
    "essences_tirees_pct": {
-    "chêne vert": 89,
-    "pin d'Alep": 8,
-    "chêne pubescent": 3
+    "chêne vert": 86,
+    "pin d'Alep": 10,
+    "chêne pubescent": 4
    }
   },
   "Forêt fermée à mélange de feuillus prépondérants et conifères": {
    "surface_ha": 40.6,
-   "arbres": 12766,
+   "arbres": 12767,
    "arbres_par_ha": 314,
    "couvert_sup_2m_pct": 83.7,
    "part_couvert_dans_houppiers_pct": 87.8,
    "hauteur_mediane_m": 6.1,
    "essences_tirees_pct": {
-    "chêne vert": 54,
-    "pin d'Alep": 33,
+    "chêne vert": 53,
+    "pin d'Alep": 34,
     "chêne pubescent": 13
    }
   },
   "Forêt fermée à mélange de conifères prépondérants et feuillus": {
-   "surface_ha": 53.8,
-   "arbres": 17130,
+   "surface_ha": 53.9,
+   "arbres": 17131,
    "arbres_par_ha": 318,
    "couvert_sup_2m_pct": 86.4,
    "part_couvert_dans_houppiers_pct": 87.5,
@@ -161,7 +161,7 @@
   },
   "Forêt fermée à mélange de feuillus": {
    "surface_ha": 10.2,
-   "arbres": 3226,
+   "arbres": 3227,
    "arbres_par_ha": 315,
    "couvert_sup_2m_pct": 88.8,
    "part_couvert_dans_houppiers_pct": 88.4,
@@ -173,40 +173,40 @@
   },
   "Forêt ouverte de conifères purs": {
    "surface_ha": 6.4,
-   "arbres": 827,
-   "arbres_par_ha": 129,
+   "arbres": 826,
+   "arbres_par_ha": 128,
    "couvert_sup_2m_pct": 44.5,
    "part_couvert_dans_houppiers_pct": 75.2,
    "hauteur_mediane_m": 7.7,
    "essences_tirees_pct": {
-    "pin d'Alep": 87,
-    "chêne vert": 9,
+    "pin d'Alep": 86,
+    "chêne vert": 10,
     "autre pin (pignon ou maritime)": 4
    }
   },
   "Forêt ouverte à mélange de feuillus et conifères": {
    "surface_ha": 2.0,
-   "arbres": 347,
-   "arbres_par_ha": 178,
+   "arbres": 346,
+   "arbres_par_ha": 177,
    "couvert_sup_2m_pct": 48.3,
    "part_couvert_dans_houppiers_pct": 78.2,
    "hauteur_mediane_m": 6.6,
    "essences_tirees_pct": {
-    "chêne vert": 46,
-    "pin d'Alep": 39,
-    "chêne pubescent": 15
+    "chêne vert": 53,
+    "pin d'Alep": 36,
+    "chêne pubescent": 12
    }
   },
   "Lande": {
    "surface_ha": 0.8,
-   "arbres": 136,
-   "arbres_par_ha": 166,
+   "arbres": 135,
+   "arbres_par_ha": 165,
    "couvert_sup_2m_pct": 37.6,
-   "part_couvert_dans_houppiers_pct": 77.2,
+   "part_couvert_dans_houppiers_pct": 77.1,
    "hauteur_mediane_m": 4.3,
    "essences_tirees_pct": {
-    "chêne vert": 66,
-    "pin d'Alep": 34
+    "chêne vert": 67,
+    "pin d'Alep": 33
    }
   },
   "hors forêt : haie (BD TOPO, 4 m)": {
@@ -217,10 +217,10 @@
    "part_couvert_dans_houppiers_pct": 85.3,
    "hauteur_mediane_m": 7.1,
    "essences_tirees_pct": {
-    "cyprès": 33,
-    "pin d'Alep": 28,
-    "chêne vert": 27,
-    "chêne pubescent": 12
+    "cyprès": 34,
+    "chêne vert": 29,
+    "pin d'Alep": 26,
+    "chêne pubescent": 11
    }
   },
   "hors forêt : abords bâtis (< 40 m)": {
@@ -228,25 +228,25 @@
    "arbres": 100,
    "arbres_par_ha": 77,
    "couvert_sup_2m_pct": 22.2,
-   "part_couvert_dans_houppiers_pct": 73.6,
+   "part_couvert_dans_houppiers_pct": 73.5,
    "hauteur_mediane_m": 4.3,
    "essences_tirees_pct": {
     "olivier": 32,
-    "pin d'Alep": 28,
-    "chêne vert": 21,
-    "cyprès": 19
+    "pin d'Alep": 26,
+    "chêne vert": 22,
+    "cyprès": 20
    }
   },
   "hors forêt : autre": {
    "surface_ha": 14.6,
-   "arbres": 1385,
+   "arbres": 1383,
    "arbres_par_ha": 95,
    "couvert_sup_2m_pct": 29.4,
    "part_couvert_dans_houppiers_pct": 72.3,
    "hauteur_mediane_m": 6.9,
    "essences_tirees_pct": {
-    "pin d'Alep": 48,
-    "chêne vert": 46,
+    "pin d'Alep": 49,
+    "chêne vert": 45,
     "chêne pubescent": 6
    }
   }
@@ -512,18 +512,18 @@
   },
   {
    "titre": "Lande / garrigue",
-   "x_l93": 921764.8,
-   "y_l93": 6254578.2
+   "x_l93": 921763.2,
+   "y_l93": 6254580.2
   },
   {
    "titre": "Bord de route en virage (épingle, PK 831)",
-   "x_l93": 920543.2,
-   "y_l93": 6255793.9
+   "x_l93": 920542.5,
+   "y_l93": 6255792.9
   },
   {
    "titre": "Zone la plus ouverte (PK 3240)",
-   "x_l93": 921796.8,
-   "y_l93": 6254642.0
+   "x_l93": 921796.4,
+   "y_l93": 6254643.1
   },
   {
    "titre": "Abords d'un pont (PK 3152-3172, 20 m)",
@@ -533,7 +533,7 @@
  ],
  "apercu_3d": {
   "fichier": "modele/apercu/arbres.glb",
-  "arbres": 11283,
+  "arbres": 11278,
   "rayon_m": 40.0,
   "taille_mo": 6.23
  }

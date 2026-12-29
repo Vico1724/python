@@ -102,8 +102,8 @@ def forme(nom):
     g = g[shapely.contains_xy(poly.buffer(-0.018), g[:, 0], g[:, 1])]; P = np.vstack([C, g]); t = Delaunay(P).simplices; m = P[t].mean(1); t = t[shapely.contains_xy(poly, m[:, 0], m[:, 1])]; bord = shapely.distance(shapely.boundary(poly), shapely.points(P)); z = 0.001 + np.clip(bord / 0.06, 0, 1) * rng.uniform(0.004, 0.011, len(P))
     V.append(np.column_stack([P, z])); T.append(t); U.append(uv(P)); d += len(P)
     # amas détachés, de plus en plus rares vers le milieu de la route
-    for _ in range({"feuilles": 5, "aiguilles": 8, "gravier": 4, "terre": 5}[genre]):
-        a = rng.uniform(-0.62, 0.62); c = np.array([a, -np.interp(a, x, w) - 0.03 - 0.30 * rng.random() ** 1.8]); r = rng.uniform(0.012, 0.05) * (1 + 0.45 * rng.uniform(-1, 1, 9)); th = np.linspace(0, 2 * math.pi, 10)[:-1]; e = rng.uniform(1.0, 2.2); ro = rng.uniform(0, math.pi)
+    for _ in range({"feuilles": 15, "aiguilles": 18, "gravier": 8, "terre": 11}[genre]):                     # petits et serrés contre la bande : de 5 à 20 cm, on les prenait pour des feuilles géantes (vue du PK 136)
+        a = rng.uniform(-0.64, 0.64); c = np.array([a, -np.interp(a, x, w) - 0.008 - 0.24 * rng.random() ** 2.4]); r = rng.uniform(0.006, 0.021) * (1 + 0.45 * rng.uniform(-1, 1, 9)); th = np.linspace(0, 2 * math.pi, 10)[:-1]; e = rng.uniform(1.0, 1.8); ro = rng.uniform(0, math.pi)
         q = np.column_stack([r * e * np.cos(th), r * np.sin(th)]) @ np.array([[math.cos(ro), math.sin(ro)], [-math.sin(ro), math.cos(ro)]]) + c; P = np.vstack([q, c]); V.append(np.column_stack([P, np.r_[np.full(9, 0.001), 0.006]])); T.append(d + np.array([[k, (k + 1) % 9, 9] for k in range(9)])); U.append(uv(P)); d += 10
     if genre == "gravier":                             # cailloux
         for _ in range(26):
