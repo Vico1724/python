@@ -40,7 +40,7 @@ scripts/constructions.py.""", "le bilan compte les blocs de choc des constructio
 points de contrôle de speciale.json (controles.pk_apercus), convertis dans l'échelle de la chaîne. Sans ces points, rien ne change.""",
         "figures/phase5/ contient vue_pk_0000.png, vue_pk_0130.png, etc."),
     "scripts/16_paquet_unreal.py": ("16-paquet_unreal", """Rassemble les nouveautés : vraies plantes (10b), parois du projet (paquet_roche.py), objets du projet (objets_du_projet.py), constructions,
-litière au bord de l'enrobé, fissures, carte de couleur du sol corrigée par les photos, herbe posée là où les photos la montrent (talus rocheux compris), petites plantes des parois, sous-bois sombre sur les versants (scripts/sous_vegetation.py, repris de La Sainte Baume), colonnes de tangage et de
+litière au bord de l'enrobé, fissures, carte de couleur du sol corrigée par les photos, herbe posée là où les photos la montrent (talus rocheux compris, petites touffes au ras de l'enrobé), petites plantes des parois, sous-bois sombre sur les versants (scripts/sous_vegetation.py, repris de La Sainte Baume), colonnes de tangage et de
 roulis, sols sans marquage. Les réglages du sol vus en jeu au Grand Caunet ne sont pas touchés.""",
         "16 : code 0, « erreurs : [] » ; environ 615 maillages, 416 textures, 560 000 instances ; puis l'essai de montage dit ESSAI RÉUSSI."),
     "scripts/26_cameras_replay.py": ("26-cameras_replay", """Écrit pour le Grand Caunet, il lisait un rapport de construction absent ici : il part maintenant des places des caméras de l'hôte
