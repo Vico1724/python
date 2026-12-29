@@ -2,11 +2,11 @@
   "repere": {
     "origine": {
       "description": "axe de la chaussée au PK 0 (départ de l'ES)",
-      "lambert93_x_m": 919927.563,
-      "lambert93_y_m": 6256222.807,
-      "lon": 5.71263245,
-      "lat": 43.37113663,
-      "altitude_m": 301.772,
+      "lambert93_x_m": 919927.64,
+      "lambert93_y_m": 6256222.812,
+      "lon": 5.7126334,
+      "lat": 43.37113666,
+      "altitude_m": 301.773,
       "systeme_altimetrique": "NGF-IGN69 (altitudes du MNT LiDAR HD)"
     },
     "unites": "mètres",
@@ -18,9 +18,9 @@
     },
     "passage_lambert93_vers_gltf": "X = x_L93 - x0 ; Y = z - z0 ; Z = -(y_L93 - y0)",
     "passage_gltf_vers_lambert93": "x_L93 = X + x0 ; y_L93 = y0 - Z ; z = Y + z0",
-    "x0": 919927.563,
-    "y0": 6256222.807,
-    "z0": 301.772,
+    "x0": 919927.64,
+    "y0": 6256222.812,
+    "z0": 301.773,
     "nord": "nord Lambert-93 (convergence des méridiens d'environ -0,9° ici, non corrigée)"
   },
   "complet": {
@@ -40,22 +40,22 @@
     ],
     "texture_px_par_dalle": 2048,
     "terrain": {
-      "sommets": 420452,
-      "triangles": 826118,
+      "sommets": 421221,
+      "triangles": 827642,
       "dalles": 21,
-      "sommets_de_bord": 12805,
+      "sommets_de_bord": 12816,
       "recalage_bords_mnt_m": {
-        "median_abs": 0.048,
-        "p95_abs": 0.257,
-        "max_abs": 5.16
+        "median_abs": 0.047,
+        "p95_abs": 0.254,
+        "max_abs": 5.22
       }
     },
     "relecture": {
       "route": {
         "taille_mo": 0.91,
         "maillages": 1,
-        "sommets": 18837,
-        "triangles": 25112,
+        "sommets": 18840,
+        "triangles": 25116,
         "nan": false,
         "bornes_min": [
           -11.100000381469727,
@@ -63,17 +63,17 @@
           -114.80000305175781
         ],
         "bornes_max": [
-          1908.0,
+          1907.800048828125,
           290.5,
-          3187.199951171875
+          3187.10009765625
         ],
         "triangles_normale_vers_le_haut_pct": 100.0
       },
       "terrain": {
-        "taille_mo": 40.52,
+        "taille_mo": 40.57,
         "maillages": 21,
-        "sommets": 422821,
-        "triangles": 826118,
+        "sommets": 423589,
+        "triangles": 827642,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -87,7 +87,7 @@
         ]
       },
       "ecart_bords_route_terrain_hors_ponts": {
-        "bords_testes": 12348,
+        "bords_testes": 12346,
         "sommets_partages_pct": 100.0,
         "ecart_vertical_max_m": 0.0,
         "ecart_vertical_p99_m": 0.0
@@ -111,22 +111,22 @@
     ],
     "texture_px_par_dalle": 512,
     "terrain": {
-      "sommets": 207671,
-      "triangles": 401527,
+      "sommets": 208321,
+      "triangles": 402812,
       "dalles": 20,
-      "sommets_de_bord": 12805,
+      "sommets_de_bord": 12816,
       "recalage_bords_mnt_m": {
-        "median_abs": 0.048,
-        "p95_abs": 0.257,
-        "max_abs": 5.16
+        "median_abs": 0.047,
+        "p95_abs": 0.254,
+        "max_abs": 5.22
       }
     },
     "relecture": {
       "route": {
         "taille_mo": 0.91,
         "maillages": 1,
-        "sommets": 18837,
-        "triangles": 25112,
+        "sommets": 18840,
+        "triangles": 25116,
         "nan": false,
         "bornes_min": [
           -11.100000381469727,
@@ -134,17 +134,17 @@
           -114.80000305175781
         ],
         "bornes_max": [
-          1908.0,
+          1907.800048828125,
           290.5,
-          3187.199951171875
+          3187.10009765625
         ],
         "triangles_normale_vers_le_haut_pct": 100.0
       },
       "terrain": {
-        "taille_mo": 13.16,
+        "taille_mo": 13.2,
         "maillages": 20,
-        "sommets": 209056,
-        "triangles": 401527,
+        "sommets": 209711,
+        "triangles": 402812,
         "nan": false,
         "bornes_min": [
           -135.60000610351562,
@@ -158,7 +158,7 @@
         ]
       },
       "ecart_bords_route_terrain_hors_ponts": {
-        "bords_testes": 12348,
+        "bords_testes": 12346,
         "sommets_partages_pct": 100.0,
         "ecart_vertical_max_m": 0.0,
         "ecart_vertical_p99_m": 0.0
@@ -168,9 +168,9 @@
   "rendus_webgl": true,
   "vues_rapprochees_pk": {
     "pont": [
-      103,
+      102,
       151
     ],
-    "virage": 5229
+    "virage": 824
   }
 }

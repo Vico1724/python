@@ -81,16 +81,17 @@ def poteaux(objets, P):
     """Ligne aérienne (poteaux relevés, câbles), poteaux isolés et jambes de force."""
     L = [o for o in objets if o["type"].startswith("poteau")]
 
-    def releve(pk, cote):
-        o = min((x for x in L if x["cote"] == cote), key=lambda x: abs(float(x["pk_m"]) - pk))
-        if abs(float(o["pk_m"]) - pk) > 0.6:
-            raise SystemExit(f"poteau du PK {pk} {cote} absent de releve_objets.csv")
-        return o
-    ligne = [{"pk_m": p["pk_m"], "cote": COTE[p["cote"]], "decalage_m": max(0.2, float(releve(p["pk_m"], p["cote"])["bord_m"])), "type": f"projet_{p['modele']}", "statut": "relevé (photos 360°, laser)"} for p in P["ligne_aerienne"]]
-    seuls = [{"type": f"projet_{p['modele']}", "pk_m": p["pk_m"], "cote": COTE[p["cote"]], "decalage_m": max(0.2, float(releve(p["pk_m"], p["cote"])["bord_m"])), "lacet_en_plus_deg": 0, "nature": "permanent", "source": "poteau isolé"} for p in P["poteaux_isoles"]]
+    par_id = {o["id"]: o for o in L}
+
+    def releve(p, cle="objet"):                                    # par son identifiant : un PK change dès que l'axe est corrigé
+        if p[cle] not in par_id:
+            raise SystemExit(f"poteau {p[cle]} absent de releve_objets.csv")
+        return par_id[p[cle]]
+    ligne = [{"pk_m": float(releve(p)["pk_m"]), "cote": COTE[p["cote"]], "decalage_m": max(0.2, float(releve(p)["bord_m"])), "type": f"projet_{p['modele']}", "statut": "relevé (photos 360°, laser)"} for p in P["ligne_aerienne"]]
+    seuls = [{"type": f"projet_{p['modele']}", "pk_m": float(releve(p)["pk_m"]), "cote": COTE[p["cote"]], "decalage_m": max(0.2, float(releve(p)["bord_m"])), "lacet_en_plus_deg": 0, "nature": "permanent", "source": "poteau isolé"} for p in P["poteaux_isoles"]]
     rt = mobilier.Route()
     for j in P["jambes_de_force"]:                                 # du haut du poteau vers le pied : axe X du modèle dans cette direction
-        a, b = releve(j["poteau_pk_m"], j["cote"]), releve(j["pied_pk_m"], j["cote"]); A, B = (np.array([float(o["x_l93"]), float(o["y_l93"])]) for o in (a, b)); c = COTE[j["cote"]]
+        a, b = releve(j, "poteau"), releve(j, "pied"); A, B = (np.array([float(o["x_l93"]), float(o["y_l93"])]) for o in (a, b)); c = COTE[j["cote"]]
         _, _, _, d = rt.point(float(a["pk_m"]), c, 0.0); v = B - A; lacet = np.degrees(np.arctan2(-v[1], v[0]) - np.arctan2(-d[1], d[0]))
         portee = 2.25 if "Longue" in j["modele"] else 1.25; m = A + v / np.linalg.norm(v) * portee / 2; x, y, _, d = rt.point(float(a["pk_m"]), c, 0.0); n = np.array([-d[1], d[0]]) * (1 if c == "gauche" else -1); w = m - (x, y)
         seuls.append({"type": f"projet_{j['modele']}", "pk_m": round(float(a["pk_m"]) + float(w @ d), 2), "cote": c, "decalage_m": round(float(w @ n), 2), "lacet_en_plus_deg": round(float((lacet - 90 + 180) % 360 - 180), 1), "nature": "permanent", "source": "jambe de force relevée"})

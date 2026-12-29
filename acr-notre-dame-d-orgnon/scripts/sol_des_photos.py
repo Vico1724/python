@@ -44,6 +44,7 @@ def lire():
 
 
 def _marche(x, a, b):
+    """0 sous a, 1 au-dessus de b, courbe douce entre les deux (a et b : nombres ou tableaux)."""
     t = np.clip((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t)
 
 
@@ -56,7 +57,8 @@ def cartes():
         return None
     for c in "gd":
         ok = np.isfinite(L[0][c]["vert"]).astype(np.float32); n = gaussian_filter(ok, (1.0, 0.7)); V, H, B = (gaussian_filter(np.nan_to_num(L[0][c][k]), (1.0, 0.7)) / np.maximum(n, 1e-3) for k in CLASSES[:3])
-        sol = np.maximum(1.0 - V, 0.05); lit = B * (1.0 - _marne(c, L[1], ok.shape)); out[c] = tuple(v.astype(np.float32) for v in (_marche(n, 0.2, 0.7) * _marche(1.0 - V, 0.15, 0.5), _marche(H / sol, 0.10, 0.45), lit / np.maximum(lit + np.maximum(1.0 - V - H - lit, 0.0), 0.02)))
+        # sur un sol clair (marne, cailloux), des touffes sèches éparses laissent voir la pierre : il en faut deux fois plus pour faire une herbe continue
+        ma = _marne(c, L[1], ok.shape); sol = np.maximum(1.0 - V, 0.05); lit = B * (1.0 - ma); out[c] = tuple(v.astype(np.float32) for v in (_marche(n, 0.2, 0.7) * _marche(1.0 - V, 0.15, 0.5), _marche(H / sol, 0.10 + 0.10 * ma, 0.45 + 0.45 * ma), lit / np.maximum(lit + np.maximum(1.0 - V - H - lit, 0.0), 0.02)))
     return out, L[1]
 
 
@@ -99,7 +101,7 @@ def herbe_sur_roche():
     from scipy.ndimage import gaussian_filter
     d = np.load(FICHIER); out = []
     for c in "gd":
-        A = d[f"roche_{c}_sec"]; ok = A < 255; n = gaussian_filter(ok.astype(np.float32), 0.7); s = gaussian_filter(np.where(ok, A / 100.0, 0.0), 0.7) / np.maximum(n, 1e-3); V = np.where(ok, d[f"roche_{c}_vert"] / 100.0, 0.0); h = _marche(s, 0.16, 0.50) * (1.0 - _marche(V, 0.5, 0.8)); i, k = np.nonzero(ok & (h > 0.03)); out.append((c, i, k, h[i, k]))
+        A = d[f"roche_{c}_sec"]; ok = A < 255; n = gaussian_filter(ok.astype(np.float32), 0.7); s = gaussian_filter(np.where(ok, A / 100.0, 0.0), 0.7) / np.maximum(n, 1e-3); V = np.where(ok, d[f"roche_{c}_vert"] / 100.0, 0.0); ma = _marne(c, float(d["pk0"]), A.shape); h = _marche(s, 0.16 + 0.08 * ma, 0.50 + 0.35 * ma) * (1.0 - _marche(V, 0.5, 0.8)); i, k = np.nonzero(ok & (h > 0.03)); out.append((c, i, k, h[i, k]))
     return out
 
 
