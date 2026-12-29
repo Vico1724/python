@@ -33,7 +33,8 @@ def brancher(F, arbres):
                 haut = min(haut, v(r, "rehausse_m") + 0.6 * F[m][1] * v(r, "echelle"))
             h = np.arange(max(1.6, 0.33 * haut), haut, 0.4)
             if len(h):
-                X.append(np.array([v(r, "x_l93"), v(r, "y_l93"), v(r, "z_sol_m")]) + np.column_stack([pb.trace_du_tronc(r, h), h])); D.append(np.full(len(h), v(r, "tronc_diam_m") or 0.2))
+                for q in pb.axes_des_troncs(r, h):
+                    X.append(np.array([v(r, "x_l93"), v(r, "y_l93"), v(r, "z_sol_m")]) + np.column_stack([q, h])); D.append(np.full(len(h), v(r, "tronc_diam_m") or 0.2))
     bilan = {"feuillages_de_pin_en_l_air": 0, "couches_en_branche": 0, "contre_le_fut": 0, "sans_fut_a_portee": 0}
     if not X:
         return bilan

@@ -6,7 +6,9 @@ Au tour 1 de comparaison, l'écart le plus fréquent (57 vues) était le même :
 La carte des sols avait la bonne teinte, mais aucun relief. Ici, des plaques irrégulières d'environ 1,5 m, bombées de 2 à 4 cm, dont le bord s'enfonce sous le sol
 (pas de contour net), avec des feuilles détachées autour ; dans les pinèdes, des aiguilles et des brindilles. Même image que le liseré (litiere.py), donc même
 couleur mesurée sur les photos : le tapis continue le liseré. Elles sont posées là où les photos 360° lisent de la litière (sol_des_photos.npz), à 25 cm près,
-couchées sur la pente. Aucune collision."""
+couchées sur la pente. Aucune collision.
+Revu le 29/12 au soir (PK 5599) : isolées, les plaques faisaient des îlots sombres sur un sol clair. Elles se touchent maintenant là où la litière est continue, elles sont
+moins épaisses, et deux fois plus de feuilles détachées fondent leur bord dans le sol."""
 from __future__ import annotations
 
 import csv
@@ -21,9 +23,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import litiere  # noqa: E402
 
 MODELES = {f"Tapis{n}{v}": (g, 40 * k + j) for k, (g, n, vs) in enumerate((("feuilles", "Feuilles", "ABCDEF"), ("aiguilles", "Aiguilles", "ABCD"))) for j, v in enumerate(vs)}
-RAYON, PAS_M = 0.72, 1.25                               # m : demi-largeur d'une plaque (l'image fait 1,50 m) ; écart moyen entre deux plaques
+RAYON, PAS_M = 0.72, 1.05                               # m : demi-largeur d'une plaque (l'image fait 1,50 m) ; écart moyen entre deux plaques
 PRES_M, LOIN_M = 0.80, 7.5                              # m du bord de l'enrobé : le liseré s'arrête à 0,1 m, sa bande de terre à 0,8 m
-ECHELLES, PENTE_MAX = (0.85, 1.45), 50.0
+ECHELLES, PENTE_MAX = (0.90, 1.55), 50.0
 DISPARITION_CM = [4500, 7000]
 
 
@@ -36,12 +38,12 @@ def forme(nom):
     th = np.linspace(0, 2 * math.pi, 49)[:-1]; b = sum(rng.uniform(0.4, 1.0) / k ** 0.8 * np.cos(k * th + rng.uniform(0, 6.3)) for k in (2, 3, 4, 5, 7, 9, 13)); b = (b - b.min()) / np.ptp(b); r = RAYON * (0.62 + 0.38 * b); C = np.column_stack([r * np.cos(th), 0.86 * r * np.sin(th)])
     ondes = [(rng.uniform(0.3, 1.0), rng.uniform(0, 6.3), *(rng.normal(size=2) * f)) for f in (4.0, 4.0, 7.0, 7.0, 11.0, 11.0, 18.0, 18.0, 28.0, 28.0)]; bosse = lambda P: sum(a / (1 + 0.06 * math.hypot(u, v)) * np.cos(u * P[:, 0] + v * P[:, 1] + f) for a, f, u, v in ondes) / 2.6                                  # noqa: E731
     poly = shapely.Polygon(C).buffer(0); g = np.stack(np.meshgrid(np.arange(-RAYON, RAYON, 0.085), np.arange(-RAYON, RAYON, 0.085)), -1).reshape(-1, 2); g += rng.uniform(-0.024, 0.024, g.shape); g = g[shapely.contains_xy(poly.buffer(-0.03), g[:, 0], g[:, 1])]; P = np.vstack([C, g]); t = Delaunay(P).simplices; m = P[t].mean(1); t = t[shapely.contains_xy(poly, m[:, 0], m[:, 1])]
-    haut = lambda Q: -0.045 + 0.072 * (lambda q: q * q * (3 - 2 * q))(np.clip(np.where(shapely.contains_xy(poly, Q[:, 0], Q[:, 1]), shapely.distance(shapely.boundary(poly), shapely.points(Q)), 0.0) / 0.24, 0, 1)) + 0.011 * bosse(Q)                                  # noqa: E731
+    haut = lambda Q: -0.040 + 0.056 * (lambda q: q * q * (3 - 2 * q))(np.clip(np.where(shapely.contains_xy(poly, Q[:, 0], Q[:, 1]), shapely.distance(shapely.boundary(poly), shapely.points(Q)), 0.0) / 0.30, 0, 1)) + 0.011 * bosse(Q)                                  # noqa: E731
     uv = lambda Q: np.column_stack([(i + np.clip(0.5 + Q[:, 0] / litiere.COTE_M, 0.01, 0.99)) / 2, (j + np.clip(0.5 + Q[:, 1] / litiere.COTE_M, 0.01, 0.99)) / 2])                                  # noqa: E731
     V.append(np.column_stack([P, haut(P)])); T.append(t); U.append(uv(P)); d += len(P)
     fi, fj = litiere.QUART["feuilles"]
-    for _ in range(105 if genre == "feuilles" else 26):                          # feuilles détachées, six coins, couleur prise au hasard dans l'image
-        a, q = rng.uniform(0, 2 * math.pi), RAYON * 1.35 * rng.random() ** 0.62; c = np.array([[q * math.cos(a), 0.9 * q * math.sin(a)]]); L, l = rng.uniform(0.018, 0.034), rng.uniform(0.010, 0.018); ro = rng.uniform(0, 2 * math.pi); R = np.array([[math.cos(ro), math.sin(ro)], [-math.sin(ro), math.cos(ro)]])
+    for _ in range(190 if genre == "feuilles" else 40):                          # feuilles détachées, six coins, couleur prise au hasard dans l'image
+        a, q = rng.uniform(0, 2 * math.pi), RAYON * 1.55 * rng.random() ** 0.60; c = np.array([[q * math.cos(a), 0.9 * q * math.sin(a)]]); L, l = rng.uniform(0.018, 0.034), rng.uniform(0.010, 0.018); ro = rng.uniform(0, 2 * math.pi); R = np.array([[math.cos(ro), math.sin(ro)], [-math.sin(ro), math.cos(ro)]])
         f = np.array([[-L, 0], [-0.35 * L, -l], [0.45 * L, -0.8 * l], [L, 0], [0.45 * L, 0.8 * l], [-0.35 * L, l]]); pente = rng.uniform(-0.42, 0.42, 2); z = max(float(haut(c)[0]), 0.0) + rng.uniform(0.004, 0.014) + f @ pente; z -= min(z.min() - 0.001, 0.0) if z.min() < 0.001 else 0.0; o = rng.uniform(0.06, 0.94, 2)
         V.append(np.column_stack([f @ R + c, z])); T.append(d + np.array([[0, 1, 5], [1, 2, 5], [2, 4, 5], [2, 3, 4]])); U.append(np.column_stack([(fi + o[0] + 0.22 * f[:, 0]) / 2, (fj + o[1] + 0.22 * f[:, 1]) / 2])); d += 6
     for _ in range(4 if genre == "feuilles" else 15):                            # brindilles : un petit toit de deux pans
@@ -75,7 +77,7 @@ def places(graine=2916):
     conf, herbe, lit = sol_des_photos.au_point(q, t < 0, b); ve = np.clip(sol_des_photos.verdure_au_point(q, t < 0, b), 0, 1); lus = bords_lus.Bords(); i = lus.rang(q); pins, litiere_lue = np.zeros(len(q)), np.zeros(len(q))
     for c, m in (("g", t < 0), ("d", t >= 0)):
         so, co, pi = (np.asarray(lus.t[c][k])[i[m]] for k in ("sol", "couvert", "pins")); litiere_lue[m] = np.where(np.isin(so, ["feuilles_mortes", "aiguilles"]), 0.85, 0.50 * co.astype(float)); pins[m] = np.where(so == "aiguilles", np.maximum(pi.astype(float), 0.8), pi.astype(float))
-    part = conf * lit + (1 - conf) * litiere_lue; p = np.clip((part - 0.20) / 0.45, 0, 1) * (1 - 0.6 * np.clip(herbe * conf, 0, 1)) * (1 - 0.35 * ve) * np.clip((LOIN_M + 0.6 - b) / 2.5, 0, 1); g = rng.random(len(q)) < p; xy, q, pins = xy[g], q[g], pins[g]
+    part = conf * lit + (1 - conf) * litiere_lue; p = np.clip((part - 0.12) / 0.33, 0, 1) * (1 - 0.6 * np.clip(herbe * conf, 0, 1)) * (1 - 0.35 * ve) * np.clip((LOIN_M + 0.6 - b) / 2.5, 0, 1); g = rng.random(len(q)) < p; xy, q, pins = xy[g], q[g], pins[g]
     interdit = shapely.union_all([z for z, _ in regles_arbres.emprises_degagees(litiere.ROOT)] + [z.buffer(0.7) for z in constructions.contours_cunettes()]); shapely.prepare(interdit); g = ~shapely.contains_xy(interdit, xy[:, 0], xy[:, 1]) & (_roche().query(xy)[0] > 0.60) & ~prairies.dans(xy, ("rase", "haute")) & ~(prairies.dans(xy, ("seche",)) & (rng.random(len(xy)) < 0.7)); xy, q, pins = xy[g], q[g], pins[g]
     return xy, np.where(rng.random(len(q)) < pins, "aiguilles", "feuilles"), q
 

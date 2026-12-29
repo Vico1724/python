@@ -309,6 +309,20 @@ def trace_du_tronc(r, h):
     a = np.array([math.cos(l), -math.sin(l)]); x = math.tan(-p) * h + (_cambrure((h - base) / s, d["long"], d["arc"]) * s if d.get("arc") else 0.0); return np.outer(x, a) + np.outer(math.tan(o) / math.cos(p) * h, (a[1], -a[0]))
 
 
+_TIGES = {}               # nom d'un bouquet -> axes de ses troncs (n, 3), dans le repère du modèle (hauteur en Y)
+
+
+def axes_des_troncs(r, h):
+    """Déports (Est, Nord, en m) de chaque tronc de la ligne r d'arbres.csv, aux hauteurs h : un seul pour un fût, un par tronc pour un bouquet (ils s'écartent du pied)."""
+    m = r["tronc"]; T = trace_du_tronc(r, h)
+    if MODELES_DE_TRONC[m]["genre"] != "Bouquet":
+        return [T]
+    if m not in _TIGES:
+        forme_de_tronc(m)
+    s, l = float(r["tronc_echelle"]), math.radians(float(r.get("tronc_lacet_deg") or 0)); y = (np.asarray(h, float) - float(r["tronc_base_m"])) / s
+    return [T + s * (np.outer(np.interp(y, F[:, 1], F[:, 0]), (math.cos(l), -math.sin(l))) + np.outer(np.interp(y, F[:, 1], F[:, 2]), (-math.sin(l), -math.cos(l)))) for F in _TIGES[m]]
+
+
 def forme_de_tronc(m):
     """Maillage d'un tronc du projet : positions (Y vers le haut), normales, UV (1 = 1 m), triangles ; base à Y = 0, axe au milieu."""
     d = MODELES_DE_TRONC[m]; rng = np.random.default_rng(d["graine"]); L = d["long"]; V, N, U, T, k0 = [], [], [], [], 0
@@ -341,10 +355,10 @@ def forme_de_tronc(m):
             a = a0 + 2 * math.pi * (i + rng.uniform(-0.2, 0.2)) / d["tiges"]; y = np.linspace(-0.25, L, 8); e = 0.10 + (0.12 + 0.05 * rng.uniform()) * np.maximum(y, 0) + 0.02 * np.maximum(y, 0) ** 2 * rng.uniform(-1, 1)
             c = np.cumsum(rng.normal(0, 0.025, (8, 2)), 0); c -= c[1]; tige(np.column_stack([e * math.cos(a) + c[:, 0], y, e * math.sin(a) + c[:, 1]]), rng.uniform(0.045, 0.085) * np.interp(y, [-0.25, 0.1, L], [1.5, 1.15, 0.6]), 7)
     elif d["genre"] == "Bouquet":                                # troncs qui s'écartent dès le pied, puis se redressent
-        a0 = rng.uniform(0, 2 * math.pi); n = 12 if L < 7 else 16; pin = "Pin" in m
+        a0 = rng.uniform(0, 2 * math.pi); n = 12 if L < 7 else 16; pin = "Pin" in m; _TIGES[m] = []
         for i in range(d["tiges"]):
             a = a0 + 2 * math.pi * (i + rng.uniform(-0.12, 0.12)) / d["tiges"]; y = np.linspace(-0.30, L, n); h = np.maximum(y, 0); o = d["ouverture"] * rng.uniform(0.7, 1.35); e = 0.95 * d["rayon"] + o * h * (1.15 - 0.25 * h / L); r = d["rayon"] * rng.uniform(0.82, 1.1)
-            c = np.cumsum(rng.normal(0, 0.022, (n, 2)), 0); c -= c[1]; F = np.column_stack([e * math.cos(a) + c[:, 0], y, e * math.sin(a) + c[:, 1]]); tige(F, r * np.interp(y, [-0.30, 0.15, 0.8, L], [1.5, 1.22, 1.0, 0.72]), 10); ramure(F, r, 2, 0.55, pin)
+            c = np.cumsum(rng.normal(0, 0.022, (n, 2)), 0); c -= c[1]; F = np.column_stack([e * math.cos(a) + c[:, 0], y, e * math.sin(a) + c[:, 1]]); _TIGES[m].append(F); tige(F, r * np.interp(y, [-0.30, 0.15, 0.8, L], [1.5, 1.22, 1.0, 0.72]), 10); ramure(F, r, 2, 0.55, pin)
     elif d["genre"] == "Mort":                                   # fût, fourche, branches mortes nues
         k = L / 11.0; y = np.linspace(-0.4, L, 14); c = np.column_stack([0.10 * np.sin(y / 3.1), 0.08 * np.sin(y / 2.3 + 1)]); F = np.column_stack([c[:, 0] - c[0, 0], y, c[:, 1] - c[0, 1]]); tige(F, np.interp(y, [-0.4, 0.3, L], [0.26, 0.20, 0.135]), 11); f0 = F[-1] - [0, 0.12, 0]
         bouts = [(np.array([0.10, 1.0, 0.05]), 7.0), (np.array([-0.50, 1.0, 0.18]), 6.0)] if m == "PinMort" else [(np.array([0.25, 1.0, 0.10]), 6.5), (np.array([-0.75, 1.0, 0.30]), 6.0), (np.array([0.45, 1.0, -0.75]), 4.5)]

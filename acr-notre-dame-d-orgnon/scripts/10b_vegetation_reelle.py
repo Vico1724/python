@@ -384,7 +384,9 @@ def main():
     arbres, bilan["silhouettes_sur_le_ciel_ajouts"] = ciel_photos.accorder_les_etages(scene, F, vides, arbres)
     arbres, bilan["feuillage_sans_support"] = feuillage_manquant.raccrocher(F, arbres, B, sol)
     import branches
+    import troncs_suspendus
     bilan["branches_de_pin"] = branches.brancher(F, arbres)                     # NDO : les petits pins posés loin de leur fût deviennent des branches
+    bilan["bas_de_tronc_suspendus"] = troncs_suspendus.corriger(F, arbres)      # NDO : pas de tronc du jeu coupé net en l'air
     # au-delà du couloir : le semis de l'étape 10, avec l'essence de la carte
     fa, fb = OUT / "arbres.csv", OUT / "arbustes.csv.gz"; r = list(csv.DictReader(open(fa, encoding="utf-8"))); champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if q.get("regle_essence") != MARQUE]
     xy = np.array([[float(q["x_l93"]), float(q["y_l93"])] for q in r]); loin = pb.au_bord(xy, B)[2] >= COULOIR_M; P = essences_du_paysage.parts(xy[:, 0], xy[:, 1]); hors = []
