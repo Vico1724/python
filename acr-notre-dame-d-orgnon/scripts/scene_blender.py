@@ -232,13 +232,19 @@ def matiere_simple(nom, coul):
     return N.fini(N.grain(rvba(coul), P, [(30.0, 0.75, 1.25), (2.5, 0.78, 1.18), (0.5, 0.88, 1.12)]))
 
 
+OMBRE_DEBOUT = (0.84, 0.77, 0.68)                                  # écorces : photo / aperçu, à l'ombre, mesuré sur les pins et les chênes du bord (pins 0,81 / 0,72 / 0,67 ; chênes 0,87 / 0,82 / 0,70)
+
+
 def matiere_image(nom, f, relief=None, repete=True):
     N = Noeuds(nom, 1.0); N.b.inputs["Specular IOR Level"].default_value = 0.0; uv = N.n("ShaderNodeUVMap", uv_map="UV").outputs[0]
     if relief is not None:                                          # carte de relief du paquet : convention DirectX (vert retourné)
         s = N.n("ShaderNodeSeparateColor", {0: N.n("ShaderNodeTexImage", {"Vector": uv}, image=image(relief, True)).outputs["Color"]})
         c = N.n("ShaderNodeCombineColor", {0: s.outputs[0], 1: N.n("ShaderNodeMath", {0: 1.0, 1: s.outputs[1]}, operation="SUBTRACT").outputs[0], 2: s.outputs[2]})
         N.t.links.new(N.n("ShaderNodeNormalMap", {"Color": c.outputs[0], "Strength": 1.0}, uv_map="UV").outputs[0], N.b.inputs["Normal"])
-    return N.fini(N.n("ShaderNodeTexImage", {"Vector": uv}, image=image(f), extension="REPEAT" if repete else "EXTEND").outputs["Color"])
+    c = N.n("ShaderNodeTexImage", {"Vector": uv}, image=image(f), extension="REPEAT" if repete else "EXTEND").outputs["Color"]
+    if "Ecorce" in nom:                                             # l'aperçu éclaire autant un tronc que la route : or une face verticale à l'ombre ne voit que la moitié du ciel
+        c = N.melange(1.0, c, (*OMBRE_DEBOUT, 1.0), "MULTIPLY")
+    return N.fini(c)
 
 
 def matiere_sol(nom, m1, m2, carte, clarte):

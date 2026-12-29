@@ -141,8 +141,9 @@ def teinter(out, types):
         return
     from scipy.spatial import cKDTree
     T = json.loads(f.read_text(encoding="utf-8")); arbre = cKDTree([[float(v) for v in k.split("_")] for k in T]); V = [t[3] for t in T.values()]
+    p = FICHIER.parent / "releve_permanent.json"; clairs = set(json.loads(p.read_text(encoding="utf-8")).get("rochers_clairs", [])) if p.exists() else set()          # NDO : relus à l'œil, clairs malgré l'ombre de la photo
     for o, d, k in zip(B, *arbre.query([[o["x"], o["y"]] for o in B])):
-        if d < 0.4 and V[k] == "gris":
+        if d < 0.4 and V[k] == "gris" and str(o.get("source", "")).split(" ")[0] not in clairs:
             o["type"] = "gris_" + o["type"][-1]; o["maillage_jeu"] = types[o["type"]]["maillage_jeu"]
 
 

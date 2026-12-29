@@ -29,11 +29,14 @@ def _axe_haut(tangage, lacet):
 # Couleur moyenne des écorces (linéaire R, V, B), lue le 29/12/2026 sur 281 troncs vus à moins de 6,5 m, sous la lumière commune des photos (lumiere_photos.py) : à l'ombre, un
 # tronc de chêne rend 0,53 / 0,51 / 0,31 fois l'enrobé, un pin 0,76 / 0,66 / 0,46 ; un tronc droit y voit 0,65 du ciel que voit la route. Les images libres étaient deux fois trop sombres.
 TEINTE_ECORCE = {"chene": (0.168, 0.157, 0.103), "pin": (0.243, 0.207, 0.143)}          # un peu moins jaunes que lu : la lumière passe par les feuilles
+# Contraste du dessin (puissance appliquée à la clarté) : écart type / moyenne lu à 1 cm près sur 144 chênes (0,25) et 36 pins (0,53) du bord ; les images libres donnaient 0,73 (un chêne
+# aux taches blanches de bouleau, vu sur les images du 29/12) et 0,29.
+CONTRASTE_ECORCE = {"chene": 0.50, "pin": 1.5}
 
 
 def image_ecorce(genre):
-    """Écorce libre (Poly Haven), ramenée à la couleur mesurée ; son dessin et son contraste ne changent pas."""
-    x = np.asarray(Image.open(TEXTURES / f"ecorce_{genre}_couleur.jpg").convert("RGB"), np.float32) / 255; x = np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4); x = x * (np.array(TEINTE_ECORCE[genre]) / x.mean((0, 1)))
+    """Écorce libre (Poly Haven), ramenée à la couleur et au contraste mesurés ; son dessin ne change pas."""
+    x = np.asarray(Image.open(TEXTURES / f"ecorce_{genre}_couleur.jpg").convert("RGB"), np.float32) / 255; x = np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4); l = np.maximum(x @ np.array([0.2126, 0.7152, 0.0722], np.float32), 1e-3)[..., None]; x = x * (l / l.mean()) ** (CONTRASTE_ECORCE[genre] - 1.0); x = x * (np.array(TEINTE_ECORCE[genre]) / x.mean((0, 1)))
     x = np.clip(x, 0, 1); return Image.fromarray((np.where(x <= 0.0031308, 12.92 * x, 1.055 * x ** (1 / 2.4) - 0.055) * 255 + 0.5).astype(np.uint8))
 
 

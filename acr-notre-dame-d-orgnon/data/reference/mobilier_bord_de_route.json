@@ -5966,19 +5966,19 @@
    }
   },
   {
-   "type": "rocher_g",
-   "pk_m": 3196.0,
+   "type": "rocher_e",
+   "pk_m": 3195.3,
    "cote": "gauche",
-   "decalage_m": 4.78,
-   "echelle": 1.13,
-   "enfoncement_m": 0.13,
+   "decalage_m": 6.12,
+   "echelle": 2.22,
+   "enfoncement_m": 0.4,
    "nature": "permanent",
    "source": "roc0802 : bloc calcaire clair pointu dressé, environ 1 m",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.77,
-    "hauteur_m": 1.27,
+    "diametre_m": 1.51,
+    "hauteur_m": 1.45,
     "enfoui_m": 0.3
    }
   },
@@ -6814,19 +6814,19 @@
    "collision": null
   },
   {
-   "type": "rocher_e",
-   "pk_m": 5504.7,
+   "type": "rocher_h",
+   "pk_m": 5505.0,
    "cote": "gauche",
-   "decalage_m": 1.55,
-   "echelle": 0.85,
-   "enfoncement_m": 0.09,
+   "decalage_m": 1.68,
+   "echelle": 0.87,
+   "enfoncement_m": 0.26,
    "nature": "permanent",
    "source": "roc1358 : deuxième groupe de blocs calcaires gris au bord de la prairie",
    "collision": {
     "forme": "cylinder",
     "paroi": "PM_WallRock",
-    "diametre_m": 0.57,
-    "hauteur_m": 0.8,
+    "diametre_m": 0.59,
+    "hauteur_m": 1.02,
     "enfoui_m": 0.3
    }
   },
@@ -7338,6 +7338,231 @@
     "hauteur_m": 0.78,
     "enfoui_m": 0.3
    }
+  },
+  {
+   "type": "rocher_b",
+   "pk_m": 3197.3,
+   "cote": "gauche",
+   "decalage_m": 3.58,
+   "echelle": 1.53,
+   "enfoncement_m": 0.13,
+   "nature": "permanent",
+   "source": "roc_aire3200 : rangée de blocs calcaires clairs au bord du pré, placée depuis deux photos (PK d",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 1.04,
+    "hauteur_m": 0.72,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_a",
+   "pk_m": 3198.4,
+   "cote": "gauche",
+   "decalage_m": 2.69,
+   "echelle": 1.39,
+   "enfoncement_m": 0.06,
+   "nature": "permanent",
+   "source": "roc_aire3200 : rangée de blocs calcaires clairs au bord du pré, placée depuis deux photos (PK d",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.94,
+    "hauteur_m": 0.68,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": 3200.0,
+   "cote": "gauche",
+   "decalage_m": 3.74,
+   "echelle": 0.85,
+   "enfoncement_m": 0.13,
+   "nature": "permanent",
+   "source": "roc_aire3200 : rangée de blocs calcaires clairs au bord du pré, placée depuis deux photos (PK d",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.57,
+    "hauteur_m": 1.0,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_c",
+   "pk_m": 3202.2,
+   "cote": "gauche",
+   "decalage_m": 5.79,
+   "echelle": 1.4,
+   "enfoncement_m": 0.1,
+   "nature": "permanent",
+   "source": "roc_aire3200 : rangée de blocs calcaires clairs au bord du pré, placée depuis deux photos (PK d",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.95,
+    "hauteur_m": 0.9,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": 3203.4,
+   "cote": "gauche",
+   "decalage_m": 3.0,
+   "echelle": 1.43,
+   "enfoncement_m": 0.17,
+   "nature": "permanent",
+   "source": "roc_aire3200 : rangée de blocs calcaires clairs au bord du pré, placée depuis deux photos (PK d",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.97,
+    "hauteur_m": 1.25,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": 5503.1,
+   "cote": "gauche",
+   "decalage_m": 1.34,
+   "echelle": 0.97,
+   "enfoncement_m": 0.11,
+   "nature": "permanent",
+   "source": "roc_pre5503 : blocs calcaires blancs au pied du pré, placés depuis deux photos (PK de relevé 5",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.66,
+    "hauteur_m": 0.95,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": 5504.3,
+   "cote": "gauche",
+   "decalage_m": 0.76,
+   "echelle": 0.38,
+   "enfoncement_m": 0.04,
+   "nature": "permanent",
+   "source": "roc_pre5503 : blocs calcaires blancs au pied du pré, placés depuis deux photos (PK de relevé 5",
+   "collision": null
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": 5503.4,
+   "cote": "gauche",
+   "decalage_m": 0.6,
+   "echelle": 0.36,
+   "enfoncement_m": 0.05,
+   "nature": "permanent",
+   "source": "roc_pre5503 : blocs calcaires blancs au pied du pré, placés depuis deux photos (PK de relevé 5",
+   "collision": null
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": 5503.8,
+   "cote": "gauche",
+   "decalage_m": 0.81,
+   "echelle": 0.35,
+   "enfoncement_m": 0.06,
+   "nature": "permanent",
+   "source": "roc_pre5503 : blocs calcaires blancs au pied du pré, placés depuis deux photos (PK de relevé 5",
+   "collision": null
+  },
+  {
+   "type": "rocher_d",
+   "pk_m": 5504.4,
+   "cote": "gauche",
+   "decalage_m": 3.1,
+   "echelle": 0.97,
+   "enfoncement_m": 0.12,
+   "nature": "permanent",
+   "source": "roc_pre5503 : blocs calcaires blancs au pied du pré, placés depuis deux photos (PK de relevé 5",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.66,
+    "hauteur_m": 0.72,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_h",
+   "pk_m": 5502.1,
+   "cote": "gauche",
+   "decalage_m": 1.92,
+   "echelle": 0.37,
+   "enfoncement_m": 0.11,
+   "nature": "permanent",
+   "source": "roc_pre5503 : blocs calcaires blancs au pied du pré, placés depuis deux photos (PK de relevé 5",
+   "collision": null
+  },
+  {
+   "type": "rocher_h",
+   "pk_m": 2400.2,
+   "cote": "gauche",
+   "decalage_m": 2.24,
+   "echelle": 0.9,
+   "enfoncement_m": 0.12,
+   "nature": "permanent",
+   "source": "roc_talus2400 : roches claires qui percent le talus de terre, placées depuis deux photos (PK de ",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.61,
+    "hauteur_m": 1.18,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_b",
+   "pk_m": 2399.8,
+   "cote": "gauche",
+   "decalage_m": 3.55,
+   "echelle": 1.53,
+   "enfoncement_m": 0.1,
+   "nature": "permanent",
+   "source": "roc_talus2400 : roches claires qui percent le talus de terre, placées depuis deux photos (PK de ",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 1.04,
+    "hauteur_m": 0.75,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_h",
+   "pk_m": 2403.4,
+   "cote": "gauche",
+   "decalage_m": 1.05,
+   "echelle": 0.48,
+   "enfoncement_m": 0.12,
+   "nature": "permanent",
+   "source": "roc_talus2400 : roches claires qui percent le talus de terre, placées depuis deux photos (PK de ",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.33,
+    "hauteur_m": 0.72,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": 2403.2,
+   "cote": "gauche",
+   "decalage_m": 0.58,
+   "echelle": 0.35,
+   "enfoncement_m": 0.14,
+   "nature": "permanent",
+   "source": "roc_talus2400 : roches claires qui percent le talus de terre, placées depuis deux photos (PK de ",
+   "collision": null
   },
   {
    "type": "rocher_d",
