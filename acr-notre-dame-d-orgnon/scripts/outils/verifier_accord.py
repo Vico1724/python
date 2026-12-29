@@ -7,7 +7,8 @@ photo étaient restées dans leur fichier sans passer dans la route, et le relie
   1. bords mesurés sur les photos (bords_mesures.csv) et bords de la route finale : moins de 35 cm d'écart, sauf quelques mètres ;
   2. relief de la roche (roche_lidar.npz) : ses colonnes partent bien du bord actuel ;
   3. PK des relevés écrits à la main : même axe que la route actuelle (sinon : outils/suivre_axe.py) ;
-  4. images de roche : rangées dans l'ordre où l'étape 16 les découpe.
+  4. images de roche : rangées dans l'ordre où l'étape 16 les découpe ;
+  5. terrain lointain (étape 13) : son bord intérieur est bien le bord extérieur du terrain proche (étape 08), sinon de fines fentes à 130 m.
 Sur le PC, à lancer après l'étape 07c : la route y est recalculée, elle doit retomber au même endroit.
 """
 import csv
@@ -44,6 +45,14 @@ def main():
         paquet_roche.verifier_ordre(L_, place); dire((paquet_roche.TEX / "roche_photo.json").exists(), f"images de roche : {len(L_)} morceaux sur {pages} planches, dans l'ordre")
     except SystemExit as x:
         dire(False, str(x))
+    proche, loin = (ROOT / "modele" / f"{n}.glb" for n in ("terrain", "lointain"))
+    if proche.exists() and loin.exists():
+        import importlib.util
+
+        from scipy.spatial import cKDTree
+        sp = importlib.util.spec_from_file_location("m13", ROOT / "scripts" / "13_paysage_lointain.py"); m13 = importlib.util.module_from_spec(sp); sp.loader.exec_module(m13)
+        G = m13.bord_exterieur(proche, {"x0": 0.0, "y0": 0.0, "z0": 0.0})[1]["gltf"].astype(float); d = cKDTree(np.vstack([m["pos"] for m in m13.m14.lire_glb(loin)]).astype(float)).query(G)[0]
+        dire((d > 0.002).mean() < 0.001, f"terrain lointain : {(d <= 0.002).mean() * 100:.1f} % du bord du terrain proche s'y retrouve" + ("" if (d > 0.002).mean() < 0.001 else f" ({d.max():.1f} m d'écart au plus) : relancer 13, puis 16"))
     print("Tout s'accorde." if not fautes else f"{len(fautes)} relevé(s) à refaire : voir ci-dessus."); return bool(fautes)
 
 

@@ -18,8 +18,8 @@
   "points_de_route": 62,
   "directions": 180,
   "part_horizon_au_dela_m": {
-   "3000": 0.0918,
-   "5000": 0.046,
+   "3000": 0.0915,
+   "5000": 0.0459,
    "10000": 0.0203,
    "20000": 0.0071,
    "30000": 0.0003
@@ -54,13 +54,13 @@
     200
    ]
   ],
-  "sommets": 979834,
-  "triangles": 1957081,
+  "sommets": 979852,
+  "triangles": 1957119,
   "dalles": 275,
   "bord": {
-   "boucles_de_bord": 9,
-   "sommets_bord_exterieur": 1935,
-   "aretes_de_bord_total": 14516
+   "boucles_de_bord": 7,
+   "sommets_bord_exterieur": 1933,
+   "aretes_de_bord_total": 14670
   },
   "aretes_de_bord_absentes_de_la_triangulation": 0,
   "reprises_triangulation": 0,
@@ -72,7 +72,7 @@
    "m_par_px_max": 11.33
   },
   "relecture": {
-   "taille_mo": 78.37,
+   "taille_mo": 78.2,
    "maillages": 275,
    "nan": false,
    "normales_vers_le_haut_pct": 100.0,
@@ -88,7 +88,7 @@
     33022.80078125
    ],
    "raccord_08": {
-    "sommets_du_bord": 1935,
+    "sommets_du_bord": 1933,
     "retrouves_a_1mm_pct": 100.0,
     "ecart_max_m": 0.0
    },
@@ -122,13 +122,13 @@
     800
    ]
   ],
-  "sommets": 48309,
-  "triangles": 95531,
+  "sommets": 48311,
+  "triangles": 95534,
   "dalles": 270,
   "bord": {
-   "boucles_de_bord": 9,
-   "sommets_bord_exterieur": 962,
-   "aretes_de_bord_total": 13548
+   "boucles_de_bord": 7,
+   "sommets_bord_exterieur": 963,
+   "aretes_de_bord_total": 13700
   },
   "aretes_de_bord_absentes_de_la_triangulation": 0,
   "reprises_triangulation": 0,
@@ -156,12 +156,12 @@
     33022.80078125
    ],
    "raccord_08": {
-    "sommets_du_bord": 962,
+    "sommets_du_bord": 963,
     "retrouves_a_1mm_pct": 100.0,
     "ecart_max_m": 0.0
    },
    "sommets_dans_le_couloir": 0
   }
  },
- "duree_s": 208
+ "duree_s": 295
 }

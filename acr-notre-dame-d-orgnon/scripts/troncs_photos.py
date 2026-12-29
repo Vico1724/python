@@ -386,6 +386,33 @@ def troncs():
     return P
 
 
+def degager(c, R, H, z, buis, sol):
+    """Ce que les troncs visibles sur les photos exigent des autres plantes et de leur propre feuillage. Entre une photo et un tronc qu'elle montre
+    (colonne vu_de de troncs_photos.csv), rien ne cache le tronc de 0,6 à 2 m du sol : le vrai feuillage est plus haut, ou assez clair pour qu'on
+    voie au travers, ce que les modèles du jeu, plus pleins, ne permettent pas.
+    c, R, H, z : centre du houppier, rayon, hauteur et altitude du pied ; sol(xy) : altitude du terrain. Rend, par plante, la hauteur sous laquelle un
+    arbre n'a plus de feuillage (0 : sans objet) et celle qu'un buisson ne dépasse pas (inf : sans objet), puis le nombre de lignes de vue."""
+    import chaussee_photos as cp
+    from scipy.spatial import cKDTree
+    n = len(H); mini, maxi = np.zeros(n), np.full(n, np.inf)
+    if not SORTIE.exists():
+        return mini, maxi, 0
+    ids, _, C, _ = cp.poses(); C = {i[:8]: c_ for i, c_ in zip(ids, C)}; L = [(C[p], float(r["x_fin"]), float(r["y_fin"])) for r in csv.DictReader(open(SORTIE, encoding="utf-8")) if r.get("garde") == "1" for p in (r.get("vu_de") or "").split() if p in C]
+    if not L:
+        return mini, maxi, 0
+    A = np.array([a for a, _, _ in L]); T = np.array([[x, y] for _, x, y in L]); zt = sol(T); ok = np.isfinite(zt); A, T, zt = A[ok], T[ok], zt[ok]; large = 0.8 * 1.12 * np.maximum(R, 0.12 * H); K = cKDTree(c)
+    for a, p, zp in zip(A, T, zt):
+        d = p - a[:2]; l = float(np.hypot(*d)); e = d / l; v = np.array(K.query_ball_point(a[:2] + 0.5 * d, 0.5 * l + 4.0), int); w = c[v] - a[:2]; u = w @ e; t = np.abs(w @ np.array([-e[1], e[0]])); r = large[v]; m = (t < r) & np.isfinite(z[v]); v, u, r = v[m], u[m], np.sqrt(r[m] ** 2 - t[m] ** 2)
+        u0, u1 = np.clip(u - r, 0.0, l), np.clip(u + r, 0.0, l - 0.10); m = u1 - u0 > 0.25; v, u0, u1 = v[m], u0[m], u1[m]                      # au moins 25 cm de feuillage traversés avant le tronc
+        for h, haut in ((2.0, True), (0.6, False)):
+            f = [a[2] + q / l * (zp + h - a[2]) - z[v] for q in (u0, u1)]
+            if haut:
+                np.maximum.at(mini, v, np.maximum(*f) + 0.10)
+            else:
+                np.minimum.at(maxi, v, np.minimum(*f) - 0.05)
+    return np.where(buis, 0.0, np.maximum(mini, 0.0)), np.where(buis, maxi, np.inf), len(A)
+
+
 def poser(V, B):
     """Range les pieds des arbres du bord sur les troncs vus. Rend V (complété) et un bilan.
 

@@ -555,6 +555,8 @@ class Scene:
     def rendre(self, cam, sortie, ech, fils, passes=False):
         sc = self.sc; r = sc.render; r.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"; cy.samples = ech; cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.06; cy.use_denoising = True
         cy.max_bounces, cy.diffuse_bounces, cy.transmission_bounces, cy.glossy_bounces, cy.transparent_max_bounces = 3, 2, 2, 1, 2; cy.use_fast_gi = True; cy.fast_gi_method = "REPLACE"; cy.ao_bounces_render = 1; sc.world.light_settings.ao_factor, sc.world.light_settings.distance = AMBIANCE; cy.sample_clamp_indirect = 6; r.use_persistent_data = True; r.threads_mode = "FIXED"; r.threads = fils
+        if hasattr(cy, "texture_limit_render"):                    # images ramenées à 2 048 pixels : un pixel de panorama couvre 9 mm à 3 m, et la mémoire tombe de moitié
+            r.use_simplify = True; cy.texture_limit_render = "2048"
         r.resolution_x, r.resolution_y, r.resolution_percentage = cam["largeur"], cam["hauteur"], 100; r.film_transparent = False
         r.image_settings.file_format = "HDR"; r.image_settings.color_mode = "RGB"
         o = sc.camera

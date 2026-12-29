@@ -167,15 +167,16 @@ def entier(essence, H, base, R, rng):
     return [(f"/Game/{ARBRES}{mieux[1]}", mieux[2], 0.0, 0.0, 1.0)]
 
 
-def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None, decale=(0.0, 0.0), r_tronc=0.0, penche=0.0):
+def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None, decale=(0.0, 0.0), r_tronc=0.0, penche=0.0, mini=0.0):
     """Feuillage d'UN arbre : de un à `etages` modèles du jeu empilés le long du tronc, du haut vers le bas. Les arbres de ces bois serrés
     sont hauts et étroits, les modèles du jeu larges : posé à la bonne largeur, un seul modèle ne ferait qu'un plumet en haut d'un mât.
     vers : décalage de l'axe vers la route, en m par m de hauteur (arbre penché) ; vrai : avancée mesurée des branches au-dessus de l'enrobé
     selon la hauteur (gabarit_vegetation.avancee) ; decale : (longueur, part vers la route) de ce qui sépare encore l'axe penché du vrai
-    houppier à mi-hauteur ; r_tronc : rayon du vrai tronc ; penche : degrés.
+    houppier à mi-hauteur ; r_tronc : rayon du vrai tronc ; penche : degrés ;
+    mini : hauteur sous laquelle les photos montrent un tronc derrière ou dans ce houppier (troncs_photos.degager) : pas de feuillage plus bas.
     Renvoie [(chemin du modèle, échelle, hauteur du pied du modèle, recul vers l'extérieur, part du décalage)], du plus haut au plus bas."""
     F = formes(); table = MODELES[essence][1]; H = max(H, 0.6); bt = DESCENTE.get(essence, 0.6) * min(base, 0.8 * H); k10 = (np.arange(10) + 0.5) / 10
-    bt = 0.0 if H < 4.0 and "pin" not in essence or bt < 0.45 else bt; Rw = min(max(1.12 * R, ELANCE.get(essence, 0.15) * H), (0.45 if "pin" in essence else 0.55) * H + 0.3); haut, L = H, []
+    bt = 0.0 if H < 4.0 and "pin" not in essence or bt < 0.45 else bt; bt = max(bt, min(mini, 0.62 * H)); Rw = min(max(1.12 * R, ELANCE.get(essence, 0.15) * H), (0.45 if "pin" in essence else 0.55) * H + 0.3); haut, L = H, []
 
     def limite(z, f):
         """Rayon permis vers la route, à la hauteur z au-dessus du pied, pour une part f du décalage."""

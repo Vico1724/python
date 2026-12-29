@@ -254,6 +254,8 @@ def main():
     pk, t, b, zr = pb.au_bord(V["xy"], B); vu = V["photo"] | (np.hypot(*(V["xy"] - V["c"]).T) > 0.01); mini = np.where(buis, 0.55 * V["R"], np.where(V["photo"], 0.25, np.where(vu, 0.5, 1.2 + 1.1 * rng.random(n)))); court = np.maximum(mini - b, 0)
     V["xy"] = V["xy"] + pb.vers_l_exterieur(pk, t) * court[:, None]; deplaces = int(((court > 0) & ~buis).sum()); loin_ = court > 4.5; pk, t, b, zr = pb.au_bord(V["xy"], B); _, _, bc, _ = pb.au_bord(V["c"], B); ext = pb.vers_l_exterieur(pk, t)
     z = sol(V["xy"]); z = np.where(np.isfinite(z), z, zr); dz = z - zr
+    # les troncs que les photos montrent restent visibles : feuillages relevés, buissons rabattus (jamais de plus de 70 %)
+    mini, maxi, vues = troncs_photos.degager(V["c"], V["R"], V["H"], z, buis, sol); bas_ = np.where(buis, np.maximum(maxi, 0.3 * V["H"]), np.inf); bilan["troncs_a_voir"] = {"lignes_de_vue": vues, "feuillages_releves": int((mini > V["base"]).sum()), "buissons_rabattus": int((bas_ < V["H"]).sum())}; V["H"] = np.minimum(V["H"], bas_)
     # penché : du pied vers la vraie cime
     d = V["c"] - V["xy"]; dist = np.hypot(*d.T); ang = np.where(~buis & (dist > 0.25), np.minimum(np.degrees(np.arctan2(dist, 0.62 * V["H"])), pb.PENCHE_MAX), 0.0); u = d / np.maximum(dist, 1e-6)[:, None]
     # le houppier va à sa vraie place : ce que le penchant ne rattrape pas (12° au plus) devient un décalage du feuillage, un demi-rayon au plus
@@ -276,7 +278,7 @@ def main():
                 feuillage[i] = pb.entier(ess, float(V["H"][i]), float(V["base"][i]), float(V["R"][i]), rng); continue
             gros = 0.5 * (float(V["diam"][i]) if np.isfinite(V["diam"][i]) else float(pb.diametre(ess, V["H"][i])))
             feuillage[i] = pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(V["R"][i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2, rng,
-                                     vrai=gabarit_vegetation.avancee(pk[i], t[i]) if b[i] < 9 else None, decale=(float(long_[i]), float(-(dec[i] @ ext[i]))), r_tronc=gros, penche=float(ang[i]))
+                                     vrai=gabarit_vegetation.avancee(pk[i], t[i]) if b[i] < 9 else None, decale=(float(long_[i]), float(-(dec[i] @ ext[i]))), r_tronc=gros, penche=float(ang[i]), mini=float(mini[i]))
     garde = ~loin_ & ~(bout & (b >= LOIN_ENTIER_M)); bilan["morceaux_de_houppier_sans_tronc"] = int((bout & garde).sum()); bilan["morceaux_lointains_otes"] = int((bout & ~garde).sum())
     lacet = rng.uniform(-180, 180, n); lacet = np.where(ang > 0, np.degrees(np.arctan2(-u[:, 1], u[:, 0])), lacet); tang = np.where(ang > 0, -ang, np.where(buis, 0.0, rng.uniform(-2.5, 2.5, n)))
     axe = B[1]["axe"][:, :2]; F = pb.formes()
