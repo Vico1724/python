@@ -246,9 +246,10 @@ def degager_les_objets(V, buis):
 
 
 def main():
-    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V); V = garder(V, ~(faux | otees(V))); V, n_verger = vergers.poser(V); V, n_col = colonnes_laser.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["troncs_des_photos"] = troncs_vus; bilan["colonnes_du_laser"] = n_col; bilan["arbres_de_verger"] = n_verger; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; V, bilan["sous_bois_des_photos"] = sous_bois_photos.poser(V, lus, rng); bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
+    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V); disparus = faux | otees(V); disparus = (V["c"][disparus], V["R"][disparus], V["H"][disparus]), disparus; V = garder(V, ~disparus[1]); V, n_verger = vergers.poser(V); V, n_col = colonnes_laser.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["troncs_des_photos"] = troncs_vus; bilan["colonnes_du_laser"] = n_col; bilan["arbres_de_verger"] = n_verger; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; V, bilan["sous_bois_des_photos"] = sous_bois_photos.poser(V, lus, rng); bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
     bilan["plantes_absentes_des_photos"] = int(faux.sum())
-    aire = aires_degagees(V, buis); oter = aire & (buis | (V["base"] < 2.5)); V = garder(V, ~oter); aire = aire[~oter]; buis = buis[~oter]; n = len(V["H"]); bilan["plantes_otees_des_aires"] = int(oter.sum())
+    aire = aires_degagees(V, buis); oter = aire & (buis | ((V["base"] < 2.5) & (V["H"] < 7.0))); V["base"] = np.where(aire & ~buis, np.maximum(V["base"], 3.0), V["base"]); V = garder(V, ~oter); aire = aire[~oter];          # NDO : un grand arbre au-dessus d'une aire garde ses branches
+    buis = buis[~oter]; n = len(V["H"]); bilan["plantes_otees_des_aires"] = int(oter.sum())
     libre, compte = degager_les_objets(V, buis); V = garder(V, libre); aire = aire[libre]; buis = buis[libre]; n = len(V["H"]); bilan |= compte
     bout = morceaux(V, buis) | (aire & ~buis) | (V["forme"] == "-")    # feuillage seul, sans tronc (« - » : les photos n'en montrent pas là)
     # pied : jamais sur la route ; un pied non vu reste à 1,2 m au moins
@@ -262,12 +263,15 @@ def main():
     # le houppier va à sa vraie place : ce que le penchant ne rattrape pas (12° au plus) devient un décalage du feuillage, un demi-rayon au plus
     reste = d - u * (np.tan(np.radians(ang)) * 0.62 * V["H"])[:, None]; long_ = np.hypot(*reste.T); dec = np.where((buis | (long_ < 0.05))[:, None], 0.0, reste * np.minimum(1.0, (0.5 * V["R"] + 0.2) / np.maximum(long_, 1e-6))[:, None]); long_ = np.hypot(*dec.T)
     vers = -(u * ext).sum(1) * np.sin(np.radians(ang)); sur = np.maximum(V["R"] - bc, 0); alea = rng.random(n)
+    # tronc au bord de son houppier : ce que ni le penchant ni le décalage ne rattrapent rétrécit le modèle posé sur le tronc, et le côté du houppier qui manque
+    # alors vient du laser (feuillage_manquant.py) ; sinon tout le houppier était posé à 2 ou 4 m de sa vraie place
+    resid = np.maximum(np.hypot(*reste.T) - np.minimum(long_, 0.25 * np.maximum(V["base"] - 0.5, 0.0)), 0.0); R_pose = np.where(~buis & (b < LOIN_ENTIER_M) & (resid > 0.6) & (resid > 0.3 * V["R"]), np.maximum(V["R"] - 0.8 * resid, np.maximum(0.45 * V["R"], 0.6)), V["R"]); bilan["houppiers_retrecis_sur_leur_tronc"] = int((R_pose < V["R"]).sum())
     # buissons : un modèle choisi d'après la hauteur et la largeur ; arbres : feuillage étagé (jusqu'à quatre modèles près de la route, un seul au loin)
     B_ = {k: np.zeros(n, dtype=(object if k == "maillage" else float)) for k in ("maillage", "echelle", "rayon", "haut_modele")}; feuillage = [None] * n; nom = np.empty(n, dtype=object)
 
     def etage(i):
         ess = V["ess"][i] if V["ess"][i] in pb.MODELES else "chene_blanc"; gros = 0.5 * (float(V["diam"][i]) if np.isfinite(V["diam"][i]) else float(pb.diametre(ess, V["H"][i])))
-        return pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(V["R"][i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2, rng,
+        return pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(R_pose[i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2, rng,
                          vrai=gabarit_vegetation.avancee(pk[i], t[i]) if b[i] < 9 else None, decale=(float(long_[i]), float(-(dec[i] @ ext[i]))), r_tronc=gros, penche=float(ang[i]), mini=float(mini[i]), sans_tronc=bool(bout[i]))
     for e in sorted(set(V["ess"])):
         k = np.flatnonzero(V["ess"] == e)
@@ -302,6 +306,20 @@ def main():
     garde = ~loin_ & ~(bout & (b >= LOIN_ENTIER_M)); bilan["morceaux_de_houppier_sans_tronc"] = int((bout & garde).sum()); bilan["morceaux_lointains_otes"] = int((bout & ~garde).sum())
     lacet = rng.uniform(-180, 180, n); lacet = np.where(ang > 0, np.degrees(np.arctan2(-u[:, 1], u[:, 0])), lacet); tang = np.where(ang > 0, -ang, np.where(buis, 0.0, rng.uniform(-2.5, 2.5, n)))
     axe = B[1]["axe"][:, :2]; F = pb.formes()
+    # étages et cimes que le laser n'a pas vus : rétrécis ou ôtés
+    import feuillage_manquant
+    scene = feuillage_manquant.Scene(); M = []
+    for i in np.flatnonzero(garde & ~buis & (b < 14)):
+        for e, (chemin, s, pied, recul, part) in enumerate(feuillage[i]):
+            a = math.radians(-tang[i]); lac = math.radians(lacet[i]); q = V["xy"][i] + dec[i] * part + ext[i] * recul * (e > 0 or pied < 0.1) + np.array([math.cos(lac), -math.sin(lac)]) * pied * math.sin(a); M.append(((i, e), e > 0, float(q[0]), float(q[1]), float(z[i]) + pied * math.cos(a), chemin.rsplit("/", 1)[1], s, float(lacet[i]), float(tang[i]), pied))
+    facteur, taille = feuillage_manquant.elaguer(scene, F, M)
+    for i in {k[0] for k in facteur}:
+        L_ = []
+        for e, (chemin, s, pied, *w) in enumerate(feuillage[i]):
+            f = facteur.get((i, e), 1.0)
+            if f > 0:
+                L_.append((chemin, s * f, pied + (0.0 if f == 1.0 else (0.5 if e else 1.0) * (1 - f) * F[chemin.rsplit("/", 1)[1]][1] * s), *w))
+        feuillage[i] = L_
     from scipy.spatial import cKDTree
     da = cKDTree(axe).query(V["xy"])[0]; arbres, arbustes = [], []; troncs = collections.Counter(); reduits = []; inclines = []
     for i in np.flatnonzero(garde):
@@ -321,6 +339,7 @@ def main():
             arbres.append(q)
         if abs(max(p + F[c.rsplit("/", 1)[1]][1] * s for c, s, p, *_ in feuillage[i]) - V["H"][i]) > 0.5:
             reduits.append(i)
+    plus, bilan["feuillage_du_laser"] = feuillage_manquant.completer(scene, F, arbres, arbustes, disparus[0], lignes, B, axe, sol, MARQUE); arbres += plus; bilan["feuillage_du_laser"] |= taille
     # au-delà du couloir : le semis de l'étape 10, avec l'essence de la carte
     fa, fb = OUT / "arbres.csv", OUT / "arbustes.csv.gz"; r = list(csv.DictReader(open(fa, encoding="utf-8"))); champs = [c for c in r[0] if c not in PLUS]; r = [q for q in r if q.get("regle_essence") != MARQUE]
     xy = np.array([[float(q["x_l93"]), float(q["y_l93"])] for q in r]); loin = pb.au_bord(xy, B)[2] >= COULOIR_M; P = essences_du_paysage.parts(xy[:, 0], xy[:, 1]); hors = []

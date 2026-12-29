@@ -2227,6 +2227,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     import pierraille                                   # NDO (29/12/2026) : pierres claires des accotements et du pied des talus, là où la carte met des cailloux
     xp, tp_, np_ = pierraille.semer(lambda q: ndi.map_coordinates(prop["cailloux"], [(e[3] - q[:, 1]) / pas - 0.5, (q[:, 0] - e[0]) / pas - 0.5], order=1, mode="nearest").astype(np.float32) / 255.0, A, (G, D), lambda q: shapely.distance(zone, shapely.points(q[:, 0], q[:, 1])))
     pierres_ = np.array([noms.index(n) for n in noms if "Stone" in n]); xy, choix, ech = np.vstack([xy, xp]), np.concatenate([choix, pierres_[np_]]), np.concatenate([ech, tp_]); print(f"  pierraille : {len(xp)} pierres de 5 à 32 cm sur les accotements et au pied des talus")
+    (xs_, ts_), (xr_, nr_, tr_), (xt_, mt_, et_) = pierraille.pied_des_parois(); xy = np.vstack([xy, xs_, xt_]); choix = np.concatenate([choix, rng.choice(pierres_, len(xs_)), np.array([noms.index(n) for n in mt_])]); ech = np.concatenate([ech, ts_, et_])          # NDO : entre l'enrobé et la roche, jamais de terre lisse
+    print(f"  pied des parois : {len(xs_)} cailloux et {len(xt_)} touffes entre l'enrobé et la roche, {len(xr_)} cailloux sur les premières marches")
     g = m08.to_gltf(np.column_stack([xy, np.zeros(len(xy))]), ref).astype(float)
     zs = sol(g[:, 0], g[:, 2])
     ok = np.isfinite(zs)
@@ -2257,6 +2259,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
         X_, N_ = np.vstack(X_), np.vstack(N_); gr = m08.to_gltf(X_ - [0, 0, 0.03], ref).astype(float); nu_ = np.maximum(N_[:, 2], 0.2); gx = np.concatenate([gx, -N_[:, 0] / nu_]); gz = np.concatenate([gz, N_[:, 1] / nu_]); pente = np.degrees(np.arctan(np.hypot(gx, gz)))
         rh = ("GreenGrass03/SM_Greengrass03", 0.14, 0.8, 1.3), ("GreenGrassLong02/SM_GreengrassLong02", 0.10, 0.7, 1.1), ("DryGrass05/SM_Drygrass05", 0.44, 0.55, 0.9), ("DryGrass06/SM_Drygrass06", 0.32, 0.42, 0.75); j_ = rng.choice(4, len(gr), p=[v[1] for v in rh])
         g = np.vstack([g, gr]); choix = np.concatenate([choix, np.array([noms.index(v[0]) for v in rh])[j_]]); ech = np.concatenate([ech, rng.uniform(np.array([v[2] for v in rh])[j_], np.array([v[3] for v in rh])[j_])]); garde_p = np.concatenate([garde_p, np.ones(len(gr), bool)]); print(f"  herbes : {len(gr)} touffes sur les talus rocheux, d'après les photos")
+    gr = m08.to_gltf(xr_ - nr_ * np.minimum(0.03, 0.10 * tr_)[:, None], ref).astype(float); nu_ = np.maximum(nr_[:, 2], 0.2); gx = np.concatenate([gx, -nr_[:, 0] / nu_]); gz = np.concatenate([gz, nr_[:, 1] / nu_]); pente = np.degrees(np.arctan(np.hypot(gx, gz)))          # NDO : cailloux sur la roche
+    g = np.vstack([g, gr]); choix = np.concatenate([choix, rng.choice(pierres_, len(gr))]); ech = np.concatenate([ech, tr_]); garde_p = np.concatenate([garde_p, np.ones(len(gr), bool)])
     # NDO : petites plantes accrochées aux parois, vues en vert sur les photos (scripts/buissons_photos.py) ; dressées, à peine penchées
     import buissons_photos
     X_, N_, r_ = buissons_photos.sur_la_roche(rng)

@@ -20,6 +20,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import lidar_brut as lb  # noqa: E402
+from feuillage_manquant import _rangs, gonfler  # noqa: E402
 import plantes_du_bord as pb  # noqa: E402
 import vegetation_lidar as vl  # noqa: E402
 
@@ -67,10 +68,6 @@ def cubes_poses(R, I, zs, zr, xy):
     return C
 
 
-def _rangs(I, lo, forme):
-    W = np.full(forme, -1, np.int32); W[I[:, 0] - lo[0], I[:, 1] - lo[1]] = np.arange(len(I)); return W
-
-
 def poses(jusqua=LARGE + 8):
     L = [r for r in csv.DictReader(open(ROOT / "data/processed/arbres.csv", encoding="utf-8")) if r["bord_m"] and float(r["bord_m"]) < jusqua and r["maillage"] and r["maillage"] != "aucun"]
     L += [r | {"rehausse_m": r.get("rehausse_m") or 0} for r in csv.DictReader(gzip.open(ROOT / "data/processed/arbustes.csv.gz", "rt", encoding="utf-8")) if r.get("bord_m") and float(r["bord_m"]) < jusqua and r.get("maillage")]
@@ -80,19 +77,6 @@ def poses(jusqua=LARGE + 8):
         R.append((float(r["x_l93"]) + h * np.sin(tan) * np.cos(lac) + float(r.get("decale_x_m") or 0), float(r["y_l93"]) - h * np.sin(tan) * np.sin(lac) + float(r.get("decale_y_m") or 0), float(r["z_sol_m"]) + h * np.cos(tan),
                   r["maillage"].rsplit("/", 1)[1], float(r["echelle"]), float(r["lacet_deg"] or 0), float(r["tangage_deg"] or 0)))
     return R
-
-
-def gonfler(C, I, k, haut=1):
-    """Cubes voisins ajoutés (k colonnes autour, `haut` étages au-dessus et au-dessous)."""
-    lo = I.min(0) - k; W = _rangs(I, lo, I.max(0) - lo + 1 + 2 * k); q = I - lo; O = C.copy()
-    for e in range(1, haut + 1):
-        O[:, e:] |= C[:, :-e]; O[:, :-e] |= C[:, e:]
-    D = O.copy()
-    for a in range(-k, k + 1):
-        for b in range(-k, k + 1):
-            if a or b:
-                n = W[q[:, 0] + a, q[:, 1] + b]; g = np.flatnonzero(n >= 0); D[g] |= O[n[g]]
-    return D
 
 
 def tableau(L, M, I, b, dire=print):
