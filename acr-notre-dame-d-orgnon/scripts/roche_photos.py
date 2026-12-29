@@ -190,6 +190,31 @@ def choisir(P, M):
     return W, {int(i): LU[i] for i in LU}, np.exp(S0 - np.median([LU[i][2] for i in LU], 0)), V
 
 
+@functools.lru_cache(maxsize=1)
+def _soleil_sur_ombre():
+    """Ce que le soleil ajoute à la lumière de l'ombre, en logarithmes (R, V, B)."""
+    T = list(lp.lire_table().values()); return (T[0][1] - np.median([e[2] for e in T], 0)).astype(np.float32)
+
+
+def sans_taches(la, den, f):
+    """Restes de taches de soleil. La part de soleil est jugée par mailles de 30 cm, plus grosses que les taches sous les arbres : il en restait des plaques orange et trop claires (paroi du
+    PK 847). Un point à la fois plus clair ET plus chaud que la roche à un mètre à la ronde, dans le rapport du soleil à l'ombre, est encore au soleil : on retire ce reste.
+    Une roche claire est neutre, une terre orange est plus sombre : elles ne changent pas."""
+    import cv2
+    U = 2 * f; h, w = den.shape; h2, w2 = max(1, h // U), max(1, w // U); fl = pr.flou; d = _soleil_sur_ombre(); ok = (den > 0.0015).astype(np.float32); petit = lambda A: cv2.resize(A, (w2, h2), interpolation=cv2.INTER_AREA)  # noqa: E731
+    o = petit(ok); n = np.maximum(fl(o, 1.5), 1e-3); x = np.stack([fl(petit(la[..., k] * ok), 1.5) / n for k in range(3)], -1); l, c = x @ LUM, x[..., 0] - x[..., 2]; r = np.zeros_like(l)
+    for _ in range(4):
+        q = o * (1 - r) ** 3 + 1e-3 * o + 1e-6; m = fl(q, 36.0); lo, ch = fl(l * q, 36.0) / m, fl(c * q, 36.0) / m; r = np.clip(1.25 * np.minimum((l - lo) / float(d @ LUM), (c - ch) / float(d[0] - d[2])) - 0.10, 0, 1) * o
+    return la - cv2.resize(fl(r, 1.0), (w, h), interpolation=cv2.INTER_LINEAR)[..., None] * d
+
+
+def _resume(n, forme, f):
+    """Résumé à 25 cm d'un morceau, taches de soleil retirées (mêmes colonnes que r*.npy)."""
+    import cv2
+    la, den = (np.load(BRUT / f"{x}{n}.npy").astype(np.float32) for x in ("la", "d")); la = sans_taches(la, den, f); g = pr.MARGE; h, w = den.shape; ok = (den > 0.002).astype(np.float32)[..., None]; l = (la @ LUM)[..., None]
+    return cv2.resize(np.concatenate([l * ok, (la - l) * ok, ok], -1)[g:h - g, g:w - g], forme, interpolation=cv2.INTER_AREA)[::-1].transpose(1, 0, 2)
+
+
 # --- lecture fine ---------------------------------------------------------------------------------------------
 @functools.lru_cache(maxsize=3)
 def _pyramide(i):
@@ -258,11 +283,11 @@ def _planche(a):
     from PIL import Image
     cv2.setNumThreads(1); n, T = a; pg = np.full((pr.PAGE, pr.PAGE, 3), 118, np.uint8); vu, g, fl = [], pr.MARGE, pr.flou
     for q, c, i0, i1, k0, k1, f, x0, y0, e0, NIV, W in T:
-        la, den = (np.load(BRUT / f"{x}{q}.npy").astype(np.float32) for x in ("la", "d")); m, U = round(rl.PAS / pr.RES) * f, 2 * f; h, w = den.shape
+        la, den = (np.load(BRUT / f"{x}{q}.npy").astype(np.float32) for x in ("la", "d")); la = sans_taches(la, den, f); m, U = round(rl.PAS / pr.RES) * f, 2 * f; h, w = den.shape
         ok = pr.lisse(fl((den > 0.0015).astype(np.float32), 1.5 * U), 0.35, 0.8).astype(np.float32); l = la @ LUM; C = la - l[..., None]; col, rang = np.meshgrid(e0 + (np.arange(w) + 0.5 - g) / m, k0 + (h - np.arange(h) - 0.5 - g) / m)
         lire = lambda Z: cv2.remap(Z, rang.astype(np.float32), (col - e0).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)  # noqa: E731
         loin, moy, chm = lire(NIV[..., 0]), lire(NIV[..., 4]), lire(NIV[..., 5:]); ch = np.stack([fl(C[..., k] * ok, 1.2 * U) for k in range(3)], -1) / np.maximum(fl(ok, 1.2 * U), 1e-3)[..., None]
-        niv = np.clip(0.3 * loin + 0.7 * moy, np.log(0.11), np.log(0.45)); brut = l - moy; fin = np.where(brut < 0, 1.45 * np.tanh(brut / 1.45), 0.85 * np.tanh(brut / 0.88)); G = np.zeros((e0 + W.shape[0], *W.shape[1:]), np.float32); G[e0:] = W; d = pr.detail(G, c, col, rang, 1 / f); sec = 0.8 * np.log(np.clip(d, 0.3, 1.8))
+        niv = np.clip(0.3 * loin + 0.7 * moy, np.log(0.11), np.log(0.45)); brut = l - moy + 0.45 * (l - fl(l, 2.0 * U)); fin = np.where(brut < 0, 1.45 * np.tanh(brut / 1.45), 0.85 * np.tanh(brut / 0.88)); G = np.zeros((e0 + W.shape[0], *W.shape[1:]), np.float32); G[e0:] = W; d = pr.detail(G, c, col, rang, 1 / f); sec = 0.8 * np.log(np.clip(d, 0.3, 1.8))
         feu = lire(W[..., 3]) * (1 - ok); niv = niv + feu * 0.5 * (np.log(0.125) - niv); chm = chm + (feu * 0.6)[..., None] * (np.array([0.22, -0.02, -0.52], np.float32) - chm)          # talus de feuilles, là où un buisson cache le sol : litière, et non roche fissurée
         plat = np.maximum(pr.lisse(brut, 0.25, 0.7), pr.lisse(-brut, 0.8, 1.6)) * (1 - pr.lisse(fl(np.abs(brut - fl(brut, 3 * U)), 3 * U), 0.03, 0.12)); fin = fin + 0.75 * plat * sec                                                # zones brûlées ou bouchées de la photo : grain ajouté
         o = ok[..., None]; col_ = np.clip(o * ch + (1 - o) * chm, (0.03, -0.12, -0.72), (0.46, 0.06, -0.09)) * 0.88 + (niv + ok * fin + (1 - ok) * sec)[..., None]; I = (np.clip(rl.srgb(np.exp(col_)), 0, 1) * 255 + 0.5).astype(np.uint8); z = (i0 - e0) * m; I = I[:, z:z + (i1 - i0) * m + 2 * g]; pg[y0:y0 + I.shape[0], x0:x0 + I.shape[1]] = I[:pr.PAGE - y0, :pr.PAGE - x0]; r = ok[:, z:z + (i1 - i0) * m]; vu.append((float(r.mean()) * (i1 - i0) * (k1 - k0), (i1 - i0) * (k1 - k0)))
@@ -272,12 +297,14 @@ def _planche(a):
 def finir(P, M, L, place, pages):
     """Niveau de couleur le long de la route, contraste borné, trous de feuillage comblés, planches écrites (trois à la fois)."""
     from scipy.ndimage import gaussian_filter
-    W, _ = pr.genres(P, M); NIV = {}
+    W, _ = pr.genres(P, M); NIV = {}; J = [(q, (min(P[c].shape[0] - 1, i1 + LARGE) - max(0, i0 - LARGE), k1 - k0), pr.finesse(m)) for q, m in enumerate(L) for c, i0, i1, k0, k1, _ in [m]]
+    with ProcessPoolExecutor(3, mp_context=multiprocessing.get_context("spawn")) as ex:
+        RES_ = list(ex.map(_resume, *zip(*J), chunksize=4))
     for c in "gd":                                 # clarté et teinte moyennes à 5 m près, sur les seuls points vus
         n, K = P[c].shape[0], rl.RANGS; A, B = np.zeros((n, K, 4), np.float32), np.zeros((n, K), np.float32)
         for q, (cc, i0, i1, k0, k1, _) in enumerate(L):
             if cc == c:
-                a = i0 - max(0, i0 - LARGE); v = np.load(BRUT / f"r{q}.npy"); A[i0:i1, k0:k1] += v[a:a + i1 - i0, :, :4]; B[i0:i1, k0:k1] += v[a:a + i1 - i0, :, 4]
+                a = i0 - max(0, i0 - LARGE); v = RES_[q]; A[i0:i1, k0:k1] += v[a:a + i1 - i0, :, :4]; B[i0:i1, k0:k1] += v[a:a + i1 - i0, :, 4]
         f = gaussian_filter(B, 20.0); NIV[c] = np.stack([gaussian_filter(A[..., k], 20.0) for k in range(4)], -1) / np.maximum(f, 1e-4)[..., None]; NIV[c][f < 1e-3] = (np.log(0.24), 0.05, 0.0, -0.13); f, h = gaussian_filter(B, 3.0), gaussian_filter(B, 1.2); NIV[c] = np.concatenate([NIV[c], np.where(f > 0.03, gaussian_filter(A[..., 0], 3.0) / np.maximum(f, 1e-4), NIV[c][..., 0])[..., None], np.where(h[..., None] > 0.05, np.stack([gaussian_filter(A[..., k], 1.2) for k in (1, 2, 3)], -1) / np.maximum(h, 1e-4)[..., None], NIV[c][..., 1:])], -1).astype(np.float32)
     T = [[] for _ in range(pages)]
     for q, m in enumerate(L):

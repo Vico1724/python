@@ -410,7 +410,7 @@ def textures(cc0=Path("/home/user/donnees/cc0/murs")):
 
 
 def beton(cc0=Path("/home/user/donnees/cc0/murs")):
-    """Béton usé de la cunette : grain d'un enduit libre (Poly Haven), joints tous les 3 m, taches de terre, fissures ; teinte mesurée par rapport à l'enrobé."""
+    """Béton usé de la cunette : grain d'un enduit libre (Poly Haven), joints tous les 3 m, taches de terre, fissures ; teinte mesurée par rapport à l'enrobé : 1,8 fois plus clair en plein soleil (dix photos, PK 4660 à 4890, 29/12/2026)."""
     import cv2
     import roche_lidar as rl
     lin = lambda x: np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4); n = 1024; A = lin(cv2.resize(cv2.imread(str(cc0 / "beige_wall_002_Diffuse.jpg")), (n // 2, n // 2), interpolation=cv2.INTER_AREA)[..., ::-1].astype(np.float32) / 255); Y = np.tile(np.log(np.maximum(A @ np.array([.2126, .7152, .0722]), 1e-4)), (2, 2)); Y -= Y.mean()      # noqa: E731
@@ -418,7 +418,7 @@ def beton(cc0=Path("/home/user/donnees/cc0/murs")):
     ombre = np.zeros((n, n), np.float32); yy = np.arange(n); x0 = n // 2 + 2.5 * np.cumsum(rng.normal(size=n)) * 0.12; x0 -= np.linspace(0, x0[-1] - x0[0], n); xx = np.arange(n)[None]; ombre = np.maximum(ombre, np.exp(-((xx - x0[:, None]) / 2.2) ** 2))                                              # joint de coulée
     for k in range(3):                                                                                                                                                       # fissures en long et en biais, qui se referment aux bords de l'image
         a = rng.uniform(0, n); y = a + 26 * np.sin(2 * np.pi * (np.arange(n) / n + rng.random())) + 9 * np.sin(2 * np.pi * (3 * np.arange(n) / n + rng.random())) + 3 * np.sin(2 * np.pi * (11 * np.arange(n) / n + rng.random())); d = np.abs((yy[:, None] - y[None] + n / 2) % n - n / 2); part = np.clip(fl(60)[int(a) % n] + 0.4, 0, 1)[None]; ombre = np.maximum(ombre, np.exp(-(d / 1.3) ** 2) * part)
-    f = np.exp(0.55 * Y + 0.055 * grain + 0.07 * tache + 0.05 * large - 0.95 * ombre)[..., None]; terre = np.clip(0.35 * np.maximum(large, 0) + 0.25 * np.maximum(tache, 0), 0, 0.6)[..., None]; c = np.asarray(rl.ENROBE) * np.array([1.20, 1.07, 1.02]); I = c * f * (1 - terre) + c * np.array([0.92, 0.76, 0.58]) * f * terre
+    f = np.exp(0.55 * Y + 0.055 * grain + 0.07 * tache + 0.05 * large - 0.95 * ombre)[..., None]; terre = np.clip(0.30 * np.maximum(large, 0) + 0.20 * np.maximum(tache, 0), 0, 0.45)[..., None]; c = np.asarray(rl.ENROBE) * np.array([1.80, 1.62, 1.56]); I = c * f * (1 - terre) + c * np.array([0.92, 0.76, 0.58]) * f * terre
     cv2.imwrite(str(TEX / "construction_beton.jpg"), (np.clip(rl.srgb(I), 0, 1) * 255 + .5).astype(np.uint8)[..., ::-1], [1, 90]); h = h - 0.012 * ombre + 0.004 * Y; g = 9.0; gx, gy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * g, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * g; N = np.dstack([-gx, -gy, np.ones_like(gx)]); N /= np.linalg.norm(N, axis=2, keepdims=True)
     cv2.imwrite(str(TEX / "construction_beton_relief.png"), np.clip(N * 127.5 + 128, 0, 255).astype(np.uint8)[..., ::-1]); print("béton : moyenne sRVB", (rl.srgb(I).mean((0, 1)) * 255).round())
 

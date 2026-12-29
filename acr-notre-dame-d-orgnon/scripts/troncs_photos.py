@@ -392,7 +392,7 @@ def troncs(ancien=False):
     """Vrais troncs, chacun une seule fois, à sa place : (n, 6) x, y, largeur mesurée, note, distance au bord, accord des photos."""
     from scipy.spatial import cKDTree
     if PROFONDEUR.exists() and not ancien:
-        L = [r for r in csv.DictReader(open(PROFONDEUR, encoding="utf-8")) if r["garde"] == "1"]; P = np.array([(float(r["x_l93"]), float(r["y_l93"]), float(r["diametre_m"]), float(r["note"]), float(r["bord_m"]), (1.5 if int(r["photos"]) > 1 else 1.2) if r["source"] == "profondeur" else 1.15) for r in L]); return _sans_remarquables(P)
+        L = [r for r in csv.DictReader(open(PROFONDEUR, encoding="utf-8")) if r["garde"] == "1"]; P = np.array([(float(r["x_l93"]), float(r["y_l93"]), float(r["diametre_m"]), float(r["note"]), float(r["bord_m"]), (1.5 if int(r["photos"]) > 1 else 1.2) if r["source"] == "profondeur" else 1.15) for r in L]); return _sans_remarquables(_relus(P))
     if not SORTIE.exists():
         return np.zeros((0, 6))
     P = candidats(); fin = np.isfinite(P[:, 9]).all()
@@ -403,6 +403,37 @@ def troncs(ancien=False):
         if garde[i] and (P[j, 3] < 0.8 * P[i, 3] or np.hypot(*(P[i, :2] - P[j, :2])) < (P[i, 2] + P[j, 2]) / 2 + 0.10):
             garde[j] = False
     return _sans_remarquables(P[garde])
+
+
+def relus():
+    """Troncs relus à l'œil sur deux photos (troncs_relus.csv, et les faux troncs de plantes_corrigees.json) : faux (n, 3) x, y, rayon ; vrais (m, 5) x, y, diamètre, pente vers l'est et vers le nord (NaN : non lue)."""
+    f, g = REF / "plantes_corrigees.json", REF / "troncs_relus.csv"; F = [(e["x_l93"], e["y_l93"], e["rayon_m"]) for e in json.loads(f.read_text(encoding="utf-8")).get("faux_troncs", [])] if f.exists() else []; W = []
+    for r in csv.DictReader(open(g, encoding="utf-8")) if g.exists() else []:
+        if r["avis"] == "faux":
+            F.append((float(r["x_l93"]), float(r["y_l93"]), float(r["rayon_m"])))
+        else:
+            W.append(tuple(float(r[k] or "nan") for k in ("x_l93", "y_l93", "diametre_m", "pente_est", "pente_nord")))
+    return np.array(F, float).reshape(-1, 3), np.array(W, float).reshape(-1, 5)
+
+
+def _relus(P):
+    """Les faux troncs s'en vont ; les vrais que la mesure a mal placés ou mal mesurés prennent la place lue (accord 2)."""
+    F, W = relus()
+    for x, y, r in F:
+        P = P[np.hypot(P[:, 0] - x, P[:, 1] - y) > r]
+    if len(W):
+        import plantes_du_bord as pb
+        b = pb.au_bord(W[:, :2], pb.bords())[2]; d = np.hypot(P[:, None, 0] - W[None, :, 0], P[:, None, 1] - W[None, :, 1]).min(1); P = np.vstack([P[d > 0.35], np.column_stack([W[:, :3], np.full(len(W), 9.0), b, np.full(len(W), 2.0)])])
+    return P
+
+
+def accord(xy, portee=0.35):
+    """Accord des photos sur le tronc le plus proche de chaque point (0 : aucun tronc vu là)."""
+    from scipy.spatial import cKDTree
+    P = troncs()
+    if not len(P):
+        return np.zeros(len(xy))
+    d, k = cKDTree(P[:, :2]).query(xy); return np.where(d < portee, P[k, 5], 0.0)
 
 
 def _sans_remarquables(P):
@@ -418,7 +449,10 @@ def lignes_de_vue(sol):
     if not SORTIE.exists():
         return np.zeros((0, 3)), np.zeros((0, 2)), np.zeros(0)
     ids, _, C, _ = cp.poses(); C = {i[:8]: c for i, c in zip(ids, C)}; f, x, y = (PROFONDEUR, "x_l93", "y_l93") if PROFONDEUR.exists() else (SORTIE, "x_fin", "y_fin"); L = [(C[p], float(r[x]), float(r[y])) for r in csv.DictReader(open(f, encoding="utf-8")) if r.get("garde") == "1" for p in (r.get("vu_de") or "").split() if p in C]
-    A = np.array([a for a, _, _ in L]).reshape(-1, 3); T = np.array([[x, y] for _, x, y in L]).reshape(-1, 2); zt = sol(T) if len(T) else np.zeros(0); ok = np.isfinite(zt); return A[ok], T[ok], zt[ok]
+    A = np.array([a for a, _, _ in L]).reshape(-1, 3); T = np.array([[x, y] for _, x, y in L]).reshape(-1, 2); F = relus()[0]; vrai = np.ones(len(T), bool)
+    for x, y, r in F:                                                                 # aucun regard à dégager vers un tronc qui n'existe pas
+        vrai &= np.hypot(T[:, 0] - x, T[:, 1] - y) > r
+    A, T = A[vrai], T[vrai]; zt = sol(T) if len(T) else np.zeros(0); ok = np.isfinite(zt); return A[ok], T[ok], zt[ok]
 
 
 def encore_caches(P, haut, rayons, lignes):

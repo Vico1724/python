@@ -6,8 +6,9 @@ Demande du directeur : « bords irréguliers couverts d'aiguilles de pin et de t
 sol découpée tous les 25 cm avait donné un zigzag en jeu (essai du 13/11/2026) : ici, de petites plaques minces au contour fin (2,5 cm), posées
 bout à bout sur l'enrobé, 5 mm au-dessus, avec quelques feuilles, amas et cailloux détachés. Leur sorte et leur densité viennent du relevé photo
 par photo (data/reference/releve_bords). Aucune collision : la physique de la route n'en sait rien.
-Images : feuilles, gravier et terre de Poly Haven (CC0 : forest_leaves_04, gravel_ground_01, forrest_ground_03) ramenées aux teintes mesurées sur
-les photos (teinte_du_bord.py) ; aiguilles dessinées ici.
+Images : feuilles, aiguilles, gravier et terre de Poly Haven (CC0 : dry_decay_leaves, forrest_ground_03, gravel_ground_01) ramenées aux teintes mesurées
+sur les photos (teinte_du_bord.py). Le 29/12/2026 : feuilles deux fois plus petites (3 à 4 cm, celles du chêne vert), vraies aiguilles au lieu d'aiguilles
+dessinées, contraste adouci : les photos montrent un tapis fin et uni, pas une guirlande de grosses feuilles bordées de noir.
 """
 from __future__ import annotations
 
@@ -31,7 +32,7 @@ QUART = {"feuilles": (0, 0), "aiguilles": (1, 0), "gravier": (0, 1), "terre": (1
 # teintes voulues (lumière linéaire), réglées pour que chaque image ait en moyenne la couleur lue sur les photos au premier demi-mètre, dans la même lumière que
 # l'enrobé (sol_des_photos.py couleur, 29/12/2026) : feuilles 0,92 / 0,70 / 0,53 fois l'enrobé, aiguilles 0,86 / 0,66 / 0,51, gravier 1,06 / 0,90 / 0,76, terre 0,86 / 0,65 / 0,50
 TEINTE = {"feuilles": (0.197, 0.144, 0.099), "aiguilles": (0.184, 0.135, 0.095), "gravier": (0.227, 0.185, 0.142), "terre": (0.184, 0.133, 0.094)}
-CONTRASTE = 1.35
+CONTRASTE = {"feuilles": 1.75, "aiguilles": 1.05, "gravier": 1.10, "terre": 0.95}
 # Largeur d'enrobé couverte, m : trois tailles de plaque. Le bord du modèle est à 20 cm au-delà de l'enrobé VISIBLE sur les photos (bords_chaussee.RECOUVERT) ;
 # jusqu'au 29/12 les plaques n'en couvraient que 11 cm en moyenne, et pas partout : la route paraissait 25 cm trop large.
 TAILLES = {"Etroit": (0.01, 0.20), "Moyen": (0.10, 0.32), "Large": (0.25, 0.51)}
@@ -53,32 +54,20 @@ def _srvb(c):
     return np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - 0.055)
 
 
-def _aiguilles():
-    """Tapis d'aiguilles de pin d'Alep (deux par deux, 6 à 10 cm, 1 à 1,5 mm) : couleur (RVB 0-1) et relief."""
-    import cv2
-    rng = np.random.default_rng(8); n = 2 * PX; mm = COTE_M * 1000 / n; im = np.full((n, n, 3), (0.20, 0.145, 0.10), np.float32); h = np.zeros((n, n), np.float32)
-    tons = np.array([(0.56, 0.38, 0.22), (0.50, 0.33, 0.19), (0.62, 0.45, 0.28), (0.46, 0.36, 0.26), (0.40, 0.27, 0.17), (0.66, 0.52, 0.36)], np.float32)
-    for k in range(15000):
-        c = rng.uniform(-60, n + 60, 2); a = rng.uniform(0, 2 * math.pi); L = rng.uniform(60, 100) / mm; ton = tons[rng.integers(len(tons))] * rng.uniform(0.75, 1.2) * (0.55 + 0.45 * k / 15000); haut = 0.35 + 0.65 * k / 15000
-        for da in (-rng.uniform(0.04, 0.16), rng.uniform(0.04, 0.16)):
-            s = np.linspace(0, 1, 7)[:, None]; courbe = rng.uniform(-0.25, 0.25); b = a + da + courbe * s; p = c + np.cumsum(np.hstack([np.cos(b), np.sin(b)]) * L / 6, 0); q = np.round(p * 8).astype(np.int32)[None]
-            cv2.polylines(im, np.round((p + 1.5) * 8).astype(np.int32)[None], False, tuple(float(x) for x in ton * 0.35), 3, cv2.LINE_AA, 3); cv2.polylines(im, q, False, tuple(float(x) for x in ton), 2, cv2.LINE_AA, 3); cv2.polylines(h, q, False, haut, 2, cv2.LINE_AA, 3)
-    f = lambda x: cv2.resize(x, (PX, PX), interpolation=cv2.INTER_AREA)                                  # noqa: E731
-    h = f(cv2.GaussianBlur(h, (0, 0), 0.8)); gy, gx = np.gradient(h * 5.0); N = np.dstack([-gx, -gy, np.ones_like(h)]); return f(im), N / np.linalg.norm(N, axis=2, keepdims=True)
-
-
 def planche():
     """(couleur, relief DirectX) : images PIL de 2 048 pixels. Dans le cloud : les images libres d'origine sont hors du dépôt."""
     import cv2
     from PIL import Image
     C, R = np.zeros((2 * PX, 2 * PX, 3), np.float32), np.zeros((2 * PX, 2 * PX, 3), np.float32)
     for g, (i, j) in QUART.items():
-        if g == "aiguilles":
-            c, N = _aiguilles()
+        n = {"feuilles": "dry_decay_leaves", "aiguilles": "forrest_ground_03", "gravier": "gravel_ground_01", "terre": "forrest_ground_03"}[g]; c = cv2.imread(str(BRUTES / f"{n}_2k.jpg"))[..., ::-1] / 255.0; N = cv2.imread(str(BRUTES / f"{n}_nor_2k.jpg"))[..., ::-1] / 127.5 - 1.0; N[..., 1] *= -1          # OpenGL -> DirectX
+        if g == "feuilles":                                                       # l'image entière deux fois par côté : 75 cm, sans couture
+            c, N = (np.tile(cv2.resize(x, (PX // 2, PX // 2), interpolation=cv2.INTER_AREA), (2, 2, 1)) for x in (c, N)); N = N * (0.7, 0.7, 1.0)
+            a = cv2.imread(str(BRUTES / "forrest_ground_03_2k.jpg"))[:PX, :PX, ::-1] / 255.0; b = cv2.GaussianBlur(np.random.default_rng(12).normal(size=(PX, PX)), (0, 0), 28); b = np.clip(0.30 + 0.28 * b / b.std(), 0, 0.85)[..., None]; c = c * (1 - b) + a * (c.mean((0, 1)) / a.mean((0, 1))) * b          # des aiguilles entre les feuilles, par taches
         else:
-            n = {"feuilles": "forest_leaves_04", "gravier": "gravel_ground_01", "terre": "forrest_ground_03"}[g]; c = cv2.imread(str(BRUTES / f"{n}_2k.jpg"))[..., ::-1] / 255.0; N = cv2.imread(str(BRUTES / f"{n}_nor_2k.jpg"))[..., ::-1] / 127.5 - 1.0; N[..., 1] *= -1          # OpenGL -> DirectX
-            c, N = (cv2.resize(x, (PX, PX), interpolation=cv2.INTER_AREA) if g == "feuilles" else x[300:300 + PX, 300:300 + PX] for x in (c, N)); N = N / np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-6)
-        l = _lin(np.clip(c, 0, 1)); m = l.mean((0, 1)); v = np.array(TEINTE[g]); gris = l @ np.array([0.2126, 0.7152, 0.0722]); l = l * (v / m) * 0.8 + (gris / gris.mean())[..., None] * v * 0.2; k = np.clip(l / v, 1e-3, None) ** CONTRASTE; l = v * k / k.mean((0, 1))
+            o = 1000 if g == "aiguilles" else 300; c, N = (x[o:o + PX, o:o + PX] for x in (c, N))
+        N = N / np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-6)
+        l = _lin(np.clip(c, 0, 1)); m = l.mean((0, 1)); v = np.array(TEINTE[g]); gris = l @ np.array([0.2126, 0.7152, 0.0722]); l = l * (v / m) * 0.8 + (gris / gris.mean())[..., None] * v * 0.2; k = np.clip(l / v, 1e-3, None) ** CONTRASTE[g]; l = v * k / k.mean((0, 1))
         C[j * PX:(j + 1) * PX, i * PX:(i + 1) * PX] = _srvb(np.clip(l, 0, 1)); R[j * PX:(j + 1) * PX, i * PX:(i + 1) * PX] = N
     return Image.fromarray((np.clip(C, 0, 1) * 255 + 0.5).astype(np.uint8)), Image.fromarray(np.clip((R * 0.5 + 0.5) * 255 + 0.5, 0, 255).astype(np.uint8))
 

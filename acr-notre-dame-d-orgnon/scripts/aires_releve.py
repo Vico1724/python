@@ -1,6 +1,7 @@
 """Aires de gravier et entrées de chemins : écrit data/reference/aires_et_pistes.json (27/12/2026).
 
     python scripts/aires_releve.py [planche.jpg]
+    python scripts/aires_releve.py plat                  coupe les emprises déjà écrites : le gravier ne monte pas sur les talus (29/12/2026)
 
 Où : relevé des photos 360° et première lecture du parcours (liste LIEUX, PK final). Forme : gravier clair de l'orthophoto IGN à 20 cm
 (clair, peu coloré, sans végétation dans l'infrarouge, sans arbre au laser), à partir du bord de la route ; là où des arbres le cachent,
@@ -55,6 +56,41 @@ def gravier(pol):
     return [q for q in (shapely.geometry.shape(g).simplify(0.35).buffer(0) for g, k in shapes(m.astype(np.uint8), mask=m, transform=t) if k) if q.area > 12]
 
 
+PENTE_MAX = {"pierre": 23.0, "terre": 32.0}       # degrés : au-delà, ce n'est plus une aire mais un talus ; un sentier de terre peut être plus raide
+
+
+def couper(pol, route, pente):
+    """Partie de l'emprise posée sur du sol à peu près plat (relief laser lissé au mètre) et reliée à la route : le gravier ne monte pas sur le talus et ne descend pas dans le ravin."""
+    import shapely
+    from rasterio.features import shapes
+    from scipy import ndimage as ndi
+    G, t = lire("mnt_lidarhd_50cm.tif", *pol.buffer(4).bounds); gy, gx = np.gradient(ndi.gaussian_filter(G[0], 1.2), 0.5); d = np.hypot(*np.indices((5, 5)) - 2) <= 2; m = ndi.binary_opening(ndi.binary_closing(np.degrees(np.arctan(np.hypot(gx, gy))) < pente, d), d)
+    F = shapely.union_all([shapely.geometry.shape(g) for g, k in shapes(m.astype(np.uint8), mask=m, transform=t) if k]).buffer(0.25); P = pol.intersection(F).buffer(-0.35).buffer(0.35).simplify(0.25); garde = []
+    for g in sorted((g for g in getattr(P, "geoms", [P]) if g.area > 4), key=route.distance):
+        if g.distance(route) < 1.6 or any(g.distance(q) < 1.0 for q in garde):
+            garde.append(g)
+    return garde
+
+
+def a_plat():
+    """Coupe les emprises du fichier sans toucher à leurs autres mesures (rapports de couleur)."""
+    import shapely
+    import mobilier
+    rt = mobilier.Route(); D = json.loads(FICHIER.read_text(encoding="utf-8")); E = []
+    for e in D["emprises"]:
+        pol = shapely.Polygon(e["polygone_l93"]).buffer(0); a, b = e["pk_debut_m"], e["pk_fin_m"]
+        if e["genre"] == "piste" and e["note"].startswith("large piste de gravier vers la barri"):       # lue comme une bande droite devant la route : la vraie piste suit le replat du laser, barrière comprise
+            a, b = 812.0, 833.0; q = np.arange(a, b + 0.1, 1.0); pol = shapely.Polygon([rt.point(p, e["cote"], 0)[:2] for p in q] + [rt.point(p, e["cote"], 26.0)[:2] for p in q][::-1]).buffer(0)
+        route = shapely.LineString([rt.point(p, e["cote"], 0)[:2] for p in np.arange(a - 6, b + 6.1, 1.0)]); L = couper(pol, route, PENTE_MAX[e["matiere"]]) if e["genre"] in ("aire", "piste") else [pol]; s = sum(g.area for g in L)
+        if s > 0.9 * pol.area:
+            E.append(e); continue
+        print(f"  PK {e['pk_debut_m']:.0f}-{e['pk_fin_m']:.0f} {e['cote']} ({e['note'][:44]}) : {e['surface_m2']} -> {s:.0f} m2" + ("" if s >= 8 else ", ôtée"))
+        for g in L if s >= 8 else []:
+            q = np.asarray(g.exterior.coords)[:, :2]; pk, t = rt_pk(rt, q); d = np.abs(t)
+            E.append(e | {"pk_debut_m": round(float(pk.min()), 1), "pk_fin_m": round(float(pk.max()), 1), "decalage_m": round(max(float(d.min()) - 2.3, 0.0), 1), "profondeur_m": round(float(np.percentile(d, 80)) - 2.3, 1), "surface_m2": round(g.area), "polygone_l93": [[round(float(x), 1), round(float(y), 1)] for x, y in q[:-1]]})
+    D["emprises"] = E; FICHIER.write_text(json.dumps(D, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n"); print(len(E), "emprises,", sum(e["surface_m2"] for e in E), "m2")
+
+
 def main():
     import shapely
     import mobilier
@@ -97,4 +133,4 @@ def rt_pk(rt, q):
 
 
 if __name__ == "__main__":
-    main()
+    a_plat() if sys.argv[1:] == ["plat"] else main()

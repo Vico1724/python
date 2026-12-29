@@ -185,14 +185,14 @@
         "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_nor_gl_1k.jpg"
       }
     },
-    "forest_leaves_04": {
-      "role": "feuilles mortes et aiguilles du bord de l'enrobé (litiere.py)",
-      "nom": "Forest Leaves 04",
+    "dry_decay_leaves": {
+      "role": "feuilles mortes du bord de l'enrobé (litiere.py)",
+      "nom": "Dry Decay Leaves",
       "auteurs": [
-        "Rob Tuytel"
+        "Amal Kumar"
       ],
       "licence": "CC0 1.0 (domaine public), Poly Haven",
-      "page": "https://polyhaven.com/a/forest_leaves_04",
+      "page": "https://polyhaven.com/a/dry_decay_leaves",
       "utilisation": "planche du liseré, ramenée aux teintes lues sur les photos"
     },
     "gravel_ground_01": {
@@ -206,7 +206,7 @@
       "utilisation": "planche du liseré, ramenée aux teintes lues sur les photos"
     },
     "forrest_ground_03": {
-      "role": "terre du bord de l'enrobé (litiere.py)",
+      "role": "aiguilles de pin et terre du bord de l'enrobé (litiere.py)",
       "nom": "Forest Ground 03",
       "auteurs": [
         "Rob Tuytel"

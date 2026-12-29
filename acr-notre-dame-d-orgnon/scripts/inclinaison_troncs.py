@@ -14,6 +14,7 @@ photos à la fois.
 from __future__ import annotations
 
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -139,6 +140,10 @@ def lire(xy, note_min=0.24, desaccord=0.05, ecart=0.35):
     out = np.full((len(xy), 2), np.nan); f = SORTIE.with_name("troncs_profondeur.csv")
     if f.exists():                                                                    # mesurée avec le tronc lui-même sur deux photos au moins (troncs_profondeur.py)
         L = [r for r in csv.DictReader(open(f, encoding="utf-8")) if r["garde"] == "1" and r["pente_est"]]; d, k = cKDTree(np.array([(float(r["x_l93"]), float(r["y_l93"])) for r in L])).query(xy, distance_upper_bound=ecart); j = np.isfinite(d); out[j] = (np.array([(float(r["pente_est"]), float(r["pente_nord"])) for r in L]) * np.array([1.0 if r.get("precise") == "1" else 0.85 for r in L])[:, None])[k[j]]
+    import troncs_photos
+    W = troncs_photos.relus()[1]; W = W[np.isfinite(W[:, 3])]
+    if len(W):                                                                        # penchants relus à l'œil sur deux photos
+        d, k = cKDTree(W[:, :2]).query(xy, distance_upper_bound=ecart); j = np.isfinite(d); out[j] = W[k[j], 3:5]
     if not SORTIE.exists():
         return out
     L = list(csv.DictReader(open(SORTIE, encoding="utf-8"))); N = lambda k: np.array([float(r[k]) for r in L])  # noqa: E731

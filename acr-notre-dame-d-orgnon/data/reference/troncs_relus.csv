@@ -1,0 +1,262 @@
+avis,x_l93,y_l93,rayon_m,diametre_m,pente_est,pente_nord,source
+faux,919982.09,6256106.29,0.35,,,,"PK 151.4 g : rocher, relu sur deux photos"
+faux,921495.92,6255445.65,0.35,,,,"PK 2120.9 g : paroi, relu sur deux photos"
+faux,920558.12,6255850.68,0.35,,,,"PK 892.2 d : double du pin voisin, relu sur deux photos"
+faux,921814.56,6254818.01,0.35,,,,"PK 3046.8 g : double du tronc voisin, relu sur deux photos"
+faux,921434.43,6255334.04,0.35,,,,"PK 2253.0 g : paroi, aucun tronc net, relu sur deux photos"
+faux,921749.42,6254405.38,0.35,,,,"PK 3522.0 d : aucun tronc net, relu sur deux photos"
+vrai,920557.65,6255851.12,,0.55,0.179,0.431,PK 892.4 d : pin penché de 25° vers l'arrivée
+vrai,921753.58,6254931.37,,0.61,0.210,-0.248,PK 2916.0 g : pin penché de 18° vers l'arrivée
+vrai,919949.11,6256339.42,,0.36,-0.025,0.107,"PK -120.0 g : place, diamètre et penchant relus sur deux photos"
+vrai,919934.87,6256332.98,,0.43,-0.048,-0.016,PK -113.7 d : diamètre relu (vue difficile) sur deux photos
+faux,919924.27,6256322.85,0.35,,,,"PK -99.5 d : aucun tronc à cet endroit, relu sur deux photos"
+faux,919921.45,6256308.78,0.30,,,,PK -86.3 d : déplacé de 0.3 m
+vrai,919921.11,6256308.71,,0.21,-0.325,-0.035,"PK -86.3 d : place, diamètre et penchant relus sur deux photos"
+vrai,919919.67,6256303.93,,0.45,-0.289,0.051,"PK -81.2 d : place, diamètre et penchant relus sur deux photos"
+vrai,919916.51,6256303.50,,0.33,-0.124,0.022,"PK -79.8 d : place, diamètre et penchant relus sur deux photos"
+vrai,919917.58,6256298.96,,0.48,0.056,-0.130,"PK -76.0 d : place, diamètre et penchant relus sur deux photos"
+vrai,919914.31,6256288.10,,0.31,-0.128,-0.164,PK -66.0 d : diamètre relu (vue difficile) sur deux photos
+vrai,919911.68,6256287.89,,0.18,-0.190,0.122,PK -65.9 d : diamètre relu (vue difficile) sur deux photos
+vrai,919916.73,6256278.55,,0.30,-0.109,-0.065,"PK -56.8 d : place, diamètre et penchant relus sur deux photos"
+faux,919917.80,6256270.16,0.35,,,,"PK -48.5 d : double d'un tronc voisin, relu sur deux photos"
+faux,919916.69,6256268.33,0.35,,,,"PK -46.8 d : aucun tronc à cet endroit, relu sur deux photos"
+faux,919928.41,6256267.29,0.30,,,,PK -44.0 g : déplacé de 0.5 m
+vrai,919928.93,6256267.19,,0.31,-0.079,-0.023,PK -44.0 g : diamètre relu (vue difficile) sur deux photos
+vrai,919922.50,6256238.00,,0.66,0.179,-0.150,"PK -16.0 d : place, diamètre et penchant relus sur deux photos"
+vrai,919933.18,6256160.05,,0.44,0.133,0.138,"PK 63.6 g : place, diamètre et penchant relus sur deux photos"
+vrai,919936.92,6256119.23,,0.40,0.327,0.035,"PK 103.9 d : place, diamètre et penchant relus sur deux photos"
+faux,919935.13,6256118.27,0.30,,,,PK 104.2 d : déplacé de 0.8 m
+vrai,919934.37,6256118.32,,0.33,0.452,0.101,"PK 104.2 d : place, diamètre et penchant relus sur deux photos"
+faux,919982.09,6256106.29,0.35,,,,"PK 151.4 g : aucun tronc à cet endroit, relu sur deux photos"
+faux,920018.37,6256085.18,0.30,,,,PK 193.1 d : déplacé de 0.5 m
+vrai,920018.78,6256084.98,,0.29,-0.071,-0.146,"PK 193.1 d : place, diamètre et penchant relus sur deux photos"
+vrai,920042.08,6256066.43,,0.21,,,PK 224.8 d : diamètre relu (vue difficile) sur deux photos
+faux,920046.27,6256064.26,0.30,,,,PK 229.3 d : déplacé de 0.4 m
+vrai,920046.48,6256064.62,,0.41,-0.182,0.013,PK 229.3 d : diamètre relu (vue difficile) sur deux photos
+vrai,920045.77,6256062.51,,0.36,,,PK 230.3 d : diamètre relu (vue difficile) sur deux photos
+vrai,920061.08,6256047.81,,0.40,0.140,-0.217,"PK 251.8 d : place, diamètre et penchant relus sur deux photos"
+vrai,920065.09,6256044.11,,0.23,0.105,0.029,"PK 257.1 d : place, diamètre et penchant relus sur deux photos"
+faux,920072.70,6256035.65,0.30,,,,PK 268.4 d : déplacé de 0.5 m
+vrai,920073.10,6256035.96,,0.38,0.124,0.068,"PK 268.4 d : place, diamètre et penchant relus sur deux photos"
+vrai,920119.53,6255995.29,,0.28,0.043,-0.032,"PK 329.7 d : place, diamètre et penchant relus sur deux photos"
+vrai,920121.85,6255994.69,,0.22,0.039,-0.009,"PK 332.1 d : place, diamètre et penchant relus sur deux photos"
+vrai,920122.95,6255993.26,,0.25,,,PK 333.9 d : diamètre relu (vue difficile) sur deux photos
+vrai,920129.56,6255986.49,,0.27,0.068,-0.020,"PK 343.3 d : place, diamètre et penchant relus sur deux photos"
+vrai,920168.27,6255961.37,,0.23,-0.004,0.214,"PK 389.7 d : place, diamètre et penchant relus sur deux photos"
+vrai,920170.77,6255958.46,,0.27,0.133,-0.004,"PK 393.6 d : place, diamètre et penchant relus sur deux photos"
+vrai,920188.81,6255944.76,,0.33,-0.019,-0.057,"PK 415.6 g : place, diamètre et penchant relus sur deux photos"
+faux,920190.95,6255929.62,0.30,,,,PK 429.0 d : déplacé de 0.3 m
+vrai,920191.28,6255929.54,,0.22,0.050,-0.030,PK 429.0 d : diamètre relu (vue difficile) sur deux photos
+vrai,920192.20,6255930.17,,0.19,0.007,0.101,PK 429.7 d : diamètre relu (vue difficile) sur deux photos
+faux,920198.98,6255932.62,0.30,,,,PK 432.3 g : déplacé de 0.5 m
+vrai,920199.51,6255932.62,,0.52,0.004,0.088,"PK 432.3 g : place, diamètre et penchant relus sur deux photos"
+faux,920199.24,6255932.04,0.35,,,,"PK 432.9 g : double d'un tronc voisin, relu sur deux photos"
+faux,920199.94,6255932.41,0.30,,,,PK 433.1 g : déplacé de 0.5 m
+vrai,920199.55,6255932.79,,0.51,0.041,0.096,"PK 433.1 g : place, diamètre et penchant relus sur deux photos"
+faux,920200.39,6255919.05,0.30,,,,PK 442.0 d : déplacé de 0.4 m
+vrai,920200.50,6255919.45,,0.30,-0.018,-0.239,PK 442.0 d : diamètre relu (vue difficile) sur deux photos
+vrai,920248.56,6255900.80,,0.20,-0.003,-0.003,PK 492.3 d : diamètre relu (vue difficile) sur deux photos
+vrai,920254.81,6255900.03,,0.17,-0.068,0.013,PK 499.6 d : diamètre relu (vue difficile) sur deux photos
+vrai,920272.18,6255893.07,,0.47,0.077,0.140,"PK 516.8 d : place, diamètre et penchant relus sur deux photos"
+vrai,920289.82,6255892.94,,0.31,0.165,-0.075,"PK 533.9 d : place, diamètre et penchant relus sur deux photos"
+vrai,920298.16,6255892.63,,0.27,-0.019,0.051,"PK 542.7 d : place, diamètre et penchant relus sur deux photos"
+vrai,920319.06,6255890.71,,0.45,0.152,0.236,"PK 563.0 g : place, diamètre et penchant relus sur deux photos"
+vrai,920334.80,6255881.75,,0.39,-0.020,-0.073,"PK 581.1 g : place, diamètre et penchant relus sur deux photos"
+vrai,920350.92,6255864.37,,0.32,0.079,-0.007,"PK 603.9 d : place, diamètre et penchant relus sur deux photos"
+vrai,920368.67,6255853.90,,0.31,0.117,0.040,"PK 623.2 d : place, diamètre et penchant relus sur deux photos"
+vrai,920443.08,6255857.51,,0.20,-0.051,0.060,"PK 699.3 d : place, diamètre et penchant relus sur deux photos"
+faux,920446.60,6255857.27,0.30,,,,PK 702.5 d : déplacé de 0.4 m
+vrai,920446.79,6255856.96,,0.41,0.100,0.043,"PK 702.5 d : place, diamètre et penchant relus sur deux photos"
+faux,920447.24,6255857.42,0.30,,,,PK 703.1 d : déplacé de 0.7 m
+vrai,920446.91,6255856.84,,0.43,0.034,0.077,"PK 703.1 d : place, diamètre et penchant relus sur deux photos"
+faux,920447.20,6255853.64,0.30,,,,PK 703.9 d : déplacé de 0.4 m
+vrai,920447.03,6255854.02,,0.41,0.054,-0.135,"PK 703.9 d : place, diamètre et penchant relus sur deux photos"
+vrai,920463.84,6255854.78,,0.28,,,"PK 720.0 d : place, diamètre et penchant relus sur deux photos"
+faux,920478.20,6255850.19,0.35,,,,"PK 735.4 d : double d'un tronc voisin, relu sur deux photos"
+faux,920495.27,6255838.89,0.35,,,,"PK 758.3 d : double d'un tronc voisin, relu sur deux photos"
+vrai,920517.89,6255811.70,,0.30,-0.033,0.013,"PK 793.6 d : place, diamètre et penchant relus sur deux photos"
+faux,920544.15,6255785.60,0.30,,,,PK 828.1 d : déplacé de 0.4 m
+vrai,920543.71,6255785.67,,0.13,,,PK 828.1 d : diamètre relu (vue difficile) sur deux photos
+vrai,920540.96,6255798.64,,0.39,-0.211,-0.222,"PK 835.9 g : place, diamètre et penchant relus sur deux photos"
+faux,920555.39,6255807.26,0.30,,,,PK 848.0 d : déplacé de 0.6 m
+vrai,920555.89,6255807.62,,0.26,0.277,-0.030,"PK 848.0 d : place, diamètre et penchant relus sur deux photos"
+faux,920547.01,6255836.05,0.30,,,,PK 875.0 g : déplacé de 0.7 m
+vrai,920546.38,6255836.30,,0.42,-0.068,0.000,"PK 875.0 g : place, diamètre et penchant relus sur deux photos"
+vrai,920558.15,6255838.33,,0.10,0.008,0.034,PK 878.0 d : diamètre relu (vue difficile) sur deux photos
+vrai,920546.25,6255839.57,,0.30,0.097,-0.085,"PK 878.5 g : place, diamètre et penchant relus sur deux photos"
+vrai,920544.42,6255843.37,,0.29,0.008,-0.029,"PK 882.2 g : place, diamètre et penchant relus sur deux photos"
+vrai,920548.18,6255848.52,,0.42,0.026,0.044,"PK 887.0 g : place, diamètre et penchant relus sur deux photos"
+faux,920558.12,6255850.68,0.35,,,,"PK 892.2 d : double d'un tronc voisin, relu sur deux photos"
+vrai,920590.94,6255901.43,,0.26,-0.038,0.095,PK 954.2 g : diamètre relu (vue difficile) sur deux photos
+vrai,920601.89,6255912.80,,0.16,0.000,0.000,"PK 970.2 g : place, diamètre et penchant relus sur deux photos"
+faux,920684.44,6255911.29,0.30,,,,PK 1055.6 g : déplacé de 0.4 m
+vrai,920684.83,6255911.28,,0.34,-0.021,0.000,"PK 1055.6 g : place, diamètre et penchant relus sur deux photos"
+faux,920726.66,6255839.88,0.35,,,,"PK 1139.6 d : aucun tronc à cet endroit, relu sur deux photos"
+vrai,920746.63,6255831.22,,0.29,,,PK 1160.1 d : diamètre relu (vue difficile) sur deux photos
+vrai,920757.82,6255838.37,,0.21,-0.152,-0.048,PK 1169.5 g : diamètre relu (vue difficile) sur deux photos
+vrai,920769.43,6255837.40,,0.43,0.035,-0.027,PK 1179.6 g : diamètre relu (vue difficile) sur deux photos
+vrai,920815.01,6255804.24,,0.22,-0.027,0.037,PK 1236.6 g : diamètre relu (vue difficile) sur deux photos
+faux,920829.40,6255799.46,0.35,,,,"PK 1252.6 g : double d'un tronc voisin, relu sur deux photos"
+vrai,920829.52,6255798.76,,0.38,0.017,0.275,"PK 1252.7 g : place, diamètre et penchant relus sur deux photos"
+faux,920846.25,6255797.85,0.30,,,,PK 1269.9 g : déplacé de 0.9 m
+vrai,920846.19,6255796.96,,0.42,0.034,0.357,"PK 1269.9 g : place, diamètre et penchant relus sur deux photos"
+vrai,920870.52,6255794.83,,0.28,-0.163,-0.065,"PK 1294.0 g : place, diamètre et penchant relus sur deux photos"
+faux,920895.89,6255793.40,0.35,,,,"PK 1319.5 g : double d'un tronc voisin, relu sur deux photos"
+vrai,920935.15,6255790.71,,0.39,0.013,0.014,"PK 1358.6 g : place, diamètre et penchant relus sur deux photos"
+faux,920990.62,6255755.66,0.30,,,,PK 1422.9 g : déplacé de 0.4 m
+vrai,920990.41,6255755.28,,0.39,0.284,0.225,"PK 1422.9 g : place, diamètre et penchant relus sur deux photos"
+vrai,920993.04,6255741.08,,0.25,,,PK 1432.6 d : diamètre relu (vue difficile) sur deux photos
+vrai,921005.44,6255747.57,,0.34,-0.053,0.105,"PK 1441.9 g : place, diamètre et penchant relus sur deux photos"
+vrai,921042.94,6255747.79,,0.36,-0.006,-0.045,"PK 1480.6 g : place, diamètre et penchant relus sur deux photos"
+vrai,921060.70,6255740.10,,0.43,0.003,-0.060,"PK 1496.5 d : place, diamètre et penchant relus sur deux photos"
+vrai,921076.49,6255758.33,,0.31,-0.001,-0.000,"PK 1516.3 g : place, diamètre et penchant relus sur deux photos"
+vrai,921146.46,6255738.73,,0.36,-0.002,-0.009,"PK 1587.8 g : place, diamètre et penchant relus sur deux photos"
+vrai,921150.06,6255736.86,,0.23,,,PK 1591.9 g : diamètre relu (vue difficile) sur deux photos
+faux,921227.52,6255695.67,0.30,,,,PK 1682.7 g : déplacé de 0.3 m
+vrai,921227.80,6255695.48,,0.40,0.082,-0.020,"PK 1682.7 g : place, diamètre et penchant relus sur deux photos"
+faux,921230.14,6255694.59,0.35,,,,"PK 1685.5 g : aucun tronc à cet endroit, relu sur deux photos"
+vrai,921234.16,6255694.77,,0.33,0.032,-0.042,"PK 1689.2 g : place, diamètre et penchant relus sur deux photos"
+faux,921234.90,6255694.45,0.35,,,,"PK 1690.2 g : double d'un tronc voisin, relu sur deux photos"
+vrai,921236.26,6255693.99,,0.49,0.083,-0.093,"PK 1691.3 g : place, diamètre et penchant relus sur deux photos"
+faux,921245.05,6255681.21,0.30,,,,PK 1702.5 d : déplacé de 0.6 m
+vrai,921245.07,6255681.76,,0.32,0.023,0.178,"PK 1702.5 d : place, diamètre et penchant relus sur deux photos"
+vrai,921267.60,6255682.58,,0.18,-0.011,0.082,"PK 1724.3 d : place, diamètre et penchant relus sur deux photos"
+vrai,921282.97,6255687.34,,0.29,0.009,-0.000,"PK 1739.3 g : place, diamètre et penchant relus sur deux photos"
+vrai,921287.43,6255688.45,,0.32,,,PK 1743.3 g : diamètre relu (vue difficile) sur deux photos
+vrai,921312.56,6255682.63,,0.24,0.068,-0.042,"PK 1768.8 g : place, diamètre et penchant relus sur deux photos"
+vrai,921320.79,6255686.16,,0.21,-0.002,0.033,PK 1776.3 g : diamètre relu (vue difficile) sur deux photos
+vrai,921345.81,6255674.78,,0.26,0.043,-0.008,"PK 1802.1 g : place, diamètre et penchant relus sur deux photos"
+vrai,921347.94,6255672.73,,0.34,-0.064,-0.129,PK 1804.9 g : diamètre relu (vue difficile) sur deux photos
+vrai,921349.08,6255671.25,,0.31,0.003,-0.015,"PK 1806.5 g : place, diamètre et penchant relus sur deux photos"
+vrai,921379.23,6255654.73,,0.21,0.186,0.003,PK 1840.3 g : diamètre relu (vue difficile) sur deux photos
+vrai,921393.58,6255639.91,,0.22,0.024,-0.033,PK 1860.0 g : diamètre relu (vue difficile) sur deux photos
+vrai,921401.49,6255631.48,,0.27,-0.022,0.130,PK 1871.5 g : diamètre relu (vue difficile) sur deux photos
+faux,921399.68,6255621.66,0.35,,,,"PK 1878.0 d : aucun tronc à cet endroit, relu sur deux photos"
+vrai,921437.32,6255566.24,,0.35,,,"PK 1951.2 g : caché sur les deux photos, diamètre ramené à 0,35 m par prudence"
+faux,921420.29,6255561.09,0.30,,,,PK 1964.6 d : déplacé de 0.4 m
+vrai,921420.10,6255560.69,,0.34,-0.079,0.011,"PK 1964.6 d : place, diamètre et penchant relus sur deux photos"
+vrai,921447.33,6255502.53,,0.18,0.024,-0.059,PK 2045.7 g : diamètre relu (vue difficile) sur deux photos
+vrai,921463.08,6255481.92,,0.35,,,"PK 2070.8 d : caché sur les deux photos, diamètre ramené à 0,35 m par prudence"
+faux,921463.44,6255478.41,0.35,,,,"PK 2073.3 d : aucun tronc à cet endroit, relu sur deux photos"
+vrai,921496.15,6255445.84,,0.19,0.085,0.099,PK 2120.9 g : diamètre relu (vue difficile) sur deux photos
+vrai,921501.41,6255439.13,,0.14,-0.088,-0.020,PK 2128.6 g : diamètre relu (vue difficile) sur deux photos
+faux,921486.00,6255422.36,0.30,,,,PK 2145.7 d : déplacé de 0.5 m
+vrai,921485.76,6255422.75,,0.31,0.013,-0.020,PK 2145.7 d : diamètre relu (vue difficile) sur deux photos
+vrai,921472.64,6255395.50,,0.30,,,"PK 2180.1 d : place, diamètre et penchant relus sur deux photos"
+faux,921467.63,6255390.16,0.35,,,,"PK 2188.3 d : aucun tronc à cet endroit, relu sur deux photos"
+vrai,921441.94,6255361.24,,0.39,-0.200,-0.021,"PK 2225.9 d : place, diamètre et penchant relus sur deux photos"
+faux,921430.95,6255351.98,0.35,,,,"PK 2239.1 d : aucun tronc à cet endroit, relu sur deux photos"
+vrai,921434.43,6255334.04,,0.35,,,"PK 2253.0 g : caché sur les deux photos, diamètre ramené à 0,35 m par prudence"
+vrai,921405.24,6255275.15,,0.29,0.033,-0.077,"PK 2324.0 d : place, diamètre et penchant relus sur deux photos"
+vrai,921416.06,6255251.58,,0.19,0.001,-0.001,PK 2350.9 d : diamètre relu (vue difficile) sur deux photos
+vrai,921423.03,6255246.48,,0.31,0.029,-0.137,"PK 2358.5 d : place, diamètre et penchant relus sur deux photos"
+faux,921420.17,6255238.83,0.35,,,,"PK 2365.6 d : aucun tronc à cet endroit, relu sur deux photos"
+vrai,921423.83,6255225.60,,0.62,0.020,-0.051,"PK 2380.1 d : place, diamètre et penchant relus sur deux photos"
+faux,921436.08,6255224.74,0.30,,,,PK 2382.5 g : déplacé de 0.7 m
+vrai,921436.74,6255224.90,,0.16,-0.390,0.127,"PK 2382.5 g : place, diamètre et penchant relus sur deux photos"
+faux,921426.91,6255217.36,0.30,,,,PK 2389.3 d : déplacé de 0.7 m
+vrai,921427.06,6255216.69,,0.35,-0.085,-0.107,"PK 2389.3 d : place, diamètre et penchant relus sur deux photos"
+vrai,921426.01,6255213.06,,0.38,0.109,-0.240,"PK 2393.6 d : place, diamètre et penchant relus sur deux photos"
+vrai,921427.31,6255207.74,,0.48,-0.078,-0.154,"PK 2399.4 d : place, diamètre et penchant relus sur deux photos"
+faux,921425.54,6255199.94,0.35,,,,"PK 2407.7 d : double d'un tronc voisin, relu sur deux photos"
+vrai,921424.60,6255163.67,,0.12,-0.023,-0.295,"PK 2444.4 g : place, diamètre et penchant relus sur deux photos"
+vrai,921568.71,6255118.75,,0.25,-0.011,-0.007,PK 2620.1 d : diamètre relu (vue difficile) sur deux photos
+faux,921680.85,6255005.22,0.35,,,,"PK 2793.0 g : aucun tronc à cet endroit, relu sur deux photos"
+vrai,921684.42,6254961.79,,0.37,-0.068,-0.025,"PK 2842.6 d : place, diamètre et penchant relus sur deux photos"
+vrai,921687.40,6254959.91,,0.32,0.152,-0.120,"PK 2846.1 d : place, diamètre et penchant relus sur deux photos"
+faux,921688.70,6254956.07,0.30,,,,PK 2849.2 d : déplacé de 0.5 m
+vrai,921688.33,6254955.71,,0.24,0.170,-0.180,"PK 2849.2 d : place, diamètre et penchant relus sur deux photos"
+vrai,921692.74,6254955.63,,0.24,,,PK 2852.6 d : diamètre relu (vue difficile) sur deux photos
+vrai,921770.40,6254891.48,,0.54,-0.001,-0.001,"PK 2957.4 d : place, diamètre et penchant relus sur deux photos"
+vrai,921785.26,6254852.79,,0.25,,,PK 3002.3 d : diamètre relu (vue difficile) sur deux photos
+faux,921801.76,6254819.58,0.35,,,,"PK 3038.2 d : aucun tronc à cet endroit, relu sur deux photos"
+faux,921814.49,6254816.70,0.35,,,,"PK 3047.8 g : double d'un tronc voisin, relu sur deux photos"
+vrai,921799.00,6254660.52,,0.22,-0.004,-0.011,PK 3221.3 g : diamètre relu (vue difficile) sur deux photos
+faux,921803.18,6254637.06,0.30,,,,PK 3247.9 g : déplacé de 1.1 m
+vrai,921802.57,6254636.10,,0.27,0.200,0.169,"PK 3247.9 g : place, diamètre et penchant relus sur deux photos"
+vrai,921812.86,6254604.24,,0.31,0.034,0.003,"PK 3282.1 g : place, diamètre et penchant relus sur deux photos"
+vrai,921807.84,6254599.41,,0.31,-0.080,-0.059,"PK 3284.9 d : place, diamètre et penchant relus sur deux photos"
+faux,921787.53,6254528.30,0.30,,,,PK 3366.4 g : déplacé de 0.6 m
+vrai,921787.28,6254527.74,,0.64,-0.249,0.021,"PK 3366.4 g : place, diamètre et penchant relus sur deux photos"
+faux,921777.16,6254504.33,0.35,,,,"PK 3392.0 d : aucun tronc à cet endroit, relu sur deux photos"
+faux,921789.28,6254488.14,0.35,,,,"PK 3410.8 g : aucun tronc à cet endroit, relu sur deux photos"
+faux,921803.01,6254453.53,0.30,,,,PK 3447.3 g : déplacé de 0.9 m
+vrai,921803.91,6254453.84,,0.48,0.225,-0.103,"PK 3447.3 g : place, diamètre et penchant relus sur deux photos"
+faux,921798.50,6254430.71,0.30,,,,PK 3467.7 g : déplacé de 0.6 m
+vrai,921798.22,6254430.13,,0.19,-0.021,0.075,"PK 3467.7 g : place, diamètre et penchant relus sur deux photos"
+vrai,921795.61,6254421.94,,0.56,0.055,-0.164,"PK 3475.2 g : place, diamètre et penchant relus sur deux photos"
+faux,921607.03,6254327.45,0.35,,,,"PK 3684.5 g : aucun tronc à cet endroit, relu sur deux photos"
+faux,921481.03,6254241.40,0.35,,,,"PK 3839.6 d : aucun tronc à cet endroit, relu sur deux photos"
+vrai,921477.73,6254211.70,,0.21,0.069,-0.026,PK 3868.1 g : diamètre relu (vue difficile) sur deux photos
+faux,921469.09,6254179.72,0.30,,,,PK 3901.8 g : déplacé de 0.8 m
+vrai,921468.48,6254180.30,,0.17,-0.032,0.128,"PK 3901.8 g : place, diamètre et penchant relus sur deux photos"
+faux,921459.52,6254180.31,0.35,,,,"PK 3903.2 d : double d'un tronc voisin, relu sur deux photos"
+faux,921462.99,6254152.32,0.35,,,,"PK 3930.1 g : double d'un tronc voisin, relu sur deux photos"
+faux,921452.45,6254141.30,0.30,,,,PK 3943.0 d : déplacé de 1.3 m
+vrai,921451.48,6254140.51,,0.63,0.281,-0.051,"PK 3943.0 d : place, diamètre et penchant relus sur deux photos"
+faux,921451.61,6254139.72,0.30,,,,PK 3944.8 d : déplacé de 0.8 m
+vrai,921451.60,6254140.53,,0.61,0.339,-0.076,"PK 3944.8 d : place, diamètre et penchant relus sur deux photos"
+vrai,921428.10,6254095.38,,0.32,-0.006,0.016,"PK 3996.7 d : place, diamètre et penchant relus sur deux photos"
+faux,921365.68,6253976.43,0.35,,,,"PK 4133.2 g : double d'un tronc voisin, relu sur deux photos"
+faux,921346.51,6253955.80,0.35,,,,"PK 4158.4 d : double d'un tronc voisin, relu sur deux photos"
+vrai,921346.09,6253948.48,,0.38,0.123,-0.054,"PK 4165.6 d : place, diamètre et penchant relus sur deux photos"
+vrai,921294.68,6253828.65,,0.36,0.039,0.006,"PK 4298.4 d : place, diamètre et penchant relus sur deux photos"
+vrai,921254.26,6253768.12,,0.14,0.006,-0.001,"PK 4373.5 d : place, diamètre et penchant relus sur deux photos"
+vrai,921168.82,6253726.49,,0.15,-0.066,0.003,PK 4468.9 g : diamètre relu (vue difficile) sur deux photos
+vrai,921145.27,6253737.97,,0.45,0.011,-0.098,"PK 4493.6 d : place, diamètre et penchant relus sur deux photos"
+vrai,921094.98,6253734.55,,0.20,0.095,0.228,PK 4543.3 g : diamètre relu (vue difficile) sur deux photos
+faux,921058.95,6253737.15,0.30,,,,PK 4579.9 g : déplacé de 0.4 m
+vrai,921058.87,6253736.71,,0.17,0.157,0.076,"PK 4579.9 g : place, diamètre et penchant relus sur deux photos"
+vrai,921026.17,6253754.83,,0.56,-0.031,0.010,"PK 4614.9 d : place, diamètre et penchant relus sur deux photos"
+vrai,920975.70,6253756.47,,0.36,0.201,-0.256,"PK 4663.9 d : place, diamètre et penchant relus sur deux photos"
+vrai,920974.13,6253758.25,,0.38,-0.008,-0.113,"PK 4664.7 d : place, diamètre et penchant relus sur deux photos"
+faux,920947.75,6253732.93,0.30,,,,PK 4699.2 d : déplacé de 0.5 m
+vrai,920947.76,6253733.46,,0.23,0.004,-0.057,PK 4699.2 d : diamètre relu (vue difficile) sur deux photos
+faux,920926.36,6253710.78,0.30,,,,PK 4729.4 d : déplacé de 0.9 m
+vrai,920925.63,6253711.36,,0.30,0.121,0.002,"PK 4729.4 d : place, diamètre et penchant relus sur deux photos"
+vrai,920925.09,6253701.59,,0.23,0.000,0.000,"PK 4737.4 d : place, diamètre et penchant relus sur deux photos"
+faux,920927.82,6253683.84,0.30,,,,PK 4752.8 g : déplacé de 0.9 m
+vrai,920927.00,6253684.29,,0.13,-0.064,0.086,"PK 4752.8 g : place, diamètre et penchant relus sur deux photos"
+faux,920912.94,6253685.08,0.30,,,,PK 4755.8 d : déplacé de 0.5 m
+vrai,920912.60,6253685.50,,0.40,-0.121,0.285,"PK 4755.8 d : place, diamètre et penchant relus sur deux photos"
+vrai,920999.02,6253563.80,,0.57,-0.107,0.096,"PK 4911.0 d : place, diamètre et penchant relus sur deux photos"
+vrai,921026.30,6253557.85,,0.40,0.050,-0.069,"PK 4940.0 d : place, diamètre et penchant relus sur deux photos"
+vrai,921124.12,6253505.53,,0.32,0.025,0.102,"PK 5076.0 g : place, diamètre et penchant relus sur deux photos"
+faux,921125.35,6253480.83,0.35,,,,"PK 5100.1 g : double d'un tronc voisin, relu sur deux photos"
+vrai,921123.97,6253475.66,,0.57,0.072,-0.169,"PK 5105.2 g : place, diamètre et penchant relus sur deux photos"
+faux,921165.34,6253415.41,0.35,,,,"PK 5187.3 g : aucun tronc à cet endroit, relu sur deux photos"
+vrai,921174.63,6253373.28,,0.23,0.216,-0.012,"PK 5245.0 g : place, diamètre et penchant relus sur deux photos"
+vrai,921173.77,6253386.39,,0.21,-0.020,0.013,PK 5251.7 d : diamètre relu (vue difficile) sur deux photos
+vrai,921170.12,6253389.16,,0.23,0.041,0.042,PK 5256.3 d : diamètre relu (vue difficile) sur deux photos
+vrai,921125.15,6253384.07,,0.32,0.039,0.106,"PK 5303.2 g : place, diamètre et penchant relus sur deux photos"
+vrai,921113.75,6253377.84,,0.26,0.050,0.201,"PK 5316.5 g : place, diamètre et penchant relus sur deux photos"
+vrai,921099.71,6253383.35,,0.26,0.103,0.021,PK 5325.0 d : diamètre relu (vue difficile) sur deux photos
+faux,921075.78,6253324.91,0.30,,,,PK 5385.0 g : déplacé de 0.5 m
+vrai,921075.80,6253325.40,,0.15,0.000,0.045,PK 5385.0 g : diamètre relu (vue difficile) sur deux photos
+vrai,921065.00,6253315.68,,0.69,-0.053,0.073,"PK 5398.3 g : place, diamètre et penchant relus sur deux photos"
+faux,921055.17,6253303.87,0.30,,,,PK 5413.1 g : déplacé de 0.4 m
+vrai,921055.09,6253304.29,,0.31,-0.050,0.101,"PK 5413.1 g : place, diamètre et penchant relus sur deux photos"
+vrai,921022.17,6253248.98,,0.33,0.028,0.012,PK 5478.0 d : diamètre relu (vue difficile) sur deux photos
+faux,921039.42,6253239.27,0.30,,,,PK 5491.6 g : déplacé de 0.6 m
+vrai,921039.09,6253238.78,,0.20,0.098,0.015,PK 5491.6 g : diamètre relu (vue difficile) sur deux photos
+vrai,921005.59,6253189.45,,0.57,0.046,-0.090,PK 5564.5 d : diamètre relu (vue difficile) sur deux photos
+vrai,920992.22,6253178.78,,0.23,0.005,-0.027,"PK 5580.0 d : place, diamètre et penchant relus sur deux photos"
+vrai,920961.67,6253126.28,,0.35,,,"PK 5639.0 d : caché sur les deux photos, diamètre ramené à 0,35 m par prudence"
+faux,920959.07,6253100.98,0.35,,,,"PK 5661.1 g : aucun tronc à cet endroit, relu sur deux photos"
+faux,920908.08,6253084.27,0.30,,,,PK 5711.0 d : déplacé de 0.5 m
+vrai,920907.97,6253084.72,,0.22,-0.017,0.063,PK 5711.0 d : diamètre relu (vue difficile) sur deux photos
+vrai,920909.49,6253068.60,,0.15,-0.021,-0.011,PK 5722.6 g : diamètre relu (vue difficile) sur deux photos
+faux,921056.57,6253077.03,0.30,,,,PK 5919.5 d : déplacé de 0.8 m
+vrai,921055.80,6253076.83,,0.33,0.130,-0.049,"PK 5919.5 d : place, diamètre et penchant relus sur deux photos"
+faux,921067.78,6253081.09,0.30,,,,PK 5931.4 d : déplacé de 0.9 m
+vrai,921068.20,6253081.89,,0.47,0.003,0.008,"PK 5931.4 d : place, diamètre et penchant relus sur deux photos"
+faux,921140.58,6253114.17,0.30,,,,PK 6017.0 d : déplacé de 0.4 m
+vrai,921140.49,6253113.78,,0.43,0.029,-0.197,PK 6017.0 d : diamètre relu (vue difficile) sur deux photos
+vrai,921140.21,6253116.97,,0.35,,,"PK 6019.7 d : caché sur les deux photos, diamètre ramené à 0,35 m par prudence"
+faux,921134.32,6253127.18,0.30,,,,PK 6028.4 g : déplacé de 0.4 m
+vrai,921134.55,6253127.46,,0.36,0.183,0.141,PK 6028.4 g : diamètre relu (vue difficile) sur deux photos
+faux,921180.53,6253171.17,0.35,,,,"PK 6093.4 d : aucun tronc à cet endroit, relu sur deux photos"
+vrai,921212.68,6253178.51,,0.20,-0.143,0.040,PK 6127.8 d : diamètre relu (vue difficile) sur deux photos
+vrai,921230.37,6253187.29,,0.32,0.209,-0.193,"PK 6146.4 d : place, diamètre et penchant relus sur deux photos"
+vrai,921232.44,6253194.44,,0.46,-0.045,0.051,"PK 6150.8 g : place, diamètre et penchant relus sur deux photos"
+vrai,920925.87,6253702.92,,0.24,0.041,0.133,"PK 4736,0 d, à 1,1 m du bord : pin écarté à tort de l’inventaire, vu sur quatre photos"

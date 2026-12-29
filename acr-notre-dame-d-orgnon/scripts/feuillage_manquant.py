@@ -242,7 +242,7 @@ def _planter(pb, F, r, ess, sol, B, vus):
     if len(vus):
         d = np.hypot(*(vus[:, :2] - cime).T); k = np.flatnonzero(d < portee)
         if len(k):
-            k = k[int(np.argmax(vus[k, 3] / (1 + 0.5 * d[k])))]; P, diam = vus[k, :2], float(np.clip(vus[k, 2], 0.12, 0.8))
+            k = k[int(np.argmax(vus[k, 3] / (1 + 0.5 * d[k])))]; P, diam = vus[k, :2], float(np.clip(vus[k, 2], 0.12, min(1.5 * diam + 0.05, 0.8)))
     if P is None:
         pk, t, b, _ = pb.au_bord(cime[None], B); recul = max(4.2 - float(b[0]), 0.0)
         if recul > 0.32 * h:

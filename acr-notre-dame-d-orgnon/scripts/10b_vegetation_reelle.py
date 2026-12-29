@@ -260,7 +260,12 @@ def main():
     # pied : jamais sur la route ; un pied non vu reste à 1,2 m au moins
     pk, t, b, zr = pb.au_bord(V["xy"], B); vu = V["photo"] | (np.hypot(*(V["xy"] - V["c"]).T) > 0.01); mini = np.where(buis, 0.55 * V["R"], np.where(V["photo"], 0.25, np.where(vu, 0.5, 1.2 + 1.1 * rng.random(n)))); court = np.maximum(mini - b, 0)
     V["xy"] = V["xy"] + pb.vers_l_exterieur(pk, t) * court[:, None]; deplaces = int(((court > 0) & ~buis).sum()); loin_ = court > 4.5; pk, t, b, zr = pb.au_bord(V["xy"], B); _, _, bc, _ = pb.au_bord(V["c"], B); ext = pb.vers_l_exterieur(pk, t)
+    # NDO (29/12/2026) : un arbre du haut d'une paroi n'a pas son pied dans la face de la roche (pieds_sur_roche.py)
+    import pieds_sur_roche
+    pied0 = V["xy"].copy(); V["xy"], sans_, bilan["pieds_sur_la_roche"] = pieds_sur_roche.vers_la_crete(V["xy"], ext, ~buis & ~bout, V["photo"] & (troncs_photos.accord(pied0) > 1.4), sol); bout = bout | sans_; pk, t, b, zr = pb.au_bord(V["xy"], B)
     z = sol(V["xy"]); z = np.where(np.isfinite(z), z, zr); dz = z - zr
+    # NDO (29/12/2026) : le laser compte la hauteur depuis le sol sous la cime ; un pied posé plus haut ou plus bas sur le talus ne monte ni ne descend l'arbre
+    zc = sol(V["c"]); mont_ = np.where(buis | ~np.isfinite(zc), 0.0, np.clip(zc - z, -0.3 * V["H"], 0.3 * V["H"])); V["H"] = V["H"] + mont_; V["base"] = np.where(buis, V["base"], np.maximum(V["base"] + mont_, 0.0)); bilan["cimes_remises_a_leur_altitude"] = {"arbres": int((np.abs(mont_) > 0.5).sum()), "ecart_median_m": round(float(np.median(np.abs(mont_[np.abs(mont_) > 0.5]))), 2) if (np.abs(mont_) > 0.5).any() else 0.0}
     # les troncs que les photos montrent restent visibles : feuillages relevés, buissons rabattus (jamais de plus de 70 %)
     mini, maxi, vues = troncs_photos.degager(V["c"], V["R"], V["H"], z, buis, sol); bas_ = np.where(buis, np.maximum(maxi, 0.3 * V["H"]), np.inf); bilan["troncs_a_voir"] = {"lignes_de_vue": vues, "feuillages_releves": int((mini > V["base"]).sum()), "buissons_rabattus": int((bas_ < V["H"]).sum())}; V["H"] = np.minimum(V["H"], bas_)
     # penché : du pied vers la vraie cime
@@ -269,7 +274,7 @@ def main():
     alea = rng.random(n); reste = d - u * (np.tan(np.radians(ang)) * 0.62 * V["H"])[:, None]; long_ = np.hypot(*reste.T); h_j = np.maximum(np.maximum(V["base"], mini) + 0.15 * (V["H"] - V["base"]), 0.6); touffe = np.array([str(f)[:1] == "B" for f in V["forme"]]) | ((V["H"] < 9.5) & (V["base"] < 3.2) & (alea < 0.5) & ~np.array(["pin" in e for e in V["ess"]])); rattrape = np.where(touffe, np.maximum((0.21 - np.tan(np.radians(ang))) * h_j + 0.3, 0.3), np.maximum((pb.DEPORT_MAX - np.tan(np.radians(ang))) * h_j + 0.2, 0.2))          # NDO (29/12/2026) : un tronc se courbe, il ne se couche pas
     dec = np.where((buis | (long_ < 0.05))[:, None], 0.0, reste * np.minimum(1.0, np.minimum(0.5 * V["R"] + 0.2, rattrape) / np.maximum(long_, 1e-6))[:, None]); long_ = np.hypot(*dec.T)
     import inclinaison_troncs
-    pente = inclinaison_troncs.lire(V["xy"]); bilan["troncs_a_pente_mesuree"] = int(np.isfinite(pente[:, 0]).sum()); pente *= np.minimum(1.0, 0.44 / np.maximum(np.hypot(*pente.T), 1e-6))[:, None]; mesure = np.isfinite(pente[:, 0]) & ~buis & ~bout; pente = np.where(np.isfinite(pente), pente, np.clip(np.random.default_rng(1003).normal(0, 0.05, (n, 2)), -0.12, 0.12))
+    pente = inclinaison_troncs.lire(pied0); bilan["troncs_a_pente_mesuree"] = int(np.isfinite(pente[:, 0]).sum()); pente *= np.minimum(1.0, 0.44 / np.maximum(np.hypot(*pente.T), 1e-6))[:, None]; mesure = np.isfinite(pente[:, 0]) & ~buis & ~bout; pente = np.where(np.isfinite(pente), pente, np.clip(np.random.default_rng(1003).normal(0, 0.05, (n, 2)), -0.12, 0.12))
     # NDO (29/12/2026) : penchant mesuré sur les photos : le tronc le suit (à un léger cintre près) et le houppier se met à son bout, tourné vers la cime du laser. Avant, le tronc
     # visait la cime : un pin droit du PK 2425 se couchait de vingt degrés vers le houppier de son voisin.
     # Le penchant est mesuré jusqu'à 5 m de haut : jusque-là le tronc le suit à 45 cm près ; plus haut, il peut se courber davantage vers sa cime.

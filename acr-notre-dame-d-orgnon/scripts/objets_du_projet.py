@@ -308,6 +308,28 @@ def _barriere(larg=4.2, mat="m_vert", disque=None):
     return q
 
 
+def _barriere_trapeze(larg=4.2):
+    """Barrière verte basse du PK 297 : cadre en trapèze (lisse basse oblique), bande rouge et blanche au milieu de la lisse haute et sur le poteau du bout."""
+    q = Piece(); a = larg / 2; q.boite((-a - 0.05, -0.3, -0.05), (-a + 0.05, 0.70, 0.05), "m_vert"); q.boite((a - 0.06, -0.3, -0.06), (a + 0.06, 0.74, 0.06), "m_vert"); q.boite((-a, 0.56, -0.035), (a, 0.63, 0.035), "m_vert"); bas = lambda x: 0.27 - 0.19 * (x + a) / larg  # noqa: E731
+    q.tube((-a, bas(-a), 0), (a, bas(a), 0), 0.045, 0.045, "m_vert", 4)
+    for x in (-a + 0.19 * larg, -a + 0.45 * larg, -a + 0.72 * larg):
+        q.boite((x - 0.035, bas(x), -0.03), (x + 0.035, 0.57, 0.03), "m_vert")
+    for k in range(16):
+        x = -a + larg * (0.25 + 0.47 * k / 16); q.boite((x, 0.565, -0.040), (x + larg * 0.47 / 16, 0.625, 0.040), "m_rouge" if k % 2 else "m_blanc")
+    for k in range(5):
+        q.boite((a - 0.035, 0.08 + 0.12 * k, 0.055), (a + 0.035, 0.20 + 0.12 * k, 0.066), "m_blanc" if k % 2 else "m_rouge")
+    return q
+
+
+def _barriere_levante(larg=4.4):
+    """Barrière levante de la piste du PK 822 : barre rouge et blanche sur un poteau blanc et un poteau de bois qui porte le disque « circulation interdite », contrepoids au bout."""
+    q = Piece(); a = larg / 2; q.boite((-a - 0.065, -0.3, -0.065), (-a + 0.065, 0.80, 0.065), "m_blanc"); q.tube((a, -0.3, 0), (a, 2.42, 0), 0.065, 0.06, "m_bois_brun", 8); x0, x1 = -a - 0.10, a + 0.75; n = 11
+    for k in range(n):
+        q.boite((x0 + (x1 - x0) * k / n, 0.80, 0.07), (x0 + (x1 - x0) * (k + 1) / n, 0.90, 0.13), "m_rouge" if k % 2 else "m_blanc")
+    q.boite((x1, 0.76, 0.04), (x1 + 0.45, 0.93, 0.16), "m_blanc"); c = np.linspace(0, 2 * np.pi, 21)[:-1]; k0 = len(q.p); q.plaque([(0.24 * math.cos(t), 2.10 + 0.24 * math.sin(t)) for t in c], "interdit", 0.48, 0.48, 1.86, z=0.075)
+    q.p[k0:] = [[p[0] + a, p[1], p[2]] for p in q.p[k0:]]; return q                    # le disque se dessine au milieu puis glisse sur son poteau
+
+
 def _interdit(bas=1.35, mat="m_bois_brun"):
     q = Piece(); a = np.linspace(0, 2 * np.pi, 25)[:-1]; R = 0.32; q.plaque([(R * math.cos(t), bas + R + R * math.sin(t)) for t in a], "interdit", 2 * R, 2 * R, bas, z=0.06); q.tube((0, -0.3, 0), (0, bas + 1.5 * R, 0), 0.04, 0.04, mat, 8); return q
 
@@ -499,6 +521,7 @@ MODELES = {
     "RadioPoint": (lambda: _panneau_au_sol("radio_bleu", 0.60, 0.60, 0.08), "panneau de point radio (disque bleu, éclair)", None), "RadioFin": (lambda: _panneau_au_sol("radio_fin", 0.60, 0.60, 0.08), "panneau de fin de zone radio (cercle rouge, éclair)", None),
     "Batterie": (_batterie, "batterie au pied de l'horloge", None), "Balai": (_balai, "balai à manche jaune", None), "GroupeElectrogene": (_groupe, "groupe électrogène rouge", None), "TenteBleue": (_tente, "tente pliante à toit bleu, 3 x 3 m", None), "Glaciere": (_glaciere, "glacière", None),
     "CelluleClaire": (lambda: _cellule("m_blanc"), "petit appareil blanc sur trépied", None),
+    "BarriereTrapeze": (_barriere_trapeze, "barrière verte basse en trapèze, bandes rouge et blanc", _pave(4.2, 0.15, 0.75, "PM_WallMetalBigObject")), "BarriereLevante": (_barriere_levante, "barrière levante rouge et blanche, disque « circulation interdite »", _pave(5.4, 0.15, 0.95, "PM_WallMetalBigObject")),
     "BarriereForestiere": (_barriere, "barrière forestière verte", _pave(4.2, 0.15, 1.1, "PM_WallMetalBigObject")), "BarriereInterdite": (lambda: _barriere(disque="interdit"), "barrière forestière verte, disque « circulation interdite »", _pave(4.2, 0.15, 1.1, "PM_WallMetalBigObject")),
     "BarriereDFCI": (lambda: _barriere(disque="arret"), "barrière DFCI verte, disque « arrêt interdit »", _pave(4.2, 0.15, 1.1, "PM_WallMetalBigObject")), "BarriereRouillee": (lambda: _barriere(4.2, "m_rouille"), "barrière de fer rouillé", _pave(4.2, 0.15, 1.1, "PM_WallMetalBigObject")),
     "Citerne": (_citerne, "cuve incendie verte couchée, taguée", _pave(6.2, 2.3, 2.4, "PM_WallMetalBigObject")), "PanneauDES": (lambda: _panneau_au_sol("des", 0.72, 0.72, 0.10), "panneau de départ « D.E.S. PK00,000 »", None), "PanneauCellule": (lambda: _panneau_au_sol("cellule", 0.72, 0.72, 0.10), "panneau « ATTENTION CELLULE PASSAGE INTERDIT »", None),

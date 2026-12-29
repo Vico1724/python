@@ -24,7 +24,20 @@ def semer(cailloux, A, bords, libre, graine=2912):
         nrm = b[:, :2] - A[:, :2]; nrm = nrm / np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9); tan = np.gradient(b[:, :2], axis=0); k = np.repeat(np.arange(len(b)), n)
         X.append(b[k, :2] + nrm[k] * rng.uniform(*LARGE_M, (len(k), 1)) + tan[k] * rng.uniform(-0.5, 0.5, (len(k), 1)))
     X = np.vstack(X); X = X[rng.random(len(X)) < np.clip(cailloux(X), 0.0, 1.0) ** 1.3]; d = libre(X); X, d = X[d > 0.06], d[d > 0.06]; m, s, a, b = TAILLE_M
-    t = np.clip(m * np.exp(s * rng.normal(size=len(X))), a, b); t = np.minimum(t, 0.06 + 0.12 * d); return X, t, rng.integers(0, 3, len(X))          # au ras de l'enrobé, de petites pierres seulement
+    t = np.clip(m * np.exp(s * rng.normal(size=len(X))), a, b); t = np.minimum(t, 0.06 + 0.12 * d); Y, u = bandes(); X, t = np.vstack([X, Y]), np.concatenate([t, u]); return X, t, rng.integers(0, 3, len(X))          # au ras de l'enrobé, de petites pierres seulement
+
+
+def bandes(graine=2915):
+    """Bandes de cailloux clairs vues sur les photos le long de l'enrobé (releve_permanent.json, bandes_de_cailloux) : serrés au bord, plus rares en s'éloignant."""
+    import json
+    from pathlib import Path
+
+    import plantes_du_bord as pb
+    f = Path(__file__).resolve().parents[1] / "data" / "reference" / "releve_permanent.json"; L = json.loads(f.read_text(encoding="utf-8")).get("bandes_de_cailloux", []) if f.exists() else []; rng = np.random.default_rng(graine); X, t = [np.zeros((0, 2))], [np.zeros(0)]; pk, B = pb.bords()
+    for e in L:
+        c = {"g": "gauche", "d": "droite"}[e["cote"]]; n = int(e["par_m2"] * (e["pk_fin_m"] - e["pk_debut_m"]) * (e["a_m"] - e["de_m"])); s = rng.uniform(e["pk_debut_m"], e["pk_fin_m"], n); u = e["de_m"] + (e["a_m"] - e["de_m"]) * rng.beta(1.1, 1.9, n); P = np.column_stack([np.interp(s, pk, B[c][:, k]) for k in (0, 1)]); A = np.column_stack([np.interp(s, pk, B["axe"][:, k]) for k in (0, 1)]); w = P - A
+        m, d, a, b = e["taille_m"]; X.append(P + w / np.linalg.norm(w, axis=1, keepdims=True) * u[:, None]); t.append(np.minimum(np.clip(m * np.exp(d * rng.normal(size=n)), a, b), 0.08 + 0.22 * u))
+    return np.vstack(X), np.concatenate(t)
 
 
 PIED_LARGE_M = 2.5                  # au-delà, le pied de la paroi est un accotement ordinaire
