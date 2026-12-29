@@ -4,7 +4,7 @@ scripts/constructions.py.
 Vérifier : le bilan compte les blocs de choc des constructions ; aucune construction à moins de 0,3 m de la chaussée.
 
 diff --git a/scripts/12_carrefours_annexes.py b/scripts/12_carrefours_annexes.py
-index 14a2ea0..79eac08 100644
+index 14a2ea0..9c82e5f 100644
 --- a/scripts/12_carrefours_annexes.py
 +++ b/scripts/12_carrefours_annexes.py
 @@ -678,6 +678,7 @@ def zd_matieres(px):
@@ -32,3 +32,40 @@ index 14a2ea0..79eac08 100644
      # collision : un maillage par matière de choc
      par_mat = {}
      for vs, mat in coll:
+@@ -1157,7 +1161,7 @@ def _axe_bd_topo(cleabs, depart):
+ def prolongement(e, mnt, ruban, deja, ref, cle, k):
+     """Enrobé et marquage d'une branche fermée prolongée (décor seul). Rend (maillages, polygone L93, bilan)."""
+     from scipy.ndimage import uniform_filter1d
+-    axe = _axe_bd_topo(e["troncons_bd_topo"], e["depart_l93"])
++    axe = np.asarray(e["axe_l93"], float) if e.get("axe_l93") else _axe_bd_topo(e["troncons_bd_topo"], e["depart_l93"])          # NDO : axe donné point par point
+     if axe is None:
+         return [], None, {"non_construit": "troncons BD TOPO introuvables"}
+     L = LineString(axe)
+@@ -1428,6 +1432,18 @@ def main():
+                         "balisage": {k: sum(1 for b in lignes_b if b["type"] == k) for k in ("piquet de rubalise", "rubalise")},
+                         "_ctx": (ruban, lignes3, revetu, terre, parapets_int, lignes_b, c, parapets_plan, panneaux, cle)}
+ 
++    # NDO (29/12/2026) : la route continue après la dernière mesure (carrefours_annexes.json, « suites_de_la_route ») ; sans cela, la D480 s'arrêtait net
++    # derrière le stop, face au pilote (écart de gravité 3 au PK 6157). Décor seul : rien dans annexes_collision.glb.
++    suites = {}
++    for k_s, e_s in enumerate(cfg.get("suites_de_la_route", [])):
++        m_s, p_s, i_s = prolongement(e_s, mnt, ruban_poly(ch, *e_s["pk"]).buffer(-0.29), Polygon(), ref, "suite", k_s)
++        m_ann += m_s
++        suites[e_s["nom"]] = i_s
++        if p_s is not None:
++            feats.append({"type": "Feature", "geometry": mapping(shapely.ops.transform(lambda x, y, z=None: TO_WGS.transform(x, y), p_s)),
++                          "properties": {"carrefour": e_s["nom"], "type": "surface revêtue annexe, décor seul (sans collision) : " + e_s["nom"],
++                                         "surface_m2": round(p_s.area, 1), "code_surface_jeu_propose": "aucun : décor seul, sol physique = terrain"}})
++
+     # --- constructions de la zone de départ (zone_depart.json) : ajoutées au décor et à la physique des annexes
+     deco_d, coll_d, bilan_d, _ = constructions_depart(ch, mnt, ref)
+     m_ann += deco_d
+@@ -1474,6 +1490,8 @@ def main():
+         plan_figure(c, ch, ruban, revetu, terre, parapets_plan, panneaux, lignes3[:len(d["fermetures_pk"])], lignes_b,
+                     FIG4 / ("carrefour_plan.png" if k_ == 0 else f"carrefour_plan_{cle}.png"), d["fermetures_pk"])
+     rapport["constructions_zone_depart"] = bilan_d
++    if suites:
++        rapport["suites_de_la_route"] = suites
+     # obstacles (parapets, panneaux, piquets) sur la chaussée de la spéciale, sur tout le parcours
+     XYo = []
+     for f in ("annexes_collision.glb", "balisage_collision.glb"):

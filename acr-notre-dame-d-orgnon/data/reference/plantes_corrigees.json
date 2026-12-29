@@ -420,6 +420,51 @@
    "hauteur_m": 1.2,
    "rayon_m": 0.9,
    "source": "bande de chênes verts et de lentisques au-dessus du talus de départ, lue sur les photos des PK -30, -20 et -10"
+  },
+  {
+   "pk_m": 5461.4,
+   "cote": "gauche",
+   "bord_m": 4.35,
+   "essence": "pin_alep",
+   "hauteur_m": 16.0,
+   "rayon_m": 3.2,
+   "source": "très gros pin au tronc orangé (0,60 m), vu sur deux photos ; cime laser à 16 m"
+  },
+  {
+   "pk_m": 1696.3,
+   "cote": "gauche",
+   "bord_m": 1.46,
+   "essence": "chene_blanc",
+   "hauteur_m": 13.5,
+   "rayon_m": 2.6,
+   "source": "gros tronc gainé de lierre, vu sur deux photos ; cime laser à 13,5 m"
+  },
+  {
+   "pk_m": 2062.7,
+   "cote": "droite",
+   "bord_m": 0.56,
+   "essence": "chene_vert",
+   "hauteur_m": 8.0,
+   "rayon_m": 2.6,
+   "source": "chêne vert penché au-dessus du vide, au ras de la route, vu sur deux photos"
+  },
+  {
+   "pk_m": 2104.4,
+   "cote": "gauche",
+   "bord_m": 1.75,
+   "essence": "chene_blanc",
+   "hauteur_m": 4.8,
+   "rayon_m": 1.7,
+   "source": "petit chêne blanc à deux tiges de 12 cm, au-dessus du ressaut de calcaire ; axes recoupés sur les photos des PK de relevé 2105 et 2110"
+  },
+  {
+   "pk_m": 3303.5,
+   "cote": "droite",
+   "bord_m": 2.4,
+   "essence": "genevrier",
+   "hauteur_m": 2.0,
+   "rayon_m": 0.45,
+   "source": "petit genévrier contre un rocher gris, recoupé sur les photos des PK de relevé 3316 et 3321"
   }
  ],
  "essences": [
@@ -506,6 +551,22 @@
    "rayon_m": 3.4,
    "hauteur_max_m": 9.0,
    "source": "l'amandier du PK 6019 est isolé et presque nu : on voit le pré et les collines au travers"
+  },
+  {
+   "pk_m": 1008.2,
+   "cote": "gauche",
+   "bord_m": 2.5,
+   "rayon_m": 0.9,
+   "hauteur_max_m": 9.0,
+   "source": "branches du cèdre par-dessus le mur du portail, prises pour un chêne : aucun tronc devant le mur à cet endroit (photos des PK de relevé 1005 et 1015)"
+  },
+  {
+   "pk_m": 1004.9,
+   "cote": "gauche",
+   "bord_m": 4.7,
+   "rayon_m": 0.9,
+   "hauteur_max_m": 9.0,
+   "source": "branches du cèdre au-dessus du portail, prises pour un chêne (photo du PK de relevé 1005)"
   }
  ],
  "faux_troncs": [

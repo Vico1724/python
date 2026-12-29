@@ -7550,6 +7550,23 @@
    "collision": null
   },
   {
+   "type": "rocher_e",
+   "pk_m": 3302.7,
+   "cote": "droite",
+   "decalage_m": 2.33,
+   "echelle": 0.92,
+   "enfoncement_m": 0.14,
+   "nature": "permanent",
+   "source": "roc_pre3302 : rocher gris au pied d'un petit genévrier, dans l'herbe haute, recoupé sur les ph",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.63,
+    "hauteur_m": 0.8,
+    "enfoui_m": 0.3
+   }
+  },
+  {
    "type": "rocher_h",
    "pk_m": 2400.2,
    "cote": "gauche",

@@ -129,7 +129,11 @@ def sur_les_troncs(P, m16, rows, ue, lac, tan, pk):
     xy = np.array([[float(r["x_l93"]), float(r["y_l93"])] for r in rows]); d = cKDTree(L[:, :2]).query(xy)[0]; S = []
     for i in np.flatnonzero(d < PRES):
         r = rows[i]
-        if not r["tronc"] or "Mort" in r["tronc"]:
+        if not r["tronc"]:                                       # arbre entier du jeu : la gaine se tient sur un fût du projet de même grosseur, caché dedans
+            if abs(float(r["rehausse_m"] or 9)) > 0.3 or float(r.get("tronc_diam_m") or 0) < 0.14:
+                continue
+            r = r | {"tronc": "FutChene4A", "tronc_echelle": 1.12 * float(r["tronc_diam_m"]) / (2 * pb.RAYON_FUT), "tronc_base_m": -0.6}
+        if "Mort" in r["tronc"]:
             continue
         e = float(r["tronc_echelle"]); X, Y, Z = (np.asarray(a, float) for a in m16._axes_ue(float(r.get("tronc_tangage_deg") or tan[i]), float(r.get("tronc_lacet_deg") or lac[i]), float(r.get("tronc_roulis_deg") or 0))); V, N, U, T = pb.forme_de_tronc(r["tronc"]); u, n = m16.Axes.ue(V), np.asarray(N)[:, [0, 2, 1]]
         W = ue[i] + Z * 100 * float(r["tronc_base_m"]) + e * (u[:, :1] * X + u[:, 1:2] * Y + u[:, 2:] * Z); n = n[:, :1] * X + n[:, 1:2] * Y + n[:, 2:] * Z; S.append((xy[i, 0], xy[i, 1], float(pk[i]), (ue[i, 2] + 5.0) / 100, W[:, [0, 2, 1]] / 100, n[:, [0, 2, 1]], np.asarray(U) * (0.75 * e, -1.5 * e), np.asarray(T)))

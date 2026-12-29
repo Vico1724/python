@@ -4,7 +4,7 @@ virages serrés ; sol physique prolongé sous les murs des ponts ; troncs réels
 Vérifier : 09 : « erreurs : [] », 799 portes dont 0 sans sol, 72 virages sur 72 dans le bon sens, longueur 5 868 m en 3D (5 879 officiels).
 
 diff --git a/scripts/09_export_stage_ir.py b/scripts/09_export_stage_ir.py
-index f099c16..36fa63f 100644
+index f099c16..8187588 100644
 --- a/scripts/09_export_stage_ir.py
 +++ b/scripts/09_export_stage_ir.py
 @@ -50,6 +50,7 @@ from scipy.spatial import cKDTree
@@ -23,6 +23,15 @@ index f099c16..36fa63f 100644
  
  # notes du copilote (vocabulaire de config/pacenote-map.toml : direction left/right, sévérité "6".."1",
  # square, hairpin ; 6 = le plus rapide). Rayons = médianes de la spéciale hôte ACR (Pacenotes.cs, HostRadius)
+@@ -229,7 +231,7 @@ def sol_physique(ch, ref, rapport):
+         gj = json.loads((OUT / "annexes_revetues.geojson").read_text(encoding="utf-8"))
+         polys = []
+         for f in gj["features"]:
+-            if f["geometry"]["type"] in ("Polygon", "MultiPolygon"):
++            if f["geometry"]["type"] in ("Polygon", "MultiPolygon") and "décor seul" not in str(f["properties"].get("type")):          # NDO : la suite de la route après le stop n'a pas de collision
+                 g = geo_shape(f["geometry"])
+                 polys.append(shapely.transform(g, lambda c: np.column_stack(TO_L93.transform(c[:, 0], c[:, 1]))))
+         if polys:
 @@ -254,6 +256,10 @@ def sol_physique(ch, ref, rapport):
      acc = d <= ACCOTEMENT
      out = {"TSD+": [(rp, rt)] + ann["TSD+"], "DBK+": [compact(tp, tt[acc])] + ann["DBK+"],
@@ -80,3 +89,12 @@ index f099c16..36fa63f 100644
      r["notes_sens_vs_geometrie"] = {"virages": n_v, "coherents": ok_sens}
      need(ok_sens == n_v, "sens des notes incohérent")
      gdt = [t["gate_distance"] for t in st["pacenotes"]["tokens"]]
+@@ -1693,7 +1713,7 @@ def controle_annexes(st, sol, prims, need):
+     terrain = Sol({"GRS+": prims["GRS+"]})
+     rng = np.random.default_rng(3)
+     for f in gj["features"]:
+-        if f["geometry"]["type"] != "Polygon":
++        if f["geometry"]["type"] != "Polygon" or "décor seul" in str(f["properties"].get("type")):
+             continue
+         g = shapely.transform(geo_shape(f["geometry"]), lambda c: np.column_stack(TO_L93.transform(c[:, 0], c[:, 1])))
+         g = g.buffer(-0.3)

@@ -236,6 +236,8 @@ def etager(essence, H, base, R, bord, dz, surplomb, vers, etages, rng, vrai=None
             c = malus + rng.uniform(0, 0.22) + 0.8 * abs(math.log(s * rm / Rw)) + 0.9 * manque + 0.8 * max(-math.log(s) - 1.5, 0) + 0.10 * recul
             if pied > 0.3 and nu > 0 and not L and court not in FEUILLU_AU_SOL:                                                            # tronc du modèle plus gros que le vrai : posé en l'air, il ferait une collerette sur le nôtre
                 c += 0.9 * min(max(r0 * s / max(r_tronc, 0.04) - 1.15, 0.0), 1.5) if r_tronc else 0.4 * (r0 * s > 0.6)
+            if pied <= 0.3 and nu > 0 and not L and court not in FEUILLU_AU_SOL and H > 5.0 and bord < 12.0:                                   # 29/12/2026 : arbre entier du jeu au tronc nu bien plus gros que le vrai (PK 2105 g : un fût de 1 m au ras de la route)
+                c += 0.9 * min(max(r0 * s / max(r_tronc, 0.06) - 1.35, 0.0), 1.6)
             if not L and not sans_tronc and H > 6.0 and pied > 0.12 * H:
                 c += PIN_ADULTE.get(court, 0.0)
             if pied > 0.3 and nu > 0 and (L or sans_tronc):                                                                                    # tronc coupé en l'air : largeur qui dépasse du nôtre

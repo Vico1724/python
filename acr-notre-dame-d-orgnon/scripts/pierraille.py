@@ -24,7 +24,8 @@ def semer(cailloux, A, bords, libre, graine=2912):
         nrm = b[:, :2] - A[:, :2]; nrm = nrm / np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9); tan = np.gradient(b[:, :2], axis=0); k = np.repeat(np.arange(len(b)), n)
         X.append(b[k, :2] + nrm[k] * rng.uniform(*LARGE_M, (len(k), 1)) + tan[k] * rng.uniform(-0.5, 0.5, (len(k), 1)))
     X = np.vstack(X); X = X[rng.random(len(X)) < np.clip(cailloux(X), 0.0, 1.0) ** 1.3]; d = libre(X); X, d = X[d > 0.06], d[d > 0.06]; m, s, a, b = TAILLE_M
-    t = np.clip(m * np.exp(s * rng.normal(size=len(X))), a, b); t = np.minimum(t, 0.06 + 0.12 * d); Y, u = bandes(); X, t = np.vstack([X, Y]), np.concatenate([t, u]); return X, t, rng.integers(0, 3, len(X))          # au ras de l'enrobé, de petites pierres seulement
+    t = np.clip(m * np.exp(s * rng.normal(size=len(X))), a, b); t = np.minimum(t, 0.06 + 0.12 * d); import prairies; ok = ~prairies.dans(X, ("rase", "haute")) & ~(prairies.dans(X, ("seche",)) & (rng.random(len(X)) < 0.75)); X, t = X[ok], t[ok]          # 29/12/2026 : des pierres blanches parsemaient les prés (5902, 6000, 6142), absentes des photos
+    Y, u = bandes(); X, t = np.vstack([X, Y]), np.concatenate([t, u]); return X, t, rng.integers(0, 3, len(X))          # au ras de l'enrobé, de petites pierres seulement
 
 
 def bandes(graine=2915):

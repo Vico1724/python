@@ -207,6 +207,7 @@ SOL_CELLULE_M = 350.0
 SOL_MASQUE_PX = 1024
 SOL_LISERE_M = (0.02, 0.40)           # liseré de pierraille : plein jusqu'à 10 cm du bord de l'enrobé, effacé à 85 cm
 SOL_CARTE_PX = 4096
+SOL_FINE_PX, SOL_FINE_M = 2048, 420.0  # NDO (29/12/2026) : carte de couleur propre à chaque cellule traversée par la route, 35 m de marge ; 20 cm par pixel au lieu de 1,34 m
 SOL_CARTE_UNITE_M = 70.0              # côté de la carte = UVDivideWP x 70 m (relevé sur Hafren South et Bollène)
 SOL_CARTE_CIBLE = {"moyenne": 118.0}   # clarté moyenne visée sur le terrain, sur 255 (celle de Bollène est de 86,5)
 IMPORT_MAILLAGE = {"collision": "aucune", "nanite": False, "generer_lightmap_uv": False, "importer_materiaux": False,
@@ -867,6 +868,17 @@ def terrain_jeu(P, ref, args, ch, ruban):
     print(f"  carte de couleur corrigée d'après les photos : {corr}")
     carte = np.clip(carte, 0, 255).astype(np.uint8)
     P.texture("T_Sol_Carte", "terrain_jeu", tex_dest, Image.fromarray(carte, "RGB"), essais, adressage="Wrap", qualite=92)
+    axe_monde = pl.monde(np.column_stack([ch["A"][:, 0] - ref["x0"], ch["A"][:, 2] - ref["z0"], ref["y0"] - ch["A"][:, 1]]))[:, :2]; fines = {}
+
+    def carte_fine(i, j, suf):
+        """Carte de couleur de la cellule (i, j), si la route y passe : (nom de la texture, réglages du matériau), sinon la carte générale."""
+        c = np.array([(i + 0.5) * SOL_CELLULE_M, (j + 0.5) * SOL_CELLULE_M]); d = np.abs(axe_monde - c).max(1).min() - SOL_CELLULE_M / 2
+        if d > 16.0:
+            return "T_Sol_Carte", scal
+        m = SOL_FINE_PX; tv_, tu_ = np.meshgrid((np.arange(m) + 0.5) / m, (np.arange(m) + 0.5) / m, indexing="ij"); X_, Y_ = c[0] + ((1.0 - tv_) - 0.5) * SOL_FINE_M, c[1] + (tu_ - 0.5) * SOL_FINE_M; x_, y_ = pl.l93(X_, Y_)
+        q = [(0.5 - (X_ - centre[0]) / S) * SOL_CARTE_PX - 0.5, (0.5 + (Y_ - centre[1]) / S) * SOL_CARTE_PX - 0.5]; base = np.stack([ndi.map_coordinates(carte[..., k].astype(np.float32), q, order=1, mode="nearest") for k in range(3)], -1)
+        base, n_ = carte_du_sol.affiner(base, x_, y_); nom = f"T_Sol_{suf}_C"; P.texture(nom, "terrain_jeu", tex_dest, Image.fromarray(np.clip(base + 0.5, 0, 255).astype(np.uint8), "RGB"), essais, adressage="Wrap", qualite=92); fines[suf] = n_
+        return nom, {"UVDivideWP": SOL_FINE_M / SOL_CARTE_UNITE_M, "U_Add": SOL_FINE_M * 50.0 - c[0] * 100.0, "V_Add": SOL_FINE_M * 50.0 - c[1] * 100.0}
     scal = {"UVDivideWP": float(diviseur), "U_Add": S * 50.0 - centre[0] * 100.0, "V_Add": S * 50.0 - centre[1] * 100.0}
 
     # masques et maillages, cellule par cellule
@@ -922,20 +934,23 @@ def terrain_jeu(P, ref, args, ch, ruban):
         b[..., 0] = np.clip(m[4] * 255.0 + 0.5, 0, 255).astype(np.uint8)
         P.masque(f"T_Sol_{suf}_M1", "terrain_jeu", tex_dest, a, essais)
         P.masque(f"T_Sol_{suf}_M2", "terrain_jeu", tex_dest, b, essais)
+        nom_c, scal_c = carte_fine(i, j, suf)
         P.materiau_du_jeu(f"MI_Sol_{suf}", mat_dest, SOL_PARENT,
-                          {"MasksA (T2d)": f"T_Sol_{suf}_M1", "MasksB (T2d)": f"T_Sol_{suf}_M2", "Texture": "T_Sol_Carte"},
-                          scal, essais, reglages=reglages_du_sol())
+                          {"MasksA (T2d)": f"T_Sol_{suf}_M1", "MasksB (T2d)": f"T_Sol_{suf}_M2", "Texture": nom_c},
+                          scal_c, essais, reglages=reglages_du_sol())
         uv = np.clip(np.column_stack([i + 1.0 - xy_c[:, 0] / SOL_CELLULE_M, j + 1.0 - xy_c[:, 1] / SOL_CELLULE_M]), 0.0, 1.0)
         P.maillage(f"SM_{NOM}Sol_{suf}", "terrain_jeu", mesh_dest, p_c, n_c, uv, t_c, f"MI_Sol_{suf}", essais,
                    extra={"cellule_du_jeu": [i, j], "emprise_monde_m": [i * SOL_CELLULE_M, j * SOL_CELLULE_M,
                                                                         (i + 1) * SOL_CELLULE_M, (j + 1) * SOL_CELLULE_M]},
                    couleur_nulle=True)
     parts /= len(cellules)
+    print(f"  cartes de couleur fines : {len(fines)} cellules sur {len(cellules)}, {SOL_FINE_M / SOL_FINE_PX:.2f} m par pixel")
     print(f"  liseré d'accotement : {n_lisere} pixels de masque recalculés d'après la distance exacte au bord")
     P.sol = {"mode": "jeu", "parent": SOL_PARENT, "cellule_m": SOL_CELLULE_M, "masque_px": SOL_MASQUE_PX,
              "placement": {k: pl.p[k] for k in ("theta_deg", "cx", "cz", "tx", "dy", "tz")},
              "carte": {"px": SOL_CARTE_PX, "cote_m": S, "centre_monde_m": centre.tolist(), **scal,
-                       "clarte_avant": round(m_lum, 1), "contraste_avant": round(s_lum, 1), "gain": round(gain, 3)},
+                       "clarte_avant": round(m_lum, 1), "contraste_avant": round(s_lum, 1), "gain": round(gain, 3),
+                       "fines": {"px": SOL_FINE_PX, "cote_m": SOL_FINE_M, "cellules": sorted(fines)}},
              "parts_moyennes": dict(zip(["paillis"] + meta["couches"], [round(float(x), 3) for x in parts]))}
     return {"cellules": len(cellules), "triangles_coupes": n_coupes, "triangles_source": int(len(tri)),
             "sommets_sous_la_chaussee": int(len(sous)), "sommets_abaisses_sous_la_chaussee": n_abaisses,

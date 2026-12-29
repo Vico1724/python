@@ -5,7 +5,7 @@ roulis, sols sans marquage. Les réglages du sol vus en jeu au Grand Caunet ne s
 Vérifier : 16 : code 0, « erreurs : [] » ; environ 615 maillages, 416 textures, 560 000 instances ; puis l'essai de montage dit ESSAI RÉUSSI.
 
 diff --git a/scripts/16_paquet_unreal.py b/scripts/16_paquet_unreal.py
-index 32d6867..e450dc2 100644
+index 32d6867..7519464 100644
 --- a/scripts/16_paquet_unreal.py
 +++ b/scripts/16_paquet_unreal.py
 @@ -44,6 +44,7 @@ import io
@@ -64,7 +64,17 @@ index 32d6867..e450dc2 100644
      carte = np.clip(carte, 0, 255).astype(np.uint8)
      P.texture("T_Sol_Carte", "terrain_jeu", tex_dest, Image.fromarray(carte, "RGB"), essais, adressage="Wrap", qualite=92)
      scal = {"UVDivideWP": float(diviseur), "U_Add": S * 50.0 - centre[0] * 100.0, "V_Add": S * 50.0 - centre[1] * 100.0}
-@@ -1278,6 +1291,7 @@ def lointain(P, ref, args, pkf):
+@@ -1129,7 +1142,8 @@ def teinte_falaises(im, m, ref, pentes, origine=None):
+ #     de la végétation voisine : pistes et trouées disparaissent sous les arbres, les grandes ombres du relief restent ;
+ #   - champs, villages, rocher nu et mer gardent la photo.
+ RASANT = {"sombre": (0.50, 0.36), "couvert": (0.12, 0.42), "rayon_couvert_m": 14.0, "rayon_teinte_m": 7.0,
+-          "foret": (62, 82, 52), "clarte_de_reference": 0.30, "contraste": 0.6, "part_de_la_photo": 0.3, "detail": 0.7,
++          "foret": (60, 75, 53),           # NDO 29/12 : mesurée sur 40 vues photo / rendu (collines de 600 à 4 000 m) ; (62, 82, 52) au Grand Caunet, trop « gazon » ici
++          "clarte_de_reference": 0.30, "contraste": 0.6, "part_de_la_photo": 0.3, "detail": 0.7,
+           "nu_clair": (0.48, 0.72), "nu_taux": 0.75, "garrigue": (112, 122, 96),
+           # Relevé du test de la septième version : versants « beiges et nus », collines « lisses, comme tondues ». Le couvert
+           # gagne donc dès qu'un huitième du sol est boisé (un bois clair vu de côté est une masse d'arbres), la garrigue est
+@@ -1278,6 +1292,7 @@ def lointain(P, ref, args, pkf):
      centre_e4 = None
      n = 0
      pentes = Pentes() if not P.echantillon and args.falaises else None
@@ -72,7 +82,7 @@ index 32d6867..e450dc2 100644
      teintees = []
      n_falaises = [0, 0, 0]
      for m in ms:
-@@ -1303,6 +1317,9 @@ def lointain(P, ref, args, pkf):
+@@ -1303,6 +1318,9 @@ def lointain(P, ref, args, pkf):
              # sont très sombres sur la photo (66 sur 255 pour le massif au sud), et bleu ardoise une fois dans le jeu
              a = np.asarray(im, np.float32) / 255.0
              im = Image.fromarray(np.clip(255.0 * LOIN_GAIN * a ** LOIN_GAMMA + 0.5, 0, 255).astype(np.uint8), "RGB")
@@ -82,7 +92,7 @@ index 32d6867..e450dc2 100644
          if pentes is not None:
              im, part = teinte_falaises(im, m, ref, pentes, origine=im0)
              if part > 0:
-@@ -1386,6 +1403,8 @@ def lointain(P, ref, args, pkf):
+@@ -1386,6 +1404,8 @@ def lointain(P, ref, args, pkf):
      if n_falaises[0]:
          print(f"  falaises des versants : {n_falaises[1]} faces raides habillées de roche, en {n_falaises[0]} maillages, "
                f"{n_falaises[2]} triangles rendus")
@@ -91,7 +101,7 @@ index 32d6867..e450dc2 100644
      if teintees:
          print(f"  falaises : {len(teintees)} images lointaines teintées ; les plus rocheuses : "
                + ", ".join(f"{t} {100 * p:.0f} %" for p, t in sorted(teintees, reverse=True)[:4]))
-@@ -1548,9 +1567,17 @@ def arbres_lointains(ref):
+@@ -1548,9 +1568,17 @@ def arbres_lointains(ref):
          haut = np.clip(mnh * rng.uniform(0.7, 1.2, len(X)), *ARBRES_LOIN["hauteur_m"])
          larg = rng.uniform(0.45, 1.0, len(X))            # largeur du houppier rapportée à la hauteur
          pin = rng.random(len(X)) < ARBRES_LOIN["part_pin"]
@@ -109,7 +119,7 @@ index 32d6867..e450dc2 100644
              rows.append({"x_l93": f"{X[i]:.2f}", "y_l93": f"{Y[i]:.2f}", "z_sol_m": f"{alt[i]:.2f}", "hauteur_m": f"{haut[i]:.1f}",
                           "diametre_houppier_m": f"{larg[i] * haut[i]:.1f}", "essence": ess, "famille_jeu": fam, "element_jeu_propose": elt,
                           "regle_essence": "versant lointain", "dist_axe_m": f"{d[i]:.1f}", "pk_m": "", "cote": "", "detection": "tirage"})
-@@ -1595,6 +1622,7 @@ SOUS_BOIS = {"de_m": 1.7, "a_m": 9.0, "pas_m": 1.1, "par_pas": 3, "mnh_min_m": 1
+@@ -1595,6 +1623,7 @@ SOUS_BOIS = {"de_m": 1.7, "a_m": 9.0, "pas_m": 1.1, "par_pas": 3, "mnh_min_m": 1
  # du fourré et des lacets suivent le nombre de places retenues : une place de plus écartée au départ décalait tout le
  # tirage qui suit, sur toute la spéciale (builds 19 et 20).
  _REGLES_BUILD_18 = False
@@ -117,7 +127,7 @@ index 32d6867..e450dc2 100644
  
  
  def hors_du_bati(x, y, ok, quoi, murs, bavard=True):
-@@ -1631,7 +1659,8 @@ def vegetation_de_bord(ref, semis, sous_bois, regles_build_18):
+@@ -1631,7 +1660,8 @@ def vegetation_de_bord(ref, semis, sous_bois, regles_build_18):
                                np.ones(len(arbres), bool), "arbres du semis", murs="depart")
              arbres = [r for r, k in zip(arbres, k_) if k]
          if sous_bois:
@@ -127,7 +137,7 @@ index 32d6867..e450dc2 100644
              arbres += fourre_des_versants(arbres)
          return arbres
      finally:
-@@ -1940,6 +1969,14 @@ def instances(P, ref, sol, ruban, pkf, args):
+@@ -1940,6 +1970,14 @@ def instances(P, ref, sol, ruban, pkf, args):
  
      with open(OUT / "arbres.csv", encoding="utf-8") as f:
          semis = list(csv.DictReader(f))
@@ -142,7 +152,7 @@ index 32d6867..e450dc2 100644
      sous_bois = bool(args.sous_bois and not P.echantillon and args.pk_min is None)
      zone = regles_arbres.ZONE_DEPART_ARBRES_PK_MAX_M
      print(f"  végétation de bord, règles du build 18 (gardée au-delà du PK {zone:+.0f}) :")
-@@ -1985,6 +2022,11 @@ def instances(P, ref, sol, ruban, pkf, args):
+@@ -1985,6 +2023,11 @@ def instances(P, ref, sol, ruban, pkf, args):
                    reglages=lambda chemin: {"distances_de_disparition_cm": ARBRES_LOIN["buissons"]["disparition_cm"], "ombre_dynamique": False})
      with gzip.open(OUT / "arbustes.csv.gz", "rt", encoding="utf-8") as f:
          arbustes = list(csv.DictReader(f))
@@ -154,7 +164,7 @@ index 32d6867..e450dc2 100644
      buissons_jeu = args.buissons == "jeu" and not P.echantillon
      if buissons_jeu:
          # arbustes de moins de 0,55 m : le script 10 leur donne une plante rampante (BroomCreeper), rendue en touffes
-@@ -2090,6 +2132,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
+@@ -2090,6 +2133,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
      chez eux ; ici une dizaine, sur HERBES["bande_m"] de part et d'autre. Les positions sont tirées au sort (graine
      fixe) : c'est un habillage, pas un relevé."""
      from scipy import ndimage as ndi
@@ -163,7 +173,7 @@ index 32d6867..e450dc2 100644
      pierres_du_projet(P)                                 # la pierraille des accotements est faite de pierres du projet
      src = MOD / "sols_jeu"
      meta = json.loads((src / "sols_jeu.json").read_text(encoding="utf-8"))
-@@ -2099,7 +2143,7 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
+@@ -2099,7 +2144,7 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
      A, G, D = ch["A"], ch["G"], ch["D"]
      es = ch["zone"] == "es" if "zone" in ch else np.ones(len(A), bool)
      n_par_m = HERBES["candidats_par_metre"]
@@ -172,7 +182,7 @@ index 32d6867..e450dc2 100644
      for bord in (G, D):
          nrm = bord[:, :2] - A[:, :2]
          nrm /= np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
-@@ -2109,19 +2153,39 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
+@@ -2109,19 +2154,39 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
          d = d[d < HERBES["bande_m"]]
          k = k[:len(d)]
          pts.append(bord[k, :2] + nrm[k] * d[:, None] + tan[k] * rng.uniform(-0.5, 0.5, (len(k), 1)))
@@ -216,7 +226,7 @@ index 32d6867..e450dc2 100644
      # essai de la 17 (16/11/2026) : des touffes sur la rampe béton de la zone de départ ; ni sur les constructions de la
      # zone de départ (rampe, murs, portail, bâtiments), ni dans le parc d'assistance
      interdit += regles_arbres.constructions_zone_depart(ROOT) + regles_arbres.parc_assistance(ROOT)
-@@ -2130,7 +2194,9 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
+@@ -2130,7 +2195,9 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
      dist = shapely.distance(zone, shapely.points(xy[:, 0], xy[:, 1]))
      # maillage et échelle : tirage pondéré, puis dégagement (une touffe ne doit pas déborder sur la chaussée)
      noms = list(HERBES["maillages"])
@@ -227,7 +237,7 @@ index 32d6867..e450dc2 100644
      choix = np.zeros(len(xy), np.int64)
      for cle, sel in (("vert", vert), ("sec", ~vert)):
          poids = np.array([HERBES["maillages"][n][cle] for n in noms], float)
-@@ -2142,19 +2208,49 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
+@@ -2142,19 +2209,51 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
          sel = choix == i
          ech[sel] = rng.uniform(m["echelle"][0], m["echelle"][1], sel.sum())
          rayon[sel] = 0.4 * m["largeur_m"] * ech[sel]
@@ -271,6 +281,8 @@ index 32d6867..e450dc2 100644
 +    axe_ = plantes_du_bord.bords()[1]["axe"][plantes_du_bord.bords()[0] > sous_bois_photos.APRES_ARRIVEE - 20, :2]; pres_ = np.flatnonzero(((xy > axe_.min(0) - 30) & (xy < axe_.max(0) + 30)).all(1) & ~np.isin(choix, pierres_))
 +    p2_, _, b2_, _ = plantes_du_bord.au_bord(xy[pres_], plantes_du_bord.bords()); ras_ = pres_[(p2_ > sous_bois_photos.APRES_ARRIVEE) & (b2_ > 2.2)]; hautes_ = ras_[np.isin(choix[ras_], [noms.index(n) for n in ("DryGrass06/SM_Drygrass06", "WildGrass/SM_WildGrass03")])]
 +    choix[hautes_] = noms.index("DryGrass05/SM_Drygrass05"); ech[hautes_] = rng.uniform(0.6, 0.9, len(hautes_)); ech[ras_] *= 0.5; print(f"  herbes : {len(ras_)} touffes rases dans les prés tondus d'après l'arrivée")
++    import prairies                                     # NDO (29/12/2026) : prés, herbes hautes et bas-côtés herbeux relus à l'œil : leurs propres touffes, plus bas, remplacent celles-ci
++    hors_ = np.isin(choix, pierres_) | ~prairies.dans(xy); print(f"  herbes : {int((~hors_).sum())} touffes de la carte ôtées des prés relus"); xy, choix, ech = xy[hors_], choix[hors_], ech[hors_]
      g = m08.to_gltf(np.column_stack([xy, np.zeros(len(xy))]), ref).astype(float)
      zs = sol(g[:, 0], g[:, 2])
      ok = np.isfinite(zs)
@@ -280,10 +292,15 @@ index 32d6867..e450dc2 100644
      # Pente du terrain sous chaque touffe. Essai en jeu du 14/11/2026 (septième version) : sur les talus du bord de route,
      # des touffes d'herbe « à l'horizontale alors que le sol est en pente à 45 degrés ». Les touffes étaient posées
      # droites. Elles sont maintenant couchées sur la pente (tournées vers l'amont, puis basculées de l'angle de la
-@@ -2168,6 +2264,26 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
+@@ -2168,6 +2267,31 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
      p0_, p1_, reste_ = HERBES["pente_rare_deg"]
      garde_p = rng.random(len(g)) < np.clip(1.0 - (1.0 - reste_) * (pente - p0_) / (p1_ - p0_), reste_, 1.0)
      g, choix, ech, gx, gz, pente = g[garde_p], choix[garde_p], ech[garde_p], gx[garde_p], gz[garde_p], pente[garde_p]
++    xq, nq, eq, fq = prairies.semer()                   # NDO : touffes des prés relus ; l'herbe rase est enfoncée dans le sol pour n'en montrer que la pointe
++    if len(xq):
++        lq = 0.32 * np.array([HERBES["maillages"][n]["largeur_m"] for n in nq]) * eq; gq = m08.to_gltf(np.column_stack([xq, np.zeros(len(xq))]), ref).astype(float); zq = sol(gq[:, 0], gq[:, 2]); u_ = 0.45; z4 = [sol(gq[:, 0] + a_, gq[:, 2] + b_) for a_, b_ in ((u_, 0), (-u_, 0), (0, u_), (0, -u_))]
++        ok = np.isfinite(zq) & np.isfinite(z4).all(0) & (shapely.distance(zone, shapely.points(xq[:, 0], xq[:, 1])) > 0.05 + lq); gq[:, 1] = zq - 0.03 - fq; dx_, dz_ = (z4[0] - z4[1]) / (2 * u_), (z4[2] - z4[3]) / (2 * u_); ok &= np.hypot(dx_, dz_) < 1.4; gq, nq, eq, dx_, dz_ = gq[ok], nq[ok], eq[ok], dx_[ok], dz_[ok]
++        g = np.vstack([g, gq]); choix = np.concatenate([choix, np.array([noms.index(n) for n in nq])]); ech = np.concatenate([ech, eq]); gx = np.concatenate([gx, dx_]); gz = np.concatenate([gz, dz_]); pente = np.degrees(np.arctan(np.hypot(gx, gz))); garde_p = np.concatenate([garde_p, np.ones(len(gq), bool)]); print(f"  herbes : {len(gq)} touffes dans les prés et bas-côtés herbeux relus sur les photos")
 +    # NDO : herbe des talus rocheux (marne, corniches), posée sur la roche elle-même là où les photos la montrent
 +    import paquet_roche
 +    import roche_lidar
@@ -307,7 +324,7 @@ index 32d6867..e450dc2 100644
      ue = Axes.ue(g)
      pk = pkf(g)
      lacet = rng.uniform(-180.0, 180.0, len(g))
-@@ -2176,6 +2292,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
+@@ -2176,6 +2300,8 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
      en_pente = pente > HERBES["pente_min_deg"]
      lacet = np.where(en_pente, np.degrees(np.arctan2(vers_amont[:, 1], vers_amont[:, 0])), lacet)
      tangage = np.where(en_pente, np.minimum(pente, HERBES["pente_max_deg"]), 0.0)
@@ -316,7 +333,7 @@ index 32d6867..e450dc2 100644
      print(f"  herbes : {int(en_pente.sum())} touffes couchées sur une pente de plus de {HERBES['pente_min_deg']} degrés, "
            f"{int((~garde_p).sum())} retirées des pentes raides")
      cat = catalogue_du_jeu()
-@@ -2267,6 +2385,10 @@ DETAILS = {
+@@ -2267,6 +2393,10 @@ DETAILS = {
                                 (-19.0, 1.0, 1.0, 1.0), (-6.16, 1.0, 1.0, 1.0), (-2.74, 1.0, 1.0, 1.0)]},
          "pneus": {"materiau": f"{DECALQUES}/MI_AsphaltTiresMarksDecal", "gabarits": [(1458, 512, 26)],
                    "couleurs": [(5.14, 1.0, 1.0, 1.0)]},
@@ -327,7 +344,7 @@ index 32d6867..e450dc2 100644
      },
      # litière du bord : terre et débris, ou aiguilles sous les pins. Paquets de 2 à 4 boîtes qui se chevauchent le long
      # du bord, tirés au sort d'après le couvert des arbres du semis et la courbure (bonus dans les virages serrés, et
-@@ -2593,6 +2715,12 @@ def details_de_chaussee(P, ref, ch, sol, chaussee, marquage, ruban):
+@@ -2593,6 +2723,12 @@ def details_de_chaussee(P, ref, ch, sol, chaussee, marquage, ruban):
              L, W, prof = gabarit("ornieres", Db["ornieres_echelle"], (3.0, 9.0))
              poser("ornieres", s_m, 0.0, L, W, max(prof, 0.6), couleur("ornieres"), rng.uniform(-10.0, 10.0), direction=dirn,
                    sur_terrain=bord + dirn * rng.uniform(*Db["ornieres_a_m"]))
@@ -340,7 +357,7 @@ index 32d6867..e450dc2 100644
      # 3. épingles : gomme sur la trajectoire, traces de pneus à la sortie (et au freinage des plus fermées)
      Ep = DETAILS["epingles"]
      n_epingles = 0
-@@ -2637,7 +2765,8 @@ def details_de_chaussee(P, ref, ch, sol, chaussee, marquage, ruban):
+@@ -2637,7 +2773,8 @@ def details_de_chaussee(P, ref, ch, sol, chaussee, marquage, ruban):
      noms = list(F["maillages"])
      poids = np.array([F["maillages"][n][0] for n in noms])
      petits = np.array([not F["maillages"][n][3] for n in noms])
@@ -350,7 +367,7 @@ index 32d6867..e450dc2 100644
      feuilles = []
      for cote in ("gauche", "droite"):
          signe = 1.0 if cote == "droite" else -1.0
-@@ -2763,7 +2892,7 @@ def figure_details(ch, decalques, feuilles_l93, choix, ech, pk_feuilles, couvert
+@@ -2763,7 +2900,7 @@ def figure_details(ch, decalques, feuilles_l93, choix, ech, pk_feuilles, couvert
                  col = {"pin": "#2f5d3a", "chene_vert": "#6f8f3f", "chene_pubescent": "#c08a2a"}.get(g, "#8aa")
                  ax.add_patch(Circle((x - o[0], y - o[1]), float(r["diametre_houppier_m"]) / 2, fc=col, alpha=0.13, ec="none", zorder=0))
      couleurs = {"debris": "#7a5a3a", "aiguilles": "#8c7a2a", "gravillons": "#c8b48a", "terre": "#a0522d", "ornieres": "#5a3d22",
@@ -359,7 +376,7 @@ index 32d6867..e450dc2 100644
      vus = {}
      for role, lst in decalques.items():
          for x in lst:
-@@ -2815,6 +2944,8 @@ def mobilier_du_bord(P, ref, pkf, sol, args):
+@@ -2815,6 +2952,8 @@ def mobilier_du_bord(P, ref, pkf, sol, args):
          return {}
      vehicules = (mobilier.charger() or {}).get("vehicules_du_jeu", {}).get("maillages", {})
      pierres_du_projet(P)                                 # blocs calcaires du projet (types « rocher_* »)
@@ -368,7 +385,7 @@ index 32d6867..e450dc2 100644
      cat = catalogue_du_jeu()
      bilan, par_maillage = {}, {}
      for o in objets:
-@@ -2834,10 +2965,11 @@ def mobilier_du_bord(P, ref, pkf, sol, args):
+@@ -2834,10 +2973,11 @@ def mobilier_du_bord(P, ref, pkf, sol, args):
          out.parent.mkdir(parents=True, exist_ok=True)
          with open(out, "w", newline="", encoding="utf-8") as fh:
              w = csv.writer(fh, lineterminator="\n")
@@ -382,7 +399,7 @@ index 32d6867..e450dc2 100644
          # Véhicules du jeu (Props/NonDrivableVehicles) : un acteur par véhicule, jamais d'instances. Essai de la treizième
          # version (14/11/2026) : voitures et fourgons « noir mat, sans couleur ni détail ». Lu dans le jeu : leurs
          # matériaux (maîtres M_NonDriveableVehicleMain et M_NonDriveableVehicleGlass) n'ont pas l'usage « instanced static
-@@ -3082,12 +3214,19 @@ def materiau_roche(P):
+@@ -3082,12 +3222,19 @@ def materiau_roche(P):
      if getattr(P, "_roche_declaree", False):
          return
      P._roche_declaree = True
@@ -405,7 +422,7 @@ index 32d6867..e450dc2 100644
  
  
  def parois_rocheuses(P, ref, sol):
-@@ -3383,7 +3522,7 @@ def pierres_du_projet(P):
+@@ -3383,7 +3530,7 @@ def pierres_du_projet(P):
      for nom, f in pierres_calcaires.FORMES.items():
          pos, nrm, uv, tri, coul = pierres_calcaires.forme(nom)
          chemin = pierres_calcaires.chemin_ue(nom)
@@ -414,7 +431,7 @@ index 32d6867..e450dc2 100644
                         couleurs=coul, extra={"modele_d_instances": True, "dimensions_m": list(f["dim"])})
          if e["chemin_ue"] != chemin:
              raise SystemExit(f"{nom} : chemin {e['chemin_ue']} au lieu de {chemin}")
-@@ -3651,7 +3790,7 @@ def main():
+@@ -3651,7 +3798,7 @@ def main():
      mi = lambda mat: mats[mat]                                            # noqa: E731
      chaussee = [m for m in route if m["mat"]["nom"] == "enrobe"]
      marquage = [m for m in route if m["mat"]["nom"] == "marquage"]
@@ -423,7 +440,7 @@ index 32d6867..e450dc2 100644
      noms = {"route": par_troncon(P, pkf, chaussee, "Road", "route", f"{UE}/Road/Meshes", mi, args, False),
              "marquage": par_troncon(P, pkf, marquage, "RoadMarking", "route", f"{UE}/Road/Meshes", mi, args, False),
              "aspect": par_troncon(P, pkf, aspect, "RoadWear", "route", f"{UE}/Road/Meshes", mi, args),
-@@ -3667,6 +3806,12 @@ def main():
+@@ -3667,6 +3814,12 @@ def main():
      if args.mobilier == "jeu" and not args.echantillon and args.pk_min is None:
          bilan_inst.update(mobilier_du_bord(P, ref, pkf, Sol(), args))
          parois_rocheuses(P, ref, Sol())

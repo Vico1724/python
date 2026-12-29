@@ -4,30 +4,42 @@ Pourquoi : Un objet peut être d'un côté ou de l'autre pour chacun de ses pote
 Vérifier : python scripts/mobilier.py finit sans erreur et liste 10 personnages.
 
 diff --git a/scripts/mobilier.py b/scripts/mobilier.py
-index bc5b09f..f3279a6 100644
+index bc5b09f..d091832 100644
 --- a/scripts/mobilier.py
 +++ b/scripts/mobilier.py
 @@ -70,6 +70,16 @@ class Route:
          import aplanissements
          return float(aplanissements.aplanir(x, y, z))
  
-+    def assiette(self, x, y, defaut, d, lacet_relatif, longueur=3.6, largeur=1.6):
++    def assiette(self, x, y, defaut, d, lacet_relatif, longueur=3.6, largeur=1.6, maxi=14.0):
 +        """(tangage, roulis) Unreal, en degrés, d'un objet large posé sur le sol : plan moyen du terrain sous ses appuis.
-+        d : sens de la course ; tangage > 0 = avant relevé, roulis > 0 = côté droit baissé. Bornés à 14 degrés."""
++        d : sens de la course ; tangage > 0 = avant relevé, roulis > 0 = côté droit baissé. Bornés à maxi degrés."""
 +        a = math.atan2(-d[1], d[0]) + math.radians(lacet_relatif); av, dr = (math.cos(a), -math.sin(a)), (-math.sin(a), -math.cos(a)); L = []
 +        for u in (-0.5, 0.0, 0.5):
 +            for v in (-0.5, 0.0, 0.5):
 +                p, q = u * longueur, v * largeur; L.append((p, q, 1.0, self.z_terrain(x + p * av[0] + q * dr[0], y + p * av[1] + q * dr[1], defaut)))
-+        L = np.array(L); s = np.linalg.lstsq(L[:, :3], L[:, 3], rcond=None)[0]; t = math.atan(s[0]); r = -math.atan(s[1] * math.cos(t)); b = lambda v: max(-14.0, min(14.0, math.degrees(v)))  # noqa: E731
++        L = np.array(L); s = np.linalg.lstsq(L[:, :3], L[:, 3], rcond=None)[0]; t = math.atan(s[0]); r = -math.atan(s[1] * math.cos(t)); b = lambda v: max(-maxi, min(maxi, math.degrees(v)))  # noqa: E731
 +        return round(b(t), 1), round(b(r), 1)
 +
  
  def charger():
      return json.loads(FICHIER.read_text(encoding="utf-8")) if FICHIER.exists() else None
-@@ -124,6 +134,18 @@ def en_long(route=None):
+@@ -124,6 +134,31 @@ def en_long(route=None):
      return out
  
  
++def coucher_les_rochers(out, route):
++    """Rochers posés sur une pente : penchés comme elle (24 degrés au plus dans chaque sens) et un peu enfoncés, pour qu'on n'en voie jamais le dessous (NDO, 29/12/2026 ; vu au PK 2905 à gauche)."""
++    for o in out:
++        if not o["type"].startswith(("rocher_", "gris_")) or o["echelle"] < 0.3 or "tangage_deg" in o:
++            continue
++        e = o["echelle"]; r = 0.42 * e; o["tangage_deg"], o["roulis_deg"] = route.assiette(o["x"], o["y"], o["z_sol"], o["dir"], o["lacet_relatif_deg"], max(2 * r, 1.0), max(2 * r, 1.0), 24.0); a = math.atan2(-o["dir"][1], o["dir"][0]) + math.radians(o["lacet_relatif_deg"])
++        zc = route.z_terrain(o["x"], o["y"], o["z_sol"]); g, h = math.tan(math.radians(o["tangage_deg"])), math.tan(math.radians(o["roulis_deg"])); creux = 0.0
++        for k in range(8):
++            u, v = r * math.cos(k * math.pi / 4), r * math.sin(k * math.pi / 4); x, y = o["x"] + u * math.cos(a) - v * math.sin(a), o["y"] - u * math.sin(a) - v * math.cos(a); creux = max(creux, zc + u * g - v * h - route.z_terrain(x, y, o["z_sol"]))
++        o["enfoncement_m"] = round(o["enfoncement_m"] + min(max(creux - 0.02, 0.0), 0.25 * e), 3)
++
++
 +def teinter(out, types):
 +    """Blocs gris et moussus du sous-bois : ceux que data/reference/blocs_teinte.json dit gris prennent le modèle gris (NDO, 29/12/2026)."""
 +    f = FICHIER.parent / "blocs_teinte.json"; B = [o for o in out if o["type"].startswith("rocher_") and "gris_" + o["type"][-1] in types]
@@ -35,15 +47,16 @@ index bc5b09f..f3279a6 100644
 +        return
 +    from scipy.spatial import cKDTree
 +    T = json.loads(f.read_text(encoding="utf-8")); arbre = cKDTree([[float(v) for v in k.split("_")] for k in T]); V = [t[3] for t in T.values()]
++    p = FICHIER.parent / "releve_permanent.json"; clairs = set(json.loads(p.read_text(encoding="utf-8")).get("rochers_clairs", [])) if p.exists() else set()          # NDO : relus à l'œil, clairs malgré l'ombre de la photo
 +    for o, d, k in zip(B, *arbre.query([[o["x"], o["y"]] for o in B])):
-+        if d < 0.4 and V[k] == "gris":
++        if d < 0.4 and V[k] == "gris" and str(o.get("source", "")).split(" ")[0] not in clairs:
 +            o["type"] = "gris_" + o["type"][-1]; o["maillage_jeu"] = types[o["type"]]["maillage_jeu"]
 +
 +
  def objets(route=None):
      """Liste de tous les objets à poser, et, par ligne électrique, la liste ordonnée de ses poteaux."""
      cfg = charger()
-@@ -144,6 +166,8 @@ def objets(route=None):
+@@ -144,6 +179,8 @@ def objets(route=None):
               "pk": float(pk), "cote": cote, "dir": [float(d[0]), float(d[1])], "lacet_relatif_deg": lacet,
               "echelle": float(t.get("echelle", 1.0)) * echelle, "enfoncement_m": float(t.get("enfoncement_m", 0.03)),
               "collision": t.get("collision"), "cable": t.get("cable"), "source": source}
@@ -52,7 +65,7 @@ index bc5b09f..f3279a6 100644
          out.append(o)
          return o
  
-@@ -160,18 +184,20 @@ def objets(route=None):
+@@ -160,18 +197,20 @@ def objets(route=None):
          poteaux, dernier = [], -1e9
          for p in l["poteaux"]:
              dec = p.get("decalage_m", l.get("decalage_m", 2.5))
@@ -77,11 +90,12 @@ index bc5b09f..f3279a6 100644
          if "enfoncement_m" in o:                                 # objet large sur un sol en pente : réglé à la main
              a["enfoncement_m"] = float(o["enfoncement_m"])
      # Rochers : un tronçon de bord de route donne une rangée de blocs du jeu, de taille et d'orientation variées.
-@@ -215,6 +241,7 @@ def objets(route=None):
+@@ -215,6 +254,8 @@ def objets(route=None):
          n = max(1, int(round((r["pk_fin_m"] - r["pk_debut_m"]) / r["pas_m"])))
          for k in range(n):
              ajoute(r["type"], r["pk_debut_m"] + (k + 0.5) * (r["pk_fin_m"] - r["pk_debut_m"]) / n, r["cote"], r["decalage_m"], r.get("source", ""))
 +    teinter(out, types)
++    coucher_les_rochers(out, route)
      return out, lignes
  
  

@@ -458,7 +458,7 @@ class Scene:
             return self.mats[nom]
         p = self.mi.get(nom, {}).get("parametres_texture", {})
         if nom.startswith("MI_Sol_"):
-            c = self.m["sol"]["carte"]; m = matiere_sol(nom, self.textures[p["MasksA (T2d)"]], self.textures[p["MasksB (T2d)"]], self.textures.get("T_Sol_Carte"), 118.0 / 255); self.carte = c
+            c = self.m["sol"]["carte"]; m = matiere_sol(nom, self.textures[p["MasksA (T2d)"]], self.textures[p["MasksB (T2d)"]], self.textures.get(p.get("Texture", "T_Sol_Carte")), 118.0 / 255); self.carte = c
         elif nom in MATIERES:
             m = matiere_simple(nom, MATIERES[nom])
         elif "Simple_BaseColor_Texture" in p:
@@ -491,7 +491,7 @@ class Scene:
                 uv = np.column_stack([uv[:, 0], 1 - uv[:, 1]])
             me = maillage(e["nom"], P, t, uv, self.matiere(e["materiau"]), N)
             if fam == "terrain_jeu":
-                X, Y = self.monde(P[:, 0] + a[0], P[:, 1] - a[1]); c = self.m["sol"]["carte"]; S = c["cote_m"]; u0, v0 = (X + c["U_Add"] / 100) / S, (Y + c["V_Add"] / 100) / S
+                X, Y = self.monde(P[:, 0] + a[0], P[:, 1] - a[1]); c = {**self.m["sol"]["carte"], **self.mi.get(e["materiau"], {}).get("parametres_scalaires", {})}; S = 70.0 * c["UVDivideWP"]; u0, v0 = (X + c["U_Add"] / 100) / S, (Y + c["V_Add"] / 100) / S
                 me.uv_layers.new(name="CARTE").uv.foreach_set("vector", np.column_stack([v0, u0])[t.ravel()].astype(np.float32).ravel())
             o = poser(me, self.sc, (a[0], -a[1], a[2])); o.visible_shadow = bool(e["acteur"].get("ombre_portee", True)); n += len(t)
         return n

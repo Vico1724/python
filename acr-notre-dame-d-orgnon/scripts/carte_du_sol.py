@@ -61,8 +61,8 @@ def couvert(x, y, pas=1.5):
 SOUS_FEUILLES = ((0.0, 0.03, 0.075, 0.15, 0.25, 0.375, 0.525, 0.72, 1.0), ((0.0, 0.0, 0.0), (-0.04, -0.04, -0.06), (-0.15, -0.15, -0.23), (-0.25, -0.22, -0.32), (-0.34, -0.30, -0.44), (-0.43, -0.36, -0.54), (-0.52, -0.43, -0.61), (-0.57, -0.48, -0.69), (-0.65, -0.55, -0.80)))
 
 
-@functools.lru_cache(maxsize=1)
-def _lues():
+@functools.lru_cache(maxsize=2)
+def _lues(fin=False):
     """{côté: (logarithme de la couleur du sol / enrobé, lissée au mètre, confiance 0-1)}, cases de 50 cm, et PK final de la première colonne."""
     import sol_des_photos
     from scipy import ndimage as ndi
@@ -71,32 +71,38 @@ def _lues():
         h = N[c]["vert"]; h = np.pad(h, ((0, 2 * len(v) - len(h)), (0, 0)), constant_values=np.nan).reshape(len(v), 2, v.shape[1], 2); g = np.isfinite(h).astype(np.float32).sum((1, 3)); h = np.nansum(h, (1, 3)); h = ndi.gaussian_filter(h, 1.6) / np.maximum(ndi.gaussian_filter(g, 1.6), 1e-3)
         v = v - np.stack([np.interp(h, SOUS_FEUILLES[0], np.array(SOUS_FEUILLES[1])[:, k]) for k in range(3)], -1).astype(np.float32)
         ok = np.isfinite(v[..., 0]).astype(np.float32) * (1.05 - np.clip(h, 0, 1)).astype(np.float32); V = np.nan_to_num(v) * ok[..., None]; fin = []
-        for s in ((0.9, 0.9), (8.0, 1.5)):                                                                       # au mètre ; à défaut, ce qu'on voit à 4 m de là
+        for s in ((1.2, 0.5) if fin else (0.9, 0.9), (8.0, 1.5)):                                                                       # au mètre ; à défaut, ce qu'on voit à 4 m de là
             w = ndi.gaussian_filter(ok, s, mode="nearest"); fin.append((np.stack([ndi.gaussian_filter(V[..., k], s, mode="nearest") for k in range(3)], -1) / np.maximum(w, 1e-4)[..., None], w))
         f = np.clip(fin[0][1] / 0.35, 0, 1); out[c] = (fin[0][0] * f[..., None] + fin[1][0] * (1 - f[..., None]), np.maximum(f, np.clip(fin[1][1] / 0.10, 0, 1)))
     return out, pk0
 
 
-def lue(pk, t, dist):
+def lue(pk, t, dist, fin=False):
     """(logarithme de la couleur du sol / enrobé (n, 3), confiance (n)) aux points donnés par leur PK final, leur côté (t < 0 : gauche) et leur distance au bord."""
     from scipy import ndimage as ndi
-    L, pk0 = _lues(); v, w = np.zeros((len(pk), 3), np.float32), np.zeros(len(pk), np.float32); x = [(np.asarray(pk) - pk0) / 0.5 - 0.5, np.asarray(dist) / 0.5 - 0.5]
+    L, pk0 = _lues(fin); v, w = np.zeros((len(pk), 3), np.float32), np.zeros(len(pk), np.float32); x = [(np.asarray(pk) - pk0) / 0.5 - 0.5, np.asarray(dist) / 0.5 - 0.5]
     for c, m in (("g", t < 0), ("d", t >= 0)):
         q = [x[0][m], x[1][m]]; w[m] = ndi.map_coordinates(L[c][1], q, order=1, mode="nearest"); v[m] = np.stack([ndi.map_coordinates(L[c][0][..., k], q, order=1, mode="nearest") for k in range(3)], -1)
     return v, w
+
+
+@functools.lru_cache(maxsize=2)
+def _matieres(flou, version):
+    from scipy import ndimage as ndi
+    z = np.load(ROOT / "modele" / "sols_jeu" / "proportions_l93.npz"); return [ndi.gaussian_filter(z[k].astype(np.float32), flou) for k in list(COUCHES)[:-1]]
 
 
 def parts(x, y, flou=1.0):
     """Part (0-1) de chaque matière de COUCHES aux points Lambert-93, d'après l'étape 15b, moyennée sur un mètre."""
     import json
     from scipy import ndimage as ndi
-    d = ROOT / "modele" / "sols_jeu"; e = json.loads((d / "sols_jeu.json").read_text(encoding="utf-8")); z = np.load(d / "proportions_l93.npz"); pas = e["pas_m"]; E = e["emprise_l93"]; q = [(E[3] - y) / pas - 0.5, (x - E[0]) / pas - 0.5]
-    P = np.stack([ndi.map_coordinates(ndi.gaussian_filter(z[k].astype(np.float32), flou), q, order=1, mode="nearest") for k in list(COUCHES)[:-1]], -1) / 255.0; return np.column_stack([P, np.clip(1 - P.sum(1), 0, 1)])
+    d = ROOT / "modele" / "sols_jeu"; e = json.loads((d / "sols_jeu.json").read_text(encoding="utf-8")); pas = e["pas_m"]; E = e["emprise_l93"]; q = [(E[3] - y) / pas - 0.5, (x - E[0]) / pas - 0.5]
+    P = np.stack([ndi.map_coordinates(z, q, order=1, mode="nearest") for z in _matieres(flou, (d / "proportions_l93.npz").stat().st_mtime)], -1) / 255.0; return np.column_stack([P, np.clip(1 - P.sum(1), 0, 1)])
 
 
-def carte_mesuree(x, y, pk, t, dist):
+def carte_mesuree(x, y, pk, t, dist, fin=False):
     """(facteur de la carte de couleur (n, 3), poids (n)) : ce qu'il faut pour que les matières peintes prennent la couleur lue. La carte n'agit qu'à moitié : 2 x rapport - 1."""
-    L = np.array([0.2126, 0.7152, 0.0722]); m, w = lue(pk, t, dist); P = parts(x, y); r = np.exp(m) / (P @ np.array(list(COUCHES.values()))); l = r @ L; te = np.clip(r / l[:, None], *TEINTE); herbe = P[:, 1] + P[:, 2]
+    L = np.array([0.2126, 0.7152, 0.0722]); m, w = lue(pk, t, dist, fin); P = parts(x, y, 0.6 if fin else 1.0); r = np.exp(m) / (P @ np.array(list(COUCHES.values()))); l = r @ L; te = np.clip(r / l[:, None], *TEINTE); herbe = P[:, 1] + P[:, 2]
     r = te / (te @ L)[:, None] * np.clip(l, *ECART)[:, None]; return np.clip(2 * r - 1, 0.06, 4.6), w * (1 - 0.9 * np.clip(herbe, 0, 1))
 
 
@@ -157,6 +163,21 @@ def eclaircir_aires(f, xy, mesure):
         P = np.array(e["polygone_l93"], float); b = np.flatnonzero((xy >= P.min(0) - 1).all(1) & (xy <= P.max(0) + 1).all(1)); b = b[Contour(P).contains_points(xy[b], radius=0.0)]
         p = (mesure[b] if "rapport_a_la_route" not in e else np.zeros(len(b)))[:, None]; f[b] = f[b] * p + _srvb(_lin(REFERENCE) * k) * (1 - p); faites += 1
     return faites
+
+
+def affiner(base, x93, y93):
+    """Carte fine d'une dalle de terrain (29/12/2026). La carte du jeu n'a qu'un pixel tous les 1,34 m : une bande de gravier clair d'un mètre s'y noyait (sol clair rendu un tiers trop
+    sombre au bord). base (n, m, 3) : la carte générale lue aux points x93, y93 ; près de la route, elle est remplacée par la couleur lue sur les photos, à la finesse demandée."""
+    from scipy.spatial import cKDTree
+    import plantes_du_bord as pb
+    f = np.asarray(base, np.float32).copy(); axe = pk_releve._axe("final")["P"][::3, :2]; T = cKDTree(axe); p = 16; m = PRES_M[1] + 5.0; g = T.query(np.column_stack([x93[::p, ::p].ravel(), y93[::p, ::p].ravel()]), distance_upper_bound=m + 6.0)[0].reshape(x93[::p, ::p].shape)
+    k = np.flatnonzero(np.repeat(np.repeat(np.isfinite(g), p, 0), p, 1)[:x93.shape[0], :x93.shape[1]].ravel())
+    if not len(k):
+        return f, 0
+    r = f.reshape(-1, 3); xy = np.column_stack([x93.ravel(), y93.ravel()]); mesure = np.zeros(len(r), np.float32)
+    for q in np.array_split(k, max(1, len(k) // 400000)):
+        pk, t, d, _ = pb.au_bord(xy[q], pb.bords()); e, conf = carte_mesuree(xy[q, 0], xy[q, 1], pk, t, np.maximum(d, 0.0), fin=True); w = 1 - np.clip((d - PRES_M[0]) / (PRES_M[1] - PRES_M[0]), 0, 1); w = (w * w * (3 - 2 * w) * conf)[:, None]; r[q] = r[q] * (1 - w) + _srvb(_lin(REFERENCE) * e) * w; mesure[q] = w[:, 0]
+    eclaircir_aires(r, xy, mesure); return np.clip(f, 0, 255), len(k)
 
 
 def corriger(carte, x93, y93, bilan=None):

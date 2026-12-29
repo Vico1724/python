@@ -63,6 +63,7 @@ def _roche():
 def places(graine=2916):
     """(xy, genre, PK) des plaques : une grille de 1,25 m tirée au sort, gardée selon la part de litière lue sur les photos."""
     import bords_lus
+    import carte_du_sol
     import constructions
     import plantes_du_bord as pb
     import prairies
@@ -77,7 +78,8 @@ def places(graine=2916):
     conf, herbe, lit = sol_des_photos.au_point(q, t < 0, b); ve = np.clip(sol_des_photos.verdure_au_point(q, t < 0, b), 0, 1); lus = bords_lus.Bords(); i = lus.rang(q); pins, litiere_lue = np.zeros(len(q)), np.zeros(len(q))
     for c, m in (("g", t < 0), ("d", t >= 0)):
         so, co, pi = (np.asarray(lus.t[c][k])[i[m]] for k in ("sol", "couvert", "pins")); litiere_lue[m] = np.where(np.isin(so, ["feuilles_mortes", "aiguilles"]), 0.85, 0.50 * co.astype(float)); pins[m] = np.where(so == "aiguilles", np.maximum(pi.astype(float), 0.8), pi.astype(float))
-    part = conf * lit + (1 - conf) * litiere_lue; p = np.clip((part - 0.12) / 0.33, 0, 1) * (1 - 0.6 * np.clip(herbe * conf, 0, 1)) * (1 - 0.35 * ve) * np.clip((LOIN_M + 0.6 - b) / 2.5, 0, 1); g = rng.random(len(q)) < p; xy, q, pins = xy[g], q[g], pins[g]
+    v_, w_ = carte_du_sol.lue(q, t, b, True); trop_clair = np.where(w_ > 0.3, np.exp(v_) @ np.array([0.2126, 0.7152, 0.0722]), 0.0)          # 29/12/2026 : pas de feuilles brunes sur un sol que les photos montrent clair
+    part = conf * lit + (1 - conf) * litiere_lue; p = np.clip((part - 0.12) / 0.33, 0, 1) * (1 - 0.6 * np.clip(herbe * conf, 0, 1)) * (1 - 0.35 * ve) * np.clip((LOIN_M + 0.6 - b) / 2.5, 0, 1) * (1 - np.clip((trop_clair - 0.86) / 0.14, 0, 1)); g = rng.random(len(q)) < p; xy, q, pins = xy[g], q[g], pins[g]
     interdit = shapely.union_all([z for z, _ in regles_arbres.emprises_degagees(litiere.ROOT)] + [z.buffer(0.7) for z in constructions.contours_cunettes()]); shapely.prepare(interdit); g = ~shapely.contains_xy(interdit, xy[:, 0], xy[:, 1]) & (_roche().query(xy)[0] > 0.60) & ~prairies.dans(xy, ("rase", "haute")) & ~(prairies.dans(xy, ("seche",)) & (rng.random(len(xy)) < 0.7)); xy, q, pins = xy[g], q[g], pins[g]
     return xy, np.where(rng.random(len(q)) < pins, "aiguilles", "feuilles"), q
 

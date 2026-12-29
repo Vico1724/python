@@ -138,6 +138,17 @@ def otees(V):
     return out
 
 
+def hors_des_otees(L):
+    """Feuillage ajouté d'après le laser : rien là où une plante a été ôtée à la main (clé « otees » de plantes_corrigees.json, 29/12/2026)."""
+    f = REF / "plantes_corrigees.json"; E = json.loads(f.read_text(encoding="utf-8")).get("otees", []) if f.exists() else []; B = pb.bords()
+    if not L or not E:
+        return L
+    P = np.array([[float(r["x_l93"]) + float(r.get("decale_x_m") or 0), float(r["y_l93"]) + float(r.get("decale_y_m") or 0)] for r in L]); H = np.array([float(r["hauteur_m"]) for r in L]); oter = np.zeros(len(L), bool)
+    for e in E:
+        q = np.array([[np.interp(e["pk_m"], B[0], B[1][e["cote"]][:, k]) for k in (0, 1)]]); u = pb.vers_l_exterieur(np.array([e["pk_m"]]), np.array([-1.0 if e["cote"] == "gauche" else 1.0])); q = (q + e["bord_m"] * np.asarray(u).reshape(1, 2))[0]; oter |= (np.hypot(*(P - q).T) < e["rayon_m"]) & (H <= e["hauteur_max_m"])
+    return [r for r, o in zip(L, oter) if not o]
+
+
 def garder(V, k):
     return {a: v[k] for a, v in V.items()}
 
@@ -290,7 +301,7 @@ def main():
 
     def etage(i):
         ess = V["ess"][i] if V["ess"][i] in pb.MODELES else "chene_blanc"; gros = 0.5 * (float(V["diam"][i]) if np.isfinite(V["diam"][i]) else float(pb.diametre(ess, V["H"][i])))
-        return pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(R_pose[i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2, rng,
+        return pb.etager(ess, float(V["H"][i]), float(V["base"][i]), float(R_pose[i]), float(b[i]), float(dz[i]), float(sur[i]), float(vers[i]), 4 if b[i] < 12 else 2, np.random.default_rng([2912, int(20 * V["xy"][i, 0]), int(20 * V["xy"][i, 1])]),          # un tirage par arbre : corriger une plante ne redessine pas toutes les autres
                          vrai=gabarit_vegetation.avancee(pk[i], t[i]) if b[i] < 9 else None, decale=(float(long_[i]), float(-(dec[i] @ ext[i]))), r_tronc=gros, penche=float(ang[i]), mini=float(mini[i]), sans_tronc=bool(bout[i]), mesure=bool(mesure[i]))
     for e in sorted(set(V["ess"])):
         k = np.flatnonzero(V["ess"] == e)
@@ -386,7 +397,7 @@ def main():
     for i in trop:
         q = arbres[i]; s = float(q["echelle"]); haut = F[q["element_jeu_propose"]][1] * s; q["echelle"] = f"{0.7 * s:.3f}"; q["rehausse_m"] = f"{float(q['rehausse_m']) + (0.3 * haut if float(q['rehausse_m']) > 0.5 else 0.0):.2f}"; q["hauteur_m"] = f"{float(q['rehausse_m']) + 0.7 * haut:.2f}"; q["diametre_houppier_m"] = f"{0.7 * float(q['diametre_houppier_m']):.1f}"
     arbres = [q for i, q in enumerate(arbres) if not (i in trop and q["detection"] == "étage de feuillage")]; bilan["devant_la_roche_nue"] = {"buissons_otes": len(trop_b), "arbres_et_etages": len(trop)}
-    plus, bilan["feuillage_du_laser"] = feuillage_manquant.completer(scene, F, arbres, arbustes, disparus[0], lignes, B, axe, sol, MARQUE, vides); trop = feuillage_manquant.devant_la_roche(F, plus, regards); arbres += [q for i, q in enumerate(plus) if i not in trop]; bilan["feuillage_du_laser"] |= taille | {"otes_devant_la_roche": len(trop)}
+    plus, bilan["feuillage_du_laser"] = feuillage_manquant.completer(scene, F, arbres, arbustes, disparus[0], lignes, B, axe, sol, MARQUE, vides); plus = hors_des_otees(plus); trop = feuillage_manquant.devant_la_roche(F, plus, regards); arbres += [q for i, q in enumerate(plus) if i not in trop]; bilan["feuillage_du_laser"] |= taille | {"otes_devant_la_roche": len(trop)}
     arbres, bilan["silhouettes_sur_le_ciel_ajouts"] = ciel_photos.accorder_les_etages(scene, F, vides, arbres)
     arbres, bilan["feuillage_sans_support"] = feuillage_manquant.raccrocher(F, arbres, B, sol)
     import branches

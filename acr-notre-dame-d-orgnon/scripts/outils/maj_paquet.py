@@ -1,6 +1,6 @@
 """Met à jour une partie du paquet Unreal sans relancer toute l'étape 16 (essais rapides de la boucle photo / rendu, 27/12/2026).
 
-    python scripts/outils/maj_paquet.py vegetation [mobilier roche constructions herbes litiere ...]
+    python scripts/outils/maj_paquet.py vegetation [mobilier roche constructions herbes litiere sol ...]
 
 Relit paquet_unreal/manifeste.json, retire les éléments des familles demandées, les refait avec les mêmes fonctions que
 16_paquet_unreal.py et réécrit le manifeste. Le paquet livré au PC vient toujours d'un passage complet de l'étape 16.
@@ -19,7 +19,7 @@ ICI = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ICI))
 _s = importlib.util.spec_from_file_location("paquet16", ICI / "16_paquet_unreal.py")
 m16 = importlib.util.module_from_spec(_s); sys.modules["paquet16"] = m16; _s.loader.exec_module(m16)
-FAMILLES = {"vegetation": ("reelles", "broussailles", "troncs", "lierre"), "mobilier": ("mobilier", "objets"), "roche": ("roche",), "constructions": ("constructions",), "herbes": ("herbes",), "litiere": ("litiere",)}
+FAMILLES = {"vegetation": ("reelles", "broussailles", "troncs", "lierre"), "mobilier": ("mobilier", "objets"), "roche": ("roche",), "constructions": ("constructions",), "herbes": ("herbes",), "litiere": ("litiere",), "sol": ("terrain_jeu",)}
 PARTAGES = ("MaterialInstance", "Texture2D", "StaticMesh")          # déjà dans le paquet pour une autre famille : gardés tels quels
 
 
@@ -27,7 +27,7 @@ def main():
     t0 = time.time(); quoi = sys.argv[1:] or ["vegetation"]; S = m16.ROOT / "paquet_unreal"; f = S / "manifeste.json"; M = json.loads(f.read_text(encoding="utf-8"))
     ref = json.loads((m16.MOD / "repere.json").read_text(encoding="utf-8")); ch = m16.m08.chaussee(); pkf = m16.PK(ch, ref)
     P = m16.Paquet(S, m16.Axes("X,Z,Y"), False, None, None); otees = {x for q in quoi for x in FAMILLES[q]}
-    noms = {"vegetation": ("T_GC_Ecorce", "MI_GC_Ecorce", "T_GC_Lierre", "MI_GC_Lierre"), "roche": ("T_GC_Calcaire", "MI_GC_Calcaire"), "constructions": ("T_GC_Construction", "MI_GC_Construction"), "litiere": ("T_GC_Litiere", "MI_GC_Litiere")}; debuts = tuple(x for q in quoi for x in noms.get(q, ()))
+    noms = {"vegetation": ("T_GC_Ecorce", "MI_GC_Ecorce", "T_GC_Lierre", "MI_GC_Lierre"), "roche": ("T_GC_Calcaire", "MI_GC_Calcaire"), "constructions": ("T_GC_Construction", "MI_GC_Construction"), "litiere": ("T_GC_Litiere", "MI_GC_Litiere"), "sol": ("T_Sol_", "MI_Sol_")}; debuts = tuple(x for q in quoi for x in noms.get(q, ()))
     garde = [e for e in M["elements"] if not ((e.get("fichier", "").split("/")[1:2] or [""])[0] in otees or debuts and e["nom"].startswith(debuts))]
     for e in M["elements"]:
         if e not in garde and "fichier" in e and (S / e["fichier"]).exists():
@@ -43,6 +43,12 @@ def main():
             x.clear(); x.update(e)
         return x
     P.ajoute = ajoute; sol = m16.Sol(); print(f"paquet relu, {len(M['elements']) - len(garde)} éléments à refaire ({time.time() - t0:.0f} s)", flush=True)
+    if "sol" in quoi:
+        import argparse
+        import numpy as np
+        import shapely
+        G, D = ch["G"][:, :2], ch["D"][:, :2]; ruban = shapely.union_all(shapely.make_valid(shapely.polygons([np.array([G[i], G[i + 1], D[i + 1], D[i], G[i]]) for i in range(len(G) - 1)]))); shapely.prepare(ruban)
+        print(m16.terrain_jeu(P, ref, argparse.Namespace(bord_enrobe=0), ch, ruban), f"{time.time() - t0:.0f} s", flush=True); M["sol"] = P.sol
     if "vegetation" in quoi:
         import paquet_vegetation
         a = [r for r in csv.DictReader(open(m16.OUT / "arbres.csv", encoding="utf-8")) if r.get("maillage")]
