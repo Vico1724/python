@@ -32,7 +32,17 @@ def main():
     for e in M["elements"]:
         if e not in garde and "fichier" in e and (S / e["fichier"]).exists():
             (S / e["fichier"]).unlink()
-    P.elements = garde; P.vus = {e["nom"] for e in garde}; neuf = P.ajoute; P.ajoute = lambda e: next(x for x in P.elements if x["nom"] == e["nom"]) if e["nom"] in P.vus and e["type"] in PARTAGES else neuf(e); sol = m16.Sol(); print(f"paquet relu, {len(M['elements']) - len(garde)} éléments à refaire ({time.time() - t0:.0f} s)", flush=True)
+    P.elements = garde; P.vus = {e["nom"] for e in garde}; neuf = P.ajoute
+
+    def ajoute(e):
+        """Un élément partagé avec une autre famille est déjà là : gardé, mais sa fiche est remise à jour si le maillage vient d'être refait."""
+        if e["nom"] not in P.vus or e["type"] not in PARTAGES:
+            return neuf(e)
+        x = next(x for x in P.elements if x["nom"] == e["nom"])
+        if e["type"] == "StaticMesh":
+            x.clear(); x.update(e)
+        return x
+    P.ajoute = ajoute; sol = m16.Sol(); print(f"paquet relu, {len(M['elements']) - len(garde)} éléments à refaire ({time.time() - t0:.0f} s)", flush=True)
     if "vegetation" in quoi:
         import paquet_vegetation
         a = [r for r in csv.DictReader(open(m16.OUT / "arbres.csv", encoding="utf-8")) if r.get("maillage")]

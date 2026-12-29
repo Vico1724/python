@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.path.insert(0, str(Path(__file__).resolve().parent / "outils"))
+import lumiere_photos as lp  # noqa: E402
 import paquet_roche as pr  # noqa: E402
 import roche_lidar as rl  # noqa: E402
 
@@ -39,8 +40,19 @@ def vegetal(lin):
     v = np.clip((sat - 0.36) / 0.12, 0, 1) * np.clip((t - 46) / 8, 0, 1) * (t < 190); return np.maximum(v, ((b > 0.55) & (b > 1.12 * r))).astype(np.float32)
 
 
-def part_de_soleil(l, ls, lo):
-    return 1 / (1 + np.exp(-(l - (0.55 * ls + 0.45 * lo + 0.12)) / 0.30))
+def soleil(zc, O, S0, dd, bon, k, forme):
+    """Part de soleil (0 à 1) de chaque maille de roche, d'après la clarté ET la teinte communes lissées à 50 cm : au soleil la roche est plus claire et plus chaude qu'à l'ombre ; la
+    clarté seule prend la marne blanche à l'ombre pour une roche grise au soleil."""
+    from scipy.ndimage import gaussian_filter
+    A, B = np.zeros((2,) + forme, np.float32); x = np.stack([zc @ LUM - O @ LUM, (zc[:, 0] - zc[:, 2]) - (O[:, 0] - O[:, 2])], 1); T = []; B.ravel()[k] = bon; nB = np.maximum(gaussian_filter(B, 4.0), 1e-6)
+    for u in x.T:
+        A[:] = 0; A.ravel()[k] = u * bon; T.append((gaussian_filter(A, 4.0) / nB).ravel()[k])
+    d = np.log(np.exp(S0 - O) * np.clip(dd, 0.25, 1.95)[:, None] + 1); note = (T[0] - 0.5 * (d @ LUM) - 0.25) + 1.2 * (T[1] - 0.5 * (d[:, 0] - d[:, 2]) - 0.15); return (pr.lisse(dd, 0.02, 0.15) / (1 + np.exp(-note / 0.30))).astype(np.float32)
+
+
+def log_lumiere(w, S0, O, dd, ci):
+    """Logarithme (…, 3) de la lumière reçue, l'enrobé servant d'unité : soleil direct selon la pente, ciel selon la part vue."""
+    w, dd, ci = (np.asarray(x)[..., None] for x in (w, dd, ci)); o = np.exp(O) * ci; return w * np.log(np.maximum(np.exp(S0) - np.exp(O), 0) * np.clip(dd, 0.25, 1.95) + o) + (1 - w) * np.log(o)
 
 
 # Une paroi tournée vers le soleil (243°, 31° de haut) reçoit jusqu'à 1,9 fois la lumière directe de la route, une paroi rasante bien moins :
@@ -100,9 +112,13 @@ def choisir(P, M):
             a = 0; route[i] = ro
             for c, (e, m) in J[i].items():
                 lin[c][e, m] = val[a:a + len(e)]; a += len(e)
-    ph = np.array(sorted(route)); S, O, rap = rl.lumieres(ph, np.array([route[i] for i in ph])); W, V = {}, {}
+    W, V, table = {}, {}, lp.lire_table(); LU = {i: table[ids[i]] for i in route}; S0 = LU[next(iter(LU))][1]
     for c in "gd":
-        g = G[c]; forme = g["forme"]; n = len(g["k"]); ix = np.searchsorted(ph, g["qui"]); Sl, Ol = (np.maximum(v @ rl.LUM, 1e-5) for v in (S, O)); dd, ci = (rl.fin2(A[..., None])[..., 0].ravel()[g["k"]][:, None] for A in orientation(P[c])); l = np.log(np.maximum(lin[c] @ rl.LUM, 1e-5)); vert = vegetal(lin[c]); lig, col = np.divmod(g["k"], forme[1])
+        g = G[c]; forme = g["forme"]; n = len(g["k"]); dd, ci = (rl.fin2(A[..., None])[..., 0].ravel()[g["k"]] for A in orientation(P[c])); vert = vegetal(lin[c]); lig, col = np.divmod(g["k"], forme[1]); Z = lp.vraie(lin[c]); f = lp.fiable(lin[c]); Ol = np.zeros(lin[c].shape, np.float32)
+        for i, j in J.items():                      # clarté commune : courbe de l'appareil et gain de la photo dans cette direction
+            if c in j:
+                e, m = j[c]; Z[e, m] -= lp.gain(LU[i][0], cp.projeter(g["X"][e], q[i], C[i])[0]); Ol[e, m] = LU[i][2]
+        Ol = np.median(Ol, 1)
 
         def par_photo(val, sig):
             """Lisse une valeur (n, VUES) dans l'image de chaque photo."""
@@ -111,13 +127,14 @@ def choisir(P, M):
                 if c in j:
                     e, m = j[c]; a, b = lig[e], col[e]; a0, b0 = a.min(), b.min(); A, B = np.zeros((2, a.max() - a0 + 1, b.max() - b0 + 1), np.float32); A[a - a0, b - b0] = val[e, m]; B[a - a0, b - b0] = 1; R[e, m] = (gaussian_filter(A, sig) / np.maximum(gaussian_filter(B, sig), 1e-6))[a - a0, b - b0]
             return R
-        w = part_de_soleil(par_photo(l, 4.0), np.log(Sl)[ix], np.log(Ol)[ix]) * pr.lisse(dd, 0.02, 0.15); la = l - (w * np.log((Sl - Ol)[ix] * np.clip(dd, 0.45, 1.95) + Ol[ix] * ci) + (1 - w) * np.log(Ol[ix] * ci)); vs = par_photo(vert, 1.5); med = np.nanmedian(np.where(vs > 0.4, np.nan, la) if n else la, axis=1, keepdims=True); med = np.where(np.isnan(med), np.median(la, 1, keepdims=True), med)
-        score = par_photo(g["note"] - 0.7 * np.clip(np.abs(la - med), 0, 1.5) - 1.2 * (1 - pr.lisse(g["cos"], 0.10, 0.40)), 5.0) - 2.2 * vs; mieux = np.zeros_like(score); b = score.argmax(1); mieux[np.arange(n), b] = 1.0; W[c] = {}
+        vs = par_photo(vert, 1.5); bon = f * (1 - pr.lisse(vs, 0.25, 0.65)) * pr.lisse(g["cos"], 0.03, 0.12) + 1e-4; zc = (Z * bon[..., None]).sum(1) / bon.sum(1)[:, None]; w = soleil(zc, Ol, S0, dd, bon.max(1), g["k"], forme)
+        l = Z @ LUM; la = l - (log_lumiere(w, S0, Ol, dd, ci) @ LUM)[:, None]; med = (zc - log_lumiere(w, S0, Ol, dd, ci)) @ LUM; med = med[:, None]
+        score = par_photo(g["note"] - 0.7 * np.clip(np.abs(la - med), 0, 1.5) - 1.2 * (1 - pr.lisse(g["cos"], 0.10, 0.40)) - 2.5 * (1 - f), 5.0) - 2.2 * vs; mieux = np.zeros_like(score); b = score.argmax(1); mieux[np.arange(n), b] = 1.0; W[c] = {}
         v = np.zeros(forme, np.float32).ravel(); v[g["k"]] = pr.lisse(g["cos"][np.arange(n), b], 0.05, 0.16) * (1 - pr.lisse(vs[np.arange(n), b], 0.25, 0.65)); V[c] = doublure(v.reshape(forme), rl.fines(M[c]))
         for i, j in J.items():
             if c in j:
-                e, m = j[c]; a, b = lig[e], col[e]; a0, b0 = a.min(), b.min(); A, B = np.zeros((2, a.max() - a0 + 1, b.max() - b0 + 1), np.float32); A[a - a0, b - b0] = mieux[e, m]; B[a - a0, b - b0] = pr.lisse(g["cos"][e, m], 0.10, 0.34); Q = np.zeros_like(A); Q[a - a0, b - b0] = 1; Z = np.zeros_like(A); Z[a - a0, b - b0] = w[e, m]; W[c][i] = (int(a0), int(b0), np.dstack([(gaussian_filter(A, 0.9) ** 2 + 0.003 * np.exp(-2 * vs.mean())) * B, gaussian_filter(Z, 1.5) / np.maximum(gaussian_filter(Q, 1.5), 1e-4)]).astype(np.float32))
-    return W, {int(i): (S[k], O[k]) for k, i in enumerate(ph)}, rap, V
+                e, m = j[c]; a, b = lig[e], col[e]; a0, b0 = a.min(), b.min(); A, B = np.zeros((2, a.max() - a0 + 1, b.max() - b0 + 1), np.float32); A[a - a0, b - b0] = mieux[e, m]; B[a - a0, b - b0] = pr.lisse(g["cos"][e, m], 0.10, 0.34); Q = np.zeros_like(A); Q[a - a0, b - b0] = 1; Zw = np.zeros_like(A); Zw[a - a0, b - b0] = w[e]; W[c][i] = (int(a0), int(b0), np.dstack([(gaussian_filter(A, 0.9) ** 2 + 0.003 * np.exp(-2 * vs.mean())) * B, gaussian_filter(Zw, 1.5) / np.maximum(gaussian_filter(Q, 1.5), 1e-4)]).astype(np.float32))
+    return W, {int(i): LU[i] for i in LU}, np.exp(S0 - np.median([LU[i][2] for i in LU], 0)), V
 
 
 # --- lecture fine ---------------------------------------------------------------------------------------------
@@ -139,7 +156,7 @@ def _morceau(a):
     cv2.setNumThreads(1); n, P0, base, (i0, i1, k0, k1), f, vues, V = a; ids, q, C, sp = cp.poses(); m, texel, U, g = round(rl.PAS / pr.RES) * f, pr.RES / f, 2 * f, pr.MARGE          # U : pixels de 2,5 cm, unité des lissages
     w, h = (i1 - i0) * m + 2 * g, (k1 - k0) * m + 2 * g; col, rang = np.meshgrid(i0 + (np.arange(w) + 0.5 - g) / m, k0 + (h - np.arange(h) - 0.5 - g) / m); B = cv2.remap(_tremble(), (rang * 8 % 512).astype(np.float32), (col * 8 % 512).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); D = cv2.remap(V, (rang * 2 + B[..., 0]).astype(np.float32), ((col - base[1]) * 2 + B[..., 1]).astype(np.float32), cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); col, rang = col + D[..., 0] / 2, rang + D[..., 1] / 2; lire = lambda A: cv2.remap(A, rang.astype(np.float32), (col - base[1]).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)  # noqa: E731
     X = lire(P0).astype(np.float64) + base[0]; num, den = np.zeros((h, w, 3), np.float32), np.zeros((h, w), np.float32); dd, ci = (lire(A) for A in orientation(P0.astype(np.float64))); fl = pr.flou
-    for i, (a0, b0, W, S, O) in vues.items():
+    for i, (a0, b0, W, Gi, S0, O) in vues.items():
         we = cv2.remap(W, (rang * 2 - b0).astype(np.float32), (col * 2 - a0).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT); we, so = we[..., 0], we[..., 1]; ok = we > 1e-4
         if ok.sum() < 50 * f * f:
             continue
@@ -149,8 +166,7 @@ def _morceau(a):
                 s = slice(z, z + 30000); u = niv[s] == k
                 if u.any():
                     H, Lg = pyr[k].shape[:2]; lin[s][u] = LINEAIRE[cv2.remap(pyr[k], ((az[s][u] / 360 + 0.5) * Lg - 0.5).astype(np.float32)[None], ((0.5 - el[s][u] / 180) * H - 0.5).astype(np.float32)[None], cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)[0]]
-        e1, e2, so = dd[ok], ci[ok][:, None], so[ok][:, None]; S, O = np.maximum(S, 1e-5), np.maximum(O, 1e-5)
-        la = np.log(np.maximum(lin, 1e-4)) - (so * np.log(np.maximum(S - O, 0) * np.clip(e1, 0.45, 1.95)[:, None] + O * e2) + (1 - so) * np.log(O * e2)) + np.log(rl.ENROBE); v = np.zeros((h, w), np.float32); v[ok] = vegetal(lin); p = (we * (1 - pr.lisse(fl(v, 2.0 * U), 0.15, 0.5)))[ok]; num[ok] += (la * p[:, None]).astype(np.float32); den[ok] += p.astype(np.float32)
+        la = lp.vraie(lin) - lp.gain(Gi, az) - log_lumiere(so[ok], S0, O, dd[ok], ci[ok]) + np.log(rl.ENROBE); f = lp.fiable(lin); v = np.zeros((h, w), np.float32); v[ok] = vegetal(lin); p = (we * (1 - pr.lisse(fl(v, 2.0 * U), 0.15, 0.5)))[ok] * (0.02 + 0.98 * f); num[ok] += (la * p[:, None]).astype(np.float32); den[ok] += p.astype(np.float32)
     la = (num / np.maximum(den, 1e-9)[..., None]).astype(np.float32); ok = (den > 0.002).astype(np.float32)[..., None]; l = (la @ LUM)[..., None]; r = cv2.resize(np.concatenate([l * ok, (la - l) * ok, ok], -1)[g:h - g, g:w - g], (i1 - i0, k1 - k0), interpolation=cv2.INTER_AREA)[::-1].transpose(1, 0, 2)
     np.save(BRUT / f"la{n}.npy", la.astype(np.float16)); np.save(BRUT / f"d{n}.npy", den.astype(np.float16)); np.save(BRUT / f"r{n}.npy", r.astype(np.float32)); return n
 

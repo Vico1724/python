@@ -42,7 +42,7 @@ def completer(V, lus, rng, pb, B):
     BR = rl.rubans(); R, _ = rl.charger(); s = BR["s"]; case = sol_des_photos.CASE; bilan = {"vert_vu_m2": 0.0, "deja_explique_m2": 0.0, "buissons_ajoutes": 0}; neuf = []
     for c in "gd":
         E, N = BR[c][0], BR[c][1]; G = L[0][c]["vert"][:len(s)]; ok = np.isfinite(G); n = gaussian_filter(ok.astype(np.float32), 0.8); v = gaussian_filter(np.nan_to_num(G), 0.8) / np.maximum(n, 1e-3); t = (np.arange(G.shape[1]) + 0.5) * case
-        e = lus[c]; pk = np.array([x[0] for x in e]); i0 = np.abs(pk[None] - s[:, None]).argmin(1) if len(s) * len(pk) < 5e7 else np.searchsorted((pk[1:] + pk[:-1]) / 2, s); sans = np.array([x[6] in SANS for x in e])[i0]
+        e = lus[c]; pk = np.array([x[0] for x in e]); i0 = np.abs(pk[None] - s[:, None]).argmin(1) if len(s) * len(pk) < 5e7 else np.searchsorted((pk[1:] + pk[:-1]) / 2, s); sans = np.array([x[6] in SANS or (x[2] <= 0.12 and x[4] >= 0.6) for x in e])[i0]                 # pré : ses taches vertes sont de l'herbe rase, pas des buissons
         M = (v >= PART) & (n > 0.5) & (t[None] > T_MINI) & (t[None] < T_MAX) & ~sans[:, None]; bilan["vert_vu_m2"] += float(M.sum()) * case ** 2
         P, Q, _ = R[c]; nz = paquet_roche.normales(P, Q)[..., 2]; i, k = np.nonzero(Q & (nz < RAIDE)); u = ((P[i, k, :2] - E[i, :2]) * N[i]).sum(1); j = (u / case).astype(int); w = (j >= 0) & (j < G.shape[1]); raide = np.zeros(G.shape, bool); raide[i[w], j[w]] = True
         F = _devant(V, c, s, pb, B); caches = t[None] > F[:, None]; bilan["deja_explique_m2"] += float((M & (caches | raide)).sum()) * case ** 2; M &= ~caches & ~raide; lab, m = label(M)

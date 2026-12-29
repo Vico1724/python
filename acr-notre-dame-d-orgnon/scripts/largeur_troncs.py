@@ -73,8 +73,8 @@ def _lot(X):
     cv2.setNumThreads(1); return [mesurer(np.asarray(p, float), 4) for p in X]
 
 
-def tous(note_min=2.6, fils=3):
-    """Mesure tous les troncs trouvés (assez sûrs, à moins de 6,5 m du bord) et tous ceux relevés à l'œil."""
+def tous(note_min=2.6, fils=3, releves=True):
+    """Mesure tous les troncs trouvés (assez sûrs, à moins de 6,5 m du bord) et, sauf avis contraire, tous ceux relevés à l'œil."""
     import csv
     import multiprocessing as mp
     import time
@@ -82,7 +82,7 @@ def tous(note_min=2.6, fils=3):
 
     import troncs_photos as tp
     f = ROOT / "data" / "reference" / "troncs_photos.csv"; L = list(csv.DictReader(open(f, encoding="utf-8"))); I = [k for k, r in enumerate(L) if float(r["note"]) >= note_min and float(r["bord_m"]) < 6.5]; I.sort(key=lambda k: float(L[k]["pk_m"]))
-    R, _ = tp.releves(); d = np.load(tp.TRAVAIL / "recales.npz"); lieu = {str(a): (b, float(c)) for a, b, c in zip(d["id"], d["xy"], d["note"])}; R = sorted((e for e in R if e["sur"]), key=lambda e: e["pk"]); Q = [lieu[e["id"]][0] if e["id"] in lieu and lieu[e["id"]][1] > 0.5 else e["xy"] for e in R]
+    R, _ = tp.releves(); R = R if releves else []; d = np.load(tp.TRAVAIL / "recales.npz"); lieu = {str(a): (b, float(c)) for a, b, c in zip(d["id"], d["xy"], d["note"])}; R = sorted((e for e in R if e["sur"]), key=lambda e: e["pk"]); Q = [lieu[e["id"]][0] if e["id"] in lieu and lieu[e["id"]][1] > 0.5 else e["xy"] for e in R]
     X = [(float(L[k]["pk_m"]), 0, k, (float(L[k]["x_l93"]), float(L[k]["y_l93"]))) for k in I] + [(float(e["pk"]), 1, k, (float(q[0]), float(q[1]))) for k, (e, q) in enumerate(zip(R, Q))]; X.sort(); lots = [X[k:k + 60] for k in range(0, len(X), 60)]; t = time.time(); print(len(I), "troncs trouvés,", len(R), "relevés,", len(lots), "lots", flush=True)
     for r in L:
         r["largeur_m"] = r["accord"] = ""
@@ -97,6 +97,8 @@ def tous(note_min=2.6, fils=3):
             if n % 10 == 9:
                 print(n + 1, "lots,", round(time.time() - t), "s", flush=True)
     for g, T in ((f, L), (ROOT / "data" / "reference" / "troncs_releves.csv", S)):
+        if not T:
+            continue
         with open(g, "w", encoding="utf-8", newline="") as h:
             w = csv.DictWriter(h, list(T[0]), lineterminator="\n"); w.writeheader(); w.writerows(T)
     print("largeurs : fini en", round(time.time() - t), "s", flush=True)
@@ -104,5 +106,5 @@ def tous(note_min=2.6, fils=3):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["tous"]:
-        tous(float(sys.argv[2]) if len(sys.argv) > 2 else 2.6, int(sys.argv[3]) if len(sys.argv) > 3 else 3); sys.exit()
+        tous(float(sys.argv[2]) if len(sys.argv) > 2 else 2.6, int(sys.argv[3]) if len(sys.argv) > 3 else 3, "trouves" not in sys.argv[4:]); sys.exit()
     essai(int(sys.argv[1]) if len(sys.argv) > 1 else 140, int(sys.argv[2]) if len(sys.argv) > 2 else 1)

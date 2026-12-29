@@ -2,65 +2,228 @@
  "note": "Corrections de la table des plantes (vegetation_reelle.csv.gz), appliquées par 10b_vegetation_reelle.py. « vergers » : contours en Lambert-93, vus sur l'orthophoto IGN (20 cm) et confirmés par les photos 360° ; les arbres de 1,5 à 9 m qui y ont leur houppier sont des oliviers, quoi qu'en dise le tri automatique des essences (il les prenait pour des chênes verts). « plantes » : la plante la plus proche du point donné (à moins de 2 m) prend l'essence et la taille lues sur la photo du 12/09/2025 ; le laser date de juin 2021.",
  "vergers": [
   {
-   "nom": "oliveraie d'Orgnon, à gauche du PK 930 à 990",
+   "nom": "oliveraie d'Orgnon",
    "essence": "olivier",
    "contour": [
-    [920550, 6255938],
-    [920556, 6255944],
-    [920565, 6255949],
-    [920575, 6255953],
-    [920585, 6255960],
-    [920593, 6255965],
-    [920603, 6255968],
-    [920613, 6255975],
-    [920619, 6255972],
-    [920621, 6255963],
-    [920622, 6255952],
-    [920614, 6255941],
-    [920605, 6255938],
-    [920593, 6255922],
-    [920589, 6255916],
-    [920580, 6255909],
-    [920571, 6255912],
-    [920565, 6255915],
-    [920555, 6255916],
-    [920545, 6255917],
-    [920544, 6255924]
+    [
+     920556.0,
+     6255944.0
+    ],
+    [
+     920560.88,
+     6255946.71
+    ],
+    [
+     920560.88,
+     6255953.39
+    ],
+    [
+     920565.9,
+     6255955.49
+    ],
+    [
+     920575.95,
+     6255958.0
+    ],
+    [
+     920580.95,
+     6255957.17
+    ],
+    [
+     920588.5,
+     6255963.02
+    ],
+    [
+     920598.55,
+     6255968.05
+    ],
+    [
+     920603.06,
+     6255968.05
+    ],
+    [
+     920613.0,
+     6255975.0
+    ],
+    [
+     920619.0,
+     6255972.0
+    ],
+    [
+     920621.0,
+     6255963.0
+    ],
+    [
+     920622.0,
+     6255952.0
+    ],
+    [
+     920615.7,
+     6255943.33
+    ],
+    [
+     920611.11,
+     6255932.88
+    ],
+    [
+     920613.62,
+     6255926.18
+    ],
+    [
+     920607.76,
+     6255921.16
+    ],
+    [
+     920601.06,
+     6255921.16
+    ],
+    [
+     920594.36,
+     6255909.44
+    ],
+    [
+     920585.99,
+     6255910.28
+    ],
+    [
+     920581.81,
+     6255901.07
+    ],
+    [
+     920571.76,
+     6255896.05
+    ],
+    [
+     920560.88,
+     6255896.05
+    ],
+    [
+     920560.88,
+     6255915.41
+    ],
+    [
+     920545.0,
+     6255917.0
+    ],
+    [
+     920544.0,
+     6255924.0
+    ],
+    [
+     920550.0,
+     6255938.0
+    ]
    ]
   },
   {
-   "nom": "terrasse de l'épingle d'arrivée, à droite du PK 5980 à 6020",
+   "nom": "terrasse de l'épingle d'arrivée",
    "essence": "olivier",
    "contour": [
-    [921121, 6253087],
-    [921135, 6253098],
-    [921138, 6253110],
-    [921145, 6253117],
-    [921155, 6253108],
-    [921160, 6253099],
-    [921153, 6253094],
-    [921135, 6253083],
-    [921119, 6253076],
-    [921111, 6253076]
+    [
+     921121,
+     6253087
+    ],
+    [
+     921135,
+     6253098
+    ],
+    [
+     921138,
+     6253110
+    ],
+    [
+     921145,
+     6253117
+    ],
+    [
+     921155,
+     6253108
+    ],
+    [
+     921160,
+     6253099
+    ],
+    [
+     921153,
+     6253094
+    ],
+    [
+     921135,
+     6253083
+    ],
+    [
+     921119,
+     6253076
+    ],
+    [
+     921111,
+     6253076
+    ]
    ]
   },
   {
-   "nom": "pré à oliviers en contrebas, à gauche du PK 5960 à 6010",
+   "nom": "pré à oliviers en contrebas",
    "essence": "olivier",
    "contour": [
-    [921095, 6253090],
-    [921115, 6253090],
-    [921125, 6253094],
-    [921131, 6253102],
-    [921133, 6253112],
-    [921127, 6253118],
-    [921115, 6253120],
-    [921102, 6253112],
-    [921088, 6253092]
+    [
+     921095,
+     6253090
+    ],
+    [
+     921115,
+     6253090
+    ],
+    [
+     921125,
+     6253094
+    ],
+    [
+     921131,
+     6253102
+    ],
+    [
+     921133,
+     6253112
+    ],
+    [
+     921127,
+     6253118
+    ],
+    [
+     921115,
+     6253120
+    ],
+    [
+     921102,
+     6253112
+    ],
+    [
+     921088,
+     6253092
+    ]
    ]
   }
  ],
  "plantes": [
-  {"pk_m": 990.3, "cote": "gauche", "bord_m": 2.5, "essence": "buisson_caduc", "hauteur_m": 2.45, "rayon_m": 1.5, "source": "recoupement des photos des PK de relevé 990 et 1000 : arbuste rond vert clair derrière les deux pierres dressées, à l'entrée du chemin de la chapelle"}
+  {
+   "pk_m": 990.3,
+   "cote": "gauche",
+   "bord_m": 2.5,
+   "essence": "buisson_caduc",
+   "hauteur_m": 2.45,
+   "rayon_m": 1.5,
+   "source": "recoupement des photos des PK de relevé 990 et 1000 : arbuste rond vert clair derrière les deux pierres dressées, à l'entrée du chemin de la chapelle"
+  }
+ ],
+ "essences": [
+  {
+   "pk_m": 1000.3,
+   "cote": "gauche",
+   "bord_m": 9.6,
+   "rayon_m": 2.8,
+   "hauteur_min_m": 6.0,
+   "essence": "cypres",
+   "source": "grands cyprès serrés à gauche du mur d'entrée de Notre-Dame d'Orgnon (arb0412 ; photos des PK de relevé 995 et 1000)"
+  }
  ]
 }

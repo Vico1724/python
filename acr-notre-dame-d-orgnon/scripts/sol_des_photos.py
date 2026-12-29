@@ -59,7 +59,16 @@ def cartes():
         ok = np.isfinite(L[0][c]["vert"]).astype(np.float32); n = gaussian_filter(ok, (1.0, 0.7)); V, H, B = (gaussian_filter(np.nan_to_num(L[0][c][k]), (1.0, 0.7)) / np.maximum(n, 1e-3) for k in CLASSES[:3])
         # sur un sol clair (marne, cailloux), des touffes sèches éparses laissent voir la pierre : il en faut deux fois plus pour faire une herbe continue
         ma = _marne(c, L[1], ok.shape); sol = np.maximum(1.0 - V, 0.05); lit = B * (1.0 - ma); out[c] = tuple(v.astype(np.float32) for v in (_marche(n, 0.2, 0.7) * _marche(1.0 - V, 0.15, 0.5), _marche(H / sol, 0.10 + 0.10 * ma, 0.45 + 0.45 * ma), lit / np.maximum(lit + np.maximum(1.0 - V - H - lit, 0.0), 0.02)))
+        out[c] = (out[c][0], np.maximum(out[c][1], _plancher(c, L[1], ok.shape) * (1.0 - 0.3 * ma)).astype(np.float32), out[c][2])
     return out, L[1]
+
+
+def _plancher(c, pk0, forme):
+    """Part d'herbe au moins : l'herbe rase à l'ombre d'un arbre a la teinte de la terre et la mesure au pixel la manque (ligne d'arrivée, côté droit).
+    Là où l'accotement a été lu « herbe » à l'œil (bords_lus.py), il en reste au moins 60 %, à partir de 40 cm de l'enrobé et sur la largeur lue."""
+    import bords_lus
+    T = bords_lus.Bords(); s = pk0 + CASE * np.arange(forme[0]); t = CASE * (np.arange(forme[1]) + 0.5); h = np.array([q.startswith("herbe") for q in T.t[c]["sol"]], float); w = _marche(np.interp(s, T.pk, h), 0.35, 0.9)
+    larg = np.maximum(np.interp(s, T.pk, T.t[c]["larg"]), 0.8); return 0.60 * w[:, None] * _marche(t, 0.12, 0.5)[None] * (1.0 - _marche(t[None] - larg[:, None], -0.3, 0.4))
 
 
 def _marne(c, pk0, forme):

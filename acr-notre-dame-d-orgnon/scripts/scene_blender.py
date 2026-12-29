@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-PAQUET = ROOT / "paquet_unreal"
+PAQUET = Path(os.environ.get("NDO_PAQUET") or ROOT / "paquet_unreal")            # NDO_PAQUET : rendre une copie du paquet pendant que la chaîne en refait un autre
 KIT = ROOT / "pc" / "etape2_unreal"
 sys.path.insert(0, str(KIT / "scripts_editeur"))
 import attribution  # noqa: E402
@@ -52,12 +52,12 @@ MATIERES = {"MI_GC_Enrobe": (0.50, 0.49, 0.47), "MI_GC_Beton": (0.66, 0.64, 0.59
             "MI_GC_Pont_dessus_clair": (0.70, 0.66, 0.59), "MI_GC_Pont_beton": (0.64, 0.61, 0.56), "MI_GC_Pont_lisse": (0.55, 0.64, 0.56),
             "MI_GC_Pont_trou": (0.03, 0.03, 0.03)}
 FEUILLAGE = {  # essence du jeu -> (feuille sRVB, écorce sRVB, taille de feuille m, feuilles, genre)
-    "AleppoPine": ((0.72, 0.78, 0.50), (0.46, 0.38, 0.32), 0.105, 15000, "pin"), "BlackpineMonteCarlo": ((0.51, 0.59, 0.38), (0.40, 0.33, 0.28), 0.105, 15000, "pin"),
-    "Boxthorn": ((0.53, 0.60, 0.34), (0.38, 0.32, 0.26), 0.055, 16000, "buisson"), "Blackmaple": ((0.51, 0.475, 0.21), (0.45, 0.41, 0.35), 0.10, 16000, "feuillu"),
+    "AleppoPine": ((0.78, 0.74, 0.47), (0.46, 0.38, 0.32), 0.105, 15000, "pin"), "BlackpineMonteCarlo": ((0.55, 0.56, 0.36), (0.40, 0.33, 0.28), 0.105, 15000, "pin"),
+    "Boxthorn": ((0.60, 0.60, 0.34), (0.38, 0.32, 0.26), 0.055, 16000, "buisson"), "Blackmaple": ((0.51, 0.475, 0.21), (0.45, 0.41, 0.35), 0.10, 16000, "feuillu"),
     "BlackmapleMonteCarlo": ((0.51, 0.475, 0.21), (0.45, 0.41, 0.35), 0.10, 16000, "feuillu"), "Cypress": ((0.22, 0.29, 0.16), (0.38, 0.31, 0.25), 0.06, 9000, "buisson"),
     "CypressWildMonteCarlo": ((0.24, 0.31, 0.17), (0.38, 0.31, 0.25), 0.08, 9000, "buisson"), "CypressHedge": ((0.24, 0.31, 0.17), (0.38, 0.31, 0.25), 0.05, 5000, "buisson"),
-    "Olivetree": ((0.48, 0.52, 0.40), (0.46, 0.42, 0.37), 0.06, 14000, "feuillu"), "Willow": ((0.55, 0.59, 0.37), (0.38, 0.32, 0.26), 0.035, 3500, "buisson"),
-    "WillowFlower": ((0.60, 0.60, 0.36), (0.36, 0.30, 0.24), 0.03, 2500, "buisson"), "Fig": ((0.38, 0.46, 0.23), (0.45, 0.42, 0.38), 0.12, 9000, "feuillu"),
+    "Olivetree": ((0.48, 0.52, 0.40), (0.46, 0.42, 0.37), 0.06, 14000, "feuillu"), "Willow": ((0.66, 0.68, 0.43), (0.38, 0.32, 0.26), 0.035, 3500, "buisson"),
+    "WillowFlower": ((0.71, 0.69, 0.42), (0.36, 0.30, 0.24), 0.03, 2500, "buisson"), "Fig": ((0.38, 0.46, 0.23), (0.45, 0.42, 0.38), 0.12, 9000, "feuillu"),
     "Smoketree": ((0.42, 0.32, 0.28), (0.40, 0.35, 0.30), 0.08, 9000, "feuillu")}
 AIGUILLES = 1.6                                                    # bouquets d'aiguilles des pins pour une feuille d'avant (surface un peu plus faible : houppiers plus légers)
 HERBE = {"Greengrass03": ((0.33, 0.41, 0.16), 260), "GreengrassLong02": ((0.36, 0.43, 0.18), 200), "Drygrass05": ((0.62, 0.55, 0.36), 240), "Drygrass06": ((0.60, 0.53, 0.34), 220),

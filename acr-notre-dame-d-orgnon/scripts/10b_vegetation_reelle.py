@@ -33,6 +33,8 @@ import essences_du_paysage  # noqa: E402
 import gabarit_vegetation  # noqa: E402
 import pk_releve  # noqa: E402
 import plantes_du_bord as pb  # noqa: E402
+import troncs_photos  # noqa: E402
+import vergers  # noqa: E402
 from acr_geo import OUT, ROOT  # noqa: E402
 
 REF = ROOT / "data" / "reference"
@@ -88,14 +90,17 @@ def corriger(V, L):
         return
     J = json.loads(f.read_text(encoding="utf-8")); n = 0
     for e in J["vergers"]:
-        g = shapely.contains_xy(shapely.Polygon(e["contour"]), V["c"][:, 0], V["c"][:, 1]) & (V["H"] >= 1.5) & (V["H"] <= 9.0) & ~V["photo"]; V["ess"][g] = e["essence"]; n += int(g.sum())
+        g = shapely.contains_xy(shapely.Polygon(e["contour"]), V["c"][:, 0], V["c"][:, 1]) & (V["H"] >= 1.5) & (V["H"] <= 4.6) & ~V["photo"]; V["ess"][g] = e["essence"]; n += int(g.sum())
     B = pb.bords()
     for e in J["plantes"]:
         q = np.array([[np.interp(e["pk_m"], B[0], B[1][e["cote"]][:, k]) for k in (0, 1)]]); u = pb.vers_l_exterieur(np.array([e["pk_m"]]), np.array([-1.0 if e["cote"] == "gauche" else 1.0])); q = (q + e["bord_m"] * np.asarray(u).reshape(1, 2))[0]
         d = np.hypot(*(V["c"] - q).T); i = int(d.argmin())
         if d[i] > 2.0:
             print(f"plante corrigée du PK {e['pk_m']} : aucune plante de la table à moins de 2 m ({d[i]:.1f} m)"); continue
-        V["ess"][i], V["H"][i], V["R"][i], V["base"][i], V["etage"][i] = e["essence"], e["hauteur_m"], e["rayon_m"], 0.1 * e["hauteur_m"], 1; V["c"][i] = V["xy"][i] = q; n += 1
+        V["ess"][i], V["H"][i], V["R"][i], V["base"][i], V["etage"][i] = e["essence"], e["hauteur_m"], e["rayon_m"], 0.1 * e["hauteur_m"], 1; V["c"][i] = V["xy"][i] = q; V["photo"][i] = True; n += 1                        # vue sur les photos : ni une aire ni un objet ne l'ôte
+    for e in J.get("essences", []):                                             # arbres du laser dont l'essence se lit sur les photos
+        q = np.array([[np.interp(e["pk_m"], B[0], B[1][e["cote"]][:, k]) for k in (0, 1)]]); u = pb.vers_l_exterieur(np.array([e["pk_m"]]), np.array([-1.0 if e["cote"] == "gauche" else 1.0])); q = (q + e["bord_m"] * np.asarray(u).reshape(1, 2))[0]
+        g = (np.hypot(*(V["c"] - q).T) < e["rayon_m"]) & (V["H"] >= e["hauteur_min_m"]); V["ess"][g] = e["essence"]; n += int(g.sum())
     print(f"plantes corrigées à la main : {n}")
 
 
@@ -230,11 +235,11 @@ def degager_les_objets(V, buis):
 
 
 def main():
-    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V); V = garder(V, ~faux); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
+    rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V); V = garder(V, ~faux); V, n_verger = vergers.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["troncs_des_photos"] = troncs_vus; bilan["arbres_de_verger"] = n_verger; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
     bilan["plantes_absentes_des_photos"] = int(faux.sum())
     aire = aires_degagees(V, buis); oter = aire & (buis | (V["base"] < 2.5)); V = garder(V, ~oter); aire = aire[~oter]; buis = buis[~oter]; n = len(V["H"]); bilan["plantes_otees_des_aires"] = int(oter.sum())
     libre, compte = degager_les_objets(V, buis); V = garder(V, libre); aire = aire[libre]; buis = buis[libre]; n = len(V["H"]); bilan |= compte
-    bout = morceaux(V, buis) | (aire & ~buis)                          # feuillage seul, sans tronc
+    bout = morceaux(V, buis) | (aire & ~buis) | (V["forme"] == "-")    # feuillage seul, sans tronc (« - » : les photos n'en montrent pas là)
     # pied : jamais sur la route ; un pied non vu reste à 1,2 m au moins
     pk, t, b, zr = pb.au_bord(V["xy"], B); vu = V["photo"] | (np.hypot(*(V["xy"] - V["c"]).T) > 0.01); mini = np.where(buis, 0.55 * V["R"], np.where(V["photo"], 0.25, np.where(vu, 0.5, 1.2 + 1.1 * rng.random(n)))); court = np.maximum(mini - b, 0)
     V["xy"] = V["xy"] + pb.vers_l_exterieur(pk, t) * court[:, None]; deplaces = int(((court > 0) & ~buis).sum()); loin_ = court > 4.5; pk, t, b, zr = pb.au_bord(V["xy"], B); _, _, bc, _ = pb.au_bord(V["c"], B); ext = pb.vers_l_exterieur(pk, t)
