@@ -156,6 +156,7 @@ def vues(fils=3, quoi=None):
 
 
 # ---------------------------------------------------------------- troncs réunis d'une photo à l'autre
+PRUDENCE = 0.34                                                                         # penchant : (bruit 0,07 / penchant habituel 0,12)² ; vers la route ou à l'opposé, deux photos voisines le voient mal
 SIGMA_AZ = np.radians(0.5)                                                              # direction d'une bande
 RHOS = np.arange(-0.04, 0.1301, 0.01)                                                   # décalages essayés pour chaque vue
 
@@ -220,6 +221,20 @@ def _traverse(p, vue, mnt, diam=0.2, pente=(0.0, 0.0), haut=3.0):
     return -1 if n < 4 else 1 if loin.sum() >= 0.55 * n else 0
 
 
+def _ebloui(p, i, c, C, mnt):
+    """Vrai si la photo est brûlée par le soleil à la place d'un fût supposé en p : elle ne dit rien."""
+    cap = np.radians(pp.cap(i, c))
+    if abs((np.degrees(cap) - 243.0 + 180) % 360 - 180) > 62:
+        return False
+    v = p - C[i, :2]; z = float(v @ np.array([np.sin(cap), np.cos(cap)])); u = int(pp.W / 2 + pp.F * float(v @ np.array([np.cos(cap), -np.sin(cap)])) / max(z, 0.5)); zs = float(np.ravel(mnt(p[:1], p[1:2]))[0]); w0, w1 = (int(np.clip(pp.H / 2 - pp.F * (zs + h - C[i, 2]) / max(z, 0.5), 0, pp.H - 1)) for h in (2.6, 0.9))
+    if (i, c) not in _VUES:
+        _VUES.clear(); _VUES[i, c] = pp.vue(i, c).min(2)
+    m = _VUES[i, c][w0:w1 + 1, max(u - 14, 0):u + 15]; return m.size > 20 and float((m > 225).mean()) > 0.6
+
+
+_VUES = {}
+
+
 def _reunir(a, complet=False):
     """Troncs d'un morceau de route : (x, y, diamètre, note, photos pour, contre, pente Est, pente Nord, haut vu, écart de diamètre, distance, écart de place)."""
     import chaussee_photos as cp
@@ -278,7 +293,7 @@ def _reunir(a, complet=False):
                 if not len(J2) or g2[J2].sum() < g[J].sum() - 0.2:
                     break
                 p, l, J, g = p2, l2, J2, g2
-            fini[e] = True; val = float(g[J].sum()); w = g[J]; diam = float(np.exp(np.average(ld[J], weights=w))); m3 = M[J]; pe = np.linalg.solve(m3.T @ (m3 * w[:, None]) + 0.05 * np.eye(2), m3.T @ (B["pente"][J] * w)); T = contre(p, diam, pe, float(np.median(B["h1"][J]))); pour = {int(x) for x in ph[J]}; non = sum(1 for i, x in T.items() if x == 1 and i not in pour)
+            fini[e] = True; val = float(g[J].sum()); w = g[J]; diam = float(np.exp(np.average(ld[J], weights=w))); m3 = M[J]; pe = np.linalg.solve(m3.T @ (m3 * w[:, None]) + PRUDENCE * np.eye(2), m3.T @ (B["pente"][J] * w)); T = contre(p, diam, pe, float(np.median(B["h1"][J]))); pour = {int(x) for x in ph[J]}; non = sum(1 for i, x in T.items() if x == 1 and i not in pour)
             if val - 0.45 * non < 0.30:
                 if len(J) == 1:
                     libre[J] = False
@@ -344,14 +359,17 @@ def reunir(fils=3, pk0=-130, pk1=6180):
     print(len(X), "troncs, vus par", np.bincount(X[:, 4].astype(int)), "photos ;", len(V), "vues à l'échelle ;", round(time.time() - t), "s")
 
 
-def fondre():
+def fondre(limite=None, sortie=None, vides=None):
     """Inventaire final : les troncs mesurés ici, puis ceux des relevés d'avant que les cartes de profondeur ne démentent pas."""
     import chaussee_photos as cp
     import plantes_du_bord as pb
     import troncs_photos as tp
     from scipy.spatial import cKDTree
     t0 = time.time(); Z = np.load(BRUTS); X, vus = Z["X"], [v.split() for v in Z["vus"]]; ids, _, C, _ = cp.poses(); mnt = cp._mnt(); K = cKDTree(C[:, :2]); B = pb.bords(); c = {k: X[:, n] for n, k in enumerate(COL)}; pk, tt, b, _ = pb.au_bord(X[:, :2], B)
-    vieux = tp.troncs(ancien=True); O = [r for r in csv.DictReader(open(REF / "troncs_releves.csv", encoding="utf-8"))]; oeil = np.array([(float(r["x_l93"]), float(r["y_l93"])) for r in O]); TO, TV = cKDTree(oeil), cKDTree(vieux[:, :2])
+    vieux = tp.troncs(ancien=True); O = [r for r in csv.DictReader(open(REF / "troncs_releves.csv", encoding="utf-8"))]
+    if limite:                                                                        # essai sur un morceau de route
+        vieux = vieux[pb.au_bord(vieux[:, :2], B)[0] < limite]; O = [r for r, p in zip(O, pb.au_bord(np.array([(float(r["x_l93"]), float(r["y_l93"])) for r in O]), B)[0]) if p < limite]
+    oeil = np.array([(float(r["x_l93"]), float(r["y_l93"])) for r in O]); TO, TV = cKDTree(oeil), cKDTree(vieux[:, :2])
     poteaux = tp._poteaux(); obj = np.array([[float(o["x_l93"]), float(o["y_l93"])] for o in csv.DictReader(open(REF / "releve_objets.csv", encoding="utf-8")) if o["x_l93"] and o["type"].startswith(("poteau", "panneau", "borne", "barriere", "garde_corps", "citerne"))]); To = cKDTree(obj); mince = c["diam"] < 0.32
     faux = (poteaux.query(X[:, :2])[0] < 0.75) & mince | (To.query(X[:, :2])[0] < 0.7) & mince; appui = np.minimum(TO.query(X[:, :2])[0], TV.query(X[:, :2])[0]) < 0.8; pente = np.hypot(c["pente_est"], c["pente_nord"])
     sur = (c["pour"] > 1) & (c["contre"] < c["pour"]); seul = (c["pour"] == 1) & ((c["h0"] < 2.0) & (pente < 0.6) & (c["n"] >= 24) & (c["net"] >= 0.10) & (c["contre"] == 0) | appui & (c["contre"] == 0)); garde = (sur | seul) & ~faux & (b > 0.10) & (c["diam"] < 1.25)
@@ -377,22 +395,32 @@ def fondre():
         v = [C[i], np.radians(pp.cap(i, k)), 1 / D, 0.0]
         for q in L:
             e = _traverse(P[q], v, mnt, float(dia[q]), (0.0, 0.0), 2.6)
-            if e is not None and e >= 0:
+            if e is not None and e >= 0 and not (e == 1 and _ebloui(P[q], i, k, C, mnt)):
                 etat[q][e] += 1
-    n = len(vieux); bandes_ = np.load(BANDES); bp = bandes_["photo"].astype(int); ok = []
+    n = len(vieux); bandes_ = np.load(BANDES); bp = bandes_["photo"].astype(int); bz, bd = bandes_["z"] / bandes_["cos"], bandes_["diam"]; ecart_az = lambda v, a: np.abs((np.arctan2(v[..., 0], v[..., 1]) - a + np.pi) % (2 * np.pi) - np.pi); prise = np.zeros(len(bp), bool); ok = []
+    for m, V in enumerate(TG.query_ball_point(C[bp, :2], 13.0)):                         # bandes déjà expliquées par un tronc de l'inventaire
+        if V:
+            v = G[V, :2] - C[bp[m], :2]; d = np.hypot(*v.T); prise[m] = ((ecart_az(v, bandes_["az"][m]) < np.radians(1.0) + 0.5 * G[V, 2] / d) & (np.abs(np.log(bz[m] / 1.05 / d)) < 0.40)).any()
     for q, (la, libre) in etat.items():
-        v = P[q] - C[bp, :2]; d = np.hypot(*v.T); da = np.abs((np.arctan2(v[:, 0], v[:, 1]) - bandes_["az"] + np.pi) % (2 * np.pi) - np.pi); vise = bool(((d < 11) & (da < np.radians(1.3)) & (np.abs(bandes_["z"] / bandes_["cos"] / np.maximum(d, 0.1) - 1.05) < 0.35)).any()); ok.append((q, la, libre, vise))
+        v = P[q] - C[bp, :2]; d = np.maximum(np.hypot(*v.T), 0.1); vise = (d < 11) & (ecart_az(v, bandes_["az"]) < np.radians(1.3)) & (np.abs(np.log(bz / 1.05 / d)) < 0.35) & ~prise; vues_ = K.query_ball_point(P[q], 9.0); V = TG.query_ball_point(P[q], 4.0); double = 0
+        for i in vues_ if V else []:                                                    # dans la même direction qu'un tronc mesuré : c'est lui, mal placé autrefois
+            w = P[q] - C[i, :2]; x = G[V, :2] - C[i, :2]; a = np.abs((np.arctan2(w[0], w[1]) - np.arctan2(x[:, 0], x[:, 1]) + np.pi) % (2 * np.pi) - np.pi); double += bool((a < np.radians(1.2) + 0.5 * G[V, 2] / np.hypot(*x.T)).any())
+        if vise.any():                                                                  # sa vraie grosseur, à la distance où il est
+            dia[q] = float(np.median((bd * d * 1.05 / bz)[vise]))
+        elif q < n:
+            dia[q] *= tp.TROP_MINCE
+        ok.append((q, la, libre, int(vise.sum()), bool(vues_) and double >= 0.5 * len(vues_)))
     bilan = {"mesures_par_profondeur": int(garde.sum()), "dont_deux_photos": int((garde & sur).sum()), "anciens_confirmes": int((~loin[:n]).sum()), "anciens_gardes": 0, "anciens_ecartes": 0, "releves_retrouves": int((~loin[n:]).sum()), "releves_vides": 0}; W = []
-    for q, la, libre, vise in ok:
+    for q, la, libre, vise, double in ok:
         if q < n:
-            bon = la >= 1 and libre <= la and (vise or TO.query(P[q])[0] < 0.7); bilan["anciens_gardes" if bon else "anciens_ecartes"] += 1; lignes.append((P[q, 0], P[q, 1], dia[q], float(vieux[q, 3]), la, np.nan, np.nan, "triangulation", "", int(bon)))
+            bon = libre <= max(la, 1) and vise >= 1 or not double and libre <= la and (TO.query(P[q])[0] < 0.7 or vieux[q, 3] >= 8); bilan["anciens_gardes" if bon else "anciens_ecartes"] += 1; lignes.append((P[q, 0], P[q, 1], dia[q], float(vieux[q, 3]), la, np.nan, np.nan, "triangulation", "", int(bon)))
         elif libre >= 2 and la == 0:
             bilan["releves_vides"] += 1; W.append((O[q - n]["id"], f"{P[q, 0]:.2f}", f"{P[q, 1]:.2f}", libre))
     A = np.array([l[:2] for l in lignes]); pk, tt, b, _ = pb.au_bord(A, B); f = lambda x, k: "" if x != x else f"{x:.{k}f}"  # noqa: E731
-    with open(SORTIE, "w", encoding="utf-8", newline="") as h:
+    with open(sortie or SORTIE, "w", encoding="utf-8", newline="") as h:
         w = csv.writer(h, lineterminator="\n"); w.writerow(["x_l93", "y_l93", "diametre_m", "note", "photos", "pente_est", "pente_nord", "source", "vu_de", "garde", "pk_m", "ecart_axe_m", "bord_m"])
         w.writerows([f(l[0], 2), f(l[1], 2), f(l[2], 3), f(l[3], 1), l[4], f(l[5], 3), f(l[6], 3), l[7], l[8], l[9], f(pk[q], 1), f(tt[q], 2), f(b[q], 2)] for q, l in sorted(enumerate(lignes), key=lambda e: pk[e[0]]))
-    with open(VIDES, "w", encoding="utf-8", newline="") as h:
+    with open(vides or VIDES, "w", encoding="utf-8", newline="") as h:
         w = csv.writer(h, lineterminator="\n"); w.writerow(["id", "x_l93", "y_l93", "photos_qui_voient_a_travers"]); w.writerows(W)
     print(bilan, round(time.time() - t0), "s"); return bilan
 

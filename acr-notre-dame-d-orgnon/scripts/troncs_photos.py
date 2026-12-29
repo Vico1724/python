@@ -354,7 +354,7 @@ SANS_PREUVE = 6.0                                          # note exigée d'un t
 
 
 PROFONDEUR = REF / "troncs_profondeur.csv"                  # inventaire mesuré sur les cartes de profondeur (troncs_profondeur.py, 29/12/2026) : il remplace celui d'avant
-TROP_MINCE = 1.2                                           # les largeurs lues sur deux bords flous (largeur_troncs.py) étaient un cinquième trop faibles : contrôle par les cartes de profondeur
+TROP_MINCE = 1.06                                          # largeurs lues sur deux bords flous (largeur_troncs.py) : un peu faibles, contrôle par les cartes de profondeur sur 110 troncs
 
 
 def diametre(mesure, accord, attendu, oeil=np.nan):
@@ -391,7 +391,7 @@ def troncs(ancien=False):
     """Vrais troncs, chacun une seule fois, à sa place : (n, 6) x, y, largeur mesurée, note, distance au bord, accord des photos."""
     from scipy.spatial import cKDTree
     if PROFONDEUR.exists() and not ancien:
-        L = [r for r in csv.DictReader(open(PROFONDEUR, encoding="utf-8")) if r["garde"] == "1"]; P = np.array([(float(r["x_l93"]), float(r["y_l93"]), float(r["diametre_m"]), float(r["note"]), float(r["bord_m"]), (1.5 if int(r["photos"]) > 1 else 1.2) if r["source"] == "profondeur" else 0.6) for r in L]); return _sans_remarquables(P)
+        L = [r for r in csv.DictReader(open(PROFONDEUR, encoding="utf-8")) if r["garde"] == "1"]; P = np.array([(float(r["x_l93"]), float(r["y_l93"]), float(r["diametre_m"]), float(r["note"]), float(r["bord_m"]), (1.5 if int(r["photos"]) > 1 else 1.2) if r["source"] == "profondeur" else 1.15) for r in L]); return _sans_remarquables(P)
     if not SORTIE.exists():
         return np.zeros((0, 6))
     P = candidats(); fin = np.isfinite(P[:, 9]).all()
