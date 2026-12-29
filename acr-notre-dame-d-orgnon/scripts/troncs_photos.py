@@ -392,7 +392,7 @@ def troncs(ancien=False):
     """Vrais troncs, chacun une seule fois, à sa place : (n, 6) x, y, largeur mesurée, note, distance au bord, accord des photos."""
     from scipy.spatial import cKDTree
     if PROFONDEUR.exists() and not ancien:
-        L = [r for r in csv.DictReader(open(PROFONDEUR, encoding="utf-8")) if r["garde"] == "1"]; P = np.array([(float(r["x_l93"]), float(r["y_l93"]), float(r["diametre_m"]), float(r["note"]), float(r["bord_m"]), (1.5 if int(r["photos"]) > 1 else 1.2) if r["source"] == "profondeur" else 1.15) for r in L]); return _sans_remarquables(_relus(P))
+        L = [r for r in csv.DictReader(open(PROFONDEUR, encoding="utf-8")) if r["garde"] == "1"]; P = np.array([(float(r["x_l93"]), float(r["y_l93"]), float(r["diametre_m"]), float(r["note"]), float(r["bord_m"]), (1.5 if int(r["photos"]) > 1 else 1.2) if r["source"] == "profondeur" else 1.15) for r in L]); return _sans_remarquables(_sans_doublons(_relus(P)))
     if not SORTIE.exists():
         return np.zeros((0, 6))
     P = candidats(); fin = np.isfinite(P[:, 9]).all()
@@ -425,6 +425,16 @@ def _relus(P):
         import plantes_du_bord as pb
         b = pb.au_bord(W[:, :2], pb.bords())[2]; d = np.hypot(P[:, None, 0] - W[None, :, 0], P[:, None, 1] - W[None, :, 1]).min(1); P = np.vstack([P[d > 0.35], np.column_stack([W[:, :3], np.full(len(W), 9.0), b, np.full(len(W), 2.0)])])
     return P
+
+
+def _sans_doublons(P):
+    """Deux mesures du même tronc, que l'ajustement sur les photos a ramenées au même endroit : la mieux vue reste (29/12/2026 : deux gros fûts l'un dans l'autre aux PK 238, 433, 703, 3944, 4606)."""
+    from scipy.spatial import cKDTree
+    P = P[np.lexsort((-P[:, 3], -P[:, 5]))]; garde = np.ones(len(P), bool)
+    for i, j in sorted(cKDTree(P[:, :2]).query_pairs(0.8)):
+        if garde[i] and garde[j] and np.hypot(*(P[i, :2] - P[j, :2])) < 0.45 * (P[i, 2] + P[j, 2]):
+            garde[j] = False
+    return P[garde]
 
 
 def accord(xy, portee=0.35):

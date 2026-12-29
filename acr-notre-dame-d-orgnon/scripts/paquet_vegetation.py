@@ -94,5 +94,7 @@ def poser(P, m16, ref, sol, pkf, arbres, buissons):
                 G.setdefault(chemin, []).append([i, f"{q[0]:.1f}", f"{q[1]:.1f}", f"{q[2]:.1f}", f"{la:.1f}", "1.00", f"{pk[i]:.0f}", r["essence"], "", f"{e:.3f}", f"{t:.1f}", f"{ro:.1f}"])
             for chemin, L in sorted(G.items()):
                 groupe("troncs", chemin, L, {"distances_de_disparition_cm": DISPARITION["troncs"], "ombre_dynamique": True})
+            import lierre
+            lierre.sur_les_troncs(P, m16, rows, ue, lac, tan, pk)                 # gaines de lierre lues sur les photos (29/12/2026)
     print(f"  vraies plantes du couloir : {len(arbres)} arbres, {len(buissons)} buissons, {sum(v for k, v in bilan.items() if k.startswith('GC_Troncs'))} troncs du projet")
     return bilan

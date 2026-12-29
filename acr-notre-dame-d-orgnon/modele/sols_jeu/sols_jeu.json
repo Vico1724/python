@@ -22,9 +22,9 @@
  "matiere_de_fond": "paillis (matière 1 du jeu) = 1 - somme des couches",
  "parts_moyennes": {
   "paillis": 0.249,
-  "aiguilles_de_pin": 0.478,
-  "herbe_haute": 0.046,
-  "herbe_seche": 0.139,
+  "aiguilles_de_pin": 0.477,
+  "herbe_haute": 0.047,
+  "herbe_seche": 0.141,
   "terre": 0.057,
   "cailloux": 0.029
  },
@@ -33,7 +33,7 @@
   "pas_m": 1.0,
   "moyenne_rvb_dans_les_photos": [
    108.9,
-   104.4,
+   104.5,
    86.4
   ],
   "hors_photo": "couleur des environs adoucie sur 40 m, puis moyenne générale",
@@ -60,5 +60,5 @@
  "accotement_m": 1.5,
  "graine": 20261112,
  "aires_de_gravier_de_la_zone_de_depart": {},
- "duree_s": 82
+ "duree_s": 207
 }

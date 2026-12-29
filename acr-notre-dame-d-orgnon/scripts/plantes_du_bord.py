@@ -77,7 +77,7 @@ MODELES_DE_TRONC |= {f"Bouquet{g}{n}{k}": {"genre": "Bouquet", "long": l, "tiges
                      for i, (g, r, T, L_) in enumerate((("Chene", 0.125, (2, 3, 4), ((2.4, 0.24), (3.8, 0.21), (6.0, 0.16), (9.0, 0.12))), ("Pin", 0.17, (2, 3), ((4.5, 0.15), (8.0, 0.10), (13.0, 0.07))))) for n in T for k, (l, o) in enumerate(L_)}
 # chênes qui fourchent (29/12/2026) : sur les photos, la plupart des chênes se divisent à deux mètres du sol en deux ou trois branches maîtresses visibles ; un fût droit sous un houppier
 # en boule faisait une colonne (PK 602). `fourche` : hauteur de la division ; `membres` : (part du rayon, écart au départ en degrés) ; FOURCHUS : part des chênes sans autre lecture.
-FOURCHUS = 0.60
+FOURCHUS = {"": 0.90, "S": 0.45}                                  # relevé sur seize troncs tirés au sort : la moitié fourche ; la règle n'en voit qu'un sur trois (feuillage trop bas, houppier qui montre son propre tronc)
 MODELES_DE_TRONC |= {f"FourcheChene{n}{v}": {"genre": "Fourche", "long": l, "fourche": h, "membres": q, "graine": 2000 + 10 * n + ord(v)} for n, l, h in ((1, 4.5, 1.7), (2, 7.0, 2.2), (3, 10.5, 3.0))
                      for v, q in (("A", ((0.78, 24), (0.66, 30))), ("B", ((0.82, 12), (0.60, 38))), ("C", ((0.66, 24), (0.62, 28), (0.55, 30))))}
 # grands arbres morts, sans feuillage, à leur vraie taille à l'échelle 1 (data/reference/arbres_remarquables.json)
@@ -275,7 +275,7 @@ def tronc(L, H, essence, diam, alea, penche, forme=""):
         return f"Bouquet{g}{n}{k}", max(s, haut / q["long"]), 0.0
     if len(L) == 1 and "pin" not in essence and pied < 3.2 and alea < 0.5 and H < 9.5 and F[m][3] == 0 and not (diam and np.isfinite(diam) and diam > 0.24):      # tiges écartées : le tronc coupé d'un modèle au pied nu pendrait au milieu
         haut = pied + 0.35 * hm * s0; v = "ABC"[int(alea / 0.5 * 3) % 3]; return f"Cepee{v}", haut / MODELES_DE_TRONC[f"Cepee{v}"]["long"], 0.0
-    if not conifere and forme == "" and r >= 0.05 and m in FEUILLU_AU_SOL and (alea * 53) % 1 < FOURCHUS:             # les branches maîtresses entrent dans le feuillage ; la fourche reste visible dessous
+    if not conifere and r >= 0.05 and m in FEUILLU_AU_SOL and (alea * 53) % 1 < FOURCHUS.get(forme, 0.0):             # les branches maîtresses entrent dans le feuillage ; la fourche reste visible dessous
         haut = pied + 0.22 * hm * s0; v = "ABC"[int(alea * 101) % 3]
         for n, large in ((1, 1.0), (2, 1.0), (3, 1.0), (3, 1.25)):
             q = MODELES_DE_TRONC[f"FourcheChene{n}{v}"]; s = large * r / 1.03 / RAYON_FUT
