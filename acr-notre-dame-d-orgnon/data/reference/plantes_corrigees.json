@@ -519,6 +519,42 @@
    "hauteur_m": 5.4,
    "rayon_m": 2.0,
    "source": "photos 360 des PK de relevé 3212, 3223 et 3228 : chêne feuillu jusqu'au sol, derrière le poteau de randonnée (30/12/2026)"
+  },
+  {
+   "pk_m": 3645.8,
+   "cote": "droite",
+   "bord_m": 1.99,
+   "essence": "pin_alep",
+   "hauteur_m": 5.0,
+   "rayon_m": 1.3,
+   "source": "jeune pin d'Alep au feuillage vert jaune jusqu'au sol, photos 743 à 745"
+  },
+  {
+   "pk_m": 4386.2,
+   "cote": "droite",
+   "bord_m": 2.9,
+   "essence": "genevrier",
+   "hauteur_m": 2.6,
+   "rayon_m": 0.7,
+   "source": "genévrier sombre en cône devant des pins, photos 890 à 892"
+  },
+  {
+   "pk_m": 4826.5,
+   "cote": "gauche",
+   "bord_m": 6.07,
+   "essence": "genevrier",
+   "hauteur_m": 2.2,
+   "rayon_m": 0.8,
+   "source": "gros genévrier rond sur la marne claire, photos 976 à 978"
+  },
+  {
+   "pk_m": 4859.5,
+   "cote": "droite",
+   "bord_m": 1.41,
+   "essence": "chene_blanc",
+   "hauteur_m": 2.2,
+   "rayon_m": 0.95,
+   "source": "jeune chêne blanc jaunissant au ras de la route, photos 983 à 985"
   }
  ],
  "essences": [

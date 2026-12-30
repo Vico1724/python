@@ -40,8 +40,8 @@ PORTEE = {"terrain_jeu": 700.0, "lointain": 1e9, "falaises": 2500.0, "route": 50
           "arbres": 450.0, "reelles": 450.0, "broussailles": 240.0, "troncs": 220.0, "versants": 2200.0, "garrigue": 260.0, "arbustes": 260.0, "herbes": 70.0, "litiere": 60.0}
 # Couleurs (sRVB, 0 à 1) des six couches du sol : teintes mesurées sur les photos par rapport à l'enrobé (carte_du_sol.COUCHES, enrobé 0,50/0,49/0,47).
 # Celles que le jeu montrera dépendent de ses propres textures, dont la couleur moyenne est inconnue ici : à comparer en jeu.
-SOL = {"paillis": (0.470, 0.430, 0.372), "aiguilles": (0.446, 0.376, 0.291), "herbe_verte": (0.36, 0.40, 0.22),
-       "herbe_seche": (0.50, 0.44, 0.31), "terre": (0.443, 0.377, 0.306), "roche": (0.470, 0.411, 0.337)}
+SOL = {"paillis": (0.460, 0.432, 0.353), "aiguilles": (0.448, 0.389, 0.281), "herbe_verte": (0.36, 0.40, 0.22),
+       "herbe_seche": (0.50, 0.44, 0.31), "terre": (0.436, 0.377, 0.290), "roche": (0.468, 0.412, 0.326)}
 # Grain des couches : textures libres (Poly Haven, CC0) qui tiennent lieu de celles du jeu, absentes du cloud ; ramenées aux couleurs ci-dessus.
 # Hors dépôt : sans elles, l'aperçu se contente d'un bruit. (couche : fichier, côté du motif en m, clarté gardée du grain)
 GRAINS = Path("/home/user/donnees/cc0/sols")

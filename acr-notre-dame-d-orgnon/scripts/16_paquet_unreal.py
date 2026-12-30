@@ -2284,6 +2284,9 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
     p0_, p1_, reste_ = HERBES["pente_rare_deg"]
     garde_p = rng.random(len(g)) < np.clip(1.0 - (1.0 - reste_) * (pente - p0_) / (p1_ - p0_), reste_, 1.0)
     g, choix, ech, gx, gz, pente = g[garde_p], choix[garde_p], ech[garde_p], gx[garde_p], gz[garde_p], pente[garde_p]
+    # NDO (30/12/2026) : pas de hautes touffes sèches là où l'œil ne lit que des feuilles mortes, ni sur les pentes raides (couverture_herbe.relire)
+    garde_p, choix, ech = couverture_herbe.relire(np.column_stack([g[:, 0] + ref["x0"], ref["y0"] - g[:, 2]]), choix, ech, pente, noms); print(f"  herbes : {int((~garde_p).sum())} touffes sèches ôtées des sous-bois à feuilles mortes")
+    g, choix, ech, gx, gz, pente = g[garde_p], choix[garde_p], ech[garde_p], gx[garde_p], gz[garde_p], pente[garde_p]
     xq, nq, eq, fq = prairies.semer()                   # NDO : touffes des prés relus ; l'herbe rase est enfoncée dans le sol pour n'en montrer que la pointe
     if len(xq):
         lq = 0.32 * np.array([HERBES["maillages"][n]["largeur_m"] for n in nq]) * eq; gq = m08.to_gltf(np.column_stack([xq, np.zeros(len(xq))]), ref).astype(float); zq = sol(gq[:, 0], gq[:, 2]); u_ = 0.45; z4 = [sol(gq[:, 0] + a_, gq[:, 2] + b_) for a_, b_ in ((u_, 0), (-u_, 0), (0, u_), (0, -u_))]

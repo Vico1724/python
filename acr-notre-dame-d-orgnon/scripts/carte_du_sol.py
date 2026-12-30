@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = np.array([125.0, 118.0, 105.0])            # sRVB : teinte moyenne de la carte sous laquelle les matières du jeu ont été réglées (Grand Caunet)
 # Couleur habituelle de chaque matière du sol divisée par celle de l'enrobé (lumière linéaire, R V B), tirée de toutes les photos par `couches` : c'est elle que doit donner la matière du jeu
 # sous une carte neutre (mêmes teintes dans l'aperçu, scene_blender.SOL). Ordre de l'étape 15b, puis le fond de gravier. Herbes : teintes de novembre, non mesurées.
-COUCHES = {"aiguilles_de_pin": (0.783, 0.570, 0.366), "herbe_haute": (0.50, 0.65, 0.21), "herbe_seche": (1.0, 0.80, 0.42), "terre": (0.771, 0.572, 0.407), "cailloux": (0.876, 0.686, 0.497), "fond": (0.875, 0.757, 0.609)}
+COUCHES = {"aiguilles_de_pin": (0.791, 0.610, 0.342), "herbe_haute": (0.50, 0.65, 0.21), "herbe_seche": (1.0, 0.80, 0.42), "terre": (0.746, 0.572, 0.365), "cailloux": (0.869, 0.690, 0.463), "fond": (0.835, 0.764, 0.545)}
 PRES_M = (8.0, 11.0)                                   # la couleur des photos vaut jusqu'à 8 m du bord, puis s'efface
 ECART, TEINTE = (0.45, 2.4), (0.72, 1.40)              # écarts admis à la couleur habituelle : clarté, puis teinte
 SOUS_BOIS = {"route_m": (12.0, 22.0), "taux": 0.75, "teinte": (0.62, 0.68, 0.48)}          # sous les arbres, loin de la route : sous-bois sombre, réglé en jeu à La Sainte Baume (SOUS_VEG, « couloir »)
@@ -61,6 +61,19 @@ def couvert(x, y, pas=1.5):
 SOUS_FEUILLES = ((0.0, 0.03, 0.075, 0.15, 0.25, 0.375, 0.525, 0.72, 1.0), ((0.0, 0.0, 0.0), (-0.04, -0.04, -0.06), (-0.15, -0.15, -0.23), (-0.25, -0.22, -0.32), (-0.34, -0.30, -0.44), (-0.43, -0.36, -0.54), (-0.52, -0.43, -0.61), (-0.57, -0.48, -0.69), (-0.65, -0.55, -0.80)))
 
 
+CLARTE = np.array([0.2126, 0.7152, 0.0722])
+# clarté habituelle, rapportée à l'enrobé, de chaque sol lu à l'œil là où rien ne le cache (médianes de sol_des_photos.couleur) ; au plus 1,12 fois cela une fois l'ombre des plantes retirée
+A_NU = {"aiguilles": 0.63, "feuilles_mortes": 0.68, "gravier_clair": 0.86, "herbe_seche": 0.70, "herbe_verte": 0.70, "terre_brune": 0.64, "terre_rouge": 0.66, "beton": 0.87, "roche": 0.95}
+
+
+def _plafond(c, pk0, forme):
+    """Logarithme de la clarté la plus haute admise après correction, cases de 50 cm : le sol lu sur l'accotement, puis celui du talus."""
+    import bords_lus
+    B = bords_lus.Bords(); T = B.t[c]; s = pk0 + 0.5 * np.arange(forme[0]) + 0.25; t = 0.5 * np.arange(forme[1]) + 0.25; i = lambda v: np.interp(s, B.pk, v)[:, None]                                    # noqa: E731
+    pres = np.array([A_NU.get(str(x), 0.70) for x in T["sol"]]); roche = np.array([str(x) in ("talus_roche", "paroi") for x in T["apres"]]); loin = np.where(roche, np.maximum(pres, 0.88), pres); u = np.clip((t[None] - i(np.maximum(T["larg"], 0.6))) / 0.8, 0, 1)
+    return np.log(1.12 * (i(pres) * (1 - u) + i(loin) * u))
+
+
 @functools.lru_cache(maxsize=2)
 def _lues(fin=False):
     """{côté: (logarithme de la couleur du sol / enrobé, lissée au mètre, confiance 0-1)}, cases de 50 cm, et PK final de la première colonne."""
@@ -69,7 +82,9 @@ def _lues(fin=False):
     C, pk0 = sol_des_photos.couleur(); N = sol_des_photos.lire()[0]; out = {}
     for c, v in C.items():
         h = N[c]["vert"]; h = np.pad(h, ((0, 2 * len(v) - len(h)), (0, 0)), constant_values=np.nan).reshape(len(v), 2, v.shape[1], 2); g = np.isfinite(h).astype(np.float32).sum((1, 3)); h = np.nansum(h, (1, 3)); h = ndi.gaussian_filter(h, 1.6) / np.maximum(ndi.gaussian_filter(g, 1.6), 1e-3)
-        v = v - np.stack([np.interp(h, SOUS_FEUILLES[0], np.array(SOUS_FEUILLES[1])[:, k]) for k in range(3)], -1).astype(np.float32)
+        # 30/12/2026 : la même clarté rendue aux trois couleurs (le bleu, plus relevé que le rouge, virait au mauve : PK 404, 501), et jamais un sol plus clair que ne l'est la matière lue à l'œil
+        # quand rien ne la cache : des feuilles mortes ombragées sortaient deux fois trop claires, et le liseré y faisait un trait sombre.
+        cl = -(np.stack([np.interp(h, SOUS_FEUILLES[0], np.array(SOUS_FEUILLES[1])[:, k]) for k in range(3)], -1) @ CLARTE); v = (v + np.clip(np.minimum(cl, _plafond(c, pk0, v.shape[:2]) - np.log(np.exp(v) @ CLARTE)), 0.0, None)[..., None]).astype(np.float32)
         ok = np.isfinite(v[..., 0]).astype(np.float32) * (1.05 - np.clip(h, 0, 1)).astype(np.float32); V = np.nan_to_num(v) * ok[..., None]; fin = []
         for s in ((1.2, 0.5) if fin else (0.9, 0.9), (8.0, 1.5)):                                                                       # au mètre ; à défaut, ce qu'on voit à 4 m de là
             w = ndi.gaussian_filter(ok, s, mode="nearest"); fin.append((np.stack([ndi.gaussian_filter(V[..., k], s, mode="nearest") for k in range(3)], -1) / np.maximum(w, 1e-4)[..., None], w))

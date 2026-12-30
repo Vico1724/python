@@ -4396,13 +4396,13 @@
   },
   {
    "type": "projet_RadioAnnonceMat",
-   "pk_m": 4664.1,
+   "pk_m": 4662.9,
    "cote": "droite",
-   "decalage_m": 1.4,
+   "decalage_m": 1.25,
    "lacet_en_plus_deg": 0,
    "nature": "rallye",
    "vu": true,
-   "source": "vidéo de course, parcours : g1 223 à 224,2 s"
+   "source": "vidéo de course, parcours : g1 223 à 224,2 s ; posé un mètre avant le pin du PK 4664, pour ne pas être dans son tronc"
   },
   {
    "type": "panneau_radio",

@@ -99,12 +99,12 @@ def forme(nom):
         u = np.clip((P[:, 0] + DEMI_LONG) / COTE_M + o[0] + decal[0], 0.01, 0.99); v = np.clip(P[:, 1] / COTE_M + o[1] + decal[1], 0.01, 0.99); return np.column_stack([u, v] if genre == "clair" else [(i + u) / 2, (j + v) / 2])
     # corps : contour fin, un peu bombé
     C = np.vstack([np.column_stack([x, -w]), np.column_stack([x[::-2], ext[::-2]])]); poly = shapely.Polygon(C).buffer(0); g = np.stack(np.meshgrid(np.arange(-DEMI_LONG, DEMI_LONG, 0.075), np.arange(-0.56, 0.12, 0.06)), -1).reshape(-1, 2); g += rng.uniform(-0.02, 0.02, g.shape)
-    g = g[shapely.contains_xy(poly.buffer(-0.018), g[:, 0], g[:, 1])]; P = np.vstack([C, g]); t = Delaunay(P).simplices; m = P[t].mean(1); t = t[shapely.contains_xy(poly, m[:, 0], m[:, 1])]; bord = shapely.distance(shapely.boundary(poly), shapely.points(P)); z = 0.001 + np.clip(bord / 0.06, 0, 1) * rng.uniform(0.004, 0.011, len(P))
+    g = g[shapely.contains_xy(poly.buffer(-0.018), g[:, 0], g[:, 1])]; P = np.vstack([C, g]); t = Delaunay(P).simplices; m = P[t].mean(1); t = t[shapely.contains_xy(poly, m[:, 0], m[:, 1])]; bord = shapely.distance(shapely.boundary(poly), shapely.points(P)); z = 0.001 + np.clip(bord / 0.10, 0, 1) * rng.uniform(0.0015, 0.0045, len(P))          # 30/12/2026 : 1,2 cm d'épaisseur faisaient une marche et un trait noir (PK 400, 501) ; 5 mm au plus
     V.append(np.column_stack([P, z])); T.append(t); U.append(uv(P)); d += len(P)
     # amas détachés, de plus en plus rares vers le milieu de la route
     for _ in range({"feuilles": 15, "aiguilles": 18, "gravier": 8, "clair": 8, "terre": 11}[genre]):                     # petits et serrés contre la bande : de 5 à 20 cm, on les prenait pour des feuilles géantes (vue du PK 136)
         a = rng.uniform(-0.64, 0.64); c = np.array([a, -np.interp(a, x, w) - 0.008 - 0.24 * rng.random() ** 2.4]); r = rng.uniform(0.006, 0.021) * (1 + 0.45 * rng.uniform(-1, 1, 9)); th = np.linspace(0, 2 * math.pi, 10)[:-1]; e = rng.uniform(1.0, 1.8); ro = rng.uniform(0, math.pi)
-        q = np.column_stack([r * e * np.cos(th), r * np.sin(th)]) @ np.array([[math.cos(ro), math.sin(ro)], [-math.sin(ro), math.cos(ro)]]) + c; P = np.vstack([q, c]); V.append(np.column_stack([P, np.r_[np.full(9, 0.001), 0.006]])); T.append(d + np.array([[k, (k + 1) % 9, 9] for k in range(9)])); U.append(uv(P)); d += 10
+        q = np.column_stack([r * e * np.cos(th), r * np.sin(th)]) @ np.array([[math.cos(ro), math.sin(ro)], [-math.sin(ro), math.cos(ro)]]) + c; P = np.vstack([q, c]); V.append(np.column_stack([P, np.r_[np.full(9, 0.001), 0.004]])); T.append(d + np.array([[k, (k + 1) % 9, 9] for k in range(9)])); U.append(uv(P)); d += 10
     if genre in GRAVIERS:                              # cailloux
         for _ in range(26):
             a = rng.uniform(-0.65, 0.65); c = np.array([a, -np.interp(a, x, w) * rng.uniform(0.3, 1.0) - 0.28 * rng.random() ** 2.2]); r = rng.uniform(0.006, 0.017); ro = rng.uniform(0, 2 * math.pi); th = ro + np.arange(4) * math.pi / 2 + rng.uniform(-0.3, 0.3, 4); q = np.column_stack([c[0] + r * np.cos(th) * 1.3, c[1] + r * np.sin(th)])
@@ -112,7 +112,7 @@ def forme(nom):
     elif genre != "terre":                             # feuilles seules : quatre coins, un peu relevées
         for _ in range(16 if genre == "feuilles" else 5):
             a = rng.uniform(-0.68, 0.68); c = np.array([a, -np.interp(a, x, w) - 0.02 - 0.55 * rng.random() ** 1.7]); L, l = rng.uniform(0.022, 0.036), rng.uniform(0.011, 0.019); ro = rng.uniform(0, 2 * math.pi); R = np.array([[math.cos(ro), math.sin(ro)], [-math.sin(ro), math.cos(ro)]]); q = np.array([[-L, 0], [0.1 * L, l], [L, 0], [-0.1 * L, -l]])
-            P = q @ R + c; V.append(np.column_stack([P, rng.uniform(0.002, 0.013, 4)])); T.append(d + np.array([[0, 1, 2], [0, 2, 3]])); u = rng.uniform(0.05, 0.92, 2); U.append(np.column_stack([(QUART["feuilles"][0] + u[0] + (q[:, 0] + L) / COTE_M) / 2, (QUART["feuilles"][1] + u[1] + (q[:, 1] + l) / COTE_M) / 2])); d += 4
+            P = q @ R + c; V.append(np.column_stack([P, rng.uniform(0.001, 0.007, 4)])); T.append(d + np.array([[0, 1, 2], [0, 2, 3]])); u = rng.uniform(0.05, 0.92, 2); U.append(np.column_stack([(QUART["feuilles"][0] + u[0] + (q[:, 0] + L) / COTE_M) / 2, (QUART["feuilles"][1] + u[1] + (q[:, 1] + l) / COTE_M) / 2])); d += 4
     V, U, T = np.vstack(V), np.vstack(U), np.vstack(T); G = V[:, [0, 2, 1]]; n = np.cross(G[T[:, 1]] - G[T[:, 0]], G[T[:, 2]] - G[T[:, 0]]); r = n[:, 1] < 0; T[r] = T[r][:, [0, 2, 1]]; n[r] *= -1
     N = np.zeros_like(G); [np.add.at(N, T[:, k], n) for k in range(3)]; N += np.array([0, 1e-7, 0]); N /= np.linalg.norm(N, axis=1, keepdims=True); return G.astype(np.float32), N.astype(np.float32), U.astype(np.float32), T.astype(np.int32)
 

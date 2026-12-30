@@ -84,6 +84,9 @@ def places(graine=2931):
     for c, m in (("g", t < 0), ("d", t >= 0)):
         s1, s2 = (np.asarray(lus.t[c][k])[i[m]] == "herbe_seche" for k in ("sol", "sol2")); foin[m] = np.where(s1, 1.0, np.where(s2, 0.5, 0.1))
     herbe = foin * np.clip((sec / np.maximum(vert + sec, 1e-3) - 0.22) / 0.25, 0, 1); p = np.clip((vert - SEUIL) / (PLEIN - SEUIL), 0, 1) * bois * (1 - 0.65 * herbe) * np.clip((b - 0.20) / 0.45, 0, 1) * np.clip((A_M + 0.4 - b) / 2.0, 0, 1)
+    import hauteurs_basses                                       # 30/12/2026 : part de vert lue au ras du sol (moins de 45 cm), sans les buissons qui se projettent dessus
+    if hauteurs_basses.charger() is not None:
+        M = hauteurs_basses.dans_le_rond(q, t < 0, b, np.full(len(q), 0.5)); bas = M[:, :, :3].sum((1, 2)); ras = M[:, 0, :3].sum(1) / np.maximum(bas, 1e-3); p = np.where(bas > 10.0, np.clip((ras - 0.07) / 0.33, 0, 1) * np.maximum(bois, 0.5) * (1 - 0.65 * herbe) * np.clip((b - 0.20) / 0.45, 0, 1) * np.clip((A_M + 0.4 - b) / 2.0, 0, 1), p)
     f = tapis.litiere.ROOT / "data" / "processed" / "arbustes.csv.gz"
     if f.exists():                                               # moins sous un arbuste bas déjà posé
         import pandas as pd
