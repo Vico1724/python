@@ -37,7 +37,7 @@
   {"type": "table_pliante", "pk_m": 4452.4, "cote": "g", "decalage_m": 10.10, "lacet_en_plus_deg": 0, "source": "g1 216 s"},
   {"type": "projet_Glaciere", "pk_m": 4450.6, "cote": "g", "decalage_m": 8.43, "lacet_en_plus_deg": 25, "source": "g1 216 s"},
   {"type": "chaise_pliante", "pk_m": 4453.6, "cote": "g", "decalage_m": 8.74, "lacet_en_plus_deg": -70, "source": "g1 216 s"},
-  {"type": "projet_RadioAnnonceMat", "pk_m": 4664.1, "cote": "d", "decalage_m": 1.4, "lacet_en_plus_deg": 0, "source": "g1 223 à 224,2 s"},
+  {"type": "projet_RadioAnnonceMat", "pk_m": 4662.9, "cote": "d", "decalage_m": 1.25, "lacet_en_plus_deg": 0, "source": "g1 223 à 224,2 s ; posé un mètre avant le pin du PK 4664, pour ne pas être dans son tronc"},
   {"type": "panneau_radio", "pk_m": 4779.2, "cote": "d", "decalage_m": 0.8, "lacet_en_plus_deg": 0, "source": "g1 227,8 à 229,3 s"},
   {"type": "voiture_garee_monospace", "pk_m": 4771.2, "cote": "d", "decalage_m": 9.0, "lacet_en_plus_deg": -20, "source": "g1 228,5 s (4x4 sombre derrière le gros pin)"}
  ],

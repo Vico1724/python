@@ -4,7 +4,7 @@ Pourquoi : Un objet peut être d'un côté ou de l'autre pour chacun de ses pote
 Vérifier : python scripts/mobilier.py finit sans erreur et liste 10 personnages.
 
 diff --git a/scripts/mobilier.py b/scripts/mobilier.py
-index bc5b09f..d091832 100644
+index bc5b09f..42d2d14 100644
 --- a/scripts/mobilier.py
 +++ b/scripts/mobilier.py
 @@ -70,6 +70,16 @@ class Route:
@@ -24,7 +24,7 @@ index bc5b09f..d091832 100644
  
  def charger():
      return json.loads(FICHIER.read_text(encoding="utf-8")) if FICHIER.exists() else None
-@@ -124,6 +134,31 @@ def en_long(route=None):
+@@ -124,6 +134,33 @@ def en_long(route=None):
      return out
  
  
@@ -51,12 +51,14 @@ index bc5b09f..d091832 100644
 +    for o, d, k in zip(B, *arbre.query([[o["x"], o["y"]] for o in B])):
 +        if d < 0.4 and V[k] == "gris" and str(o.get("source", "")).split(" ")[0] not in clairs:
 +            o["type"] = "gris_" + o["type"][-1]; o["maillage_jeu"] = types[o["type"]]["maillage_jeu"]
++        elif d < 0.4 and V[k] == "blanc" and "rocher_blanc_" + o["type"][-1] in types:                    # NDO (30/12/2026) : calcaire blanc, un tiers plus clair
++            o["type"] = "rocher_blanc_" + o["type"][-1]; o["maillage_jeu"] = types[o["type"]]["maillage_jeu"]
 +
 +
  def objets(route=None):
      """Liste de tous les objets à poser, et, par ligne électrique, la liste ordonnée de ses poteaux."""
      cfg = charger()
-@@ -144,6 +179,8 @@ def objets(route=None):
+@@ -144,6 +181,8 @@ def objets(route=None):
               "pk": float(pk), "cote": cote, "dir": [float(d[0]), float(d[1])], "lacet_relatif_deg": lacet,
               "echelle": float(t.get("echelle", 1.0)) * echelle, "enfoncement_m": float(t.get("enfoncement_m", 0.03)),
               "collision": t.get("collision"), "cable": t.get("cable"), "source": source}
@@ -65,7 +67,7 @@ index bc5b09f..d091832 100644
          out.append(o)
          return o
  
-@@ -160,18 +197,20 @@ def objets(route=None):
+@@ -160,24 +199,26 @@ def objets(route=None):
          poteaux, dernier = [], -1e9
          for p in l["poteaux"]:
              dec = p.get("decalage_m", l.get("decalage_m", 2.5))
@@ -90,7 +92,14 @@ index bc5b09f..d091832 100644
          if "enfoncement_m" in o:                                 # objet large sur un sol en pente : réglé à la main
              a["enfoncement_m"] = float(o["enfoncement_m"])
      # Rochers : un tronçon de bord de route donne une rangée de blocs du jeu, de taille et d'orientation variées.
-@@ -215,6 +254,8 @@ def objets(route=None):
+     # Hauteur visée tirée entre les deux bornes relevées ; le bloc ne mord jamais sur la chaussée ; au-dessus de
+     # 35 cm il a une collision (cylindre de roche, plus étroit que le bloc pour ne pas arrêter une roue qui le frôle).
+-    blocs = [k for k in types if k.startswith("rocher_")]
++    blocs = [k for k in types if k.startswith("rocher_") and not k.startswith("rocher_blanc_")]
+     for r in cfg.get("rochers", []):
+         h0, h1 = r["hauteur_m"]
+         L = float(r.get("pk_fin_m", r["pk_debut_m"]) - r["pk_debut_m"])
+@@ -215,6 +256,8 @@ def objets(route=None):
          n = max(1, int(round((r["pk_fin_m"] - r["pk_debut_m"]) / r["pas_m"])))
          for k in range(n):
              ajoute(r["type"], r["pk_debut_m"] + (k + 0.5) * (r["pk_fin_m"] - r["pk_debut_m"]) / n, r["cote"], r["decalage_m"], r.get("source", ""))

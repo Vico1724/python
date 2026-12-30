@@ -594,7 +594,13 @@ def poser(V, B):
         plus.append(dict(xy=P[k, :2], c=P[k, :2] + (lambda g: g if np.hypot(*g) > 0.3 else 0.25 * (V["c"][i] - P[k, :2]))(pente[k] * min(0.8 * H, 6.0)), H=H, base=0.62 * H, R=max(0.13 * H, 0.5), diam=float(diametre(P[k, 2], P[k, 5], float(pb.diametre(V["ess"][i], H)))), etage=2, ess=V["ess"][i], photo=True, forme=""))
     if plus:
         V = {a: np.concatenate([v, np.array([e[a] for e in plus], dtype=v.dtype).reshape((len(plus),) + v.shape[1:])]) for a, v in V.items()}
-    return V, {"troncs_vus_sur_photo": len(P), "arbres_releves_recales": len(dep), "releves_sans_tronc_a_leur_place": egares, "dont_remis_sur_un_tronc_voisin": len(q3), "decalage_median_m": round(float(np.median(dep)), 2) if dep else 0.0, "houppiers_laser_sur_un_vrai_tronc": len(q2), "houppiers_echanges_entre_voisins": int((echange != np.arange(len(J))).sum()), "houppiers_sans_tronc_visible": len(nus), "pieds_supposes": len(minces), "futs_ajoutes": len(plus)}
+    # 5. NDO (30/12/2026) : places relues à l'œil où il n'y a aucun tronc : le houppier reste, sans pied (il tient aux arbres voisins)
+    KV, nus_relus = cKDTree(V["xy"]), 0
+    for x, y, r in relus()[0]:
+        for i in KV.query_ball_point((x, y), r):
+            if not str(V["ess"][i]).startswith("buisson") and V["forme"][i] != "-" and T.query(V["xy"][i])[0] > 0.05:
+                V["forme"][i] = "-"; nus_relus += 1
+    return V, {"places_relues_sans_tronc": nus_relus, "troncs_vus_sur_photo": len(P), "arbres_releves_recales": len(dep), "releves_sans_tronc_a_leur_place": egares, "dont_remis_sur_un_tronc_voisin": len(q3), "decalage_median_m": round(float(np.median(dep)), 2) if dep else 0.0, "houppiers_laser_sur_un_vrai_tronc": len(q2), "houppiers_echanges_entre_voisins": int((echange != np.arange(len(J))).sum()), "houppiers_sans_tronc_visible": len(nus), "pieds_supposes": len(minces), "futs_ajoutes": len(plus)}
 
 
 if __name__ == "__main__":
