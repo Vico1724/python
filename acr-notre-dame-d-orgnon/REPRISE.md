@@ -43,7 +43,7 @@ python scripts/bords_chaussee.py lidar && python scripts/bords_chaussee.py photo
 python scripts/planches_releve.py planches                              # 508 planches de lecture
 ```
 
-## Où on en est (29/12/2026, 20 h 30 UTC)
+## Où on en est (30/12/2026, 0 h 30 UTC)
 
 - [x] Étapes 0 à 6 : projet, données officielles, tracé, relief, photos aériennes, photos 360°, LiDAR brut, vidéos.
 - [x] Étapes 07, 07b, 07c : bords au mètre, lissage accepté, altitudes à 0,8 cm du LiDAR ; bords relus deux fois (220 vues le 27, toute la route vue de dessus le 28) : 937 m corrigés à l'œil.
@@ -71,9 +71,12 @@ python scripts/planches_releve.py planches                              # 508 pl
 - [x] Garrigue basse des talus ouverts à la densité lue à l'œil (`couvert_lu.py`), herbe à la part de sol lue (`couverture_herbe.py`).
 - [x] Blocs isolés gris et moussus en sous-bois, clairs au soleil (`teinte_blocs.py`, 2 min, `data/reference/blocs_teinte.json` ; à relancer après un changement de rochers dans `releve_permanent.json`).
 - [x] Densité du feuillage mesurée par le laser (`densite_feuillage.py mesurer`, 8 s, `data/reference/densite_feuillage.npz`) : 10b ouvre les sous-bois où l'on voit loin et relève les houppiers que ni le laser ni les photos ne voient pleins ; `troncs_suspendus.py` échange les modèles dont le bas de tronc pendrait en l'air.
-- [x] Prés, talus d'herbe et bas-côtés lus à l'œil (`data/reference/prairies.json`, 71 zones, `prairies.py`) ; tapis continus de feuilles et d'aiguilles (`tapis.py`).
+- [x] Prés, talus d'herbe et bas-côtés lus à l'œil (`data/reference/prairies.json`, 73 zones, `prairies.py`) ; tapis continus de feuilles et d'aiguilles (`tapis.py`).
 - [x] Masque de roche relu sur photo (`data/reference/roche_corrections.json` : plaques fausses ôtées, fronts ajoutés, lu par `roche_lidar.py`). Après un changement : `roche_lidar.py`, `roche_photos.py`, puis 08 à 16.
-- [x] Arbres repères un par un (`data/reference/arbres_remarquables.json`, 21 entrées) et chênes fourchus (`plantes_du_bord.py`, modèles `FourcheChene`).
+- [x] Arbres repères un par un (`data/reference/arbres_remarquables.json`, 23 entrées) et chênes fourchus (`plantes_du_bord.py`, modèles `FourcheChene`).
+- [x] Lierre des troncs (`lierre.py`, 88 troncs lus dans `data/reference/troncs_lierre.csv`), nappes de lierre rampant et de jeunes pousses sur les talus (`nappes.py`, dosées par la part de vert lue au sol).
+- [x] Carte de couleur du sol à 20 cm par pixel sur les 22 dalles que la route traverse (`16_paquet_unreal.py`, `carte_fine` ; `maj_paquet.py sol` la refait seule, 4 min 30, 4 Go).
+- [x] Pierres claires des talus : `pierres_photos.py lire 3` (14 min ; une photo lue est gardée dans `/home/user/donnees/journaux/pierres_brut/`, à effacer si les bords changent) → `data/reference/pierres_photos.npz`, lu par `eboulis.py` ; blocs de calcaire blanc : `teinte_blocs.py blancs` après `teinte_blocs.py`.
 - [ ] Boucle photo / rendu : essais r1 à r8, puis premier tour complet (`python scripts/comparaison_photos.py <dossier> tour --ech 12` : 91 panoramas de 270°, environ 75 minutes en arrière-plan), lu par des agents (consigne : `docs/releve/consigne_tour.md`), bilan par `scripts/outils/ecarts_du_tour.py` ; `scripts/outils/silhouettes.py` compare la part de ciel. Il en faut deux au moins. **Premier tour lu le 29/12** (84 vues : 26 écarts graves, 267 moyens, `docs/releve/ecarts_tour1.csv`) ; corrections par cause faites, à revoir en image, puis deuxième tour. Écarts déclarés faux ou voulus : `docs/releve/ecarts_verifies.json`.
 - [ ] À relancer après le dernier passage de 16 : essai de montage, caméras de replay (`scripts/26_cameras_replay.py`), étape 15, `bascule/refaire_patches.py`.
 - [ ] `RAPPORT.md` (premier jet écrit), contrôle sur clone neuf, suppression de la reprise horaire.

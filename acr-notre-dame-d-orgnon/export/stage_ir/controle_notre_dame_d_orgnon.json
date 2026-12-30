@@ -70,17 +70,17 @@
     "triangles_annonces_dans_stage_json": 855544
   },
   "obstacles": {
-    "instances": 7543,
+    "instances": 7547,
     "gabarits": 55,
     "formes": {
       "box": 5599,
-      "cylinder": 1944
+      "cylinder": 1948
     },
     "parois": {
       "PM_WallRock": 269,
       "PM_WallConcrete": 5434,
       "PM_WallMetalGuardrail": 63,
-      "PM_WallWoodTreeTrunks": 1690,
+      "PM_WallWoodTreeTrunks": 1694,
       "PM_WallWoodPole": 40,
       "PM_WallMetalPole": 25,
       "PM_WallMetalBigObject": 22
@@ -90,7 +90,7 @@
     "intrusions_plus_de_30_cm": 0,
     "sommets_source_hors_paves_max_m": 0.001,
     "retires_sur_la_chaussee": 3,
-    "objects_collision_triangles": 121620
+    "objects_collision_triangles": 121732
   },
   "annexes": {
     "points_testes": 0,
@@ -122,7 +122,7 @@
   },
   "fichiers_mo": {
     "collision.glb": 15.8,
-    "objects_collision.glb": 2.37,
-    "stage.json": 3.24
+    "objects_collision.glb": 2.38,
+    "stage.json": 3.25
   }
 }

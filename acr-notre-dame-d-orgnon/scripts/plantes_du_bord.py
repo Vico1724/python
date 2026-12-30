@@ -22,6 +22,8 @@ from pathlib import Path
 
 import numpy as np
 
+import genets
+
 ROOT = Path(__file__).resolve().parents[1]
 RELEVES = ROOT / "pc" / "etape2_unreal" / "releves"
 ARBRES, SOL = "Foliage/Trees/", "Foliage/GroundCover/"
@@ -54,7 +56,7 @@ BUISSONS = {
     "buisson_persistant": ("buisson de chêne vert, filaire ou buis", [("Boxthorn/SM_Boxthorn01", 0), ("Boxthorn/SM_Boxthorn02", 0), ("Boxthorn/SM_Boxthorn03", 0.05), ("Willow/SM_Willow_04a", 0.08)]),
     "buisson_sous_bois": ("lierre et petites plantes de sous-bois", [("Boxthorn/SM_Boxthorn04", 0), ("Boxthorn/SM_Boxthorn01", 0.15), ("Boxthorn/SM_Boxthorn02", 0.10), ("Willow/SM_Willow_03b", 0.35)]),
     "buisson_genevrier": ("genévrier", [("Cypress/SM_Cypress03", 0), ("Cypress/SM_Cypress04", 0)]),
-    "buisson_genet": ("genêt", [("Willow/SM_Willow_04a", 0), ("Willow/SM_Willow_03a", 0.05)]),
+    "buisson_genet": ("genêt", [(f"Genet/{genets.PREFIXE}{_g}", 0) for _g in genets.MODELES]),                    # gerbes de tiges du projet (genets.py, 30/12/2026) : le saule du jeu en faisait des boules
     "buisson_garrigue": ("garrigue (romarin, ciste, thym)", [("Willow/SM_Willow_01", 0), ("Willow/SM_Willow_03a", 0), ("Willow/SM_Willow_03b", 0), ("WillowFlower/SM_WillowFlower_02", 0.05)]),
     "buisson_ronces": ("ronces", [("Willow/SM_Willow_04a", 0), ("Boxthorn/SM_Boxthorn03", 0), ("Willow/SM_Willow_03a", 0)]),
     "buisson_caduc_bas": ("jeune chêne blanc, prunellier ou cornouiller", [("Willow/SM_Willow_04a", 0.05), ("Willow/SM_Willow_03a", 0)]),
@@ -103,7 +105,7 @@ def formes():
         else:
             H = h / 100; r = np.interp((np.arange(10) + 0.5) / 10, [0, 0.15, 0.4, 0.8, 1], [0.55, 0.9, 1.0, 0.75, 0.3]) * l / 200
         nu = 0.1 * int(np.argmax(r > 0.4 * r.max())); out[m] = (d, H, r, nu, float(r[0]))
-    return out
+    return out | genets.profils()
 
 
 # --- repères de la route (identiques dans le cloud et sur le PC) ------------------------------------------
@@ -153,7 +155,9 @@ def habiller(essence, H, base, R, bord, dz, surplomb, cote, rng, arbre=True):
                 else:
                     c = c + 6.0 * np.maximum(rm * 0.9 - np.maximum(bord, 0) - 0.12, 0)
                 g = c < mieux; mieux = np.where(g, c, mieux); sortie["modele"][g] = q; sortie["echelle"][g] = s[g]; sortie["rehausse"][g] = zo[g]
-    sortie["cout"] = mieux; noms = [c for c, _ in table]; sortie["maillage"] = np.array([f"/Game/{(ARBRES if not c.startswith('Willow') else SOL)}{c}" for c in noms], dtype=object)[sortie["modele"]]
+    sortie["cout"] = mieux; noms = [c for c, _ in table]; sortie["maillage"] = np.array([f"/Game/{genets.DOSSIER}/{c[6:]}" if c.startswith("Genet/") else f"/Game/{(ARBRES if not c.startswith('Willow') else SOL)}{c}" for c in noms], dtype=object)[sortie["modele"]]
+    if essence == "buisson_genet":
+        sortie["maillage"] = genets.alleger(sortie["maillage"], bord)
     # débord qui reste après le meilleur choix : sous DEGAGE_M, sur l'enrobé
     P = np.array([F[c.rsplit("/", 1)[1]][2] for c in noms])[sortie["modele"]]; hm = np.array([F[c.rsplit("/", 1)[1]][1] for c in noms])[sortie["modele"]]; s = sortie["echelle"]
     zt = sortie["rehausse"][:, None] + k10[None] * (hm * s)[:, None] + dz[:, None]; dep = P * s[:, None] - (bord[:, None] - cote); sortie["debord_bas"] = np.where(zt < DEGAGE_M, dep, -9).max(1); sortie["rayon"] = P.max(1) * s; sortie["haut_modele"] = hm * s
@@ -174,12 +178,24 @@ def diametre(essence, H):
 PAS_ENCORE_JAUNI = 0.40   # part des feuillus dont le modèle est l'érable ordinaire du jeu au lieu de celui de Monte-Carlo (jaune vif, vu en jeu)
 
 
-def saison(chemin, xy):
+def encore_verts(pk, t, b):
+    """Vrai pour les arbres que la vidéo de novembre montre encore verts (plantes_corrigees.json, « encore_verts »)."""
+    import json
+    from pathlib import Path
+    f = Path(__file__).resolve().parents[1] / "data" / "reference" / "plantes_corrigees.json"; out = np.zeros(len(pk), bool)
+    for e in json.loads(f.read_text(encoding="utf-8")).get("encore_verts", []) if f.exists() else []:
+        out |= (np.asarray(pk) >= e["pk0_m"]) & (np.asarray(pk) <= e["pk1_m"]) & ((np.asarray(t) < 0) == (e["cote"] == "gauche")) & (np.asarray(b) <= e["bord_max_m"])
+    return out
+
+
+def saison(chemin, xy, vert=False):
     """Vidéo de la course (13/11/2026) : les chênes blancs sont verts, jaunes et orangés par taches. L'érable de Monte-Carlo, seul, faisait un bois tout jaune ; quatre
     arbres sur dix, par bouquets de douze mètres, prennent le même arbre dans sa version ordinaire (teinte à vérifier en jeu)."""
     import zlib
     if "BlackmapleMonteCarlo" not in chemin:
         return chemin
+    if vert:                                                          # arbre que la vidéo de novembre montre encore vert (plantes_corrigees.json, « encore_verts »)
+        return chemin.replace("BlackmapleMonteCarlo", "Blackmaple")
     h = lambda *a: zlib.crc32(("saison:%d:%d:%d" % a).encode()) % 1000 / 1000  # noqa: E731
     v = 0.6 * h(12, int(xy[0] // 12), int(xy[1] // 12)) + 0.4 * h(1, int(xy[0] * 2), int(xy[1] * 2)); return chemin.replace("BlackmapleMonteCarlo", "Blackmaple") if v < 0.42 + 0.6 * (PAS_ENCORE_JAUNI - 0.42) else chemin
 

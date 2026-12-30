@@ -33,7 +33,7 @@ LIEUX = [
     (4246, 4292, "g", 15.0, "pierre", "aire", "o", "grande aire de gravier blanc"), (4398, 4428, "d", 26.0, "pierre", "aire", "o", "aire de terre blanche et piste"), (4760, 4838, "d", 26.0, "pierre", "aire", "o", "poste 4 : aire de terre claire et piste en boucle"),
     (5010, 5032, "d", 5.0, "pierre", "aire", "o", "bord de gravier de la courbe"), (5014, 5046, "g", 7.0, "pierre", "aire", "o", "aire à l'extérieur de la courbe"), (5080, 5088, "g", 6.0, "terre", "piste", "b", "trouée de terre claire"),
     (5447, 5464, "d", 16.0, "terre", "piste", "o", "départ d'une piste de terre claire"), (5826, 5856, "d", 12.0, "terre", "aire", "o", "aire de terre et de gravier de l'arrivée"), (5888, 5920, "d", 30.0, "pierre", "piste", "o", "deux entrées de chemins de gravier blanc bordés de blocs"),
-    (6153, 6159, "d", 9.0, "terre", "piste", "b", "chemin qui monte vers le bâtiment"),
+    # (6153, 6159, "d") : ôtée le 30/12/2026, les photos des PK de relevé 6162 et 6168 montrent une pelouse sèche, pas un chemin
 ]
 
 

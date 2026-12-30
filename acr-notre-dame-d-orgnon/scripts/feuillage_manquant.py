@@ -166,9 +166,12 @@ def completer(S, F, arbres, arbustes, otes, lignes, B, axe, sol, marque, vides=N
             X = P[o[a:z]]; k = int(math.ceil(len(X) / PAR_BOULE)); l = kmeans2(X, k, minit="++", seed=29, iter=25)[1] if k > 1 else np.zeros(len(X), int); boules += [X[l == i] for i in range(k) if (l == i).sum() >= GAIN_MINI]
     boules.sort(key=lambda X: -len(X))
     A = [r for r in arbres if v(r, "bord_m") < 25 and r["maillage"] not in ("", "aucun")]; chemin = {r["maillage"].rsplit("/", 1)[-1]: r["maillage"] for r in A}; Xa = np.array([(float(r["x_l93"]) + v(r, "decale_x_m"), float(r["y_l93"]) + v(r, "decale_y_m"), float(r["z_sol_m"]) + 0.5 * (v(r, "rehausse_m") + float(r["hauteur_m"]))) for r in A]); Ra = np.array([0.5 * float(r["diametre_houppier_m"]) for r in A]); Ka = cKDTree(Xa)
+    bas_du_houppier = [float(r["z_sol_m"]) + v(r, "rehausse_m") if r.get("tronc") else -1e9 for r in A]; yeuse = next((j for j, r in enumerate(A) if r["essence"].startswith("chêne vert")), 0); sous_pins = 0
     co, Ro, Ho = otes; Ko = cKDTree(co) if len(co) else None; obj = _objets(); Kobj = cKDTree(obj) if len(obj) else None; rng = np.random.default_rng(2912); L = []; refus = {"deborde": 0, "peu_de_gain": 0, "sur_la_route": 0, "ote_des_photos": 0, "objet": 0, "dans_le_ciel": 0}
     for X in boules:
         m0 = X.mean(0); R = max(2.0 * math.sqrt(0.5 * (X[:, 0].var() + X[:, 1].var())), 0.6); ht = max(3.46 * X[:, 2].std(), 0.9); w = Ka.query_ball_point(m0, 7.0) or [int(Ka.query(m0)[1])]; i = min(w, key=lambda j: np.linalg.norm(Xa[j] - m0) - Ra[j])
+        if famille(A[i]["essence"]) == "pin" and m0[2] + 0.5 * ht < bas_du_houppier[i] - 0.3:          # sous la première branche d'un pin : c'est le sous-bois de chênes verts, pas du pin (30/12/2026 : mur pâle d'aiguilles au bord du PK 2902 d, là où les photos montrent des chênes verts sombres)
+            q_ = [j for j in w if famille(A[j]["essence"]) != "pin"]; i = min(q_, key=lambda j: np.linalg.norm(Xa[j] - m0) - Ra[j]) if q_ else yeuse; sous_pins += 1
         m = min((x for x in MODELES[famille(A[i]["essence"])] if x in chemin), key=lambda x: abs(math.log(F[x][1] / (2 * F[x][2].max()) / (ht / (2 * R))))); _, hm, prof, _, _ = F[m]; s0 = math.sqrt(ht / hm * R / prof.max()); zc = float((prof ** 2 * (np.arange(10) + 0.5)).sum() / (prof ** 2).sum()) * hm / 10
         if Ko is not None and any(math.hypot(*(co[j] - m0[:2])) < max(Ro[j], 1.0) and Ho[j] > 1.5 for j in Ko.query_ball_point(m0[:2], 5.0)):
             refus["ote_des_photos"] += 1; continue
@@ -191,12 +194,12 @@ def completer(S, F, arbres, arbustes, otes, lignes, B, axe, sol, marque, vides=N
     if not L:
         return [], {"cubes_du_laser": total, "nus_avant": nus}
     X = np.array([q[:3] for q in L]); mini, _ = troncs_photos.encore_caches(X, np.array([F[q[3]][1] * q[4] for q in L]), np.array([F[q[3]][2] * q[4] for q in L]), lignes); devant = mini > 0; L, X = [q for q, d in zip(L, devant) if not d], X[~devant]
-    pk, t, b, zr = pb.au_bord(X[:, :2], B); z = sol(X[:, :2]); z = np.where(np.isfinite(z), z, zr); da = cKDTree(axe).query(X[:, :2])[0]; out = []
+    pk, t, b, zr = pb.au_bord(X[:, :2], B); z = sol(X[:, :2]); z = np.where(np.isfinite(z), z, zr); da = cKDTree(axe).query(X[:, :2])[0]; out = []; verts = pb.encore_verts(pk, t, b)
     for i, (x, y, zp, m, s, ess) in enumerate(L):
-        pied = max(zp - float(z[i]), 0.0); ch = chemin[m]
+        pied = max(zp - float(z[i]), 0.0); ch = pb.saison(chemin[m], (x, y), verts[i]); m = ch.rsplit("/", 1)[1]          # même couleur que le bouquet voisin
         out.append({"x_l93": f"{x:.2f}", "y_l93": f"{y:.2f}", "z_sol_m": f"{z[i]:.2f}", "hauteur_m": f"{pied + F[m][1] * s:.2f}", "diametre_houppier_m": f"{2 * F[m][2].max() * s:.1f}", "essence": ess, "famille_jeu": ch[len("/Game/"):].rsplit("/", 1)[0], "element_jeu_propose": m, "regle_essence": marque, "dist_axe_m": f"{da[i]:.1f}", "pk_m": f"{pk[i]:.1f}",
                     "cote": "gauche" if t[i] < 0 else "droite", "detection": ORIGINE, "maillage": ch, "echelle": f"{s:.3f}", "rehausse_m": f"{pied:.2f}", "lacet_deg": f"{rng.uniform(-180, 180):.1f}", "tangage_deg": "0.0", "tronc_diam_m": "0.00", "bord_m": f"{b[i]:.2f}", "decale_x_m": "0.00", "decale_y_m": "0.00"})
-    return out, {"cubes_du_laser": total, "nus_avant": nus, "nus_apres": int(man.sum()), "ajoutes": len(out), "otes_devant_un_tronc": int(devant.sum()), "refus": refus}
+    return out, {"cubes_du_laser": total, "nus_avant": nus, "nus_apres": int(man.sum()), "ajoutes": len(out), "otes_devant_un_tronc": int(devant.sum()), "sous_les_pins": sous_pins, "refus": refus}
 
 
 # --- 10b : rien ne flotte -------------------------------------------------------------------------------------

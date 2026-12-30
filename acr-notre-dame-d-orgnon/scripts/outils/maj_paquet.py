@@ -27,7 +27,7 @@ def main():
     t0 = time.time(); quoi = sys.argv[1:] or ["vegetation"]; S = m16.ROOT / "paquet_unreal"; f = S / "manifeste.json"; M = json.loads(f.read_text(encoding="utf-8"))
     ref = json.loads((m16.MOD / "repere.json").read_text(encoding="utf-8")); ch = m16.m08.chaussee(); pkf = m16.PK(ch, ref)
     P = m16.Paquet(S, m16.Axes("X,Z,Y"), False, None, None); otees = {x for q in quoi for x in FAMILLES[q]}
-    noms = {"vegetation": ("T_GC_Ecorce", "MI_GC_Ecorce", "T_GC_Lierre", "MI_GC_Lierre"), "roche": ("T_GC_Calcaire", "MI_GC_Calcaire"), "constructions": ("T_GC_Construction", "MI_GC_Construction"), "litiere": ("T_GC_Litiere", "MI_GC_Litiere", "T_GC_Nappe", "MI_GC_Nappe"), "sol": ("T_Sol_", "MI_Sol_")}; debuts = tuple(x for q in quoi for x in noms.get(q, ()))
+    noms = {"vegetation": ("T_GC_Ecorce", "MI_GC_Ecorce", "T_GC_Lierre", "MI_GC_Lierre", "T_GC_Genet", "MI_GC_Genet"), "roche": ("T_GC_Calcaire", "MI_GC_Calcaire"), "constructions": ("T_GC_Construction", "MI_GC_Construction"), "litiere": ("T_GC_Litiere", "MI_GC_Litiere", "T_GC_Nappe", "MI_GC_Nappe"), "sol": ("T_Sol_", "MI_Sol_")}; debuts = tuple(x for q in quoi for x in noms.get(q, ()))
     garde = [e for e in M["elements"] if not ((e.get("fichier", "").split("/")[1:2] or [""])[0] in otees or debuts and e["nom"].startswith(debuts))]
     for e in M["elements"]:
         if e not in garde and "fichier" in e and (S / e["fichier"]).exists():

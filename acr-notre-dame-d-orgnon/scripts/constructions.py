@@ -293,13 +293,26 @@ def ensembles(sol=None):
     return out
 
 
-def relief_propre(im, z_mini=0.22):
-    """Image de relief nettoyée : aucune face tournée vers l'arrière (bleu au-dessus du gris moyen), normales de longueur 1."""
+def relief_propre(im, z_mini=0.22, cases=1):
+    """Image de relief nettoyée : aucune face tournée vers l'arrière (bleu au-dessus du gris moyen), normales de longueur 1, et normale MOYENNE bien droite.
+    Une image prise sur un sol en pente garde un penchant d'ensemble : toute la pièce prend alors la lumière de travers (30/12/2026 : le liseré de gravier du bord gauche,
+    penché de 24°, sortait presque noir au soleil). cases : l'image en porte cases × cases, chacune redressée pour elle-même."""
     from PIL import Image
-    n = np.asarray(im.convert("RGB")).astype(np.float32) / 127.5 - 1; n[..., 2] = np.maximum(n[..., 2], z_mini)
-    n /= np.linalg.norm(n, axis=2, keepdims=True); bas = n[..., 2] < z_mini
-    if bas.any():
-        h = np.sqrt((1 - z_mini ** 2) / np.maximum(n[bas, 0] ** 2 + n[bas, 1] ** 2, 1e-9)); n[bas, 0] *= h; n[bas, 1] *= h; n[bas, 2] = z_mini
+    n = np.asarray(im.convert("RGB")).astype(np.float32) / 127.5 - 1
+
+    def finir(n):
+        n[..., 2] = np.maximum(n[..., 2], z_mini); n /= np.linalg.norm(n, axis=2, keepdims=True); bas = n[..., 2] < z_mini
+        if bas.any():
+            h = np.sqrt((1 - z_mini ** 2) / np.maximum(n[bas, 0] ** 2 + n[bas, 1] ** 2, 1e-9)); n[bas, 0] *= h; n[bas, 1] *= h; n[bas, 2] = z_mini
+        return n
+    n = finir(n); H, L = n.shape[0] // cases, n.shape[1] // cases
+    for i in range(cases):
+        for j in range(cases):
+            v = n[i * H:(i + 1) * H, j * L:(j + 1) * L]
+            for _ in range(3):                                       # trois passes : la remise au-dessus de z_mini déplace un peu la moyenne
+                m = v.mean((0, 1), dtype=np.float64); m /= np.linalg.norm(m); x, y, z = m; k = 1.0 / (1.0 + z)          # rotation qui amène la normale moyenne à la verticale
+                R = np.array([[1 - k * x * x, -k * x * y, -x], [-k * x * y, 1 - k * y * y, -y], [x, y, z]], np.float32); v = finir((v @ R.T).astype(np.float32))
+            n[i * H:(i + 1) * H, j * L:(j + 1) * L] = v
     return Image.fromarray(np.clip((n + 1) * 127.5 + 0.5, 0, 255).astype(np.uint8))
 
 

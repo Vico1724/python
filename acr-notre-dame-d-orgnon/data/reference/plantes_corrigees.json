@@ -453,9 +453,9 @@
    "cote": "gauche",
    "bord_m": 1.75,
    "essence": "chene_blanc",
-   "hauteur_m": 4.8,
-   "rayon_m": 1.7,
-   "source": "petit chêne blanc à deux tiges de 12 cm, au-dessus du ressaut de calcaire ; axes recoupés sur les photos des PK de relevé 2105 et 2110"
+   "hauteur_m": 7.5,
+   "rayon_m": 2.3,
+   "source": "petit chêne blanc à deux tiges de 12 cm, au-dessus du ressaut de calcaire ; axes recoupés sur les photos des PK de relevé 2105 et 2110 ; hauteur revue le 30/12 : le feuillage sort par le haut de la photo du PK 2105, à plus de 5 m au-dessus de la route"
   },
   {
    "pk_m": 3303.5,
@@ -465,6 +465,60 @@
    "hauteur_m": 2.0,
    "rayon_m": 0.45,
    "source": "petit genévrier contre un rocher gris, recoupé sur les photos des PK de relevé 3316 et 3321"
+  },
+  {
+   "pk_m": 4995.6,
+   "cote": "droite",
+   "bord_m": 2.5,
+   "essence": "buisson_genet",
+   "hauteur_m": 1.5,
+   "rayon_m": 0.63,
+   "source": "photos 360 des PK de relevé 5004 et 5008 : genêt d'Espagne isolé dans le pré, gerbe dressée de 1,5 m (30/12/2026)"
+  },
+  {
+   "pk_m": 5299.7,
+   "cote": "droite",
+   "bord_m": 0.56,
+   "essence": "buisson_genet",
+   "hauteur_m": 1.7,
+   "rayon_m": 0.6,
+   "source": "photos 360 des PK de relevé 5304 et 5314 : gerbe de genêt au bord de la route (30/12/2026)"
+  },
+  {
+   "pk_m": 5296.7,
+   "cote": "droite",
+   "bord_m": 0.58,
+   "essence": "buisson_genet",
+   "hauteur_m": 1.8,
+   "rayon_m": 0.55,
+   "source": "photos 360 des PK de relevé 5304 et 5314 : seconde gerbe de genêt, 3 m plus bas (30/12/2026)"
+  },
+  {
+   "pk_m": 1101.6,
+   "cote": "droite",
+   "bord_m": 8.8,
+   "essence": "chene_vert",
+   "hauteur_m": 5.5,
+   "rayon_m": 1.8,
+   "source": "photo 360 du PK de relevé 1105 : feuillage seulement au-dessus de la paroi, en retrait (30/12/2026)"
+  },
+  {
+   "pk_m": 3227.2,
+   "cote": "gauche",
+   "bord_m": 0.65,
+   "essence": "buisson_genet",
+   "hauteur_m": 1.5,
+   "rayon_m": 0.5,
+   "source": "photos 360 des PK de relevé 3223 et 3228 : second genêt, au ras de la route (30/12/2026)"
+  },
+  {
+   "pk_m": 3220.6,
+   "cote": "gauche",
+   "bord_m": 3.6,
+   "essence": "chene_vert",
+   "hauteur_m": 5.4,
+   "rayon_m": 2.0,
+   "source": "photos 360 des PK de relevé 3212, 3223 et 3228 : chêne feuillu jusqu'au sol, derrière le poteau de randonnée (30/12/2026)"
   }
  ],
  "essences": [
@@ -617,6 +671,22 @@
    "rayon_m": 1.3,
    "hauteur_max_m": 20.0,
    "source": "place du grand cyprès du portail, posé à part (arbres_remarquables.json)"
+  },
+  {
+   "pk_m": 1104.5,
+   "cote": "droite",
+   "bord_m": 3.2,
+   "rayon_m": 1.3,
+   "hauteur_max_m": 6.0,
+   "source": "photos 360 des PK de relevé 1095, 1100, 1105, 1111 et 1116 : paroi nue, aucun arbre devant (30/12/2026)"
+  },
+  {
+   "pk_m": 1102.3,
+   "cote": "droite",
+   "bord_m": 2.8,
+   "rayon_m": 0.9,
+   "hauteur_max_m": 5.0,
+   "source": "photos 360 des PK de relevé 1095, 1100, 1105, 1111 et 1116 : paroi nue, aucun arbre devant (30/12/2026)"
   }
  ],
  "faux_troncs": [
@@ -643,6 +713,15 @@
    "y_l93": 6255751.45,
    "rayon_m": 0.6,
    "source": "PK 1502,4 g : borne kilométrique blanche et feuillage pris pour un double tronc de 49 cm ; les photos ne montrent qu'un mur de feuilles"
+  }
+ ],
+ "encore_verts": [
+  {
+   "pk0_m": 5925,
+   "pk1_m": 5992,
+   "cote": "gauche",
+   "bord_max_m": 30,
+   "source": "vidéo de l'ES 2 (282 s) : chênes blancs encore verts à gauche après l'arrivée, aucun jaune"
   }
  ]
 }

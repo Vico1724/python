@@ -46,6 +46,8 @@ def zones():
     import shapely
     pk, L = pb.bords(); aires = shapely.union_all([p for p, _ in regles_arbres.emprises_degagees(RACINE)]); out = []
     for e in json.loads(FICHIER.read_text(encoding="utf-8"))["zones"] if FICHIER.exists() else []:
+        if "polygone_l93" in e:                                       # au-delà des deux bouts de l'axe mesuré, le PK ne sert plus à rien
+            p = shapely.Polygon(e["polygone_l93"]).difference(_route()).difference(aires); out += [(p, e)] if not p.is_empty else []; continue
         s = np.arange(e["pk0"], e["pk1"] + 0.1, 1.5); c = "gauche" if e["cote"] == "g" else "droite"; B = np.column_stack([np.interp(s, pk, L[c][:, k]) for k in (0, 1)]); n = pb.vers_l_exterieur(s, np.full(len(s), -1.0 if c == "gauche" else 1.0)); A, Z = B + e["b0"] * n, B + e["b1"] * n
         p = shapely.union_all(shapely.make_valid(shapely.polygons(np.stack([A[:-1], Z[:-1], Z[1:], A[1:], A[:-1]], axis=1)))).buffer(0.3).buffer(-0.3).difference(_route()).difference(aires)
         if not p.is_empty:

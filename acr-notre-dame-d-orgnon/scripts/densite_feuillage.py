@@ -69,12 +69,30 @@ def _vus(C, K, F, x, y, z, m, s, bas=0.0, haut=1.0):
     a, b = int((e == 1).sum()), int((e == 2).sum()); return a + b, b / max(a + b, 1)
 
 
+def bas_reel(S, D, KS, F, m, s, h, c, sol, pied, marge=1.0, mini=0.60):
+    """Facteur (mini à 1) à appliquer à un houppier d'une pièce, cime fixe, pour que son bas remonte à celui des vraies feuilles.
+    Densité moyenne du laser par tranche de 50 cm au cœur du houppier (70 % de son rayon) ; en partant du plus dense et en descendant, les feuilles s'arrêtent où la densité tombe à 55 % de ce maximum.
+    Pourquoi : le découpage du laser donne souvent à un grand chêne, comme bas de houppier, le haut des petits arbres qui poussent dessous : le rideau de feuilles cachait les troncs et les clairières
+    (PK 601 g : 3,3 m au lieu de 5,5 m ; 374 houppiers à moins de 8 m de la route, 2,5 m trop bas en moyenne)."""
+    prof = F[m][2]; k = np.array(KS.query_ball_point(c, max(0.7 * prof.max() * s, 0.8)), int); haut = pied + h; bas = pied + int(np.argmax(prof > 0.45 * prof.max())) / 10 * h
+    if len(k) < 3:
+        return 1.0
+    H = S.Z[k] - sol; t = np.arange(0.0, haut + 0.01, 0.5); q = np.floor(H / 0.5).astype(int); ok = (q >= 0) & (q < len(t)); nb = np.bincount(q[ok], minlength=len(t)); p = np.bincount(q[ok], weights=D[k][ok], minlength=len(t)) / np.maximum(nb, 1); p = np.convolve(p, np.ones(3) / 3, "same")
+    j = int(np.argmax(np.where(t >= max(0.35 * haut, bas), p, 0.0)))
+    if p[j] < 0.15:
+        return 1.0
+    b = j; seuil = max(0.55 * p[j], 0.18)
+    while b > 0 and p[b - 1] >= seuil:
+        b -= 1
+    return 1.0 if t[b] - bas < marge else float(np.clip((haut - t[b]) / max(haut - bas, 0.1), mini, 1.0))
+
+
 def eclaircir(S, F, modeles, facteur, D):
     """modeles et facteur : ceux de feuillage_manquant.elaguer ; D : lire(S). Complète facteur sur place ; rend le bilan."""
     import feuillage_manquant as fm
     import volumes_photos
     from scipy.spatial import cKDTree
-    C = volumes_photos.lire(); K = None if C is None else cKDTree(C.xy); n = {"etages_dans_le_vide": 0, "etages_traverses_par_les_photos": 0, "etages_retrecis": 0, "arbres_releves": 0, "gardes_car_vus_pleins": 0}
+    C = volumes_photos.lire(); K = None if C is None else cKDTree(C.xy); n = {"etages_dans_le_vide": 0, "etages_traverses_par_les_photos": 0, "etages_retrecis": 0, "arbres_releves": 0, "gardes_car_vus_pleins": 0, "houppiers_releves": 0}; KS = cKDTree(S.xy)
     for cle, etage, x, y, z, m, s, lac, tan, pied in modeles:
         f0 = facteur.get(cle, 1.0)
         if f0 == 0.0:
@@ -102,6 +120,14 @@ def eclaircir(S, F, modeles, facteur, D):
                     break
             if g < 1.0:
                 facteur[cle] = f0 * g; n["arbres_releves"] += 1
+        elif h0 > 3.0 and F[m][2].max() * s0 > 1.6:                           # NDO (30/12/2026) : houppier d'une pièce sur son tronc : descend-il plus bas que les vraies feuilles ?
+            g = bas_reel(S, D, KS, F, m, s0, h0, (x + u[0] * h0 * 0.6, y + u[1] * h0 * 0.6), z - pied, z0 - z + pied)
+            if g < 1.0:
+                j, p = _vus(C, K, F, x, y, z0, m, s0, 0.0, 1.0 - g)
+                if j >= JUGES and p > VU_PLEIN:
+                    n["gardes_car_vus_pleins"] += 1
+                else:
+                    facteur[cle] = f0 * g; n["houppiers_releves"] += 1
     return n
 
 

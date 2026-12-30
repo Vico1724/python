@@ -268,7 +268,7 @@ def matiere_sol(nom, m1, m2, carte, clarte):
 
 # Lumière renvoyée de feuille en feuille, que l'aperçu ne calcule pas : part de la couleur ajoutée partout, réglée sur l'ombre des photos (teintes_des_vues.py)
 AMBIANCE = (1.35, 0.12); TEINTE_OMBRE = (1.0, 0.845, 0.711)                # lumière du ciel à l'ombre : force, et distance (m) à laquelle les objets voisins la cachent ; réglées pour que la route à l'ombre soit 6,2 / 5,3 / 4 fois moins claire qu'au soleil (R, V, B), comme sur les 1 241 photos
-LUEUR = {"pin": 1.2, "Boxthorn": 0.4, "Olivetree": 0.6, "Cypress": 0.6, "Blackmaple": 2.2, "Willow": 0.3, "Fig": 0.6, "grass": 0.8}
+LUEUR = {"pin": 0.8, "Boxthorn": 0.4, "Olivetree": 0.6, "Cypress": 0.6, "Blackmaple": 1.8, "Willow": 0.3, "Fig": 0.6, "grass": 0.8}
 
 
 def matiere_feuille(nom, coul, translucide=0.5, variation=0.22):

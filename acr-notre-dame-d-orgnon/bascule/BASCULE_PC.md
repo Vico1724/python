@@ -39,13 +39,14 @@ Environ 40 minutes, dont le téléchargement IGN (300 Mo). Les données tirées 
 | Contrôle | Attendu |
 |---|---|
 | Contrôle des données | « DONNÉES PRÊTES » |
-| 07 largeur | 4,65 m en moyenne ; 90 % entre 4,0 et 5,7 m |
 | `python scripts\outils\verifier_accord.py` (après la chaîne) | « Tout s'accorde. » : les relevés du dépôt vont bien avec la route recalculée sur le PC. Sinon, ne pas construire : chercher d'où vient l'écart |
 | 08 terrain | aucune erreur ; moins de 0,5 % des points de roche cachés par le sol |
-| 09 route physique | `erreurs: []` ; 799 portes, 0 sans sol ; 72 virages sur 72 dans le bon sens ; longueur 5 868 m |
-| 10b végétation | environ 43 900 arbres réels, 56 500 feuillages, 60 000 buissons ; « plantes corrigées à la main : 171 » |
-| 16 paquet | code 0, `erreurs: []` ; environ 615 maillages, 416 textures, 351 matières, 560 000 instances |
+| 09 route physique et 16 paquet | `erreurs: []` |
 | `python pc\etape2_unreal\outils\essai_construire.py paquet_unreal\manifeste.json` | ESSAI RÉUSSI |
+| `python bascule\chiffres.py` | « Tout correspond. » : il compare tout seul les chiffres ci-dessous à ceux du PC |
+
+<!-- chiffres : écrits par bascule/chiffres.py --ecrire -->
+<!-- fin des chiffres -->
 
 Un écart de quelques unités est normal. Un écart plus grand : chercher d'abord un patch oublié.
 

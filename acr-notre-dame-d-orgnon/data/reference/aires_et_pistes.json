@@ -3681,36 +3681,6 @@
     1.178,
     1.109
    ]
-  },
-  {
-   "pk_debut_m": 6153.4,
-   "pk_fin_m": 6157.4,
-   "cote": "droite",
-   "decalage_m": 0.0,
-   "profondeur_m": 8.9,
-   "matiere": "terre",
-   "genre": "piste",
-   "surface_m2": 38,
-   "source": "photos 360°",
-   "note": "chemin qui monte vers le bâtiment",
-   "polygone_l93": [
-    [
-     921236.6,
-     6253190.7
-    ],
-    [
-     921240.4,
-     6253192.2
-    ],
-    [
-     921243.9,
-     6253183.9
-    ],
-    [
-     921239.9,
-     6253182.3
-    ]
-   ]
   }
  ],
  "note_rapport": "rapport_a_la_route : clarté de l'aire divisée par celle de la route voisine (rouge, vert, bleu, lumière linéaire), sur la photo aérienne IGN (carte_du_sol.py aires) ; absent sous les arbres.",

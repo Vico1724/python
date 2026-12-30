@@ -1044,6 +1044,422 @@
     ]
    }
   },
+  "rocher_a": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocA",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.32 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.32,
+   "largeur_native_m": 0.93,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -43,
+     0
+    ],
+    "max": [
+     50,
+     43,
+     32
+    ]
+   }
+  },
+  "rocher_b": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocB",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.36 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.36,
+   "largeur_native_m": 0.86,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -36,
+     0
+    ],
+    "max": [
+     50,
+     36,
+     36
+    ]
+   }
+  },
+  "rocher_c": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocC",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.5 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.5,
+   "largeur_native_m": 0.9,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -40,
+     0
+    ],
+    "max": [
+     50,
+     40,
+     50
+    ]
+   }
+  },
+  "rocher_d": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocD",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.56 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.56,
+   "largeur_native_m": 0.84,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -34,
+     0
+    ],
+    "max": [
+     50,
+     34,
+     56
+    ]
+   }
+  },
+  "rocher_e": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocE",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.7 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.7,
+   "largeur_native_m": 0.92,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -42,
+     0
+    ],
+    "max": [
+     50,
+     42,
+     70
+    ]
+   }
+  },
+  "rocher_f": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocF",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.78 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.78,
+   "largeur_native_m": 0.87,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -37,
+     0
+    ],
+    "max": [
+     50,
+     37,
+     78
+    ]
+   }
+  },
+  "rocher_g": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocG",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.98 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.98,
+   "largeur_native_m": 0.85,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -35,
+     0
+    ],
+    "max": [
+     50,
+     35,
+     98
+    ]
+   }
+  },
+  "rocher_h": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocH",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 1.12 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 1.12,
+   "largeur_native_m": 0.91,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -41,
+     0
+    ],
+    "max": [
+     50,
+     41,
+     112
+    ]
+   }
+  },
+  "rocher_blanc_a": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancA",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.32 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.32,
+   "largeur_native_m": 0.93,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -43,
+     0
+    ],
+    "max": [
+     50,
+     43,
+     32
+    ]
+   }
+  },
+  "rocher_blanc_b": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancB",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.36 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.36,
+   "largeur_native_m": 0.86,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -36,
+     0
+    ],
+    "max": [
+     50,
+     36,
+     36
+    ]
+   }
+  },
+  "rocher_blanc_c": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancC",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.5 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.5,
+   "largeur_native_m": 0.9,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -40,
+     0
+    ],
+    "max": [
+     50,
+     40,
+     50
+    ]
+   }
+  },
+  "rocher_blanc_d": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancD",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.56 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.56,
+   "largeur_native_m": 0.84,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -34,
+     0
+    ],
+    "max": [
+     50,
+     34,
+     56
+    ]
+   }
+  },
+  "rocher_blanc_e": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancE",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.7 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.7,
+   "largeur_native_m": 0.92,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -42,
+     0
+    ],
+    "max": [
+     50,
+     42,
+     70
+    ]
+   }
+  },
+  "rocher_blanc_f": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancF",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.78 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.78,
+   "largeur_native_m": 0.87,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -37,
+     0
+    ],
+    "max": [
+     50,
+     37,
+     78
+    ]
+   }
+  },
+  "rocher_blanc_g": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancG",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.98 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 0.98,
+   "largeur_native_m": 0.85,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -35,
+     0
+    ],
+    "max": [
+     50,
+     35,
+     98
+    ]
+   }
+  },
+  "rocher_blanc_h": {
+   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancH",
+   "maillage_du_projet": true,
+   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 1.12 m de haut pour 1 m de long à l'échelle 1",
+   "lacet_relatif_deg": 0,
+   "lacet_aleatoire": true,
+   "enfoncement_m": 0.05,
+   "hauteur_native_m": 1.12,
+   "largeur_native_m": 0.91,
+   "echelle_libre": [
+    0.4,
+    2.6
+   ],
+   "bornes_cm": {
+    "min": [
+     -50,
+     -41,
+     0
+    ],
+    "max": [
+     50,
+     41,
+     112
+    ]
+   }
+  },
   "projet_DangerMouton": {
    "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Roadside/SM_NotreDameDOrgnonDangerMouton",
    "maillage_du_projet": true,
@@ -2448,422 +2864,6 @@
      14,
      14,
      77
-    ]
-   }
-  },
-  "rocher_a": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocA",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.32 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.32,
-   "largeur_native_m": 0.93,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -43,
-     0
-    ],
-    "max": [
-     50,
-     43,
-     32
-    ]
-   }
-  },
-  "rocher_b": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocB",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.36 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.36,
-   "largeur_native_m": 0.86,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -36,
-     0
-    ],
-    "max": [
-     50,
-     36,
-     36
-    ]
-   }
-  },
-  "rocher_c": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocC",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.5 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.5,
-   "largeur_native_m": 0.9,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -40,
-     0
-    ],
-    "max": [
-     50,
-     40,
-     50
-    ]
-   }
-  },
-  "rocher_d": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocD",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.56 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.56,
-   "largeur_native_m": 0.84,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -34,
-     0
-    ],
-    "max": [
-     50,
-     34,
-     56
-    ]
-   }
-  },
-  "rocher_e": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocE",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.7 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.7,
-   "largeur_native_m": 0.92,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -42,
-     0
-    ],
-    "max": [
-     50,
-     42,
-     70
-    ]
-   }
-  },
-  "rocher_f": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocF",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.78 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.78,
-   "largeur_native_m": 0.87,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -37,
-     0
-    ],
-    "max": [
-     50,
-     37,
-     78
-    ]
-   }
-  },
-  "rocher_g": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocG",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.98 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.98,
-   "largeur_native_m": 0.85,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -35,
-     0
-    ],
-    "max": [
-     50,
-     35,
-     98
-    ]
-   }
-  },
-  "rocher_h": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocH",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 1.12 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 1.12,
-   "largeur_native_m": 0.91,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -41,
-     0
-    ],
-    "max": [
-     50,
-     41,
-     112
-    ]
-   }
-  },
-  "rocher_blanc_a": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancA",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.32 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.32,
-   "largeur_native_m": 0.93,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -43,
-     0
-    ],
-    "max": [
-     50,
-     43,
-     32
-    ]
-   }
-  },
-  "rocher_blanc_b": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancB",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.36 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.36,
-   "largeur_native_m": 0.86,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -36,
-     0
-    ],
-    "max": [
-     50,
-     36,
-     36
-    ]
-   }
-  },
-  "rocher_blanc_c": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancC",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.5 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.5,
-   "largeur_native_m": 0.9,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -40,
-     0
-    ],
-    "max": [
-     50,
-     40,
-     50
-    ]
-   }
-  },
-  "rocher_blanc_d": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancD",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.56 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.56,
-   "largeur_native_m": 0.84,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -34,
-     0
-    ],
-    "max": [
-     50,
-     34,
-     56
-    ]
-   }
-  },
-  "rocher_blanc_e": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancE",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.7 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.7,
-   "largeur_native_m": 0.92,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -42,
-     0
-    ],
-    "max": [
-     50,
-     42,
-     70
-    ]
-   }
-  },
-  "rocher_blanc_f": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancF",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.78 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.78,
-   "largeur_native_m": 0.87,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -37,
-     0
-    ],
-    "max": [
-     50,
-     37,
-     78
-    ]
-   }
-  },
-  "rocher_blanc_g": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancG",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 0.98 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 0.98,
-   "largeur_native_m": 0.85,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -35,
-     0
-    ],
-    "max": [
-     50,
-     35,
-     98
-    ]
-   }
-  },
-  "rocher_blanc_h": {
-   "maillage_jeu": "/Game/Environments/NotreDameDOrgnon/Props/Blocks/SM_NotreDameDOrgnonBlocBlancH",
-   "maillage_du_projet": true,
-   "description": "bloc calcaire du projet (scripts/pierres_calcaires.py), 1.12 m de haut pour 1 m de long à l'échelle 1",
-   "lacet_relatif_deg": 0,
-   "lacet_aleatoire": true,
-   "enfoncement_m": 0.05,
-   "hauteur_native_m": 1.12,
-   "largeur_native_m": 0.91,
-   "echelle_libre": [
-    0.4,
-    2.6
-   ],
-   "bornes_cm": {
-    "min": [
-     -50,
-     -41,
-     0
-    ],
-    "max": [
-     50,
-     41,
-     112
     ]
    }
   }
@@ -7676,6 +7676,57 @@
     "paroi": "PM_WallRock",
     "diametre_m": 0.97,
     "hauteur_m": 1.25,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_g",
+   "pk_m": 3206.9,
+   "cote": "gauche",
+   "decalage_m": 2.25,
+   "echelle": 0.81,
+   "enfoncement_m": 0.19,
+   "nature": "permanent",
+   "source": "roc_rangee3207 : trois blocs de la rangée qui ferme l'aire, recoupés sur les photos des PK de rel",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.55,
+    "hauteur_m": 0.9,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": 3208.0,
+   "cote": "gauche",
+   "decalage_m": 2.15,
+   "echelle": 1.04,
+   "enfoncement_m": 0.14,
+   "nature": "permanent",
+   "source": "roc_rangee3207 : trois blocs de la rangée qui ferme l'aire, recoupés sur les photos des PK de rel",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.7,
+    "hauteur_m": 0.97,
+    "enfoui_m": 0.3
+   }
+  },
+  {
+   "type": "rocher_f",
+   "pk_m": 3210.2,
+   "cote": "gauche",
+   "decalage_m": 2.11,
+   "echelle": 0.87,
+   "enfoncement_m": 0.13,
+   "nature": "permanent",
+   "source": "roc_rangee3207 : trois blocs de la rangée qui ferme l'aire, recoupés sur les photos des PK de rel",
+   "collision": {
+    "forme": "cylinder",
+    "paroi": "PM_WallRock",
+    "diametre_m": 0.59,
+    "hauteur_m": 0.85,
     "enfoui_m": 0.3
    }
   },
@@ -13500,10 +13551,10 @@
    "cote": "gauche",
    "decalage_m": 3.1,
    "hauteur_m": [
-    0.2,
-    0.45
+    0.35,
+    0.65
    ],
-   "pas_m": 0.9,
+   "pas_m": 1.0,
    "profondeur_m": 0.3,
    "nature": "permanent",
    "source": "pierres basses vues sur les photos 360°"

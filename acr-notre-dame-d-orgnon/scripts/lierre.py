@@ -150,7 +150,9 @@ def poser(P, m16, troncs):
     for j in np.flatnonzero(d < PRES):
         if k[j] not in vus:
             vus.add(int(k[j])); x, y, pk, z, V, N, U, T = troncs[k[j]]; G.setdefault(int(pk // TRONCON_M), []).append(gaine(V, N, U, T, z, L[j, 2], L[j, 3], int(abs(x * 100 + y * 7)) % 2 ** 31))
-    D = f"{m16.UE}/Shared"; c, r = image(); P.texture("T_GC_Lierre", "commun", f"{D}/Textures", c, ["complet"]); P.texture("T_GC_Lierre_N", "commun", f"{D}/Textures", r, ["complet"], relief=True); P.texture("T_GC_ORM_R140M000", "commun", f"{D}/Textures", m16.image_unie((255, 140, 0)), ["complet"])
+    D = f"{m16.UE}/Shared"; c, r = image(); P.texture("T_GC_Lierre", "commun", f"{D}/Textures", c, ["complet"]); P.texture("T_GC_Lierre_N", "commun", f"{D}/Textures", r, ["complet"], relief=True)
+    if "T_GC_ORM_R140M000" not in P.vus:
+        P.texture("T_GC_ORM_R140M000", "commun", f"{D}/Textures", m16.image_unie((255, 140, 0)), ["complet"])
     P.materiau("MI_GC_Lierre", f"{D}/Materials", {"couleur": "T_GC_Lierre", "orm": "T_GC_ORM_R140M000", "relief": "T_GC_Lierre_N"}, ["complet"], note="lierre des troncs, peint par scripts/lierre.py"); n = 0
     for a, M in sorted(G.items()):
         o = np.cumsum([0] + [len(m[0]) for m in M]); T = np.vstack([m[3] + o[i] for i, m in enumerate(M)]); V, N, U = (np.vstack([m[i] for m in M]) for i in range(3)); v = V[T]; neg = (np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0]) * N[T].mean(1)).sum(1) < 0; T[neg] = T[neg][:, [0, 2, 1]]; n += len(T)

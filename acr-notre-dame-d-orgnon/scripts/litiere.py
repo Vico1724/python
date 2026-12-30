@@ -194,11 +194,11 @@ def poser(P, m16, ref, ch):
     """Déclare l'image, la matière et les plaques, puis écrit une table d'instances par plaque. Renvoie {groupe : nombre}."""
     import constructions
     from PIL import Image
-    T, essais = f"{m16.UE}/Shared/Textures", ["complet"]; P.texture("T_GC_Litiere", "commun", T, Image.open(IMAGES / "litiere_couleur.jpg").convert("RGB"), essais, qualite=92); P.texture("T_GC_LitiereRelief", "commun", T, constructions.relief_propre(Image.open(IMAGES / "litiere_relief.jpg")), essais, relief=True)
+    T, essais = f"{m16.UE}/Shared/Textures", ["complet"]; P.texture("T_GC_Litiere", "commun", T, Image.open(IMAGES / "litiere_couleur.jpg").convert("RGB"), essais, qualite=92); P.texture("T_GC_LitiereRelief", "commun", T, constructions.relief_propre(Image.open(IMAGES / "litiere_relief.jpg"), cases=2), essais, relief=True)
     if "T_GC_ORM_R200M000" not in P.vus:
         P.texture("T_GC_ORM_R200M000", "commun", T, m16.image_unie((255, 200, 0)), essais)
     P.materiau("MI_GC_Litiere", f"{m16.UE}/Shared/Materials", {"couleur": "T_GC_Litiere", "orm": "T_GC_ORM_R200M000", "relief": "T_GC_LitiereRelief"}, essais, note="aiguilles, feuilles, gravier et terre du bord de l'enrobé (litiere.py)")
-    i, j = QUART["gravier"]; P.texture("T_GC_LitiereClaire", "commun", T, claire(), essais, qualite=92); P.texture("T_GC_LitiereClaireRelief", "commun", T, constructions.relief_propre(Image.open(IMAGES / "litiere_relief.jpg")).crop((i * PX, j * PX, (i + 1) * PX, (j + 1) * PX)), essais, relief=True)
+    i, j = QUART["gravier"]; P.texture("T_GC_LitiereClaire", "commun", T, claire(), essais, qualite=92); P.texture("T_GC_LitiereClaireRelief", "commun", T, constructions.relief_propre(Image.open(IMAGES / "litiere_relief.jpg"), cases=2).crop((i * PX, j * PX, (i + 1) * PX, (j + 1) * PX)), essais, relief=True)
     P.materiau("MI_GC_LitiereClaire", f"{m16.UE}/Shared/Materials", {"couleur": "T_GC_LitiereClaire", "orm": "T_GC_ORM_R200M000", "relief": "T_GC_LitiereClaireRelief"}, essais, note="gravier clair du bord de l'enrobé (litiere.py)")
     route = m16._Bande(ch); L = places(float(ch["pk"][0]), float(ch["pk"][-1])); vu = lambda v: np.array([v[0], -v[1], v[2]]); G, bilan = {}, {}                                                 # noqa: E731
     for nom in sorted({x[0] for x in L}):

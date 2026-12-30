@@ -21,13 +21,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lierre  # noqa: E402
 import tapis  # noqa: E402
 
-GENRES = {"Lierre": dict(rampantes=215, tiges=5, haut=(0.09, 0.20), taille=0.066, verts=(0.55, 0.35, 0.05, 0.05)),          # verts : lierre sombre, lierre moyen, pousse claire, pousse olive
-          "Pousses": dict(rampantes=85, tiges=16, haut=(0.12, 0.38), taille=0.056, verts=(0.12, 0.38, 0.33, 0.17))}
-VERTS = ((0.058, 0.072, 0.035), (0.086, 0.100, 0.044), (0.128, 0.136, 0.048), (0.122, 0.110, 0.044))          # couleurs moyennes (linéaires) ; plantes basses lues sur les photos : (0,122 ; 0,121 ; 0,041)
+GENRES = {"Lierre": dict(rampantes=170, tiges=5, haut=(0.09, 0.20), taille=0.074, verts=(0.55, 0.35, 0.05, 0.05)),          # verts : lierre sombre, lierre moyen, pousse claire, pousse olive
+          "Pousses": dict(rampantes=75, tiges=14, haut=(0.12, 0.38), taille=0.061, verts=(0.12, 0.38, 0.33, 0.17))}
+VERTS = ((0.078, 0.092, 0.038), (0.115, 0.126, 0.048), (0.160, 0.164, 0.052), (0.155, 0.136, 0.048))          # couleurs moyennes (linéaires) ; plantes basses lues sur les photos : (0,122 ; 0,121 ; 0,041), feuilles entassées qui s'ombrent entre elles
 MODELES = {f"Nappe{g}{v}": (g, 40 * k + j) for k, g in enumerate(GENRES) for j, v in enumerate("ABCD")}
 RAYON, PAS_M, DE_M, A_M = 0.72, 0.95, 0.35, 7.5
-ECHELLES, PENTE_MAX, DISPARITION_CM = (0.80, 1.30), 56.0, [4500, 7000]
-SEUIL, PLEIN = 0.14, 0.56                               # part de vert lue au sol : rien en dessous, nappe continue au-dessus
+ECHELLES, PENTE_MAX, DISPARITION_CM = (0.80, 1.30), 56.0, [3800, 6000]
+SEUIL, PLEIN = 0.08, 0.42                               # part de vert lue au sol : rien en dessous, nappe continue au-dessus
 
 
 @lru_cache(maxsize=None)
@@ -80,7 +80,10 @@ def places(graine=2931):
     lus = bords_lus.Bords(); i = lus.rang(q); bois = np.zeros(len(q))
     for c, m in (("g", t < 0), ("d", t >= 0)):
         so, co = np.asarray(lus.t[c]["sol"])[i[m]], np.asarray(lus.t[c]["couvert"])[i[m]].astype(float); bois[m] = np.where(np.isin(so, ["feuilles_mortes", "aiguilles"]), 1.0, np.clip(0.30 + 1.1 * co, 0, 1))
-    herbe = np.clip((sec / np.maximum(vert + sec, 1e-3) - 0.22) / 0.25, 0, 1); p = np.clip((vert - SEUIL) / (PLEIN - SEUIL), 0, 1) * bois * (1 - 0.65 * herbe) * np.clip((b - 0.20) / 0.45, 0, 1) * np.clip((A_M + 0.4 - b) / 2.0, 0, 1)
+    foin = np.zeros(len(q))                                      # l'œil a-t-il noté de l'herbe sèche ? Sinon le « sec » de la machine, ce sont des feuilles mortes
+    for c, m in (("g", t < 0), ("d", t >= 0)):
+        s1, s2 = (np.asarray(lus.t[c][k])[i[m]] == "herbe_seche" for k in ("sol", "sol2")); foin[m] = np.where(s1, 1.0, np.where(s2, 0.5, 0.1))
+    herbe = foin * np.clip((sec / np.maximum(vert + sec, 1e-3) - 0.22) / 0.25, 0, 1); p = np.clip((vert - SEUIL) / (PLEIN - SEUIL), 0, 1) * bois * (1 - 0.65 * herbe) * np.clip((b - 0.20) / 0.45, 0, 1) * np.clip((A_M + 0.4 - b) / 2.0, 0, 1)
     f = tapis.litiere.ROOT / "data" / "processed" / "arbustes.csv.gz"
     if f.exists():                                               # moins sous un arbuste bas déjà posé
         import pandas as pd
@@ -92,7 +95,9 @@ def places(graine=2931):
 
 def poser(P, m16, ref):
     """Déclare l'image, la matière et les plaques ; une table d'instances par modèle. Renvoie {groupe : nombre}."""
-    essais = ["complet"]; D = f"{m16.UE}/Shared"; c, r = images(); P.texture("T_GC_Nappe", "commun", f"{D}/Textures", c, essais); P.texture("T_GC_NappeRelief", "commun", f"{D}/Textures", r, essais, relief=True); P.texture("T_GC_ORM_R140M000", "commun", f"{D}/Textures", m16.image_unie((255, 140, 0)), essais)
+    essais = ["complet"]; D = f"{m16.UE}/Shared"; c, r = images(); P.texture("T_GC_Nappe", "commun", f"{D}/Textures", c, essais); P.texture("T_GC_NappeRelief", "commun", f"{D}/Textures", r, essais, relief=True)
+    if "T_GC_ORM_R140M000" not in P.vus:                          # déjà déclarée par lierre.py dans un paquet complet
+        P.texture("T_GC_ORM_R140M000", "commun", f"{D}/Textures", m16.image_unie((255, 140, 0)), essais)
     P.materiau("MI_GC_Nappe", f"{D}/Materials", {"couleur": "T_GC_Nappe", "orm": "T_GC_ORM_R140M000", "relief": "T_GC_NappeRelief"}, essais, note="lierre rampant et jeunes pousses du sous-bois (scripts/nappes.py)")
     xy, genre, pk = places(); rng = np.random.default_rng(2932); sol = m16.Sol(); vu = lambda v: np.array([v[0], -v[1], v[2]])                                  # noqa: E731
     g = m16.m08.to_gltf(np.column_stack([xy, np.zeros(len(xy))]), ref).astype(float); d = 0.50; z = sol(g[:, 0], g[:, 2]); E, W, S, N = (sol(g[:, 0] + a, g[:, 2] + b) for a, b in ((d, 0), (-d, 0), (0, d), (0, -d))); n = np.column_stack([-(E - W) / (2 * d), (S - N) / (2 * d), np.ones(len(g))]); creux = 0.25 * (E + W + S + N) - z

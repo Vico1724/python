@@ -2255,7 +2255,9 @@ def herbes_du_bord(P, ref, ch, pkf, sol, ruban, args):
         xy, choix, ech = np.vstack([xy, xh]), np.concatenate([choix, np.array([noms.index(n) for n in nh])]), np.concatenate([ech, eh]); print(f"  herbes : {len(xh)} touffes sur les carreaux verts des photos")
     import pierraille                                   # NDO (29/12/2026) : pierres claires des accotements et du pied des talus, là où la carte met des cailloux
     xp, tp_, np_ = pierraille.semer(lambda q: ndi.map_coordinates(prop["cailloux"], [(e[3] - q[:, 1]) / pas - 0.5, (q[:, 0] - e[0]) / pas - 0.5], order=1, mode="nearest").astype(np.float32) / 255.0, A, (G, D), lambda q: shapely.distance(zone, shapely.points(q[:, 0], q[:, 1])))
-    pierres_ = np.array([noms.index(n) for n in noms if "Stone" in n]); xy, choix, ech = np.vstack([xy, xp]), np.concatenate([choix, pierres_[np_]]), np.concatenate([ech, tp_]); print(f"  pierraille : {len(xp)} pierres de 5 à 32 cm sur les accotements et au pied des talus")
+    pierres_ = np.array([noms.index(n) for n in noms if "Stone" in n]); import prairies
+    nue_ = np.isin(choix, pierres_) & (prairies.dans(xy, ("rase", "haute")) | prairies.dans(xy, ("seche",)) & (np.random.default_rng(2933).random(len(xy)) < 0.75)); xy, choix, ech = xy[~nue_], choix[~nue_], ech[~nue_]          # NDO (30/12/2026) : ni ces pierres-là dans les prés
+    xy, choix, ech = np.vstack([xy, xp]), np.concatenate([choix, pierres_[np_]]), np.concatenate([ech, tp_]); print(f"  pierraille : {len(xp)} pierres de 5 à 32 cm sur les accotements et au pied des talus")
     (xs_, ts_), (xr_, nr_, tr_), (xt_, mt_, et_) = pierraille.pied_des_parois(); xy = np.vstack([xy, xs_, xt_]); choix = np.concatenate([choix, rng.choice(pierres_, len(xs_)), np.array([noms.index(n) for n in mt_])]); ech = np.concatenate([ech, ts_, et_])          # NDO : entre l'enrobé et la roche, jamais de terre lisse
     print(f"  pied des parois : {len(xs_)} cailloux et {len(xt_)} touffes entre l'enrobé et la roche, {len(xr_)} cailloux sur les premières marches")
     # NDO (29/12/2026) : prés, vergers et jardins d'après l'arrivée : herbe tondue, au-delà du talus du bord
@@ -3020,7 +3022,9 @@ def mobilier_du_bord(P, ref, pkf, sol, args):
         e = P.ajoute({"type": "InstanceGroup", "nom": f"GC_Mobilier_{nom}", "maillage_jeu": chemin, "present_au_catalogue": chemin in cat,
                       "fichier": fichier.as_posix(), "nombre": len(lot), "composant": composant,
                       "collision": "NoCollision", "hauteur_native_cm": None, **feux,
-                      "echelle": "colonne « echelle » de la table, maillage posé tel quel", "retirees_sur_chaussee": 0, "essais": ["complet"]})
+                      "echelle": "colonne « echelle » de la table, maillage posé tel quel", "retirees_sur_chaussee": 0, "essais": ["complet"],
+                      # NDO (30/12/2026) : 900 blocs de 5 120 triangles sans niveau de détail ; sans limite, ceux de toute la spéciale étaient calculés à chaque image (4,7 millions de triangles)
+                      **({"distances_de_disparition_cm": [22000, 30000], "ombre_dynamique": True} if "OrgnonBloc" in nom or "OrgnonStone" in nom else {})})
         bilan[e["nom"]] = e["nombre"]
     # câbles : trois par portée, en chaînette approchée, accrochés aux bouts et au milieu de la traverse
     pos, nrm, tri = [], [], []

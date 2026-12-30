@@ -140,6 +140,20 @@ def formes_lues(V):
     return out
 
 
+def sous_les_pins(V):
+    """Petit arbre donné pour un pin par l'infrarouge alors qu'il tient tout entier sous la première branche d'un grand pin : un pin n'y pousse pas, c'est le sous-bois
+    de chênes verts des photos (30/12/2026 : murs d'aiguilles pâles au ras de la route, PK 2902 d). Seulement les plantes que les photos n'ont pas nommées."""
+    from scipy.spatial import cKDTree
+    pin = np.array([e.startswith("pin") for e in V["ess"]]); g = np.flatnonzero(pin & (V["H"] > 9.0) & (V["base"] > 2.0)); p = np.flatnonzero(pin & (V["H"] < 9.0) & ~V["photo"]); n = 0
+    if not len(g) or not len(p):
+        return 0
+    zg, zp = sol(V["xy"][g]) + V["base"][g], sol(V["xy"][p]) + V["H"][p]; K = cKDTree(V["c"][g])
+    for i, z in zip(p, zp):
+        if any(math.hypot(*(V["c"][g[j]] - V["c"][i])) < V["R"][g[j]] + 0.3 * V["R"][i] and z < zg[j] + 0.8 for j in K.query_ball_point(V["c"][i], 8.0)):
+            V["ess"][i] = "chene_vert"; n += 1
+    return n
+
+
 def otees(V):
     """Plantes que les photos ne montrent pas (clé « otees » de plantes_corrigees.json) : vrai pour celles à ôter."""
     f = REF / "plantes_corrigees.json"; out = np.zeros(len(V["H"]), bool); B = pb.bords()
@@ -273,7 +287,7 @@ def degager_les_objets(V, buis):
 def main():
     rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V)
     vides, base_ = volumes_photos.absentes(V, vert_des_photos.lire_plantes(len(V["H"]))); releves = int((base_ > V["base"]).sum()); V["base"] = base_; disparus = faux | vides | otees(V)          # NDO (29/12/2026) : volumes du premier plan vus par les photos
-    disparus = (V["c"][disparus], V["R"][disparus], V["H"][disparus]), disparus; V = garder(V, ~disparus[1]); V, n_verger = vergers.poser(V); V, n_relues = ajouter_manquantes(V); V, n_col = colonnes_laser.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, vus_ = volumes_photos.completer(V, lus, np.random.default_rng(2926)); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["volumes_des_photos"] = {"plantes_basses_que_les_photos_traversent": int((vides & ~faux).sum()), "branches_basses_relevees": releves, "buissons_ajoutes": vus_}; bilan["troncs_des_photos"] = troncs_vus; bilan["colonnes_du_laser"] = n_col; bilan["arbres_de_verger"] = n_verger; bilan["plantes_relues_ajoutees"] = n_relues; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; V, bilan["sous_bois_des_photos"] = sous_bois_photos.poser(V, lus, rng); vides, _ = volumes_photos.absentes(V, np.full(len(V["H"]), np.nan)); V = garder(V, ~vides); bilan["volumes_des_photos"]["ajouts_traverses_par_les_photos"] = int(vides.sum()); import couvert_lu; V, bilan["garrigue_lue"] = couvert_lu.completer(V, lus, np.random.default_rng(2925));          # NDO (29/12/2026) : garrigue basse à la densité lue sur les photos
+    disparus = (V["c"][disparus], V["R"][disparus], V["H"][disparus]), disparus; V = garder(V, ~disparus[1]); V, n_verger = vergers.poser(V); V, n_relues = ajouter_manquantes(V); V, n_col = colonnes_laser.poser(V); V, troncs_vus = troncs_photos.poser(V, B); n_sous = sous_les_pins(V); V, a_part, remplacees = remarquables(V); V, vus_ = volumes_photos.completer(V, lus, np.random.default_rng(2926)); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["volumes_des_photos"] = {"plantes_basses_que_les_photos_traversent": int((vides & ~faux).sum()), "branches_basses_relevees": releves, "buissons_ajoutes": vus_}; bilan["troncs_des_photos"] = troncs_vus; bilan["colonnes_du_laser"] = n_col; bilan["arbres_de_verger"] = n_verger; bilan["plantes_relues_ajoutees"] = n_relues; bilan["petits_pins_devenus_chenes_verts"] = n_sous; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; V, bilan["sous_bois_des_photos"] = sous_bois_photos.poser(V, lus, rng); vides, _ = volumes_photos.absentes(V, np.full(len(V["H"]), np.nan)); V = garder(V, ~vides); bilan["volumes_des_photos"]["ajouts_traverses_par_les_photos"] = int(vides.sum()); import couvert_lu; V, bilan["garrigue_lue"] = couvert_lu.completer(V, lus, np.random.default_rng(2925));          # NDO (29/12/2026) : garrigue basse à la densité lue sur les photos
     bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
     bilan["plantes_absentes_des_photos"] = int(faux.sum())
     aire = aires_degagees(V, buis); oter = aire & (buis | ((V["base"] < 2.5) & (V["H"] < 7.0))); V["base"] = np.where(aire & ~buis, np.maximum(V["base"], 3.0), V["base"]); tondu = vergers.tondu(V["c"], V["H"], buis, B) | (prairies.buissons(V["c"], V["H"], buis) & ~V["photo"]); bilan["buissons_otes_des_pres_tondus"] = int((tondu & ~oter).sum()); oter |= tondu; V = garder(V, ~oter); aire = aire[~oter];          # NDO : un grand arbre au-dessus d'une aire garde ses branches
@@ -371,11 +385,12 @@ def main():
     # deux passes : la première donne la vraie place de chaque houppier ; on le compare alors au ciel que les photos voient (ciel_photos.py), puis tout est refait avec sa taille corrigée
     for passe in (0, 1):
         arbres, arbustes = [], []; troncs = collections.Counter(); reduits = []; inclines = []; sauts = []; cles = []          # sauts : le houppier vient au bout du tronc mesuré, jamais l'inverse
+        verts_ = pb.encore_verts(pk, t, b)
         for i in np.flatnonzero(garde):
             if i in absents:
                 continue
             def ligne(chemin, s, pied, x, y, haut, lac):
-                chemin = pb.saison(chemin, V["xy"][i])
+                chemin = pb.saison(chemin, V["xy"][i], verts_[i])
                 return {"x_l93": f"{x:.2f}", "y_l93": f"{y:.2f}", "z_sol_m": f"{z[i]:.2f}", "hauteur_m": f"{haut:.2f}", "dist_axe_m": f"{da[i]:.1f}", "pk_m": f"{pk[i]:.1f}", "cote": "gauche" if t[i] < 0 else "droite",
                         "famille_jeu": chemin[len("/Game/"):].rsplit("/", 1)[0], "element_jeu_propose": chemin.rsplit("/", 1)[1], "maillage": chemin, "echelle": f"{s:.3f}", "rehausse_m": f"{pied:.2f}",
                         "lacet_deg": f"{lac:.1f}", "tangage_deg": f"{tang[i]:.1f}", "bord_m": f"{b[i]:.2f}"}

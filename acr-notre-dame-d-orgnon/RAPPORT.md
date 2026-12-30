@@ -9,7 +9,9 @@ Photos de référence : Région Sud, Panoramax, Etalab 2.0 (12/09/2025).
 - **Route** : vraie largeur (4,6 m en moyenne) et vrais bords, lus au mètre sur les photos ; dévers et altitudes à moins d'un centimètre du laser de l'IGN ; 56 réparations et 16 peintures relevées, aires de gravier, bords cassés.
 - **Ponts et murs** : Orgnon, Angèle et le troisième pont, d'après les photos et le laser ; leurs murs portent la vraie image des pierres. Sept murets, le portail et les deux oratoires d'Orgnon, la glissière en rondins, la cunette en béton.
 - **Roche** : nos propres parois, tirées du nuage laser brut, avec nos propres textures lues sur les photos. Aucune roche ni matière du jeu, aucun relief retouché.
-- **Plantes** : 44 000 arbres à leur vraie place, à leur vraie hauteur, avec l'essence lue sur les photos ; buissons, jeunes chênes et herbe haute là où le laser et les photos les montrent. Couleurs de novembre (vidéo de l'ES 2).
+- **Plantes** : 44 000 arbres à leur vraie place, à leur vraie hauteur, avec l'essence lue sur les photos ; buissons, jeunes chênes et herbe haute là où le laser et les photos les montrent. Couleurs de novembre (vidéo de l'ES 2). Lierre sur les 88 troncs où les photos le montrent.
+- **Sol et talus** : couleur lue sur les photos tous les 20 cm le long de la route ; prés, tapis de feuilles et d'aiguilles, lierre rampant, jeunes pousses, petites pierres claires et blocs blancs ou gris, là où les photos les montrent.
+- **Comparaison photo / décor** : (nombre de tours et écarts restants, dernière passe)
 - **Course** : départ, arrivée, chicane, stop, quatre postes, rubalises, dix personnages du jeu, placés d'après les vidéos de 2026.
 - **Replay et menu** : 37 caméras, images du menu, profil, vrais chiffres.
 - **Bascule** : guide, message à coller, un correctif expliqué par script modifié, répétition faite sur un projet neuf.
@@ -21,7 +23,8 @@ Photos de référence : Région Sud, Panoramax, Etalab 2.0 (12/09/2025).
 ## Ce qui n'est pas vérifié
 
 - **Rien n'a tourné dans Unreal ni dans le jeu.** Les plantes, les objets et les matières du jeu ne sont pas dans le cloud : leur aspect exact, la fluidité et les ombres restent à voir.
-- **Couleur du sol** : les matières du jeu sont dosées d'après les photos, mais leur teinte exacte ne se voit qu'en jeu.
+- **Couleur du sol** : les matières du jeu sont dosées d'après les photos, mais leur teinte exacte ne se voit qu'en jeu. Regarde aussi s'il y a une couture de couleur entre deux dalles de terrain (une tous les 350 m).
+- **Petites plantes fabriquées par nous** (tapis de feuilles, lierre, pousses) : vues seulement dans l'aperçu ; en jeu, vérifie qu'elles ne clignotent pas et ne paraissent pas plates.
 - **Place dans le niveau** : provisoire ; la première construction de la route sur le PC donne la vraie.
 
 ## Choix faits à ta place
