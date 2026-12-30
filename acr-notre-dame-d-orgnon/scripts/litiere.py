@@ -219,7 +219,7 @@ def poser(P, m16, ref, ch):
                       "hauteur_native_cm": None, "echelle": "colonne « echelle » de la table, maillage posé tel quel", "distances_de_disparition_cm": DISPARITION_CM, "ombre_dynamique": False, "retirees_sur_chaussee": 0, "essais": essais}); bilan[e["nom"]] = len(lot)
     print(f"  liseré du bord de l'enrobé : {sum(bilan.values())} plaques, {len(bilan)} modèles")
     import tapis                                             # 29/12/2026 : feuilles et aiguilles en relief sur les talus et dans les sous-bois, au-delà du liseré
-    bilan.update(tapis.poser(P, m16, ref)); import eboulis; bilan.update(eboulis.poser(P, m16, ref)); return bilan          # et les pierres claires des talus et des éboulis
+    bilan.update(tapis.poser(P, m16, ref)); import eboulis; bilan.update(eboulis.poser(P, m16, ref)); import nappes; bilan.update(nappes.poser(P, m16, ref)); return bilan          # les pierres claires des talus et des éboulis, puis le lierre rampant et les pousses du sous-bois (30/12/2026)
 
 
 if __name__ == "__main__":

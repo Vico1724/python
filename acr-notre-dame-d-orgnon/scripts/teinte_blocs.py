@@ -6,6 +6,7 @@ Pour chaque bloc relevé, deux à quatre photos proches : clarté de la pierre r
 rend au moins une fois et demie la clarté du sol ; la pierre grise ou moussue, à peine plus que lui. Quand le relevé décrit la pierre, c'est lui qui décide.
 
   python scripts/teinte_blocs.py                       # écrit data/reference/blocs_teinte.json {place : [rapport, vert, photos, « clair » ou « gris »]}
+  python scripts/teinte_blocs.py blancs                # ensuite : parmi les blocs clairs, ceux de calcaire blanc (« blanc » dans le même fichier)
   python scripts/teinte_blocs.py planche <sortie.jpg> [n] [graine]     # contrôle à l'œil
 
 mobilier.py lit le fichier (`teinter`) : un bloc gris prend le modèle gris et moussu (types gris_a à gris_h, scripts/pierres_calcaires.py).
@@ -64,6 +65,24 @@ def mesurer(b, nb=4):
     return (float(np.median([r[0] for r in R])), float(np.median([r[1] for r in R])), len(R)) if R else None
 
 
+def blancs():
+    """Blocs clairs en calcaire blanc : pierre rapportée à l'enrobé au soleil, dans la lumière commune des photos (lumiere_photos.py). Blanc à partir de 1,35 fois l'enrobé si le
+    relevé le dit blanc (ou s'il le dit et que le bloc est à l'ombre sur les photos), de 1,60 sinon : notre pierre claire rend 1,3 fois l'enrobé."""
+    import chaussee_photos as cp
+    import lumiere_photos as lp
+    T = json.loads(SORTIE.read_text(encoding="utf-8")); ids, q, C, _ = cp.poses(); G_ = lp.lire_table(); n = 0; W = np.array([.2126, .7152, .0722])
+    for x, y, z, L, h, source in blocs():
+        k = cle(x, y)
+        if k not in T or T[k][3] == "gris":
+            continue
+        p = np.array([x, y]); D = np.hypot(*(C[:, :2] - p).T); R = []
+        for i in [int(i) for i in np.argsort(D)[:3] if 1.8 < D[i] < 11 and ids[i] in G_]:
+            v = C[i, :2] - p; v = v / np.hypot(*v); a, pr, ph, _ = carre(i, p + 0.35 * L * v, z + 0.55 * h, 0.5 * L, 0.5 * h); m = len(a) // 2; yy, xx = np.mgrid[-m:m + 1, -m:m + 1]; g = (np.abs(xx) < 0.7 * pr + 1) & (np.abs(yy) < 0.75 * ph + 1); az = float(cp.projeter(np.array([[x, y, z]]), q[i], C[i])[0][0]); G, S0, _ = G_[ids[i]]
+            Q = np.exp(lp.vraie(a[g][:, ::-1][None])[0] - lp.gain(G, np.full((1, int(g.sum())), az))[0] - S0); Y = Q @ W; R.append(float(np.median(Y[Y >= np.percentile(Y, 60)])))
+        V = float(np.median(R)) if len(R) >= 2 else 0.0; dit = "blanc" in source.lower(); T[k][3] = "blanc" if V >= (1.35 if dit else 1.60) or dit and 0 < V < 0.60 else "clair"; n += T[k][3] == "blanc"
+    SORTIE.write_text(json.dumps(T, ensure_ascii=False, indent=0).replace(",\n", ", ").replace("[\n", "[").replace("\n]", "]") + "\n", encoding="utf-8"); print(n, "blocs blancs")
+
+
 def planche(sortie, n=30, graine=2):
     import cv2
     import chaussee_photos as cp
@@ -86,7 +105,9 @@ def main():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["planche"]:
+    if sys.argv[1:2] == ["blancs"]:
+        blancs()
+    elif sys.argv[1:2] == ["planche"]:
         planche(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 30, int(sys.argv[4]) if len(sys.argv) > 4 else 2)
     else:
         main()

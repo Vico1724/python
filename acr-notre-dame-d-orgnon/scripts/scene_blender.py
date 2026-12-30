@@ -108,6 +108,8 @@ def table(fichier):
 
 # --- objets Blender ------------------------------------------------------------------------------------------
 def maillage(nom, pos, tri, uv=None, mat=None, nrm=None, attributs=None):
+    if len(tri) < 20000:                                         # feuilles à deux faces (nappes.py) : le jeu en cache une, Cycles les noircirait
+        tri = np.asarray(tri).reshape(-1, 3); tri = tri[np.sort(np.unique(np.sort(tri, 1), axis=0, return_index=True)[1])]
     me = bpy.data.meshes.new(nom); n, t = len(pos), len(tri)
     me.vertices.add(n); me.vertices.foreach_set("co", np.asarray(pos, np.float32).ravel())
     me.loops.add(3 * t); me.loops.foreach_set("vertex_index", np.asarray(tri, np.int32).ravel())

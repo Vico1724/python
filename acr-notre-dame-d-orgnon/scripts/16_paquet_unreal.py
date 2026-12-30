@@ -3250,6 +3250,9 @@ def materiau_roche(P):
     if "T_GC_RocheGrise" not in P.vus:                   # NDO (29/12/2026) : blocs du sous-bois, gris et moussus (scripts/teinte_blocs.py)
         P.texture("T_GC_RocheGrise", "commun", f"{UE}/Shared/Textures", Image.open(tex_ / "roche_bloc_gris_couleur.jpg").convert("RGB"), ["complet"])
     P.materiau("MI_GC_RocheGrise", f"{UE}/Shared/Materials", {"couleur": "T_GC_RocheGrise", "orm": "T_GC_ORM_R230M000", "relief": "T_GC_Roche_N"}, ["complet"], note="blocs du sous-bois : même pierre, patinée et moussue")
+    if "T_GC_RocheBlanche" not in P.vus:                 # NDO (30/12/2026) : blocs de calcaire blanc, mesurés au soleil (scripts/teinte_blocs.py blancs)
+        P.texture("T_GC_RocheBlanche", "commun", f"{UE}/Shared/Textures", Image.open(tex_ / "roche_bloc_blanc_couleur.jpg").convert("RGB"), ["complet"])
+    P.materiau("MI_GC_RocheBlanche", f"{UE}/Shared/Materials", {"couleur": "T_GC_RocheBlanche", "orm": "T_GC_ORM_R230M000", "relief": "T_GC_Roche_N"}, ["complet"], note="blocs de calcaire blanc du bord : même pierre, un tiers plus claire")
 
 
 def parois_rocheuses(P, ref, sol):

@@ -485,6 +485,24 @@
    "hauteur_min_m": 12.0,
    "essence": "autre:cedre",
    "source": "grand cèdre bleu derrière l'épingle, recoupé depuis les photos des PK de relevé 5961 et 5990 (921165, 6253122) : il cache les toits des maisons"
+  },
+  {
+   "pk_m": 5903.5,
+   "cote": "droite",
+   "bord_m": 4.5,
+   "rayon_m": 2.6,
+   "hauteur_min_m": 3.0,
+   "essence": "chene_vert",
+   "source": "gros arbre à lierre de l'îlot, encore vert foncé sur la vidéo de course du 13/11/2026 (283 s)"
+  },
+  {
+   "pk_m": 5894.9,
+   "cote": "gauche",
+   "bord_m": 14.3,
+   "rayon_m": 1.5,
+   "hauteur_min_m": 3.0,
+   "essence": "pin_alep",
+   "source": "petit pin tortueux isolé dans le pré, recoupé à 35 cm sur les photos des PK de relevé 5903 et 5913"
   }
  ],
  "otees": [
@@ -567,6 +585,38 @@
    "rayon_m": 0.9,
    "hauteur_max_m": 9.0,
    "source": "branches du cèdre au-dessus du portail, prises pour un chêne (photo du PK de relevé 1005)"
+  },
+  {
+   "pk_m": 5896.9,
+   "cote": "gauche",
+   "bord_m": 7.75,
+   "rayon_m": 1.2,
+   "hauteur_max_m": 9.0,
+   "source": "pré vide à cet endroit sur les photos des PK de relevé 5903 et 5913 : plante du laser de 2021 disparue"
+  },
+  {
+   "pk_m": 5899.3,
+   "cote": "gauche",
+   "bord_m": 7.2,
+   "rayon_m": 1.5,
+   "hauteur_max_m": 9.0,
+   "source": "pré vide à cet endroit sur les photos des PK de relevé 5903 et 5913 : plante du laser de 2021 disparue"
+  },
+  {
+   "pk_m": 5899.3,
+   "cote": "gauche",
+   "bord_m": 3.6,
+   "rayon_m": 1.5,
+   "hauteur_max_m": 9.0,
+   "source": "pré vide à cet endroit sur les photos des PK de relevé 5903 et 5913 : plante du laser de 2021 disparue"
+  },
+  {
+   "pk_m": 1000.3,
+   "cote": "gauche",
+   "bord_m": 8.8,
+   "rayon_m": 1.3,
+   "hauteur_max_m": 20.0,
+   "source": "place du grand cyprès du portail, posé à part (arbres_remarquables.json)"
   }
  ],
  "faux_troncs": [

@@ -157,6 +157,8 @@ def teinter(out, types):
     for o, d, k in zip(B, *arbre.query([[o["x"], o["y"]] for o in B])):
         if d < 0.4 and V[k] == "gris" and str(o.get("source", "")).split(" ")[0] not in clairs:
             o["type"] = "gris_" + o["type"][-1]; o["maillage_jeu"] = types[o["type"]]["maillage_jeu"]
+        elif d < 0.4 and V[k] == "blanc" and "rocher_blanc_" + o["type"][-1] in types:                    # NDO (30/12/2026) : calcaire blanc, un tiers plus clair
+            o["type"] = "rocher_blanc_" + o["type"][-1]; o["maillage_jeu"] = types[o["type"]]["maillage_jeu"]
 
 
 def objets(route=None):
@@ -216,7 +218,7 @@ def objets(route=None):
     # Rochers : un tronçon de bord de route donne une rangée de blocs du jeu, de taille et d'orientation variées.
     # Hauteur visée tirée entre les deux bornes relevées ; le bloc ne mord jamais sur la chaussée ; au-dessus de
     # 35 cm il a une collision (cylindre de roche, plus étroit que le bloc pour ne pas arrêter une roue qui le frôle).
-    blocs = [k for k in types if k.startswith("rocher_")]
+    blocs = [k for k in types if k.startswith("rocher_") and not k.startswith("rocher_blanc_")]
     for r in cfg.get("rochers", []):
         h0, h1 = r["hauteur_m"]
         L = float(r.get("pk_fin_m", r["pk_debut_m"]) - r["pk_debut_m"])

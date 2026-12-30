@@ -88,6 +88,17 @@ def lire_table():
     corriger(V, L); V["forme"] = formes_lues(V); return V
 
 
+MANQUANTES = []          # plantes relues sur photo que ni le laser ni l'inventaire n'avaient
+
+
+def ajouter_manquantes(V):
+    """Plantes de plantes_corrigees.json sans aucune plante de la table à moins de 2 m : lignes en plus (30/12/2026)."""
+    if not MANQUANTES:
+        return V, 0
+    n = len(MANQUANTES); E = [e for _, e in MANQUANTES]; P = np.array([q for q, _ in MANQUANTES]); H = np.array([float(e["hauteur_m"]) for e in E]); W = {"xy": P, "c": P.copy(), "H": H, "base": 0.1 * H, "R": np.array([float(e["rayon_m"]) for e in E]), "diam": np.array([float(pb.diametre(e["essence"], h)) for e, h in zip(E, H)]), "etage": np.ones(n, int), "ess": np.array([e["essence"] for e in E], dtype=object), "photo": np.ones(n, bool), "forme": np.array([""] * n)}
+    print(f"plantes relues sans équivalent dans la table, ajoutées : {n}", flush=True); return {k: np.concatenate([V[k], W[k].astype(V[k].dtype)]) for k in V}, n
+
+
 def corriger(V, L):
     """Vergers et plantes relues à la main (data/reference/plantes_corrigees.json) : sur place, sans changer le nombre ni l'ordre des lignes."""
     f = REF / "plantes_corrigees.json"
@@ -101,7 +112,7 @@ def corriger(V, L):
         q = np.array([[np.interp(e["pk_m"], B[0], B[1][e["cote"]][:, k]) for k in (0, 1)]]); u = pb.vers_l_exterieur(np.array([e["pk_m"]]), np.array([-1.0 if e["cote"] == "gauche" else 1.0])); q = (q + e["bord_m"] * np.asarray(u).reshape(1, 2))[0]
         d = np.hypot(*(V["c"] - q).T); i = int(d.argmin())
         if d[i] > 2.0:
-            print(f"plante corrigée du PK {e['pk_m']} : aucune plante de la table à moins de 2 m ({d[i]:.1f} m)"); continue
+            MANQUANTES.append((q, e)); continue                                  # ajoutée plus loin (ajouter_manquantes) : la table garde ici son ordre
         V["ess"][i], V["H"][i], V["R"][i], V["base"][i], V["etage"][i] = e["essence"], e["hauteur_m"], e["rayon_m"], 0.1 * e["hauteur_m"], 1; V["c"][i] = V["xy"][i] = q; V["photo"][i] = True; n += 1                        # vue sur les photos : ni une aire ni un objet ne l'ôte
     for e in J.get("essences", []):                                             # arbres du laser dont l'essence se lit sur les photos
         q = np.array([[np.interp(e["pk_m"], B[0], B[1][e["cote"]][:, k]) for k in (0, 1)]]); u = pb.vers_l_exterieur(np.array([e["pk_m"]]), np.array([-1.0 if e["cote"] == "gauche" else 1.0])); q = (q + e["bord_m"] * np.asarray(u).reshape(1, 2))[0]
@@ -262,10 +273,10 @@ def degager_les_objets(V, buis):
 def main():
     rng = np.random.default_rng(1002); B = pb.bords(); V = lire_table(); lus = bords_lus(); faux = sans_feuillage_sur_photo(V)
     vides, base_ = volumes_photos.absentes(V, vert_des_photos.lire_plantes(len(V["H"]))); releves = int((base_ > V["base"]).sum()); V["base"] = base_; disparus = faux | vides | otees(V)          # NDO (29/12/2026) : volumes du premier plan vus par les photos
-    disparus = (V["c"][disparus], V["R"][disparus], V["H"][disparus]), disparus; V = garder(V, ~disparus[1]); V, n_verger = vergers.poser(V); V, n_col = colonnes_laser.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, vus_ = volumes_photos.completer(V, lus, np.random.default_rng(2926)); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["volumes_des_photos"] = {"plantes_basses_que_les_photos_traversent": int((vides & ~faux).sum()), "branches_basses_relevees": releves, "buissons_ajoutes": vus_}; bilan["troncs_des_photos"] = troncs_vus; bilan["colonnes_du_laser"] = n_col; bilan["arbres_de_verger"] = n_verger; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; V, bilan["sous_bois_des_photos"] = sous_bois_photos.poser(V, lus, rng); vides, _ = volumes_photos.absentes(V, np.full(len(V["H"]), np.nan)); V = garder(V, ~vides); bilan["volumes_des_photos"]["ajouts_traverses_par_les_photos"] = int(vides.sum()); import couvert_lu; V, bilan["garrigue_lue"] = couvert_lu.completer(V, lus, np.random.default_rng(2925));          # NDO (29/12/2026) : garrigue basse à la densité lue sur les photos
+    disparus = (V["c"][disparus], V["R"][disparus], V["H"][disparus]), disparus; V = garder(V, ~disparus[1]); V, n_verger = vergers.poser(V); V, n_relues = ajouter_manquantes(V); V, n_col = colonnes_laser.poser(V); V, troncs_vus = troncs_photos.poser(V, B); V, a_part, remplacees = remarquables(V); V, vus_ = volumes_photos.completer(V, lus, np.random.default_rng(2926)); V, bilan = accorder_aux_photos(V, B, lus, rng); bilan["volumes_des_photos"] = {"plantes_basses_que_les_photos_traversent": int((vides & ~faux).sum()), "branches_basses_relevees": releves, "buissons_ajoutes": vus_}; bilan["troncs_des_photos"] = troncs_vus; bilan["colonnes_du_laser"] = n_col; bilan["arbres_de_verger"] = n_verger; bilan["plantes_relues_ajoutees"] = n_relues; V, compte = couvert_bas.completer(V, lus, rng); bilan["couvert_bas"] = compte; V, compte = buissons_photos.completer(V, lus, rng, pb, B); bilan["buissons_des_photos"] = compte; V, bilan["sous_bois_des_photos"] = sous_bois_photos.poser(V, lus, rng); vides, _ = volumes_photos.absentes(V, np.full(len(V["H"]), np.nan)); V = garder(V, ~vides); bilan["volumes_des_photos"]["ajouts_traverses_par_les_photos"] = int(vides.sum()); import couvert_lu; V, bilan["garrigue_lue"] = couvert_lu.completer(V, lus, np.random.default_rng(2925));          # NDO (29/12/2026) : garrigue basse à la densité lue sur les photos
     bilan["arbres_remarquables"] = {"lignes": len(a_part), "plantes_remplacees": remplacees}; buis = np.array([e.startswith("buisson") for e in V["ess"]])
     bilan["plantes_absentes_des_photos"] = int(faux.sum())
-    aire = aires_degagees(V, buis); oter = aire & (buis | ((V["base"] < 2.5) & (V["H"] < 7.0))); V["base"] = np.where(aire & ~buis, np.maximum(V["base"], 3.0), V["base"]); tondu = vergers.tondu(V["c"], V["H"], buis, B) | prairies.buissons(V["c"], V["H"], buis); bilan["buissons_otes_des_pres_tondus"] = int((tondu & ~oter).sum()); oter |= tondu; V = garder(V, ~oter); aire = aire[~oter];          # NDO : un grand arbre au-dessus d'une aire garde ses branches
+    aire = aires_degagees(V, buis); oter = aire & (buis | ((V["base"] < 2.5) & (V["H"] < 7.0))); V["base"] = np.where(aire & ~buis, np.maximum(V["base"], 3.0), V["base"]); tondu = vergers.tondu(V["c"], V["H"], buis, B) | (prairies.buissons(V["c"], V["H"], buis) & ~V["photo"]); bilan["buissons_otes_des_pres_tondus"] = int((tondu & ~oter).sum()); oter |= tondu; V = garder(V, ~oter); aire = aire[~oter];          # NDO : un grand arbre au-dessus d'une aire garde ses branches
     buis = buis[~oter]; n = len(V["H"]); bilan["plantes_otees_des_aires"] = int(oter.sum())
     libre, compte = degager_les_objets(V, buis); V = garder(V, libre); aire = aire[libre]; buis = buis[libre]; n = len(V["H"]); bilan |= compte
     bout = morceaux(V, buis) | (aire & ~buis) | (V["forme"] == "-")    # feuillage seul, sans tronc (« - » : les photos n'en montrent pas là)

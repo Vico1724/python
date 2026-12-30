@@ -9,6 +9,8 @@ brillent en blanc : tout ce qui touche du vert est écarté. Lu par eboulis.py."
 from __future__ import annotations
 
 import functools
+import os
+import pathlib
 import multiprocessing
 import sys
 import time
@@ -19,6 +21,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 FICHIER = Path(__file__).resolve().parents[1] / "data" / "reference" / "pierres_photos.npz"
+BRUTES = pathlib.Path("/home/user/donnees/journaux/pierres_brut")          # lectures photo par photo, hors dépôt
 RANGS, AVANCE, PORTEE = 32, 9.0, (2.3, 9.5)             # cases de 25 cm depuis le bord ; m le long de la route ; distances utiles
 
 
@@ -50,6 +53,18 @@ def _photo(a):
     return out
 
 
+def _garde(a):
+    """Une photo, relue depuis son fichier si elle est déjà faite (hors dépôt) : une coupure ne fait rien perdre."""
+    f = BRUTES / f"{a[0]:05d}.npz"; f.parent.mkdir(parents=True, exist_ok=True)
+    if f.exists():
+        try:
+            Z = np.load(f); return [(c, int(Z[f"{c}_j0"]), Z[f"{c}_v"].astype(np.float32) / 65000.0, Z[f"{c}_w"].astype(np.float32)) for c in "gd" if f"{c}_j0" in Z]
+        except Exception:          # fichier coupé en pleine écriture
+            pass
+    out = _photo(a); n = f.with_name(f.stem + "_neuf.npz"); np.savez_compressed(n, **{f"{c}_{k}": v for c, j0, m, w in out for k, v in (("j0", j0), ("v", np.round(65000 * np.clip(m, 0, 1)).astype(np.uint16)), ("w", w.astype(np.uint8)))}); os.replace(n, f)
+    return out
+
+
 def lire(nb=3):
     """Moyenne des photos qui voient la case, et deuxième meilleure lecture (le flou de vitesse ne fait que manquer des pierres)."""
     import chaussee_photos as cp
@@ -62,7 +77,7 @@ def lire(nb=3):
             J.append((int(i), [(c, int(j[0]), G[c][j[0]:j[-1] + 1]) for c in "gd"]))
     som, nbv, h1, h2 = ({c: np.zeros((len(s), RANGS), np.float32) for c in "gd"} for _ in range(4))
     with ProcessPoolExecutor(nb, mp_context=multiprocessing.get_context("spawn")) as ex:
-        for m, out in enumerate(ex.map(_photo, J, chunksize=6)):
+        for m, out in enumerate(ex.map(_garde, J, chunksize=6)):
             for c, j0, v, w in out:
                 r = slice(j0, j0 + len(v)); som[c][r] += v; nbv[c][r] += w; a, b = h1[c][r].copy(), h2[c][r].copy(); h1[c][r] = np.maximum(a, v); h2[c][r] = np.maximum(b, np.minimum(a, v))
             if m % 200 == 199:

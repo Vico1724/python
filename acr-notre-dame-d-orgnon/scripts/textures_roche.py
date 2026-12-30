@@ -29,6 +29,15 @@ GENRES = {"massif": ("marble_cliff_05", 20.0, 2048, 1024), "casse": ("marble_cli
 GRIS, MOUSSE = np.array([0.210, 0.190, 0.140]), np.array([0.106, 0.099, 0.052])          # linéaire : calcaire patiné à l'ombre, mousse sèche
 
 
+BLANC = (1.37, 1.28, 1.53)          # calcaire blanc / pierre claire : 30 blocs dits blancs au relevé et pris au soleil (scripts/teinte_blocs.py blancs), médiane (2,06 ; 1,64 ; 1,61) fois l'enrobé contre (1,49 ; 1,17 ; 1,06) pour les autres
+
+
+def blanche():
+    """Couleur des blocs de calcaire blanc, tirée de celle des blocs clairs (30/12/2026)."""
+    a = np.asarray(Image.open(SORTIE / "roche_bloc_couleur.jpg").convert("RGB"), np.float32) / 255; c = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4) * np.array(BLANC, np.float32); c = np.where(c > 0.60, 0.60 + (c - 0.60) / (1 + 2.5 * (c - 0.60)), c)
+    Image.fromarray((np.clip(np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - 0.055), 0, 1) * 255 + 0.5).astype(np.uint8)).save(SORTIE / "roche_bloc_blanc_couleur.jpg", quality=90)
+
+
 def carte(nom, m, k="2k"):
     f = CACHE / f"{nom}_{m}_{k}.jpg"
     if not f.exists():
@@ -47,7 +56,7 @@ def main():
         if g == "bloc":                             # couleur complète : teinte moyenne des parois mesurée sur les photos
             j = json.loads((SORTIE.parent / "roche_lidar.json").read_text(encoding="utf-8")).get("couleur_mediane_srvb", {}).get("g", [150, 138, 121]); m = np.array(j) / 255; m = np.where(m <= 0.04045, m / 12.92, ((m + 0.055) / 1.055) ** 2.4) * 1.08; c = lin / lin.mean((0, 1)); c = m * (c.mean(2, keepdims=True) * 0.6 + 0.4 * c) * D[..., None] ** 0.35
             srvb = lambda c: Image.fromarray((np.clip(np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.maximum(c, 0) ** (1 / 2.4) - 0.055), 0, 1) * 255 + 0.5).astype(np.uint8))  # noqa: E731
-            srvb(c).save(SORTIE / "roche_bloc_couleur.jpg", quality=90)
+            srvb(c).save(SORTIE / "roche_bloc_couleur.jpg", quality=90); blanche()
             # NDO (29/12/2026) : pierre du sous-bois, grise et moussue par plaques. Mesuré sur 336 blocs du bord (teinte_blocs.py) : la pierre y rend 1,06 fois le sol voisin
             # (médiane), 1,45 fois et plus pour un bloc sur dix ; avec la pierre claire partout, nos blocs rendaient deux fois le sol
             d = c / c.mean((0, 1)); d = np.clip(d, 0.35, 1.9) ** 0.9; g_ = np.random.default_rng(29).normal(size=(px, px)); n_ = sum(a * (lambda q: q / q.std())(gaussian_filter(g_, px * f, mode="wrap")) for a, f in ((0.7, 0.045), (0.4, 0.018), (0.2, 0.006))); creux = 1 - np.clip(D, 0.5, 1.2) / 1.2

@@ -71,16 +71,16 @@
   },
   "obstacles": {
     "instances": 7543,
-    "gabarits": 50,
+    "gabarits": 55,
     "formes": {
       "box": 5599,
       "cylinder": 1944
     },
     "parois": {
-      "PM_WallRock": 268,
+      "PM_WallRock": 269,
       "PM_WallConcrete": 5434,
       "PM_WallMetalGuardrail": 63,
-      "PM_WallWoodTreeTrunks": 1691,
+      "PM_WallWoodTreeTrunks": 1690,
       "PM_WallWoodPole": 40,
       "PM_WallMetalPole": 25,
       "PM_WallMetalBigObject": 22
